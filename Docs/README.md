@@ -1396,6 +1396,33 @@ so code, HTML, link destinations, markers and indentation are excluded.
 | `merge-conflict-markers` | Seven or more `<` at a line start, alone or followed by a space or tab, opens a conflict and always warns; `\|`-base, `=`-separator and `>`-close markers warn only inside an open conflict, so a setext underline is not a marker. Code and front matter are checked. | None |
 | `unclosed-html-comment` | An HTML comment block without `-->` (it then hides the rest of its container) and a literal `<!--` in Markdown text (which is then published). `<!-->` and `<!--->` are closed; escaped openers and code are excluded. | None; the closing position is the author's decision |
 
+### Length rules
+
+**Unreleased, WP12.** Two opt-in rules; neither is in a preset and neither
+offers a fix. Lengths count **visible characters** (owner decision, 4 December
+2026): extended grapheme clusters of the decoded text, so `é` counts once
+whether it is stored precomposed or as `e` plus a combining accent, and a
+joined emoji counts once. A tab and each maximal invalid UTF-8 subpart count
+as one character; a line ending and a leading byte-order mark do not count.
+Display width in a consumer's font is not measured; a column mode for wide
+CJK characters is deferred.
+
+| ID | Defaults, example and exclusions |
+| --- | --- |
+| `line-length` | `line_length: 80`; `heading_line_length` and `code_block_line_length` default to 0, which uses `line_length`; `code_blocks`, `tables`, `headings: true` include those lines; `strict`, `stern: false`. By default a line is reported only when it has a space or tab at or after its limit-th character, so long words and URLs pass; `stern` reports a long line with a space or tab anywhere; `strict` reports every long line. Reference definitions and front matter are exempt; lines whose inline content is only bracketed links or images, possibly inside emphasis, are exempt unless `strict`. Code block lines include their fences. The finding covers the characters after the limit. |
+| `heading-length` | `maximum: 60` characters of heading text: markup, link destinations and the closing sequence do not count. The finding covers the heading without its line ending. |
+
+`line-length` maps to markdownlint MD013 with the same option names; it is
+compared case by case with the pinned release but is **not an accepted
+alias**: markdownlint counts UTF-16 code units, so decomposed accents, emoji
+and other characters outside the Basic Multilingual Plane count more there.
+Two further documented differences: markdownlint exempts a line that starts
+with emphasis around a link even when text follows, and it exempts footnote
+definitions, whose text GMSetzer measures. All other recorded cases match,
+including the limits that follow `line_length`, the whitespace rule and
+autolinks, which do not make a line link-only. A markdownlint file that sets
+MD013 therefore reports `unvalidatedAlias` and does not run the rule.
+
 ### markdownlint aliases
 
 **Unreleased, WP09a.** Thirteen native rules accept their markdownlint selector,
@@ -1460,7 +1487,7 @@ severities:
   `MD009: true` makes MD009 an error again. Implicit `default`, tags and option
   objects behave alike. Native GMSetzer configuration keeps its default
   (warning); a host that prefers quieter imports adds its own layer.
-- Rules without a native equivalent yet (for example MD013) report
+- Rules without a native equivalent yet (for example MD014) report
   `unavailableRule` when enabled and are silent when disabled; unknown keys
   report `unknownRule`. markdownlint ignores both silently.
 - The layer sets the markdownlint directive policy.

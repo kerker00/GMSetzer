@@ -77,7 +77,7 @@ public struct LintRuleCatalog: Sendable {
     public static let builtIn: LintRuleCatalog = {
         do {
             return try LintRuleCatalog(rules: LegacyLintRules.all + [UnusedSuppressionRule()] + RecommendedRule.all
-                + RecommendedRule.whitespace + RecommendedRule.hygiene)
+                + RecommendedRule.whitespace + RecommendedRule.hygiene + RecommendedRule.length)
         } catch {
             preconditionFailure("invalid built-in lint catalogue: \(error)")
         }

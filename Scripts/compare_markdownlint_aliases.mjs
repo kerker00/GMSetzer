@@ -20,9 +20,12 @@ if (!referenceRoot) {
   throw new Error("Usage: node Scripts/compare_markdownlint_aliases.mjs REFERENCE_ROOT [--check]");
 }
 const revision = "92992da11c2da77f8c4261378563098f3dc77f80";
-const rules = ["MD001", "MD009", "MD010", "MD012", "MD024", "MD042", "MD045", "MD047",
+// Accepted aliases; whole configurations are compared for these only.
+const accepted = ["MD001", "MD009", "MD010", "MD012", "MD024", "MD042", "MD045", "MD047",
   "MD051", "MD052", "MD053", "MD056", "MD059"];
-const fixtureFiles = ["recommended-cases", "whitespace-cases", "alias-cases"];
+// Rules whose single cases are compared; MD013 is compared but not accepted.
+const rules = [...accepted, "MD013"];
+const fixtureFiles = ["recommended-cases", "whitespace-cases", "alias-cases", "length-cases"];
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const fixtureDirectory = resolve(root, "Tests/SetzerParserTests/LintFixtures");
 const findingsPath = resolve(fixtureDirectory, "markdownlint-reference.json");
@@ -109,7 +112,7 @@ const merged = chain => chain.map(text => JSON.parse(text)).reduce((result, file
 const configurations = JSON.parse(configurationBytes).map(item => ({
   name: item.name, ...(item.chain ? { chain: item.chain } : { config: item.config }), source: item.source,
   findings: lint({ strings: { fixture: item.source }, config: item.chain ? merged(item.chain) : JSON.parse(item.config) }).fixture
-    .filter(finding => rules.includes(finding.ruleNames[0]))
+    .filter(finding => accepted.includes(finding.ruleNames[0]))
     .map(finding => [finding.ruleNames[0], finding.severity, finding.lineNumber,
       ...(finding.errorRange ?? [])]),
 }));

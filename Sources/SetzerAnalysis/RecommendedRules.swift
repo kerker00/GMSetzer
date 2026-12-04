@@ -168,6 +168,7 @@ struct RecommendedRule: LintRule {
         default:
             try whitespace(facts, setting, &sink)
             try hygiene(facts, setting, &sink)
+            try length(facts, setting, &sink)
         }
     }
 }

@@ -8,6 +8,7 @@
     "recommended-cases": "523c80bd8c4efe531c1af5f162517f8db63b861af33c923a8e48358d3930dca7",
     "whitespace-cases": "9ccb441300a7be374aacaf383c22e42e6d4ec3c1018258f16c2458d1d5ae93c2",
     "alias-cases": "60a42800905ccf02043546b64cb527c8757956c128e5f294f6a406d44977cf21",
+    "length-cases": "45bd9c4655b7f9c8a6422a7e2bb90afca8e9611dced78a49aa36ce902eddaf3d",
     "markdownlint-config-cases": "a51d54c732a0bdb4387ecf57effa782e500d96c7ec5ebdc1a3beb672871a7330"
   },
   "options": {
@@ -111,6 +112,43 @@
           "more"
         ],
         "items": "string"
+      }
+    },
+    "MD013": {
+      "line_length": {
+        "type": "integer",
+        "default": 80,
+        "minimum": 1
+      },
+      "heading_line_length": {
+        "type": "integer",
+        "default": 80,
+        "minimum": 1
+      },
+      "code_block_line_length": {
+        "type": "integer",
+        "default": 80,
+        "minimum": 1
+      },
+      "code_blocks": {
+        "type": "boolean",
+        "default": true
+      },
+      "tables": {
+        "type": "boolean",
+        "default": true
+      },
+      "headings": {
+        "type": "boolean",
+        "default": true
+      },
+      "strict": {
+        "type": "boolean",
+        "default": false
+      },
+      "stern": {
+        "type": "boolean",
+        "default": false
       }
     }
   },
@@ -2729,6 +2767,829 @@
           5
         ]
       ]
+    },
+    {
+      "file": "length-cases",
+      "name": "default limit passes a short line",
+      "reference": "MD013",
+      "source": "Harbor sound.\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "length-cases",
+      "name": "default limit of eighty characters",
+      "reference": "MD013",
+      "source": "word word word word word word word word word word word word word word word word word\n",
+      "options": {},
+      "findings": [
+        [
+          1,
+          81,
+          4
+        ]
+      ]
+    },
+    {
+      "file": "length-cases",
+      "name": "exactly at the limit",
+      "reference": "MD013",
+      "source": "Harbor sou\n",
+      "options": {
+        "line_length": 10
+      },
+      "findings": []
+    },
+    {
+      "file": "length-cases",
+      "name": "space after the limit is reported",
+      "reference": "MD013",
+      "source": "Harbor sound bay\n",
+      "options": {
+        "line_length": 10
+      },
+      "findings": [
+        [
+          1,
+          11,
+          6
+        ]
+      ]
+    },
+    {
+      "file": "length-cases",
+      "name": "space only before the limit passes",
+      "reference": "MD013",
+      "source": "Harb or soundings\n",
+      "options": {
+        "line_length": 10
+      },
+      "findings": []
+    },
+    {
+      "file": "length-cases",
+      "name": "space at the limit-th character is reported",
+      "reference": "MD013",
+      "source": "Harborsou nd\n",
+      "options": {
+        "line_length": 10
+      },
+      "findings": [
+        [
+          1,
+          11,
+          2
+        ]
+      ]
+    },
+    {
+      "file": "length-cases",
+      "name": "space just before the limit-th character passes",
+      "reference": "MD013",
+      "source": "Harborso und\n",
+      "options": {
+        "line_length": 10
+      },
+      "findings": []
+    },
+    {
+      "file": "length-cases",
+      "name": "tab after the limit counts as whitespace",
+      "reference": "MD013",
+      "source": "Harborsound\tbay\n",
+      "options": {
+        "line_length": 10
+      },
+      "findings": [
+        [
+          1,
+          11,
+          5
+        ]
+      ]
+    },
+    {
+      "file": "length-cases",
+      "name": "trailing spaces beyond the limit are reported",
+      "reference": "MD013",
+      "source": "Harborsoun   \n",
+      "options": {
+        "line_length": 10
+      },
+      "findings": [
+        [
+          1,
+          11,
+          3
+        ]
+      ]
+    },
+    {
+      "file": "length-cases",
+      "name": "a long word passes by default",
+      "reference": "MD013",
+      "source": "Harborsoundingbay\n",
+      "options": {
+        "line_length": 10
+      },
+      "findings": []
+    },
+    {
+      "file": "length-cases",
+      "name": "strict reports a long word",
+      "reference": "MD013",
+      "source": "Harborsoundingbay\n",
+      "options": {
+        "line_length": 10,
+        "strict": true
+      },
+      "findings": [
+        [
+          1,
+          11,
+          7
+        ]
+      ]
+    },
+    {
+      "file": "length-cases",
+      "name": "stern reports a space anywhere",
+      "reference": "MD013",
+      "source": "Ha rborsoundingbay\n",
+      "options": {
+        "line_length": 10,
+        "stern": true
+      },
+      "findings": [
+        [
+          1,
+          11,
+          8
+        ]
+      ]
+    },
+    {
+      "file": "length-cases",
+      "name": "stern passes a long word",
+      "reference": "MD013",
+      "source": "Harborsoundingbay\n",
+      "options": {
+        "line_length": 10,
+        "stern": true
+      },
+      "findings": []
+    },
+    {
+      "file": "length-cases",
+      "name": "several lines and line endings",
+      "reference": "MD013",
+      "source": "short\r\nHarbor sound bay\rok\nHarbor sound bay",
+      "options": {
+        "line_length": 10
+      },
+      "findings": [
+        [
+          2,
+          11,
+          6
+        ],
+        [
+          4,
+          11,
+          6
+        ]
+      ]
+    },
+    {
+      "file": "length-cases",
+      "name": "heading limit follows the line limit",
+      "reference": "MD013",
+      "source": "# Harbor sound bay\n",
+      "options": {
+        "line_length": 20
+      },
+      "findings": []
+    },
+    {
+      "file": "length-cases",
+      "name": "explicit heading limit above the line limit",
+      "reference": "MD013",
+      "source": "# Harbor sound bay\n",
+      "options": {
+        "line_length": 10,
+        "heading_line_length": 80
+      },
+      "findings": []
+    },
+    {
+      "file": "length-cases",
+      "name": "code limit follows the line limit",
+      "reference": "MD013",
+      "source": "```\nlet harbor = 1\n```\n",
+      "options": {
+        "line_length": 20
+      },
+      "findings": []
+    },
+    {
+      "file": "length-cases",
+      "name": "heading uses the heading limit",
+      "reference": "MD013",
+      "source": "# Harbor sound bay\n",
+      "options": {
+        "line_length": 10,
+        "heading_line_length": 20
+      },
+      "findings": []
+    },
+    {
+      "file": "length-cases",
+      "name": "heading over the heading limit",
+      "reference": "MD013",
+      "source": "# Harbor sound bay\n",
+      "options": {
+        "line_length": 10
+      },
+      "findings": [
+        [
+          1,
+          11,
+          8
+        ]
+      ]
+    },
+    {
+      "file": "length-cases",
+      "name": "headings can be excluded",
+      "reference": "MD013",
+      "source": "# Harbor sound bay\n\nHarbor sound bay\n",
+      "options": {
+        "line_length": 10,
+        "headings": false
+      },
+      "findings": [
+        [
+          3,
+          11,
+          6
+        ]
+      ]
+    },
+    {
+      "file": "length-cases",
+      "name": "setext underline belongs to the heading",
+      "reference": "MD013",
+      "source": "Harbor\n=========== =\n",
+      "options": {
+        "line_length": 10
+      },
+      "findings": [
+        [
+          2,
+          11,
+          3
+        ]
+      ]
+    },
+    {
+      "file": "length-cases",
+      "name": "code block uses the code limit",
+      "reference": "MD013",
+      "source": "```\nlet harbor = 1\n```\n",
+      "options": {
+        "line_length": 10,
+        "code_block_line_length": 20
+      },
+      "findings": []
+    },
+    {
+      "file": "length-cases",
+      "name": "code block over the code limit",
+      "reference": "MD013",
+      "source": "```\nlet harbor = 1\n```\n",
+      "options": {
+        "line_length": 10
+      },
+      "findings": [
+        [
+          2,
+          11,
+          4
+        ]
+      ]
+    },
+    {
+      "file": "length-cases",
+      "name": "fence line is part of the code block",
+      "reference": "MD013",
+      "source": "```swift title=harbor bay\nx\n```\n",
+      "options": {
+        "line_length": 10
+      },
+      "findings": [
+        [
+          1,
+          11,
+          15
+        ]
+      ]
+    },
+    {
+      "file": "length-cases",
+      "name": "indented code block",
+      "reference": "MD013",
+      "source": "    let harbor = 1\n",
+      "options": {
+        "line_length": 10
+      },
+      "findings": [
+        [
+          1,
+          11,
+          8
+        ]
+      ]
+    },
+    {
+      "file": "length-cases",
+      "name": "code blocks can be excluded",
+      "reference": "MD013",
+      "source": "```\nlet harbor = 1\n```\n",
+      "options": {
+        "line_length": 10,
+        "code_blocks": false
+      },
+      "findings": []
+    },
+    {
+      "file": "length-cases",
+      "name": "table rows",
+      "reference": "MD013",
+      "source": "| Harbor | Sound bay |\n| - | - |\n",
+      "options": {
+        "line_length": 10
+      },
+      "findings": [
+        [
+          1,
+          11,
+          12
+        ]
+      ]
+    },
+    {
+      "file": "length-cases",
+      "name": "tables can be excluded",
+      "reference": "MD013",
+      "source": "| Harbor | Sound bay |\n| - | - |\n",
+      "options": {
+        "line_length": 10,
+        "tables": false
+      },
+      "findings": []
+    },
+    {
+      "file": "length-cases",
+      "name": "table without outer pipes",
+      "reference": "MD013",
+      "source": "a | b\n- | -\nHarbor | Sound bay\n",
+      "options": {
+        "line_length": 10
+      },
+      "findings": [
+        [
+          3,
+          11,
+          8
+        ]
+      ]
+    },
+    {
+      "file": "length-cases",
+      "name": "block quote prefix counts",
+      "reference": "MD013",
+      "source": "> Harbor sound bay\n",
+      "options": {
+        "line_length": 10
+      },
+      "findings": [
+        [
+          1,
+          11,
+          8
+        ]
+      ]
+    },
+    {
+      "file": "length-cases",
+      "name": "html block lines are measured",
+      "reference": "MD013",
+      "source": "<div>\nHarbor sound bay\n</div>\n",
+      "options": {
+        "line_length": 10
+      },
+      "findings": [
+        [
+          2,
+          11,
+          6
+        ]
+      ]
+    },
+    {
+      "file": "length-cases",
+      "name": "html comment is measured",
+      "reference": "MD013",
+      "source": "<!-- Harbor sound -->\n",
+      "options": {
+        "line_length": 10
+      },
+      "findings": [
+        [
+          1,
+          11,
+          11
+        ]
+      ]
+    },
+    {
+      "file": "length-cases",
+      "name": "reference definition is exempt",
+      "reference": "MD013",
+      "source": "[x]: https://example.com/harbor \"Sound bay\"\n\n[x]\n",
+      "options": {
+        "line_length": 10
+      },
+      "findings": []
+    },
+    {
+      "file": "length-cases",
+      "name": "multi-line reference definition is exempt",
+      "reference": "MD013",
+      "source": "[x]:\n  https://example.com/harbor\n  \"Harbor sound bay\"\n\n[x]\n",
+      "options": {
+        "line_length": 10
+      },
+      "findings": []
+    },
+    {
+      "file": "length-cases",
+      "name": "reference definition is exempt in strict mode",
+      "reference": "MD013",
+      "source": "[x]: https://example.com/harborsound\n\n[x]\n",
+      "options": {
+        "line_length": 10,
+        "strict": true
+      },
+      "findings": []
+    },
+    {
+      "file": "length-cases",
+      "name": "front matter is exempt",
+      "reference": "MD013",
+      "source": "---\ntitle: Harbor sound bay\n---\n",
+      "options": {
+        "line_length": 10
+      },
+      "findings": []
+    },
+    {
+      "file": "length-cases",
+      "name": "link-only line is exempt",
+      "reference": "MD013",
+      "source": "[Harbor sound bay](https://example.com)\n",
+      "options": {
+        "line_length": 10
+      },
+      "findings": []
+    },
+    {
+      "file": "length-cases",
+      "name": "link-only line inside a paragraph",
+      "reference": "MD013",
+      "source": "Harbor\n[Harbor sound bay](https://example.com)\n",
+      "options": {
+        "line_length": 10
+      },
+      "findings": []
+    },
+    {
+      "file": "length-cases",
+      "name": "image-only line is exempt",
+      "reference": "MD013",
+      "source": "![Harbor sound bay](https://example.com/a.png)\n",
+      "options": {
+        "line_length": 10
+      },
+      "findings": []
+    },
+    {
+      "file": "length-cases",
+      "name": "emphasized link-only line",
+      "reference": "MD013",
+      "source": "**[Harbor](https://example.com/harbor \"Sound bay\")**\n",
+      "options": {
+        "line_length": 10
+      },
+      "findings": []
+    },
+    {
+      "file": "length-cases",
+      "name": "several links on one line",
+      "reference": "MD013",
+      "source": "[Harbor sound](https://e.com)[bay](https://e.com)\n",
+      "options": {
+        "line_length": 10
+      },
+      "findings": []
+    },
+    {
+      "file": "length-cases",
+      "name": "link-only list item",
+      "reference": "MD013",
+      "source": "- [Harbor sound bay](https://example.com)\n",
+      "options": {
+        "line_length": 10
+      },
+      "findings": []
+    },
+    {
+      "file": "length-cases",
+      "name": "link-only quote line",
+      "reference": "MD013",
+      "source": "> [Harbor sound bay](https://example.com)\n",
+      "options": {
+        "line_length": 10
+      },
+      "findings": []
+    },
+    {
+      "file": "length-cases",
+      "name": "link-only heading",
+      "reference": "MD013",
+      "source": "# [Harbor sound bay](https://example.com)\n",
+      "options": {
+        "line_length": 10
+      },
+      "findings": []
+    },
+    {
+      "file": "length-cases",
+      "name": "link-only table cell",
+      "reference": "MD013",
+      "source": "| [Harbor sound bay](https://example.com) |\n| - |\n",
+      "options": {
+        "line_length": 10
+      },
+      "findings": []
+    },
+    {
+      "file": "length-cases",
+      "name": "nested image link",
+      "reference": "MD013",
+      "source": "[![Harbor sound](https://e.com/i)](https://e.com) \n",
+      "options": {
+        "line_length": 10
+      },
+      "findings": []
+    },
+    {
+      "file": "length-cases",
+      "name": "text after a link is reported",
+      "reference": "MD013",
+      "source": "[Harbor sound bay](https://e.com) x y\n",
+      "options": {
+        "line_length": 10
+      },
+      "findings": [
+        [
+          1,
+          11,
+          27
+        ]
+      ]
+    },
+    {
+      "file": "length-cases",
+      "name": "link-only line is reported in strict mode",
+      "reference": "MD013",
+      "source": "[Harbor sound bay](https://example.com)\n",
+      "options": {
+        "line_length": 10,
+        "strict": true
+      },
+      "findings": [
+        [
+          1,
+          11,
+          29
+        ]
+      ]
+    },
+    {
+      "file": "length-cases",
+      "name": "link-only line passes in stern mode",
+      "reference": "MD013",
+      "source": "[Harbor sound bay](https://example.com)\n",
+      "options": {
+        "line_length": 10,
+        "stern": true
+      },
+      "findings": []
+    },
+    {
+      "file": "length-cases",
+      "name": "autolinks with text between are reported",
+      "reference": "MD013",
+      "source": "<https://e.com/a> <https://e.com/b>\n",
+      "options": {
+        "line_length": 10
+      },
+      "findings": [
+        [
+          1,
+          11,
+          25
+        ]
+      ]
+    },
+    {
+      "file": "length-cases",
+      "name": "code span line is reported",
+      "reference": "MD013",
+      "source": "`Harbor sound bay`\n",
+      "options": {
+        "line_length": 10
+      },
+      "findings": [
+        [
+          1,
+          11,
+          8
+        ]
+      ]
+    },
+    {
+      "file": "length-cases",
+      "name": "hard break line",
+      "reference": "MD013",
+      "source": "Harborsoun  \nx\n",
+      "options": {
+        "line_length": 10
+      },
+      "findings": [
+        [
+          1,
+          11,
+          2
+        ]
+      ]
+    },
+    {
+      "file": "length-cases",
+      "name": "leading byte-order mark does not count",
+      "reference": "MD013",
+      "source": "﻿Harborsoun x\n",
+      "options": {
+        "line_length": 10
+      },
+      "findings": [
+        [
+          1,
+          11,
+          2
+        ]
+      ]
+    },
+    {
+      "file": "length-cases",
+      "name": "byte-order mark with a line at the limit",
+      "reference": "MD013",
+      "source": "﻿Harborsou x\n",
+      "options": {
+        "line_length": 10
+      },
+      "findings": [
+        [
+          1,
+          11,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "length-cases",
+      "name": "precomposed accents are one character",
+      "reference": "MD013",
+      "source": "Hafenbecké é\n",
+      "options": {
+        "line_length": 10
+      },
+      "findings": [
+        [
+          1,
+          11,
+          2
+        ]
+      ]
+    },
+    {
+      "file": "length-cases",
+      "name": "precomposed accents at the limit",
+      "reference": "MD013",
+      "source": "Hafenbecké\n",
+      "options": {
+        "line_length": 10
+      },
+      "findings": []
+    },
+    {
+      "file": "length-cases",
+      "name": "decomposed accent counts once",
+      "reference": "MD013",
+      "source": "éééé x\n",
+      "options": {
+        "line_length": 10
+      },
+      "findings": []
+    },
+    {
+      "file": "length-cases",
+      "name": "emoji count once",
+      "reference": "MD013",
+      "source": "👍👍👍👍👍 x\n",
+      "options": {
+        "line_length": 10
+      },
+      "findings": [
+        [
+          1,
+          11,
+          2
+        ]
+      ]
+    },
+    {
+      "file": "length-cases",
+      "name": "joined emoji count once",
+      "reference": "MD013",
+      "source": "👩‍👩‍👧 x x x x\n",
+      "options": {
+        "line_length": 10
+      },
+      "findings": [
+        [
+          1,
+          11,
+          6
+        ]
+      ]
+    },
+    {
+      "file": "length-cases",
+      "name": "CJK characters count once",
+      "reference": "MD013",
+      "source": "漢漢漢漢漢漢漢漢漢 x\n",
+      "options": {
+        "line_length": 10
+      },
+      "findings": [
+        [
+          1,
+          11,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "length-cases",
+      "name": "emphasis around a link and text is reported",
+      "reference": "MD013",
+      "source": "*[Harbor](https://e.com) sound bay*\n",
+      "options": {
+        "line_length": 10
+      },
+      "findings": []
+    },
+    {
+      "file": "length-cases",
+      "name": "footnote definition is measured",
+      "reference": "MD013",
+      "source": "x[^1]\n\n[^1]: Harbor sound bay\n",
+      "options": {
+        "line_length": 10
+      },
+      "findings": []
+    },
+    {
+      "file": "length-cases",
+      "name": "a no-break space is not a break",
+      "reference": "MD013",
+      "source": "Harborsoundx bay\n",
+      "options": {
+        "line_length": 10
+      },
+      "findings": []
     }
   ],
   "configurations": [
