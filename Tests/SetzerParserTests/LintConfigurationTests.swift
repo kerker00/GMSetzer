@@ -99,7 +99,8 @@ struct LintConfigurationTests {
         #expect(summary(consistent.configuration).count == 5)
         let markdownlint = LintConfigurationCompiler.compile([LintConfigurationLayer(origin: "m", preset: .markdownlint)],
                                                              catalog: catalog)
-        #expect(markdownlint.configuration.effectiveRules(for: nil).map(\.id) == [id("heading-increment"), id("trailing-spaces")])
+        // The unverified MD009 mapping must not run through a foreign preset.
+        #expect(markdownlint.configuration.effectiveRules(for: nil).map(\.id) == [id("heading-increment")])
         let none = LintConfigurationCompiler.compile([
             LintConfigurationLayer(origin: "a", preset: .consistent), LintConfigurationLayer(origin: "b", preset: LintPreset.none),
         ], catalog: catalog)

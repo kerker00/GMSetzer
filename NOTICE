@@ -44,7 +44,7 @@ Apache-2.0 licensed sources are used.
 M2 inline reference material
 ----------------------------
 
-The entity table in Sources/SetzerParser/InlineTables.swift is regenerated
+The entity table in Sources/SetzerSyntax/InlineTables.swift is regenerated
 from swift-cmark src/entities.inc at revision
 08ddb528923cc1a6527e02b7a1aee9e516ca749a. Scripts/generate_inline_tables.py
 records pinned input hashes. The 2,125 entity names are the semicolon-terminated

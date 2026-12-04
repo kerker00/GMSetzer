@@ -33,6 +33,7 @@ Since 4 December 2026 CI runs only for release tags and on manual dispatch
 | WP06 measurement harness | #40 / `6f6efc0` | `LintBenchmarks` target in `Tools/` (see [Performance measurements](#performance-measurements)); first measured run deferred to WP10 by owner decision. Also made WP01 upstream evidence reproducible and recorded the full validation above | Full validation at `eaa5e0f` (below); benchmark list only, no measured run |
 | WP07 configuration | #41 / `464cb3b` | Layers, compiler, presets, path overrides, directive policy, canonical identity and the JSON/JSONC reader; issues stay separate from findings (details below the table) | Full: `swift test` and `swift test -c release` (298 tests: 285 in 33 suites plus 13 corpus tests); Python suite with `-I` and `-O -I` (76 tests); DocC build; API check (926 declarations, additive) on macOS. Linux x86_64 (PowerG5, Swift 6.4.3, clean `git archive` of `cf30873`): `swift test` and `swift test -c release` pass 298 tests, Python suite 76 tests |
 | WP08 inline directives | #42 / `102018d` | Native HTML-comment directives, separate directive issues, bounded/cancellable processing and the opt-in `unused-suppression` rule | Full Debug and Release Swift runs on macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3: 318 tests per run (305 in 34 suites plus 13 corpus tests); six DocC archives; API check (944 declarations, additive); ledger check |
+| WP10 recommended slice | Branch `feature/lint-recommended`, not merged | Twelve native preset rules, shared source/reference/HTML facts, English/German messages and advisory fixes; foreign aliases remain unverified | Full Debug/Release on macOS and Linux: 334 tests per run; Python 76 on both; six DocC archives; API 958 declarations; ledger passes. First measured baseline and profiled optimization below; 5 MB full-document timing gate remains open |
 
 WP07 notes. Layers apply from outermost to nearest; a preset first disables every
 rule and enables its members with default severity and options; assignments
@@ -43,8 +44,8 @@ Invalid parts are dropped and reported, the rest still applies, so the result
 is always usable. Preset members that need a parser extension apply only when
 the context lists it and are otherwise left out silently; enabled explicitly
 they are reported as skipped. Preset members whose rule does not exist yet are
-ignored, so `.recommended` and `.consistent` select no rule until WP10 and the
-style packets land. The reader parses JSON and JSONC itself (BOM, comments,
+ignored; WP10 now supplies the twelve `.recommended` members, while the
+additional `.consistent` style members are still pending. The reader parses JSON and JSONC itself (BOM, comments,
 trailing commas, byte ranges, depth and byte limits, duplicate keys, finite
 numbers) and maps `$schema`, `extends`, `preset`, `directives`, `rules` and
 `overrides`; a rule value is `true`, `false`, `"off"`, a severity or an object
@@ -101,6 +102,53 @@ working changes; its SHA-256 is
 warnings as errors; `check_public_api.py` reports 944 declarations without
 changing the frozen 1.0 baseline; `check_lint_ledger.py` passes. No benchmark,
 minimum-Swift-6.2 run, Apple cross-build or foreign parity run is claimed.
+
+WP10 implements the [recommended native rules](README.md#recommended-native-rules).
+Analysis still depends only on `SetzerSyntax`; the package's existing entity and
+full Unicode case-folding decoder/generated tables now live in that shared
+module, with provenance preserved. Unknown custom subtrees remain opaque;
+footnote definitions are traversed because their contents are Markdown.
+Unsupported metadata syntax is an explicit skipped rule with
+`incomplete-context`, never a clean pass. Native regex options use Swift regex
+syntax. `.markdownlint` includes only verified executable mappings and is still
+empty; selecting an unverified foreign alias is a configuration issue.
+
+The independently authored JSON corpus contains 76 cases. The retained
+[reference-line comparison](Validation/L11/recommended-reference.json) executes
+66 against markdownlint 0.42.2 at the frozen revision: 60 match and six
+reference-link/definition cases differ (native findings, no reference finding).
+This is only a comparison of finding lines, not full option/range/message/fix
+parity. All ten foreign references remain unverified for WP11. The reference
+runner consumes the reference's public API; no implementation or foreign test
+body is copied. The receipt includes input, package and dependency-lock hashes.
+
+The first executed baseline exceeded the 5/50 ms ceilings at 100 KB / 1 MB.
+A scoped 1 MB sampling profile identified temporary child/projection arrays
+and reference scanning as the main costs. The follow-up implementation uses
+a flat parent table, walks sibling links without per-node child arrays, avoids
+projection work where no bracket exists and constructs anchors only for actual
+fragment links. The original measurements remain evidence, not replaced results;
+the control run must identify its own source/binary hashes.
+
+WP10 validation, 4 December 2026, code `55f20c5`: the retained
+[receipt and raw logs](Validation/L11/recommended-validation.json) record 334
+tests per Debug/Release run (321 native functions in 35 suites plus 13 corpus
+functions in two suites) on macOS 27.0.1 arm64 / Swift 6.4.2 and Linux x86_64 /
+Swift 6.4.3. All 652 CommonMark and 672 GFM protected IDs pass. The Python suite
+passes 76 tests on both hosts. Six DocC catalogs build with warnings as errors;
+the frozen 1.0 API check passes with 958 declarations, without baseline edits;
+the lint ledger passes. Coverage includes 76 own rule cases and regressions
+for LF/CRLF/CR, BOM, Unicode scalar distinctions, malformed source bytes,
+projected quotes, long/nested references, opaque containers, raw HTML and safe
+versus review-required fixes. In particular, definition removal cannot silently
+promote an adjacent indented paragraph to code, discard a BOM or drop a nested
+image's definition, and inline HTML attribute whitespace needs review.
+
+The Linux source-only archive SHA-256 is
+`a3d26cd691b67be132db63d5ea90e9338cd5392353c51fc0d36c680070176886`.
+Not established: minimum Swift 6.2, Apple cross-builds/minimum-OS/UI behaviour,
+fresh parser timings after relocating shared decoding, or foreign rule parity.
+This is a tested local WP10 implementation, not a merged packet or 1.1 release.
 
 For WP03–WP05 the complete `swift test`, `swift test -c release` and the full
 Python suite did not run before merge. They were run afterwards on 4 December
@@ -1202,17 +1250,54 @@ on the existing declared Mac benchmark host are **5 / 50 / 250 ms additional
 analysis** at nominal 100 KB / 1 MB / 5 MB, excluding parse and loading. Freeze
 inputs/runtime identity and establish the first measured baseline in A/J; these
 are proposed acceptance limits, not existing results or portable promises.
-The WP06 harness is the `LintBenchmarks` target in `Tools/`. It parses the
-frozen `mixed-v1` corpus at nominal 100 KB / 1 MB / 5 MB once outside the
-clock and measures `LintAnalyzer` with `.off`, plus the three 1.0 rules through
-`NativeAnalyzer` as the legacy reference. The `.recommended` and `.markdownlint`
-presets join it once the configuration compiler (WP07) and the first rules
-(WP10) exist. List it with
+The WP06/WP10 harness is `LintBenchmarks` in `Tools/`. It parses frozen
+`mixed-v1` at nominal 100 KB / 1 MB / 5 MB once outside the clock and measures
+`.off`, the three 1.0 rules through `NativeAnalyzer`, and `.recommended`.
+All three use the same GFM profile, selected in WP10 before the first measured
+baseline; the original WP06 unmeasured harness used CommonMark. Actual sizes
+are 100,284 / 1,000,100 / 5,000,500 UTF-8 bytes. The corpus contains no front
+matter or footnotes, so those two conditional members do not run. The repeated
+headings/link text cause `.recommended` to reach its 10,000-finding cap at
+5 MB; this is explicitly partial and cannot satisfy the full-document gate.
+`.markdownlint` remains pending validated mappings. List with
 `swift package --package-path Tools benchmark list --target LintBenchmarks`;
 measured runs follow the [performance measurement](#performance-measurements)
 rules and need owner authorisation. Owner decision, 4 December 2026: the first
 measured baseline runs with WP10, when the `.recommended` preset exists; an
 `.off`-only run would show little.
+After building/listing, `python3 -I Tools/run_lint_benchmarks.py --tool
+Tools/.build/release/BenchmarkTool --binary Tools/.build/release/LintBenchmarks
+--output /path/to/new-results --run` executes the authorized nine cases through
+the direct driver. It records source/binary/allocator hashes, environment,
+configuration identities, actual sizes, preflight completeness and raw output.
+Warmup is one iteration, with at most 10,000 iterations / five seconds per case.
+
+WP10 measured medians on Apple M2 / 16 GB / macOS 27.0.1 / Swift 6.4.2 /
+Xcode 27.2 (4 December 2026), pure analysis over GFM parses:
+
+| Actual UTF-8 bytes | Off | Native legacy | Recommended | Recommended completeness |
+| ---: | ---: | ---: | ---: | --- |
+| 100,284 | below 1 μs display resolution | 0.332 ms | 4.608 ms | Complete, 547 findings |
+| 1,000,100 | below 1 μs display resolution | 3.332 ms | 44.335 ms | Complete, 5,473 findings |
+| 5,000,500 | below 1 μs display resolution | 17.809 ms | 115.147 ms | Partial, 10,000-finding cap |
+
+The [optimized receipt](BenchmarkData/lint-recommended-2026-12-04/optimized/receipt.json)
+identifies committed source `55f20c5`, a clean tree, binaries/allocator/lockfile,
+configuration, actual sizes, sample counts and unchanged hashes. The 100 KB /
+1 MB medians fall under 5/50 ms; the partial 5 MB result cannot close the 250 ms
+full-document gate. Off mode has real samples and zero allocation requests;
+its displayed zero median is a resolution limit, not a claim of zero time.
+No own build/test workload ran during timing; the desktop host was not dedicated
+and active desktop/system background processes were observed. These results are
+scoped evidence, not portable latency promises.
+
+The [initial measured series](BenchmarkData/lint-recommended-2026-12-04/initial/receipt.json)
+at `9f8b461` records 7.541 / 75.497 / 172.098 ms for recommended analysis
+(last case partial), exceeding the first two ceilings. Both earlier driver
+attempts are retained: a tagged-name filter produced no samples, and the next
+attempt rejected a real off-mode median rounded to zero. Neither is counted as
+a successful series. The [sampling profile](BenchmarkData/lint-recommended-2026-12-04/profile/gmsetzer-wp10-profile.sample)
+is diagnostic evidence only; its instrumented run is not an acceptance timing.
 Measure full compatibility/all-rule workloads separately within the existing
 all-services **10 / 200 / 1000 ms** goal. A conflict with an established parser/
 service budget requires review; never silently enlarge a gate. Workspace

@@ -1,0 +1,17 @@
+
+## Baseline 'Current_run'
+
+```
+Host 'BlackBook.local' with 8 'arm64' processors with 16 GB memory, running:
+Darwin Kernel Version 27.0.0: Tue Aug 11 21:02:16 PDT 2026; root:xnu-13432.1.9~1/RELEASE_ARM64_T8112
+```
+## LintBenchmarks
+
+### GMSetzer Lint recommended 5 MB (bytes: 5000500, completeness: finding-limit-reached, corpus: mixed-v1, findings: 10000, lint-configuration: lint-v1|gmsetzer.lint.descriptive-link-text:warning:{"prohibited_texts":["click here","here","link","more"]},gmsetzer.lint.duplicate-heading:warning:{"siblings_only":false},gmsetzer.lint.empty-link:warning:{},gmsetzer.lint.footnote-undefined:warning:{}:if-extensions,gmsetzer.lint.frontmatter-duplicate-key:warning:{}:if-extensions,gmsetzer.lint.heading-increment:warning:{"front_matter_title":"^\\s*title\\s*[:=]"},gmsetzer.lint.image-alt-text:warning:{},gmsetzer.lint.link-fragments:warning:{"ignore_case":false,"ignored_pattern":""},gmsetzer.lint.table-column-count:warning:{},gmsetzer.lint.trailing-spaces:warning:{"br_spaces":2,"code_blocks":false,"list_item_empty_lines":false,"strict":false},gmsetzer.lint.undefined-reference:warning:{"ignored_labels":["x"],"shortcut_syntax":false},gmsetzer.lint.unused-definition:warning:{"ignored_definitions":["//"]}, profile: gfm)
+
+| Metric                      |        p0 |       p25 |       p50 |       p75 |       p90 |       p99 |      p100 |   Samples |
+|:----------------------------|----------:|----------:|----------:|----------:|----------:|----------:|----------:|----------:|
+| Malloc (bytes total) (M) *  |        85 |        85 |        85 |        85 |        85 |        85 |        85 |        43 |
+| Malloc (total) (K) *        |       176 |       176 |       176 |       176 |       176 |       176 |       176 |        43 |
+| Time (wall clock) (μs) *    |    112718 |    114491 |    115147 |    115802 |    119734 |    154685 |    154685 |        43 |
+

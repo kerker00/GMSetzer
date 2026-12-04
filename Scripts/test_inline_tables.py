@@ -12,7 +12,7 @@ class InlineTableTests(unittest.TestCase):
         spec = importlib.util.spec_from_file_location('generate_inline_tables', path)
         generator = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(generator)
-        self.assertEqual(generator.generate(), (ROOT / 'Sources/SetzerParser/InlineTables.swift').read_text())
+        self.assertEqual(generator.generate(), (ROOT / 'Sources/SetzerSyntax/InlineTables.swift').read_text())
 
     def test_reference_data_stays_pinned(self):
         expected = {

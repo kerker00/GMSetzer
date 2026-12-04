@@ -84,7 +84,9 @@ public enum LintConfigurationCompiler {
         case .recommended: ids = recommendedMembers
         case .consistent: ids = recommendedMembers + consistentAdditions
         case .markdownlint:
-            ids = catalog.descriptors.filter { $0.references.contains { $0.catalogue == "markdownlint" } }.map(\.id)
+            ids = catalog.descriptors.filter {
+                $0.references.contains { $0.catalogue == "markdownlint" && $0.equivalence.isExecutableAlias }
+            }.map(\.id)
         default: return nil
         }
         return ids.compactMap(catalog.descriptor(for:)).sorted { $0.id < $1.id }

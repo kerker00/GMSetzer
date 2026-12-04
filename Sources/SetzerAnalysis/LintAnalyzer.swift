@@ -59,6 +59,8 @@ public struct LintSkipReason: RawRepresentable, Hashable, Sendable {
     public static let workspaceScope = LintSkipReason(rawValue: "workspace-scope")
     /// The configuration names a rule the catalogue does not contain.
     public static let unknownRule = LintSkipReason(rawValue: "unknown-rule")
+    /// The rule encountered a declared, unsupported source grammar.
+    public static let unsupportedSyntax = LintSkipReason(rawValue: "unsupported-syntax")
 }
 
 public struct LintSkippedRule: Hashable, Sendable {
@@ -166,6 +168,9 @@ public enum LintAnalyzer {
                 } catch LintStop.findingLimit {
                     completeness = .findingLimitReached
                     break
+                } catch let problem as LintUnsupportedSyntax {
+                    skipped.append(LintSkippedRule(rule: setting.id, reason: .unsupportedSyntax, detail: problem.detail))
+                    completeness = .incompleteContext
                 }
             }
         }
@@ -250,7 +255,6 @@ struct LintSink {
     let isCancelled: @Sendable () -> Bool
     private(set) var findings: [LintFinding] = []
     var directives: LintDirectives?
-
     init(source: [UInt8], limit: Int, isCancelled: @escaping @Sendable () -> Bool) {
         self.source = source
         self.limit = limit
@@ -274,6 +278,14 @@ final class LintWalk {
     let context: LintContext
     let enabled: Set<LintRuleID>
     var directives: LintDirectives?
+    private var recommendedStorage: RecommendedFacts?
+
+    var recommended: RecommendedFacts {
+        if let recommendedStorage { return recommendedStorage }
+        let value = RecommendedFacts(document: document, context: context)
+        recommendedStorage = value
+        return value
+    }
 
     init(document: Document, context: LintContext, enabled: Set<LintRuleID>) {
         self.document = document

@@ -1,0 +1,74 @@
+[
+  {
+    "bytes" : "100284",
+    "completeness" : "complete",
+    "configuration" : "lint-v1|",
+    "findings" : "0",
+    "mode" : "off",
+    "size" : "100 KB"
+  },
+  {
+    "bytes" : "100284",
+    "completeness" : "complete",
+    "configuration" : "native-v1|gmsetzer.duplicate-heading,gmsetzer.heading-level,gmsetzer.trailing-whitespace|",
+    "findings" : "364",
+    "mode" : "native-legacy",
+    "size" : "100 KB"
+  },
+  {
+    "bytes" : "100284",
+    "completeness" : "complete",
+    "configuration" : "lint-v1|gmsetzer.lint.descriptive-link-text:warning:{\"prohibited_texts\":[\"click here\",\"here\",\"link\",\"more\"]},gmsetzer.lint.duplicate-heading:warning:{\"siblings_only\":false},gmsetzer.lint.empty-link:warning:{},gmsetzer.lint.footnote-undefined:warning:{}:if-extensions,gmsetzer.lint.frontmatter-duplicate-key:warning:{}:if-extensions,gmsetzer.lint.heading-increment:warning:{\"front_matter_title\":\"^\\\\s*title\\\\s*[:=]\"},gmsetzer.lint.image-alt-text:warning:{},gmsetzer.lint.link-fragments:warning:{\"ignore_case\":false,\"ignored_pattern\":\"\"},gmsetzer.lint.table-column-count:warning:{},gmsetzer.lint.trailing-spaces:warning:{\"br_spaces\":2,\"code_blocks\":false,\"list_item_empty_lines\":false,\"strict\":false},gmsetzer.lint.undefined-reference:warning:{\"ignored_labels\":[\"x\"],\"shortcut_syntax\":false},gmsetzer.lint.unused-definition:warning:{\"ignored_definitions\":[\"\/\/\"]}",
+    "findings" : "547",
+    "mode" : "recommended",
+    "size" : "100 KB"
+  },
+  {
+    "bytes" : "1000100",
+    "completeness" : "complete",
+    "configuration" : "lint-v1|",
+    "findings" : "0",
+    "mode" : "off",
+    "size" : "1 MB"
+  },
+  {
+    "bytes" : "1000100",
+    "completeness" : "complete",
+    "configuration" : "native-v1|gmsetzer.duplicate-heading,gmsetzer.heading-level,gmsetzer.trailing-whitespace|",
+    "findings" : "3648",
+    "mode" : "native-legacy",
+    "size" : "1 MB"
+  },
+  {
+    "bytes" : "1000100",
+    "completeness" : "complete",
+    "configuration" : "lint-v1|gmsetzer.lint.descriptive-link-text:warning:{\"prohibited_texts\":[\"click here\",\"here\",\"link\",\"more\"]},gmsetzer.lint.duplicate-heading:warning:{\"siblings_only\":false},gmsetzer.lint.empty-link:warning:{},gmsetzer.lint.footnote-undefined:warning:{}:if-extensions,gmsetzer.lint.frontmatter-duplicate-key:warning:{}:if-extensions,gmsetzer.lint.heading-increment:warning:{\"front_matter_title\":\"^\\\\s*title\\\\s*[:=]\"},gmsetzer.lint.image-alt-text:warning:{},gmsetzer.lint.link-fragments:warning:{\"ignore_case\":false,\"ignored_pattern\":\"\"},gmsetzer.lint.table-column-count:warning:{},gmsetzer.lint.trailing-spaces:warning:{\"br_spaces\":2,\"code_blocks\":false,\"list_item_empty_lines\":false,\"strict\":false},gmsetzer.lint.undefined-reference:warning:{\"ignored_labels\":[\"x\"],\"shortcut_syntax\":false},gmsetzer.lint.unused-definition:warning:{\"ignored_definitions\":[\"\/\/\"]}",
+    "findings" : "5473",
+    "mode" : "recommended",
+    "size" : "1 MB"
+  },
+  {
+    "bytes" : "5000500",
+    "completeness" : "complete",
+    "configuration" : "lint-v1|",
+    "findings" : "0",
+    "mode" : "off",
+    "size" : "5 MB"
+  },
+  {
+    "bytes" : "5000500",
+    "completeness" : "complete",
+    "configuration" : "native-v1|gmsetzer.duplicate-heading,gmsetzer.heading-level,gmsetzer.trailing-whitespace|",
+    "findings" : "18248",
+    "mode" : "native-legacy",
+    "size" : "5 MB"
+  },
+  {
+    "bytes" : "5000500",
+    "completeness" : "finding-limit-reached",
+    "configuration" : "lint-v1|gmsetzer.lint.descriptive-link-text:warning:{\"prohibited_texts\":[\"click here\",\"here\",\"link\",\"more\"]},gmsetzer.lint.duplicate-heading:warning:{\"siblings_only\":false},gmsetzer.lint.empty-link:warning:{},gmsetzer.lint.footnote-undefined:warning:{}:if-extensions,gmsetzer.lint.frontmatter-duplicate-key:warning:{}:if-extensions,gmsetzer.lint.heading-increment:warning:{\"front_matter_title\":\"^\\\\s*title\\\\s*[:=]\"},gmsetzer.lint.image-alt-text:warning:{},gmsetzer.lint.link-fragments:warning:{\"ignore_case\":false,\"ignored_pattern\":\"\"},gmsetzer.lint.table-column-count:warning:{},gmsetzer.lint.trailing-spaces:warning:{\"br_spaces\":2,\"code_blocks\":false,\"list_item_empty_lines\":false,\"strict\":false},gmsetzer.lint.undefined-reference:warning:{\"ignored_labels\":[\"x\"],\"shortcut_syntax\":false},gmsetzer.lint.unused-definition:warning:{\"ignored_definitions\":[\"\/\/\"]}",
+    "findings" : "10000",
+    "mode" : "recommended",
+    "size" : "5 MB"
+  }
+]

@@ -1,0 +1,683 @@
+[
+  {
+    "name": "first heading is free",
+    "rule": "heading-increment",
+    "source": "#### Harbor\n",
+    "lines": [],
+    "reference": "MD001"
+  },
+  {
+    "name": "a skipped heading level",
+    "rule": "heading-increment",
+    "source": "## Harbor\n\n##### Sound\n",
+    "lines": [
+      3
+    ],
+    "reference": "MD001"
+  },
+  {
+    "name": "decreases are permitted",
+    "rule": "heading-increment",
+    "source": "##### Harbor\n\n# Sound\n",
+    "lines": [],
+    "reference": "MD001"
+  },
+  {
+    "name": "metadata title counts as h1",
+    "rule": "heading-increment",
+    "source": "---\ntitle: Harbor\n---\n\n### Sound\n",
+    "lines": [
+      5
+    ],
+    "reference": "MD001",
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "metadata title can be disabled",
+    "rule": "heading-increment",
+    "source": "---\ntitle: Harbor\n---\n\n### Sound\n",
+    "lines": [],
+    "reference": "MD001",
+    "options": {
+      "front_matter_title": ""
+    },
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "custom title pattern",
+    "rule": "heading-increment",
+    "source": "---\ncaption: Harbor\n---\n\n### Sound\n",
+    "lines": [
+      5
+    ],
+    "reference": "MD001",
+    "options": {
+      "front_matter_title": "^caption:"
+    },
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "exact heading duplicate",
+    "rule": "duplicate-heading",
+    "source": "# Harbor\n\n## Harbor\n",
+    "lines": [
+      3
+    ],
+    "reference": "MD024"
+  },
+  {
+    "name": "case is distinct",
+    "rule": "duplicate-heading",
+    "source": "# Harbor\n\n## harbor\n",
+    "lines": [],
+    "reference": "MD024"
+  },
+  {
+    "name": "markup spelling is distinct",
+    "rule": "duplicate-heading",
+    "source": "# Harbor *sound*\n\n## Harbor sound\n",
+    "lines": [],
+    "reference": "MD024"
+  },
+  {
+    "name": "internal whitespace is distinct",
+    "rule": "duplicate-heading",
+    "source": "# Harbor  sound\n\n## Harbor sound\n",
+    "lines": [],
+    "reference": "MD024"
+  },
+  {
+    "name": "same title different parent",
+    "rule": "duplicate-heading",
+    "source": "# Guide\n\n## North\n\n### Notes\n\n## South\n\n### Notes\n",
+    "lines": [],
+    "reference": "MD024",
+    "options": {
+      "siblings_only": true
+    }
+  },
+  {
+    "name": "same title global",
+    "rule": "duplicate-heading",
+    "source": "# Guide\n\n## North\n\n### Notes\n\n## South\n\n### Notes\n",
+    "lines": [
+      9
+    ],
+    "reference": "MD024"
+  },
+  {
+    "name": "one trailing space",
+    "rule": "trailing-spaces",
+    "source": "harbor \n",
+    "lines": [
+      1
+    ],
+    "reference": "MD009"
+  },
+  {
+    "name": "two trailing spaces default",
+    "rule": "trailing-spaces",
+    "source": "harbor  \n",
+    "lines": [],
+    "reference": "MD009"
+  },
+  {
+    "name": "three trailing spaces",
+    "rule": "trailing-spaces",
+    "source": "harbor   \n",
+    "lines": [
+      1
+    ],
+    "reference": "MD009"
+  },
+  {
+    "name": "strict unused break",
+    "rule": "trailing-spaces",
+    "source": "harbor  \n",
+    "lines": [
+      1
+    ],
+    "reference": "MD009",
+    "options": {
+      "strict": true
+    }
+  },
+  {
+    "name": "strict real break",
+    "rule": "trailing-spaces",
+    "source": "harbor  \nsound\n",
+    "lines": [],
+    "reference": "MD009",
+    "options": {
+      "strict": true
+    }
+  },
+  {
+    "name": "tab is not a break",
+    "rule": "trailing-spaces",
+    "source": "harbor\t\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD009"
+  },
+  {
+    "name": "code is excluded by default",
+    "rule": "trailing-spaces",
+    "source": "```text\nharbor \n```\n",
+    "lines": [],
+    "reference": "MD009"
+  },
+  {
+    "name": "code can be included",
+    "rule": "trailing-spaces",
+    "source": "```text\nharbor \n```\n",
+    "lines": [
+      2
+    ],
+    "reference": "MD009",
+    "options": {
+      "code_blocks": true
+    }
+  },
+  {
+    "name": "zero break spaces",
+    "rule": "trailing-spaces",
+    "source": "harbor  \nsound\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD009",
+    "options": {
+      "br_spaces": 0
+    }
+  },
+  {
+    "name": "custom break count",
+    "rule": "trailing-spaces",
+    "source": "harbor   \nsound\n",
+    "lines": [],
+    "reference": "MD009",
+    "options": {
+      "br_spaces": 3
+    }
+  },
+  {
+    "name": "list blank indentation allowed",
+    "rule": "trailing-spaces",
+    "source": "- harbor\n  \n  sound\n",
+    "lines": [],
+    "reference": "MD009",
+    "options": {
+      "strict": true,
+      "list_item_empty_lines": true
+    }
+  },
+  {
+    "name": "list blank indentation rejected",
+    "rule": "trailing-spaces",
+    "source": "- harbor\n  \n  sound\n",
+    "lines": [
+      2
+    ],
+    "reference": "MD009",
+    "options": {
+      "strict": true
+    }
+  },
+  {
+    "name": "empty destination",
+    "rule": "empty-link",
+    "source": "[harbor]()\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD042"
+  },
+  {
+    "name": "empty fragment",
+    "rule": "empty-link",
+    "source": "[harbor](#)\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD042"
+  },
+  {
+    "name": "nonempty destination",
+    "rule": "empty-link",
+    "source": "[harbor](https://example.invalid)\n",
+    "lines": [],
+    "reference": "MD042"
+  },
+  {
+    "name": "reference with empty fragment",
+    "rule": "empty-link",
+    "source": "[harbor][anchor]\n\n[anchor]: #\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD042"
+  },
+  {
+    "name": "image without alt",
+    "rule": "image-alt-text",
+    "source": "![](chart.png)\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD045"
+  },
+  {
+    "name": "image with alt",
+    "rule": "image-alt-text",
+    "source": "![Sound chart](chart.png)\n",
+    "lines": [],
+    "reference": "MD045"
+  },
+  {
+    "name": "whitespace alt is nonempty",
+    "rule": "image-alt-text",
+    "source": "![ ](chart.png)\n",
+    "lines": [],
+    "reference": "MD045"
+  },
+  {
+    "name": "HTML image without alt",
+    "rule": "image-alt-text",
+    "source": "<img src=\"chart.png\">\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD045"
+  },
+  {
+    "name": "HTML image hidden",
+    "rule": "image-alt-text",
+    "source": "<img src=\"chart.png\" aria-hidden=\"true\">\n",
+    "lines": [],
+    "reference": "MD045"
+  },
+  {
+    "name": "HTML quoted false image",
+    "rule": "image-alt-text",
+    "source": "<div title=\"<img src=x>\"></div>\n",
+    "lines": [],
+    "reference": "MD045"
+  },
+  {
+    "name": "image-like code is excluded",
+    "rule": "image-alt-text",
+    "source": "`![](chart.png)`\n",
+    "lines": [],
+    "reference": "MD045"
+  },
+  {
+    "name": "fragment target exists",
+    "rule": "link-fragments",
+    "source": "# Sound Chart\n\n[chart](#sound-chart)\n",
+    "lines": [],
+    "reference": "MD051"
+  },
+  {
+    "name": "fragment target missing",
+    "rule": "link-fragments",
+    "source": "# Sound Chart\n\n[chart](#unknown)\n",
+    "lines": [
+      3
+    ],
+    "reference": "MD051"
+  },
+  {
+    "name": "fragment wrong case",
+    "rule": "link-fragments",
+    "source": "# Harbor\n\n[chart](#Harbor)\n",
+    "lines": [
+      3
+    ],
+    "reference": "MD051"
+  },
+  {
+    "name": "fragment case can be ignored",
+    "rule": "link-fragments",
+    "source": "# Harbor\n\n[chart](#Harbor)\n",
+    "lines": [],
+    "reference": "MD051",
+    "options": {
+      "ignore_case": true
+    }
+  },
+  {
+    "name": "duplicate slug suffix",
+    "rule": "link-fragments",
+    "source": "# Harbor\n\n# Harbor\n\n[second](#harbor-1)\n",
+    "lines": [],
+    "reference": "MD051"
+  },
+  {
+    "name": "unicode encoded fragment",
+    "rule": "link-fragments",
+    "source": "# Café 中文\n\n[chart](#caf%C3%A9-%E4%B8%AD%E6%96%87)\n",
+    "lines": [],
+    "reference": "MD051"
+  },
+  {
+    "name": "HTML id anchor",
+    "rule": "link-fragments",
+    "source": "<span id=\"checkpoint\"></span>\n\n[go](#checkpoint)\n",
+    "lines": [],
+    "reference": "MD051"
+  },
+  {
+    "name": "explicit heading anchor",
+    "rule": "link-fragments",
+    "source": "# Harbor {#checkpoint}\n\n[go](#checkpoint)\n",
+    "lines": [],
+    "reference": "MD051"
+  },
+  {
+    "name": "special fragments",
+    "rule": "link-fragments",
+    "source": "[top](#top)\n[line](#L12C2-L14C6)\n",
+    "lines": [],
+    "reference": "MD051"
+  },
+  {
+    "name": "ignored generated fragment",
+    "rule": "link-fragments",
+    "source": "[plot](#plot-17)\n",
+    "lines": [],
+    "reference": "MD051",
+    "options": {
+      "ignored_pattern": "^plot-"
+    }
+  },
+  {
+    "name": "undefined full reference",
+    "rule": "undefined-reference",
+    "source": "[Harbor][unlisted]\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD052"
+  },
+  {
+    "name": "undefined collapsed reference",
+    "rule": "undefined-reference",
+    "source": "[Harbor][]\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD052"
+  },
+  {
+    "name": "shortcut ignored",
+    "rule": "undefined-reference",
+    "source": "[Harbor]\n",
+    "lines": [],
+    "reference": "MD052"
+  },
+  {
+    "name": "shortcut requested",
+    "rule": "undefined-reference",
+    "source": "[Harbor]\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD052",
+    "options": {
+      "shortcut_syntax": true
+    }
+  },
+  {
+    "name": "ignored label",
+    "rule": "undefined-reference",
+    "source": "[Harbor][allowed]\n",
+    "lines": [],
+    "reference": "MD052",
+    "options": {
+      "ignored_labels": [
+        "allowed"
+      ]
+    }
+  },
+  {
+    "name": "escaped brackets",
+    "rule": "undefined-reference",
+    "source": "\\[Harbor][unlisted]\n",
+    "lines": [],
+    "reference": "MD052"
+  },
+  {
+    "name": "inline code reference",
+    "rule": "undefined-reference",
+    "source": "`[Harbor][unlisted]`\n",
+    "lines": [],
+    "reference": "MD052"
+  },
+  {
+    "name": "full Unicode case fold",
+    "rule": "undefined-reference",
+    "source": "[route][STRASSE]\n\n[Straße]: /route\n",
+    "lines": [],
+    "reference": "MD052"
+  },
+  {
+    "name": "defined reference is needed",
+    "rule": "unused-definition",
+    "source": "[Harbor][route]\n\n[route]: /harbor\n",
+    "lines": [],
+    "reference": "MD053"
+  },
+  {
+    "name": "unused definition",
+    "rule": "unused-definition",
+    "source": "[route]: /harbor\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD053"
+  },
+  {
+    "name": "duplicate definition",
+    "rule": "unused-definition",
+    "source": "[Harbor][route]\n\n[route]: /harbor\n[route]: /sound\n",
+    "lines": [
+      4
+    ],
+    "reference": "MD053"
+  },
+  {
+    "name": "ignored comment definition",
+    "rule": "unused-definition",
+    "source": "[//]: # (a note)\n",
+    "lines": [],
+    "reference": "MD053"
+  },
+  {
+    "name": "code does not use a definition",
+    "rule": "unused-definition",
+    "source": "`[Harbor][route]`\n\n[route]: /harbor\n",
+    "lines": [
+      3
+    ],
+    "reference": "MD053"
+  },
+  {
+    "name": "shortcut uses definition",
+    "rule": "unused-definition",
+    "source": "[route]\n\n[route]: /harbor\n",
+    "lines": [],
+    "reference": "MD053"
+  },
+  {
+    "name": "uneven table body",
+    "rule": "table-column-count",
+    "source": "| Name | Depth |\n| --- | --- |\n| Harbor |\n| Sound | 4 | extra |\n",
+    "lines": [
+      3,
+      4
+    ],
+    "reference": "MD056"
+  },
+  {
+    "name": "escaped table pipes",
+    "rule": "table-column-count",
+    "source": "| Name | Depth |\n| --- | --- |\n| A\\|B | 7 |\n",
+    "lines": [],
+    "reference": "MD056"
+  },
+  {
+    "name": "generic link text",
+    "rule": "descriptive-link-text",
+    "source": "[click here](/harbor)\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD059"
+  },
+  {
+    "name": "descriptive link text",
+    "rule": "descriptive-link-text",
+    "source": "[Harbor chart](/harbor)\n",
+    "lines": [],
+    "reference": "MD059"
+  },
+  {
+    "name": "generic case variation",
+    "rule": "descriptive-link-text",
+    "source": "[Click Here](/harbor)\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD059"
+  },
+  {
+    "name": "custom prohibited text",
+    "rule": "descriptive-link-text",
+    "source": "[weiter](/harbor)\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD059",
+    "options": {
+      "prohibited_texts": [
+        "weiter"
+      ]
+    }
+  },
+  {
+    "name": "HTML links ignored",
+    "rule": "descriptive-link-text",
+    "source": "<a href=\"/harbor\">click here</a>\n",
+    "lines": [],
+    "reference": "MD059"
+  },
+  {
+    "name": "undefined footnote",
+    "rule": "footnote-undefined",
+    "source": "Harbor[^missing].\n",
+    "lines": [
+      1
+    ],
+    "extensions": [
+      "footnotes"
+    ]
+  },
+  {
+    "name": "defined footnote",
+    "rule": "footnote-undefined",
+    "source": "Harbor[^note].\n\n[^note]: A depth record.\n",
+    "lines": [],
+    "extensions": [
+      "footnotes"
+    ]
+  },
+  {
+    "name": "footnote code excluded",
+    "rule": "footnote-undefined",
+    "source": "`[^missing]`\n",
+    "lines": [],
+    "extensions": [
+      "footnotes"
+    ]
+  },
+  {
+    "name": "YAML duplicate root key",
+    "rule": "frontmatter-duplicate-key",
+    "source": "---\nport: north\nport: south\n---\n",
+    "lines": [
+      3
+    ],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "YAML nested duplicate",
+    "rule": "frontmatter-duplicate-key",
+    "source": "---\nport:\n  depth: 3\n  depth: 4\n---\n",
+    "lines": [
+      4
+    ],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "YAML separate scopes",
+    "rule": "frontmatter-duplicate-key",
+    "source": "---\nnorth:\n  depth: 3\nsouth:\n  depth: 4\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "YAML scalar content ignored",
+    "rule": "frontmatter-duplicate-key",
+    "source": "---\ncaption: |\n  port: one\n  port: two\nport: three\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "TOML duplicate root key",
+    "rule": "frontmatter-duplicate-key",
+    "source": "+++\nport = \"north\"\nport = \"south\"\n+++\n",
+    "lines": [
+      3
+    ],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "TOML dotted key identity",
+    "rule": "frontmatter-duplicate-key",
+    "source": "+++\nport.depth = 3\n[port]\ndepth = 4\n+++\n",
+    "lines": [
+      4
+    ],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "unsupported flow map is not clean",
+    "rule": "frontmatter-duplicate-key",
+    "source": "---\nport: {depth: 3}\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ],
+    "completeness": "incomplete-context"
+  }
+]

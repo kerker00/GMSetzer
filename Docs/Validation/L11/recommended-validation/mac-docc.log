@@ -1,0 +1,52 @@
+Building for debugging...
+[Pre-planning 1 / 181]
+[Planning deferred tasks]
+[2 / 6] SetzerSyntax
+[3 / 7] SetzerSyntax
+[7 / 11] SetzerParser
+[11 / 15] SetzerExtensions
+[15 / 19] SetzerHTML
+[18 / 22] SetzerAnalysis
+[19 / 23] SetzerAnalysis
+[26 / 31] GMSetzer
+[29 / 31] GMSetzer
+[34 / 41] SetzerSyntax
+[35 / 41] SetzerSyntax
+[37 / 41] SetzerSyntax
+[38 / 41] SetzerSyntax
+[39 / 41] SetzerSyntax
+[43 / 50] SetzerParser
+[44 / 50] SetzerParser
+[46 / 50] SetzerParser
+[47 / 50] SetzerParser
+[48 / 50] SetzerParser
+[52 / 56] SetzerExtensions
+[54 / 56] SetzerExtensions
+[58 / 61] SetzerHTML
+[59 / 61] SetzerHTML
+[63 / 70] SetzerAnalysis
+[65 / 70] SetzerAnalysis
+[66 / 70] SetzerAnalysis
+[67 / 70] SetzerAnalysis
+[68 / 70] SetzerAnalysis
+[70 / 71] SetzerAnalysis
+Build complete! (14,48 secs)
+
+
+
+
+
+
+
+
+
+
+
+
+Built six DocC archives with warnings treated as errors.
+SetzerSyntax: 314 public symbols, 210 without source comments
+SetzerParser: 127 public symbols, 76 without source comments
+SetzerExtensions: 74 public symbols, 48 without source comments
+SetzerHTML: 62 public symbols, 30 without source comments
+SetzerAnalysis: 369 public symbols, 206 without source comments
+GMSetzer: 12 public symbols, 0 without source comments

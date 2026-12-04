@@ -1,20 +1,18 @@
-import SetzerSyntax
-
 /// CommonMark decoding is single-pass: a decoded ampersand or backslash must
 /// never introduce another entity/escape. Code and raw HTML bypass this path.
 package enum InlineDecoding {
     /// CommonMark uses Zs plus TAB/LF/FF/CR; Swift's broader whitespace
     /// property also contains VT, NEL and Unicode line/paragraph separators.
-    static func whitespace(_ scalar: Unicode.Scalar) -> Bool {
+    package static func whitespace(_ scalar: Unicode.Scalar) -> Bool {
         if scalar.value < 128 { return [UInt32(9), 10, 12, 13, 32].contains(scalar.value) }
         return scalar.properties.generalCategory == .spaceSeparator
     }
 
-    static func punctuation(_ byte: UInt8) -> Bool {
+    package static func punctuation(_ byte: UInt8) -> Bool {
         (33...47).contains(byte) || (58...64).contains(byte) || (91...96).contains(byte) || (123...126).contains(byte)
     }
 
-    static func entity(_ bytes: [UInt8], at start: Int) -> (end: Int, text: String)? {
+    package static func entity(_ bytes: [UInt8], at start: Int) -> (end: Int, text: String)? {
         entity(bytes[...], at: start)
     }
 
@@ -47,22 +45,22 @@ package enum InlineDecoding {
                 let name = String(decoding: bytes[(start + 1)..<end], as: UTF8.self)
                 return InlineTables.entities[name].map { (end + 1, $0) }
             }
-            guard HTMLSyntax.letter(byte) || HTMLSyntax.digit(byte) else { return nil }
+            guard (65...90).contains(byte) || (97...122).contains(byte) || (48...57).contains(byte) else { return nil }
             end += 1
         }
         return nil
     }
 
-    static func decode(_ text: String, escapes: Bool = true, entities: Bool = true) -> String {
+    package static func decode(_ text: String, escapes: Bool = true, entities: Bool = true) -> String {
         if !text.utf8.contains(0) && (!escapes || !text.utf8.contains(92)) && (!entities || !text.utf8.contains(38)) { return text }
         return decode(Array(text.utf8), escapes: escapes, entities: entities)
     }
 
-    static func decode(_ bytes: [UInt8], escapes: Bool = true, entities: Bool = true) -> String {
+    package static func decode(_ bytes: [UInt8], escapes: Bool = true, entities: Bool = true) -> String {
         decode(bytes[...], escapes: escapes, entities: entities)
     }
 
-    static func decode(_ bytes: ArraySlice<UInt8>, escapes: Bool = true, entities: Bool = true) -> String {
+    package static func decode(_ bytes: ArraySlice<UInt8>, escapes: Bool = true, entities: Bool = true) -> String {
         if !bytes.contains(0) && (!escapes || !bytes.contains(92)) && (!entities || !bytes.contains(38)) {
             return String(decoding: bytes, as: UTF8.self)
         }

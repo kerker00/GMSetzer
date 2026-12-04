@@ -132,7 +132,7 @@ public struct LintRuleScope: RawRepresentable, Hashable, Sendable {
 /// The shape of a typed rule option.
 public struct LintOptionKind: Hashable, Sendable {
     indirect enum Shape: Hashable, Sendable {
-        case boolean, string, stringList
+        case boolean, string, stringList, regularExpression
         case integer(ClosedRange<Int>)
         case number(ClosedRange<Double>)
         case choice([String])
@@ -145,6 +145,8 @@ public struct LintOptionKind: Hashable, Sendable {
     public static let boolean = LintOptionKind(shape: .boolean)
     public static let string = LintOptionKind(shape: .string)
     public static let stringList = LintOptionKind(shape: .stringList)
+    /// A valid Swift standard-library regex pattern. Empty patterns are allowed.
+    public static let regularExpression = LintOptionKind(shape: .regularExpression)
     public static func integer(in range: ClosedRange<Int>) -> LintOptionKind { .init(shape: .integer(range)) }
     public static func number(in range: ClosedRange<Double>) -> LintOptionKind { .init(shape: .number(range)) }
     public static func choice(_ values: [String]) -> LintOptionKind { .init(shape: .choice(values)) }
@@ -159,6 +161,8 @@ public struct LintOptionKind: Hashable, Sendable {
             return true
         case (.stringList, .array(let items)):
             return items.allSatisfy { if case .string = $0 { true } else { false } }
+        case (.regularExpression, .string(let pattern)):
+            return (try? Regex<AnyRegexOutput>(pattern)) != nil
         case (.integer(let range), .integer(let number)):
             return range.contains(number)
         case (.number(let range), .number(let number)):

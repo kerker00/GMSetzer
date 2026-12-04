@@ -1,0 +1,90 @@
+{
+  "sourceRevision": "55f20c5b5825c2a2cc8b0b65c9878a8fd3cad61f",
+  "macOS": {
+    "os": "macOS 27.0.1 arm64",
+    "swift": "Apple Swift 6.4.2",
+    "debugTests": 334,
+    "releaseTests": 334,
+    "testBreakdown": {
+      "nativeFunctions": 321,
+      "nativeSuites": 35,
+      "corpusFunctions": 13,
+      "corpusSuites": 2
+    },
+    "pythonTests": 76,
+    "docCArchives": 6,
+    "apiDeclarations": 958,
+    "frozenAPIBaselineChanged": false
+  },
+  "linux": {
+    "revision": "55f20c5",
+    "archiveSHA256": "a3d26cd691b67be132db63d5ea90e9338cd5392353c51fc0d36c680070176886",
+    "os": "Linux-7.3.6-3-cachyos-x86_64-with-glibc2.44",
+    "architecture": "x86_64",
+    "swift": "Swift version 6.4.3 (swift-6.4.3-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+    "startedUTC": "2026-12-04T16:44:06Z",
+    "checks": [
+      {
+        "name": "debug",
+        "command": [
+          "swift",
+          "test",
+          "--jobs",
+          "4"
+        ],
+        "exitCode": 0
+      },
+      {
+        "name": "release",
+        "command": [
+          "swift",
+          "test",
+          "-c",
+          "release",
+          "--jobs",
+          "4"
+        ],
+        "exitCode": 0
+      },
+      {
+        "name": "python",
+        "command": [
+          "python3",
+          "-I",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "Scripts"
+        ],
+        "exitCode": 0
+      }
+    ],
+    "finishedUTC": "2026-12-04T16:46:05Z"
+  },
+  "referenceComparison": "recommended-reference.json",
+  "referenceScope": "60 of 66 own cases match finding lines; six reference-link/definition differences. All ten foreign aliases remain unverified. Messages, exact ranges, edits and complete option profiles are not certified.",
+  "benchmarkReceipts": {
+    "initial": "../../BenchmarkData/lint-recommended-2026-12-04/initial/receipt.json",
+    "optimized": "../../BenchmarkData/lint-recommended-2026-12-04/optimized/receipt.json"
+  },
+  "limits": [
+    "Minimum Swift 6.2 not executed",
+    "Apple cross-builds and minimum-OS/UI behavior not executed",
+    "5 MB recommended report reaches the 10000-finding cap; full-document gate remains open",
+    "Fresh parser timing control not executed after moving shared decoding; protected parse outputs pass",
+    "Desktop host was not dedicated; no own builds/tests ran during timing; active desktop/system background processes were observed"
+  ],
+  "rawSHA256": {
+    "ledger.log": "30b71f4913077f368f8045c6657fe3fe5ac39b32811982313c02f4a824aea551",
+    "linux-debug.log": "a8a2040d348b04f4b19b5527cc08b3304767179869ee7642147adc36344e2f72",
+    "linux-python.log": "b5e0c7684303546dee1b461ce3a2de28e1ba10e786a5a96a184c34021f324e9e",
+    "linux-receipt.json": "a02102e029e82bd3452c0d49638d369780059d01fcbac17bbb0d0a50d7c35d72",
+    "linux-release.log": "35f55f0769c4df6075df51efc2b8bbc1ef1e5796149a590965ce5d57e67d4e5f",
+    "mac-api.log": "be7a371f4085677a82942a59abcea1cb8bdfb7a2dc988b5e957e1c9a8e2ef683",
+    "mac-debug.log": "dbca346ab167aeb10e80d94bf6b9f2f706e0b5f33604e956272bb6703559bda2",
+    "mac-docc.log": "1ae891144c5aa3d6d94b16ea367d37d0285bd01caf9aeffd486877cbc085592e",
+    "mac-python.log": "a76bfb48f99c126f4e12ed7944052da4f7fe69e9fae57b626d642d21639a8611",
+    "mac-release.log": "253b37b7413e6803786e0dea449aac1e7f1a8027260941dc4be77b661c79d1f5"
+  }
+}

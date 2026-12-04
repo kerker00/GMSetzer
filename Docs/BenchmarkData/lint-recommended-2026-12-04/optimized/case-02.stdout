@@ -1,0 +1,17 @@
+
+## Baseline 'Current_run'
+
+```
+Host 'BlackBook.local' with 8 'arm64' processors with 16 GB memory, running:
+Darwin Kernel Version 27.0.0: Tue Aug 11 21:02:16 PDT 2026; root:xnu-13432.1.9~1/RELEASE_ARM64_T8112
+```
+## LintBenchmarks
+
+### GMSetzer native-legacy analysis 100 KB (bytes: 100284, completeness: complete, corpus: mixed-v1, findings: 364, lint-configuration: native-v1|gmsetzer.duplicate-heading,gmsetzer.heading-level,gmsetzer.trailing-whitespace|, profile: gfm)
+
+| Metric                      |        p0 |       p25 |       p50 |       p75 |       p90 |       p99 |      p100 |   Samples |
+|:----------------------------|----------:|----------:|----------:|----------:|----------:|----------:|----------:|----------:|
+| Malloc (bytes total) (K) *  |       499 |       499 |       499 |       499 |       499 |       499 |       499 |     10000 |
+| Malloc (total) *            |      1879 |      1879 |      1879 |      1879 |      1879 |      1879 |      1879 |     10000 |
+| Time (wall clock) (μs) *    |       318 |       322 |       332 |       348 |       369 |       516 |      8735 |     10000 |
+

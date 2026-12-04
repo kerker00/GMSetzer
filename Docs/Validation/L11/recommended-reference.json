@@ -1,0 +1,1162 @@
+{
+  "scope": "Own fixtures; finding-line comparison only. Native expectations are independently asserted by RecommendedRuleTests. No alias, message, range, option-profile or fix equivalence is certified.",
+  "reference": {
+    "repository": "https://github.com/DavidAnson/markdownlint",
+    "revision": "92992da11c2da77f8c4261378563098f3dc77f80",
+    "version": "0.42.2",
+    "packageSHA256": "a18e78db8eb033e7a0f89572d949294bf9bf50410953ef6b1e6592b91559c90e",
+    "lockFile": "node_modules/.package-lock.json",
+    "lockSHA256": "d254bc8d631e5cbf52e098fdcd30d532ca5ff84775162283121933a38d393c19"
+  },
+  "runtime": {
+    "node": "v26.13.1",
+    "platform": "darwin",
+    "architecture": "arm64"
+  },
+  "fixturesSHA256": "cde83c4c989b1871883fd6e6332d0d684c0d4223f77201bb3d0097be6f0a892a",
+  "compared": 66,
+  "matched": 60,
+  "cases": [
+    {
+      "name": "first heading is free",
+      "rule": "heading-increment",
+      "reference": "MD001",
+      "nativeExpectedLines": [],
+      "referenceLines": [],
+      "matches": true,
+      "findings": []
+    },
+    {
+      "name": "a skipped heading level",
+      "rule": "heading-increment",
+      "reference": "MD001",
+      "nativeExpectedLines": [
+        3
+      ],
+      "referenceLines": [
+        3
+      ],
+      "matches": true,
+      "findings": [
+        {
+          "lineNumber": 3,
+          "ruleNames": [
+            "MD001",
+            "heading-increment"
+          ],
+          "ruleDescription": "Heading levels should only increment by one level at a time",
+          "ruleInformation": "https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md001.md",
+          "errorDetail": "Expected: h3; Actual: h5",
+          "errorContext": null,
+          "errorRange": null,
+          "fixInfo": null,
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "name": "decreases are permitted",
+      "rule": "heading-increment",
+      "reference": "MD001",
+      "nativeExpectedLines": [],
+      "referenceLines": [],
+      "matches": true,
+      "findings": []
+    },
+    {
+      "name": "metadata title counts as h1",
+      "rule": "heading-increment",
+      "reference": "MD001",
+      "nativeExpectedLines": [
+        5
+      ],
+      "referenceLines": [
+        5
+      ],
+      "matches": true,
+      "findings": [
+        {
+          "lineNumber": 5,
+          "ruleNames": [
+            "MD001",
+            "heading-increment"
+          ],
+          "ruleDescription": "Heading levels should only increment by one level at a time",
+          "ruleInformation": "https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md001.md",
+          "errorDetail": "Expected: h2; Actual: h3",
+          "errorContext": null,
+          "errorRange": null,
+          "fixInfo": null,
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "name": "metadata title can be disabled",
+      "rule": "heading-increment",
+      "reference": "MD001",
+      "nativeExpectedLines": [],
+      "referenceLines": [],
+      "matches": true,
+      "findings": []
+    },
+    {
+      "name": "custom title pattern",
+      "rule": "heading-increment",
+      "reference": "MD001",
+      "nativeExpectedLines": [
+        5
+      ],
+      "referenceLines": [
+        5
+      ],
+      "matches": true,
+      "findings": [
+        {
+          "lineNumber": 5,
+          "ruleNames": [
+            "MD001",
+            "heading-increment"
+          ],
+          "ruleDescription": "Heading levels should only increment by one level at a time",
+          "ruleInformation": "https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md001.md",
+          "errorDetail": "Expected: h2; Actual: h3",
+          "errorContext": null,
+          "errorRange": null,
+          "fixInfo": null,
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "name": "exact heading duplicate",
+      "rule": "duplicate-heading",
+      "reference": "MD024",
+      "nativeExpectedLines": [
+        3
+      ],
+      "referenceLines": [
+        3
+      ],
+      "matches": true,
+      "findings": [
+        {
+          "lineNumber": 3,
+          "ruleNames": [
+            "MD024",
+            "no-duplicate-heading"
+          ],
+          "ruleDescription": "Multiple headings with the same content",
+          "ruleInformation": "https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md024.md",
+          "errorDetail": null,
+          "errorContext": "Harbor",
+          "errorRange": null,
+          "fixInfo": null,
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "name": "case is distinct",
+      "rule": "duplicate-heading",
+      "reference": "MD024",
+      "nativeExpectedLines": [],
+      "referenceLines": [],
+      "matches": true,
+      "findings": []
+    },
+    {
+      "name": "markup spelling is distinct",
+      "rule": "duplicate-heading",
+      "reference": "MD024",
+      "nativeExpectedLines": [],
+      "referenceLines": [],
+      "matches": true,
+      "findings": []
+    },
+    {
+      "name": "internal whitespace is distinct",
+      "rule": "duplicate-heading",
+      "reference": "MD024",
+      "nativeExpectedLines": [],
+      "referenceLines": [],
+      "matches": true,
+      "findings": []
+    },
+    {
+      "name": "same title different parent",
+      "rule": "duplicate-heading",
+      "reference": "MD024",
+      "nativeExpectedLines": [],
+      "referenceLines": [],
+      "matches": true,
+      "findings": []
+    },
+    {
+      "name": "same title global",
+      "rule": "duplicate-heading",
+      "reference": "MD024",
+      "nativeExpectedLines": [
+        9
+      ],
+      "referenceLines": [
+        9
+      ],
+      "matches": true,
+      "findings": [
+        {
+          "lineNumber": 9,
+          "ruleNames": [
+            "MD024",
+            "no-duplicate-heading"
+          ],
+          "ruleDescription": "Multiple headings with the same content",
+          "ruleInformation": "https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md024.md",
+          "errorDetail": null,
+          "errorContext": "Notes",
+          "errorRange": null,
+          "fixInfo": null,
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "name": "one trailing space",
+      "rule": "trailing-spaces",
+      "reference": "MD009",
+      "nativeExpectedLines": [
+        1
+      ],
+      "referenceLines": [
+        1
+      ],
+      "matches": true,
+      "findings": [
+        {
+          "lineNumber": 1,
+          "ruleNames": [
+            "MD009",
+            "no-trailing-spaces"
+          ],
+          "ruleDescription": "Trailing spaces",
+          "ruleInformation": "https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md009.md",
+          "errorDetail": "Expected: 0 or 2; Actual: 1",
+          "errorContext": null,
+          "errorRange": [
+            7,
+            1
+          ],
+          "fixInfo": {
+            "editColumn": 7,
+            "deleteCount": 1
+          },
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "name": "two trailing spaces default",
+      "rule": "trailing-spaces",
+      "reference": "MD009",
+      "nativeExpectedLines": [],
+      "referenceLines": [],
+      "matches": true,
+      "findings": []
+    },
+    {
+      "name": "three trailing spaces",
+      "rule": "trailing-spaces",
+      "reference": "MD009",
+      "nativeExpectedLines": [
+        1
+      ],
+      "referenceLines": [
+        1
+      ],
+      "matches": true,
+      "findings": [
+        {
+          "lineNumber": 1,
+          "ruleNames": [
+            "MD009",
+            "no-trailing-spaces"
+          ],
+          "ruleDescription": "Trailing spaces",
+          "ruleInformation": "https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md009.md",
+          "errorDetail": "Expected: 0 or 2; Actual: 3",
+          "errorContext": null,
+          "errorRange": [
+            7,
+            3
+          ],
+          "fixInfo": {
+            "editColumn": 7,
+            "deleteCount": 3
+          },
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "name": "strict unused break",
+      "rule": "trailing-spaces",
+      "reference": "MD009",
+      "nativeExpectedLines": [
+        1
+      ],
+      "referenceLines": [
+        1
+      ],
+      "matches": true,
+      "findings": [
+        {
+          "lineNumber": 1,
+          "ruleNames": [
+            "MD009",
+            "no-trailing-spaces"
+          ],
+          "ruleDescription": "Trailing spaces",
+          "ruleInformation": "https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md009.md",
+          "errorDetail": "Expected: 0 or 2; Actual: 2",
+          "errorContext": null,
+          "errorRange": [
+            7,
+            2
+          ],
+          "fixInfo": {
+            "editColumn": 7,
+            "deleteCount": 2
+          },
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "name": "strict real break",
+      "rule": "trailing-spaces",
+      "reference": "MD009",
+      "nativeExpectedLines": [],
+      "referenceLines": [],
+      "matches": true,
+      "findings": []
+    },
+    {
+      "name": "tab is not a break",
+      "rule": "trailing-spaces",
+      "reference": "MD009",
+      "nativeExpectedLines": [
+        1
+      ],
+      "referenceLines": [
+        1
+      ],
+      "matches": true,
+      "findings": [
+        {
+          "lineNumber": 1,
+          "ruleNames": [
+            "MD009",
+            "no-trailing-spaces"
+          ],
+          "ruleDescription": "Trailing spaces",
+          "ruleInformation": "https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md009.md",
+          "errorDetail": "Expected: 0 or 2; Actual: 1",
+          "errorContext": null,
+          "errorRange": [
+            7,
+            1
+          ],
+          "fixInfo": {
+            "editColumn": 7,
+            "deleteCount": 1
+          },
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "name": "code is excluded by default",
+      "rule": "trailing-spaces",
+      "reference": "MD009",
+      "nativeExpectedLines": [],
+      "referenceLines": [],
+      "matches": true,
+      "findings": []
+    },
+    {
+      "name": "code can be included",
+      "rule": "trailing-spaces",
+      "reference": "MD009",
+      "nativeExpectedLines": [
+        2
+      ],
+      "referenceLines": [
+        2
+      ],
+      "matches": true,
+      "findings": [
+        {
+          "lineNumber": 2,
+          "ruleNames": [
+            "MD009",
+            "no-trailing-spaces"
+          ],
+          "ruleDescription": "Trailing spaces",
+          "ruleInformation": "https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md009.md",
+          "errorDetail": "Expected: 0 or 2; Actual: 1",
+          "errorContext": null,
+          "errorRange": [
+            7,
+            1
+          ],
+          "fixInfo": {
+            "editColumn": 7,
+            "deleteCount": 1
+          },
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "name": "zero break spaces",
+      "rule": "trailing-spaces",
+      "reference": "MD009",
+      "nativeExpectedLines": [
+        1
+      ],
+      "referenceLines": [
+        1
+      ],
+      "matches": true,
+      "findings": [
+        {
+          "lineNumber": 1,
+          "ruleNames": [
+            "MD009",
+            "no-trailing-spaces"
+          ],
+          "ruleDescription": "Trailing spaces",
+          "ruleInformation": "https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md009.md",
+          "errorDetail": "Expected: 0; Actual: 2",
+          "errorContext": null,
+          "errorRange": [
+            7,
+            2
+          ],
+          "fixInfo": {
+            "editColumn": 7,
+            "deleteCount": 2
+          },
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "name": "custom break count",
+      "rule": "trailing-spaces",
+      "reference": "MD009",
+      "nativeExpectedLines": [],
+      "referenceLines": [],
+      "matches": true,
+      "findings": []
+    },
+    {
+      "name": "list blank indentation allowed",
+      "rule": "trailing-spaces",
+      "reference": "MD009",
+      "nativeExpectedLines": [],
+      "referenceLines": [],
+      "matches": true,
+      "findings": []
+    },
+    {
+      "name": "list blank indentation rejected",
+      "rule": "trailing-spaces",
+      "reference": "MD009",
+      "nativeExpectedLines": [
+        2
+      ],
+      "referenceLines": [
+        2
+      ],
+      "matches": true,
+      "findings": [
+        {
+          "lineNumber": 2,
+          "ruleNames": [
+            "MD009",
+            "no-trailing-spaces"
+          ],
+          "ruleDescription": "Trailing spaces",
+          "ruleInformation": "https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md009.md",
+          "errorDetail": "Expected: 0 or 2; Actual: 2",
+          "errorContext": null,
+          "errorRange": [
+            1,
+            2
+          ],
+          "fixInfo": {
+            "editColumn": 1,
+            "deleteCount": 2
+          },
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "name": "empty destination",
+      "rule": "empty-link",
+      "reference": "MD042",
+      "nativeExpectedLines": [
+        1
+      ],
+      "referenceLines": [
+        1
+      ],
+      "matches": true,
+      "findings": [
+        {
+          "lineNumber": 1,
+          "ruleNames": [
+            "MD042",
+            "no-empty-links"
+          ],
+          "ruleDescription": "No empty links",
+          "ruleInformation": "https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md042.md",
+          "errorDetail": null,
+          "errorContext": "[harbor]()",
+          "errorRange": [
+            1,
+            10
+          ],
+          "fixInfo": null,
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "name": "empty fragment",
+      "rule": "empty-link",
+      "reference": "MD042",
+      "nativeExpectedLines": [
+        1
+      ],
+      "referenceLines": [
+        1
+      ],
+      "matches": true,
+      "findings": [
+        {
+          "lineNumber": 1,
+          "ruleNames": [
+            "MD042",
+            "no-empty-links"
+          ],
+          "ruleDescription": "No empty links",
+          "ruleInformation": "https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md042.md",
+          "errorDetail": null,
+          "errorContext": "[harbor](#)",
+          "errorRange": [
+            1,
+            11
+          ],
+          "fixInfo": null,
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "name": "nonempty destination",
+      "rule": "empty-link",
+      "reference": "MD042",
+      "nativeExpectedLines": [],
+      "referenceLines": [],
+      "matches": true,
+      "findings": []
+    },
+    {
+      "name": "reference with empty fragment",
+      "rule": "empty-link",
+      "reference": "MD042",
+      "nativeExpectedLines": [
+        1
+      ],
+      "referenceLines": [
+        1
+      ],
+      "matches": true,
+      "findings": [
+        {
+          "lineNumber": 1,
+          "ruleNames": [
+            "MD042",
+            "no-empty-links"
+          ],
+          "ruleDescription": "No empty links",
+          "ruleInformation": "https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md042.md",
+          "errorDetail": null,
+          "errorContext": "[harbor][anchor]",
+          "errorRange": [
+            1,
+            16
+          ],
+          "fixInfo": null,
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "name": "image without alt",
+      "rule": "image-alt-text",
+      "reference": "MD045",
+      "nativeExpectedLines": [
+        1
+      ],
+      "referenceLines": [
+        1
+      ],
+      "matches": true,
+      "findings": [
+        {
+          "lineNumber": 1,
+          "ruleNames": [
+            "MD045",
+            "no-alt-text"
+          ],
+          "ruleDescription": "Images should have alternate text (alt text)",
+          "ruleInformation": "https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md045.md",
+          "errorDetail": null,
+          "errorContext": null,
+          "errorRange": [
+            1,
+            14
+          ],
+          "fixInfo": null,
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "name": "image with alt",
+      "rule": "image-alt-text",
+      "reference": "MD045",
+      "nativeExpectedLines": [],
+      "referenceLines": [],
+      "matches": true,
+      "findings": []
+    },
+    {
+      "name": "whitespace alt is nonempty",
+      "rule": "image-alt-text",
+      "reference": "MD045",
+      "nativeExpectedLines": [],
+      "referenceLines": [],
+      "matches": true,
+      "findings": []
+    },
+    {
+      "name": "HTML image without alt",
+      "rule": "image-alt-text",
+      "reference": "MD045",
+      "nativeExpectedLines": [
+        1
+      ],
+      "referenceLines": [
+        1
+      ],
+      "matches": true,
+      "findings": [
+        {
+          "lineNumber": 1,
+          "ruleNames": [
+            "MD045",
+            "no-alt-text"
+          ],
+          "ruleDescription": "Images should have alternate text (alt text)",
+          "ruleInformation": "https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md045.md",
+          "errorDetail": null,
+          "errorContext": null,
+          "errorRange": [
+            1,
+            21
+          ],
+          "fixInfo": null,
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "name": "HTML image hidden",
+      "rule": "image-alt-text",
+      "reference": "MD045",
+      "nativeExpectedLines": [],
+      "referenceLines": [],
+      "matches": true,
+      "findings": []
+    },
+    {
+      "name": "HTML quoted false image",
+      "rule": "image-alt-text",
+      "reference": "MD045",
+      "nativeExpectedLines": [],
+      "referenceLines": [],
+      "matches": true,
+      "findings": []
+    },
+    {
+      "name": "image-like code is excluded",
+      "rule": "image-alt-text",
+      "reference": "MD045",
+      "nativeExpectedLines": [],
+      "referenceLines": [],
+      "matches": true,
+      "findings": []
+    },
+    {
+      "name": "fragment target exists",
+      "rule": "link-fragments",
+      "reference": "MD051",
+      "nativeExpectedLines": [],
+      "referenceLines": [],
+      "matches": true,
+      "findings": []
+    },
+    {
+      "name": "fragment target missing",
+      "rule": "link-fragments",
+      "reference": "MD051",
+      "nativeExpectedLines": [
+        3
+      ],
+      "referenceLines": [
+        3
+      ],
+      "matches": true,
+      "findings": [
+        {
+          "lineNumber": 3,
+          "ruleNames": [
+            "MD051",
+            "link-fragments"
+          ],
+          "ruleDescription": "Link fragments should be valid",
+          "ruleInformation": "https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md051.md",
+          "errorDetail": null,
+          "errorContext": "[chart](#unknown)",
+          "errorRange": [
+            1,
+            17
+          ],
+          "fixInfo": null,
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "name": "fragment wrong case",
+      "rule": "link-fragments",
+      "reference": "MD051",
+      "nativeExpectedLines": [
+        3
+      ],
+      "referenceLines": [
+        3
+      ],
+      "matches": true,
+      "findings": [
+        {
+          "lineNumber": 3,
+          "ruleNames": [
+            "MD051",
+            "link-fragments"
+          ],
+          "ruleDescription": "Link fragments should be valid",
+          "ruleInformation": "https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md051.md",
+          "errorDetail": "Expected: #harbor; Actual: #Harbor",
+          "errorContext": "[chart](#Harbor)",
+          "errorRange": [
+            1,
+            16
+          ],
+          "fixInfo": {
+            "editColumn": 9,
+            "deleteCount": 7,
+            "insertText": "#harbor"
+          },
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "name": "fragment case can be ignored",
+      "rule": "link-fragments",
+      "reference": "MD051",
+      "nativeExpectedLines": [],
+      "referenceLines": [],
+      "matches": true,
+      "findings": []
+    },
+    {
+      "name": "duplicate slug suffix",
+      "rule": "link-fragments",
+      "reference": "MD051",
+      "nativeExpectedLines": [],
+      "referenceLines": [],
+      "matches": true,
+      "findings": []
+    },
+    {
+      "name": "unicode encoded fragment",
+      "rule": "link-fragments",
+      "reference": "MD051",
+      "nativeExpectedLines": [],
+      "referenceLines": [],
+      "matches": true,
+      "findings": []
+    },
+    {
+      "name": "HTML id anchor",
+      "rule": "link-fragments",
+      "reference": "MD051",
+      "nativeExpectedLines": [],
+      "referenceLines": [],
+      "matches": true,
+      "findings": []
+    },
+    {
+      "name": "explicit heading anchor",
+      "rule": "link-fragments",
+      "reference": "MD051",
+      "nativeExpectedLines": [],
+      "referenceLines": [],
+      "matches": true,
+      "findings": []
+    },
+    {
+      "name": "special fragments",
+      "rule": "link-fragments",
+      "reference": "MD051",
+      "nativeExpectedLines": [],
+      "referenceLines": [],
+      "matches": true,
+      "findings": []
+    },
+    {
+      "name": "ignored generated fragment",
+      "rule": "link-fragments",
+      "reference": "MD051",
+      "nativeExpectedLines": [],
+      "referenceLines": [],
+      "matches": true,
+      "findings": []
+    },
+    {
+      "name": "undefined full reference",
+      "rule": "undefined-reference",
+      "reference": "MD052",
+      "nativeExpectedLines": [
+        1
+      ],
+      "referenceLines": [],
+      "matches": false,
+      "findings": []
+    },
+    {
+      "name": "undefined collapsed reference",
+      "rule": "undefined-reference",
+      "reference": "MD052",
+      "nativeExpectedLines": [
+        1
+      ],
+      "referenceLines": [],
+      "matches": false,
+      "findings": []
+    },
+    {
+      "name": "shortcut ignored",
+      "rule": "undefined-reference",
+      "reference": "MD052",
+      "nativeExpectedLines": [],
+      "referenceLines": [],
+      "matches": true,
+      "findings": []
+    },
+    {
+      "name": "shortcut requested",
+      "rule": "undefined-reference",
+      "reference": "MD052",
+      "nativeExpectedLines": [
+        1
+      ],
+      "referenceLines": [],
+      "matches": false,
+      "findings": []
+    },
+    {
+      "name": "ignored label",
+      "rule": "undefined-reference",
+      "reference": "MD052",
+      "nativeExpectedLines": [],
+      "referenceLines": [],
+      "matches": true,
+      "findings": []
+    },
+    {
+      "name": "escaped brackets",
+      "rule": "undefined-reference",
+      "reference": "MD052",
+      "nativeExpectedLines": [],
+      "referenceLines": [],
+      "matches": true,
+      "findings": []
+    },
+    {
+      "name": "inline code reference",
+      "rule": "undefined-reference",
+      "reference": "MD052",
+      "nativeExpectedLines": [],
+      "referenceLines": [],
+      "matches": true,
+      "findings": []
+    },
+    {
+      "name": "full Unicode case fold",
+      "rule": "undefined-reference",
+      "reference": "MD052",
+      "nativeExpectedLines": [],
+      "referenceLines": [],
+      "matches": true,
+      "findings": []
+    },
+    {
+      "name": "defined reference is needed",
+      "rule": "unused-definition",
+      "reference": "MD053",
+      "nativeExpectedLines": [],
+      "referenceLines": [],
+      "matches": true,
+      "findings": []
+    },
+    {
+      "name": "unused definition",
+      "rule": "unused-definition",
+      "reference": "MD053",
+      "nativeExpectedLines": [
+        1
+      ],
+      "referenceLines": [],
+      "matches": false,
+      "findings": []
+    },
+    {
+      "name": "duplicate definition",
+      "rule": "unused-definition",
+      "reference": "MD053",
+      "nativeExpectedLines": [
+        4
+      ],
+      "referenceLines": [],
+      "matches": false,
+      "findings": []
+    },
+    {
+      "name": "ignored comment definition",
+      "rule": "unused-definition",
+      "reference": "MD053",
+      "nativeExpectedLines": [],
+      "referenceLines": [],
+      "matches": true,
+      "findings": []
+    },
+    {
+      "name": "code does not use a definition",
+      "rule": "unused-definition",
+      "reference": "MD053",
+      "nativeExpectedLines": [
+        3
+      ],
+      "referenceLines": [],
+      "matches": false,
+      "findings": []
+    },
+    {
+      "name": "shortcut uses definition",
+      "rule": "unused-definition",
+      "reference": "MD053",
+      "nativeExpectedLines": [],
+      "referenceLines": [],
+      "matches": true,
+      "findings": []
+    },
+    {
+      "name": "uneven table body",
+      "rule": "table-column-count",
+      "reference": "MD056",
+      "nativeExpectedLines": [
+        3,
+        4
+      ],
+      "referenceLines": [
+        3,
+        4
+      ],
+      "matches": true,
+      "findings": [
+        {
+          "lineNumber": 3,
+          "ruleNames": [
+            "MD056",
+            "table-column-count"
+          ],
+          "ruleDescription": "Table column count",
+          "ruleInformation": "https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md056.md",
+          "errorDetail": "Expected: 2; Actual: 1; Too few cells, row will be missing data",
+          "errorContext": null,
+          "errorRange": [
+            10,
+            1
+          ],
+          "fixInfo": null,
+          "severity": "error"
+        },
+        {
+          "lineNumber": 4,
+          "ruleNames": [
+            "MD056",
+            "table-column-count"
+          ],
+          "ruleDescription": "Table column count",
+          "ruleInformation": "https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md056.md",
+          "errorDetail": "Expected: 2; Actual: 3; Too many cells, extra data will be missing",
+          "errorContext": null,
+          "errorRange": [
+            13,
+            9
+          ],
+          "fixInfo": null,
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "name": "escaped table pipes",
+      "rule": "table-column-count",
+      "reference": "MD056",
+      "nativeExpectedLines": [],
+      "referenceLines": [],
+      "matches": true,
+      "findings": []
+    },
+    {
+      "name": "generic link text",
+      "rule": "descriptive-link-text",
+      "reference": "MD059",
+      "nativeExpectedLines": [
+        1
+      ],
+      "referenceLines": [
+        1
+      ],
+      "matches": true,
+      "findings": [
+        {
+          "lineNumber": 1,
+          "ruleNames": [
+            "MD059",
+            "descriptive-link-text"
+          ],
+          "ruleDescription": "Link text should be descriptive",
+          "ruleInformation": "https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md059.md",
+          "errorDetail": null,
+          "errorContext": "[click here]",
+          "errorRange": [
+            2,
+            10
+          ],
+          "fixInfo": null,
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "name": "descriptive link text",
+      "rule": "descriptive-link-text",
+      "reference": "MD059",
+      "nativeExpectedLines": [],
+      "referenceLines": [],
+      "matches": true,
+      "findings": []
+    },
+    {
+      "name": "generic case variation",
+      "rule": "descriptive-link-text",
+      "reference": "MD059",
+      "nativeExpectedLines": [
+        1
+      ],
+      "referenceLines": [
+        1
+      ],
+      "matches": true,
+      "findings": [
+        {
+          "lineNumber": 1,
+          "ruleNames": [
+            "MD059",
+            "descriptive-link-text"
+          ],
+          "ruleDescription": "Link text should be descriptive",
+          "ruleInformation": "https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md059.md",
+          "errorDetail": null,
+          "errorContext": "[Click Here]",
+          "errorRange": [
+            2,
+            10
+          ],
+          "fixInfo": null,
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "name": "custom prohibited text",
+      "rule": "descriptive-link-text",
+      "reference": "MD059",
+      "nativeExpectedLines": [
+        1
+      ],
+      "referenceLines": [
+        1
+      ],
+      "matches": true,
+      "findings": [
+        {
+          "lineNumber": 1,
+          "ruleNames": [
+            "MD059",
+            "descriptive-link-text"
+          ],
+          "ruleDescription": "Link text should be descriptive",
+          "ruleInformation": "https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md059.md",
+          "errorDetail": null,
+          "errorContext": "[weiter]",
+          "errorRange": [
+            2,
+            6
+          ],
+          "fixInfo": null,
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "name": "HTML links ignored",
+      "rule": "descriptive-link-text",
+      "reference": "MD059",
+      "nativeExpectedLines": [],
+      "referenceLines": [],
+      "matches": true,
+      "findings": []
+    }
+  ]
+}
