@@ -54,10 +54,27 @@ Applications can use the stable key/argument catalogue for other translations.
 - ``LintContext``
 - ``LintDocumentKey``
 - ``LintTokenizer``
-- ``LintConfiguration``
-- ``LintEffectiveRule``
-- ``LintSettingOrigin``
 - ``LintFixDescriptor``
 - ``LintFixSafety``
 - ``LintFixConsent``
 - ``LintMessages``
+
+### GMSetzer Lint configuration (in development for 1.1)
+- ``LintConfigurationReader``
+- ``LintConfigurationSource``
+- ``LintConfigurationFormat``
+- ``LintConfigurationReadResult``
+- ``LintConfigurationCompiler``
+- ``LintConfigurationLayer``
+- ``LintRuleAssignment``
+- ``LintRuleSetting``
+- ``LintPathOverride``
+- ``LintPreset``
+- ``LintDirectivePolicy``
+- ``LintConfigurationLimits``
+- ``LintConfigurationResult``
+- ``LintConfigurationIssue``
+- ``LintConfigurationIssueCode``
+- ``LintConfiguration``
+- ``LintEffectiveRule``
+- ``LintSettingOrigin``

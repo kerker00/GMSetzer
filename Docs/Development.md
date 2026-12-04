@@ -30,6 +30,30 @@ Since 4 December 2026 CI runs only for release tags and on manual dispatch
 | WP03 catalogue | #37 / `5d1e1eb` | Rule IDs, descriptors, typed options/values, foreign references, selector resolution; the three legacy rules are the only built-in descriptors | `swift build --build-tests`; `swift test --filter 'LintCatalogTests\|NativeAnalysis'` (21 tests); DocC build; API check (744 declarations, additive) |
 | WP04 analysis | #38 / `8fa26e1` | `LintAnalyzer`, `LintReport`, `LintFinding`, `LintRunControl`, skipped-rule reporting, `LintContext`, `LintFixDescriptor`; `LintConfiguration` is public only as `.off` until WP07 | Same commands, filter `'Lint\|NativeAnalysis'` (29 tests); API check (836 declarations, additive) |
 | WP05 messages | #39 / `c3d8647` | `LintMessages`: English/German templates supplied by every rule and validated by the catalogue; 1.0 findings keep `NativeAnalysisMessages` | Same commands (33 tests); API check (839 declarations, additive) |
+| WP06 measurement harness | #40 / `6f6efc0` | `LintBenchmarks` target in `Tools/` (see [Performance measurements](#performance-measurements)); first measured run deferred to WP10 by owner decision. Also made WP01 upstream evidence reproducible and recorded the full validation above | Full validation at `eaa5e0f` (below); benchmark list only, no measured run |
+| WP07 configuration | open | Layers, compiler, presets, path overrides, directive policy, canonical identity and the JSON/JSONC reader; issues stay separate from findings (details below the table) | Full: `swift test` and `swift test -c release` (298 tests: 285 in 33 suites plus 13 corpus tests); Python suite with `-I` and `-O -I` (76 tests); DocC build; API check (926 declarations, additive) on macOS. Linux x86_64 (PowerG5, Swift 6.4.3, clean `git archive` of `cf30873`): `swift test` and `swift test -c release` pass 298 tests, Python suite 76 tests |
+
+WP07 notes. Layers apply from outermost to nearest; a preset first disables every
+rule and enables its members with default severity and options; assignments
+follow in written order; path overrides apply only when the document key
+matches one of their patterns (`*` and `?` within a segment, a whole `**`
+segment for any number of segments, otherwise literal and case-sensitive).
+Invalid parts are dropped and reported, the rest still applies, so the result
+is always usable. Preset members that need a parser extension apply only when
+the context lists it and are otherwise left out silently; enabled explicitly
+they are reported as skipped. Preset members whose rule does not exist yet are
+ignored, so `.recommended` and `.consistent` select no rule until WP10 and the
+style packets land. The reader parses JSON and JSONC itself (BOM, comments,
+trailing commas, byte ranges, depth and byte limits, duplicate keys, finite
+numbers) and maps `$schema`, `extends`, `preset`, `directives`, `rules` and
+`overrides`; a rule value is `true`, `false`, `"off"`, a severity or an object
+with `enabled`, `severity` and `options`. YAML and markdownlint files are
+reported as `unsupportedConstruct` until WP09. Deviations from the proposal:
+`directives` is optional per layer (nil inherits), the compiler takes the same
+`LintConfigurationLimits` for its layer count, `LintPathOverride` carries a
+range, and the issue codes add `invalidSyntax`, `unknownKey`, `unknownPreset`,
+`unvalidatedAlias` and `layerOrder`. Configuration issues have English and
+German texts in `LintMessages`.
 
 For WP03–WP05 the complete `swift test`, `swift test -c release` and the full
 Python suite did not run before merge. They were run afterwards on 4 December
@@ -645,11 +669,12 @@ public struct LintConfigurationFormat: RawRepresentable, Hashable, Sendable {
 }
 /// Caller-supplied bytes; the library never discovers or opens files.
 public struct LintConfigurationSource: Hashable, Sendable {
-    public let origin: String                 // logical name for messages, e.g. "docs/.gmsetzerlint.json"
-    public let bytes: [UInt8]
-    public let format: LintConfigurationFormat
-    public let profile: LintImportProfile
-    public init(origin: String, bytes: [UInt8], format: LintConfigurationFormat, profile: LintImportProfile = .native)
+    public var origin: String                 // logical name for messages, e.g. "docs/.gmsetzerlint.json"
+    public var bytes: [UInt8]
+    public var format: LintConfigurationFormat
+    public var profile: LintImportProfile
+    public init(origin: String, bytes: [UInt8], format: LintConfigurationFormat = .json,
+                profile: LintImportProfile = .native)
 }
 public struct LintConfigurationLimits: Hashable, Sendable {
     public var maximumBytes = 1 << 20, maximumDepth = 64, maximumLayers = 64
@@ -681,11 +706,12 @@ public struct LintConfigurationLayer: Hashable, Sendable {
     public var preset: LintPreset?
     public var assignments: [LintRuleAssignment]
     public var pathOverrides: [LintPathOverride]
-    public var directives: LintDirectivePolicy  // .native, .markdownlint, .disabled
+    public var directives: LintDirectivePolicy? // .native, .markdownlint, .disabled; nil inherits
 }
 public struct LintPathOverride: Hashable, Sendable {
     public var patterns: [String]             // documented glob subset over document keys
     public var assignments: [LintRuleAssignment]
+    public var range: SourceRange?
 }
 public struct LintRuleAssignment: Hashable, Sendable {
     public var selector: String               // canonical ID, qualified alias, tag or preset-scoped name
@@ -698,7 +724,8 @@ public enum LintConfigurationCompiler {
     /// `graph` lists each layer's resolved `extends` origins for cycle checks.
     public static func compile(_ layers: [LintConfigurationLayer],
                                graph: [String: [String]] = [:],
-                               catalog: LintRuleCatalog = .builtIn) -> LintConfigurationResult
+                               catalog: LintRuleCatalog = .builtIn,
+                               limits: LintConfigurationLimits = .init()) -> LintConfigurationResult
 }
 public struct LintConfigurationResult: Sendable {
     public let configuration: LintConfiguration   // always usable; invalid parts are dropped *and* reported
@@ -706,6 +733,7 @@ public struct LintConfigurationResult: Sendable {
 }
 public struct LintConfiguration: Hashable, Sendable {
     public static let off: LintConfiguration      // the API default: no rule enabled
+    public let directives: LintDirectivePolicy    // the nearest layer's policy
     public var identity: String { get }           // canonical, process-hash independent
     public func effectiveRules(for key: LintDocumentKey?) -> [LintEffectiveRule]
 }
@@ -908,7 +936,7 @@ These complete the signatures above. Each is a plain value; `open` marks a
 | `LintSelectorStatus` | open: `canonical`, `alias`, `tag`, `ambiguous`, `unknown`, `unvalidatedAlias` |
 | `LintDirectivePolicy` | open: `native`, `markdownlint`, `disabled` |
 | `LintSettingOrigin` | layer origin, selector, optional configuration range |
-| `LintConfigurationIssueCode` | open: `unknownRule`, `unknownOption`, `invalidValue`, `duplicateKey`, `cycle`, `missingOrigin`, `unsupportedConstruct`, `ambiguousSelector`, `limitExceeded` |
+| `LintConfigurationIssueCode` | open: `invalidSyntax`, `unknownKey`, `unknownRule`, `unknownOption`, `unknownPreset`, `invalidValue`, `duplicateKey`, `ambiguousSelector`, `unvalidatedAlias`, `cycle`, `missingOrigin`, `layerOrder`, `unsupportedConstruct`, `limitExceeded` |
 | `LintTimestamp` | validated ISO 8601 date or date-time text supplied by the host; compared lexically after normalisation, never via the system clock |
 | `LintForeignRegion` | source range, grammar name (`mdx`, `quarto`, ...), validated facts as `LintObject` |
 | `LintSkippedRule` | rule ID and reason: missing requirement, missing extension, unsupported dialect |
