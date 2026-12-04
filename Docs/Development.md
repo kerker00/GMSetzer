@@ -14,7 +14,7 @@
 
 ## Current state
 
-**4 December 2026 planning update:** the owner selected comprehensive native linting as 1.1 and paused further consuming-editor implementation until that library milestone is ready. Vale is excluded. The [1.1 execution plan](#11--comprehensive-native-markdown-linting) defines scope, pinned references, API boundaries, packets, PR-sized work packages and acceptance gates. WP01 adds the machine-readable [reference ledger](Validation/L11/reference-ledger.json): the 427 frozen entries map to 168 planned native rules, all of which remain in 1.1 scope by owner decision. WP02 records the [proposed additive API](#proposed-additive-api-wp02-for-owner-review) with the owner decisions A–D of 4 December 2026; it is not implemented. It is planned work; released runtime remains 1.0.0 and no new validation is claimed. The existing parser-throughput branch is independent and preserved.
+**4 December 2026 planning update:** the owner selected comprehensive native linting as 1.1 and paused further consuming-editor implementation until that library milestone is ready. Vale is excluded. The [1.1 execution plan](#11--comprehensive-native-markdown-linting) defines scope, pinned references, API boundaries, packets, PR-sized work packages and acceptance gates. WP01 adds the machine-readable [reference ledger](Validation/L11/reference-ledger.json): the 427 frozen entries map to 168 planned native rules, all of which remain in 1.1 scope by owner decision. WP02 records the [proposed additive API](#proposed-additive-api-wp02-for-owner-review) with the owner decisions A–D of 4 December 2026. WP03 implements its catalogue part: rule IDs, descriptors, typed options and values, foreign references and selector resolution, with the three legacy rules as the only built-in descriptors. Analysis, configuration and new rules follow in later packages. It is planned work; released runtime remains 1.0.0 and no new validation is claimed. The existing parser-throughput branch is independent and preserved.
 
 23 November 2026: M8 merged through PR #30 at `5f81308`. Release preparation
 PR #31 merged at `418882f`, setting identity `1.0.0`, finalising the notes and
@@ -500,6 +500,7 @@ new public type. The dependency direction is unchanged.
 public struct LintRuleID: Hashable, Comparable, Sendable, CustomStringConvertible {
     public let rawValue: String
     public init?(_ rawValue: String)          // 1.1: gmsetzer IDs only; other namespaces reserved for custom rules
+    public init(_ legacy: NativeRule)         // added in WP03: the unchanged 1.0 ID
     public var isLegacy: Bool { get }         // the three `gmsetzer.<name>` 1.0 IDs
     // Static constants are added per rule packet, e.g. `.headingIncrement` (decision D: yes).
 }

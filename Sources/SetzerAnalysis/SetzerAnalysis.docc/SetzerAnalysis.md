@@ -23,3 +23,22 @@ Applications can use the stable key/argument catalogue for other translations.
 - ``NativeSuppression``
 - ``NativeAnalysisError``
 - ``NativeAnalysisMessages``
+
+### GMSetzer Lint catalogue (in development for 1.1)
+- ``LintRuleCatalog``
+- ``LintRuleID``
+- ``LintRuleDescriptor``
+- ``LintCategory``
+- ``LintRuleScope``
+- ``LintFixCapability``
+- ``LintContextRequirement``
+- ``LintOptionDescriptor``
+- ``LintOptionKind``
+- ``LintValue``
+- ``LintObject``
+- ``LintForeignRuleReference``
+- ``LintEquivalence``
+- ``LintParity``
+- ``LintImportProfile``
+- ``LintSelectorResolution``
+- ``LintSelectorStatus``
