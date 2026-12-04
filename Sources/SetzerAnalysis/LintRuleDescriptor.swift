@@ -154,6 +154,8 @@ public struct LintOptionControl: RawRepresentable, Hashable, Sendable {
     public static let list = LintOptionControl(rawValue: "list")
     /// A group of `LintOptionKind.fields`; values are `.object` with a subset of them.
     public static let object = LintOptionControl(rawValue: "object")
+    /// One of `LintOptionKind.alternatives`, each with its own control.
+    public static let oneOf = LintOptionControl(rawValue: "one-of")
 }
 
 /// The shape of a typed rule option.
@@ -165,6 +167,7 @@ public struct LintOptionKind: Hashable, Sendable {
         case choice([String])
         case list(LintOptionKind)
         case object([LintOptionDescriptor])
+        case oneOf([LintOptionKind])
     }
 
     let shape: Shape
@@ -179,6 +182,8 @@ public struct LintOptionKind: Hashable, Sendable {
     public static func choice(_ values: [String]) -> LintOptionKind { .init(shape: .choice(values)) }
     public static func list(of element: LintOptionKind) -> LintOptionKind { .init(shape: .list(element)) }
     public static func object(_ fields: [LintOptionDescriptor]) -> LintOptionKind { .init(shape: .object(fields)) }
+    /// Accepts a value matching at least one of the supplied kinds.
+    public static func oneOf(_ alternatives: [LintOptionKind]) -> LintOptionKind { .init(shape: .oneOf(alternatives)) }
 
     /// The control a settings screen renders for this option.
     public var control: LintOptionControl {
@@ -192,6 +197,7 @@ public struct LintOptionKind: Hashable, Sendable {
         case .choice: .choice
         case .list: .list
         case .object: .object
+        case .oneOf: .oneOf
         }
     }
 
@@ -220,11 +226,18 @@ public struct LintOptionKind: Hashable, Sendable {
         if case .object(let fields) = shape { fields } else { nil }
     }
 
+    /// The accepted kinds of a `oneOf` option, otherwise `nil`.
+    public var alternatives: [LintOptionKind]? {
+        if case .oneOf(let alternatives) = shape { alternatives } else { nil }
+    }
+
     /// Whether `value` has this shape, so a settings screen can validate input
     /// before compiling. Object options accept a subset of their fields;
     /// missing fields keep their defaults.
     public func accepts(_ value: LintValue) -> Bool {
         switch (shape, value) {
+        case (.oneOf(let alternatives), _):
+            return alternatives.contains { $0.accepts(value) }
         case (.boolean, .boolean), (.string, .string):
             return true
         case (.stringList, .array(let items)):

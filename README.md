@@ -70,8 +70,11 @@ images, references, tables, footnotes and front-matter keys, plus six core
 whitespace and line rules (tabs, blank lines, final newline, line endings,
 indentation, repeated spaces), nine opt-in text-hygiene checks (typography,
 invalid UTF-8, invisible characters, mojibake, conflict markers, unclosed
-comments) and line and heading length limits counted in visible characters. All thirteen mapped markdownlint rule numbers are accepted aliases
-after an executed comparison with the pinned reference, and markdownlint
+comments), line and heading length limits counted in visible characters, and
+six heading spacing checks (ATX separators, blank lines and indentation).
+Seventeen markdownlint rule numbers are accepted aliases after an executed
+comparison with the pinned reference; MD013, MD018 and MD020 remain blocked
+with documented differences, and markdownlint
 configuration files (JSON, JSONC, YAML) and comments can be imported. Host
 applications get what a settings screen needs: typed option controls, rule
 availability, a fix offer switch, exact reset and difference helpers and a
@@ -80,6 +83,7 @@ writer for `.gmsetzerlint.json`. See the
 [whitespace](Docs/README.md#core-whitespace-rules),
 [text hygiene](Docs/README.md#text-hygiene-rules),
 [length](Docs/README.md#length-rules),
+[heading spacing](Docs/README.md#heading-spacing-rules),
 [alias](Docs/README.md#markdownlint-aliases),
 [import](Docs/README.md#markdownlint-import) and
 [settings](Docs/README.md#host-settings-support) contracts.

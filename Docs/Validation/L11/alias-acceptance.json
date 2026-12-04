@@ -13,9 +13,9 @@
     "platform": "darwin",
     "architecture": "arm64"
   },
-  "findingsSHA256": "a8a160bc952cf2038c18b20351734f1a2e7c2f34acc3afbb6bb2e543e22329ea",
-  "cases": 232,
-  "comparedNatively": 226,
+  "findingsSHA256": "1e0238807808a4915d2a5b094e63a728de6f2f32b90390cfe8c538bf899e50a1",
+  "cases": 334,
+  "comparedNatively": 324,
   "divergences": [
     {
       "file": "recommended-cases",
@@ -52,6 +52,30 @@
       "name": "footnote definition is measured",
       "reference": "MD013",
       "reason": "markdownlint exempts footnote definitions like reference definitions; natively their text is prose and is measured."
+    },
+    {
+      "file": "heading-spacing-cases",
+      "name": "multiline code span",
+      "reference": "MD018",
+      "reason": "Native spelling checks protect multiline code spans; markdownlint reports a hash line inside the span."
+    },
+    {
+      "file": "heading-spacing-cases",
+      "name": "even escapes before closing marker",
+      "reference": "MD020",
+      "reason": "An even run of backslashes does not escape the closing hash; the native rule reports the missing separator, while markdownlint ignores the line."
+    },
+    {
+      "file": "heading-spacing-cases",
+      "name": "Unicode before closing marker",
+      "reference": "MD020",
+      "reason": "Native findings include the complete Unicode scalar before closing hashes; markdownlint starts at the last UTF-16 code unit, splitting this emoji."
+    },
+    {
+      "file": "heading-spacing-cases",
+      "name": "multiline literal code",
+      "reference": "MD020",
+      "reason": "Native spelling checks protect multiline code spans; markdownlint reports a hash line inside the span."
     }
   ],
   "rules": {
@@ -100,6 +124,34 @@
       "optionsExercised": [
         "maximum"
       ]
+    },
+    "MD019": {
+      "cases": 14,
+      "options": [],
+      "optionsExercised": []
+    },
+    "MD021": {
+      "cases": 14,
+      "options": [],
+      "optionsExercised": []
+    },
+    "MD022": {
+      "cases": 23,
+      "options": [
+        "include_front_matter",
+        "lines_above",
+        "lines_below"
+      ],
+      "optionsExercised": [
+        "include_front_matter",
+        "lines_above",
+        "lines_below"
+      ]
+    },
+    "MD023": {
+      "cases": 15,
+      "options": [],
+      "optionsExercised": []
     },
     "MD024": {
       "cases": 9,
@@ -192,6 +244,16 @@
         "strict",
         "stern"
       ]
+    },
+    "MD018": {
+      "cases": 18,
+      "options": [],
+      "optionsExercised": []
+    },
+    "MD020": {
+      "cases": 18,
+      "options": [],
+      "optionsExercised": []
     }
   },
   "configurations": 63,

@@ -40,6 +40,7 @@ Since 4 December 2026 CI runs only for release tags and on manual dispatch
 | WP09 markdownlint import | #47 / `1faf288` | markdownlint configuration files (JSON, JSONC, YAML subset) read with markdownlint's meaning: `default` first, rule numbers/names/tags in written order ignoring case, each value replacing the whole rule setting; files without `extends` start from `.markdownlint`. New `LintSelectorStatus.unavailable` and `unavailableRule` issue for markdownlint rules without a native equivalent. markdownlint comments in the markdownlint policy: line model with disable/enable, -line, -next-line, -file, capture/restore; `configure-file` reported as unsupported. Severity follows markdownlint (enabled without a severity is an error; owner decision); native configuration keeps warning. Deliberate differences: in `extends` chains a nearer `default` does not precede the extended file's rule keys and a repeated key does not keep the extended position; only parser-recognised comments apply | 26 configurations, 9 `extends` chains and 28 comment cases against markdownlint 0.42.2 (`compare_markdownlint_aliases.mjs`), severities included: 60 match; three documented divergences (two chain cases, comments inside code) are required to keep differing. macOS arm64 / Swift 6.4.2: `swift test` and `swift test -c release` pass 359 tests each (346 in 39 suites plus 13 corpus tests); Python 77; ledger; six DocC archives; API 975 declarations, additive. Linux x86_64 / Swift 6.4.3 (PowerG5, clean `git archive` of `9ee9514`): Debug and Release 359 tests, Python 77. Not run: minimum Swift 6.2, Apple cross-builds, benchmarks |
 | WP09b host settings support | #48 / `8c6b59c` | Public option shapes (`LintOptionKind.control` with open `LintOptionControl`, range/choice/element/field accessors, `accepts(_:)`); `LintRuleCatalog.availability(of:in:)` with the analyzer's skip reason; fix offer `LintFixOffer` (`all`, `safe`, `none`) as layer key `fixes`, part of `identity`; `LintConfiguration.differences(from:for:)`; `LintConfigurationLayer.resetting(_:to:catalog:)` with `LintResetTarget` (`inherited`, `ruleDefaults`), exact for every document key including path overrides; `LintConfigurationWriter` for canonical native `.gmsetzerlint.json`; configuration issues carry `selector`, `rule` and `option` | macOS arm64 / Swift 6.4.2: `swift test` and `swift test -c release` pass 368 tests each (355 in 40 suites plus 13 corpus tests); reset test checks every rule, every tag and all rules for both targets, three layer variants and four document keys, and fails under deliberate mutations of splitting and folding; Python 77 with `-I` and `-O -I`; ledger; six DocC archives; API 1030 declarations, additive; markdownlint reference `--check` current. Linux x86_64 / Swift 6.4.3 (PowerG5, clean `git archive` of `cf5ab84`): Debug and Release 368 tests, Python 77. Not run: minimum Swift 6.2, Apple cross-builds, benchmarks |
 | WP12 length rules | #49 / `ba9bc44` | `line-length` (MD013 option names; heading and code limits follow `line_length` by default; strict/stern; reference definitions, front matter and link-only lines exempt) and `heading-length` (`maximum: 60`); lengths count visible characters, extended grapheme clusters (owner decision, 4 December 2026; a column mode for wide CJK characters is deferred). MD013 is compared but not accepted: markdownlint counts UTF-16 code units | 70 own cases; 63 MD013 cases against markdownlint 0.42.2 (`compare_markdownlint_aliases.mjs`): 58 match, five documented divergences (three counting cases, emphasis around a link followed by text, footnote definitions). macOS arm64 / Swift 6.4.2: `swift test` and `swift test -c release` pass 374 tests each (361 in 41 suites plus 13 corpus tests); Python 77 with `-I` and `-O -I`; ledger; six DocC archives; API 1032 declarations, additive. Linux x86_64 / Swift 6.4.3 (PowerG5, clean `git archive` of `37772b0`): Debug and Release 374 tests, Python 77. Not run: minimum Swift 6.2, Apple cross-builds, benchmarks |
+| WP13a heading spacing | [#50](https://github.com/kerker00/GMSetzer/pull/50), draft, not merged | Six rules for ATX separators, blank lines and heading indentation; MD019/MD021/MD022/MD023 accepted, MD018/MD020 blocked with documented differences; MD022 supports per-level counts via additive `LintOptionKind.oneOf(_:)`. Legacy rules unchanged | 102 own cases against markdownlint 0.42.2: 98 match, four documented divergences; the full reference corpus has 334 cases and 63 configurations. macOS arm64 / Swift 6.4.2: `swift test` and `swift test -c release` pass 381 tests each (368 in 42 suites plus 13 corpus tests); all 652 CommonMark and 672 GFM protected IDs pass. Python 77 with `-I` and `-O -I`; ledger; six DocC archives; API 1041 declarations, additive; reference `--check` current. Linux source transfer authorised by the owner; not run because PowerG5 was unreachable (two SSH connection timeouts on 4 December 2026; no source transferred). Also not run: minimum Swift 6.2, Apple cross-builds, benchmarks |
 
 WP07 notes. Layers apply from outermost to nearest; a preset first disables every
 rule and enables its members with default severity and options; assignments
@@ -116,8 +117,8 @@ module, with provenance preserved. Unknown custom subtrees remain opaque;
 footnote definitions are traversed because their contents are Markdown.
 Unsupported metadata syntax is an explicit skipped rule with
 `incomplete-context`, never a clean pass. Native regex options use Swift regex
-syntax. `.markdownlint` includes only verified executable mappings (thirteen since
-WP09a); selecting an unverified foreign alias is a configuration issue.
+syntax. `.markdownlint` includes only verified executable mappings (seventeen since
+WP13a); selecting an unverified foreign alias is a configuration issue.
 
 The independently authored JSON corpus contains 76 cases. The retained
 [reference-line comparison](Validation/L11/recommended-reference.json) executes
@@ -1130,7 +1131,8 @@ These are planned packages, not completed work.
 | **WP09a — markdownlint alias acceptance** | B/J | The 13 markdownlint mappings of WP10 and WP11a (MD001, MD009, MD010, MD012, MD024, MD042, MD045, MD047, MD051, MD052, MD053, MD056, MD059) against the pinned markdownlint: defaults, every supported option and normalised findings including source ranges and exclusions; the six open WP10 comparison cases are included. | Option and finding parity marked verified only with an executed receipt; fix parity is a separate dimension; unresolved aliases stay blocked. |
 | **WP09b — host settings support** | B | The library side of a settings screen in which every rule can be switched and configured, including a global off switch; see [Settings support](#settings-support-for-host-applications). | Settings round trip, global off, option metadata and validation tests; no UI type in the library. |
 | **WP12 — C2 length rules** | C | MD013, heading/line length with explicitly defined measurement units. | Unit/profile fixtures, including markdownlint counting. |
-| **WP13 — C3 headings** | C | Style, top-level heading, spacing, MD018–MD023, punctuation, emphasis used as heading. | Packet C evidence; legacy heading semantics unchanged. |
+| **WP13a — C3 heading spacing** | C | Six rules: MD018–MD023, including open/closed ATX separators, blank lines and indentation. | Own/reference option and source-range evidence; safe versus review-required fixes; legacy rules unchanged. |
+| **WP13b — C3 heading style and structure** | C | Five rules: MD003, MD025, MD026, MD036 and MD041; consistent style follows the first occurrence. | Packet C evidence; legacy heading semantics unchanged. |
 | **WP14 — D1 lists** | D | Markers, indentation, ordered values, spacing, task checkboxes. | Packet D evidence for list rows. |
 | **WP15 — D2 quotes and inline style** | D | Blockquotes, emphasis/strong/strikethrough markers, hard breaks, horizontal rules. | Packet D evidence for the remaining rows. |
 | **WP16 — E code, HTML, extensions** | E | Code style/language, shell prompts, HTML policy, extension consistency; foreign syntax classified `unsupported-syntax`; `flavor-compatibility` (moved from C by owner decision, 4 December 2026). | Packet E evidence. |
@@ -1146,7 +1148,7 @@ These are planned packages, not completed work.
 | **WP26 — 1.1.0 release** | K | Release identity, notes and archives. | Packet K evidence; tag and release only after separate owner confirmation. |
 
 Order: WP01 → WP02 → WP03–WP06 → WP07–WP08 → WP10 → WP11a → WP11b → WP09a →
-WP09 → WP09b → WP12–WP22 → WP23 → WP24–WP25 → WP26. Every rule package adds its fixtures,
+WP09 → WP09b → WP12 → WP13a → WP13b → WP14–WP22 → WP23 → WP24–WP25 → WP26. Every rule package adds its fixtures,
 messages and ledger rows; it does not wait for J.
 
 #### Configuration and rule semantics
@@ -1428,8 +1430,9 @@ Quarto, Slidev, Dataview fields, Obsidian inline tags), 2 `host-product`
 (mdsmith git hooks and build-recipe safety) and 1 `excluded` (the obsidian-linter
 paste page's "Limitations" section, which is not a rule). No entry is `alias`
 yet: an alias is assigned only after its mapping is validated. Every mapped
-entry starts as `unverified`; since WP09a, all thirteen mapped markdownlint
-entries are `verified` (MD052 with a note on its documented deviation).
+entry starts as `unverified`; since WP13a, seventeen markdownlint entries
+are `verified` (MD052 with a note on its documented deviation). MD018 and
+MD020 are `differs` and remain blocked as aliases; MD013 is also blocked.
 
 Classification moved 24 entries to another packet so that one rule has one
 owner; each keeps its former packet as `plannedPacket`. Examples: all

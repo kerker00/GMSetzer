@@ -8,11 +8,16 @@ import Testing
 private struct ReferenceRecord: Decodable {
     struct Reference: Decodable { let catalogue: String; let revision: String; let version: String }
     struct Option: Decodable {
-        let type: String
+        let type: FixtureValue
         let `default`: FixtureValue
         let minimum: Int?
         let maximum: Int?
         let items: String?
+
+        var typeName: String {
+            if case .string(let name) = type.value { return name }
+            return "integer|array"
+        }
     }
     struct Case: Decodable {
         let file: String
@@ -97,12 +102,12 @@ struct ReferenceLines {
 }
 
 struct AliasAcceptanceTests {
-    static let mapped = ["MD001", "MD009", "MD010", "MD012", "MD024", "MD042", "MD045", "MD047",
+    static let mapped = ["MD001", "MD009", "MD010", "MD012", "MD019", "MD021", "MD022", "MD023", "MD024", "MD042", "MD045", "MD047",
                          "MD051", "MD052", "MD053", "MD056", "MD059"]
 
     private static func fixtures() throws -> [String: [String: RecommendedFixture]] {
         var result: [String: [String: RecommendedFixture]] = [:]
-        for file in ["recommended-cases", "whitespace-cases", "alias-cases", "length-cases"] {
+        for file in ["recommended-cases", "whitespace-cases", "alias-cases", "length-cases", "heading-spacing-cases"] {
             let values = try JSONDecoder().decode([RecommendedFixture].self, from: resource(file))
             result[file] = Dictionary(values.map { ($0.name, $0) }, uniquingKeysWith: { first, _ in first })
         }
@@ -185,13 +190,18 @@ struct AliasAcceptanceTests {
             for option in descriptor.options {
                 guard let profile = schema[option.name] else { continue }
                 #expect(option.defaultValue == profile.default.value, "\(identifier).\(option.name) default")
-                switch (option.kind.shape, profile.type) {
+                switch (option.kind.shape, profile.typeName) {
                 case (.boolean, "boolean"), (.string, "string"), (.regularExpression, "string"): break
                 case (.stringList, "array"): #expect(profile.items == "string", "\(identifier).\(option.name) items")
                 case (.integer(let range), "integer"):
                     #expect(range.lowerBound == (profile.minimum ?? Int.min) && range.upperBound == (profile.maximum ?? Int.max),
                             "\(identifier).\(option.name) range \(range)")
-                default: Issue.record("\(identifier).\(option.name): \(option.kind.shape) is not \(profile.type)")
+                case (.oneOf(let alternatives), "integer|array"):
+                    #expect(profile.type.value == .array([.string("integer"), .string("array")]))
+                    #expect(alternatives == [.integer(in: (profile.minimum ?? Int.min)...(profile.maximum ?? Int.max)),
+                                              .list(of: .integer(in: (profile.minimum ?? Int.min)...(profile.maximum ?? Int.max)))])
+                    #expect(profile.items == "integer")
+                default: Issue.record("\(identifier).\(option.name): \(option.kind.shape) is not \(profile.typeName)")
                 }
             }
             // Every option is set by at least one recorded case.

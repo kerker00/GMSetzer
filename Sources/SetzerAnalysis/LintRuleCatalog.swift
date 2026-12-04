@@ -77,7 +77,7 @@ public struct LintRuleCatalog: Sendable {
     public static let builtIn: LintRuleCatalog = {
         do {
             return try LintRuleCatalog(rules: LegacyLintRules.all + [UnusedSuppressionRule()] + RecommendedRule.all
-                + RecommendedRule.whitespace + RecommendedRule.hygiene + RecommendedRule.length)
+                + RecommendedRule.whitespace + RecommendedRule.hygiene + RecommendedRule.length + RecommendedRule.headingSpacing)
         } catch {
             preconditionFailure("invalid built-in lint catalogue: \(error)")
         }
@@ -204,7 +204,7 @@ public struct LintRuleCatalog: Sendable {
         var pending = descriptor.options
         while let option = pending.popLast() {
             result.append(option.explanation)
-            if case .object(let fields) = option.kind.shape { pending += fields }
+            pending += nestedFields(in: option.kind)
         }
         return result
     }
@@ -239,7 +239,26 @@ public struct LintRuleCatalog: Sendable {
             guard option.kind.accepts(option.defaultValue) else {
                 throw fail("default of option \(option.name) does not match its kind")
             }
-            if case .object(let fields) = option.kind.shape { try validate(options: fields, fail: fail) }
+            try validate(kind: option.kind, fail: fail)
+        }
+    }
+
+    private static func validate(kind: LintOptionKind, fail: (String) -> LintCatalogError) throws {
+        switch kind.shape {
+        case .object(let fields): try validate(options: fields, fail: fail)
+        case .list(let element): try validate(kind: element, fail: fail)
+        case .oneOf(let alternatives):
+            for alternative in alternatives { try validate(kind: alternative, fail: fail) }
+        default: break
+        }
+    }
+
+    private static func nestedFields(in kind: LintOptionKind) -> [LintOptionDescriptor] {
+        switch kind.shape {
+        case .object(let fields): fields
+        case .list(let element): nestedFields(in: element)
+        case .oneOf(let alternatives): alternatives.flatMap { nestedFields(in: $0) }
+        default: []
         }
     }
 }

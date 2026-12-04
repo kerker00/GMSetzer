@@ -1036,7 +1036,8 @@
       "rules": [
         "gmsetzer.lint.atx-heading-missing-space"
       ],
-      "equivalence": "unverified"
+      "equivalence": "differs",
+      "note": "Compared in WP13a; alias remains blocked. Native checks protect multiline code spans. See Docs/Validation/L11/alias-acceptance.json."
     },
     {
       "reference": "markdownlint",
@@ -1046,7 +1047,7 @@
       "rules": [
         "gmsetzer.lint.atx-heading-multiple-spaces"
       ],
-      "equivalence": "unverified"
+      "equivalence": "verified"
     },
     {
       "reference": "markdownlint",
@@ -1056,7 +1057,8 @@
       "rules": [
         "gmsetzer.lint.closed-atx-heading-missing-space"
       ],
-      "equivalence": "unverified"
+      "equivalence": "differs",
+      "note": "Compared in WP13a; alias remains blocked. Native checks protect multiline code spans. MD020 also respects even backslash runs and complete Unicode scalar ranges. See Docs/Validation/L11/alias-acceptance.json."
     },
     {
       "reference": "markdownlint",
@@ -1066,7 +1068,7 @@
       "rules": [
         "gmsetzer.lint.closed-atx-heading-multiple-spaces"
       ],
-      "equivalence": "unverified"
+      "equivalence": "verified"
     },
     {
       "reference": "markdownlint",
@@ -1076,7 +1078,7 @@
       "rules": [
         "gmsetzer.lint.blank-lines-around-headings"
       ],
-      "equivalence": "unverified"
+      "equivalence": "verified"
     },
     {
       "reference": "markdownlint",
@@ -1086,7 +1088,7 @@
       "rules": [
         "gmsetzer.lint.heading-indentation"
       ],
-      "equivalence": "unverified"
+      "equivalence": "verified"
     },
     {
       "reference": "markdownlint",

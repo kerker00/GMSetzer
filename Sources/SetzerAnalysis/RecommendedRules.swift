@@ -114,10 +114,14 @@ struct RecommendedRule: LintRule {
     static func markdownlintEquivalence(identifier: String, hasOptions: Bool) -> LintEquivalence {
         let options: LintParity = hasOptions ? .verified : .notApplicable
         switch identifier {
+        case "MD018", "MD020":
+            // The native checks protect multiline code spans; MD020 also
+            // respects even escape runs and complete Unicode scalar ranges.
+            return LintEquivalence(optionParity: .notApplicable, findingParity: .differs, fixParity: .unverified)
         // MD052 is accepted with one documented deviation (owner decision,
         // 4 December 2026): labels match by Unicode case folding as CommonMark
         // requires, so `[x][STRASSE]` finds `[Straße]`; the reference lowercases only.
-        case "MD001", "MD009", "MD010", "MD012", "MD024", "MD042", "MD045", "MD047", "MD051", "MD052", "MD053", "MD056", "MD059":
+        case "MD001", "MD009", "MD010", "MD012", "MD019", "MD021", "MD022", "MD023", "MD024", "MD042", "MD045", "MD047", "MD051", "MD052", "MD053", "MD056", "MD059":
             return LintEquivalence(optionParity: options, findingParity: .verified, fixParity: .unverified)
         default:
             return .unverified
@@ -130,6 +134,7 @@ struct RecommendedRule: LintRule {
          ("review", ("This edit can change meaning or structure and needs review.", "Diese Änderung kann Bedeutung oder Struktur ändern und muss geprüft werden."))]
             .map { LintMessageTemplate(id.rawValue + "." + $0.0, english: $0.1.0, german: $0.1.1) }
         + options.map { LintMessageTemplate(id.rawValue + ".option." + $0.0, english: $0.3, german: $0.4) }
+        + (id == .blankLinesAroundHeadings ? Self.headingBlankLineMessages : [])
     }
 
     func message(_ suffix: String, _ text: String, _ arguments: [String: SyntaxValue] = [:]) -> DiagnosticMessage {
@@ -138,7 +143,8 @@ struct RecommendedRule: LintRule {
 
     func emit(_ range: SourceRange, setting: LintEffectiveRule, sink: inout LintSink,
               arguments: [String: SyntaxValue] = [:], related: [RelatedDiagnosticLocation] = [],
-              fix: (SourceRange, [UInt8], LintFixSafety)? = nil, consent: Set<LintFixConsent> = []) throws {
+              fix: (SourceRange, [UInt8], LintFixSafety)? = nil, consent: Set<LintFixConsent> = [],
+              findingMessage: DiagnosticMessage? = nil) throws {
         let text = LintMessageTemplate.render(finding.0, arguments: arguments)!
         var fixes: [LintFixDescriptor] = []
         if let (edited, replacement, safety) = fix {
@@ -150,7 +156,7 @@ struct RecommendedRule: LintRule {
         }
         let diagnostic = try DocumentDiagnostic(provider: LintAnalyzer.provider, code: id.rawValue,
             category: category.diagnosticCategory, severity: setting.severity,
-            message: message("finding", text, arguments), location: .source(range), related: related,
+            message: findingMessage ?? message("finding", text, arguments), location: .source(range), related: related,
             fixes: fixes.map(\.fix))
         try sink.emit(LintFinding(rule: id, diagnostic: diagnostic, fixes: fixes))
     }
@@ -169,6 +175,7 @@ struct RecommendedRule: LintRule {
             try whitespace(facts, setting, &sink)
             try hygiene(facts, setting, &sink)
             try length(facts, setting, &sink)
+            try headingSpacing(facts, setting, &sink)
         }
     }
 }
