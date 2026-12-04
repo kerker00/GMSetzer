@@ -68,9 +68,12 @@ The in-development foundation includes native configuration, scoped inline
 directives and twelve `.recommended` checks for headings, whitespace, links,
 images, references, tables, footnotes and front-matter keys, plus six core
 whitespace and line rules (tabs, blank lines, final newline, line endings,
-indentation, repeated spaces). Foreign aliases remain unverified. See the
-[recommended](Docs/README.md#recommended-native-rules) and
-[whitespace](Docs/README.md#core-whitespace-rules) rule contracts.
+indentation, repeated spaces) and nine opt-in text-hygiene checks (typography,
+invalid UTF-8, invisible characters, mojibake, conflict markers, unclosed
+comments). Foreign aliases remain unverified. See the
+[recommended](Docs/README.md#recommended-native-rules),
+[whitespace](Docs/README.md#core-whitespace-rules) and
+[text hygiene](Docs/README.md#text-hygiene-rules) rule contracts.
 This is unreleased; 1.0.0 still supplies three optional native rules.
 
 ## What it provides
