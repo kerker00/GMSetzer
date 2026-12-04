@@ -46,4 +46,4 @@ def generate():
     return ''.join(lines)
 
 if __name__ == '__main__':
-    (ROOT / 'Sources' / 'SetzerParser' / 'InlineTables.swift').write_text(generate())
+    (ROOT / 'Sources' / 'SetzerSyntax' / 'InlineTables.swift').write_text(generate())

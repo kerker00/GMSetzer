@@ -38,7 +38,8 @@ let package = Package(
         // Convenience module re-exporting the above.
         .target(name: "GMSetzer", dependencies: ["SetzerSyntax", "SetzerParser", "SetzerExtensions", "SetzerHTML", "SetzerAnalysis"], swiftSettings: strict),
 
-        .testTarget(name: "SetzerParserTests", dependencies: ["GMSetzer"], swiftSettings: strict),
+        .testTarget(name: "SetzerParserTests", dependencies: ["GMSetzer"],
+                    resources: [.copy("LintFixtures")], swiftSettings: strict),
         // Runs every example of the CommonMark and GFM specifications.
         .testTarget(
             name: "SetzerSpecTests",

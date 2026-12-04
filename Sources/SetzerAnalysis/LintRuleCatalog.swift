@@ -73,7 +73,7 @@ public struct LintRuleCatalog: Sendable {
     /// All rules that ship with GMSetzer, including the three 1.0 rules.
     public static let builtIn: LintRuleCatalog = {
         do {
-            return try LintRuleCatalog(rules: LegacyLintRules.all + [UnusedSuppressionRule()])
+            return try LintRuleCatalog(rules: LegacyLintRules.all + [UnusedSuppressionRule()] + RecommendedRule.all)
         } catch {
             preconditionFailure("invalid built-in lint catalogue: \(error)")
         }

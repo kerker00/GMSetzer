@@ -1294,8 +1294,66 @@ cost; selected callbacks must be measured, not assumed free.
 
 **Planned 1.1:** an additive lint catalogue/configuration/document/workspace/fix API is specified in the [development plan](Development.md#11--comprehensive-native-markdown-linting). Existing `NativeAnalyzer` behaviour and the three-rule `NativeRule` enum remain supported unchanged. No planned name or example in that plan is an available 1.0 API. File/network acquisition and editor underlines remain consumer-owned.
 
-**In development for 1.1 (unreleased, WP03):** the rule catalogue foundation exists. `LintRuleID` validates canonical `gmsetzer.lint.<name>` IDs and the three legacy IDs; `LintRuleDescriptor` carries localisable name/explanation messages, category, tags, scope, default severity, typed options (`LintOptionKind`, `LintValue`, order-preserving `LintObject`), context requirements, required extensions, fix capability and qualified foreign references with separate option/finding/fix parity. `LintRuleCatalog.builtIn` describes the three legacy rules and, since WP08, the opt-in `gmsetzer.lint.unused-suppression` rule, without foreign alias claims. `resolve(_:profile:)` accepts canonical IDs, tags and qualified foreign references; a bare foreign name such as `MD001` resolves only inside its import profile, and an unverified mapping is reported as `unvalidatedAlias` and never runs. WP04 adds `LintAnalyzer.analyze(_:context:configuration:catalog:control:)`: all enabled rules share one lazily built walk of the document; findings are ordered by location (document-level first, then start offset, line before range, end offset), rule ID and discriminator; `LintRunControl` caps findings at 10,000 per document (callers can lower it) and polls cancellation; exceeding the cap, cancelling or skipping a rule for a missing context fact, extension or workspace scope is reported through `completeness` and `skippedRules`, never as a clean pass. Legacy rule IDs run through `NativeAnalyzer` with unchanged findings; only provider and configured severity differ. Other new rule families arrive in the later work packages. WP05 adds `LintMessages.text(for:languageTag:)` with English and German text for every rule name, explanation and option explanation and for every finding and fix title of new rules. Each rule brings its own templates, whose `{name}` placeholders take string or integer arguments; the catalogue rejects a rule with missing, duplicate or placeholder-inconsistent texts. Unknown languages or keys and missing or invalid arguments return the message's default text, and the 1.0 rules' finding texts come unchanged from `NativeAnalysisMessages`. Choosing a language never reruns analysis. WP07 adds native configuration: `LintConfigurationReader.read(_:limits:)` turns caller-supplied JSON or JSONC bytes (`.gmsetzerlint.json(c)`) into a `LintConfigurationLayer` and returns `extends` references unresolved for the host; `LintConfigurationCompiler.compile(_:graph:catalog:limits:)` applies layers from outermost to nearest with presets (`none`, `recommended`, `consistent`, `markdownlint`), selectors, options, path overrides and the directive policy. Every problem becomes a `LintConfigurationIssue` with a range in the configuration bytes and English/German text; invalid parts are dropped and the rest still applies. `LintConfiguration.identity` is canonical and independent of process hashes, and `effectiveRules(for:)` explains each setting's origins. Presets select only rules that exist, so they are still empty; YAML and markdownlint configuration files are reported as unsupported until WP09.
+**In development for 1.1 (unreleased, WP03):** the rule catalogue foundation exists. `LintRuleID` validates canonical `gmsetzer.lint.<name>` IDs and the three legacy IDs; `LintRuleDescriptor` carries localisable name/explanation messages, category, tags, scope, default severity, typed options (`LintOptionKind`, `LintValue`, order-preserving `LintObject`), context requirements, required extensions, fix capability and qualified foreign references with separate option/finding/fix parity. `LintRuleCatalog.builtIn` describes the three legacy rules, the opt-in `gmsetzer.lint.unused-suppression` rule and the twelve WP10 rules below, without foreign alias claims. `resolve(_:profile:)` accepts canonical IDs, tags and qualified foreign references; a bare foreign name such as `MD001` resolves only inside its import profile, and an unverified mapping is reported as `unvalidatedAlias` and never runs. WP04 adds `LintAnalyzer.analyze(_:context:configuration:catalog:control:)`: all enabled rules share one lazily built walk of the document; findings are ordered by location (document-level first, then start offset, line before range, end offset), rule ID and discriminator; `LintRunControl` caps findings at 10,000 per document (callers can lower it) and polls cancellation; exceeding the cap, cancelling or skipping a rule for a missing context fact, extension or workspace scope is reported through `completeness` and `skippedRules`, never as a clean pass. Legacy rule IDs run through `NativeAnalyzer` with unchanged findings; only provider and configured severity differ. Other new rule families arrive in the later work packages. WP05 adds `LintMessages.text(for:languageTag:)` with English and German text for every rule name, explanation and option explanation and for every finding and fix title of new rules. Each rule brings its own templates, whose `{name}` placeholders take string or integer arguments; the catalogue rejects a rule with missing, duplicate or placeholder-inconsistent texts. Unknown languages or keys and missing or invalid arguments return the message's default text, and the 1.0 rules' finding texts come unchanged from `NativeAnalysisMessages`. Choosing a language never reruns analysis. WP07 adds native configuration: `LintConfigurationReader.read(_:limits:)` turns caller-supplied JSON or JSONC bytes (`.gmsetzerlint.json(c)`) into a `LintConfigurationLayer` and returns `extends` references unresolved for the host; `LintConfigurationCompiler.compile(_:graph:catalog:limits:)` applies layers from outermost to nearest with presets (`none`, `recommended`, `consistent`, `markdownlint`), selectors, options, path overrides and the directive policy. Every problem becomes a `LintConfigurationIssue` with a range in the configuration bytes and English/German text; invalid parts are dropped and the rest still applies. `LintConfiguration.identity` is canonical and independent of process hashes, and `effectiveRules(for:)` explains each setting's origins. Presets select only implemented members; `.recommended` now has twelve members, while the additional `.consistent` style members are pending. `.markdownlint` selects only verified executable mappings and is still empty. YAML and markdownlint configuration files are reported as unsupported until WP09.
 
+
+### Recommended native rules
+
+**Unreleased, WP10.** Compile a preset and pass the same parser selections in
+the context; declaring an extension does not reparse the document:
+
+```swift
+let configuration = LintConfigurationCompiler.compile([
+    LintConfigurationLayer(origin: "host", preset: .recommended)
+]).configuration
+let document = MarkdownParser(profile: .gfm).parse(source)
+var context = LintContext()
+context.dialect = .gfm
+context.extensions = Set(Profile.gfm.extensions.map(\.identifier))
+let report = try LintAnalyzer.analyze(document, context: context,
+                                      configuration: configuration)
+```
+
+The following IDs have the `gmsetzer.lint.` prefix and default warning severity.
+Foreign MD numbers are traceability references, **not executable aliases**;
+WP11 must validate complete option/finding profiles before those aliases run.
+The legacy three-rule API keeps its original semantics.
+
+| ID / reference | Defaults, example and exclusions | Advisory fix |
+| --- | --- | --- |
+| `heading-increment` / MD001 | The first heading is unrestricted; `## A` followed by `#### B` skips a level. `front_matter_title` defaults to `^\s*title\s*[:=]`; matching selected front matter implies an initial level one. Empty disables inference. | ATX marker correction, review required; no setext rewrite |
+| `trailing-spaces` / MD009 | `br_spaces: 2`, `code_blocks: false`, `list_item_empty_lines: false`, `strict: false`. A single trailing space warns; exactly two spaces are allowed unless strict mode requires an actual hard break. Code and opaque blocks are excluded by default. | Safe trimming when Markdown meaning is preserved; hard-break removal/code/HTML changes require review |
+| `duplicate-heading` / MD024 | `siblings_only: false`. `# Harbor` and `## Harbor` duplicate; case, inner whitespace and source markup remain distinct. With sibling scope, compare headings under the same enclosing heading. | None; prior heading supplied as a related location |
+| `empty-link` / MD042 | `[chart]()` or `[chart](#)` warns, including resolved reference links. Images and raw HTML links are excluded. | None |
+| `image-alt-text` / MD045 | `![](/map.png)` and HTML `img` without nonempty `alt` warn. Whitespace is nonempty; `aria-hidden="true"` HTML images are excluded. HTML comments/raw-text elements are protected. | None |
+| `link-fragments` / MD051 | `ignore_case: false`, `ignored_pattern: ""`. `[chart](#missing)` warns. Heading slugs, duplicate suffixes, `{#custom-id}`, HTML `id` / `a name`, `#top` and `#L12C2-L14C6` are recognised. External links/images are excluded. | A unique case-only inline-destination correction requires review and `linkRewrite` consent; references have no rewrite |
+| `undefined-reference` / MD052 | `ignored_labels: ["x"]`, `shortcut_syntax: false`. `[chart][missing]` and `[missing][]` warn; ambiguous `[missing]` is opt-in. Code/escaped brackets/resolved inline destinations are protected. | None |
+| `unused-definition` / MD053 | `ignored_definitions: ["//"]`. Unused `[route]: /map` and later duplicate definitions warn. Full, collapsed, shortcut and nested image references keep their definitions. | Removal is safe only for root definitions isolated by blank lines or document edges; adjacent/nested removals need review; a BOM is retained |
+| `table-column-count` / MD056 | In parsed GFM tables, each source row must match the header column count, including cells the parser pads or discards. Escaped pipes do not delimit cells. Unparsed table-like text is excluded. | None |
+| `descriptive-link-text` / MD059 | `prohibited_texts: ["click here", "here", "link", "more"]`, case-insensitive. `[here](/map)` warns. Compare decoded Markdown link text; raw HTML links are excluded. | None |
+| `footnote-undefined` | Requires `footnotes`; `[^missing]` warns when no matching definition exists. Selected footnote bodies are checked; other custom syntax remains opaque. | None |
+| `frontmatter-duplicate-key` | Requires `frontmatter`; repeated mapping keys in the same path warn. Supported: YAML indentation mappings/simple quoted keys/block scalar values; TOML simple/dotted keys and ordinary tables. | Duplicate-line removal requires review; prior key is related |
+
+Regex options use Swift's regex grammar, validated by the compiler; invalid
+patterns are configuration issues. `ignored_pattern` matches the decoded
+fragment **without** its leading `#`. The native heading-slug profile lowercases
+Unicode letters/numbers/marks, retains `_`/`-`, drops other punctuation and maps
+each ASCII space/tab to `-`; duplicate suffixes follow source order. IDs compare
+encoded Unicode scalars, without canonical-equivalence normalisation. Reference
+labels reuse the parser's full Unicode folding and ASCII whitespace policy.
+
+The metadata rule is a declared mapping subset, not a YAML/TOML validator.
+Flow maps, aliases/anchors/tags, tab-indented YAML keys, TOML array tables,
+multiline TOML strings and complex/unsupported quoted-key escapes cause an
+`unsupported-syntax` skip with `incomplete-context`. Braces in quoted scalar
+values/comments are ordinary text. No key is silently sorted or deduplicated.
+The two extension rules are silently inapplicable when selected by the preset
+without their extension; explicitly enabling them then produces a skip.
+
+All findings/fixes have English/German messages and original-byte locations.
+Always check `completeness`; cancellation or the 10,000-finding cap leaves a
+partial report. Safe edits retain expected original bytes and must still be
+applied against the supplied snapshot. Analysis performs no I/O or reparse.
 
 ### Native inline directives (1.1 development, WP08)
 

@@ -1,0 +1,161 @@
+import SetzerSyntax
+
+/// A rule can decline an input grammar without declaring the document clean.
+struct LintUnsupportedSyntax: Error {
+    let detail: String
+}
+
+/// One projected AST content view with exact original-byte mapping.
+struct LintProjection {
+    let bytes: [UInt8]
+    let segments: [SourceRange]
+    let starts: [Int]
+
+    init(_ document: Document, node: Int) {
+        let value = document.nodes[node]
+        segments = value.sourceSegments.isEmpty ? [value.range] : value.sourceSegments
+        var offsets: [Int] = [], count = 0, content: [UInt8] = []
+        for segment in segments {
+            offsets.append(count); count += segment.count
+            content.append(contentsOf: document.source[segment.lowerBound..<segment.upperBound])
+        }
+        starts = offsets; bytes = content
+    }
+
+    func original(_ offset: Int, end: Bool = false) -> Int {
+        var low = 0, high = segments.count
+        while low < high {
+            let mid = (low + high) / 2, upper = starts[mid] + segments[mid].count
+            if end ? upper < offset : upper <= offset { low = mid + 1 } else { high = mid }
+        }
+        guard low < segments.count else { return segments.last!.upperBound }
+        return segments[low].lowerBound + offset - starts[low]
+    }
+
+    func range(_ lower: Int, _ upper: Int) -> SourceRange {
+        SourceRange(original(lower), original(upper, end: true))
+    }
+
+    func logical(_ original: Int) -> Int? {
+        var low = 0, high = segments.count
+        while low < high {
+            let mid = (low + high) / 2
+            if segments[mid].lowerBound <= original { low = mid + 1 } else { high = mid }
+        }
+        guard low > 0, original <= segments[low - 1].upperBound else { return nil }
+        return starts[low - 1] + original - segments[low - 1].lowerBound
+    }
+}
+
+struct LintLine {
+    let start: Int
+    let end: Int
+    let next: Int
+    var range: SourceRange { SourceRange(start, end) }
+}
+
+/// Prefix maxima give logarithmic containment/overlap queries, including
+/// nested ranges. The ranges are not merged or widened.
+struct LintRanges {
+    let values: [SourceRange]
+    let ends: [Int]
+    init(_ ranges: [SourceRange]) {
+        values = ranges.sorted { $0.lowerBound < $1.lowerBound }
+        var maximum = -1
+        ends = values.map { maximum = max(maximum, $0.upperBound); return maximum }
+    }
+    func contains(_ range: SourceRange) -> Bool {
+        let last = before(range.lowerBound, inclusive: true)
+        return last > 0 && ends[last - 1] >= range.upperBound
+    }
+    func intersects(_ range: SourceRange) -> Bool {
+        let last = before(range.upperBound, inclusive: false)
+        return last > 0 && ends[last - 1] > range.lowerBound
+    }
+    private func before(_ offset: Int, inclusive: Bool) -> Int {
+        var low = 0, high = values.count
+        while low < high {
+            let mid = (low + high) / 2
+            if inclusive ? values[mid].lowerBound <= offset : values[mid].lowerBound < offset { low = mid + 1 }
+            else { high = mid }
+        }
+        return low
+    }
+}
+
+/// Shared facts for the recommended slice. Unknown extension subtrees stay opaque.
+final class RecommendedFacts {
+    let document: Document
+    let context: LintContext
+    let indices: [Int]
+    let parents: [Int: Int]
+    private let byKind: [NodeKind: [Int]]
+
+    init(document: Document, context: LintContext) {
+        self.document = document; self.context = context
+        var result: [Int] = [], parents: [Int: Int] = [:], table: [NodeKind: [Int]] = [:]
+        var pending: [(Int, Int?)] = [(0, nil)]
+        while let (index, parent) = pending.popLast() {
+            let node = document.nodes[index]
+            result.append(index); table[node.kind, default: []].append(index)
+            parents[index] = parent
+            if case .custom = node.data, node.kind != NodeKind("footnotes.definition") { continue }
+            for child in document.children(of: index).reversed() { pending.append((child, index)) }
+        }
+        indices = result; self.parents = parents; byKind = table
+    }
+
+    func nodes(_ kind: NodeKind) -> [Int] { byKind[kind] ?? [] }
+
+    private var lineStorage: [LintLine]?
+    var lines: [LintLine] {
+        if let lineStorage { return lineStorage }
+        var result: [LintLine] = [], start = 0, offset = 0
+        let bytes = document.source
+        while offset < bytes.count {
+            if bytes[offset] == 10 || bytes[offset] == 13 {
+                let end = offset
+                offset += bytes[offset] == 13 && offset + 1 < bytes.count && bytes[offset + 1] == 10 ? 2 : 1
+                result.append(LintLine(start: start, end: end, next: offset)); start = offset
+            } else { offset += 1 }
+        }
+        result.append(LintLine(start: start, end: bytes.count, next: bytes.count))
+        lineStorage = result; return result
+    }
+
+    private var referenceStorage: LintReferenceFacts?
+    var references: LintReferenceFacts {
+        if let referenceStorage { return referenceStorage }
+        let value = LintReferenceFacts(self); referenceStorage = value; return value
+    }
+
+    private var htmlStorage: [LintHTMLElement]?
+    var html: [LintHTMLElement] {
+        if let htmlStorage { return htmlStorage }
+        let value = LintHTMLFacts.elements(self); htmlStorage = value; return value
+    }
+
+    func text(_ index: Int) -> String { document.plainText(of: index) }
+    func sourceText(_ range: SourceRange) -> String {
+        String(decoding: document.source[range.lowerBound..<range.upperBound], as: UTF8.self)
+    }
+    func line(containing offset: Int) -> LintLine {
+        let values = lines
+        var low = 0, high = values.count
+        while low < high {
+            let mid = (low + high) / 2
+            if values[mid].start <= offset { low = mid + 1 } else { high = mid }
+        }
+        return values[max(0, low - 1)]
+    }
+}
+
+extension LintObject {
+    func flag(_ name: String) -> Bool { if case .boolean(let value) = self[name] { value } else { false } }
+    func integer(_ name: String) -> Int { if case .integer(let value) = self[name] { value } else { 0 } }
+    func text(_ name: String) -> String { if case .string(let value) = self[name] { value } else { "" } }
+    func strings(_ name: String) -> [String] {
+        guard case .array(let values) = self[name] else { return [] }
+        return values.compactMap { if case .string(let value) = $0 { value } else { nil } }
+    }
+}
