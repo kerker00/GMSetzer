@@ -20,6 +20,12 @@ extension RecommendedRule {
             }
             return
         }
+        let links = facts.nodes(.link).filter { index in
+            guard id == .linkFragments else { return true }
+            if case .link(let destination, _) = facts.document.nodes[index].data { return destination.hasPrefix("#") && destination.count > 1 }
+            return false
+        }
+        guard !links.isEmpty else { return }
         var anchors = Set<LintAnchor>(), foldedAnchors: [LintAnchor: Set<LintAnchor>] = [:]
         if id == .linkFragments {
             for element in facts.html {
@@ -48,7 +54,7 @@ extension RecommendedRule {
         let prohibited = Set(setting.options.strings("prohibited_texts").map { $0.lowercased() })
         let ignored = setting.options.text("ignored_pattern")
         let regex = ignored.isEmpty ? nil : try? Regex<AnyRegexOutput>(ignored)
-        for index in facts.nodes(.link) {
+        for index in links {
             guard !sink.isCancelled() else { throw LintStop.cancelled }
             let node = facts.document.nodes[index]
             guard case .link(let destination, _) = node.data else { continue }

@@ -38,6 +38,9 @@ struct LintReferenceFacts {
         }
         let groups = facts.nodes(.paragraph) + facts.nodes(.heading) + facts.nodes(.tableCell)
         for group in groups {
+            let node = document.nodes[group]
+            let segments = node.sourceSegments.isEmpty ? [node.range] : node.sourceSegments
+            guard segments.contains(where: { document.source[$0.lowerBound..<$0.upperBound].contains(91) }) else { continue }
             let projection = LintProjection(document, node: group), bytes = projection.bytes
             var protected: [Int: Int] = [:], resolved: [Int: Int] = [:]
             var pending = document.children(of: group)
@@ -50,7 +53,8 @@ struct LintReferenceFacts {
                     protected[start] = max(protected[start] ?? start, end)
                 case .link, .image:
                     resolved[start] = max(resolved[start] ?? start, end)
-                    if let label = Self.resolvedLabel(LintProjection(document, node: child).bytes) {
+                    if !known.isEmpty, value.range.count > 0, document.source[value.range.upperBound - 1] == 93,
+                       let label = Self.resolvedLabel(LintProjection(document, node: child).bytes) {
                         used.insert(InlineDecoding.label(label))
                     }
                     // An outer inline link may contain a reference image.

@@ -122,6 +122,14 @@ parity. All ten foreign references remain unverified for WP11. The reference
 runner consumes the reference's public API; no implementation or foreign test
 body is copied. The receipt includes input, package and dependency-lock hashes.
 
+The first executed baseline exceeded the 5/50 ms ceilings at 100 KB / 1 MB.
+A scoped 1 MB sampling profile identified temporary child/projection arrays
+and reference scanning as the main costs. The follow-up implementation uses
+a flat parent table, walks sibling links without per-node child arrays, avoids
+projection work where no bracket exists and constructs anchors only for actual
+fragment links. The original measurements remain evidence, not replaced results;
+the control run must identify its own source/binary hashes.
+
 For WP03–WP05 the complete `swift test`, `swift test -c release` and the full
 Python suite did not run before merge. They were run afterwards on 4 December
 2026 at `eaa5e0f` (library sources identical to merged `main` `c3d8647`) on macOS

@@ -14,7 +14,13 @@ struct LintProjection {
     init(_ document: Document, node: Int) {
         let value = document.nodes[node]
         segments = value.sourceSegments.isEmpty ? [value.range] : value.sourceSegments
+        if segments.count == 1 {
+            let segment = segments[0]
+            starts = [0]; bytes = Array(document.source[segment.lowerBound..<segment.upperBound]); return
+        }
         var offsets: [Int] = [], count = 0, content: [UInt8] = []
+        offsets.reserveCapacity(segments.count)
+        content.reserveCapacity(segments.reduce(0) { $0 + $1.count })
         for segment in segments {
             offsets.append(count); count += segment.count
             content.append(contentsOf: document.source[segment.lowerBound..<segment.upperBound])
@@ -88,19 +94,24 @@ final class RecommendedFacts {
     let document: Document
     let context: LintContext
     let indices: [Int]
-    let parents: [Int: Int]
+    let parents: [Int]
     private let byKind: [NodeKind: [Int]]
 
     init(document: Document, context: LintContext) {
         self.document = document; self.context = context
-        var result: [Int] = [], parents: [Int: Int] = [:], table: [NodeKind: [Int]] = [:]
+        var result: [Int] = [], parents = Array(repeating: -1, count: document.nodes.count)
+        var table: [NodeKind: [Int]] = [:]
+        result.reserveCapacity(document.nodes.count)
         var pending: [(Int, Int?)] = [(0, nil)]
         while let (index, parent) = pending.popLast() {
             let node = document.nodes[index]
             result.append(index); table[node.kind, default: []].append(index)
-            parents[index] = parent
+            parents[index] = parent ?? -1
             if case .custom = node.data, node.kind != NodeKind("footnotes.definition") { continue }
-            for child in document.children(of: index).reversed() { pending.append((child, index)) }
+            let start = pending.count
+            var child = node.firstChild
+            while let next = child { pending.append((next, index)); child = document.nodes[next].nextSibling }
+            pending[start...].reverse()
         }
         indices = result; self.parents = parents; byKind = table
     }

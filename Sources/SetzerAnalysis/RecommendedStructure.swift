@@ -6,7 +6,8 @@ extension RecommendedRule {
         var previous: Int?
         if !duplicates {
             let pattern = setting.options.text("front_matter_title")
-            if !pattern.isEmpty, let regex = try? Regex<AnyRegexOutput>(pattern) {
+            if !facts.nodes(NodeKind("frontmatter.block")).isEmpty, !pattern.isEmpty,
+               let regex = try? Regex<AnyRegexOutput>(pattern) {
                 for node in facts.nodes(NodeKind("frontmatter.block")) {
                     let projection = LintProjection(facts.document, node: node)
                     let text = String(decoding: projection.bytes, as: UTF8.self)
@@ -85,6 +86,7 @@ extension RecommendedRule {
     }
 
     func references(_ facts: RecommendedFacts, _ setting: LintEffectiveRule, _ sink: inout LintSink) throws {
+        if id == .unusedDefinition && facts.nodes(.referenceDefinition).isEmpty { return }
         let references = facts.references
         if id == .unusedDefinition {
             let ignored = Set(setting.options.strings("ignored_definitions").map(InlineDecoding.label))
