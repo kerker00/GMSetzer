@@ -96,7 +96,8 @@ extension LintConfigurationLayer {
     ///   - rules: The rules to reset; IDs outside `catalog` are ignored.
     ///   - target: `.inherited` removes the layer's influence on the rules;
     ///     `.ruleDefaults` keeps their enabled state and sets the descriptor's
-    ///     default severity and options.
+    ///     default severity and options. Any other target leaves the layer
+    ///     unchanged.
     ///   - catalog: The catalogue the layer is compiled against.
     public func resetting(_ rules: Set<LintRuleID>, to target: LintResetTarget = .inherited,
                           catalog: LintRuleCatalog = .builtIn) -> LintConfigurationLayer {
