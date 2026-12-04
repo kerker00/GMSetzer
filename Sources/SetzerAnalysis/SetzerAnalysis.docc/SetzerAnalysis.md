@@ -42,3 +42,21 @@ Applications can use the stable key/argument catalogue for other translations.
 - ``LintImportProfile``
 - ``LintSelectorResolution``
 - ``LintSelectorStatus``
+
+### GMSetzer Lint analysis (in development for 1.1)
+- ``LintAnalyzer``
+- ``LintReport``
+- ``LintFinding``
+- ``LintCompleteness``
+- ``LintSkippedRule``
+- ``LintSkipReason``
+- ``LintRunControl``
+- ``LintContext``
+- ``LintDocumentKey``
+- ``LintTokenizer``
+- ``LintConfiguration``
+- ``LintEffectiveRule``
+- ``LintSettingOrigin``
+- ``LintFixDescriptor``
+- ``LintFixSafety``
+- ``LintFixConsent``

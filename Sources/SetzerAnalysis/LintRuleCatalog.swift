@@ -40,10 +40,15 @@ public struct LintSelectorResolution: Hashable, Sendable {
     public let status: LintSelectorStatus
 }
 
-/// A rule the catalogue can describe. Built-in rules conform internally;
-/// the requirements use public types only, so a public form remains possible.
+/// A rule the catalogue can describe and the analyzer can run. Built-in rules
+/// conform internally. The descriptor and findings use public types only, and
+/// shared traversal state is reached through `LintWalk`/`LintSink`, so a public
+/// custom-rule form remains possible later without changing public types.
 protocol LintRule: Sendable {
     var descriptor: LintRuleDescriptor { get }
+    /// Emits findings for one enabled setting. Must not mutate the document,
+    /// reparse or consult anything outside `walk`.
+    func check(_ walk: LintWalk, setting: LintEffectiveRule, into sink: inout LintSink) throws
 }
 
 /// Rejected catalogue construction: a programming error in rule definitions.
@@ -86,6 +91,10 @@ public struct LintRuleCatalog: Sendable {
 
     public func descriptor(for id: LintRuleID) -> LintRuleDescriptor? {
         index[id].map { descriptors[$0] }
+    }
+
+    func rule(for id: LintRuleID) -> (any LintRule)? {
+        index[id].map { rules[$0] }
     }
 
     /// Resolves a canonical ID, a qualified foreign alias, a tag or, inside the
@@ -182,6 +191,19 @@ public struct LintRuleCatalog: Sendable {
 enum LegacyLintRules {
     struct Rule: LintRule {
         let descriptor: LintRuleDescriptor
+
+        /// Reuses the 1.0 findings unchanged except for provider and the
+        /// configured severity. The existing trailing-whitespace fix only
+        /// removes prose/heading trivia, so it stays safe.
+        func check(_ walk: LintWalk, setting: LintEffectiveRule, into sink: inout LintSink) throws {
+            for legacy in try walk.legacyFindings(for: descriptor.id) {
+                let diagnostic = try DocumentDiagnostic(provider: LintAnalyzer.provider, code: legacy.code,
+                    category: legacy.category, severity: setting.severity, message: legacy.message,
+                    location: legacy.location, related: legacy.related, fixes: legacy.fixes)
+                try sink.emit(LintFinding(rule: descriptor.id, diagnostic: diagnostic,
+                    fixes: legacy.fixes.map { LintFixDescriptor(fix: $0, safety: .safe) }))
+            }
+        }
     }
 
     static let all: [any LintRule] = [

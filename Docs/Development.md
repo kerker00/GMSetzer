@@ -14,7 +14,7 @@
 
 ## Current state
 
-**4 December 2026 planning update:** the owner selected comprehensive native linting as 1.1 and paused further consuming-editor implementation until that library milestone is ready. Vale is excluded. The [1.1 execution plan](#11--comprehensive-native-markdown-linting) defines scope, pinned references, API boundaries, packets, PR-sized work packages and acceptance gates. WP01 adds the machine-readable [reference ledger](Validation/L11/reference-ledger.json): the 427 frozen entries map to 168 planned native rules, all of which remain in 1.1 scope by owner decision. WP02 records the [proposed additive API](#proposed-additive-api-wp02-for-owner-review) with the owner decisions A–D of 4 December 2026. WP03 implements its catalogue part: rule IDs, descriptors, typed options and values, foreign references and selector resolution, with the three legacy rules as the only built-in descriptors. Analysis, configuration and new rules follow in later packages. It is planned work; released runtime remains 1.0.0 and no new validation is claimed. The existing parser-throughput branch is independent and preserved.
+**4 December 2026 planning update:** the owner selected comprehensive native linting as 1.1 and paused further consuming-editor implementation until that library milestone is ready. Vale is excluded. The [1.1 execution plan](#11--comprehensive-native-markdown-linting) defines scope, pinned references, API boundaries, packets, PR-sized work packages and acceptance gates. WP01 adds the machine-readable [reference ledger](Validation/L11/reference-ledger.json): the 427 frozen entries map to 168 planned native rules, all of which remain in 1.1 scope by owner decision. WP02 records the [proposed additive API](#proposed-additive-api-wp02-for-owner-review) with the owner decisions A–D of 4 December 2026. WP03 implements its catalogue part: rule IDs, descriptors, typed options and values, foreign references and selector resolution, with the three legacy rules as the only built-in descriptors. WP04 adds single-document analysis: `LintAnalyzer`, `LintReport`, `LintFinding`, `LintRunControl` with finding limit and cancellation, skipped-rule reporting, `LintContext`/`LintDocumentKey`, `LintFixDescriptor` and an immutable `LintConfiguration` whose only public value is `.off` until the WP07 compiler. Configuration compilation and new rules follow in later packages. It is planned work; released runtime remains 1.0.0 and no new validation is claimed. The existing parser-throughput branch is independent and preserved.
 
 23 November 2026: M8 merged through PR #30 at `5f81308`. Release preparation
 PR #31 merged at `418882f`, setting identity `1.0.0`, finalising the notes and
@@ -715,10 +715,11 @@ public struct LintDocumentKey: Hashable, Comparable, Sendable {
 public struct LintContext: Sendable {
     public var key: LintDocumentKey?
     public var dialect: MarkdownDialect = .commonMark
-    public var clock: LintTimestamp?               // supplied value, never the system clock
+    public var extensions: Set<String>             // added in WP04: a Document does not record its parser extensions
+    public var clock: LintTimestamp?               // supplied value, never the system clock; arrives with its first rule (G)
     public var tokenizer: LintTokenizer?
     public var lexicons: [String: [String]]        // named literal term lists
-    public var foreignRegions: [LintForeignRegion] // validated opaque regions
+    public var foreignRegions: [LintForeignRegion] // validated opaque regions; arrives with packet E
     public var pasteFragment: SourceRange?         // fragment inside the supplied snapshot
     public var facts: LintObject                   // further named, typed facts
     public init()
@@ -945,7 +946,7 @@ These are planned packages, not completed work.
 | **WP02 — API proposal review** | A | Final additive signatures for the planned values/services, including low-level fix metadata. Documentation only. | Owner has reviewed and accepted the signatures. |
 | **WP03 — catalogue types** | A | `LintRuleID`, `LintRuleDescriptor`, `LintRuleCatalog`, `LintForeignRuleReference`, `LintValue` and typed options; the three legacy rules described without new enum cases. | API check shows only additive changes; legacy golden results unchanged. |
 | **WP04 — analyzer and report** | A | `LintAnalyzer`, `LintReport`, `LintRunControl`: shared single traversal, deterministic ordering, completeness, limits and cancellation. | Ordering/source-position tests; off mode produces no findings. |
-| **WP05 — messages and fix metadata** | A | `LintMessages` English/German infrastructure and `LintFixDescriptor` (`safe` / `review-required`). | Every later rule can ship its messages and fixes with it. |
+| **WP05 — messages** | A | `LintMessages` English/German infrastructure. `LintFixDescriptor` (`safe` / `review-required`) moved to WP04 because `LintFinding` needs it. | Every later rule can ship its messages with it. |
 | **WP06 — analysis measurement baseline** | A/J | Committed harness for pure analysis cost with frozen inputs. | Harness committed; the measured run follows owner authorisation. |
 | **WP07 — native configuration** | B | `LintConfiguration`, compiler, `.none`/`.recommended`/`.consistent`, canonical identity, JSON/JSONC reader for `.gmsetzerlint.json(c)`. | Precedence/unknown-option tests; configuration issues separate from findings. |
 | **WP08 — inline directives** | B | Native directives in eligible HTML comments only; scoped suppressions. | Code/escaped/malformed directive cases. |
