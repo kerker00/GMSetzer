@@ -34,6 +34,8 @@ Applications can use the stable key/argument catalogue for other translations.
 - ``LintContextRequirement``
 - ``LintOptionDescriptor``
 - ``LintOptionKind``
+- ``LintOptionControl``
+- ``LintRuleAvailability``
 - ``LintValue``
 - ``LintObject``
 - ``LintForeignRuleReference``
@@ -80,3 +82,8 @@ Applications can use the stable key/argument catalogue for other translations.
 - ``LintConfiguration``
 - ``LintEffectiveRule``
 - ``LintSettingOrigin``
+- ``LintFixOffer``
+- ``LintConfigurationWriter``
+- ``LintConfigurationWriteResult``
+- ``LintRuleDifference``
+- ``LintResetTarget``

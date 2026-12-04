@@ -32,6 +32,23 @@ public struct LintDirectivePolicy: RawRepresentable, Hashable, Sendable {
     public static let disabled = LintDirectivePolicy(rawValue: "disabled")
 }
 
+/// Which fixes findings offer. Open set.
+///
+/// Findings stay the same; only their proposals are filtered, so a host can
+/// switch fixes off without switching rules off. Consents that individual
+/// fixes need are granted when fixes are applied, not here.
+public struct LintFixOffer: RawRepresentable, Hashable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    /// Every fix a rule proposes. The default.
+    public static let all = LintFixOffer(rawValue: "all")
+    /// Only fixes whose safety is `.safe`.
+    public static let safe = LintFixOffer(rawValue: "safe")
+    /// No fix; findings carry no proposals.
+    public static let none = LintFixOffer(rawValue: "none")
+}
+
 /// A change to one or more rules. `nil` members keep the inherited value.
 public struct LintRuleSetting: Hashable, Sendable {
     public var enabled: Bool?
@@ -91,16 +108,19 @@ public struct LintConfigurationLayer: Hashable, Sendable {
     public var pathOverrides: [LintPathOverride]
     /// `nil` keeps the inherited policy; the default is `.native`.
     public var directives: LintDirectivePolicy?
+    /// `nil` keeps the inherited offer; the default is `.all`.
+    public var fixes: LintFixOffer?
 
     public init(origin: String, profile: LintImportProfile = .native, preset: LintPreset? = nil,
                 assignments: [LintRuleAssignment] = [], pathOverrides: [LintPathOverride] = [],
-                directives: LintDirectivePolicy? = nil) {
+                directives: LintDirectivePolicy? = nil, fixes: LintFixOffer? = nil) {
         self.origin = origin
         self.profile = profile
         self.preset = preset
         self.assignments = assignments
         self.pathOverrides = pathOverrides
         self.directives = directives
+        self.fixes = fixes
     }
 }
 
@@ -137,11 +157,22 @@ public struct LintConfigurationIssue: Hashable, Sendable {
     public let range: SourceRange?
     /// Localisable text; its `subject` argument names the offending item.
     public let message: DiagnosticMessage
+    /// The selector of the assignment the issue concerns, as written.
+    public let selector: String?
+    /// The rule the issue concerns, when one is known.
+    public let rule: LintRuleID?
+    /// The option name the issue concerns, for unknown options and invalid
+    /// option values.
+    public let option: String?
 
-    init(_ code: LintConfigurationIssueCode, origin: String, range: SourceRange?, subject: String) {
+    init(_ code: LintConfigurationIssueCode, origin: String, range: SourceRange?, subject: String,
+         selector: String? = nil, rule: LintRuleID? = nil, option: String? = nil) {
         self.code = code
         self.origin = origin
         self.range = range
+        self.selector = selector
+        self.rule = rule
+        self.option = option
         message = DiagnosticMessage("gmsetzer.lint.configuration." + code.rawValue,
             arguments: ["subject": .string(subject)],
             defaultText: LintConfigurationIssue.englishTemplates[code.rawValue].map {

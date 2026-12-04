@@ -38,6 +38,7 @@ public enum LintConfigurationCompiler {
 
         var steps: [LintConfiguration.Step] = []
         var directives = LintDirectivePolicy.native
+        var fixes = LintFixOffer.all
         for layer in accepted {
             if let preset = layer.preset {
                 if let members = members(of: preset, catalog: catalog) {
@@ -71,8 +72,15 @@ public enum LintConfigurationCompiler {
                     issues.append(.init(.invalidValue, origin: layer.origin, range: nil, subject: "directives \(policy.rawValue)"))
                 }
             }
+            if let offer = layer.fixes {
+                if [.all, .safe, .none].contains(offer) {
+                    fixes = offer
+                } else {
+                    issues.append(.init(.invalidValue, origin: layer.origin, range: nil, subject: "fixes \(offer.rawValue)"))
+                }
+            }
         }
-        return LintConfigurationResult(configuration: LintConfiguration(steps: steps, directives: directives),
+        return LintConfigurationResult(configuration: LintConfiguration(steps: steps, directives: directives, fixes: fixes),
                                        issues: issues)
     }
 
@@ -102,8 +110,9 @@ public enum LintConfigurationCompiler {
                                 catalog: LintRuleCatalog,
                                 issues: inout [LintConfigurationIssue]) -> [LintConfiguration.Step] {
         let resolution = catalog.resolve(assignment.selector, profile: layer.profile)
-        func issue(_ code: LintConfigurationIssueCode, _ subject: String) {
-            issues.append(.init(code, origin: layer.origin, range: assignment.range, subject: subject))
+        func issue(_ code: LintConfigurationIssueCode, _ subject: String, rule: LintRuleID? = nil, option: String? = nil) {
+            issues.append(.init(code, origin: layer.origin, range: assignment.range, subject: subject,
+                                selector: assignment.selector, rule: rule, option: option))
         }
         switch resolution.status {
         case .canonical, .alias, .tag: break
@@ -121,11 +130,11 @@ public enum LintConfigurationCompiler {
             var accepted: [(key: String, value: LintValue)] = []
             for (name, value) in assignment.setting.options {
                 guard let option = descriptor.options.first(where: { $0.name == name }) else {
-                    issue(.unknownOption, "\(id.rawValue): \(name)")
+                    issue(.unknownOption, "\(id.rawValue): \(name)", rule: id, option: name)
                     continue
                 }
                 guard option.kind.accepts(value) else {
-                    issue(.invalidValue, "\(id.rawValue): \(name)")
+                    issue(.invalidValue, "\(id.rawValue): \(name)", rule: id, option: name)
                     continue
                 }
                 accepted.append((name, value))

@@ -139,7 +139,8 @@ public enum LintAnalyzer {
         }
 
         var completeness: LintCompleteness = skipped.isEmpty ? .complete : .incompleteContext
-        var sink = LintSink(source: document.source, limit: control.findingLimit, isCancelled: control.isCancelled)
+        var sink = LintSink(source: document.source, limit: control.findingLimit, isCancelled: control.isCancelled,
+                            fixes: configuration.fixes)
         var directives: LintDirectives?
         if !runnable.isEmpty {
             let walk = LintWalk(document: document, context: context,
@@ -198,7 +199,7 @@ public enum LintAnalyzer {
         }
     }
 
-    private static func skipReason(_ descriptor: LintRuleDescriptor,
+    static func skipReason(_ descriptor: LintRuleDescriptor,
                                    context: LintContext) -> (reason: LintSkipReason, detail: String)? {
         if descriptor.scope != .document { return (.workspaceScope, descriptor.scope.rawValue) }
         for extensionName in descriptor.requiredExtensions.sorted() where !context.extensions.contains(extensionName) {
@@ -253,12 +254,14 @@ struct LintSink {
     let source: [UInt8]
     let limit: Int
     let isCancelled: @Sendable () -> Bool
+    let fixes: LintFixOffer
     private(set) var findings: [LintFinding] = []
     var directives: LintDirectives?
-    init(source: [UInt8], limit: Int, isCancelled: @escaping @Sendable () -> Bool) {
+    init(source: [UInt8], limit: Int, isCancelled: @escaping @Sendable () -> Bool, fixes: LintFixOffer = .all) {
         self.source = source
         self.limit = limit
         self.isCancelled = isCancelled
+        self.fixes = fixes
     }
 
     mutating func emit(_ finding: LintFinding) throws {
@@ -267,7 +270,18 @@ struct LintSink {
         try finding.diagnostic.validate(in: source)
         if directives?.suppresses(finding) == true { return }
         guard findings.count < limit else { throw LintStop.findingLimit }
-        findings.append(finding)
+        findings.append(try offered(finding))
+    }
+
+    /// The finding with only the fixes the configuration offers.
+    private func offered(_ finding: LintFinding) throws -> LintFinding {
+        let kept = finding.fixes.filter { fixes == .all || (fixes == .safe && $0.safety == .safe) }
+        guard kept.count != finding.fixes.count else { return finding }
+        let old = finding.diagnostic
+        let diagnostic = try DocumentDiagnostic(provider: old.provider, code: old.code, category: old.category,
+                                                severity: old.severity, message: old.message, location: old.location,
+                                                related: old.related, fixes: kept.map(\.fix))
+        return LintFinding(rule: finding.rule, diagnostic: diagnostic, discriminator: finding.discriminator, fixes: kept)
     }
 }
 
