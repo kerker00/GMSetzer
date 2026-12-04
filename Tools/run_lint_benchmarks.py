@@ -28,9 +28,10 @@ def result_metrics(text, expected):
             raise RuntimeError("Unsupported metric or empty samples")
         metrics[cells[0]] = {"p50": str(value), "samples": samples}
     wall = [key for key in metrics if key.startswith("Time (wall clock)")]
-    if len(metrics) != 3 or len(wall) != 1 or "(μs)" not in wall[0] or Decimal(metrics[wall[0]]["p50"]) <= 0:
-        raise RuntimeError("Expected positive wall time in microseconds and both allocation metrics")
-    return {"wallMillisecondsP50": str(Decimal(metrics[wall[0]]["p50"]) / 1000), "metrics": metrics}
+    if len(metrics) != 3 or len(wall) != 1 or "(μs)" not in wall[0]:
+        raise RuntimeError("Expected wall time in microseconds and both allocation metrics")
+    value = Decimal(metrics[wall[0]]["p50"])
+    return {"wallMillisecondsP50": str(value / 1000), "wallP50DisplayRoundedToZero": value == 0, "metrics": metrics}
 
 
 def sha(path):
