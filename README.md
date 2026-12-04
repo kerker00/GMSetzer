@@ -70,10 +70,12 @@ images, references, tables, footnotes and front-matter keys, plus six core
 whitespace and line rules (tabs, blank lines, final newline, line endings,
 indentation, repeated spaces) and nine opt-in text-hygiene checks (typography,
 invalid UTF-8, invisible characters, mojibake, conflict markers, unclosed
-comments). Foreign aliases remain unverified. See the
+comments). All thirteen mapped markdownlint rule numbers are accepted aliases
+after an executed comparison with the pinned reference. See the
 [recommended](Docs/README.md#recommended-native-rules),
-[whitespace](Docs/README.md#core-whitespace-rules) and
-[text hygiene](Docs/README.md#text-hygiene-rules) rule contracts.
+[whitespace](Docs/README.md#core-whitespace-rules),
+[text hygiene](Docs/README.md#text-hygiene-rules) and
+[alias](Docs/README.md#markdownlint-aliases) contracts.
 This is unreleased; 1.0.0 still supplies three optional native rules.
 
 ## What it provides

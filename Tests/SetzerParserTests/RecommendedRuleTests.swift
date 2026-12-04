@@ -3,7 +3,7 @@ import GMSetzer
 import Testing
 @testable import SetzerAnalysis
 
-private struct FixtureValue: Decodable {
+struct FixtureValue: Decodable, Equatable {
     let value: LintValue
     init(from decoder: any Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -16,7 +16,7 @@ private struct FixtureValue: Decodable {
     }
 }
 
-private struct RecommendedFixture: Decodable {
+struct RecommendedFixture: Decodable {
     let name: String
     let rule: String
     let source: String
@@ -24,6 +24,14 @@ private struct RecommendedFixture: Decodable {
     let options: [String: FixtureValue]?
     let extensions: [String]?
     let completeness: String?
+    /// The pinned markdownlint rule this case is also executed against.
+    let reference: String?
+    /// Why native findings knowingly differ from the reference for this case.
+    let divergence: String?
+
+    var lintOptions: LintObject {
+        LintObject((options ?? [:]).sorted { $0.key < $1.key }.map { ($0.key, $0.value.value) })!
+    }
 }
 
 func lintParser(_ extensions: [String] = []) -> MarkdownParser {
@@ -42,14 +50,13 @@ func lintRecommended(_ source: String, rule: LintRuleID, options: LintObject = .
 }
 
 struct RecommendedRuleTests {
-    @Test(arguments: ["recommended-cases", "whitespace-cases", "hygiene-cases"])
+    @Test(arguments: ["recommended-cases", "whitespace-cases", "hygiene-cases", "alias-cases"])
     func independentlyAuthoredRuleFixtures(file: String) throws {
         let url = try #require(Bundle.module.url(forResource: file, withExtension: "json", subdirectory: "LintFixtures"))
         let fixtures = try JSONDecoder().decode([RecommendedFixture].self, from: Data(contentsOf: url))
         for fixture in fixtures {
             let rule = try #require(LintRuleID("gmsetzer.lint." + fixture.rule))
-            let options = LintObject((fixture.options ?? [:]).sorted { $0.key < $1.key }.map { ($0.key, $0.value.value) })!
-            let report = try lintRecommended(fixture.source, rule: rule, options: options, extensions: fixture.extensions ?? [])
+            let report = try lintRecommended(fixture.source, rule: rule, options: fixture.lintOptions, extensions: fixture.extensions ?? [])
             let sourceIndex = SourceIndex(report.source)
             let lines = report.findings.compactMap { finding -> Int? in
                 if case .source(let range) = finding.diagnostic.location { return sourceIndex.position(atUTF8Offset: range.lowerBound)?.line }
@@ -74,9 +81,7 @@ struct RecommendedRuleTests {
         #expect(report.findings.map(\.rule) == [.headingIncrement])
         #expect(report.skippedRules.isEmpty)
         #expect(report.completeness == .complete)
-        let unverified = LintConfigurationCompiler.compile([LintConfigurationLayer(origin: "host", preset: .markdownlint)])
-        #expect(unverified.configuration.effectiveRules(for: nil).isEmpty)
-        #expect(LintRuleCatalog.builtIn.resolve("markdownlint/MD001").status == .unvalidatedAlias)
+        #expect(LintRuleCatalog.builtIn.resolve("markdownlint/MD001").status == .alias)
     }
 
     @Test func safeWhitespaceAndDefinitionFixesPreserveRenderedMeaning() throws {

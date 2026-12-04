@@ -145,7 +145,8 @@
     "rule": "multiple-blank-lines",
     "source": "Harbor\n\n\n",
     "lines": [
-      3
+      3,
+      4
     ],
     "reference": "MD012"
   },
@@ -162,7 +163,9 @@
     "name": "HTML comment block",
     "rule": "multiple-blank-lines",
     "source": "<!--\n\n\n-->\n",
-    "lines": [],
+    "lines": [
+      3
+    ],
     "reference": "MD012"
   },
   {
@@ -217,9 +220,7 @@
     "name": "whitespace-only last line",
     "rule": "final-newline",
     "source": "Harbor\n  ",
-    "lines": [
-      2
-    ],
+    "lines": [],
     "reference": "MD047"
   },
   {

@@ -1,0 +1,115 @@
+// Run our independently authored fixture cases through the pinned markdownlint
+// release and record its normalised findings and option schema. The Swift
+// alias acceptance tests compare native findings with this file; the reference
+// code is executed as a black box and nothing of it is copied.
+//
+// Usage: node Scripts/compare_markdownlint_aliases.mjs REFERENCE_ROOT [--check]
+//   REFERENCE_ROOT  markdownlint checkout at the pinned revision with its
+//                   production dependencies installed
+//   --check         fail instead of writing when the committed findings differ
+import { createHash } from "node:crypto";
+import { readFile, writeFile } from "node:fs/promises";
+import { resolve, dirname } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+const args = process.argv.slice(2);
+const check = args.includes("--check");
+const referenceRoot = args.find(argument => !argument.startsWith("--"));
+if (!referenceRoot) {
+  throw new Error("Usage: node Scripts/compare_markdownlint_aliases.mjs REFERENCE_ROOT [--check]");
+}
+const revision = "92992da11c2da77f8c4261378563098f3dc77f80";
+const rules = ["MD001", "MD009", "MD010", "MD012", "MD024", "MD042", "MD045", "MD047",
+  "MD051", "MD052", "MD053", "MD056", "MD059"];
+const fixtureFiles = ["recommended-cases", "whitespace-cases", "alias-cases"];
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const fixtureDirectory = resolve(root, "Tests/SetzerParserTests/LintFixtures");
+const findingsPath = resolve(fixtureDirectory, "markdownlint-reference.json");
+const receiptPath = resolve(root, "Docs/Validation/L11/alias-acceptance.json");
+
+const hash = bytes => createHash("sha256").update(bytes).digest("hex");
+const packageBytes = await readFile(resolve(referenceRoot, "package.json"));
+const packageData = JSON.parse(packageBytes);
+if (packageData.name !== "markdownlint" || packageData.version !== "0.42.2") {
+  throw new Error("Expected markdownlint 0.42.2 from the declared revision");
+}
+const lockData = JSON.parse(await readFile(resolve(referenceRoot, "node_modules/.package-lock.json")));
+const dependencies = Object.entries(lockData.packages)
+  .map(([path, entry]) => `${path}@${entry.version}`).sort();
+const { lint } = await import(pathToFileURL(resolve(referenceRoot, "lib/exports-sync.mjs")));
+
+// Option profiles from the published configuration schema.
+const schema = JSON.parse(await readFile(resolve(referenceRoot, "schema/markdownlint-config-schema.json")));
+const options = {};
+for (const rule of rules) {
+  const entry = schema.properties[rule];
+  const properties = {};
+  for (const alternative of entry.oneOf ?? [entry]) Object.assign(properties, alternative.properties ?? {});
+  options[rule] = {};
+  for (const [name, property] of Object.entries(properties)) {
+    if (name === "enabled" || name === "severity") continue;
+    const profile = { type: property.type, default: property.default };
+    if (property.minimum !== undefined) profile.minimum = property.minimum;
+    if (property.maximum !== undefined) profile.maximum = property.maximum;
+    if (property.items?.type) profile.items = property.items.type;
+    options[rule][name] = profile;
+  }
+}
+
+// markdownlint 0.42.2 skips the reference cache when MD052/MD053 run with no
+// other rule, so one unrelated companion rule is always enabled and filtered out.
+const lintCase = (source, rule, ruleOptions) => {
+  const companion = rule === "MD009" ? "MD001" : "MD009";
+  const config = { default: false, [companion]: true, [rule]: ruleOptions ?? true };
+  return lint({ strings: { fixture: source }, config }).fixture
+    .filter(finding => finding.ruleNames[0] === rule)
+    .map(finding => finding.errorRange ? [finding.lineNumber, ...finding.errorRange] : [finding.lineNumber]);
+};
+
+const fixtures = {};
+const cases = [];
+const exercised = Object.fromEntries(rules.map(rule => [rule, new Set()]));
+const divergences = [];
+for (const file of fixtureFiles) {
+  const bytes = await readFile(resolve(fixtureDirectory, `${file}.json`));
+  fixtures[file] = hash(bytes);
+  for (const fixture of JSON.parse(bytes)) {
+    if (!fixture.reference) continue;
+    if (!rules.includes(fixture.reference)) throw new Error(`Unexpected reference ${fixture.reference}`);
+    for (const name of Object.keys(fixture.options ?? {})) exercised[fixture.reference].add(name);
+    if (fixture.divergence) divergences.push({ file, name: fixture.name, reference: fixture.reference, reason: fixture.divergence });
+    cases.push({ file, name: fixture.name, reference: fixture.reference, source: fixture.source,
+      options: fixture.options ?? {}, findings: lintCase(fixture.source, fixture.reference, fixture.options) });
+  }
+}
+
+const findings = { reference: { catalogue: "markdownlint", revision, version: packageData.version },
+  fixtures, options, cases };
+const text = JSON.stringify(findings, null, 2) + "\n";
+if (check) {
+  const committed = await readFile(findingsPath, "utf8").catch(() => "");
+  if (committed !== text) {
+    console.error("markdownlint-reference.json is out of date; run without --check");
+    process.exitCode = 1;
+  } else {
+    console.log(`${cases.length} reference cases are current`);
+  }
+} else {
+  await writeFile(findingsPath, text);
+  const perRule = Object.fromEntries(rules.map(rule => [rule, {
+    cases: cases.filter(item => item.reference === rule).length,
+    options: Object.keys(options[rule]),
+    optionsExercised: Object.keys(options[rule]).filter(name => exercised[rule].has(name)),
+  }]));
+  const receipt = {
+    scope: "Black-box execution of our own fixture cases; the Swift alias acceptance tests compare native findings, ranges and option profiles with these results.",
+    reference: { repository: "https://github.com/DavidAnson/markdownlint", revision, version: packageData.version,
+      packageSHA256: hash(packageBytes), dependencies: dependencies.length,
+      dependencySHA256: hash(dependencies.join("\n")) },
+    runtime: { node: process.version, platform: process.platform, architecture: process.arch },
+    findingsSHA256: hash(text), cases: cases.length,
+    comparedNatively: cases.length - divergences.length, divergences, rules: perRule,
+  };
+  await writeFile(receiptPath, JSON.stringify(receipt, null, 2) + "\n");
+  console.log(`Recorded ${cases.length} reference cases for ${rules.length} rules`);
+}

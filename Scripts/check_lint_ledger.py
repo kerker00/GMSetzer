@@ -9,7 +9,7 @@ import re
 
 CLASSES = ("native", "alias", "host-input", "unsupported-syntax", "host-product", "excluded")
 RULE_CLASSES = {"native", "alias", "host-input"}
-EQUIVALENCE = {"unverified", "none"}
+EQUIVALENCE = {"unverified", "verified", "differs", "none"}
 PACKETS = {f"L11-{letter}" for letter in "ABCDEFGHIJK"}
 RULE_ID = re.compile(r"gmsetzer\.lint\.[a-z0-9]+(?:-[a-z0-9]+)*")
 REVISION = re.compile(r"[0-9a-f]{40}")
@@ -78,7 +78,9 @@ def validate_ledger(data):
             if not mapped:
                 problems.append(f"{label}: class {kind} needs at least one rule")
             if entry.get("equivalence") not in EQUIVALENCE - {"none"}:
-                problems.append(f"{label}: mapped entry needs a proven or unverified equivalence")
+                problems.append(f"{label}: mapped entry needs a verified, differing or unverified equivalence")
+            if entry.get("equivalence") == "differs" and not entry.get("note"):
+                problems.append(f"{label}: a differing equivalence needs a note")
         else:
             if mapped:
                 problems.append(f"{label}: class {kind} cannot map to rules")

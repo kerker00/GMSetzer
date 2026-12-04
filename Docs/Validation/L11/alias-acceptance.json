@@ -1,0 +1,144 @@
+{
+  "scope": "Black-box execution of our own fixture cases; the Swift alias acceptance tests compare native findings, ranges and option profiles with these results.",
+  "reference": {
+    "repository": "https://github.com/DavidAnson/markdownlint",
+    "revision": "92992da11c2da77f8c4261378563098f3dc77f80",
+    "version": "0.42.2",
+    "packageSHA256": "a18e78db8eb033e7a0f89572d949294bf9bf50410953ef6b1e6592b91559c90e",
+    "dependencies": 50,
+    "dependencySHA256": "8f28bcc4a6d1b08187735457122a5e4f7ffdea92f27ab84cfcdda7b825e3d129"
+  },
+  "runtime": {
+    "node": "v26.13.1",
+    "platform": "darwin",
+    "architecture": "arm64"
+  },
+  "findingsSHA256": "f7f6bbbad0c6bf2b6a3b88569b8f11f2ee728037641d10d4c379ba2c6ec9005d",
+  "cases": 169,
+  "comparedNatively": 168,
+  "divergences": [
+    {
+      "file": "recommended-cases",
+      "name": "full Unicode case fold",
+      "reference": "MD052",
+      "reason": "CommonMark matches labels by Unicode case folding, so STRASSE matches Straße; the reference lowercases only and reports the label as undefined."
+    }
+  ],
+  "rules": {
+    "MD001": {
+      "cases": 13,
+      "options": [
+        "front_matter_title"
+      ],
+      "optionsExercised": [
+        "front_matter_title"
+      ]
+    },
+    "MD009": {
+      "cases": 20,
+      "options": [
+        "br_spaces",
+        "code_blocks",
+        "list_item_empty_lines",
+        "strict"
+      ],
+      "optionsExercised": [
+        "br_spaces",
+        "code_blocks",
+        "list_item_empty_lines",
+        "strict"
+      ]
+    },
+    "MD010": {
+      "cases": 14,
+      "options": [
+        "code_blocks",
+        "ignore_code_languages",
+        "spaces_per_tab"
+      ],
+      "optionsExercised": [
+        "code_blocks",
+        "ignore_code_languages",
+        "spaces_per_tab"
+      ]
+    },
+    "MD012": {
+      "cases": 18,
+      "options": [
+        "maximum"
+      ],
+      "optionsExercised": [
+        "maximum"
+      ]
+    },
+    "MD024": {
+      "cases": 9,
+      "options": [
+        "siblings_only"
+      ],
+      "optionsExercised": [
+        "siblings_only"
+      ]
+    },
+    "MD042": {
+      "cases": 7,
+      "options": [],
+      "optionsExercised": []
+    },
+    "MD045": {
+      "cases": 10,
+      "options": [],
+      "optionsExercised": []
+    },
+    "MD047": {
+      "cases": 10,
+      "options": [],
+      "optionsExercised": []
+    },
+    "MD051": {
+      "cases": 14,
+      "options": [
+        "ignore_case",
+        "ignored_pattern"
+      ],
+      "optionsExercised": [
+        "ignore_case",
+        "ignored_pattern"
+      ]
+    },
+    "MD052": {
+      "cases": 12,
+      "options": [
+        "ignored_labels",
+        "shortcut_syntax"
+      ],
+      "optionsExercised": [
+        "ignored_labels",
+        "shortcut_syntax"
+      ]
+    },
+    "MD053": {
+      "cases": 12,
+      "options": [
+        "ignored_definitions"
+      ],
+      "optionsExercised": [
+        "ignored_definitions"
+      ]
+    },
+    "MD056": {
+      "cases": 7,
+      "options": [],
+      "optionsExercised": []
+    },
+    "MD059": {
+      "cases": 23,
+      "options": [
+        "prohibited_texts"
+      ],
+      "optionsExercised": [
+        "prohibited_texts"
+      ]
+    }
+  }
+}

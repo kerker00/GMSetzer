@@ -52,6 +52,17 @@ class LintLedgerTests(unittest.TestCase):
         self.assertTrue(any("cannot map to rules" in problem for problem in problems))
         self.assertTrue(any("rationale" in problem for problem in problems))
 
+    def test_executed_equivalences_apply_only_to_mapped_entries(self):
+        data = minimal()
+        data["entries"][0]["equivalence"] = "verified"
+        self.assertEqual(ledger.validate_ledger(data), [])
+        data["entries"][0]["equivalence"] = "differs"
+        self.assertTrue(any("needs a note" in problem for problem in ledger.validate_ledger(data)))
+        data["entries"][0]["note"] = "Deliberate difference."
+        self.assertEqual(ledger.validate_ledger(data), [])
+        data["entries"][1]["equivalence"] = "verified"
+        self.assertTrue(any("equivalence none" in problem for problem in ledger.validate_ledger(data)))
+
     def test_native_entry_packet_must_match_its_rule(self):
         data = minimal()
         data["entries"][0]["packet"] = "L11-F"

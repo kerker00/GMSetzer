@@ -15,8 +15,8 @@ extension LintRuleID {
     public static let frontmatterDuplicateKey = Self("gmsetzer.lint.frontmatter-duplicate-key")!
 }
 
-/// Independently implemented native rules. Foreign references remain unverified
-/// until their declared option/finding profiles have an executed parity receipt.
+/// Independently implemented native rules. A foreign reference is verified only
+/// where `markdownlintEquivalence` records an executed alias acceptance.
 struct RecommendedRule: LintRule {
     let id: LintRuleID
     let name: (String, String)
@@ -36,8 +36,8 @@ struct RecommendedRule: LintRule {
              finding: ("Heading level {level} skips level {maximum}.", "Überschriftsebene {level} überspringt Ebene {maximum}."),
              category: .structure, tags: ["headings"], foreign: ("MD001", "heading-increment"),
              options: [("front_matter_title", .regularExpression, .string(#"^\s*title\s*[:=]"#),
-                        "Swift regex matching metadata title lines; empty disables title inference.",
-                        "Swift-Regulärausdruck für Metadatentitel; leer schaltet die Ableitung aus.")], fixes: .reviewRequired),
+                        "Swift regex matching metadata title lines, ignoring case; empty disables title inference.",
+                        "Swift-Regulärausdruck für Metadatentitel, ohne Groß-/Kleinschreibung; leer schaltet die Ableitung aus.")], fixes: .reviewRequired),
         Self(id: .trailingSpaces, name: ("Trailing spaces", "Leerraum am Zeilenende"),
              explanation: ("Report trailing whitespace outside permitted hard breaks and selected exclusions.",
                            "Meldet Leerraum am Zeilenende außerhalb erlaubter Umbrüche und Ausnahmen."),
@@ -104,7 +104,24 @@ struct RecommendedRule: LintRule {
                                     explanation: message("option." + $0.0, $0.3))
             }, requiredExtensions: Set(extensions), fixes: fixes,
             references: foreign.map { [LintForeignRuleReference(catalogue: "markdownlint", identifier: $0.0,
-                names: [$0.1], revision: "92992da11c2da77f8c4261378563098f3dc77f80")] } ?? [])
+                names: [$0.1], revision: "92992da11c2da77f8c4261378563098f3dc77f80",
+                equivalence: Self.markdownlintEquivalence(identifier: $0.0, hasOptions: !options.isEmpty))] } ?? [])
+    }
+
+    /// Parity with the pinned markdownlint release, established by the alias
+    /// acceptance comparison of defaults, every option and normalised
+    /// findings with their ranges. Fix parity is not compared yet.
+    static func markdownlintEquivalence(identifier: String, hasOptions: Bool) -> LintEquivalence {
+        let options: LintParity = hasOptions ? .verified : .notApplicable
+        switch identifier {
+        // MD052 is accepted with one documented deviation (owner decision,
+        // 4 December 2026): labels match by Unicode case folding as CommonMark
+        // requires, so `[x][STRASSE]` finds `[Straße]`; the reference lowercases only.
+        case "MD001", "MD009", "MD010", "MD012", "MD024", "MD042", "MD045", "MD047", "MD051", "MD052", "MD053", "MD056", "MD059":
+            return LintEquivalence(optionParity: options, findingParity: .verified, fixParity: .unverified)
+        default:
+            return .unverified
+        }
     }
 
     var messages: [LintMessageTemplate] {

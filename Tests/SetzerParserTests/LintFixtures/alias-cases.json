@@ -1,0 +1,803 @@
+[
+  {
+    "name": "default title pattern ignores case",
+    "rule": "heading-increment",
+    "source": "---\nTITLE: Harbor\n---\n\n### Deep\n",
+    "lines": [
+      5
+    ],
+    "reference": "MD001",
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "default title pattern allows equals and indentation",
+    "rule": "heading-increment",
+    "source": "---\n  title = Harbor\n---\n\n### Deep\n",
+    "lines": [
+      5
+    ],
+    "reference": "MD001",
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "custom title pattern ignores case",
+    "rule": "heading-increment",
+    "source": "---\nCAPTION: Harbor\n---\n\n### Deep\n",
+    "lines": [
+      5
+    ],
+    "reference": "MD001",
+    "options": {
+      "front_matter_title": "^caption:"
+    },
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "title pattern must match a line start",
+    "rule": "heading-increment",
+    "source": "---\nsubtitle: Harbor\n---\n\n### Deep\n",
+    "lines": [],
+    "reference": "MD001",
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "title on a later metadata line",
+    "rule": "heading-increment",
+    "source": "---\nlayout: page\ntitle: Harbor\n---\n\n### Deep\n",
+    "lines": [
+      6
+    ],
+    "reference": "MD001",
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "TOML metadata title",
+    "rule": "heading-increment",
+    "source": "+++\ntitle = 'Harbor'\n+++\n\n### Deep\n",
+    "lines": [
+      5
+    ],
+    "reference": "MD001",
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "setext headings count",
+    "rule": "heading-increment",
+    "source": "Harbor\n======\n\n### Deep\n",
+    "lines": [
+      4
+    ],
+    "reference": "MD001"
+  },
+  {
+    "name": "range covers all trailing spaces",
+    "rule": "trailing-spaces",
+    "source": "Harbor   \nSound\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD009"
+  },
+  {
+    "name": "code can be included with fenced code",
+    "rule": "trailing-spaces",
+    "source": "```\nHarbor  \n```\n",
+    "lines": [],
+    "reference": "MD009",
+    "options": {
+      "code_blocks": true
+    }
+  },
+  {
+    "name": "empty list line indentation rejected without strict",
+    "rule": "trailing-spaces",
+    "source": "- Harbor\n  \n  Sound\n",
+    "lines": [],
+    "reference": "MD009"
+  },
+  {
+    "name": "empty list line indentation allowed without strict",
+    "rule": "trailing-spaces",
+    "source": "- Harbor\n  \n  Sound\n",
+    "lines": [],
+    "reference": "MD009",
+    "options": {
+      "list_item_empty_lines": true
+    }
+  },
+  {
+    "name": "break spaces at paragraph end",
+    "rule": "trailing-spaces",
+    "source": "Harbor  \n\nSound\n",
+    "lines": [],
+    "reference": "MD009"
+  },
+  {
+    "name": "break spaces at paragraph end in strict mode",
+    "rule": "trailing-spaces",
+    "source": "Harbor  \n\nSound\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD009",
+    "options": {
+      "strict": true
+    }
+  },
+  {
+    "name": "one break space permitted",
+    "rule": "trailing-spaces",
+    "source": "Harbor \nSound  \n",
+    "lines": [
+      1,
+      2
+    ],
+    "reference": "MD009",
+    "options": {
+      "br_spaces": 1
+    }
+  },
+  {
+    "name": "trailing spaces after non-ASCII text",
+    "rule": "trailing-spaces",
+    "source": "Straße 😀   \n",
+    "lines": [
+      1
+    ],
+    "reference": "MD009"
+  },
+  {
+    "name": "code spans are excluded with code blocks",
+    "rule": "hard-tabs",
+    "source": "`a\tb` and\tc\n\n    \tx\n\n```\n\ty\n```\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD010",
+    "options": {
+      "code_blocks": false
+    }
+  },
+  {
+    "name": "code languages compare case insensitively",
+    "rule": "hard-tabs",
+    "source": "```js\n\tx\n```\n\n```py\n\ty\n```\n",
+    "lines": [
+      6
+    ],
+    "reference": "MD010",
+    "options": {
+      "ignore_code_languages": [
+        "JS"
+      ]
+    }
+  },
+  {
+    "name": "spaces per tab does not change findings",
+    "rule": "hard-tabs",
+    "source": "a\tb\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD010",
+    "options": {
+      "spaces_per_tab": 4
+    }
+  },
+  {
+    "name": "large spaces per tab is valid",
+    "rule": "hard-tabs",
+    "source": "a\tb\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD010",
+    "options": {
+      "spaces_per_tab": 40
+    }
+  },
+  {
+    "name": "tab ranges use UTF-16 columns",
+    "rule": "hard-tabs",
+    "source": "Straße 😀\t\tx\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD010"
+  },
+  {
+    "name": "tab in a code span is checked by default",
+    "rule": "hard-tabs",
+    "source": "`a\tb`\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD010"
+  },
+  {
+    "name": "one blank line before the end",
+    "rule": "multiple-blank-lines",
+    "source": "Harbor\n\n",
+    "lines": [
+      3
+    ],
+    "reference": "MD012"
+  },
+  {
+    "name": "a higher maximum at the end",
+    "rule": "multiple-blank-lines",
+    "source": "Harbor\n\n\n",
+    "lines": [
+      4
+    ],
+    "reference": "MD012",
+    "options": {
+      "maximum": 2
+    }
+  },
+  {
+    "name": "blank lines in an HTML block",
+    "rule": "multiple-blank-lines",
+    "source": "<div>\n\n\nHarbor\n</div>\n",
+    "lines": [
+      3
+    ],
+    "reference": "MD012"
+  },
+  {
+    "name": "blank lines in metadata",
+    "rule": "multiple-blank-lines",
+    "source": "---\na: 1\n\n\nb: 2\n---\n\nHarbor\n",
+    "lines": [],
+    "reference": "MD012",
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "quote markers are not blank",
+    "rule": "multiple-blank-lines",
+    "source": "> a\n>\n>\n> b\n",
+    "lines": [],
+    "reference": "MD012"
+  },
+  {
+    "name": "blank lines inside a list",
+    "rule": "multiple-blank-lines",
+    "source": "- a\n\n\n- b\n",
+    "lines": [
+      3
+    ],
+    "reference": "MD012"
+  },
+  {
+    "name": "an empty document",
+    "rule": "multiple-blank-lines",
+    "source": "",
+    "lines": [],
+    "reference": "MD012"
+  },
+  {
+    "name": "only blank lines",
+    "rule": "multiple-blank-lines",
+    "source": "\n\n\n",
+    "lines": [
+      2,
+      3,
+      4
+    ],
+    "reference": "MD012"
+  },
+  {
+    "name": "siblings only reports repeated siblings",
+    "rule": "duplicate-heading",
+    "source": "# A\n\n## B\n\n# C\n\n## B\n\n## B\n",
+    "lines": [
+      9
+    ],
+    "reference": "MD024",
+    "options": {
+      "siblings_only": true
+    }
+  },
+  {
+    "name": "setext and ATX duplicates",
+    "rule": "duplicate-heading",
+    "source": "Harbor\n======\n\n# Harbor\n",
+    "lines": [
+      4
+    ],
+    "reference": "MD024"
+  },
+  {
+    "name": "closing hashes are not content",
+    "rule": "duplicate-heading",
+    "source": "## Harbor ##\n\n## Harbor\n",
+    "lines": [
+      3
+    ],
+    "reference": "MD024"
+  },
+  {
+    "name": "range covers the whole link",
+    "rule": "empty-link",
+    "source": "See [Harbor]() now\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD042"
+  },
+  {
+    "name": "empty angle destination",
+    "rule": "empty-link",
+    "source": "[Harbor](<>)\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD042"
+  },
+  {
+    "name": "range after non-ASCII text",
+    "rule": "empty-link",
+    "source": "Straße 😀 [x](#)\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD042"
+  },
+  {
+    "name": "range covers the whole image",
+    "rule": "image-alt-text",
+    "source": "See ![](/harbor.png) now\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD045"
+  },
+  {
+    "name": "reference image without alt",
+    "rule": "image-alt-text",
+    "source": "![][logo]\n\n[logo]: /logo.png\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD045"
+  },
+  {
+    "name": "HTML image range",
+    "rule": "image-alt-text",
+    "source": "Text <img src=\"a.png\"> end\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD045"
+  },
+  {
+    "name": "range ends at the last character",
+    "rule": "final-newline",
+    "source": "Harbor\nSound",
+    "lines": [
+      2
+    ],
+    "reference": "MD047"
+  },
+  {
+    "name": "last character outside the BMP",
+    "rule": "final-newline",
+    "source": "Harbor 😀",
+    "lines": [
+      1
+    ],
+    "reference": "MD047"
+  },
+  {
+    "name": "trailing spaces on a content line",
+    "rule": "final-newline",
+    "source": "Harbor\n\nSound  ",
+    "lines": [
+      3
+    ],
+    "reference": "MD047"
+  },
+  {
+    "name": "tab-only last line",
+    "rule": "final-newline",
+    "source": "Harbor\n\t",
+    "lines": [],
+    "reference": "MD047"
+  },
+  {
+    "name": "ignored pattern is case sensitive",
+    "rule": "link-fragments",
+    "source": "[a](#FIG-1)\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD051",
+    "options": {
+      "ignored_pattern": "^fig-"
+    }
+  },
+  {
+    "name": "ignored pattern matches anywhere",
+    "rule": "link-fragments",
+    "source": "[a](#xfig-1)\n",
+    "lines": [],
+    "reference": "MD051",
+    "options": {
+      "ignored_pattern": "fig-"
+    }
+  },
+  {
+    "name": "ignore case still needs a target",
+    "rule": "link-fragments",
+    "source": "# Harbor\n\n[a](#SOUND)\n",
+    "lines": [
+      3
+    ],
+    "reference": "MD051",
+    "options": {
+      "ignore_case": true
+    }
+  },
+  {
+    "name": "fragment range covers the whole link",
+    "rule": "link-fragments",
+    "source": "See [the harbor](#missing) now\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD051"
+  },
+  {
+    "name": "ignored labels replace the default",
+    "rule": "undefined-reference",
+    "source": "[a][x]\n[b][Y]\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD052",
+    "options": {
+      "ignored_labels": [
+        "y"
+      ]
+    }
+  },
+  {
+    "name": "shortcut ranges",
+    "rule": "undefined-reference",
+    "source": "[a] and [b]\n",
+    "lines": [
+      1,
+      1
+    ],
+    "reference": "MD052",
+    "options": {
+      "shortcut_syntax": true
+    }
+  },
+  {
+    "name": "full reference range after text",
+    "rule": "undefined-reference",
+    "source": "Straße [Harbor][sound]\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD052"
+  },
+  {
+    "name": "default ignores label x",
+    "rule": "undefined-reference",
+    "source": "- [x] task\n- [x][x]\n",
+    "lines": [],
+    "reference": "MD052"
+  },
+  {
+    "name": "ignored definitions replace the default",
+    "rule": "unused-definition",
+    "source": "[A]: /x\n[//]: # (comment)\n",
+    "lines": [
+      2
+    ],
+    "reference": "MD053",
+    "options": {
+      "ignored_definitions": [
+        "a"
+      ]
+    }
+  },
+  {
+    "name": "definition with a title",
+    "rule": "unused-definition",
+    "source": "[r]: /harbor \"Harbor\"\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD053"
+  },
+  {
+    "name": "definition across lines",
+    "rule": "unused-definition",
+    "source": "[r]:\n  /harbor\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD053"
+  },
+  {
+    "name": "indented definition",
+    "rule": "unused-definition",
+    "source": "  [r]: /harbor\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD053"
+  },
+  {
+    "name": "definition in a block quote",
+    "rule": "unused-definition",
+    "source": "> [r]: /harbor\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD053"
+  },
+  {
+    "name": "two unused definitions",
+    "rule": "unused-definition",
+    "source": "[a]: /x\n[b]: /y\n",
+    "lines": [
+      1,
+      2
+    ],
+    "reference": "MD053"
+  },
+  {
+    "name": "range starts at the first extra cell",
+    "rule": "table-column-count",
+    "source": "| a | b |\n|---|---|\n| 1 | 2 | 3 |\n",
+    "lines": [
+      3
+    ],
+    "reference": "MD056"
+  },
+  {
+    "name": "two extra cells",
+    "rule": "table-column-count",
+    "source": "| a | b |\n|---|---|\n| 1 | 2 | 3 | 4 |\n",
+    "lines": [
+      3
+    ],
+    "reference": "MD056"
+  },
+  {
+    "name": "missing cells mark the row end",
+    "rule": "table-column-count",
+    "source": "| a | b |\n|---|---|\n| 1 |\n",
+    "lines": [
+      3
+    ],
+    "reference": "MD056"
+  },
+  {
+    "name": "rows without outer pipes",
+    "rule": "table-column-count",
+    "source": "a | b\n--|--\n1 | 2 | 3\n",
+    "lines": [
+      3
+    ],
+    "reference": "MD056"
+  },
+  {
+    "name": "single column with an extra cell",
+    "rule": "table-column-count",
+    "source": "| a |\n|---|\n| 1 | 2 |\n",
+    "lines": [
+      3
+    ],
+    "reference": "MD056"
+  },
+  {
+    "name": "range covers the link text",
+    "rule": "descriptive-link-text",
+    "source": "x [here](/x)\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD059"
+  },
+  {
+    "name": "spaces inside the brackets",
+    "rule": "descriptive-link-text",
+    "source": "x [ here ](/x)\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD059"
+  },
+  {
+    "name": "emphasis inside the text",
+    "rule": "descriptive-link-text",
+    "source": "[**here**](/x)\n[click *here*](/y)\n[~~more~~](/z)\n",
+    "lines": [
+      1,
+      2,
+      3
+    ],
+    "reference": "MD059"
+  },
+  {
+    "name": "punctuation and symbols separate words",
+    "rule": "descriptive-link-text",
+    "source": "[here!](/a)\n[(here)](/b)\n[click-here](/c)\n[click_here](/d)\n[...more](/e)\n[more…](/f)\n[here $](/g)\n",
+    "lines": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "reference": "MD059"
+  },
+  {
+    "name": "apostrophes and inner punctuation",
+    "rule": "descriptive-link-text",
+    "source": "[here's](/a)\n[her-e](/b)\n[h.e.r.e](/c)\n",
+    "lines": [],
+    "reference": "MD059"
+  },
+  {
+    "name": "letters outside ASCII are words",
+    "rule": "descriptive-link-text",
+    "source": "[Hère](/a)\n[Ｈｅｒｅ](/b)\n",
+    "lines": [],
+    "reference": "MD059"
+  },
+  {
+    "name": "combining marks separate words",
+    "rule": "descriptive-link-text",
+    "source": "[hére](/a)\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD059",
+    "options": {
+      "prohibited_texts": [
+        "he re"
+      ]
+    }
+  },
+  {
+    "name": "code HTML and images are not judged",
+    "rule": "descriptive-link-text",
+    "source": "[`here`](/a)\n[<b>here</b>](/b)\n[here ![i](/i)](/c)\n",
+    "lines": [],
+    "reference": "MD059"
+  },
+  {
+    "name": "character references stay raw",
+    "rule": "descriptive-link-text",
+    "source": "[&copy;](/a)\n[&copy; here](/b)\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD059",
+    "options": {
+      "prohibited_texts": [
+        "copy",
+        "here"
+      ]
+    }
+  },
+  {
+    "name": "escapes are punctuation",
+    "rule": "descriptive-link-text",
+    "source": "[\\*here\\*](/a)\n[here\\!](/b)\n",
+    "lines": [
+      1,
+      2
+    ],
+    "reference": "MD059"
+  },
+  {
+    "name": "reference links are checked",
+    "rule": "descriptive-link-text",
+    "source": "[here][r] and [here][]\n\n[r]: /x\n[here]: /y\n",
+    "lines": [
+      1,
+      1
+    ],
+    "reference": "MD059"
+  },
+  {
+    "name": "autolinks and images are not checked",
+    "rule": "descriptive-link-text",
+    "source": "<https://here>\n\n![here](/x)\n",
+    "lines": [],
+    "reference": "MD059"
+  },
+  {
+    "name": "link text across lines",
+    "rule": "descriptive-link-text",
+    "source": "[click\nhere](/x)\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD059"
+  },
+  {
+    "name": "prohibited texts are normalised too",
+    "rule": "descriptive-link-text",
+    "source": "[go](/a)\n[a b](/b)\n[Go!](/c)\n",
+    "lines": [
+      1,
+      2,
+      3
+    ],
+    "reference": "MD059",
+    "options": {
+      "prohibited_texts": [
+        "Go!",
+        " A   B "
+      ]
+    }
+  },
+  {
+    "name": "an empty prohibited list",
+    "rule": "descriptive-link-text",
+    "source": "[here](/x)\n",
+    "lines": [],
+    "reference": "MD059",
+    "options": {
+      "prohibited_texts": []
+    }
+  },
+  {
+    "name": "lowercase without case folding",
+    "rule": "descriptive-link-text",
+    "source": "[HIER](/a)\n[straße](/b)\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD059",
+    "options": {
+      "prohibited_texts": [
+        "hier",
+        "STRASSE"
+      ]
+    }
+  },
+  {
+    "name": "link in a table cell",
+    "rule": "descriptive-link-text",
+    "source": "| a |\n|---|\n| [here](/x) |\n",
+    "lines": [
+      3
+    ],
+    "reference": "MD059"
+  },
+  {
+    "name": "non-breaking and zero-width spaces",
+    "rule": "descriptive-link-text",
+    "source": "[here ](/a)\n[here​](/b)\n",
+    "lines": [
+      1,
+      2
+    ],
+    "reference": "MD059"
+  }
+]
