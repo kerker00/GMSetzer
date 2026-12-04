@@ -14,7 +14,7 @@
 
 ## Current state
 
-**4 December 2026 planning update:** the owner selected comprehensive native linting as 1.1 and paused further consuming-editor implementation until that library milestone is ready. Vale is excluded. The [1.1 execution plan](#11--comprehensive-native-markdown-linting) defines scope, pinned references, API boundaries, packets, PR-sized work packages and acceptance gates. It is planned work; released runtime remains 1.0.0 and no new validation is claimed. The existing parser-throughput branch is independent and preserved.
+**4 December 2026 planning update:** the owner selected comprehensive native linting as 1.1 and paused further consuming-editor implementation until that library milestone is ready. Vale is excluded. The [1.1 execution plan](#11--comprehensive-native-markdown-linting) defines scope, pinned references, API boundaries, packets, PR-sized work packages and acceptance gates. WP01 adds the machine-readable [reference ledger](Validation/L11/reference-ledger.json): the 427 frozen entries map to 168 planned native rules, and 1.1 scope is re-decided on that basis. It is planned work; released runtime remains 1.0.0 and no new validation is claimed. The existing parser-throughput branch is independent and preserved.
 
 23 November 2026: M8 merged through PR #30 at `5f81308`. Release preparation
 PR #31 merged at `418882f`, setting identity `1.0.0`, finalising the notes and
@@ -476,7 +476,8 @@ PR-sized work packages below; each uses its own branch from `main` and an owner
 merge. The `.recommended` preset is delivered early as a vertical slice (WP10)
 across C and F, so that the new API is proven on real rules before the large
 families build on it. The remaining packet order is unchanged. Scope is
-re-decided after WP01 reports the actual number of distinct native rules;
+re-decided after WP01 reports the actual number of distinct native rules
+(168, see the [frozen reference ledger](#frozen-reference-ledger-planning-baseline));
 WP20 and WP22 are the first candidates to move to a later release, which
 remains an explicit owner scope decision. These are planned packages, not
 completed work.
@@ -684,488 +685,39 @@ The foreign-syntax and execution boundaries remain visible and are never counted
 as complete native parity. Legacy MD002/MD006 requests from mado need separately
 named compatibility rules/fixtures; do not silently alias them to newer defaults.
 
-<details>
-<summary>markdownlint: 53 frozen entries and packet ownership</summary>
+The machine-readable [reference ledger](Validation/L11/reference-ledger.json)
+is the single source for all 427 entries (WP01). Each entry records its packet,
+boundary class, the planned `gmsetzer.lint.<name>` rules it maps to, its
+equivalence status and a rationale where needed; the ledger also lists every
+planned rule with its owning packet. Check it with:
 
-| Reference entry | Packet | Required scope / acceptance contract |
-| --- | --- | --- |
-| `MD001` | L11-C | pinned options/defaults and reference output |
-| `MD003` | L11-C | pinned options/defaults and reference output |
-| `MD004` | L11-D | pinned options/defaults and reference output |
-| `MD005` | L11-D | pinned options/defaults and reference output |
-| `MD007` | L11-D | pinned options/defaults and reference output |
-| `MD009` | L11-C | pinned options/defaults and reference output |
-| `MD010` | L11-C | pinned options/defaults and reference output |
-| `MD011` | L11-F | pinned options/defaults and reference output |
-| `MD012` | L11-C | pinned options/defaults and reference output |
-| `MD013` | L11-C | pinned options/defaults and reference output |
-| `MD014` | L11-E | pinned options/defaults and reference output |
-| `MD018` | L11-C | pinned options/defaults and reference output |
-| `MD019` | L11-C | pinned options/defaults and reference output |
-| `MD020` | L11-C | pinned options/defaults and reference output |
-| `MD021` | L11-C | pinned options/defaults and reference output |
-| `MD022` | L11-C | pinned options/defaults and reference output |
-| `MD023` | L11-C | pinned options/defaults and reference output |
-| `MD024` | L11-C | pinned options/defaults and reference output |
-| `MD025` | L11-C | pinned options/defaults and reference output |
-| `MD026` | L11-C | pinned options/defaults and reference output |
-| `MD027` | L11-D | pinned options/defaults and reference output |
-| `MD028` | L11-D | pinned options/defaults and reference output |
-| `MD029` | L11-D | pinned options/defaults and reference output |
-| `MD030` | L11-D | pinned options/defaults and reference output |
-| `MD031` | L11-E | pinned options/defaults and reference output |
-| `MD032` | L11-D | pinned options/defaults and reference output |
-| `MD033` | L11-E | pinned options/defaults and reference output |
-| `MD034` | L11-F | pinned options/defaults and reference output |
-| `MD035` | L11-D | pinned options/defaults and reference output |
-| `MD036` | L11-C | pinned options/defaults and reference output |
-| `MD037` | L11-D | pinned options/defaults and reference output |
-| `MD038` | L11-E | pinned options/defaults and reference output |
-| `MD039` | L11-F | pinned options/defaults and reference output |
-| `MD040` | L11-E | pinned options/defaults and reference output |
-| `MD041` | L11-C | pinned options/defaults and reference output |
-| `MD042` | L11-F | pinned options/defaults and reference output |
-| `MD043` | L11-G | pinned options/defaults and reference output |
-| `MD044` | L11-G | pinned options/defaults and reference output |
-| `MD045` | L11-F | pinned options/defaults and reference output |
-| `MD046` | L11-E | pinned options/defaults and reference output |
-| `MD047` | L11-C | pinned options/defaults and reference output |
-| `MD048` | L11-E | pinned options/defaults and reference output |
-| `MD049` | L11-D | pinned options/defaults and reference output |
-| `MD050` | L11-D | pinned options/defaults and reference output |
-| `MD051` | L11-F | pinned options/defaults and reference output |
-| `MD052` | L11-F | pinned options/defaults and reference output |
-| `MD053` | L11-F | pinned options/defaults and reference output |
-| `MD054` | L11-F | pinned options/defaults and reference output |
-| `MD055` | L11-F | pinned options/defaults and reference output |
-| `MD056` | L11-F | pinned options/defaults and reference output |
-| `MD058` | L11-F | pinned options/defaults and reference output |
-| `MD059` | L11-F | pinned options/defaults and reference output |
-| `MD060` | L11-F | pinned options/defaults and reference output |
+```sh
+python3 -I Scripts/check_lint_ledger.py --summary
+```
 
-</details>
+The check rejects unclassified or duplicate entries, unknown or malformed rule
+IDs, boundary classes that claim rules, native entries outside their rule's
+packet, unreferenced rules not marked as GMSetzer-only, and reference counts
+that differ from the table above. On 4 December 2026 the seven catalogues were
+compared with their pinned upstream revisions: every list matches exactly.
 
-<details>
-<summary>remark-lint (maintained packages): 80 frozen entries and packet ownership</summary>
+**WP01 result (planning data, no executed equivalence):** the 427 entries map to
+**168 planned native rules** (B 1, C 38, D 30, E 14, F 38, G 31, H 16).
+`gmsetzer.lint.frontmatter-duplicate-key` is GMSetzer-only. Entry classes:
+378 `native`, 30 `host-input`, 16 `unsupported-syntax` (directive, MDX/JSX,
+Quarto, Slidev, Dataview fields, Obsidian inline tags), 2 `host-product`
+(mdsmith git hooks and build-recipe safety) and 1 `excluded` (the obsidian-linter
+paste page's "Limitations" section, which is not a rule). No entry is `alias`
+yet: an alias is assigned only after its mapping is validated. Every mapped
+entry starts as `unverified`.
 
-| Reference entry | Packet | Required scope / acceptance contract |
-| --- | --- | --- |
-| `remark-lint-blockquote-indentation` | L11-D | native supported-grammar contract |
-| `remark-lint-checkbox-character-style` | L11-C | native supported-grammar contract |
-| `remark-lint-checkbox-content-indent` | L11-C | native supported-grammar contract |
-| `remark-lint-code-block-style` | L11-E | native supported-grammar contract |
-| `remark-lint-correct-media-syntax` | L11-F | native document facts; H for external targets |
-| `remark-lint-definition-case` | L11-F | native document facts; H for external targets |
-| `remark-lint-definition-sort` | L11-F | native document facts; H for external targets |
-| `remark-lint-definition-spacing` | L11-F | native document facts; H for external targets |
-| `remark-lint-directive-attribute-sort` | L11-E | unsupported-syntax; validated foreign facts only |
-| `remark-lint-directive-collapsed-attribute` | L11-E | unsupported-syntax; validated foreign facts only |
-| `remark-lint-directive-quote-style` | L11-E | unsupported-syntax; validated foreign facts only |
-| `remark-lint-directive-shortcut-attribute` | L11-E | unsupported-syntax; validated foreign facts only |
-| `remark-lint-directive-unique-attribute-name` | L11-E | unsupported-syntax; validated foreign facts only |
-| `remark-lint-emphasis-marker` | L11-D | native supported-grammar contract |
-| `remark-lint-fenced-code-flag` | L11-E | native supported-grammar contract |
-| `remark-lint-fenced-code-marker` | L11-E | native supported-grammar contract |
-| `remark-lint-file-extension` | L11-H | host-input: project/expected-content snapshots |
-| `remark-lint-final-definition` | L11-F | native document facts; H for external targets |
-| `remark-lint-final-newline` | L11-C | native supported-grammar contract |
-| `remark-lint-first-heading-level` | L11-C | native supported-grammar contract |
-| `remark-lint-hard-break-spaces` | L11-D | native supported-grammar contract |
-| `remark-lint-heading-increment` | L11-C | native supported-grammar contract |
-| `remark-lint-heading-style` | L11-C | native supported-grammar contract |
-| `remark-lint-linebreak-style` | L11-C | native supported-grammar contract |
-| `remark-lint-link-title-style` | L11-F | native document facts; H for external targets |
-| `remark-lint-list-item-bullet-indent` | L11-D | native supported-grammar contract |
-| `remark-lint-list-item-content-indent` | L11-D | native supported-grammar contract |
-| `remark-lint-list-item-indent` | L11-D | native supported-grammar contract |
-| `remark-lint-list-item-spacing` | L11-D | native supported-grammar contract |
-| `remark-lint-maximum-heading-length` | L11-C | native supported-grammar contract |
-| `remark-lint-maximum-line-length` | L11-C | native supported-grammar contract |
-| `remark-lint-mdx-jsx-attribute-sort` | L11-E | unsupported-syntax; validated foreign facts only |
-| `remark-lint-mdx-jsx-no-void-children` | L11-E | unsupported-syntax; validated foreign facts only |
-| `remark-lint-mdx-jsx-quote-style` | L11-E | unsupported-syntax; validated foreign facts only |
-| `remark-lint-mdx-jsx-self-close` | L11-E | unsupported-syntax; validated foreign facts only |
-| `remark-lint-mdx-jsx-shorthand-attribute` | L11-E | unsupported-syntax; validated foreign facts only |
-| `remark-lint-mdx-jsx-unique-attribute-name` | L11-E | unsupported-syntax; validated foreign facts only |
-| `remark-lint-media-style` | L11-F | native document facts; H for external targets |
-| `remark-lint-no-blockquote-without-marker` | L11-D | native supported-grammar contract |
-| `remark-lint-no-consecutive-blank-lines` | L11-C | native supported-grammar contract |
-| `remark-lint-no-duplicate-defined-urls` | L11-F | native document facts; H for external targets |
-| `remark-lint-no-duplicate-definitions` | L11-F | native document facts; H for external targets |
-| `remark-lint-no-duplicate-headings` | L11-C | native supported-grammar contract |
-| `remark-lint-no-duplicate-headings-in-section` | L11-G | native data/metric contract; declared subset |
-| `remark-lint-no-emphasis-as-heading` | L11-D | native supported-grammar contract |
-| `remark-lint-no-empty-url` | L11-F | native document facts; H for external targets |
-| `remark-lint-no-file-name-articles` | L11-H | host-input: project/expected-content snapshots |
-| `remark-lint-no-file-name-consecutive-dashes` | L11-H | host-input: project/expected-content snapshots |
-| `remark-lint-no-file-name-irregular-characters` | L11-H | host-input: project/expected-content snapshots |
-| `remark-lint-no-file-name-mixed-case` | L11-H | host-input: project/expected-content snapshots |
-| `remark-lint-no-file-name-outer-dashes` | L11-H | host-input: project/expected-content snapshots |
-| `remark-lint-no-heading-content-indent` | L11-C | native supported-grammar contract |
-| `remark-lint-no-heading-indent` | L11-C | native supported-grammar contract |
-| `remark-lint-no-heading-like-paragraph` | L11-G | native data/metric contract; declared subset |
-| `remark-lint-no-heading-punctuation` | L11-C | native supported-grammar contract |
-| `remark-lint-no-hidden-table-cell` | L11-F | native document facts; H for external targets |
-| `remark-lint-no-html` | L11-E | native supported-grammar contract |
-| `remark-lint-no-literal-urls` | L11-F | native document facts; H for external targets |
-| `remark-lint-no-missing-blank-lines` | L11-C | native supported-grammar contract |
-| `remark-lint-no-multiple-toplevel-headings` | L11-C | native supported-grammar contract |
-| `remark-lint-no-paragraph-content-indent` | L11-G | native data/metric contract; declared subset |
-| `remark-lint-no-reference-like-url` | L11-F | native document facts; H for external targets |
-| `remark-lint-no-shell-dollars` | L11-E | native supported-grammar contract |
-| `remark-lint-no-shortcut-reference-image` | L11-F | native document facts; H for external targets |
-| `remark-lint-no-shortcut-reference-link` | L11-F | native document facts; H for external targets |
-| `remark-lint-no-table-indentation` | L11-F | native document facts; H for external targets |
-| `remark-lint-no-tabs` | L11-C | native supported-grammar contract |
-| `remark-lint-no-undefined-references` | L11-F | native document facts; H for external targets |
-| `remark-lint-no-unneeded-full-reference-image` | L11-F | native document facts; H for external targets |
-| `remark-lint-no-unneeded-full-reference-link` | L11-F | native document facts; H for external targets |
-| `remark-lint-no-unused-definitions` | L11-F | native document facts; H for external targets |
-| `remark-lint-ordered-list-marker-style` | L11-D | native supported-grammar contract |
-| `remark-lint-ordered-list-marker-value` | L11-D | native supported-grammar contract |
-| `remark-lint-rule-style` | L11-D | native supported-grammar contract |
-| `remark-lint-strikethrough-marker` | L11-D | native supported-grammar contract |
-| `remark-lint-strong-marker` | L11-D | native supported-grammar contract |
-| `remark-lint-table-cell-padding` | L11-F | native document facts; H for external targets |
-| `remark-lint-table-pipe-alignment` | L11-F | native document facts; H for external targets |
-| `remark-lint-table-pipes` | L11-F | native document facts; H for external targets |
-| `remark-lint-unordered-list-marker-style` | L11-D | native supported-grammar contract |
-
-</details>
-
-<details>
-<summary>mdsmith: 74 frozen entries and packet ownership</summary>
-
-| Reference entry | Packet | Required scope / acceptance contract |
-| --- | --- | --- |
-| `MDS001-line-length` | L11-C | native supported-grammar contract |
-| `MDS002-heading-style` | L11-C | native supported-grammar contract |
-| `MDS003-heading-increment` | L11-C | native supported-grammar contract |
-| `MDS004-first-line-heading` | L11-C | native supported-grammar contract |
-| `MDS005-no-duplicate-headings` | L11-C | native supported-grammar contract |
-| `MDS006-no-trailing-spaces` | L11-C | native supported-grammar contract |
-| `MDS007-no-hard-tabs` | L11-C | native supported-grammar contract |
-| `MDS008-no-multiple-blanks` | L11-C | native supported-grammar contract |
-| `MDS009-single-trailing-newline` | L11-C | native supported-grammar contract |
-| `MDS010-fenced-code-style` | L11-E | native supported-grammar contract |
-| `MDS011-fenced-code-language` | L11-E | native supported-grammar contract |
-| `MDS012-no-bare-urls` | L11-F | native document facts; H for external targets |
-| `MDS013-blank-line-around-headings` | L11-C | native supported-grammar contract |
-| `MDS014-blank-line-around-lists` | L11-D | native supported-grammar contract |
-| `MDS015-blank-line-around-fenced-code` | L11-E | native supported-grammar contract |
-| `MDS016-list-indent` | L11-D | native supported-grammar contract |
-| `MDS017-no-trailing-punctuation-in-heading` | L11-C | native supported-grammar contract |
-| `MDS018-no-emphasis-as-heading` | L11-D | native supported-grammar contract |
-| `MDS019-catalog` | L11-H | host-input: project/expected-content snapshots |
-| `MDS020-required-structure` | L11-G | native data/metric contract; declared subset |
-| `MDS021-include` | L11-H | host-input: project/expected-content snapshots |
-| `MDS022-max-file-length` | L11-G | native data/metric contract; declared subset |
-| `MDS023-paragraph-readability` | L11-G | native data/metric contract; declared subset |
-| `MDS024-paragraph-structure` | L11-G | native data/metric contract; declared subset |
-| `MDS025-table-format` | L11-F | native document facts; H for external targets |
-| `MDS026-table-readability` | L11-G | native data/metric contract; declared subset |
-| `MDS027-cross-file-reference-integrity` | L11-H | host-input: project/expected-content snapshots |
-| `MDS028-token-budget` | L11-G | native data/metric contract; declared subset |
-| `MDS029-conciseness-scoring` | L11-G | native data/metric contract; declared subset |
-| `MDS030-empty-section-body` | L11-G | native data/metric contract; declared subset |
-| `MDS031-unclosed-code-block` | L11-E | native supported-grammar contract |
-| `MDS032-no-empty-alt-text` | L11-F | native document facts; H for external targets |
-| `MDS033-directory-structure` | L11-H | host-input: project/expected-content snapshots |
-| `MDS034-markdown-flavor` | L11-C | native supported-grammar contract |
-| `MDS035-toc-directive` | L11-H | host-input: project/expected-content snapshots |
-| `MDS036-max-section-length` | L11-G | native data/metric contract; declared subset |
-| `MDS037-duplicated-content` | L11-H | host-input: project/expected-content snapshots |
-| `MDS038-toc` | L11-H | host-input: project/expected-content snapshots |
-| `MDS039-build` | L11-H | host-input: project/expected-content snapshots |
-| `MDS040-recipe-safety` | L11-H | host-input: project/expected-content snapshots |
-| `MDS041-no-inline-html` | L11-E | native supported-grammar contract |
-| `MDS042-emphasis-style` | L11-D | native supported-grammar contract |
-| `MDS043-no-reference-style` | L11-F | native document facts; H for external targets |
-| `MDS044-horizontal-rule-style` | L11-D | native supported-grammar contract |
-| `MDS045-list-marker-style` | L11-D | native supported-grammar contract |
-| `MDS046-ordered-list-numbering` | L11-D | native supported-grammar contract |
-| `MDS047-ambiguous-emphasis` | L11-D | native supported-grammar contract |
-| `MDS048-git-hook-sync` | L11-H | host-product; validate supplied hook status only |
-| `MDS049-no-space-in-link-text` | L11-F | native document facts; H for external targets |
-| `MDS050-proper-names` | L11-G | native data/metric contract; declared subset |
-| `MDS051-single-h1` | L11-C | native supported-grammar contract |
-| `MDS052-no-space-in-code-spans` | L11-E | native supported-grammar contract |
-| `MDS053-no-unused-link-definitions` | L11-F | native document facts; H for external targets |
-| `MDS054-no-undefined-reference-labels` | L11-F | native document facts; H for external targets |
-| `MDS055-forbidden-paragraph-starts` | L11-G | native data/metric contract; declared subset |
-| `MDS056-forbidden-text` | L11-G | native data/metric contract; declared subset |
-| `MDS057-required-text-patterns` | L11-G | native data/metric contract; declared subset |
-| `MDS058-required-mentions` | L11-G | native data/metric contract; declared subset |
-| `MDS059-blockquote-whitespace` | L11-D | native supported-grammar contract |
-| `MDS060-occurrence` | L11-G | native data/metric contract; declared subset |
-| `MDS061-list-marker-space` | L11-D | native supported-grammar contract |
-| `MDS062-link-validity` | L11-F | native document facts; H for external targets |
-| `MDS063-descriptive-link-text` | L11-F | native document facts; H for external targets |
-| `MDS064-atx-heading-whitespace` | L11-C | native supported-grammar contract |
-| `MDS065-code-block-style` | L11-E | native supported-grammar contract |
-| `MDS066-commands-show-output` | L11-C | native supported-grammar contract |
-| `MDS067-callout-type` | L11-E | native supported-grammar contract |
-| `MDS068-link-style` | L11-F | native document facts; H for external targets |
-| `MDS069-unique-frontmatter` | L11-G | native data/metric contract; declared subset |
-| `MDS070-same-file-anchor` | L11-F | native document facts; H for external targets |
-| `MDS071-required-frontmatter` | L11-G | native data/metric contract; declared subset |
-| `MDS072-external-link-check` | L11-H | host-input: HTTP receipts, no network |
-| `MDS073-slide-structure` | L11-C | native supported-grammar contract |
-| `MDS075-over-repetition` | L11-G | native data/metric contract; declared subset |
-
-</details>
-
-<details>
-<summary>rumdl: 91 frozen entries and packet ownership</summary>
-
-| Reference entry | Packet | Required scope / acceptance contract |
-| --- | --- | --- |
-| `MD001 heading-increment` | L11-C | native supported-grammar contract |
-| `MD003 heading-style` | L11-C | native supported-grammar contract |
-| `MD004 ul-style` | L11-D | native supported-grammar contract |
-| `MD005 list-indent` | L11-D | native supported-grammar contract |
-| `MD007 ul-indent` | L11-D | native supported-grammar contract |
-| `MD009 no-trailing-spaces` | L11-C | native supported-grammar contract |
-| `MD010 no-hard-tabs` | L11-C | native supported-grammar contract |
-| `MD011 no-reversed-links` | L11-F | native document facts; H for external targets |
-| `MD012 no-multiple-blanks` | L11-C | native supported-grammar contract |
-| `MD013 line-length` | L11-C | native supported-grammar contract |
-| `MD014 commands-show-output` | L11-E | native supported-grammar contract |
-| `MD018 no-missing-space-atx` | L11-C | native supported-grammar contract |
-| `MD019 no-multiple-space-atx` | L11-C | native supported-grammar contract |
-| `MD020 no-missing-space-closed-atx` | L11-C | native supported-grammar contract |
-| `MD021 no-multiple-space-closed-atx` | L11-C | native supported-grammar contract |
-| `MD022 blanks-around-headings` | L11-C | native supported-grammar contract |
-| `MD023 heading-start-left` | L11-C | native supported-grammar contract |
-| `MD024 no-duplicate-heading` | L11-C | native supported-grammar contract |
-| `MD025 single-title` | L11-C | native supported-grammar contract |
-| `MD026 no-trailing-punctuation` | L11-C | native supported-grammar contract |
-| `MD027 no-multiple-space-blockquote` | L11-D | native supported-grammar contract |
-| `MD028 no-blanks-blockquote` | L11-D | native supported-grammar contract |
-| `MD029 ol-prefix` | L11-D | native supported-grammar contract |
-| `MD030 list-marker-space` | L11-D | native supported-grammar contract |
-| `MD031 blanks-around-fences` | L11-E | native supported-grammar contract |
-| `MD032 blanks-around-lists` | L11-D | native supported-grammar contract |
-| `MD033 no-inline-html` | L11-E | native supported-grammar contract |
-| `MD034 no-bare-urls` | L11-F | native document facts; H for external targets |
-| `MD035 hr-style` | L11-D | native supported-grammar contract |
-| `MD036 no-emphasis-as-heading` | L11-C | native supported-grammar contract |
-| `MD037 no-space-in-emphasis` | L11-D | native supported-grammar contract |
-| `MD038 no-space-in-code` | L11-E | native supported-grammar contract |
-| `MD039 no-space-in-links` | L11-F | native document facts; H for external targets |
-| `MD040 fenced-code-language` | L11-E | native supported-grammar contract |
-| `MD041 first-line-heading` | L11-C | native supported-grammar contract |
-| `MD042 no-empty-links` | L11-F | native document facts; H for external targets |
-| `MD043 required-headings` | L11-G | native data/metric contract; declared subset |
-| `MD044 proper-names` | L11-G | native data/metric contract; declared subset |
-| `MD045 no-alt-text` | L11-F | native document facts; H for external targets |
-| `MD046 code-block-style` | L11-E | native supported-grammar contract |
-| `MD047 single-trailing-newline` | L11-C | native supported-grammar contract |
-| `MD048 code-fence-style` | L11-E | native supported-grammar contract |
-| `MD049 emphasis-style` | L11-D | native supported-grammar contract |
-| `MD050 strong-style` | L11-D | native supported-grammar contract |
-| `MD051 link-fragments` | L11-F | native document facts; H for external targets |
-| `MD052 reference-links-images` | L11-F | native document facts; H for external targets |
-| `MD053 link-image-reference-definitions` | L11-F | native document facts; H for external targets |
-| `MD054 link-image-style` | L11-F | native document facts; H for external targets |
-| `MD055 table-pipe-style` | L11-F | native document facts; H for external targets |
-| `MD056 table-column-count` | L11-F | native document facts; H for external targets |
-| `MD057 existing-relative-links` | L11-F | native document facts; H for external targets |
-| `MD058 blanks-around-tables` | L11-F | native document facts; H for external targets |
-| `MD059 descriptive-link-text` | L11-F | native document facts; H for external targets |
-| `MD060 table-format` | L11-F | native document facts; H for external targets |
-| `MD061 forbidden-terms` | L11-G | native data/metric contract; declared subset |
-| `MD062 link-destination-whitespace` | L11-F | native document facts; H for external targets |
-| `MD063 heading-capitalization` | L11-C | native supported-grammar contract |
-| `MD064 no-multiple-consecutive-spaces` | L11-C | native supported-grammar contract |
-| `MD065 blanks-around-horizontal-rules` | L11-D | native supported-grammar contract |
-| `MD066 footnote-validation` | L11-F | native document facts; H for external targets |
-| `MD067 footnote-definition-order` | L11-F | native document facts; H for external targets |
-| `MD068 empty-footnote-definition` | L11-F | native document facts; H for external targets |
-| `MD069 no-duplicate-list-markers` | L11-D | native supported-grammar contract |
-| `MD070 nested-code-fence` | L11-E | native supported-grammar contract |
-| `MD071 blank-line-after-frontmatter` | L11-G | native data/metric contract; declared subset |
-| `MD072 frontmatter-key-sort` | L11-G | native data/metric contract; declared subset |
-| `MD073 toc-validation` | L11-C | native supported-grammar contract |
-| `MD074 mkdocs-nav` | L11-C | native supported-grammar contract |
-| `MD075 orphaned-table-rows` | L11-F | native document facts; H for external targets |
-| `MD076 list-item-spacing` | L11-D | native supported-grammar contract |
-| `MD077 list-continuation-indent` | L11-D | native supported-grammar contract |
-| `MD078 missing-chunk-labels` | L11-C | native supported-grammar contract |
-| `MD079 chunk-label-spaces` | L11-C | native supported-grammar contract |
-| `MD080 heading-anchor-collision` | L11-F | native document facts; H for external targets |
-| `MD081 no-excessive-emphasis` | L11-D | native supported-grammar contract |
-| `MD082 no-empty-sections` | L11-G | native data/metric contract; declared subset |
-| `MD083 mojibake` | L11-C | native supported-grammar contract |
-| `MD084 invisible-characters` | L11-C | native supported-grammar contract |
-| `MD085 paragraph-continuation-indent` | L11-G | native data/metric contract; declared subset |
-| `MD086 no-unclosed-comments` | L11-C | native supported-grammar contract |
-| `MD087 unused-disable-comment` | L11-C | native supported-grammar contract |
-| `MD088 quotes-dashes` | L11-D | native supported-grammar contract |
-| `MD089 cjk-spacing` | L11-C | native supported-grammar contract |
-| `MD090 no-hr-before-heading` | L11-C | native supported-grammar contract |
-| `MD091 no-markdown-in-html` | L11-E | native supported-grammar contract |
-| `MD092 merge-conflict` | L11-C | native supported-grammar contract |
-| `MD093 no-formatting-in-headings` | L11-C | native supported-grammar contract |
-| `MD094 invalid-encoding` | L11-C | native supported-grammar contract |
-| `MD095 link-confusables` | L11-F | native document facts; H for external targets |
-| `MD096 table-sort` | L11-F | native document facts; H for external targets |
-| `MD097 no-formatting-in-table-headers` | L11-F | native document facts; H for external targets |
-
-</details>
-
-<details>
-<summary>obsidian-linter (documented rules): 68 frozen entries and packet ownership</summary>
-
-| Reference entry | Packet | Required scope / acceptance contract |
-| --- | --- | --- |
-| `content: Auto-correct common misspellings` | L11-G | host-input: clock or literal lexicon |
-| `content: Blockquote style` | L11-D | native supported-grammar contract |
-| `content: Convert bullet list markers` | L11-D | native supported-grammar contract |
-| `content: Default language for code fences` | L11-E | native supported-grammar contract |
-| `content: Emphasis style` | L11-D | native supported-grammar contract |
-| `content: No bare URLs` | L11-F | native document facts; H for external targets |
-| `content: Ordered list style` | L11-D | native supported-grammar contract |
-| `content: Proper ellipsis` | L11-C | native supported-grammar contract |
-| `content: Quote style` | L11-D | native supported-grammar contract |
-| `content: Remove consecutive list markers` | L11-D | native supported-grammar contract |
-| `content: Remove empty list markers` | L11-D | native supported-grammar contract |
-| `content: Remove hyphenated line breaks` | L11-C | native supported-grammar contract |
-| `content: Remove multiple spaces` | L11-C | native supported-grammar contract |
-| `content: Strong style` | L11-D | native supported-grammar contract |
-| `content: Line break between lines with content` | L11-C | native supported-grammar contract |
-| `content: Unordered list style` | L11-D | native supported-grammar contract |
-| `footnote: Footnote after punctuation` | L11-F | native document facts; H for external targets |
-| `footnote: Move footnotes to the bottom` | L11-F | native document facts; H for external targets |
-| `footnote: Re-index footnotes` | L11-F | native document facts; H for external targets |
-| `heading: Capitalize headings` | L11-C | native supported-grammar contract |
-| `heading: File name heading` | L11-C | native supported-grammar contract |
-| `heading: Header increment` | L11-C | native supported-grammar contract |
-| `heading: Headings start line` | L11-C | native supported-grammar contract |
-| `heading: Remove trailing punctuation in heading` | L11-C | native supported-grammar contract |
-| `paste: Limitations` | L11-I | host-input: fragment and surrounding context |
-| `paste: Add blockquote indentation on paste` | L11-D | native supported-grammar contract |
-| `paste: Prevent double checklist marker on Paste` | L11-D | native supported-grammar contract |
-| `paste: Prevent double list item marker on paste` | L11-D | native supported-grammar contract |
-| `paste: Proper ellipsis on paste` | L11-I | host-input: fragment and surrounding context |
-| `paste: Remove hyphens on paste` | L11-I | host-input: fragment and surrounding context |
-| `paste: Remove leading or trailing whitespace on paste` | L11-I | host-input: fragment and surrounding context |
-| `paste: Remove leftover footnotes from quote on paste` | L11-F | native document facts; H for external targets |
-| `paste: Remove multiple blank lines on paste` | L11-I | host-input: fragment and surrounding context |
-| `spacing: Align Table Columns` | L11-F | native document facts; H for external targets |
-| `spacing: Compact YAML` | L11-G | native data/metric contract; declared subset |
-| `spacing: Consecutive blank lines` | L11-C | native supported-grammar contract |
-| `spacing: Convert spaces to tabs` | L11-C | native supported-grammar contract |
-| `spacing: Empty line around blockquotes` | L11-D | native supported-grammar contract |
-| `spacing: Empty line around code fences` | L11-E | native supported-grammar contract |
-| `spacing: Empty line around horizontal rules` | L11-D | native supported-grammar contract |
-| `spacing: Empty line around math blocks` | L11-E | native supported-grammar contract |
-| `spacing: Empty line around tables` | L11-F | native document facts; H for external targets |
-| `spacing: Heading blank lines` | L11-C | native supported-grammar contract |
-| `spacing: Line break at document end` | L11-C | native supported-grammar contract |
-| `spacing: Move math block indicators to their own line` | L11-E | native supported-grammar contract |
-| `spacing: Paragraph blank lines` | L11-G | native data/metric contract; declared subset |
-| `spacing: Remove empty lines between list markers` | L11-D | native supported-grammar contract |
-| `spacing: Remove link spacing` | L11-F | native document facts; H for external targets |
-| `spacing: Remove space around characters` | L11-C | native supported-grammar contract |
-| `spacing: Remove space before or after characters` | L11-C | native supported-grammar contract |
-| `spacing: Space after list markers` | L11-D | native supported-grammar contract |
-| `spacing: Space between Chinese Japanese or Korean and English or numbers` | L11-C | native supported-grammar contract |
-| `spacing: Trailing spaces` | L11-C | native supported-grammar contract |
-| `yaml: Add blank line after YAML` | L11-G | native data/metric contract; declared subset |
-| `yaml: Dedupe YAML array values` | L11-G | native data/metric contract; declared subset |
-| `yaml: Escape YAML special characters` | L11-G | native data/metric contract; declared subset |
-| `yaml: Force YAML escape` | L11-G | native data/metric contract; declared subset |
-| `yaml: Format tags in YAML` | L11-G | native data/metric contract; declared subset |
-| `yaml: Format YAML array` | L11-G | native data/metric contract; declared subset |
-| `yaml: Insert YAML attributes` | L11-G | native data/metric contract; declared subset |
-| `yaml: Move inline fields to YAML` | L11-G | native data/metric contract; declared subset |
-| `yaml: Move tags to YAML` | L11-G | native data/metric contract; declared subset |
-| `yaml: Remove YAML keys` | L11-G | native data/metric contract; declared subset |
-| `yaml: Sort YAML array values` | L11-G | native data/metric contract; declared subset |
-| `yaml: YAML key sort` | L11-G | native data/metric contract; declared subset |
-| `yaml: YAML timestamp` | L11-G | host-input: clock or literal lexicon |
-| `yaml: YAML title` | L11-G | native data/metric contract; declared subset |
-| `yaml: YAML title alias` | L11-G | native data/metric contract; declared subset |
-
-</details>
-
-<details>
-<summary>mado (documented matrix entries): 38 frozen entries and packet ownership</summary>
-
-| Reference entry | Packet | Required scope / acceptance contract |
-| --- | --- | --- |
-| `MD001` | L11-C | independent reference comparison; legacy semantics if deprecated |
-| `MD002` | L11-C | independent reference comparison; legacy semantics if deprecated |
-| `MD003` | L11-C | independent reference comparison; legacy semantics if deprecated |
-| `MD004` | L11-D | independent reference comparison; legacy semantics if deprecated |
-| `MD005` | L11-D | independent reference comparison; legacy semantics if deprecated |
-| `MD006` | L11-C | independent reference comparison; legacy semantics if deprecated |
-| `MD007` | L11-D | independent reference comparison; legacy semantics if deprecated |
-| `MD009` | L11-C | independent reference comparison; legacy semantics if deprecated |
-| `MD010` | L11-C | independent reference comparison; legacy semantics if deprecated |
-| `MD012` | L11-C | independent reference comparison; legacy semantics if deprecated |
-| `MD013` | L11-C | independent reference comparison; legacy semantics if deprecated |
-| `MD014` | L11-E | independent reference comparison; legacy semantics if deprecated |
-| `MD018` | L11-C | independent reference comparison; legacy semantics if deprecated |
-| `MD019` | L11-C | independent reference comparison; legacy semantics if deprecated |
-| `MD020` | L11-C | independent reference comparison; legacy semantics if deprecated |
-| `MD021` | L11-C | independent reference comparison; legacy semantics if deprecated |
-| `MD022` | L11-C | independent reference comparison; legacy semantics if deprecated |
-| `MD023` | L11-C | independent reference comparison; legacy semantics if deprecated |
-| `MD024` | L11-C | independent reference comparison; legacy semantics if deprecated |
-| `MD025` | L11-C | independent reference comparison; legacy semantics if deprecated |
-| `MD026` | L11-C | independent reference comparison; legacy semantics if deprecated |
-| `MD027` | L11-D | independent reference comparison; legacy semantics if deprecated |
-| `MD028` | L11-D | independent reference comparison; legacy semantics if deprecated |
-| `MD029` | L11-D | independent reference comparison; legacy semantics if deprecated |
-| `MD030` | L11-D | independent reference comparison; legacy semantics if deprecated |
-| `MD031` | L11-E | independent reference comparison; legacy semantics if deprecated |
-| `MD032` | L11-D | independent reference comparison; legacy semantics if deprecated |
-| `MD033` | L11-E | independent reference comparison; legacy semantics if deprecated |
-| `MD034` | L11-F | independent reference comparison; legacy semantics if deprecated |
-| `MD035` | L11-D | independent reference comparison; legacy semantics if deprecated |
-| `MD036` | L11-C | independent reference comparison; legacy semantics if deprecated |
-| `MD037` | L11-D | independent reference comparison; legacy semantics if deprecated |
-| `MD038` | L11-E | independent reference comparison; legacy semantics if deprecated |
-| `MD039` | L11-F | independent reference comparison; legacy semantics if deprecated |
-| `MD040` | L11-E | independent reference comparison; legacy semantics if deprecated |
-| `MD041` | L11-C | independent reference comparison; legacy semantics if deprecated |
-| `MD046` | L11-E | independent reference comparison; legacy semantics if deprecated |
-| `MD047` | L11-C | independent reference comparison; legacy semantics if deprecated |
-
-</details>
-
-<details>
-<summary>gomarklint: 23 frozen entries and packet ownership</summary>
-
-| Reference entry | Packet | Required scope / acceptance contract |
-| --- | --- | --- |
-| `external-link` | L11-H | host-input: verification receipts |
-| `link-fragments` | L11-F | native document facts; H for external targets |
-| `final-blank-line` | L11-C | native supported-grammar contract |
-| `unclosed-code-block` | L11-E | native supported-grammar contract |
-| `empty-alt-text` | L11-F | native document facts; H for external targets |
-| `heading-level` | L11-C | native supported-grammar contract |
-| `fenced-code-language` | L11-E | native supported-grammar contract |
-| `duplicate-heading` | L11-C | native supported-grammar contract |
-| `no-multiple-blank-lines` | L11-C | native supported-grammar contract |
-| `no-setext-headings` | L11-C | native supported-grammar contract |
-| `single-h1` | L11-C | native supported-grammar contract |
-| `blanks-around-headings` | L11-C | native supported-grammar contract |
-| `no-bare-urls` | L11-F | native document facts; H for external targets |
-| `no-empty-links` | L11-F | native document facts; H for external targets |
-| `no-emphasis-as-heading` | L11-D | native supported-grammar contract |
-| `blanks-around-lists` | L11-D | native supported-grammar contract |
-| `blanks-around-fences` | L11-E | native supported-grammar contract |
-| `no-hard-tabs` | L11-C | native supported-grammar contract |
-| `no-trailing-punctuation` | L11-C | native supported-grammar contract |
-| `consistent-code-fence` | L11-E | native supported-grammar contract |
-| `consistent-emphasis-style` | L11-D | native supported-grammar contract |
-| `consistent-list-marker` | L11-D | native supported-grammar contract |
-| `max-line-length` | L11-C | native supported-grammar contract |
-
-</details>
+Classification moved 24 entries to another packet so that one rule has one
+owner; each keeps its former packet as `plannedPacket`. Examples: all
+emphasis-as-heading entries join C with MD036; checkbox rules join D with task
+lists; rumdl MD087 (unused disable comments) joins B with inline directives;
+paste-time rules are host-supplied fragments in I; Quarto, Slidev, Dataview
+and Obsidian-tag entries are foreign syntax in E; MD057 and MD073/MD074 join
+the workspace and generated-region work in H.
 
 ### 1.2 — additional writing syntax
 
