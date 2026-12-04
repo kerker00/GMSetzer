@@ -247,17 +247,10 @@ extension RecommendedFacts {
     /// Source spans of Markdown text nodes; adjacent nodes form one span so
     /// that a run split between nodes is still found.
     var textSpans: [SourceRange] {
-        var spans: [SourceRange] = []
-        let segments = nodes(.text).flatMap { index -> [SourceRange] in
+        LintSpans.merged(nodes(.text).flatMap { index -> [SourceRange] in
             let node = document.nodes[index]
             return node.sourceSegments.isEmpty ? [node.range] : node.sourceSegments
-        }.sorted { $0.lowerBound < $1.lowerBound }
-        for segment in segments where !segment.isEmpty {
-            if let last = spans.last, last.upperBound >= segment.lowerBound {
-                spans[spans.count - 1] = SourceRange(last.lowerBound, max(last.upperBound, segment.upperBound))
-            } else { spans.append(segment) }
-        }
-        return spans
+        })
     }
 
     /// Physical lines without the empty pseudo-line after a final line ending.

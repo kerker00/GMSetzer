@@ -148,7 +148,9 @@ struct RecommendedRule: LintRule {
         case .undefinedReference, .unusedDefinition, .footnoteUndefined: try references(facts, setting, &sink)
         case .tableColumnCount: try tables(facts, setting, &sink)
         case .frontmatterDuplicateKey: try metadata(facts, setting, &sink)
-        default: try whitespace(facts, setting, &sink)
+        default:
+            try whitespace(facts, setting, &sink)
+            try hygiene(facts, setting, &sink)
         }
     }
 }

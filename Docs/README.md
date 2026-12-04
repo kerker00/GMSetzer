@@ -1375,6 +1375,27 @@ A safe whitespace fix keeps the document structure and its displayed text:
 the rendered HTML is unchanged except for whitespace that browsers collapse
 outside preformatted content. Code content is never changed by a safe fix.
 
+### Text hygiene rules
+
+**Unreleased, WP11b.** Nine opt-in rules for typography, encoding and
+document integrity. None is in a preset and none has a foreign alias.
+Every proposed edit changes visible text or bytes, so all fixes are
+review-required; the encoding/integrity rules that cannot know the intended
+text offer no fix. "Markdown text" means parsed text nodes outside autolinks,
+so code, HTML, link destinations, markers and indentation are excluded.
+
+| ID | Defaults, example and exclusions | Advisory fix |
+| --- | --- | --- |
+| `character-spacing` | `no_space_before: ",.;:!?)]’”"`, `no_space_after: "([‘“"`, `fullwidth: true` (no whitespace around fullwidth forms and CJK punctuation), `dashes: false` (en/em dash). `Harbor , Sound` warns. Whitespace at a line start is indentation. | Remove the whitespace run, review |
+| `cjk-latin-spacing` | A Han, Hiragana, Katakana or Hangul letter touching an ASCII letter or digit inside one text span: `日本語english`. Punctuation, fullwidth forms and node boundaries (code spans, emphasis, links) are not checked. | Insert one space, review |
+| `ellipsis-character` | Exactly three dots: `Wait...`. Longer runs, an escaped first dot and autolinks are excluded. | Replace with `…`, review |
+| `hyphenated-line-break` | A letter, `-` or U+2010 and a soft line break followed by a lowercase letter: `pre-⏎sent`. Hard breaks, `--` and code are excluded. | Join the words, review (real compounds exist) |
+| `invalid-utf8` | Each maximal invalid UTF-8 subpart (Unicode Table 3-7), anywhere in the bytes; the message names the bytes, e.g. `0xE2 0x82`. | None; bytes are never rewritten |
+| `invisible-characters` | `strict: false`, `allowed: []` (`U+XXXX`; other entries are ignored). Controls other than tab and line endings always warn. Format and default-ignorable characters warn at a line start or end, next to whitespace or next to another invisible character; inside a word they are left alone. A variation selector after a visible base and a joiner inside an emoji are presentation. The byte-order mark at offset 0 is excluded; code and front matter are checked. | Remove the character, review |
+| `mojibake` | `ignored: []` (exact source sequences), `code_blocks: false`. Scalars that, read back as Windows-1252 bytes (Latin-1 for its five undefined bytes), form a valid multi-byte UTF-8 sequence: `CafÃ©`, `â€“`. Adjacent sequences form one finding. This is a heuristic; legitimate text can match. | Replace with the decoded text, review |
+| `merge-conflict-markers` | Seven or more `<` at a line start, alone or followed by a space or tab, opens a conflict and always warns; `\|`-base, `=`-separator and `>`-close markers warn only inside an open conflict, so a setext underline is not a marker. Code and front matter are checked. | None |
+| `unclosed-html-comment` | An HTML comment block without `-->` (it then hides the rest of its container) and a literal `<!--` in Markdown text (which is then published). `<!-->` and `<!--->` are closed; escaped openers and code are excluded. | None; the closing position is the author's decision |
+
 ### Native inline directives (1.1 development, WP08)
 
 Configure rules through `LintConfigurationCompiler` first. Eligible HTML comments

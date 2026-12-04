@@ -1,0 +1,498 @@
+[
+  {
+    "name": "space before a comma",
+    "rule": "character-spacing",
+    "source": "Harbor , Sound\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "space after an opening parenthesis",
+    "rule": "character-spacing",
+    "source": "Harbor ( Sound)\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "spaces inside parentheses",
+    "rule": "character-spacing",
+    "source": "Harbor ( Sound )\n",
+    "lines": [
+      1,
+      1
+    ]
+  },
+  {
+    "name": "ordinary punctuation",
+    "rule": "character-spacing",
+    "source": "Harbor, Sound (deep).\n",
+    "lines": []
+  },
+  {
+    "name": "code span",
+    "rule": "character-spacing",
+    "source": "`a , b`\n",
+    "lines": []
+  },
+  {
+    "name": "fullwidth comma",
+    "rule": "character-spacing",
+    "source": "中文 ，文字\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "dashes are off by default",
+    "rule": "character-spacing",
+    "source": "Harbor – Sound\n",
+    "lines": []
+  },
+  {
+    "name": "dashes when enabled",
+    "rule": "character-spacing",
+    "source": "Harbor – Sound\n",
+    "lines": [
+      1,
+      1
+    ],
+    "options": {
+      "dashes": true
+    }
+  },
+  {
+    "name": "line start is indentation",
+    "rule": "character-spacing",
+    "source": "Harbor\n, Sound\n",
+    "lines": []
+  },
+  {
+    "name": "empty character set",
+    "rule": "character-spacing",
+    "source": "Harbor , Sound\n",
+    "lines": [],
+    "options": {
+      "no_space_before": ""
+    }
+  },
+  {
+    "name": "CJK touching English",
+    "rule": "cjk-latin-spacing",
+    "source": "日本語english日本語\n",
+    "lines": [
+      1,
+      1
+    ]
+  },
+  {
+    "name": "CJK touching digits",
+    "rule": "cjk-latin-spacing",
+    "source": "花了5000元\n",
+    "lines": [
+      1,
+      1
+    ]
+  },
+  {
+    "name": "already spaced",
+    "rule": "cjk-latin-spacing",
+    "source": "日本語 english\n",
+    "lines": []
+  },
+  {
+    "name": "fullwidth digits",
+    "rule": "cjk-latin-spacing",
+    "source": "中文１２３\n",
+    "lines": []
+  },
+  {
+    "name": "code span boundary",
+    "rule": "cjk-latin-spacing",
+    "source": "中文`code`\n",
+    "lines": []
+  },
+  {
+    "name": "Hangul",
+    "rule": "cjk-latin-spacing",
+    "source": "한글english\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "CJK punctuation",
+    "rule": "cjk-latin-spacing",
+    "source": "中文。english\n",
+    "lines": []
+  },
+  {
+    "name": "three dots",
+    "rule": "ellipsis-character",
+    "source": "Wait...\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "four dots",
+    "rule": "ellipsis-character",
+    "source": "Wait....\n",
+    "lines": []
+  },
+  {
+    "name": "code span",
+    "rule": "ellipsis-character",
+    "source": "`...`\n",
+    "lines": []
+  },
+  {
+    "name": "ellipsis character",
+    "rule": "ellipsis-character",
+    "source": "Wait…\n",
+    "lines": []
+  },
+  {
+    "name": "two occurrences",
+    "rule": "ellipsis-character",
+    "source": "a ... b ... c\n",
+    "lines": [
+      1,
+      1
+    ]
+  },
+  {
+    "name": "escaped dot",
+    "rule": "ellipsis-character",
+    "source": "Wait\\...\n",
+    "lines": []
+  },
+  {
+    "name": "autolink",
+    "rule": "ellipsis-character",
+    "source": "https://example.com/.../x\n",
+    "lines": []
+  },
+  {
+    "name": "hyphen at a soft break",
+    "rule": "hyphenated-line-break",
+    "source": "Harbor sound is pre-\nsent here.\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "uppercase continuation",
+    "rule": "hyphenated-line-break",
+    "source": "Harbor pre-\nSent\n",
+    "lines": []
+  },
+  {
+    "name": "no hyphen",
+    "rule": "hyphenated-line-break",
+    "source": "Harbor pre\nsent\n",
+    "lines": []
+  },
+  {
+    "name": "hard break",
+    "rule": "hyphenated-line-break",
+    "source": "Harbor pre-\\\nsent\n",
+    "lines": []
+  },
+  {
+    "name": "double hyphen",
+    "rule": "hyphenated-line-break",
+    "source": "Harbor pre--\nsent\n",
+    "lines": []
+  },
+  {
+    "name": "Unicode hyphen",
+    "rule": "hyphenated-line-break",
+    "source": "Line‐\nbreak here\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "code span",
+    "rule": "hyphenated-line-break",
+    "source": "`pre-\nsent`\n",
+    "lines": []
+  },
+  {
+    "name": "valid Unicode",
+    "rule": "invalid-utf8",
+    "source": "Café 😀\n",
+    "lines": []
+  },
+  {
+    "name": "zero width space beside spaces",
+    "rule": "invisible-characters",
+    "source": "Harbor ​ Sound\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "zero width space inside a word",
+    "rule": "invisible-characters",
+    "source": "Har​bor\n",
+    "lines": []
+  },
+  {
+    "name": "strict mode",
+    "rule": "invisible-characters",
+    "source": "Har​bor\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "strict": true
+    }
+  },
+  {
+    "name": "at line start",
+    "rule": "invisible-characters",
+    "source": "​Harbor\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "consecutive invisibles",
+    "rule": "invisible-characters",
+    "source": "A​‌B\n",
+    "lines": [
+      1,
+      1
+    ]
+  },
+  {
+    "name": "emoji presentation selector",
+    "rule": "invisible-characters",
+    "source": "⚠️ ok\n",
+    "lines": []
+  },
+  {
+    "name": "emoji joiner",
+    "rule": "invisible-characters",
+    "source": "👩‍💻\n",
+    "lines": []
+  },
+  {
+    "name": "bell control",
+    "rule": "invisible-characters",
+    "source": "Harbor\u0007\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "byte-order mark",
+    "rule": "invisible-characters",
+    "source": "﻿Harbor\n",
+    "lines": []
+  },
+  {
+    "name": "allowed code point",
+    "rule": "invisible-characters",
+    "source": "Harbor ​ Sound\n",
+    "lines": [],
+    "options": {
+      "allowed": [
+        "U+200B"
+      ]
+    }
+  },
+  {
+    "name": "soft hyphen inside a word",
+    "rule": "invisible-characters",
+    "source": "Har­bor\n",
+    "lines": []
+  },
+  {
+    "name": "inside code",
+    "rule": "invisible-characters",
+    "source": "`a ​ b`\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "Latin-1 accent",
+    "rule": "mojibake",
+    "source": "CafÃ©\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "Windows-1252 punctuation",
+    "rule": "mojibake",
+    "source": "a â€“ b â€™\n",
+    "lines": [
+      1,
+      1
+    ]
+  },
+  {
+    "name": "correct accents",
+    "rule": "mojibake",
+    "source": "Café über naïve\n",
+    "lines": []
+  },
+  {
+    "name": "code span is skipped",
+    "rule": "mojibake",
+    "source": "`CafÃ©`\n",
+    "lines": []
+  },
+  {
+    "name": "code when enabled",
+    "rule": "mojibake",
+    "source": "`CafÃ©`\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "code_blocks": true
+    }
+  },
+  {
+    "name": "ignored sequence",
+    "rule": "mojibake",
+    "source": "CafÃ©\n",
+    "lines": [],
+    "options": {
+      "ignored": [
+        "Ã©"
+      ]
+    }
+  },
+  {
+    "name": "Cyrillic",
+    "rule": "mojibake",
+    "source": "ÐŸÑ€Ð¸Ð²ÐµÑ‚\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "two-way conflict",
+    "rule": "merge-conflict-markers",
+    "source": "<<<<<<< HEAD\nours\n=======\ntheirs\n>>>>>>> branch\n",
+    "lines": [
+      1,
+      3,
+      5
+    ]
+  },
+  {
+    "name": "setext underline",
+    "rule": "merge-conflict-markers",
+    "source": "Title\n=======\n",
+    "lines": []
+  },
+  {
+    "name": "inside fenced code",
+    "rule": "merge-conflict-markers",
+    "source": "```\n<<<<<<< HEAD\na\n=======\nb\n>>>>>>> x\n```\n",
+    "lines": [
+      2,
+      4,
+      6
+    ]
+  },
+  {
+    "name": "diff3 base",
+    "rule": "merge-conflict-markers",
+    "source": "<<<<<<< ours\na\n||||||| base\nb\n=======\nc\n>>>>>>> theirs\n",
+    "lines": [
+      1,
+      3,
+      5,
+      7
+    ]
+  },
+  {
+    "name": "six markers",
+    "rule": "merge-conflict-markers",
+    "source": "<<<<<< x\n",
+    "lines": []
+  },
+  {
+    "name": "close without open",
+    "rule": "merge-conflict-markers",
+    "source": ">>>>>>> branch\n",
+    "lines": []
+  },
+  {
+    "name": "open only",
+    "rule": "merge-conflict-markers",
+    "source": "<<<<<<< HEAD\ntext\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "block comment runs to the end",
+    "rule": "unclosed-html-comment",
+    "source": "<!-- note\n\n# Heading\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "closed comment",
+    "rule": "unclosed-html-comment",
+    "source": "<!-- note -->\n",
+    "lines": []
+  },
+  {
+    "name": "inline opener",
+    "rule": "unclosed-html-comment",
+    "source": "Text <!-- aside\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "self-closing opener",
+    "rule": "unclosed-html-comment",
+    "source": "<!--> text\n",
+    "lines": []
+  },
+  {
+    "name": "code span",
+    "rule": "unclosed-html-comment",
+    "source": "`<!--`\n",
+    "lines": []
+  },
+  {
+    "name": "fenced code",
+    "rule": "unclosed-html-comment",
+    "source": "```\n<!--\n```\n",
+    "lines": []
+  },
+  {
+    "name": "escaped opener",
+    "rule": "unclosed-html-comment",
+    "source": "\\<!-- x\n",
+    "lines": []
+  },
+  {
+    "name": "multi-line comment",
+    "rule": "unclosed-html-comment",
+    "source": "<!--\na\n-->\n",
+    "lines": []
+  },
+  {
+    "name": "comment ended by a list item",
+    "rule": "unclosed-html-comment",
+    "source": "- <!-- open\n\ntext\n",
+    "lines": [
+      1
+    ]
+  }
+]
