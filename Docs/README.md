@@ -1294,7 +1294,7 @@ cost; selected callbacks must be measured, not assumed free.
 
 **Planned 1.1:** an additive lint catalogue/configuration/document/workspace/fix API is specified in the [development plan](Development.md#11--comprehensive-native-markdown-linting). Existing `NativeAnalyzer` behaviour and the three-rule `NativeRule` enum remain supported unchanged. No planned name or example in that plan is an available 1.0 API. File/network acquisition and editor underlines remain consumer-owned.
 
-**In development for 1.1 (unreleased, WP03):** the rule catalogue foundation exists. `LintRuleID` validates canonical `gmsetzer.lint.<name>` IDs and the three legacy IDs; `LintRuleDescriptor` carries localisable name/explanation messages, category, tags, scope, default severity, typed options (`LintOptionKind`, `LintValue`, order-preserving `LintObject`), context requirements, required extensions, fix capability and qualified foreign references with separate option/finding/fix parity. `LintRuleCatalog.builtIn` describes the three legacy rules, the opt-in `gmsetzer.lint.unused-suppression` rule and the twelve WP10 rules below, without foreign alias claims. `resolve(_:profile:)` accepts canonical IDs, tags and qualified foreign references; a bare foreign name such as `MD001` resolves only inside its import profile, and an unverified mapping is reported as `unvalidatedAlias` and never runs. WP04 adds `LintAnalyzer.analyze(_:context:configuration:catalog:control:)`: all enabled rules share one lazily built walk of the document; findings are ordered by location (document-level first, then start offset, line before range, end offset), rule ID and discriminator; `LintRunControl` caps findings at 10,000 per document (callers can lower it) and polls cancellation; exceeding the cap, cancelling or skipping a rule for a missing context fact, extension or workspace scope is reported through `completeness` and `skippedRules`, never as a clean pass. Legacy rule IDs run through `NativeAnalyzer` with unchanged findings; only provider and configured severity differ. Other new rule families arrive in the later work packages. WP05 adds `LintMessages.text(for:languageTag:)` with English and German text for every rule name, explanation and option explanation and for every finding and fix title of new rules. Each rule brings its own templates, whose `{name}` placeholders take string or integer arguments; the catalogue rejects a rule with missing, duplicate or placeholder-inconsistent texts. Unknown languages or keys and missing or invalid arguments return the message's default text, and the 1.0 rules' finding texts come unchanged from `NativeAnalysisMessages`. Choosing a language never reruns analysis. WP07 adds native configuration: `LintConfigurationReader.read(_:limits:)` turns caller-supplied JSON or JSONC bytes (`.gmsetzerlint.json(c)`) into a `LintConfigurationLayer` and returns `extends` references unresolved for the host; `LintConfigurationCompiler.compile(_:graph:catalog:limits:)` applies layers from outermost to nearest with presets (`none`, `recommended`, `consistent`, `markdownlint`), selectors, options, path overrides and the directive policy; since WP09b also the fix offer, a writer and the helpers described under [host settings support](#host-settings-support). Every problem becomes a `LintConfigurationIssue` with a range in the configuration bytes and English/German text; invalid parts are dropped and the rest still applies. `LintConfiguration.identity` is canonical and independent of process hashes, and `effectiveRules(for:)` explains each setting's origins. Presets select only implemented members; `.recommended` now has twelve members, while the additional `.consistent` style members are pending. `.markdownlint` selects only verified executable mappings; since WP09a these are the twelve accepted aliases listed under [markdownlint aliases](#markdownlint-aliases). Since WP09 the reader also imports markdownlint configuration files (JSON, JSONC and a YAML subset); see [markdownlint import](#markdownlint-import). Native files stay JSON/JSONC.
+**In development for 1.1 (unreleased, WP03):** the rule catalogue foundation exists. `LintRuleID` validates canonical `gmsetzer.lint.<name>` IDs and the three legacy IDs; `LintRuleDescriptor` carries localisable name/explanation messages, category, tags, scope, default severity, typed options (`LintOptionKind`, `LintValue`, order-preserving `LintObject`), context requirements, required extensions, fix capability and qualified foreign references with separate option/finding/fix parity. `LintRuleCatalog.builtIn` describes the three legacy rules, the opt-in `gmsetzer.lint.unused-suppression` rule and the WP10–WP13a rule families below, with separately verified foreign aliases. `resolve(_:profile:)` accepts canonical IDs, tags and qualified foreign references; a bare foreign name such as `MD001` resolves only inside its import profile, and an unverified mapping is reported as `unvalidatedAlias` and never runs. WP04 adds `LintAnalyzer.analyze(_:context:configuration:catalog:control:)`: all enabled rules share one lazily built walk of the document; findings are ordered by location (document-level first, then start offset, line before range, end offset), rule ID and discriminator; `LintRunControl` caps findings at 10,000 per document (callers can lower it) and polls cancellation; exceeding the cap, cancelling or skipping a rule for a missing context fact, extension or workspace scope is reported through `completeness` and `skippedRules`, never as a clean pass. Legacy rule IDs run through `NativeAnalyzer` with unchanged findings; only provider and configured severity differ. Other new rule families arrive in the later work packages. WP05 adds `LintMessages.text(for:languageTag:)` with English and German text for every rule name, explanation and option explanation and for every finding and fix title of new rules. Each rule brings its own templates, whose `{name}` placeholders take string or integer arguments; the catalogue rejects a rule with missing, duplicate or placeholder-inconsistent texts. Unknown languages or keys and missing or invalid arguments return the message's default text, and the 1.0 rules' finding texts come unchanged from `NativeAnalysisMessages`. Choosing a language never reruns analysis. WP07 adds native configuration: `LintConfigurationReader.read(_:limits:)` turns caller-supplied JSON or JSONC bytes (`.gmsetzerlint.json(c)`) into a `LintConfigurationLayer` and returns `extends` references unresolved for the host; `LintConfigurationCompiler.compile(_:graph:catalog:limits:)` applies layers from outermost to nearest with presets (`none`, `recommended`, `consistent`, `markdownlint`), selectors, options, path overrides and the directive policy; since WP09b also the fix offer, a writer and the helpers described under [host settings support](#host-settings-support). Every problem becomes a `LintConfigurationIssue` with a range in the configuration bytes and English/German text; invalid parts are dropped and the rest still applies. `LintConfiguration.identity` is canonical and independent of process hashes, and `effectiveRules(for:)` explains each setting's origins. Presets select only implemented members; `.recommended` now has twelve members, while the additional `.consistent` style members are pending. `.markdownlint` selects only verified executable mappings; since WP13a these are the seventeen accepted aliases listed under [markdownlint aliases](#markdownlint-aliases). Since WP09 the reader also imports markdownlint configuration files (JSON, JSONC and a YAML subset); see [markdownlint import](#markdownlint-import). Native files stay JSON/JSONC.
 
 
 ### Recommended native rules
@@ -1423,27 +1423,60 @@ including the limits that follow `line_length`, the whitespace rule and
 autolinks, which do not make a line link-only. A markdownlint file that sets
 MD013 therefore reports `unvalidatedAlias` and does not run the rule.
 
+### Heading spacing rules
+
+**Unreleased, WP13a.** Six rules with the `gmsetzer.lint.` prefix and default
+warning severity. None is in `.recommended` or `.consistent`; the four verified
+mappings MD019, MD021, MD022 and MD023 join `.markdownlint`. Tabs count as
+whitespace separators. The three 1.0 rules and parser behaviour are unchanged.
+
+| ID / reference | Defaults, example and exclusions | Advisory fix |
+| --- | --- | --- |
+| `atx-heading-missing-space` / MD018 | `#Harbor` at a physical line start warns; a leading BOM is ignored. Indented or container-prefixed lines, empty markers and lines ending in a hash belong outside this check. Code blocks/spans, HTML and opaque extension content are excluded. | Insert a space after the opening run, review required |
+| `atx-heading-multiple-spaces` / MD019 | Parsed open ATX headings with more than one separator: `#  Harbor`, including empty headings. Extra indentation and container prefixes do not count as opening separators. | Replace the separator run with one space, safe |
+| `closed-atx-heading-missing-space` / MD020 | A suspected closed heading at a physical line start with either separator missing: `#Harbor#`, `# Harbor#`. The same protected regions and prefix exclusions as MD018 apply; escaped terminal hashes are excluded. Both missing sides produce one finding. | Insert the missing separator(s), review required |
+| `closed-atx-heading-multiple-spaces` / MD021 | Parsed headings with a recognised closing run: `#  Harbor  #` produces one finding for each extra separator run. Whitespace after the closing hashes does not count. | Replace each separator run with one space, safe; empty closed headings can offer the same edit for both findings |
+| `blank-lines-around-headings` / MD022 | `include_front_matter: false`, `lines_above: 1`, `lines_below: 1`. Require at least that many blank lines on either side of parsed ATX and setext headings, except at document boundaries. Each side can be an integer or a list for levels 1–6; omitted levels use 1, 0 requires no blank lines and -1 disables that side. Empty quote-marker lines count as blank. Selected front matter is ignored unless `include_front_matter` is true. Each deficient side is one finding, with the heading's first line as its source range. | None |
+| `heading-indentation` / MD023 | Parsed headings have no extra indentation after required list/quote prefixes: `> # Harbor` passes, `>   # Harbor` warns. For setext headings only the first text line is checked. Four leading spaces that parse as code are not headings. | Remove only the extra indentation, safe |
+
+Findings use original UTF-8 bytes, including nested container prefixes and all
+three line-ending forms. MD019/MD021 mark the separator characters beyond the
+first; MD023 marks the extra indentation. Suspected malformed spellings remain
+literal Markdown until the caller explicitly applies a review-required fix.
+
+The independently authored 102-case corpus is compared with markdownlint 0.42.2:
+98 cases match, four deliberately differ. Native MD018/MD020 checks protect
+multiline code spans; MD020 also recognises even backslash runs and marks the
+complete Unicode scalar before closing hashes rather than splitting an emoji's
+UTF-16 pair. Those two foreign mappings remain blocked (`unvalidatedAlias`);
+the native IDs are usable. The other four mappings are verified for options
+and findings, not fixes. See the [executed receipt](Validation/L11/alias-acceptance.json).
+
 ### markdownlint aliases
 
-**Unreleased, WP09a.** Thirteen native rules accept their markdownlint selector,
+**Unreleased, WP09a/WP13a.** Seventeen native rules accept their markdownlint selector,
 for example `markdownlint/MD009` or, inside the markdownlint profile, `MD009`
-and `no-trailing-spaces`; `.markdownlint` enables exactly these thirteen. The
+and `no-trailing-spaces`; `.markdownlint` enables exactly these seventeen. The
 mapping is pinned to markdownlint 0.42.2 at revision `92992da`.
 
 | Alias | Native rule | Options | Findings | Fixes |
 | --- | --- | --- | --- | --- |
 | MD001, MD009, MD010, MD012, MD024, MD051, MD052, MD053, MD059 | see the tables above | verified | verified (MD052: one documented deviation) | not compared |
-| MD042, MD045, MD047, MD056 | see the tables above | none upstream | verified | not compared |
+| MD022 | `blank-lines-around-headings` | verified (integer or integer list) | verified | not compared |
+| MD019, MD021, MD023, MD042, MD045, MD047, MD056 | see the tables above | none upstream | verified | not compared |
 
-"Verified" means that `Scripts/compare_markdownlint_aliases.mjs` ran 169 of our
-own fixture cases through the pinned release as a black box and
-`AliasAcceptanceTests` found the same findings natively: line, UTF-16 column
+"Verified" means that `Scripts/compare_markdownlint_aliases.mjs` ran the retained
+fixture corpus through the pinned release as a black box and
+`AliasAcceptanceTests` found matching findings for the accepted mappings: line, UTF-16 column
 and length. Option names, defaults, types and ranges match the published
 schema, and every option is exercised by at least one case. Two range
 conventions are normalised instead of copied: MD047 marks only the last
 character where the native finding covers the last line, and MD053 marks the
 definition's whole first line, including indentation and quote markers.
-Findings without a reference range are compared by line.
+Findings without a reference range are compared by line. The current receipt
+contains 334 single-rule cases across 20 compared rules and 63 whole
+configurations. MD013, MD018 and MD020 are compared but remain blocked; the
+receipt names their differences separately from the accepted MD052 exception.
 
 MD052 is accepted with one documented deviation: CommonMark matches reference
 labels by Unicode case folding, so `[route][STRASSE]` uses `[Straße]: /route`;
@@ -1546,11 +1579,13 @@ rule packages need no settings work.
   screen can show the rule as unavailable instead of hiding it.
 - **Typed option controls.** `LintOptionKind.control` (`LintOptionControl`:
   boolean, integer, number, choice, string, string list, regular expression,
-  list, object) with `integerRange`, `numberRange`, `choices`, `element` and
-  `fields` describes the control; `accepts(_:)` validates input before compiling.
+  list, object, one-of) with `integerRange`, `numberRange`, `choices`, `element`,
+  `fields` and `alternatives` describes the control; `accepts(_:)` validates input before compiling.
   `LintOptionControl` is open: an unknown control needs a fallback such as a
   JSON text field. Every built-in option has a default that its kind accepts
-  and an English and German explanation.
+  and an English and German explanation. `LintOptionKind.oneOf(_:)` accepts a
+  value matching at least one alternative; MD022 uses an integer or a list of
+  integers, with each alternative exposing its own control.
 - **Differences and reset.** `configuration.differences(from:for:)` lists the
   rules whose enabled state, severity or options differ from a baseline, such
   as a preset compiled alone. `layer.resetting(_:to:catalog:)` resets one rule,

@@ -99,7 +99,7 @@ struct MarkdownlintImportTests {
         // markdownlint's `whitespace` tag, not the native one with six more rules.
         #expect(catalog.resolve("whitespace", profile: .markdownlint).rules == [.trailingSpaces, .hardTabs, .multipleBlankLines].sorted())
         #expect(catalog.resolve("hr", profile: .markdownlint) == LintSelectorResolution(selector: "hr", rules: [], status: .tag))
-        #expect(catalog.resolve("DEFAULT", profile: .markdownlint).rules.count == 13)
+        #expect(catalog.resolve("DEFAULT", profile: .markdownlint).rules.count == AliasAcceptanceTests.mapped.count)
         #expect(catalog.resolve("custom-rule", profile: .markdownlint).status == .unknown)
         #expect(catalog.resolve("gmsetzer.lint.mojibake", profile: .markdownlint).status == .canonical)
         #expect(catalog.resolve("MD014").status == .unknown)
@@ -137,7 +137,7 @@ struct MarkdownlintImportTests {
             return Dictionary(uniqueKeysWithValues: rules.map { ($0.id, $0.severity) })
         }
         let implicit = try severities("{}")
-        #expect(implicit.count == 13 && implicit.values.allSatisfy { $0 == .error })
+        #expect(implicit.count == AliasAcceptanceTests.mapped.count && implicit.values.allSatisfy { $0 == .error })
         let mixed = try severities(#"{"default": "warning", "MD009": true, "links": true, "MD010": {"spaces_per_tab": 2}, "MD047": "warning"}"#)
         #expect(mixed[.trailingSpaces] == .error && mixed[.hardTabs] == .error && mixed[.emptyLink] == .error)
         #expect(mixed[.finalNewline] == .warning && mixed[.headingIncrement] == .warning)

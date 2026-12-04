@@ -1,0 +1,914 @@
+[
+  {
+    "name": "correct syntax MD018",
+    "rule": "atx-heading-missing-space",
+    "source": "# Harbor\n\n## Sound ##\n\nBay\n===\n",
+    "lines": [],
+    "reference": "MD018"
+  },
+  {
+    "name": "protected code and HTML MD018",
+    "rule": "atx-heading-missing-space",
+    "source": "```md\n#Harbor#\n#  Harbor  #\n  # Harbor\n```\n\n    #Harbor#\n\n<div>\n#Harbor#\n#  Harbor  #\n  # Harbor\n</div>\n",
+    "lines": [],
+    "reference": "MD018"
+  },
+  {
+    "name": "selected metadata MD018",
+    "rule": "atx-heading-missing-space",
+    "source": "---\n#Harbor#\n#  Harbor  #\n  # Harbor\n---\n",
+    "lines": [],
+    "reference": "MD018",
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "correct syntax MD019",
+    "rule": "atx-heading-multiple-spaces",
+    "source": "# Harbor\n\n## Sound ##\n\nBay\n===\n",
+    "lines": [],
+    "reference": "MD019"
+  },
+  {
+    "name": "protected code and HTML MD019",
+    "rule": "atx-heading-multiple-spaces",
+    "source": "```md\n#Harbor#\n#  Harbor  #\n  # Harbor\n```\n\n    #Harbor#\n\n<div>\n#Harbor#\n#  Harbor  #\n  # Harbor\n</div>\n",
+    "lines": [],
+    "reference": "MD019"
+  },
+  {
+    "name": "selected metadata MD019",
+    "rule": "atx-heading-multiple-spaces",
+    "source": "---\n#Harbor#\n#  Harbor  #\n  # Harbor\n---\n",
+    "lines": [],
+    "reference": "MD019",
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "correct syntax MD020",
+    "rule": "closed-atx-heading-missing-space",
+    "source": "# Harbor\n\n## Sound ##\n\nBay\n===\n",
+    "lines": [],
+    "reference": "MD020"
+  },
+  {
+    "name": "protected code and HTML MD020",
+    "rule": "closed-atx-heading-missing-space",
+    "source": "```md\n#Harbor#\n#  Harbor  #\n  # Harbor\n```\n\n    #Harbor#\n\n<div>\n#Harbor#\n#  Harbor  #\n  # Harbor\n</div>\n",
+    "lines": [],
+    "reference": "MD020"
+  },
+  {
+    "name": "selected metadata MD020",
+    "rule": "closed-atx-heading-missing-space",
+    "source": "---\n#Harbor#\n#  Harbor  #\n  # Harbor\n---\n",
+    "lines": [],
+    "reference": "MD020",
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "correct syntax MD021",
+    "rule": "closed-atx-heading-multiple-spaces",
+    "source": "# Harbor\n\n## Sound ##\n\nBay\n===\n",
+    "lines": [],
+    "reference": "MD021"
+  },
+  {
+    "name": "protected code and HTML MD021",
+    "rule": "closed-atx-heading-multiple-spaces",
+    "source": "```md\n#Harbor#\n#  Harbor  #\n  # Harbor\n```\n\n    #Harbor#\n\n<div>\n#Harbor#\n#  Harbor  #\n  # Harbor\n</div>\n",
+    "lines": [],
+    "reference": "MD021"
+  },
+  {
+    "name": "selected metadata MD021",
+    "rule": "closed-atx-heading-multiple-spaces",
+    "source": "---\n#Harbor#\n#  Harbor  #\n  # Harbor\n---\n",
+    "lines": [],
+    "reference": "MD021",
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "correct syntax MD022",
+    "rule": "blank-lines-around-headings",
+    "source": "# Harbor\n\n## Sound ##\n\nBay\n===\n",
+    "lines": [],
+    "reference": "MD022"
+  },
+  {
+    "name": "protected code and HTML MD022",
+    "rule": "blank-lines-around-headings",
+    "source": "```md\n#Harbor#\n#  Harbor  #\n  # Harbor\n```\n\n    #Harbor#\n\n<div>\n#Harbor#\n#  Harbor  #\n  # Harbor\n</div>\n",
+    "lines": [],
+    "reference": "MD022"
+  },
+  {
+    "name": "selected metadata MD022",
+    "rule": "blank-lines-around-headings",
+    "source": "---\n#Harbor#\n#  Harbor  #\n  # Harbor\n---\n",
+    "lines": [],
+    "reference": "MD022",
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "correct syntax MD023",
+    "rule": "heading-indentation",
+    "source": "# Harbor\n\n## Sound ##\n\nBay\n===\n",
+    "lines": [],
+    "reference": "MD023"
+  },
+  {
+    "name": "protected code and HTML MD023",
+    "rule": "heading-indentation",
+    "source": "```md\n#Harbor#\n#  Harbor  #\n  # Harbor\n```\n\n    #Harbor#\n\n<div>\n#Harbor#\n#  Harbor  #\n  # Harbor\n</div>\n",
+    "lines": [],
+    "reference": "MD023"
+  },
+  {
+    "name": "selected metadata MD023",
+    "rule": "heading-indentation",
+    "source": "---\n#Harbor#\n#  Harbor  #\n  # Harbor\n---\n",
+    "lines": [],
+    "reference": "MD023",
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "missing open space",
+    "rule": "atx-heading-missing-space",
+    "source": "#Harbor\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD018"
+  },
+  {
+    "name": "all six marker levels",
+    "rule": "atx-heading-missing-space",
+    "source": "##Sound\n###Bay\n####Pier\n#####Boat\n######Sail\n",
+    "lines": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "reference": "MD018"
+  },
+  {
+    "name": "many hashes remain suspicious",
+    "rule": "atx-heading-missing-space",
+    "source": "#######Harbor\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD018"
+  },
+  {
+    "name": "inline hashes are literal",
+    "rule": "atx-heading-missing-space",
+    "source": "text #Harbor\n",
+    "lines": [],
+    "reference": "MD018"
+  },
+  {
+    "name": "closed spelling belongs to MD020",
+    "rule": "atx-heading-missing-space",
+    "source": "#Harbor#\n",
+    "lines": [],
+    "reference": "MD018"
+  },
+  {
+    "name": "empty open headings",
+    "rule": "atx-heading-missing-space",
+    "source": "#\n\n##\n",
+    "lines": [],
+    "reference": "MD018"
+  },
+  {
+    "name": "single tab separates",
+    "rule": "atx-heading-missing-space",
+    "source": "#\tHarbor\n",
+    "lines": [],
+    "reference": "MD018"
+  },
+  {
+    "name": "indentation is not a suspected heading",
+    "rule": "atx-heading-missing-space",
+    "source": "  #Harbor\n",
+    "lines": [],
+    "reference": "MD018"
+  },
+  {
+    "name": "container prefixes are not a suspected heading",
+    "rule": "atx-heading-missing-space",
+    "source": "> #Harbor\n\n- #Sound\n",
+    "lines": [],
+    "reference": "MD018"
+  },
+  {
+    "name": "escaped opening marker",
+    "rule": "atx-heading-missing-space",
+    "source": "\\#Harbor\n",
+    "lines": [],
+    "reference": "MD018"
+  },
+  {
+    "name": "escaped terminal hash",
+    "rule": "atx-heading-missing-space",
+    "source": "#Harbor\\#\n",
+    "lines": [],
+    "reference": "MD018"
+  },
+  {
+    "name": "terminal hash followed by text",
+    "rule": "atx-heading-missing-space",
+    "source": "#Harbor# bay\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD018"
+  },
+  {
+    "name": "unicode after marker",
+    "rule": "atx-heading-missing-space",
+    "source": "#港é😀\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD018"
+  },
+  {
+    "name": "BOM and CRLF",
+    "rule": "atx-heading-missing-space",
+    "source": "﻿#Harbor\r\n#Sound\r\n",
+    "lines": [
+      1,
+      2
+    ],
+    "reference": "MD018"
+  },
+  {
+    "name": "multiline code span",
+    "rule": "atx-heading-missing-space",
+    "source": "`start\n#Harbor\nend`\n",
+    "lines": [],
+    "reference": "MD018",
+    "divergence": "Native spelling checks protect multiline code spans; markdownlint reports a hash line inside the span."
+  },
+  {
+    "name": "two opening spaces",
+    "rule": "atx-heading-multiple-spaces",
+    "source": "#  Harbor\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD019"
+  },
+  {
+    "name": "mixed opening whitespace",
+    "rule": "atx-heading-multiple-spaces",
+    "source": "## \tSound\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD019"
+  },
+  {
+    "name": "multiple tabs after marker",
+    "rule": "atx-heading-multiple-spaces",
+    "source": "#\t\tHarbor\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD019"
+  },
+  {
+    "name": "one opening space",
+    "rule": "atx-heading-multiple-spaces",
+    "source": "# Harbor\n",
+    "lines": [],
+    "reference": "MD019"
+  },
+  {
+    "name": "empty heading extra spaces",
+    "rule": "atx-heading-multiple-spaces",
+    "source": "##  \n",
+    "lines": [
+      1
+    ],
+    "reference": "MD019"
+  },
+  {
+    "name": "closed style handled separately",
+    "rule": "atx-heading-multiple-spaces",
+    "source": "#  Harbor #\n",
+    "lines": [],
+    "reference": "MD019"
+  },
+  {
+    "name": "attached terminal hash stays open",
+    "rule": "atx-heading-multiple-spaces",
+    "source": "#  Harbor#\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD019"
+  },
+  {
+    "name": "nested real headings",
+    "rule": "atx-heading-multiple-spaces",
+    "source": "> #  Harbor\n\n- ##  Sound\n",
+    "lines": [
+      1,
+      3
+    ],
+    "reference": "MD019"
+  },
+  {
+    "name": "indented real heading",
+    "rule": "atx-heading-multiple-spaces",
+    "source": "   #   Harbor\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD019"
+  },
+  {
+    "name": "setext title spacing",
+    "rule": "atx-heading-multiple-spaces",
+    "source": "Harbor  Sound\n===\n",
+    "lines": [],
+    "reference": "MD019"
+  },
+  {
+    "name": "Unicode extra spacing",
+    "rule": "atx-heading-multiple-spaces",
+    "source": "#  Café 😀\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD019"
+  },
+  {
+    "name": "both separators absent",
+    "rule": "closed-atx-heading-missing-space",
+    "source": "#Harbor#\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD020"
+  },
+  {
+    "name": "left separator absent",
+    "rule": "closed-atx-heading-missing-space",
+    "source": "##Sound ##\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD020"
+  },
+  {
+    "name": "right separator absent",
+    "rule": "closed-atx-heading-missing-space",
+    "source": "### Bay###\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD020"
+  },
+  {
+    "name": "long closing run",
+    "rule": "closed-atx-heading-missing-space",
+    "source": "# Harbor########\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD020"
+  },
+  {
+    "name": "different marker counts",
+    "rule": "closed-atx-heading-missing-space",
+    "source": "##Sound #####\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD020"
+  },
+  {
+    "name": "correct closed spacing",
+    "rule": "closed-atx-heading-missing-space",
+    "source": "# Harbor #\n",
+    "lines": [],
+    "reference": "MD020"
+  },
+  {
+    "name": "escaped closing marker",
+    "rule": "closed-atx-heading-missing-space",
+    "source": "# Harbor\\#\n",
+    "lines": [],
+    "reference": "MD020"
+  },
+  {
+    "name": "even escapes before closing marker",
+    "rule": "closed-atx-heading-missing-space",
+    "source": "# Harbor\\\\#\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD020",
+    "divergence": "An even run of backslashes does not escape the closing hash; the native rule reports the missing separator, while markdownlint ignores the line."
+  },
+  {
+    "name": "trailing whitespace after close",
+    "rule": "closed-atx-heading-missing-space",
+    "source": "# Harbor#  \t\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD020"
+  },
+  {
+    "name": "containers excluded from suspicion",
+    "rule": "closed-atx-heading-missing-space",
+    "source": "> # Harbor#\n\n- # Sound#\n",
+    "lines": [],
+    "reference": "MD020"
+  },
+  {
+    "name": "indentation excluded from suspicion",
+    "rule": "closed-atx-heading-missing-space",
+    "source": " # Harbor#\n",
+    "lines": [],
+    "reference": "MD020"
+  },
+  {
+    "name": "empty closed heading",
+    "rule": "closed-atx-heading-missing-space",
+    "source": "# #\n",
+    "lines": [],
+    "reference": "MD020"
+  },
+  {
+    "name": "Unicode before closing marker",
+    "rule": "closed-atx-heading-missing-space",
+    "source": "# Café😀#\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD020",
+    "divergence": "Native findings include the complete Unicode scalar before closing hashes; markdownlint starts at the last UTF-16 code unit, splitting this emoji."
+  },
+  {
+    "name": "malformed seven hash prefix",
+    "rule": "closed-atx-heading-missing-space",
+    "source": "#######Harbor#\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD020"
+  },
+  {
+    "name": "multiline literal code",
+    "rule": "closed-atx-heading-missing-space",
+    "source": "`start\n#Harbor#\nend`\n",
+    "lines": [],
+    "reference": "MD020",
+    "divergence": "Native spelling checks protect multiline code spans; markdownlint reports a hash line inside the span."
+  },
+  {
+    "name": "closed extra opening spaces",
+    "rule": "closed-atx-heading-multiple-spaces",
+    "source": "#  Harbor #\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD021"
+  },
+  {
+    "name": "closed extra closing spaces",
+    "rule": "closed-atx-heading-multiple-spaces",
+    "source": "# Harbor  #\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD021"
+  },
+  {
+    "name": "closed extra both sides",
+    "rule": "closed-atx-heading-multiple-spaces",
+    "source": "#  Harbor  #\n",
+    "lines": [
+      1,
+      1
+    ],
+    "reference": "MD021"
+  },
+  {
+    "name": "closing tabs",
+    "rule": "closed-atx-heading-multiple-spaces",
+    "source": "# Harbor\t\t#\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD021"
+  },
+  {
+    "name": "single tabs are separators",
+    "rule": "closed-atx-heading-multiple-spaces",
+    "source": "#\tHarbor\t#\n",
+    "lines": [],
+    "reference": "MD021"
+  },
+  {
+    "name": "empty heading shared whitespace",
+    "rule": "closed-atx-heading-multiple-spaces",
+    "source": "#  #\n",
+    "lines": [
+      1,
+      1
+    ],
+    "reference": "MD021"
+  },
+  {
+    "name": "open syntax belongs to MD019",
+    "rule": "closed-atx-heading-multiple-spaces",
+    "source": "#  Harbor\n",
+    "lines": [],
+    "reference": "MD021"
+  },
+  {
+    "name": "attached terminal hash is not closing",
+    "rule": "closed-atx-heading-multiple-spaces",
+    "source": "#  Harbor#\n",
+    "lines": [],
+    "reference": "MD021"
+  },
+  {
+    "name": "projected quotes and lists",
+    "rule": "closed-atx-heading-multiple-spaces",
+    "source": "> #  Harbor  #\n\n- ##  Sound  ##\n",
+    "lines": [
+      1,
+      1,
+      3,
+      3
+    ],
+    "reference": "MD021"
+  },
+  {
+    "name": "closing trailing whitespace excluded",
+    "rule": "closed-atx-heading-multiple-spaces",
+    "source": "# Harbor #  \n",
+    "lines": [],
+    "reference": "MD021"
+  },
+  {
+    "name": "escaped closing run stays open",
+    "rule": "closed-atx-heading-multiple-spaces",
+    "source": "# Harbor  \\#\n",
+    "lines": [],
+    "reference": "MD021"
+  },
+  {
+    "name": "missing above and below",
+    "rule": "blank-lines-around-headings",
+    "source": "text\n## Harbor\nnext\n",
+    "lines": [
+      2,
+      2
+    ],
+    "reference": "MD022"
+  },
+  {
+    "name": "separated heading",
+    "rule": "blank-lines-around-headings",
+    "source": "text\n\n## Harbor\n\nnext\n",
+    "lines": [],
+    "reference": "MD022"
+  },
+  {
+    "name": "document boundaries",
+    "rule": "blank-lines-around-headings",
+    "source": "# Harbor",
+    "lines": [],
+    "reference": "MD022"
+  },
+  {
+    "name": "document boundaries with final newline",
+    "rule": "blank-lines-around-headings",
+    "source": "# Harbor\n",
+    "lines": [],
+    "reference": "MD022"
+  },
+  {
+    "name": "setext below only",
+    "rule": "blank-lines-around-headings",
+    "source": "Harbor\n===\nnext\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD022"
+  },
+  {
+    "name": "adjacent headings",
+    "rule": "blank-lines-around-headings",
+    "source": "# Harbor\n## Sound\n",
+    "lines": [
+      1,
+      2
+    ],
+    "reference": "MD022"
+  },
+  {
+    "name": "quotes count empty marker lines",
+    "rule": "blank-lines-around-headings",
+    "source": "> text\n>\n> # Harbor\n>\n> next\n",
+    "lines": [],
+    "reference": "MD022"
+  },
+  {
+    "name": "quotes require spacing",
+    "rule": "blank-lines-around-headings",
+    "source": "> text\n> # Harbor\n> next\n",
+    "lines": [
+      2,
+      2
+    ],
+    "reference": "MD022"
+  },
+  {
+    "name": "two blank lines required",
+    "rule": "blank-lines-around-headings",
+    "source": "text\n\n# Harbor\n\nnext\n",
+    "lines": [
+      3,
+      3
+    ],
+    "reference": "MD022",
+    "options": {
+      "lines_above": 2,
+      "lines_below": 2
+    }
+  },
+  {
+    "name": "more blank lines pass",
+    "rule": "blank-lines-around-headings",
+    "source": "text\n\n\n# Harbor\n\n\nnext\n",
+    "lines": [],
+    "reference": "MD022",
+    "options": {
+      "lines_above": 2,
+      "lines_below": 2
+    }
+  },
+  {
+    "name": "zero disables requirements",
+    "rule": "blank-lines-around-headings",
+    "source": "text\n# Harbor\nnext\n",
+    "lines": [],
+    "reference": "MD022",
+    "options": {
+      "lines_above": 0,
+      "lines_below": 0
+    }
+  },
+  {
+    "name": "negative one allows any spacing",
+    "rule": "blank-lines-around-headings",
+    "source": "text\n# Harbor\nnext\n",
+    "lines": [],
+    "reference": "MD022",
+    "options": {
+      "lines_above": -1,
+      "lines_below": -1
+    }
+  },
+  {
+    "name": "per level counts",
+    "rule": "blank-lines-around-headings",
+    "source": "text\n# Harbor\ntext\n## Sound\nnext\n",
+    "lines": [
+      4
+    ],
+    "reference": "MD022",
+    "options": {
+      "lines_above": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "lines_below": [
+        0,
+        -1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  },
+  {
+    "name": "empty arrays use default",
+    "rule": "blank-lines-around-headings",
+    "source": "text\n# Harbor\nnext\n",
+    "lines": [
+      2,
+      2
+    ],
+    "reference": "MD022",
+    "options": {
+      "lines_above": [],
+      "lines_below": []
+    }
+  },
+  {
+    "name": "short arrays use default for missing levels",
+    "rule": "blank-lines-around-headings",
+    "source": "text\n## Harbor\nnext\n",
+    "lines": [
+      2,
+      2
+    ],
+    "reference": "MD022",
+    "options": {
+      "lines_above": [
+        0
+      ],
+      "lines_below": [
+        0
+      ]
+    }
+  },
+  {
+    "name": "large count is bounded by input",
+    "rule": "blank-lines-around-headings",
+    "source": "text\n# Harbor\nnext\n",
+    "lines": [
+      2,
+      2
+    ],
+    "reference": "MD022",
+    "options": {
+      "lines_above": 10000,
+      "lines_below": 10000
+    }
+  },
+  {
+    "name": "blank document prefix and suffix",
+    "rule": "blank-lines-around-headings",
+    "source": "\n# Harbor\n\n",
+    "lines": [],
+    "reference": "MD022",
+    "options": {
+      "lines_above": 3,
+      "lines_below": 3
+    }
+  },
+  {
+    "name": "CR line endings",
+    "rule": "blank-lines-around-headings",
+    "source": "text\r## Harbor\rnext\r",
+    "lines": [
+      2,
+      2
+    ],
+    "reference": "MD022"
+  },
+  {
+    "name": "metadata is ignored by default",
+    "rule": "blank-lines-around-headings",
+    "source": "---\ntitle: Harbor\n---\n# Harbor\n",
+    "lines": [],
+    "reference": "MD022",
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "metadata can require separation",
+    "rule": "blank-lines-around-headings",
+    "source": "---\ntitle: Harbor\n---\n# Harbor\n",
+    "lines": [
+      4
+    ],
+    "reference": "MD022",
+    "options": {
+      "include_front_matter": true
+    },
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "one space indentation",
+    "rule": "heading-indentation",
+    "source": " # Harbor\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD023"
+  },
+  {
+    "name": "three spaces indentation",
+    "rule": "heading-indentation",
+    "source": "   ## Harbor\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD023"
+  },
+  {
+    "name": "four spaces are code",
+    "rule": "heading-indentation",
+    "source": "    # Harbor\n",
+    "lines": [],
+    "reference": "MD023"
+  },
+  {
+    "name": "setext first line indented",
+    "rule": "heading-indentation",
+    "source": "  Harbor\n===\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD023"
+  },
+  {
+    "name": "setext underline indentation is allowed",
+    "rule": "heading-indentation",
+    "source": "Harbor\n  ===\n",
+    "lines": [],
+    "reference": "MD023"
+  },
+  {
+    "name": "setext continuation indentation is allowed",
+    "rule": "heading-indentation",
+    "source": "Harbor\n  Sound\n===\n",
+    "lines": [],
+    "reference": "MD023"
+  },
+  {
+    "name": "normal quote prefix",
+    "rule": "heading-indentation",
+    "source": "> # Harbor\n",
+    "lines": [],
+    "reference": "MD023"
+  },
+  {
+    "name": "extra quote indentation",
+    "rule": "heading-indentation",
+    "source": ">   # Harbor\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD023"
+  },
+  {
+    "name": "normal list prefix",
+    "rule": "heading-indentation",
+    "source": "-   # Harbor\n",
+    "lines": [],
+    "reference": "MD023"
+  },
+  {
+    "name": "list continuation residual indent",
+    "rule": "heading-indentation",
+    "source": "- text\n\n    ## Harbor\n",
+    "lines": [
+      3
+    ],
+    "reference": "MD023"
+  },
+  {
+    "name": "BOM before indentation",
+    "rule": "heading-indentation",
+    "source": "﻿  # Harbor\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD023"
+  },
+  {
+    "name": "nested quote residual indentation",
+    "rule": "heading-indentation",
+    "source": "> >   # Harbor\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD023"
+  }
+]

@@ -112,7 +112,7 @@ struct LintSettingsTests {
 
     @Test func everyBuiltInOptionHasAPublicShapeDefaultAndExplanation() throws {
         let controls: Set<LintOptionControl> = [.boolean, .integer, .number, .choice, .string, .stringList,
-                                               .regularExpression, .list, .object]
+                                               .regularExpression, .list, .object, .oneOf]
         var count = 0
         for descriptor in LintRuleCatalog.builtIn.descriptors {
             for option in allOptions(descriptor.options) {
@@ -125,6 +125,7 @@ struct LintSettingsTests {
                 #expect((kind.choices != nil) == (kind.control == .choice), "\(name)")
                 #expect((kind.element != nil) == (kind.control == .list), "\(name)")
                 #expect((kind.fields != nil) == (kind.control == .object), "\(name)")
+                #expect((kind.alternatives != nil) == (kind.control == .oneOf), "\(name)")
                 if let choices = kind.choices { #expect(choices.allSatisfy { kind.accepts(.string($0)) }, "\(name)") }
                 if let range = kind.integerRange {
                     #expect(kind.accepts(.integer(range.lowerBound)) && kind.accepts(.integer(range.upperBound)))
