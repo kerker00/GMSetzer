@@ -119,7 +119,11 @@ Full benchmarks and long test campaigns follow existing owner authorisation.
 
 `.github/workflows/ci.yml` runs minimum Swift 6.2 library/specification tests,
 optimized builds and Python checks on macOS and Linux, plus warning-as-error
-DocC/API checks. Local Debug/Release validation and independent consumers have
+DocC/API checks. Since 4 December 2026 (owner decision) it no longer runs on pull
+requests or pushes to `main`: the tag-triggered release workflow calls it, and it
+can be started manually with `gh workflow run ci.yml --ref <branch>`. Pull
+requests therefore rely on local validation, and the CI badge shows the last
+manual run on `main`. Local Debug/Release validation and independent consumers have
 separate receipts. Current M8 cross-builds cover arm64 iOS 18 and visionOS 2;
 these and host tests do not establish minimum-OS execution or consumer UI behavior.
 
@@ -243,7 +247,8 @@ Follow each explicit confirmation at its corresponding step.
 1. Prepare `Docs/Releases/<version>.md` and the matching
    `GMSetzerVersion.current`. Review the source-compatibility policy and baseline,
    limitations, platform evidence, examples and notices. Merge the preparation
-   PR and require successful merged-main checks.
+   PR, then run CI manually on `main` (`gh workflow run ci.yml --ref main`) and
+   require it to pass before tagging. The release workflow reruns CI for the tag.
 2. After owner confirmation of the exact merged commit/version, fetch `main`,
    check a clean checkout and create/push an annotated immutable `vMAJOR.MINOR.PATCH`
    tag at that commit. Never move or overwrite a published tag.
