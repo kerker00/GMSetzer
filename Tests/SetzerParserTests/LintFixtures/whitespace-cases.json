@@ -1,0 +1,417 @@
+[
+  {
+    "name": "tab between words",
+    "rule": "hard-tabs",
+    "source": "Harbor\tSound\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD010"
+  },
+  {
+    "name": "tab in list continuation indentation",
+    "rule": "hard-tabs",
+    "source": "- Harbor\n\n\tSound\n",
+    "lines": [
+      3
+    ],
+    "reference": "MD010"
+  },
+  {
+    "name": "each tab run is one finding",
+    "rule": "hard-tabs",
+    "source": "a\tb\t\tc\n",
+    "lines": [
+      1,
+      1
+    ],
+    "reference": "MD010"
+  },
+  {
+    "name": "fenced code is checked by default",
+    "rule": "hard-tabs",
+    "source": "```\n\tharbor\n```\n",
+    "lines": [
+      2
+    ],
+    "reference": "MD010"
+  },
+  {
+    "name": "code blocks can be excluded",
+    "rule": "hard-tabs",
+    "source": "```\n\tharbor\n```\n",
+    "lines": [],
+    "reference": "MD010",
+    "options": {
+      "code_blocks": false
+    }
+  },
+  {
+    "name": "ignored fenced language",
+    "rule": "hard-tabs",
+    "source": "```Make\n\tall\n```\n",
+    "lines": [],
+    "reference": "MD010",
+    "options": {
+      "ignore_code_languages": [
+        "make"
+      ]
+    }
+  },
+  {
+    "name": "indented code has no language",
+    "rule": "hard-tabs",
+    "source": "    a\tb\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD010",
+    "options": {
+      "ignore_code_languages": [
+        "make"
+      ]
+    }
+  },
+  {
+    "name": "no tabs",
+    "rule": "hard-tabs",
+    "source": "Harbor Sound\n",
+    "lines": [],
+    "reference": "MD010"
+  },
+  {
+    "name": "front matter stays opaque",
+    "rule": "hard-tabs",
+    "source": "---\nname:\tHarbor\n---\n\nText\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "two blank lines",
+    "rule": "multiple-blank-lines",
+    "source": "Harbor\n\n\nSound\n",
+    "lines": [
+      3
+    ],
+    "reference": "MD012"
+  },
+  {
+    "name": "a higher maximum",
+    "rule": "multiple-blank-lines",
+    "source": "Harbor\n\n\nSound\n",
+    "lines": [],
+    "reference": "MD012",
+    "options": {
+      "maximum": 2
+    }
+  },
+  {
+    "name": "each excess line",
+    "rule": "multiple-blank-lines",
+    "source": "Harbor\n\n\n\nSound\n",
+    "lines": [
+      3,
+      4
+    ],
+    "reference": "MD012"
+  },
+  {
+    "name": "whitespace-only lines are blank",
+    "rule": "multiple-blank-lines",
+    "source": "Harbor\n\n \t\nSound\n",
+    "lines": [
+      3
+    ],
+    "reference": "MD012"
+  },
+  {
+    "name": "fenced code content",
+    "rule": "multiple-blank-lines",
+    "source": "```\n\n\n\n```\n",
+    "lines": [],
+    "reference": "MD012"
+  },
+  {
+    "name": "indented code interior",
+    "rule": "multiple-blank-lines",
+    "source": "    a\n\n\n    b\n",
+    "lines": [],
+    "reference": "MD012"
+  },
+  {
+    "name": "blank lines at the end",
+    "rule": "multiple-blank-lines",
+    "source": "Harbor\n\n\n",
+    "lines": [
+      3
+    ],
+    "reference": "MD012"
+  },
+  {
+    "name": "blank lines at the start",
+    "rule": "multiple-blank-lines",
+    "source": "\n\nHarbor\n",
+    "lines": [
+      2
+    ],
+    "reference": "MD012"
+  },
+  {
+    "name": "HTML comment block",
+    "rule": "multiple-blank-lines",
+    "source": "<!--\n\n\n-->\n",
+    "lines": [],
+    "reference": "MD012"
+  },
+  {
+    "name": "CRLF blank lines",
+    "rule": "multiple-blank-lines",
+    "source": "Harbor\r\n\r\n\r\nSound\r\n",
+    "lines": [
+      3
+    ],
+    "reference": "MD012"
+  },
+  {
+    "name": "missing final newline",
+    "rule": "final-newline",
+    "source": "Harbor",
+    "lines": [
+      1
+    ],
+    "reference": "MD047"
+  },
+  {
+    "name": "final newline present",
+    "rule": "final-newline",
+    "source": "Harbor\n",
+    "lines": [],
+    "reference": "MD047"
+  },
+  {
+    "name": "empty document",
+    "rule": "final-newline",
+    "source": "",
+    "lines": [],
+    "reference": "MD047"
+  },
+  {
+    "name": "missing after several lines",
+    "rule": "final-newline",
+    "source": "Harbor\nSound",
+    "lines": [
+      2
+    ],
+    "reference": "MD047"
+  },
+  {
+    "name": "CRLF final newline",
+    "rule": "final-newline",
+    "source": "Harbor\r\n",
+    "lines": [],
+    "reference": "MD047"
+  },
+  {
+    "name": "whitespace-only last line",
+    "rule": "final-newline",
+    "source": "Harbor\n  ",
+    "lines": [
+      2
+    ],
+    "reference": "MD047"
+  },
+  {
+    "name": "first ending sets the style",
+    "rule": "line-ending-style",
+    "source": "a\nb\r\nc\n",
+    "lines": [
+      2
+    ]
+  },
+  {
+    "name": "LF required",
+    "rule": "line-ending-style",
+    "source": "a\r\nb\r\n",
+    "lines": [
+      1,
+      2
+    ],
+    "options": {
+      "style": "lf"
+    }
+  },
+  {
+    "name": "CRLF required",
+    "rule": "line-ending-style",
+    "source": "a\nb",
+    "lines": [
+      1
+    ],
+    "options": {
+      "style": "crlf"
+    }
+  },
+  {
+    "name": "consistent CRLF",
+    "rule": "line-ending-style",
+    "source": "a\r\nb\r\n",
+    "lines": []
+  },
+  {
+    "name": "lone CR differs",
+    "rule": "line-ending-style",
+    "source": "a\nb\rc\n",
+    "lines": [
+      2
+    ]
+  },
+  {
+    "name": "spaces first, then a tab",
+    "rule": "indentation-character",
+    "source": "- a\n\n  b\n\n\tc\n",
+    "lines": [
+      5
+    ]
+  },
+  {
+    "name": "tabs required",
+    "rule": "indentation-character",
+    "source": "- a\n\n    b\n",
+    "lines": [
+      3
+    ],
+    "options": {
+      "style": "tabs"
+    }
+  },
+  {
+    "name": "tab indentation in tab style",
+    "rule": "indentation-character",
+    "source": "- a\n\n\tb\n",
+    "lines": [],
+    "options": {
+      "style": "tabs"
+    }
+  },
+  {
+    "name": "tab with alignment space",
+    "rule": "indentation-character",
+    "source": "1. a\n\n\t b\n",
+    "lines": [],
+    "options": {
+      "style": "tabs"
+    }
+  },
+  {
+    "name": "space before tab",
+    "rule": "indentation-character",
+    "source": "- a\n\n \tb\n",
+    "lines": [
+      3
+    ],
+    "options": {
+      "style": "tabs"
+    }
+  },
+  {
+    "name": "code blocks are skipped",
+    "rule": "indentation-character",
+    "source": "    a\n\n\tb\n",
+    "lines": []
+  },
+  {
+    "name": "lazy continuation line",
+    "rule": "indentation-character",
+    "source": "a\n\tb\n",
+    "lines": [
+      2
+    ],
+    "options": {
+      "style": "spaces"
+    }
+  },
+  {
+    "name": "two spaces between words",
+    "rule": "multiple-consecutive-spaces",
+    "source": "Harbor  Sound\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "code span",
+    "rule": "multiple-consecutive-spaces",
+    "source": "`a  b`\n",
+    "lines": []
+  },
+  {
+    "name": "inline HTML",
+    "rule": "multiple-consecutive-spaces",
+    "source": "<span  class=\"x\">Harbor</span>\n",
+    "lines": []
+  },
+  {
+    "name": "hard break",
+    "rule": "multiple-consecutive-spaces",
+    "source": "Harbor  \nSound\n",
+    "lines": []
+  },
+  {
+    "name": "indentation",
+    "rule": "multiple-consecutive-spaces",
+    "source": "- a\n\n   b\n",
+    "lines": []
+  },
+  {
+    "name": "table padding",
+    "rule": "multiple-consecutive-spaces",
+    "source": "| a | b |\n|---|---|\n| c   | d |\n",
+    "lines": []
+  },
+  {
+    "name": "inside a table cell",
+    "rule": "multiple-consecutive-spaces",
+    "source": "| a  b | c |\n|---|---|\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "inside a heading",
+    "rule": "multiple-consecutive-spaces",
+    "source": "# Harbor  Sound\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "inside link text",
+    "rule": "multiple-consecutive-spaces",
+    "source": "[Harbor  Sound](/route)\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "link destination and title",
+    "rule": "multiple-consecutive-spaces",
+    "source": "[Harbor](/route  \"Sound\")\n",
+    "lines": []
+  },
+  {
+    "name": "after a sentence",
+    "rule": "multiple-consecutive-spaces",
+    "source": "End.  Next\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "fenced code",
+    "rule": "multiple-consecutive-spaces",
+    "source": "```\na  b\n```\n",
+    "lines": []
+  }
+]

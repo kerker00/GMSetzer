@@ -380,7 +380,7 @@
     },
     {
       "id": "gmsetzer.lint.flavor-compatibility",
-      "packet": "L11-C",
+      "packet": "L11-E",
       "title": "Syntax that the declared target flavour does not render"
     },
     {
@@ -2602,12 +2602,13 @@
     {
       "reference": "mdsmith",
       "entry": "MDS034-markdown-flavor",
-      "packet": "L11-C",
+      "packet": "L11-E",
       "class": "native",
       "rules": [
         "gmsetzer.lint.flavor-compatibility"
       ],
-      "equivalence": "unverified"
+      "equivalence": "unverified",
+      "plannedPacket": "L11-C"
     },
     {
       "reference": "mdsmith",

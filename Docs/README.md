@@ -1316,7 +1316,7 @@ let report = try LintAnalyzer.analyze(document, context: context,
 
 The following IDs have the `gmsetzer.lint.` prefix and default warning severity.
 Foreign MD numbers are traceability references, **not executable aliases**;
-WP11 must validate complete option/finding profiles before those aliases run.
+The alias acceptance package WP09a must validate complete option/finding profiles before those aliases run.
 The legacy three-rule API keeps its original semantics.
 
 | ID / reference | Defaults, example and exclusions | Advisory fix |
@@ -1354,6 +1354,26 @@ All findings/fixes have English/German messages and original-byte locations.
 Always check `completeness`; cancellation or the 10,000-finding cap leaves a
 partial report. Safe edits retain expected original bytes and must still be
 applied against the supplied snapshot. Analysis performs no I/O or reparse.
+
+### Core whitespace rules
+
+**Unreleased, WP11a.** Six rules for tabs, blank lines, line endings,
+indentation and spacing. None is in `.recommended`; `.consistent` adds
+`final-newline`. All have the `gmsetzer.lint.` prefix, default warning severity
+and the `whitespace` tag. MD numbers are unverified traceability references.
+
+| ID / reference | Defaults, example and exclusions | Advisory fix |
+| --- | --- | --- |
+| `hard-tabs` / MD010 | `code_blocks: true`, `ignore_code_languages: []` (fenced info word, ASCII case-insensitive), `spaces_per_tab: 1`. Each run of tabs is one finding: `Harbor⇥Sound`. Opaque extension content such as front matter is excluded. | Replace the run with spaces: safe inside Markdown text; indentation, the tab after a list or quote marker, code (blocks and spans) and HTML need review |
+| `multiple-blank-lines` / MD012 | `maximum: 1`. Each blank line beyond the maximum is one finding, also at the document start or end; whitespace-only lines are blank. Lines inside code blocks, HTML blocks and opaque content are excluded. | Remove the line, safe |
+| `final-newline` / MD047 | A non-empty document must end with LF, CRLF or CR; the finding covers the last line. Extra blank lines at the end belong to `multiple-blank-lines`. | Append the document's first line ending (LF if none), safe outside opaque content |
+| `line-ending-style` | `style: "consistent"` (follow the first line ending), `"lf"` or `"crlf"`. Each differing line ending is one finding; a lone CR differs from LF and CRLF. | Replace the line ending, safe outside opaque content |
+| `indentation-character` | `style: "consistent"` (the first indented line decides), `"spaces"` or `"tabs"`; `code_blocks: false`. Only leading whitespace of non-blank lines counts. Tab style allows fewer than four alignment spaces after the tabs. HTML and opaque content are excluded. | Rewrite the run with the same tab-stop-4 width, safe outside code; in code it needs review |
+| `multiple-consecutive-spaces` | Two or more spaces between non-space characters inside Markdown text nodes, also in headings, link text and table cells. Indentation, line ends and hard breaks, code, HTML, link destinations/titles and table padding are excluded. | Replace with one space, safe |
+
+A safe whitespace fix keeps the document structure and its displayed text:
+the rendered HTML is unchanged except for whitespace that browsers collapse
+outside preformatted content. Code content is never changed by a safe fix.
 
 ### Native inline directives (1.1 development, WP08)
 
