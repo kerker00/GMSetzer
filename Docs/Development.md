@@ -14,7 +14,7 @@
 
 ## Current state
 
-**4 December 2026 planning update:** the owner selected comprehensive native linting as 1.1 and paused further consuming-editor implementation until that library milestone is ready. Vale is excluded. The [1.1 execution plan](#11--comprehensive-native-markdown-linting) defines scope, pinned references, API boundaries, packets, PR-sized work packages and acceptance gates. WP01 adds the machine-readable [reference ledger](Validation/L11/reference-ledger.json): the 427 frozen entries map to 168 planned native rules, and 1.1 scope is re-decided on that basis. It is planned work; released runtime remains 1.0.0 and no new validation is claimed. The existing parser-throughput branch is independent and preserved.
+**4 December 2026 planning update:** the owner selected comprehensive native linting as 1.1 and paused further consuming-editor implementation until that library milestone is ready. Vale is excluded. The [1.1 execution plan](#11--comprehensive-native-markdown-linting) defines scope, pinned references, API boundaries, packets, PR-sized work packages and acceptance gates. WP01 adds the machine-readable [reference ledger](Validation/L11/reference-ledger.json): the 427 frozen entries map to 168 planned native rules, all of which remain in 1.1 scope by owner decision. It is planned work; released runtime remains 1.0.0 and no new validation is claimed. The existing parser-throughput branch is independent and preserved.
 
 23 November 2026: M8 merged through PR #30 at `5f81308`. Release preparation
 PR #31 merged at `418882f`, setting identity `1.0.0`, finalising the notes and
@@ -475,12 +475,11 @@ rerun affected parser equivalence checks before combining claims.
 PR-sized work packages below; each uses its own branch from `main` and an owner
 merge. The `.recommended` preset is delivered early as a vertical slice (WP10)
 across C and F, so that the new API is proven on real rules before the large
-families build on it. The remaining packet order is unchanged. Scope is
-re-decided after WP01 reports the actual number of distinct native rules
-(168, see the [frozen reference ledger](#frozen-reference-ledger-planning-baseline));
-WP20 and WP22 are the first candidates to move to a later release, which
-remains an explicit owner scope decision. These are planned packages, not
-completed work.
+families build on it. The remaining packet order is unchanged. After WP01
+reported 168 distinct native rules (see the
+[frozen reference ledger](#frozen-reference-ledger-planning-baseline)), the owner
+kept the complete scope in 1.1, including WP20 and WP22 (4 December 2026).
+These are planned packages, not completed work.
 
 | WP | Packet | Scope | Done when |
 | --- | --- | --- | --- |
@@ -503,9 +502,9 @@ completed work.
 | **WP17 — F1 links, references, images** | F | Remaining link/reference/image and literal-URL rules, definition order/case. | Packet F evidence for these rows. |
 | **WP18 — F2 tables and footnotes** | F | MD055, MD058, MD060, padding/alignment/hidden cells, footnote rules. | Packet F evidence for the remaining rows. |
 | **WP19 — G1 front matter and schemas** | G | Front-matter structure/style and the declarative schema subset. | Packet G evidence for these rows. |
-| **WP20 — G2 metrics and structure** | G | Required sections, proper names, limits, repetition, readability, token budget. | Packet G evidence; candidate for a later release. |
+| **WP20 — G2 metrics and structure** | G | Required sections, proper names, limits, repetition, readability, token budget. | Packet G evidence. |
 | **WP21 — H1 workspace analysis** | H | `LintWorkspaceAnalyzer`: cross-file links/fragments, slugs, file-name rules. | Packet H multi-document evidence. |
-| **WP22 — H2 generated regions** | H | TOC/catalog/include and freshness checks from supplied data. | Packet H evidence; candidate for a later release. |
+| **WP22 — H2 generated regions** | H | TOC/catalog/include and freshness checks from supplied data. | Packet H evidence. |
 | **WP23 — fix planner** | I | `LintFixPlanner`: multi-file plans, conflicts, at most ten fix-all rounds. | Packet I evidence. |
 | **WP24 — reference acceptance** | J | Differential runs against the pinned reference tools under `Tools/`. | Packet J evidence; long runs need owner authorisation. |
 | **WP25 — hardening and performance** | J | Platforms, regressions and all-rule cost against the acceptance ceilings. | Packet J evidence. |
