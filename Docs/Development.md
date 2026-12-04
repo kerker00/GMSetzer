@@ -14,7 +14,32 @@
 
 ## Current state
 
-**4 December 2026 planning update:** the owner selected comprehensive native linting as 1.1 and paused further consuming-editor implementation until that library milestone is ready. Vale is excluded. The [1.1 execution plan](#11--comprehensive-native-markdown-linting) defines scope, pinned references, API boundaries, packets, PR-sized work packages and acceptance gates. WP01 adds the machine-readable [reference ledger](Validation/L11/reference-ledger.json): the 427 frozen entries map to 168 planned native rules, all of which remain in 1.1 scope by owner decision. WP02 records the [proposed additive API](#proposed-additive-api-wp02-for-owner-review) with the owner decisions A–D of 4 December 2026. WP03 implements its catalogue part: rule IDs, descriptors, typed options and values, foreign references and selector resolution, with the three legacy rules as the only built-in descriptors. WP04 adds single-document analysis: `LintAnalyzer`, `LintReport`, `LintFinding`, `LintRunControl` with finding limit and cancellation, skipped-rule reporting, `LintContext`/`LintDocumentKey`, `LintFixDescriptor` and an immutable `LintConfiguration` whose only public value is `.off` until the WP07 compiler. WP05 adds `LintMessages`: every rule supplies English/German templates with `{name}` placeholders for its name, explanation, option explanations, findings and fix titles; the catalogue rejects missing, duplicate or placeholder-inconsistent texts, and 1.0 rule findings keep `NativeAnalysisMessages`. Configuration compilation and new rules follow in later packages. It is planned work; released runtime remains 1.0.0 and no new validation is claimed. The existing parser-throughput branch is independent and preserved.
+**1.1 GMSetzer Lint, in progress (unreleased).** On 4 December 2026 the owner
+selected comprehensive native linting as 1.1 and paused consuming-editor
+implementation until it is ready; Vale is excluded. The
+[1.1 execution plan](#11--comprehensive-native-markdown-linting) defines scope,
+pinned references, API boundaries, work packages and acceptance gates. Released
+runtime remains 1.0.0. The parser-throughput branch is independent and preserved.
+Since 4 December 2026 CI runs only for release tags and on manual dispatch
+(PR #36, `8c05450`), so each package records the validation actually run:
+
+| Package | PR / merge | Result | Validation actually run |
+| --- | --- | --- | --- |
+| WP01 reference ledger | #34 / `5a817d7` | [Ledger](Validation/L11/reference-ledger.json): 427 entries map to 168 planned native rules, all kept in 1.1 by owner decision | `check_lint_ledger.py`; `test_lint_ledger.py` (9 tests). Upstream comparison retained later as a [receipt](Validation/L11/reference-catalogues.json) with file hashes |
+| WP02 API proposal | #35 / `1258f74` | [Proposed additive API](#proposed-additive-api-wp02-for-owner-review) with owner decisions A–D | Documentation only; ledger check |
+| WP03 catalogue | #37 / `5d1e1eb` | Rule IDs, descriptors, typed options/values, foreign references, selector resolution; the three legacy rules are the only built-in descriptors | `swift build --build-tests`; `swift test --filter 'LintCatalogTests\|NativeAnalysis'` (21 tests); DocC build; API check (744 declarations, additive) |
+| WP04 analysis | #38 / `8fa26e1` | `LintAnalyzer`, `LintReport`, `LintFinding`, `LintRunControl`, skipped-rule reporting, `LintContext`, `LintFixDescriptor`; `LintConfiguration` is public only as `.off` until WP07 | Same commands, filter `'Lint\|NativeAnalysis'` (29 tests); API check (836 declarations, additive) |
+| WP05 messages | #39 / `c3d8647` | `LintMessages`: English/German templates supplied by every rule and validated by the catalogue; 1.0 findings keep `NativeAnalysisMessages` | Same commands (33 tests); API check (839 declarations, additive) |
+
+For WP03–WP05 the complete `swift test`, `swift test -c release` and the full
+Python suite did not run before merge. They were run afterwards on 4 December
+2026 at `eaa5e0f` (library sources identical to merged `main` `c3d8647`) on macOS
+27.0.1 arm64 with Swift 6.4.2: `swift test` and `swift test -c release` each
+pass 284 tests (271 in 32 suites plus 13 specification-corpus tests in 2 suites,
+protected CommonMark/GFM IDs included); `python3 -I` and `python3 -O -I -m
+unittest discover -s Scripts` pass 76 tests; DocC builds; the API check passes
+with 839 declarations. Not covered: minimum Swift 6.2, Linux and the Apple
+cross-builds, which only CI runs.
 
 23 November 2026: M8 merged through PR #30 at `5f81308`. Release preparation
 PR #31 merged at `418882f`, setting identity `1.0.0`, finalising the notes and
@@ -1157,7 +1182,11 @@ The check rejects unclassified or duplicate entries, unknown or malformed rule
 IDs, boundary classes that claim rules, native entries outside their rule's
 packet, unreferenced rules not marked as GMSetzer-only, and reference counts
 that differ from the table above. On 4 December 2026 the seven catalogues were
-compared with their pinned upstream revisions: every list matches exactly.
+compared with their pinned upstream revisions: every list matches exactly. The
+[comparison receipt](Validation/L11/reference-catalogues.json) records each
+downloaded file's URL, size and SHA-256; repeat it with
+`python3 -I Scripts/verify_lint_reference_catalogues.py --fetch <empty-directory>`
+(needs network access and a Python with working TLS).
 
 **WP01 result (planning data, no executed equivalence):** the 427 entries map to
 **168 planned native rules** (B 1, C 38, D 30, E 14, F 38, G 31, H 16).
