@@ -129,6 +129,33 @@ public struct LintRuleScope: RawRepresentable, Hashable, Sendable {
     public static let workspace = LintRuleScope(rawValue: "workspace")
 }
 
+/// The control that edits one option. Open set: later rule packets may add
+/// values, so a settings screen needs a fallback, such as a JSON text field
+/// checked with `LintOptionKind.accepts(_:)`.
+public struct LintOptionControl: RawRepresentable, Hashable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    /// A toggle; values are `.boolean`.
+    public static let boolean = LintOptionControl(rawValue: "boolean")
+    /// A whole number within `LintOptionKind.integerRange`; values are `.integer`.
+    public static let integer = LintOptionControl(rawValue: "integer")
+    /// A finite number within `LintOptionKind.numberRange`; values are `.number` or `.integer`.
+    public static let number = LintOptionControl(rawValue: "number")
+    /// One of `LintOptionKind.choices`; values are `.string`.
+    public static let choice = LintOptionControl(rawValue: "choice")
+    /// Free text; values are `.string`.
+    public static let string = LintOptionControl(rawValue: "string")
+    /// A list of texts; values are `.array` of `.string`.
+    public static let stringList = LintOptionControl(rawValue: "string-list")
+    /// A Swift standard-library regular expression; values are `.string`.
+    public static let regularExpression = LintOptionControl(rawValue: "regular-expression")
+    /// A list whose elements have `LintOptionKind.element`; values are `.array`.
+    public static let list = LintOptionControl(rawValue: "list")
+    /// A group of `LintOptionKind.fields`; values are `.object` with a subset of them.
+    public static let object = LintOptionControl(rawValue: "object")
+}
+
 /// The shape of a typed rule option.
 public struct LintOptionKind: Hashable, Sendable {
     indirect enum Shape: Hashable, Sendable {
@@ -153,9 +180,50 @@ public struct LintOptionKind: Hashable, Sendable {
     public static func list(of element: LintOptionKind) -> LintOptionKind { .init(shape: .list(element)) }
     public static func object(_ fields: [LintOptionDescriptor]) -> LintOptionKind { .init(shape: .object(fields)) }
 
-    /// Whether `value` has this shape. Object options accept a subset of their
-    /// fields; missing fields keep their defaults.
-    func accepts(_ value: LintValue) -> Bool {
+    /// The control a settings screen renders for this option.
+    public var control: LintOptionControl {
+        switch shape {
+        case .boolean: .boolean
+        case .string: .string
+        case .stringList: .stringList
+        case .regularExpression: .regularExpression
+        case .integer: .integer
+        case .number: .number
+        case .choice: .choice
+        case .list: .list
+        case .object: .object
+        }
+    }
+
+    /// The accepted bounds of an `integer` option, otherwise `nil`.
+    public var integerRange: ClosedRange<Int>? {
+        if case .integer(let range) = shape { range } else { nil }
+    }
+
+    /// The accepted bounds of a `number` option, otherwise `nil`.
+    public var numberRange: ClosedRange<Double>? {
+        if case .number(let range) = shape { range } else { nil }
+    }
+
+    /// The accepted values of a `choice` option in documented order, otherwise `nil`.
+    public var choices: [String]? {
+        if case .choice(let values) = shape { values } else { nil }
+    }
+
+    /// The element kind of a `list` option, otherwise `nil`.
+    public var element: LintOptionKind? {
+        if case .list(let element) = shape { element } else { nil }
+    }
+
+    /// The fields of an `object` option in documented order, otherwise `nil`.
+    public var fields: [LintOptionDescriptor]? {
+        if case .object(let fields) = shape { fields } else { nil }
+    }
+
+    /// Whether `value` has this shape, so a settings screen can validate input
+    /// before compiling. Object options accept a subset of their fields;
+    /// missing fields keep their defaults.
+    public func accepts(_ value: LintValue) -> Bool {
         switch (shape, value) {
         case (.boolean, .boolean), (.string, .string):
             return true

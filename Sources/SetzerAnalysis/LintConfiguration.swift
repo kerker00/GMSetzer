@@ -69,13 +69,16 @@ public struct LintConfiguration: Hashable, Sendable {
     let steps: [Step]
     /// The nearest layer's directive policy.
     public let directives: LintDirectivePolicy
+    /// The nearest layer's fix offer.
+    public let fixes: LintFixOffer
 
     /// No rule is enabled; analysis returns no findings and does no work.
     public static let off = LintConfiguration(steps: [], directives: .native)
 
-    init(steps: [Step], directives: LintDirectivePolicy) {
+    init(steps: [Step], directives: LintDirectivePolicy, fixes: LintFixOffer = .all) {
         self.steps = steps
         self.directives = directives
+        self.fixes = fixes
     }
 
     /// Enables exactly `rules` with their given settings (tests and adapters).
@@ -88,6 +91,7 @@ public struct LintConfiguration: Hashable, Sendable {
                  patterns: nil)
         }
         directives = .native
+        fixes = .all
     }
 
     /// Canonical, process-hash independent identity of the behaviour. Origins
@@ -108,6 +112,7 @@ public struct LintConfiguration: Hashable, Sendable {
             }.joined(separator: ";")
         }
         if directives != .native { text += "|directives:" + directives.rawValue }
+        if fixes != .all { text += "|fixes:" + fixes.rawValue }
         return text
     }
 

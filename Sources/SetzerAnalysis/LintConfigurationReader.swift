@@ -45,7 +45,8 @@ public struct LintConfigurationReadResult: Sendable {
 /// Reads native and markdownlint configuration files.
 ///
 /// Native top-level keys: `$schema` (ignored), `extends` (string or array of
-/// strings), `preset`, `directives`, `rules` and `overrides` (array of
+/// strings), `preset`, `directives`, `fixes` (`"all"`, `"safe"` or `"none"`),
+/// `rules` and `overrides` (array of
 /// `{ "files": pattern or patterns, "rules": {…} }`). A rule value is `true`,
 /// `false`, `"off"`, a severity (`"information"`, `"warning"`, `"error"`, which
 /// also enables the rule) or an object with `enabled`, `severity` and
@@ -139,6 +140,12 @@ private struct Mapper {
                     layer.directives = LintDirectivePolicy(rawValue: name)
                 } else {
                     issue(.invalidValue, member.node.range, "directives")
+                }
+            case "fixes":
+                if let name = string(member.node) {
+                    layer.fixes = LintFixOffer(rawValue: name)
+                } else {
+                    issue(.invalidValue, member.node.range, "fixes")
                 }
             case "rules":
                 layer.assignments = assignments(member.node)

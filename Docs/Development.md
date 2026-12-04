@@ -1234,22 +1234,23 @@ Owner decision, 4 December 2026: every rule must be switchable and configurable
 in a host application's settings, including a global switch that turns linting
 off, and with everything such a screen needs. The settings screen itself stays
 in the consuming application; GMSetzer supplies the data and operations, without
-SwiftUI/AppKit/UIKit types. WP09b closes the gaps below; later rule packages
-need no settings work because the screen is driven by the catalogue.
+SwiftUI/AppKit/UIKit types. WP09b closed the gaps below; later rule packages
+need no settings work because the screen is driven by the catalogue. The
+consumer view is in [host settings support](README.md#host-settings-support).
 
 | Need | Library support | State |
 | --- | --- | --- |
-| Global off switch | `LintConfiguration.off` does no analysis work and reports nothing; a host toggles between it and the compiled configuration. A switch for fixes alone (findings without proposals) and for inline directives (`directives: disabled`) is separate. | Off exists (WP04); fix-only switch open |
-| List every rule | `LintRuleCatalog.builtIn.descriptors` with ID, category, tags, default severity, scope, required extensions/context, fix capability and foreign references; English/German name and explanation through `LintMessages`. Rules that need an absent extension or context are shown as unavailable with the reason, not hidden. | Exists; availability query open |
+| Global off switch | `LintConfiguration.off` does no analysis work and reports nothing; a host toggles between it and the compiled configuration. The layer key `fixes` (`LintFixOffer`: `all`, `safe`, `none`) filters proposals without changing findings; inline directives switch off with `directives: disabled`. | Exists (off WP04, fix offer WP09b) |
+| List every rule | `LintRuleCatalog.builtIn.descriptors` with ID, category, tags, default severity, scope, required extensions/context, fix capability and foreign references; English/German name and explanation through `LintMessages`. Rules that need an absent extension or context are shown as unavailable with the reason, not hidden: `LintRuleCatalog.availability(of:in:)` gives the analyzer's skip reason and detail. | Exists (availability WP09b) |
 | Group, search, filter | Category and tags, canonical ID, foreign identifiers and names, localized text. | Exists |
 | Switch and tune one rule | A host layer with `LintRuleAssignment`/`LintRuleSetting`: enabled, severity and options; selectors also work for tags (switch a whole group). | Exists (WP07) |
-| Typed option controls | Each option needs a public, read-only shape so a UI can render a toggle, number field with range, choice list, text, list or regex field, plus its default and localized explanation. `LintOptionKind`'s shape is internal today. | Open |
-| Presets and reset | Presets as starting points; reset one rule, a group or everything to the preset or rule defaults; list the settings that differ from the chosen preset. | Presets exist; difference and reset helpers open |
+| Typed option controls | Each option has a public, read-only shape so a UI can render a toggle, number field with range, choice list, text, list or regex field, plus its default and localized explanation: `LintOptionKind.control` (open `LintOptionControl`), `integerRange`, `numberRange`, `choices`, `element`, `fields` and `accepts(_:)`. | Exists (WP09b) |
+| Presets and reset | Presets as starting points; reset one rule, a group or everything to the preset or rule defaults; list the settings that differ from the chosen preset: `LintConfigurationLayer.resetting(_:to:catalog:)` with `LintResetTarget` (`inherited`, `ruleDefaults`) and `LintConfiguration.differences(from:for:)`. | Exists (helpers WP09b) |
 | Explain the effective value | `effectiveRules(for:)` with the origin of every value (preset, project file, host layer). | Exists |
-| Validate input | Compiler issues with codes, localized messages and the selector/option they concern, so a UI can mark the field. | Exists; option-level issue subject is text only — a structured field reference is open |
-| Persist and share | Write a host layer back as canonical `.gmsetzerlint.json`, so `read(write(layer))` reproduces it and CLI/CI use the same settings; comments of hand-written files are not preserved. markdownlint files are imported since WP09. | Reader exists; writer open |
+| Validate input | Compiler issues with codes, localized messages and the selector/option they concern, so a UI can mark the field; issues carry `selector`, `rule` and `option`. | Exists (field reference WP09b) |
+| Persist and share | Write a host layer back as canonical `.gmsetzerlint.json`, so `read(write(layer))` reproduces it and CLI/CI use the same settings; comments of hand-written files are not preserved. markdownlint files are imported since WP09. `LintConfigurationWriter.write(_:extends:)` writes native layers only. | Exists (writer WP09b) |
 | Per-folder and per-file rules | Path overrides and inline directives. | Exists (WP07/WP08) |
-| Fix preferences | Offer safe fixes only, or also review-required ones; consents such as `linkRewrite`. | Fix metadata exists; preference filter open |
+| Fix preferences | Offer safe fixes only, or also review-required ones (`fixes: safe`); consents such as `linkRewrite` are granted by the fix planner when fixes are applied. | Offer filter exists (WP09b); consents with the planner |
 | Apply changes | A changed setting changes `identity`; the host reanalyses without reparsing, except when parser extensions change. | Exists |
 
 WP09b acceptance: tests show that the global off switch does no rule work; that
