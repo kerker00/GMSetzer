@@ -1292,6 +1292,8 @@ cost; selected callbacks must be measured, not assumed free.
 
 ## Analysis and suggested fixes
 
+**Planned 1.1:** an additive lint catalogue/configuration/document/workspace/fix API is specified in the [development plan](Development.md#11--comprehensive-native-markdown-linting). Existing `NativeAnalyzer` behaviour and the three-rule `NativeRule` enum remain supported unchanged. No planned name or example in that plan is an available 1.0 API. File/network acquisition and editor underlines remain consumer-owned.
+
 `SetzerAnalysis` depends only on `SetzerSyntax`; it never reparses, renders or
 accesses files/UI/network. `NativeAnalyzer.analyze` takes an existing document,
 `MarkdownDialect` identity (default `.commonMark`; `.gfm` and custom
