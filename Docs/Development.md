@@ -1105,6 +1105,7 @@ These are planned packages, not completed work.
 | **WP11a — C1 core whitespace and lines** | C | `hard-tabs` (MD010), `multiple-blank-lines` (MD012), `final-newline` (MD047), `line-ending-style`, `indentation-character`, `multiple-consecutive-spaces`. | Fixtures protect Markdown indentation, code and hard breaks; safe fixes keep structure and displayed text, structural or literal edits need review. |
 | **WP11b — C1 text hygiene** | C | `character-spacing`, `cjk-latin-spacing`, `ellipsis-character`, `hyphenated-line-break`, `invalid-utf8`, `invisible-characters`, `mojibake`, `merge-conflict-markers`, `unclosed-html-comment`. | Conservative detection, above all for mojibake, invisible characters and typography; meaning-changing fixes need review. |
 | **WP09a — markdownlint alias acceptance** | B/J | The 13 markdownlint mappings of WP10 and WP11a (MD001, MD009, MD010, MD012, MD024, MD042, MD045, MD047, MD051, MD052, MD053, MD056, MD059) against the pinned markdownlint: defaults, every supported option and normalised findings including source ranges and exclusions; the six open WP10 comparison cases are included. | Option and finding parity marked verified only with an executed receipt; fix parity is a separate dimension; unresolved aliases stay blocked. |
+| **WP09b — host settings support** | B | The library side of a settings screen in which every rule can be switched and configured, including a global off switch; see [Settings support](#settings-support-for-host-applications). | Settings round trip, global off, option metadata and validation tests; no UI type in the library. |
 | **WP12 — C2 length rules** | C | MD013, heading/line length with explicitly defined measurement units. | Unit/profile fixtures, including markdownlint counting. |
 | **WP13 — C3 headings** | C | Style, top-level heading, spacing, MD018–MD023, punctuation, emphasis used as heading. | Packet C evidence; legacy heading semantics unchanged. |
 | **WP14 — D1 lists** | D | Markers, indentation, ordered values, spacing, task checkboxes. | Packet D evidence for list rows. |
@@ -1122,7 +1123,7 @@ These are planned packages, not completed work.
 | **WP26 — 1.1.0 release** | K | Release identity, notes and archives. | Packet K evidence; tag and release only after separate owner confirmation. |
 
 Order: WP01 → WP02 → WP03–WP06 → WP07–WP08 → WP10 → WP11a → WP11b → WP09a →
-WP09 → WP12–WP22 → WP23 → WP24–WP25 → WP26. Every rule package adds its fixtures,
+WP09 → WP09b → WP12–WP22 → WP23 → WP24–WP25 → WP26. Every rule package adds its fixtures,
 messages and ledger rows; it does not wait for J.
 
 #### Configuration and rule semantics
@@ -1205,6 +1206,38 @@ latest-result scheduling and undo/IME-safe application. GMSetzer supplies every
 required range, stable message key/arguments, explanation, related target and fix.
 No color, SwiftUI/AppKit/UIKit type or application revision enters the library.
 The library can be accepted by independent consumers before editor UI acceptance.
+
+#### Settings support for host applications
+
+Owner decision, 4 December 2026: every rule must be switchable and configurable
+in a host application's settings, including a global switch that turns linting
+off, and with everything such a screen needs. The settings screen itself stays
+in the consuming application; GMSetzer supplies the data and operations, without
+SwiftUI/AppKit/UIKit types. WP09b closes the gaps below; later rule packages
+need no settings work because the screen is driven by the catalogue.
+
+| Need | Library support | State |
+| --- | --- | --- |
+| Global off switch | `LintConfiguration.off` does no analysis work and reports nothing; a host toggles between it and the compiled configuration. A switch for fixes alone (findings without proposals) and for inline directives (`directives: disabled`) is separate. | Off exists (WP04); fix-only switch open |
+| List every rule | `LintRuleCatalog.builtIn.descriptors` with ID, category, tags, default severity, scope, required extensions/context, fix capability and foreign references; English/German name and explanation through `LintMessages`. Rules that need an absent extension or context are shown as unavailable with the reason, not hidden. | Exists; availability query open |
+| Group, search, filter | Category and tags, canonical ID, foreign identifiers and names, localized text. | Exists |
+| Switch and tune one rule | A host layer with `LintRuleAssignment`/`LintRuleSetting`: enabled, severity and options; selectors also work for tags (switch a whole group). | Exists (WP07) |
+| Typed option controls | Each option needs a public, read-only shape so a UI can render a toggle, number field with range, choice list, text, list or regex field, plus its default and localized explanation. `LintOptionKind`'s shape is internal today. | Open |
+| Presets and reset | Presets as starting points; reset one rule, a group or everything to the preset or rule defaults; list the settings that differ from the chosen preset. | Presets exist; difference and reset helpers open |
+| Explain the effective value | `effectiveRules(for:)` with the origin of every value (preset, project file, host layer). | Exists |
+| Validate input | Compiler issues with codes, localized messages and the selector/option they concern, so a UI can mark the field. | Exists; option-level issue subject is text only — a structured field reference is open |
+| Persist and share | Write a host layer back as canonical `.gmsetzerlint.json`, so `read(write(layer))` reproduces it and CLI/CI use the same settings; comments of hand-written files are not preserved. markdownlint import follows WP09. | Reader exists; writer open |
+| Per-folder and per-file rules | Path overrides and inline directives. | Exists (WP07/WP08) |
+| Fix preferences | Offer safe fixes only, or also review-required ones; consents such as `linkRewrite`. | Fix metadata exists; preference filter open |
+| Apply changes | A changed setting changes `identity`; the host reanalyses without reparsing, except when parser extensions change. | Exists |
+
+WP09b acceptance: tests show that the global off switch does no rule work; that
+every built-in option has a public shape, default and German/English
+explanation; that writing and reading a host layer round-trips, including
+options, path overrides, preset and directive policy; that reset and preset
+difference helpers are exact; and that an invalid option value yields an issue
+naming the rule and option. The public additions are additive and checked by the
+API check. Consumer UI acceptance remains outside this repository.
 
 #### Acceptance gates and retained evidence
 
