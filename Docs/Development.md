@@ -1127,6 +1127,15 @@ on the existing declared Mac benchmark host are **5 / 50 / 250 ms additional
 analysis** at nominal 100 KB / 1 MB / 5 MB, excluding parse and loading. Freeze
 inputs/runtime identity and establish the first measured baseline in A/J; these
 are proposed acceptance limits, not existing results or portable promises.
+The WP06 harness is the `LintBenchmarks` target in `Tools/`. It parses the
+frozen `mixed-v1` corpus at nominal 100 KB / 1 MB / 5 MB once outside the
+clock and measures `LintAnalyzer` with `.off`, plus the three 1.0 rules through
+`NativeAnalyzer` as the legacy reference. The `.recommended` and `.markdownlint`
+presets join it once the configuration compiler (WP07) and the first rules
+(WP10) exist. List it with
+`swift package --package-path Tools benchmark list --target LintBenchmarks`;
+measured runs follow the [performance measurement](#performance-measurements)
+rules and need owner authorisation.
 Measure full compatibility/all-rule workloads separately within the existing
 all-services **10 / 200 / 1000 ms** goal. A conflict with an established parser/
 service budget requires review; never silently enlarge a gate. Workspace
