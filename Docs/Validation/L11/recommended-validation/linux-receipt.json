@@ -1,0 +1,46 @@
+{
+  "revision": "55f20c5",
+  "archiveSHA256": "a3d26cd691b67be132db63d5ea90e9338cd5392353c51fc0d36c680070176886",
+  "os": "Linux-7.3.6-3-cachyos-x86_64-with-glibc2.44",
+  "architecture": "x86_64",
+  "swift": "Swift version 6.4.3 (swift-6.4.3-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "startedUTC": "2026-12-04T16:44:06Z",
+  "checks": [
+    {
+      "name": "debug",
+      "command": [
+        "swift",
+        "test",
+        "--jobs",
+        "4"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "release",
+      "command": [
+        "swift",
+        "test",
+        "-c",
+        "release",
+        "--jobs",
+        "4"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "python",
+      "command": [
+        "python3",
+        "-I",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "Scripts"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "finishedUTC": "2026-12-04T16:46:05Z"
+}

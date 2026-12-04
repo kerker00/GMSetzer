@@ -1,0 +1,337 @@
+{
+  "startedUTC": "2026-12-04T16:38:36Z",
+  "revision": "9f8b46109de533f5c609aebff4646ab8e28ba9e9",
+  "workingTreeStatusBeforeOutput": [],
+  "sourceSHA256": {
+    "Package.swift": "487c8be674bb24fcb6cccfc8535140bc0cfcb5c17525f6c8d91b07da6a51599c",
+    "Sources/GMSetzer/AdmonitionHTML.swift": "86eb716db40e139ff2e94ae25b01ed454c064ec13569e321dede2f7dc6f35cd2",
+    "Sources/GMSetzer/FootnotesHTMLRenderer.swift": "ae14316075cafd58321afd865320d849b85bfd85309e2100e66d4669ded84e3c",
+    "Sources/GMSetzer/GMSetzer.swift": "9a3debebd1be48c9f9484edc39aea9833e8ce827baf6819b2f0eaab5f531f1a2",
+    "Sources/GMSetzer/MarkdownHTML.swift": "089ad3afe041ab5123c0b48bf3d27c30af869d8676e3abb401ee6eb534e65996",
+    "Sources/SetzerAnalysis/LintAnalyzer.swift": "f3373ffca914ca4564c1a80d31d9aa46ee3d05f2e50c7f4a65f9198e7205d086",
+    "Sources/SetzerAnalysis/LintCommentScanner.swift": "de7439f4d785c7922b4fc2717857708c88ce0e756821ade706082fb0eb7b8391",
+    "Sources/SetzerAnalysis/LintConfiguration.swift": "5e40d165514396110d90c46cd8d753a27fac1841e8375a378b0aa6b5499b8767",
+    "Sources/SetzerAnalysis/LintConfigurationCompiler.swift": "0ff966e4126b73e05f2b8346c6ea049ed52dbfa0ff57e4a5b01660a2df9a37eb",
+    "Sources/SetzerAnalysis/LintConfigurationModel.swift": "e4ae45bf44f3a663486e2c370086d8db1385dc02f1e635ed0b086f125099c82b",
+    "Sources/SetzerAnalysis/LintConfigurationReader.swift": "dfa7825dbcdb4fcedd476f787d543579bffea1666a7b4ea9d81c4c16c3c2c056",
+    "Sources/SetzerAnalysis/LintContext.swift": "5ce7fe22be8038382b5251d9e2cc99267395e432718637d14c02a9c12ceee754",
+    "Sources/SetzerAnalysis/LintDirectives.swift": "d381768918eda19f4c7d1ec9dfefbca5adecd742eb0d117db7d5ad2d686bd8ee",
+    "Sources/SetzerAnalysis/LintFix.swift": "6823ab054473464d28a3f98ab28a7a200f7b146995a81eeebfdf2fc824f644f0",
+    "Sources/SetzerAnalysis/LintHTMLFacts.swift": "4f03e8261da6fee6577041fbfc917d6063002c871ca1f282ecbffbcfb4867907",
+    "Sources/SetzerAnalysis/LintMessages.swift": "57d71d8340306d104f2e81b31b1c465a5c2734fdf2e1d421fa12c93a685a42e3",
+    "Sources/SetzerAnalysis/LintReferenceFacts.swift": "1ddddabd19d6851f2e6ec52c7d5e37cdc95a7b5f9e36167811a003c4990bbb19",
+    "Sources/SetzerAnalysis/LintRuleCatalog.swift": "102ebfeb4f23e15b572545258f0415f7acdaff4097fac14b736b8868fa26f40b",
+    "Sources/SetzerAnalysis/LintRuleDescriptor.swift": "331b4a8a0b484b5bb44500032c4e01ddd155a47713c2a3573447e80849ec0344",
+    "Sources/SetzerAnalysis/LintRuleID.swift": "deffdc433a3555f3f528e6195eefd67439f41e074a2999fc5fbe2196a270022e",
+    "Sources/SetzerAnalysis/LintValue.swift": "6ff6126dbd53d73c3b5cc8f6c17fc47a217b31e70b79cce89ba14127f3639280",
+    "Sources/SetzerAnalysis/NativeAnalysisMessages.swift": "967894ab8e1daa9e1b10ca3f88dc009601ee0cf6c8315a08921df399cbc40a8e",
+    "Sources/SetzerAnalysis/NativeAnalyzer.swift": "9dd20e22e5cac37aa37200bc26f81a218458e80e8800f1efeb9c8679c1bee84e",
+    "Sources/SetzerAnalysis/RecommendedFacts.swift": "ed956435d24c9abceba9b48090786a5661f2f456d64aa68a7bdb29d13bd323ca",
+    "Sources/SetzerAnalysis/RecommendedLinks.swift": "95243443220b4600662ee85e983382e49e92136dfbb59175db90ec5e43bc4762",
+    "Sources/SetzerAnalysis/RecommendedMetadata.swift": "e81b7a151fc94e0a8622a7206e4bdd29b20d45c414ec01a3dba5b9adeba651a6",
+    "Sources/SetzerAnalysis/RecommendedRules.swift": "7e0df1507e578f38524d558a0883dba8ff5c0e32c2a99af4a51d4b712457dc90",
+    "Sources/SetzerAnalysis/RecommendedStructure.swift": "c3035da5ee1d135e0a49264ad2b3245457b5bdde39d56978ba0c3a9792b2ab6e",
+    "Sources/SetzerExtensions/Admonitions.swift": "e44dfd0859c222933531a9c9cbbbb7f52744dbf52f4b118e42ee2f706d0e162e",
+    "Sources/SetzerExtensions/Extensions.swift": "69f27fe354caba6e8ba124cf3db7dd77fcdfba7d1c27b1c95b41175b5878b873",
+    "Sources/SetzerExtensions/Footnotes.swift": "caea51d8a68be509adc7957ab1eb0a4427c8da5615794c54ec1af85502f1b57e",
+    "Sources/SetzerExtensions/FrontMatter.swift": "c1fa7c2050d0436dfe9986a0182effe15c74d915aa5140eb3e87a9fabd53784d",
+    "Sources/SetzerExtensions/Math.swift": "b9a7134b77abc487c40886a3e4fc21d9b511dde521066ac0b21db390f41134f8",
+    "Sources/SetzerHTML/HTMLComments.swift": "1b14a2d9b16a37b92f78128288fb9dd6d4f509f8b48859411be25028afb6a3ba",
+    "Sources/SetzerHTML/HTMLRenderPlan.swift": "400a0af4754ffd61b278fa8367c85446b0311f26a8a2f0fce1a77da939230e22",
+    "Sources/SetzerHTML/HTMLRenderer.swift": "5f786e7d93efd811a1748c7d26a09faa4b5bfdb4dd0cc1da930b43dd436e63ea",
+    "Sources/SetzerHTML/HTMLURLScheme.swift": "cff30a677f10c94b8c165dfde0ea55170428219dacf388365a6e1f783f413707",
+    "Sources/SetzerParser/BlockTransform.swift": "b66ebb51d2d36b9d9154effd07106e62e4db91e43328ea5230336e2d6f1f2d0a",
+    "Sources/SetzerParser/ContainerParsing.swift": "6f354d47a75a08ae8bb8e3af4b5066bf8363ae7df46dab052596f08691ab8a2c",
+    "Sources/SetzerParser/GFMBlocks.swift": "28d5335109672068d750cb984e92d9540a5b20aebff19092298b3b5e587ad66e",
+    "Sources/SetzerParser/HTMLBlocks.swift": "135fb0544903f76b7bc6810bd02738bc965eee744ad9e23af7074bc8499da848",
+    "Sources/SetzerParser/InlineAutolinks.swift": "c90637fa3bac3ea23f18f9f1136dcf2b2ed7ad541edd78e9f7c0249b0b7eed69",
+    "Sources/SetzerParser/InlineExtensions.swift": "38db90e7160946bebe8da5289febca9fde1aa0713f390402e70b52a4a32ef3bc",
+    "Sources/SetzerParser/InlineLinks.swift": "ad2927d6aac1d9234b28a6a624be397d31081dd05a4d5781367959ebf1292187",
+    "Sources/SetzerParser/InlineParser.swift": "1863a596c4139b1304f7617a78e5fdcedf5a820c0fd845cb0065754ca1aff2e5",
+    "Sources/SetzerParser/InlinePhase.swift": "4a8d5e1d04d4b53385e502780276ded6cf06815f56b2b2ff385d9bdc22c214cd",
+    "Sources/SetzerParser/InlineRule.swift": "2e249dae4b5ae97edfce95b41cb604866eaf48a97d6132fd6667836d91c36d31",
+    "Sources/SetzerParser/MarkdownParser.swift": "26bb687b6fd3f91a6682cb1809746ad784b5c58b30769d1c5933434dac2eee14",
+    "Sources/SetzerParser/Profile.swift": "67c680cc081a3e8a4efcb1b1fd1a77e70d73eacb5cdd1dc4344211678e442674",
+    "Sources/SetzerParser/ReferenceDefinitions.swift": "f44d21348b8235cf36b74ed08f2b5e1fabc678d30ca5fc0ec38a9fcac9bfa188",
+    "Sources/SetzerParser/RuleRegistry.swift": "98ea059a468d61505d758b9e24b78139303d84377bbadd2a98158164384e5666",
+    "Sources/SetzerParser/SourceCursor.swift": "bc7b8342bc9738b4c0ac6e45bd13ce23521b99a82a1fd151ed3881efb27d563a",
+    "Sources/SetzerSyntax/ByteSearch.swift": "4fda31cc4d0c18a2e633343d017ef29c590461bc787df4970534394c49e259ab",
+    "Sources/SetzerSyntax/Document.swift": "1869cfc7204221abfb26c4701b41b97bfe2a31a3bfa7b2b03c7433190d5eed59",
+    "Sources/SetzerSyntax/DocumentDiagnostic.swift": "d60bb546e5c016da9d5dd67ebd0276f715654e676b48f4e8b969f5021c3c78ea",
+    "Sources/SetzerSyntax/DocumentIndex.swift": "d42c54b429ee6db2b2d532618f02a2245158933d55230b5869c06cdc4f50d4c9",
+    "Sources/SetzerSyntax/DocumentTraversal.swift": "e15459f20d5598fc7e4696304fa6f38832779b5a777c15034156c5843b40e2b3",
+    "Sources/SetzerSyntax/ExtensionDescriptor.swift": "bd87b7c20165a0ff4acf15c07db276bd3fa3b160f7ea6563fa8afc0b7c7e35b8",
+    "Sources/SetzerSyntax/HTMLBlock.swift": "292076ef16d07fc451b43a00a6d6d577b473e953cf58658287dcfab4c70a2942",
+    "Sources/SetzerSyntax/InlineDecoding.swift": "1c65d36248faf7747fc7a0eb0a00c6d1c237e2c4274d813ca936b8820079d18e",
+    "Sources/SetzerSyntax/InlineTables.swift": "4efdccb56eb518e631939153541ec4291eb209e4ea5be5a96bfd44a2edb51062",
+    "Sources/SetzerSyntax/LibraryIdentity.swift": "7716ac6b51564589a927dbc9340a99aeaa32f24832fd7ca808d6a3e92e27a314",
+    "Sources/SetzerSyntax/SourceIndex.swift": "5d3e54db1c140f4995fdd0e31dd161a719334ff43ee81480765717f687035144",
+    "Sources/SetzerSyntax/SourceRange.swift": "92257819c1544956bf28f896293acab2ac73344ab17e7fef7c7d9285631e935c",
+    "Sources/SetzerSyntax/SyntaxToken.swift": "d2028656d614538e83fff7241cefd6d358a0c520865b9dcf03686438fae321b6",
+    "Tools/Benchmarks/LintBenchmarks/LintBenchmarks.swift": "cd28628e494cae91107aa74fb93fa757269105b3cb6c2b83854c4106b5c7af4d",
+    "Tools/Package.resolved": "b04f6826b9801a9655860ce82f86725f8fc6204915ca0771b7028f76cfcf6002",
+    "Tools/Package.swift": "67cca9f766f0dd0a3ad87bb5c75963f87e809f6f302588d5f985442ecf49edfc",
+    "Tools/Sources/BenchmarkCorpus/Corpus.swift": "3c3423dac5442d14257c0ea364bad0faf87dbbc83439ff1cf9fdb77452f4a101",
+    "Tools/Sources/BenchmarkCorpus/HardeningWorkload.swift": "cb3d2a26b1f76475c68b2b92dc5c2583a5ef9f9c274d2337576e3bafa22ecbc5",
+    "Tools/Sources/BenchmarkCorpus/ParserProbes.swift": "3c3e6a8afbb51aef5040f5239e1b7e226e142e8e2c115d8adeb7be91e3c6cc05",
+    "Tools/Sources/BenchmarkCorpus/UTF8Workload.swift": "a3b2ea8f6a5c05e2f61eb47963ddd4ea36584279c0a6e8e7509a3566d9fbdbb2",
+    "Tools/run_lint_benchmarks.py": "36cce6bdfb719d0518932faf2118e2ad395e45d7d81e3e95be021da9966558ab"
+  },
+  "binarySHA256": {
+    "tool": "6429f21d4bae5ede5fff5b51f3bef9b3bf2006d18f33473b45c235b5ceed64db",
+    "benchmark": "4c028199a5486c4b1f7a909e8efa4dada27531cefc4c0182e0c5e19b3065d78e"
+  },
+  "allocatorSHA256": {
+    "libMallocInterposerSwift.dylib": "98cb72d9a39f8c5bc7b5ec994d2c83ceb26c597061e4abea5b4203de821c0d59"
+  },
+  "system": {
+    "os": "macOS-27.0.1-arm64-arm-64bit",
+    "architecture": "arm64",
+    "logicalCPUs": 8,
+    "loadBefore": [
+      2.66064453125,
+      4.6875,
+      4.79248046875
+    ],
+    "swift": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0",
+    "cpu": "Apple M2",
+    "memoryBytes": 17179869184,
+    "xcode": "Xcode 27.2\nBuild version 27B52"
+  },
+  "sampling": {
+    "warmupIterations": 1,
+    "maximumIterations": 10000,
+    "maximumDurationSeconds": 5,
+    "units": "microseconds",
+    "timeoutSecondsPerProcess": 60
+  },
+  "scope": "Pure analysis, GFM, frozen mixed-v1, pre-parsed immutable documents. Fresh direct-driver process per case. Setup includes configuration, parse and report preflight. Malloc metrics are gross requests/bytes, not live heap. A finding-limit result is partial and cannot satisfy the full-document acceptance gate.",
+  "cases": [
+    {
+      "name": "GMSetzer Lint off 100 KB (bytes: 100284, completeness: complete, corpus: mixed-v1, findings: 0, lint-configuration: lint-v1|, profile: gfm)",
+      "ordinal": 1,
+      "status": "completed",
+      "wallMillisecondsP50": "0",
+      "wallP50DisplayRoundedToZero": true,
+      "metrics": {
+        "Malloc (bytes total) *": {
+          "p50": "0",
+          "samples": 10000
+        },
+        "Malloc (total) *": {
+          "p50": "0",
+          "samples": 10000
+        },
+        "Time (wall clock) (\u03bcs) *": {
+          "p50": "0",
+          "samples": 10000
+        }
+      },
+      "stdoutSHA256": "bfc2d4d8d881e9c7f94089b9bf5c4f13d78a66c8b1bd3d50d4ff89c95751cb40",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "GMSetzer native-legacy analysis 100 KB (bytes: 100284, completeness: complete, corpus: mixed-v1, findings: 364, lint-configuration: native-v1|gmsetzer.duplicate-heading,gmsetzer.heading-level,gmsetzer.trailing-whitespace|, profile: gfm)",
+      "ordinal": 2,
+      "status": "completed",
+      "wallMillisecondsP50": "0.327",
+      "wallP50DisplayRoundedToZero": false,
+      "metrics": {
+        "Malloc (bytes total) (K) *": {
+          "p50": "499",
+          "samples": 10000
+        },
+        "Malloc (total) *": {
+          "p50": "1879",
+          "samples": 10000
+        },
+        "Time (wall clock) (\u03bcs) *": {
+          "p50": "327",
+          "samples": 10000
+        }
+      },
+      "stdoutSHA256": "43f9e0048d208829c329de2bf03eaa90c7bb1828285bf44b5296f94058ec7abf",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "GMSetzer Lint recommended 100 KB (bytes: 100284, completeness: complete, corpus: mixed-v1, findings: 547, lint-configuration: lint-v1|gmsetzer.lint.descriptive-link-text:warning:{\"prohibited_texts\":[\"click here\",\"here\",\"link\",\"more\"]},gmsetzer.lint.duplicate-heading:warning:{\"siblings_only\":false},gmsetzer.lint.empty-link:warning:{},gmsetzer.lint.footnote-undefined:warning:{}:if-extensions,gmsetzer.lint.frontmatter-duplicate-key:warning:{}:if-extensions,gmsetzer.lint.heading-increment:warning:{\"front_matter_title\":\"^\\\\s*title\\\\s*[:=]\"},gmsetzer.lint.image-alt-text:warning:{},gmsetzer.lint.link-fragments:warning:{\"ignore_case\":false,\"ignored_pattern\":\"\"},gmsetzer.lint.table-column-count:warning:{},gmsetzer.lint.trailing-spaces:warning:{\"br_spaces\":2,\"code_blocks\":false,\"list_item_empty_lines\":false,\"strict\":false},gmsetzer.lint.undefined-reference:warning:{\"ignored_labels\":[\"x\"],\"shortcut_syntax\":false},gmsetzer.lint.unused-definition:warning:{\"ignored_definitions\":[\"//\"]}, profile: gfm)",
+      "ordinal": 3,
+      "status": "completed",
+      "wallMillisecondsP50": "7.541",
+      "wallP50DisplayRoundedToZero": false,
+      "metrics": {
+        "Malloc (bytes total) (K) *": {
+          "p50": "5352",
+          "samples": 651
+        },
+        "Malloc (total) (K) *": {
+          "p50": "38",
+          "samples": 651
+        },
+        "Time (wall clock) (\u03bcs) *": {
+          "p50": "7541",
+          "samples": 651
+        }
+      },
+      "stdoutSHA256": "968515022ab579e06a74a40525d145a1b3080bd46ec15953b0270d1933df487e",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "GMSetzer Lint off 1 MB (bytes: 1000100, completeness: complete, corpus: mixed-v1, findings: 0, lint-configuration: lint-v1|, profile: gfm)",
+      "ordinal": 4,
+      "status": "completed",
+      "wallMillisecondsP50": "0",
+      "wallP50DisplayRoundedToZero": true,
+      "metrics": {
+        "Malloc (bytes total) *": {
+          "p50": "0",
+          "samples": 10000
+        },
+        "Malloc (total) *": {
+          "p50": "0",
+          "samples": 10000
+        },
+        "Time (wall clock) (\u03bcs) *": {
+          "p50": "0",
+          "samples": 10000
+        }
+      },
+      "stdoutSHA256": "a910c9c4024a0905bcce3a6f4ccfb86efbe7987c0e032717eaa504b5ba32c4d7",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "GMSetzer native-legacy analysis 1 MB (bytes: 1000100, completeness: complete, corpus: mixed-v1, findings: 3648, lint-configuration: native-v1|gmsetzer.duplicate-heading,gmsetzer.heading-level,gmsetzer.trailing-whitespace|, profile: gfm)",
+      "ordinal": 5,
+      "status": "completed",
+      "wallMillisecondsP50": "3.295",
+      "wallP50DisplayRoundedToZero": false,
+      "metrics": {
+        "Malloc (bytes total) (K) *": {
+          "p50": "5364",
+          "samples": 1508
+        },
+        "Malloc (total) (K) *": {
+          "p50": "18",
+          "samples": 1508
+        },
+        "Time (wall clock) (\u03bcs) *": {
+          "p50": "3295",
+          "samples": 1508
+        }
+      },
+      "stdoutSHA256": "ddec206e2a7d1f3ec43d4d9db5d170bf683a2fb02945d1a053aed25b1dfd0233",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "GMSetzer Lint recommended 1 MB (bytes: 1000100, completeness: complete, corpus: mixed-v1, findings: 5473, lint-configuration: lint-v1|gmsetzer.lint.descriptive-link-text:warning:{\"prohibited_texts\":[\"click here\",\"here\",\"link\",\"more\"]},gmsetzer.lint.duplicate-heading:warning:{\"siblings_only\":false},gmsetzer.lint.empty-link:warning:{},gmsetzer.lint.footnote-undefined:warning:{}:if-extensions,gmsetzer.lint.frontmatter-duplicate-key:warning:{}:if-extensions,gmsetzer.lint.heading-increment:warning:{\"front_matter_title\":\"^\\\\s*title\\\\s*[:=]\"},gmsetzer.lint.image-alt-text:warning:{},gmsetzer.lint.link-fragments:warning:{\"ignore_case\":false,\"ignored_pattern\":\"\"},gmsetzer.lint.table-column-count:warning:{},gmsetzer.lint.trailing-spaces:warning:{\"br_spaces\":2,\"code_blocks\":false,\"list_item_empty_lines\":false,\"strict\":false},gmsetzer.lint.undefined-reference:warning:{\"ignored_labels\":[\"x\"],\"shortcut_syntax\":false},gmsetzer.lint.unused-definition:warning:{\"ignored_definitions\":[\"//\"]}, profile: gfm)",
+      "ordinal": 6,
+      "status": "completed",
+      "wallMillisecondsP50": "75.497",
+      "wallP50DisplayRoundedToZero": false,
+      "metrics": {
+        "Malloc (bytes total) (M) *": {
+          "p50": "56",
+          "samples": 66
+        },
+        "Malloc (total) (K) *": {
+          "p50": "372",
+          "samples": 66
+        },
+        "Time (wall clock) (\u03bcs) *": {
+          "p50": "75497",
+          "samples": 66
+        }
+      },
+      "stdoutSHA256": "1c512bf9e919d545b9260af8bd33c5f8de45898d0a4879b20867d7892e355e35",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "GMSetzer Lint off 5 MB (bytes: 5000500, completeness: complete, corpus: mixed-v1, findings: 0, lint-configuration: lint-v1|, profile: gfm)",
+      "ordinal": 7,
+      "status": "completed",
+      "wallMillisecondsP50": "0",
+      "wallP50DisplayRoundedToZero": true,
+      "metrics": {
+        "Malloc (bytes total) *": {
+          "p50": "0",
+          "samples": 10000
+        },
+        "Malloc (total) *": {
+          "p50": "0",
+          "samples": 10000
+        },
+        "Time (wall clock) (\u03bcs) *": {
+          "p50": "0",
+          "samples": 10000
+        }
+      },
+      "stdoutSHA256": "8fe8850d509d9abd399759460d804484e125917f571c61d531e69fe5a2706332",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "GMSetzer native-legacy analysis 5 MB (bytes: 5000500, completeness: complete, corpus: mixed-v1, findings: 18248, lint-configuration: native-v1|gmsetzer.duplicate-heading,gmsetzer.heading-level,gmsetzer.trailing-whitespace|, profile: gfm)",
+      "ordinal": 8,
+      "status": "completed",
+      "wallMillisecondsP50": "17.367",
+      "wallP50DisplayRoundedToZero": false,
+      "metrics": {
+        "Malloc (bytes total) (M) *": {
+          "p50": "27",
+          "samples": 284
+        },
+        "Malloc (total) (K) *": {
+          "p50": "91",
+          "samples": 284
+        },
+        "Time (wall clock) (\u03bcs) *": {
+          "p50": "17367",
+          "samples": 284
+        }
+      },
+      "stdoutSHA256": "cbefe2e36df4245bf86941bdd94884965e605ddf46c4b3b06e0c811d60bd2a0e",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "GMSetzer Lint recommended 5 MB (bytes: 5000500, completeness: finding-limit-reached, corpus: mixed-v1, findings: 10000, lint-configuration: lint-v1|gmsetzer.lint.descriptive-link-text:warning:{\"prohibited_texts\":[\"click here\",\"here\",\"link\",\"more\"]},gmsetzer.lint.duplicate-heading:warning:{\"siblings_only\":false},gmsetzer.lint.empty-link:warning:{},gmsetzer.lint.footnote-undefined:warning:{}:if-extensions,gmsetzer.lint.frontmatter-duplicate-key:warning:{}:if-extensions,gmsetzer.lint.heading-increment:warning:{\"front_matter_title\":\"^\\\\s*title\\\\s*[:=]\"},gmsetzer.lint.image-alt-text:warning:{},gmsetzer.lint.link-fragments:warning:{\"ignore_case\":false,\"ignored_pattern\":\"\"},gmsetzer.lint.table-column-count:warning:{},gmsetzer.lint.trailing-spaces:warning:{\"br_spaces\":2,\"code_blocks\":false,\"list_item_empty_lines\":false,\"strict\":false},gmsetzer.lint.undefined-reference:warning:{\"ignored_labels\":[\"x\"],\"shortcut_syntax\":false},gmsetzer.lint.unused-definition:warning:{\"ignored_definitions\":[\"//\"]}, profile: gfm)",
+      "ordinal": 9,
+      "status": "completed",
+      "wallMillisecondsP50": "172.098",
+      "wallP50DisplayRoundedToZero": false,
+      "metrics": {
+        "Malloc (bytes total) (M) *": {
+          "p50": "127",
+          "samples": 29
+        },
+        "Malloc (total) (K) *": {
+          "p50": "450",
+          "samples": 29
+        },
+        "Time (wall clock) (\u03bcs) *": {
+          "p50": "172098",
+          "samples": 29
+        }
+      },
+      "stdoutSHA256": "8c13dea0cddeea0c14e8e0bf90ae6b0cf0d54f06ff0ddf30247c0242b0cd9b9f",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "status": "completed",
+  "listedCases": [
+    "GMSetzer Lint off 100 KB (bytes: 100284, completeness: complete, corpus: mixed-v1, findings: 0, lint-configuration: lint-v1|, profile: gfm)",
+    "GMSetzer native-legacy analysis 100 KB (bytes: 100284, completeness: complete, corpus: mixed-v1, findings: 364, lint-configuration: native-v1|gmsetzer.duplicate-heading,gmsetzer.heading-level,gmsetzer.trailing-whitespace|, profile: gfm)",
+    "GMSetzer Lint recommended 100 KB (bytes: 100284, completeness: complete, corpus: mixed-v1, findings: 547, lint-configuration: lint-v1|gmsetzer.lint.descriptive-link-text:warning:{\"prohibited_texts\":[\"click here\",\"here\",\"link\",\"more\"]},gmsetzer.lint.duplicate-heading:warning:{\"siblings_only\":false},gmsetzer.lint.empty-link:warning:{},gmsetzer.lint.footnote-undefined:warning:{}:if-extensions,gmsetzer.lint.frontmatter-duplicate-key:warning:{}:if-extensions,gmsetzer.lint.heading-increment:warning:{\"front_matter_title\":\"^\\\\s*title\\\\s*[:=]\"},gmsetzer.lint.image-alt-text:warning:{},gmsetzer.lint.link-fragments:warning:{\"ignore_case\":false,\"ignored_pattern\":\"\"},gmsetzer.lint.table-column-count:warning:{},gmsetzer.lint.trailing-spaces:warning:{\"br_spaces\":2,\"code_blocks\":false,\"list_item_empty_lines\":false,\"strict\":false},gmsetzer.lint.undefined-reference:warning:{\"ignored_labels\":[\"x\"],\"shortcut_syntax\":false},gmsetzer.lint.unused-definition:warning:{\"ignored_definitions\":[\"//\"]}, profile: gfm)",
+    "GMSetzer Lint off 1 MB (bytes: 1000100, completeness: complete, corpus: mixed-v1, findings: 0, lint-configuration: lint-v1|, profile: gfm)",
+    "GMSetzer native-legacy analysis 1 MB (bytes: 1000100, completeness: complete, corpus: mixed-v1, findings: 3648, lint-configuration: native-v1|gmsetzer.duplicate-heading,gmsetzer.heading-level,gmsetzer.trailing-whitespace|, profile: gfm)",
+    "GMSetzer Lint recommended 1 MB (bytes: 1000100, completeness: complete, corpus: mixed-v1, findings: 5473, lint-configuration: lint-v1|gmsetzer.lint.descriptive-link-text:warning:{\"prohibited_texts\":[\"click here\",\"here\",\"link\",\"more\"]},gmsetzer.lint.duplicate-heading:warning:{\"siblings_only\":false},gmsetzer.lint.empty-link:warning:{},gmsetzer.lint.footnote-undefined:warning:{}:if-extensions,gmsetzer.lint.frontmatter-duplicate-key:warning:{}:if-extensions,gmsetzer.lint.heading-increment:warning:{\"front_matter_title\":\"^\\\\s*title\\\\s*[:=]\"},gmsetzer.lint.image-alt-text:warning:{},gmsetzer.lint.link-fragments:warning:{\"ignore_case\":false,\"ignored_pattern\":\"\"},gmsetzer.lint.table-column-count:warning:{},gmsetzer.lint.trailing-spaces:warning:{\"br_spaces\":2,\"code_blocks\":false,\"list_item_empty_lines\":false,\"strict\":false},gmsetzer.lint.undefined-reference:warning:{\"ignored_labels\":[\"x\"],\"shortcut_syntax\":false},gmsetzer.lint.unused-definition:warning:{\"ignored_definitions\":[\"//\"]}, profile: gfm)",
+    "GMSetzer Lint off 5 MB (bytes: 5000500, completeness: complete, corpus: mixed-v1, findings: 0, lint-configuration: lint-v1|, profile: gfm)",
+    "GMSetzer native-legacy analysis 5 MB (bytes: 5000500, completeness: complete, corpus: mixed-v1, findings: 18248, lint-configuration: native-v1|gmsetzer.duplicate-heading,gmsetzer.heading-level,gmsetzer.trailing-whitespace|, profile: gfm)",
+    "GMSetzer Lint recommended 5 MB (bytes: 5000500, completeness: finding-limit-reached, corpus: mixed-v1, findings: 10000, lint-configuration: lint-v1|gmsetzer.lint.descriptive-link-text:warning:{\"prohibited_texts\":[\"click here\",\"here\",\"link\",\"more\"]},gmsetzer.lint.duplicate-heading:warning:{\"siblings_only\":false},gmsetzer.lint.empty-link:warning:{},gmsetzer.lint.footnote-undefined:warning:{}:if-extensions,gmsetzer.lint.frontmatter-duplicate-key:warning:{}:if-extensions,gmsetzer.lint.heading-increment:warning:{\"front_matter_title\":\"^\\\\s*title\\\\s*[:=]\"},gmsetzer.lint.image-alt-text:warning:{},gmsetzer.lint.link-fragments:warning:{\"ignore_case\":false,\"ignored_pattern\":\"\"},gmsetzer.lint.table-column-count:warning:{},gmsetzer.lint.trailing-spaces:warning:{\"br_spaces\":2,\"code_blocks\":false,\"list_item_empty_lines\":false,\"strict\":false},gmsetzer.lint.undefined-reference:warning:{\"ignored_labels\":[\"x\"],\"shortcut_syntax\":false},gmsetzer.lint.unused-definition:warning:{\"ignored_definitions\":[\"//\"]}, profile: gfm)"
+  ],
+  "sourceAndBinaryHashesUnchanged": true,
+  "finishedUTC": "2026-12-04T16:39:15Z",
+  "loadAfter": [
+    2.85498046875,
+    4.48828125,
+    4.7138671875
+  ]
+}

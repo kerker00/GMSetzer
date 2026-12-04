@@ -1,0 +1,935 @@
+Building for production...
+[Computing dependencies]
+[10 / 41] SetzerSyntax
+[18 / 52] SetzerParser
+[22 / 53] SetzerHTML
+[24 / 49] SetzerExtensions
+[26 / 45] SetzerAnalysis
+[33 / 49] GMSetzer
+[39 / 52] SetzerSpecTests-product
+[42 / 52] SetzerSpecTests-product
+[46 / 57] SetzerSpecTests-test-runner
+[48 / 55] SetzerParserTests-product
+[51 / 55] SetzerParserTests-product
+[55 / 60] SetzerParserTests-test-runner
+Build complete! (93.77 secs)
+Test Suite 'All tests' started at 2026-12-04 17:46:01.946
+Test Suite 'Release-linux-x86_64.xctest' started at 2026-12-04 17:46:01.946
+Test Suite 'Release-linux-x86_64.xctest' passed at 2026-12-04 17:46:01.946
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.0 (0.0) seconds
+Test Suite 'All tests' passed at 2026-12-04 17:46:01.946
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.0 (0.0) seconds
+Test Suite 'All tests' started at 2026-12-04 17:46:01.953
+Test Suite 'Release-linux-x86_64.xctest' started at 2026-12-04 17:46:01.954
+Test Suite 'Release-linux-x86_64.xctest' passed at 2026-12-04 17:46:01.954
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.0 (0.0) seconds
+Test Suite 'All tests' passed at 2026-12-04 17:46:01.954
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.0 (0.0) seconds
+◇ Test run started.
+↳ Testing Library Version: 6.4.3 (ba0861fb203553c)
+↳ Target Platform: x86_64-unknown-linux-gnu
+◇ Suite HTMLNormalizationTests started.
+◇ Suite SpecTests started.
+◇ Test codeRawHTMLCommentsAndWhitespaceStayExact() started.
+◇ Test onlyGeneratedVoidTagSlashesAreNormalized() started.
+◇ Test unselectedAdmonitionsAndComposedRendererPreserveEverySpecification() started.
+◇ Test progressiveOutputPreservesBothCompleteCorpora() started.
+◇ Test unselectedFootnotesPreserveEverySpecificationAndRenderer() started.
+◇ Test unselectedFrontMatterImplementationPreservesEverySpecification() started.
+◇ Test syntaxCollectionPreservesEverySpecificationTreeAndHTML() started.
+◇ Test gfmCorpusIncludesTaskListsAndTagFiltering() started.
+◇ Test gfmExamplesNeverRegress() started.
+◇ Test commonMarkExamplesNeverRegress() started.
+◇ Test referenceDefinitionSectionsHaveTheRequiredBlockShapes() started.
+◇ Test unselectedMathPreservesEverySpecification() started.
+◇ Test aNewPassCannotHideARegression() started.
+gfm: 672/672 examples pass (672 protected)
+commonmark: 652/652 examples pass (652 protected)
+✔ Test onlyGeneratedVoidTagSlashesAreNormalized() passed after 0.044 seconds.
+✔ Test codeRawHTMLCommentsAndWhitespaceStayExact() passed after 0.044 seconds.
+✔ Test progressiveOutputPreservesBothCompleteCorpora() passed after 0.044 seconds.
+✔ Test syntaxCollectionPreservesEverySpecificationTreeAndHTML() passed after 0.044 seconds.
+✔ Test gfmCorpusIncludesTaskListsAndTagFiltering() passed after 0.044 seconds.
+✔ Test unselectedAdmonitionsAndComposedRendererPreserveEverySpecification() passed after 0.044 seconds.
+✔ Test unselectedFootnotesPreserveEverySpecificationAndRenderer() passed after 0.044 seconds.
+✔ Test gfmExamplesNeverRegress() passed after 0.044 seconds.
+✔ Test aNewPassCannotHideARegression() passed after 0.044 seconds.
+✔ Test commonMarkExamplesNeverRegress() passed after 0.044 seconds.
+✔ Suite HTMLNormalizationTests passed after 0.045 seconds.
+✔ Test referenceDefinitionSectionsHaveTheRequiredBlockShapes() passed after 0.046 seconds.
+✔ Test unselectedFrontMatterImplementationPreservesEverySpecification() passed after 0.057 seconds.
+✔ Test unselectedMathPreservesEverySpecification() passed after 0.070 seconds.
+✔ Suite SpecTests passed after 0.070 seconds.
+✔ Test run with 13 tests in 2 suites passed after 0.071 seconds.
+◇ Test run started.
+↳ Testing Library Version: 6.4.3 (ba0861fb203553c)
+↳ Target Platform: x86_64-unknown-linux-gnu
+◇ Suite LeafBlockTests started.
+◇ Suite HTMLBlockTests started.
+◇ Suite InlineExtensionTests started.
+◇ Suite GFMTests started.
+◇ Suite NativeAnalysisTests started.
+◇ Suite SyntaxTreeTests started.
+◇ Suite MathTests started.
+◇ Suite LintAnalyzerTests started.
+◇ Suite InlineBufferTests started.
+◇ Suite HardeningTests started.
+◇ Suite ContainerTests started.
+◇ Suite TransformTests started.
+◇ Suite PreparedInlineTests started.
+◇ Suite LintMessagesTests started.
+◇ Suite HTMLSecurityTests started.
+◇ Suite DocumentTests started.
+◇ Suite LintConfigurationTests started.
+◇ Suite NativeAnalysisMessagesTests started.
+◇ Suite ContainerMarkerTests started.
+◇ Suite ExtensionTests started.
+◇ Suite LintDirectiveTests started.
+◇ Suite RecommendedRuleTests started.
+◇ Suite DiagnosticTests started.
+◇ Suite ReferenceDefinitionTests started.
+◇ Suite FootnoteTests started.
+◇ Suite FrontMatterTests started.
+◇ Suite SourceIndexTests started.
+◇ Suite LintCatalogTests started.
+◇ Suite RegistryTests started.
+◇ Suite ProgressiveHTMLTests started.
+◇ Suite ContainerExtensionTests started.
+◇ Suite InlineTests started.
+◇ Suite MarkdownHTMLTests started.
+◇ Suite M1CombinationTests started.
+◇ Suite AdmonitionTests started.
+◇ Test arbitraryBytesAndLongDelimiterRunsRemainUsable() started.
+◇ Test invalidUTF8AndNULKeepOriginalSourceOffsets() started.
+◇ Test headingsAndParagraphsHaveExactOriginalByteRanges() started.
+◇ Test sourceHTMLIsEscapedAndBlockAnchorsAreExplicit() started.
+◇ Test basicReferenceDefinitionsAreCollectedAndDoNotRender() started.
+◇ Test codeBlocksPreserveLiteralTextAndNormaliseLineEndings(_:) started.
+◇ Test blockPrecedenceAndHeadingDelimiters(_:) started.
+◇ Test recognisesAllSevenHTMLBlockClasses(_:) started.
+◇ Test parserCanBeSharedAcrossConcurrentSnapshots() started.
+◇ Test codeBlockSegmentsExcludeFencesAndRemovedIndentation() started.
+◇ Test rawHTMLAndCommentPermissionAreSeparate() started.
+◇ Test typeSevenCannotInterruptParagraphsAndSpecialTagNamesAreExact() started.
+◇ Test HTMLStopsAtContainerBoundaryAndRetainsOriginalRanges() started.
+◇ Test commentsAreSuppressedOnlyInHTMLContext() started.
+◇ Test nestedTokensKeepOrderAndEmptyCRLFPositionsAcrossLeaves() started.
+◇ Test invalidInlineMatchesAreRejectedBeforeAnyMutation() started.
+◇ Test callbackProjectionsRetainOriginalCRLFAndContainerOffsets() started.
+◇ Test firstReferenceUsesSourceOrderAfterAValidStorageReordering() started.
+◇ Test customDelimitersShareTheCoreControllerAndRespectProtectedSyntax() started.
+◇ Test declinedLongCustomRunsKeepProgressWithoutRescanningTheSuffix() started.
+◇ Test preInlineTokensSurviveTextReplacement() started.
+◇ Test foreignRuleHandlesAreNotEligibleAndPrecedenceIsExplicit() started.
+◇ Test emptyProjectedPositionsAfterCRLFStayAfterTheWholeEnding() started.
+◇ Test completeChildMatchesAreBoundedAndPostInlineTransformsSeeResolvedNodes() started.
+◇ Test retainedHandlesFromPreviousParsesCannotCloseNewDelimiters() started.
+◇ Test strikethroughPairsEqualRuns() started.
+◇ Test tableSyntaxTokensAndPreamble() started.
+◇ Test taskListItemsFollowTheMarkerLine() started.
+◇ Test autolinksKeepSourceSpelling() started.
+◇ Test profileSelectsBuiltinsWithoutImplementations() started.
+◇ Test lazyHeaderLinesKeepTheirIndentation() started.
+◇ Test everyFeatureSwitchesIndependently() started.
+◇ Test tableCellsMapToOriginalBytes() started.
+◇ Test tableStructureIsValidated() started.
+◇ Test invalidConfigurationIsNotADocumentFinding() started.
+◇ Test emptyListMarkerWhitespaceNeverBecomesADestructiveFix() started.
+◇ Test explicitRulesDeterministicConfigurationAndRelatedHeadings() started.
+◇ Test scopesExcludeCodeHTMLAndUnknownExtensionsAndKeepHardBreaks() started.
+◇ Test builderRejectsUnknownParents() started.
+◇ Test rejectsInvalidContentModelsAndPayloads() started.
+◇ Test deeplyNestedCustomTreesValidateAndRenderIteratively() started.
+◇ Test rejectsInvalidTopologyWithoutTraversingForever() started.
+◇ Test builderPreservesSourceSegmentsAndSiblingOrder() started.
+◇ Test documentedTreesAreExecutableContracts() started.
+◇ Test configurationIdentityIsCanonical() started.
+◇ Test rejectsRangesOutsideParentsAndOverlappingSiblings() started.
+◇ Test BOMInvalidUTF8NULAndUnicodeKeepOriginalBytesInEveryFormat() started.
+◇ Test rulesWithMissingFactsAreSkippedAndReported() started.
+◇ Test findingLimitAndCancellationAreNeverACleanPass() started.
+◇ Test offModeProducesNoFindingsAndDoesNoWork() started.
+◇ Test annotationsOffPreserveAllFormatsAndExactOwnerRanges() started.
+◇ Test legacyRulesKeepTheirNativeFindings() started.
+◇ Test sharedWalkListsNodesInPreorderAndKeepsCustomContentOpaque() started.
+◇ Test unmatchedAndWrongWidthDisplayFencesFallBackNormally() started.
+◇ Test documentKeysAreNormalisedRelativePaths() started.
+◇ Test modesAreIndependentlyDisabledAndStrictProfilesRemainUnselected() started.
+◇ Test retainedInlineContextsKeepBytesAndProjectionAcrossLeafReuse() started.
+◇ Test referenceLabelsKeepASCIIAndUnicodeFoldingRules() started.
+◇ Test findingsFollowLocationThenRuleThenDiscriminator() started.
+◇ Test decodingSlicesRespectOffsetsAndDecodeOnlyOnce() started.
+◇ Test displayCannotConsumeAcrossEnclosingContainerBoundaries() started.
+◇ Test whitespaceAndCurrencyDoNotAccidentallyBecomeInlineMath() started.
+◇ Test analysisAndOutlineKeepTheirOpaqueCustomContentPolicy() started.
+◇ Test codeHTMLDestinationsTitlesAndReferenceDefinitionsRemainProtected() started.
+◇ Test multilineDisplayKeepsOpaqueTeXAndExactProjectedCRLFSegments() started.
+◇ Test fencedMathUsesDecodedLanguageAndLeavesOtherCodeLanguagesAlone() started.
+◇ Test typedViewRejectsOtherNodesBadIndicesAndMalformedPayloads() started.
+◇ Test displayIndentationAndPartialTabsKeepSemanticAndRawFormsDistinct() started.
+◇ Test mathGFMFrontMatterAndFootnotesComposeWithoutInterpretingOpaqueBodies() started.
+◇ Test partialTabsRetainOriginalProvenance() started.
+◇ Test escapedDollarsAndBackslashParityAreRespected() started.
+◇ Test nestedRangesExcludeAncestorPrefixesAndPreserveCRLFAndUnicode() started.
+◇ Test prefixHeavyInputsKeepValidTopologyAndOriginalBytes() started.
+◇ Test deepQuotesKeepTheDeclaredFallbackWithEveryProfile() started.
+◇ Test unmutatedExtendedSeedsActuallyExerciseEverySelectedExtension() started.
+◇ Test inlineMathKeepsEmphasisAndLinkLabelContext() started.
+◇ Test inlineTeXIsOpaqueAndPreservesOriginalSpelling() started.
+◇ Test looseInnerListDoesNotLoosenItsParent() started.
+◇ Test containerContinuationAndListRendering(_:) started.
+◇ Test mutatedDocumentsRetainTreePositionsFindingsAndGroupedOutput(seedIndex:) started.
+◇ Test validatesListPayloadsAndItemParents() started.
+◇ Test parserBoundsNestingAndRetainsOverflowSyntax() started.
+◇ Test alertsTransformBeforeInlinesWithoutLosingQuoteListContext() started.
+◇ Test manyUnmatchedCandidatesAndLongDollarRunsRetainInput() started.
+◇ Test rebuiltTreesMayRemapForeignOwnersButCannotForgeSpellingOrDuplicateTokens() started.
+◇ Test mathCodeFencesReuseCoreGrammarAndNormalization() started.
+◇ Test rejectedOrThrowingTransformsKeepThePreviousSnapshot() started.
+◇ Test emptyAndUnclosedMathCodeFencesFollowCoreEOFPolicy() started.
+◇ Test reorderedPlainParagraphStorageStillBecomesCanonical() started.
+◇ Test oneLineDisplayBlocksPreserveWhitespaceAndResumeBody() started.
+◇ Test dollarsInProtectedCodeDoNotStealSubsequentPairs() started.
+◇ Test rendererHooksChoosePresentationAndDefaultFallbackEscapesSource() started.
+◇ Test bracketRulesCannotOpenDelimiterHandlesOrPartiallyMutateTheTree() started.
+◇ Test displaySupportsEmptyBodiesLineEndingsAndClosingAtEOF() started.
+◇ Test factoryPreparesEachSnapshotOnceAndDoesNotLeakStateBetweenParses() started.
+◇ Test legacyFindingsKeepTheirNativeTranslations() started.
+◇ Test bracketsRemainProtectedUnlessExplicitlyEnabledAndConsumedContextsStayProtected() started.
+◇ Test plainParagraphsStillPrepareRegisteredInlineRules() started.
+◇ Test placeholdersAreFilledInTheChosenLanguage() started.
+◇ Test everyBuiltInDescriptorHasEnglishAndGermanText() started.
+◇ Test catalogueRejectsIncompleteOrInconsistentTranslations() started.
+◇ Test safeURLAllowlistAndEscapedDocumentContent() started.
+◇ Test escapingPreservesExactUTF8AcrossPlainAndSpecialRuns() started.
+◇ Test allowedURLSchemesAreExplicitAndValidated() started.
+◇ Test anchorsAreUniqueEscapedAndAvailableToTrustedHooks() started.
+◇ Test selectorsAndOptionsAreValidatedAndDroppedWhenInvalid() started.
+◇ Test directivePolicyComesFromTheNearestLayerThatSetsIt() started.
+◇ Test globSubsetMatchesWholeSegments() started.
+◇ Test everyDocumentHasARootCoveringTheSource() started.
+◇ Test readerDecodesStringsAndNumbersExactly() started.
+◇ Test extendsGraphReportsMissingOriginsOrderAndCycles() started.
+◇ Test presetsResetAndEnableTheirKnownMembers() started.
+◇ Test validHeadingArgumentsAllowAdditionalConsumerMetadata() started.
+◇ Test otherFormatsAndProfilesAreReportedAsUnsupported() started.
+◇ Test layersApplyFromOutermostToNearestWithDefaultsFilled() started.
+◇ Test headingArgumentsDescribeTheActualPermittedLevel() started.
+◇ Test unknownKeysAndInvalidHeadingArgumentsNeverInventText() started.
+◇ Test nativeFindingsAndFixTitlesHaveEnglishAndGermanText() started.
+◇ Test configurationIssuesHaveEnglishAndGermanText() started.
+◇ Test presetMembersNeedingAbsentExtensionsDoNotApplySilently() started.
+◇ Test readerReportsSchemaProblemsWithRanges() started.
+◇ Test languageSelectionIsExplicitAndUnsupportedLanguagesKeepTheFallback() started.
+◇ Test pathOverridesApplyOnlyToMatchingKeys() started.
+◇ Test quoteProvenanceSurvivesATransformIntoACustomContainer() started.
+◇ Test readerRejectsSyntaxErrorsAndLimits() started.
+◇ Test nestedMarkersKeepBOMUnicodeCRLFAndUTF16Offsets() started.
+◇ Test readerMapsTheNativeSchema() started.
+◇ Test taskCheckboxesAndListMarkersAreSeparateTokensOfTheSameItem() started.
+◇ Test quotesOwnOnlyTheirExplicitPrefixesIncludingBlankLines() started.
+◇ Test projectedExtensionChildrenRetainOriginalRangesAndRemappedOwners() started.
+◇ Test annotationModePreservesArbitraryByteTreesAndDiagnostics() started.
+◇ Test lineAndNextLineUsePhysicalOriginalCoordinates() started.
+◇ Test repeatedDisablesHaveDistinctNonUnionedScopes() started.
+◇ Test invalidConsumptionFallsBackWithoutLosingSource(_:) started.
+◇ Test unknownAndUnclosedNativeCommandsAreReported() started.
+◇ Test multilineRuleCannotConsumePastAContainerBoundary() started.
+◇ Test disableAndEnableAreScopedAndLeaveNativeAnalyzerUnchanged() started.
+◇ Test unusedSuppressionsAreOptInAndDoNotCountTheirOwnFindings() started.
+◇ Test qualifiedForeignSelectorsNeedVerifiedMappingsAndBareNamesRemainAmbiguous() started.
+◇ Test invalidPayloadsAndSegmentsAreRejectedBeforeDocumentConstruction() started.
+◇ Test independentlyAuthoredRuleFixtures() started.
+◇ Test suppressionsCannotConcealInvalidRuleCoordinates() started.
+◇ Test safeWhitespaceAndDefinitionFixesPreserveRenderedMeaning() started.
+◇ Test multilineRulesSeeProjectedLinesInsideContainers() started.
+◇ Test incompleteRunsDoNotClaimSuppressionsAreUnused() started.
+◇ Test partialTabsNeverBecomePartOfAMarker() started.
+◇ Test quotedMetadataValuesAndCommentsAreNotFlowMaps() started.
+◇ Test listItemsOwnOriginalBulletOrOrderedSpellingWithoutPadding() started.
+◇ Test overlappingLineAndRegionSuppressionsDoNotHideUnusedEntries() started.
+◇ Test fullReferenceTextCanExceedTheLabelLimit() started.
+◇ Test literalCodeEscapesThematicBreaksAndSetextLinesDoNotProduceMarkers() started.
+◇ Test zeroWidthAtTheNextLineBoundaryIsNotHiddenButEOFIsAddressable() started.
+◇ Test invalidRegexOptionsAreConfigurationIssues() started.
+◇ Test everyDirectiveIssueHasValidatedEnglishAndGermanText() started.
+◇ Test unavailableAndDuplicateRegistrationsAreVisible() started.
+◇ Test malformedSelectorListsCannotTurnIntoDisableAll(_:) started.
+◇ Test fragmentFixesDoNotRewriteLabelsOrReferenceUses() started.
+◇ Test referenceImagesInsideLinksKeepTheirDefinitions() started.
+◇ Test rulesOnlyRunWhenSelectedAndStayOutOfCodeBlocks() started.
+◇ Test fileDirectivesAlsoCoverEarlierTextAndEnableCannotEnableARule() started.
+◇ Test prioritiesThenProfileOrderDetermineRuleSelection() started.
+◇ Test definitionRemovalProtectsParagraphContextAndBOM() started.
+◇ Test directiveLimitAndCancellationNeverUseAPartialSuppressionMap() started.
+◇ Test recommendedPresetHasTwelveMembersAndExtensionsAreConditional() started.
+◇ Test multilineExtensionsCaptureOnlyConsumedParentPrefixes() started.
+◇ Test commentsInsideHTMLAndProjectedContainersAreEligible() started.
+◇ Test disabledRulesAndDepthFallbackDoNotInventMarkers() started.
+◇ Test whitespaceFixRetainsMalformedBytes() started.
+◇ Test selectorsAreAtomicAndIssuesAreSeparateAndTranslated() started.
+◇ Test policyDisabledAndOffModeDoNotInterpretComments() started.
+◇ Test fragmentAnchorsDoNotNormalizeUnicodeScalars() started.
+◇ Test profileOptionsReachRulesAndRendererHooksAreSeparate() started.
+◇ Test rawHTMLContentDoesNotHideFollowingRealImages() started.
+◇ Test inlineHTMLAttributeWhitespaceRequiresReview() started.
+◇ Test suppressedCandidatesDoNotConsumeTheFindingBudget() started.
+◇ Test hooksCanWrapChildrenWithoutIntroducingParserDependencies() started.
+◇ Test lineEndingsBOMAndProjectedUnicodeKeepFindingCoordinates() started.
+◇ Test unknownContainerContentsRemainOpaqueToWhitespace() started.
+◇ Test literalsAndProtectedHTMLCannotSuppress(_:) started.
+◇ Test rangeContainmentAndDocumentLocationsHaveExplicitScopes() started.
+◇ Test fixesKeepOriginalBytesAndRejectStaleOrAmbiguousEdits() started.
+◇ Test reportsValidateAndOrderFindingsWithinTheirSnapshot() started.
+◇ Test semanticEditsNeedReviewAndNativeLegacyRulesStaySeparate() started.
+◇ Test locationsKeepZeroLengthRelatedAndPhysicalLineSemantics() started.
+◇ Test definitionsDoNotCreatePhantomHeadingsOrLooseLists(_:) started.
+◇ Test syntaxDetailsKeepExactContainerAndCRLFOffsets() started.
+◇ Test metadataValidationRejectsRangesOutsideDefinition() started.
+◇ Test labelLengthAndWhitespaceRulesAreEnforced() started.
+◇ Test multilineDefinitionsAndOptionalTitleFallback() started.
+◇ Test replacementDecodingDoesNotShiftReferenceDetails() started.
+◇ Test trailingASCIIWhitespaceAndAllLineEndingsAreRetained() started.
+◇ Test BOMUnicodeCRLFInvalidUTF8AndNULPreserveOriginalBytes() started.
+◇ Test yamlAndTomlKeepRawTextAndResumeNormalMarkdown() started.
+◇ Test typedViewRejectsWrongIndicesAndMalformedPayloads() started.
+◇ Test onlyOneFrontMatterBlockIsRecognised() started.
+◇ Test metadataIsOpaqueToInlinesReferencesOutlineAndNativeAnalysis() started.
+◇ Test renderingPolicyStaysWithTheCallerAndFallbackRemainsEscaped() started.
+◇ Test outlineAndCaretAffinityUseOriginalNodes() started.
+◇ Test largeDanglingOpenerRetainsTheEntireDocument() started.
+◇ Test onlyTheOriginalFirstPhysicalLineCanStartFrontMatter() started.
+◇ Test arbitraryBytesAgreeWithStandardLibraryReplacementDecoding() started.
+◇ Test selectionIsExplicitAndStrictProfilesDoNotChange() started.
+◇ Test emptyMetadataKeepsAnInsertionRangeWithoutChildren() started.
+◇ Test originalUnicodeAndCRLFRoundTrips() started.
+◇ Test maximalInvalidSubpartsAndCheckpoints() started.
+◇ Test fencesAreExactlyThreeMarkersAtColumnZero() started.
+◇ Test gfmBodyStillHasTablesTasksAndInlineSyntax() started.
+◇ Test lineQueriesAndASCIIRunsAcrossCheckpoints() started.
+◇ Test manyCallsAndNestedDefinitionsRespectResourceLimits() started.
+◇ Test renderingPreservesURLSafetyHooksAnchorsAndEscapesGeneratedAttributes() started.
+◇ Test maximumLengthUnicodeLabelsRemainBoundedAndAddressable() started.
+◇ Test danglingOrMismatchedFencesFallBackWithoutSwallowingTheDocument() started.
+◇ Test treeIndexMatchesLinksForAnyNodeOrder() started.
+◇ Test formatsAreIndependentlyDisabledUsingExistingRuleControls() started.
+◇ Test projectedChildParsersCannotRestartDocumentStartRecognition() started.
+◇ Test BOMLineEndingsInvalidUTF8AndNULKeepTheOriginalSnapshot() started.
+◇ Test annotationModePreservesMetadataAndBody() started.
+◇ Test frontMatterAndFootnotesComposeWithoutInterpretingMetadata() started.
+◇ Test forwardAndBackwardReferencesRenderAtTheEndWithoutMovingSourceNodes() started.
+◇ Test annotationsOffPreserveSemanticsAndNumbering() started.
+◇ Test quotedAndListDefinitionsKeepExactCRLFMarkerRangesAndOwners() started.
+◇ Test firstCallOrderRepeatedCallsAndFirstDefinitionWins() started.
+◇ Test emptyBodiesAndTabsAndIndentationUseCoreProjection() started.
+◇ Test multilineDefinitionsParseParagraphsListsQuotesAndCode() started.
+◇ Test optInAndRuleDisablingAreIndependent() started.
+◇ Test noteHeadingsParticipateInOutlineWhileNativeAnalysisKeepsCustomContentOpaque() started.
+◇ Test escapedBracketsCanBePartOfAnOpaqueLabel() started.
+◇ Test unicodeFullCaseFoldingDoesNotCanonicallyNormalizeOrDecodeLabels() started.
+◇ Test missingAndMalformedLabelsRetainOrdinaryMarkdown() started.
+◇ Test snapshotIndexAndContextPreserveTightListSemantics() started.
+◇ Test tokensAndFallbackHaveExplicitSnapshotLifetimes() started.
+◇ Test gfmTablesTasksAndAutolinksWorkInsideAndOutsideNotes() started.
+◇ Test foreignOutputsAndDuplicateRuleIdentitiesAreRejected() started.
+◇ Test explicitPrecedenceAppliesWithinTheOpeningPhase() started.
+◇ Test disabledRulesAlsoStopInterruptingParagraphsAndReferences() started.
+◇ Test optionDefaultsValidationNamespaceAndDisabledCustomRules() started.
+◇ Test firstGroupDoesNotEvaluateLaterHooksAndConsumptionCanStop() started.
+◇ Test protectedCodeEscapesHTMLLinksAndImagesDoNotBecomeCalls() started.
+◇ Test cancellationAfterAnOpeningTagDoesNotDeliverAPartialGroupOrRunLaterHooks() started.
+◇ Test unusedDefinitionsAreHiddenAndDefaultRenderingRemainsCallerPolicy() started.
+◇ Test completeBlocksRetainForwardLinksListsTablesAndSourceAnchors() started.
+◇ Test footnoteAppendixHooksStayDeferredWhenBodyConsumptionStops() started.
+◇ Test bodyAndCitedNoteGraphOrderIsFiniteEvenWithCycles() started.
+◇ Test explicitContinuationStopsBeforeAnUnindentedBodyLine() started.
+◇ Test cancellationBeforeTheFirstEventDoesNotDeliverOutputAndLeavesThePlanReusable() started.
+◇ Test nonRenderingDefinitionsDoNotDelayTheFirstUsefulGroup() started.
+◇ Test emptyDocumentsAndInvalidRequestsHaveDefinedResults() started.
+◇ Test unknownHooksAndDocumentWrappersUseExplicitWholeDocumentFallbacks() started.
+◇ Test allM5CompositionsReuseContextAcrossGroupsAndPreserveCustomHookFallbacks() started.
+◇ Test sourceBudgetKeepsOversizedBlocksIntactAndDoesNotSplitUTF8() started.
+◇ Test rawHTMLCrossBlockWrappersAndUnsafeURLsKeepTheExistingPolicy() started.
+◇ Test parsedChildrenRetainSnapshotOffsetsAndEnclosingBoundaries(_:) started.
+◇ Test recursiveExtensionsAreBoundedAndRetainOverflowSource() started.
+◇ Test invalidChildOrderTokensAndDiagnosticsFallBackAtomically() started.
+◇ Test footnotesUseGlobalNumberingAndALazySingleAppendix() started.
+◇ Test cancellingTheConsumingTaskPreventsRenderingTheNextGroup() started.
+◇ Test categoriesMapToPortableDiagnosticCategories() started.
+◇ Test independentPlanCanBeConsumedConcurrently() started.
+◇ Test equivalenceNeedsVerifiedFindings() started.
+◇ Test optionKindsAcceptOnlyMatchingValues() started.
+◇ Test legalLiteralFallbacksDoNotProduceDocumentErrors() started.
+◇ Test foreignSelectorsResolveOnlyQualifiedOrInsideTheirProfile() started.
+◇ Test builtInRulesArePlannedInTheReferenceLedger() started.
+◇ Test labelMatchingDoesNotApplyCanonicalNormalizationOrUnicodeSpaceCollapse() started.
+◇ Test autolinksDeactivateOuterLinksAndDeclarationsFollow0312() started.
+◇ Test manySmallInlineLeavesRetainTreeAndTokens() started.
+◇ Test plainParagraphRepairKeepsOriginalByteCoordinates() started.
+◇ Test NULReplacementAppliesToReferenceLabelsAndURLSyntax() started.
+◇ Test catalogueRejectsInvalidDescriptors() started.
+◇ Test anUnselectedImplementationDoesNotEnableSyntax() started.
+◇ Test ruleIDsAcceptOnlyCanonicalAndLegacyForms() started.
+◇ Test controllerReuseKeepsCodeAndDelimiterStateLocalToEachLeaf() started.
+◇ Test deepEmphasisTokensKeepExactOwnerOrderAcrossLeaves() started.
+◇ Test builtInCatalogueDescribesTheLegacyRulesUnchanged() started.
+◇ Test longRunsAndManyFailedOpenersRemainBounded() started.
+◇ Test safeRenderingChecksDecodedURLsAndDoesNotTrustRawHTMLPermission() started.
+◇ Test escapesEntitiesAndCodeAreDecodedOnlyInTheirOwnContexts() started.
+◇ Test UnicodeWhitespaceMatchesTheSpecificationClass() started.
+◇ Test referencesUseUnicodeFoldingSourceSpellingAndFirstDefinition() started.
+◇ Test fenceTokensRetainOriginalSpellingAndEmptyInfo() started.
+◇ Test originalBytesAndCallerPoliciesArePreserved() started.
+◇ Test objectsPreserveOrderAndRejectDuplicateKeys() started.
+◇ Test frontMatterRetainsTheExistingSafeFallback() started.
+◇ Test linksKeepProtectedDestinationsAndPreciseEmptyComponents() started.
+◇ Test invalidConfigurationThrows() started.
+◇ Test longBracketLeavesRetainLiteralNodesAndLeafBoundaries() started.
+◇ Test sourceRangesPreserveEmojiPrefixesCRLFAndOriginalDelimiters() started.
+◇ Test defaultsPreserveHTMLTrustBoundaries() started.
+◇ Test selectedExtensionsShareParseAndPresentation() started.
+◇ Test gfmSelectionKeepsTaskListsAndTables() started.
+◇ Test wrappersComposeAcrossBuiltInContainers() started.
+◇ Test fallbackMetadataIsValidatedAndBuilderSnapshotsRemainIndependent() started.
+◇ Test customFallbackEscapesInvalidSourceAndHooksCanReplaceIt() started.
+◇ Test onlyOneBOMAtByteZeroIsIgnored() started.
+◇ Test customLeafFallbackUsesProjectedLinesNotSemanticSegments(_:) started.
+◇ Test handBuiltCustomLeavesCanUseRawSourceWithoutFallbackMetadata() started.
+◇ Test wrappingListsPreservesTightnessAndContainerBoundaries(_:) started.
+◇ Test leadingBOMPreservesBytesAndShiftsOnlySourceOffsets(_:) started.
+◇ Test case passing 1 argument fixture → ("```swift\n<&>\n```\n", "<pre><code class=\"language-swift\">&lt;&amp;&gt;\n</code></pre>\n") to codeBlocksPreserveLiteralTextAndNormaliseLineEndings(_:) started.
+◇ Test case passing 1 argument fixture → ("### title ###  \n", "<h3>title</h3>\n") to blockPrecedenceAndHeadingDelimiters(_:) started.
+◇ Test case passing 1 argument fixture → ("<script>\n\ncode\n</STYLE>\nafter\n", SetzerSyntax.HTMLBlockKind.rawText) to recognisesAllSevenHTMLBlockClasses(_:) started.
+◇ Test case passing 1 argument fixture → ("~~~\nlast", "<pre><code>last\n</code></pre>\n") to codeBlocksPreserveLiteralTextAndNormaliseLineEndings(_:) started.
+◇ Test case passing 1 argument fixture → ("### ###\n", "<h3></h3>\n") to blockPrecedenceAndHeadingDelimiters(_:) started.
+◇ Test case passing 1 argument fixture → ("<!-- note\n\nend -->\nafter\n", SetzerSyntax.HTMLBlockKind.comment) to recognisesAllSevenHTMLBlockClasses(_:) started.
+◇ Test case passing 1 argument fixture → ("```\n```\n", "<pre><code></code></pre>\n") to codeBlocksPreserveLiteralTextAndNormaliseLineEndings(_:) started.
+◇ Test case passing 1 argument fixture → ("# title#\n", "<h1>title#</h1>\n") to blockPrecedenceAndHeadingDelimiters(_:) started.
+◇ Test case passing 1 argument fixture → ("````\n```\n`````\n", "<pre><code>```\n</code></pre>\n") to codeBlocksPreserveLiteralTextAndNormaliseLineEndings(_:) started.
+◇ Test case passing 1 argument fixture → ("# title \\#\n", "<h1>title #</h1>\n") to blockPrecedenceAndHeadingDelimiters(_:) started.
+◇ Test case passing 1 argument fixture → ("<?pi\nend ?>\nafter\n", SetzerSyntax.HTMLBlockKind.processingInstruction) to recognisesAllSevenHTMLBlockClasses(_:) started.
+◇ Test case passing 1 argument fixture → ("  ```\n\tx\n  ```\n", "<pre><code>  x\n</code></pre>\n") to codeBlocksPreserveLiteralTextAndNormaliseLineEndings(_:) started.
+◇ Test case passing 1 argument fixture → ("####### title\n", "<p>####### title</p>\n") to blockPrecedenceAndHeadingDelimiters(_:) started.
+◇ Test case passing 1 argument fixture → ("<!DOCTYPE\nhtml>\nafter\n", SetzerSyntax.HTMLBlockKind.declaration) to recognisesAllSevenHTMLBlockClasses(_:) started.
+◇ Test case passing 1 argument fixture → ("    first\n\n    second\n\nend\n", "<pre><code>first\n\nsecond\n</code></pre>\n<p>end</p>\n") to codeBlocksPreserveLiteralTextAndNormaliseLineEndings(_:) started.
+◇ Test case passing 1 argument fixture → ("#title\n", "<p>#title</p>\n") to blockPrecedenceAndHeadingDelimiters(_:) started.
+◇ Test case passing 1 argument fixture → ("<![CDATA[\n\ntext\n]]>\nafter\n", SetzerSyntax.HTMLBlockKind.cdata) to recognisesAllSevenHTMLBlockClasses(_:) started.
+◇ Test case passing 1 argument fixture → ("\tcode\r\n", "<pre><code>code\n</code></pre>\n") to codeBlocksPreserveLiteralTextAndNormaliseLineEndings(_:) started.
+◇ Test case passing 1 argument fixture → ("one\ntwo\n===\n", "<h1>one\ntwo</h1>\n") to blockPrecedenceAndHeadingDelimiters(_:) started.
+◇ Test case passing 1 argument fixture → ("<DIV class=oops\ntext\n\nafter\n", SetzerSyntax.HTMLBlockKind.blockTag) to recognisesAllSevenHTMLBlockClasses(_:) started.
+◇ Test case passing 1 argument fixture → ("one\n---\n", "<h2>one</h2>\n") to blockPrecedenceAndHeadingDelimiters(_:) started.
+◇ Test allFiveAlertTypesRetainBodyMarkdownAndGenerateTitles() started.
+◇ Test case passing 1 argument fixture → ("<custom a=\'>\' bool other=x>\ntext\n\nafter\n", SetzerSyntax.HTMLBlockKind.completeTag) to recognisesAllSevenHTMLBlockClasses(_:) started.
+◇ Test outlineIncludesBodyHeadingsWhileNativeAnalysisKeepsCustomBodiesOpaque() started.
+◇ Test case passing 1 argument fixture → ("one\n\n---\n", "<p>one</p>\n<hr />\n") to blockPrecedenceAndHeadingDelimiters(_:) started.
+◇ Test nestedCalloutsKeepNormalListQuoteSemantics() started.
+◇ Test case passing 1 argument fixture → ("---\n", "<hr />\n") to blockPrecedenceAndHeadingDelimiters(_:) started.
+◇ Test metadataCodeAndOrdinaryQuotesDoNotInventAdmonitions() started.
+◇ Test typedViewsRejectWrongIndicesKindsAndPayloads() started.
+◇ Test case passing 1 argument fixture → ("a\n* * *\nb\n", "<p>a</p>\n<hr />\n<p>b</p>\n") to blockPrecedenceAndHeadingDelimiters(_:) started.
+◇ Test case passing 1 argument fixture → ("a\n    b\n", "<p>a\nb</p>\n") to blockPrecedenceAndHeadingDelimiters(_:) started.
+◇ Test headerIndentationAndPartialTabPrefixesStayInsideQuotes() started.
+◇ Test BOMAllLineEndingsMalformedBytesAndNULRetainOriginalSource() started.
+◇ Test emptyAlertsAndBlankSeparatedBodiesHaveNoPhantomParagraph() started.
+◇ Test exactHeaderAndQuoteTokensSurviveCRLFUnicodeAndTreeReindexing() started.
+◇ Test ruleDisablingAndUnselectedImplementationsPreserveCoreBehavior() started.
+◇ Test manyCalloutsAndNestedContainersRemainFinite() started.
+◇ Test allM5FeaturesComposeIncludingMathAndFootnoteCallsInTheTitle() started.
+◇ Test alertBodyKeepsMultipleBlocksAndNestedContainers() started.
+◇ Test overlappingSelectionUsesRulePrecedenceAndDefaultProfileOrder() started.
+◇ Test titleHTMLAndURLsStayUnderTheBaseRenderersSafetyPolicy() started.
+◇ Test annotationModesHaveIdenticalTreesViewsAndHTML() started.
+◇ Test malformedCalloutMarkersRemainOrdinaryQuotes() started.
+◇ Test alertHeadersRequireExactUppercaseTypeOnTheFirstPhysicalQuoteLine() started.
+◇ Test customTitlesAreParsedAsInlineMarkdownWithoutJoiningTheBody() started.
+◇ Test generatedCalloutTitlesAliasesAndUnknownTypesArePortable() started.
+◇ Test sourceAnchorsLocalizedTitlesAndExistingHooksArePreserved() started.
+◇ Test bodySeparatorsAndTablesCannotConsumeTheHeaderAsSetextOrHeaderCells() started.
+◇ Test foldingUsesDetailsAndTitleOnlyCalloutsStayValid() started.
+◇ Test case passing 1 argument fixture → ("> first\nsecond\n>\n> third\n\noutside\n", "<blockquote>\n<p>first\nsecond</p>\n<p>third</p>\n</blockquote>\n<p>outside</p>\n") to containerContinuationAndListRendering(_:) started.
+◇ Test case passing 1 argument seedIndex → 0 to mutatedDocumentsRetainTreePositionsFindingsAndGroupedOutput(seedIndex:) started.
+◇ Test case passing 1 argument seedIndex → 1 to mutatedDocumentsRetainTreePositionsFindingsAndGroupedOutput(seedIndex:) started.
+◇ Test case passing 1 argument fixture → ("> # head\noutside\n", "<blockquote>\n<h1>head</h1>\n</blockquote>\n<p>outside</p>\n") to containerContinuationAndListRendering(_:) started.
+◇ Test case passing 1 argument seedIndex → 2 to mutatedDocumentsRetainTreePositionsFindingsAndGroupedOutput(seedIndex:) started.
+◇ Test case passing 1 argument fixture → ("> a\n2. b\n", "<blockquote>\n<p>a</p>\n</blockquote>\n<ol start=\"2\">\n<li>b</li>\n</ol>\n") to containerContinuationAndListRendering(_:) started.
+◇ Test case passing 1 argument seedIndex → 3 to mutatedDocumentsRetainTreePositionsFindingsAndGroupedOutput(seedIndex:) started.
+◇ Test case passing 1 argument seedIndex → 4 to mutatedDocumentsRetainTreePositionsFindingsAndGroupedOutput(seedIndex:) started.
+◇ Test case passing 1 argument fixture → ("> a\n> 2. b\n", "<blockquote>\n<p>a\n2. b</p>\n</blockquote>\n") to containerContinuationAndListRendering(_:) started.
+◇ Test case passing 1 argument seedIndex → 5 to mutatedDocumentsRetainTreePositionsFindingsAndGroupedOutput(seedIndex:) started.
+◇ Test case passing 1 argument fixture → ("> a\n-\n", "<blockquote>\n<p>a</p>\n</blockquote>\n<ul>\n<li></li>\n</ul>\n") to containerContinuationAndListRendering(_:) started.
+◇ Test case passing 1 argument seedIndex → 6 to mutatedDocumentsRetainTreePositionsFindingsAndGroupedOutput(seedIndex:) started.
+◇ Test case passing 1 argument seedIndex → 7 to mutatedDocumentsRetainTreePositionsFindingsAndGroupedOutput(seedIndex:) started.
+◇ Test case passing 1 argument fixture → ("> ```\n> code\noutside\n", "<blockquote>\n<pre><code>code\n</code></pre>\n</blockquote>\n<p>outside</p>\n") to containerContinuationAndListRendering(_:) started.
+◇ Test case passing 1 argument fixture → ("- a\n- b\n", "<ul>\n<li>a</li>\n<li>b</li>\n</ul>\n") to containerContinuationAndListRendering(_:) started.
+◇ Test case passing 1 argument fixture → ("- a\n\n- b\n", "<ul>\n<li>\n<p>a</p>\n</li>\n<li>\n<p>b</p>\n</li>\n</ul>\n") to containerContinuationAndListRendering(_:) started.
+◇ Test case passing 1 argument fixture → ("3) three\n4) four\n", "<ol start=\"3\">\n<li>three</li>\n<li>four</li>\n</ol>\n") to containerContinuationAndListRendering(_:) started.
+◇ Test case passing 1 argument fixture → ("- a\n+ b\n", "<ul>\n<li>a</li>\n</ul>\n<ul>\n<li>b</li>\n</ul>\n") to containerContinuationAndListRendering(_:) started.
+◇ Test case passing 1 argument fixture → ("1. a\n2) b\n", "<ol>\n<li>a</li>\n</ol>\n<ol start=\"2\">\n<li>b</li>\n</ol>\n") to containerContinuationAndListRendering(_:) started.
+◇ Test case passing 1 argument fixture → ("- a\n  - b\n  - c\n- d\n", "<ul>\n<li>a\n<ul>\n<li>b</li>\n<li>c</li>\n</ul>\n</li>\n<li>d</li>\n</ul>\n") to containerContinuationAndListRendering(_:) started.
+◇ Test case passing 1 argument fixture → ("- > a\n  >\n  > b\n- c\n", "<ul>\n<li>\n<blockquote>\n<p>a</p>\n<p>b</p>\n</blockquote>\n</li>\n<li>c</li>\n</ul>\n") to containerContinuationAndListRendering(_:) started.
+◇ Test case passing 1 argument fixture → ("- a\n\n  b\n", "<ul>\n<li>\n<p>a</p>\n<p>b</p>\n</li>\n</ul>\n") to containerContinuationAndListRendering(_:) started.
+◇ Test case passing 1 argument fixture → ("-\n-\n", "<ul>\n<li></li>\n<li></li>\n</ul>\n") to containerContinuationAndListRendering(_:) started.
+◇ Test case passing 1 argument fixture → ("- a\n-\n- b\n", "<ul>\n<li>a</li>\n<li></li>\n<li>b</li>\n</ul>\n") to containerContinuationAndListRendering(_:) started.
+◇ Test case passing 1 argument fixture → ("2. a\n3.\n4. b\n", "<ol start=\"2\">\n<li>a</li>\n<li></li>\n<li>b</li>\n</ol>\n") to containerContinuationAndListRendering(_:) started.
+◇ Test case passing 1 argument fixture → ("para\n2. continuation\n", "<p>para\n2. continuation</p>\n") to containerContinuationAndListRendering(_:) started.
+◇ Test case passing 1 argument fixture → ("para\n1. item\n", "<p>para</p>\n<ol>\n<li>item</li>\n</ol>\n") to containerContinuationAndListRendering(_:) started.
+◇ Test case passing 1 argument fixture → ("1.     code\n", "<ol>\n<li>\n<pre><code>code\n</code></pre>\n</li>\n</ol>\n") to containerContinuationAndListRendering(_:) started.
+◇ Test case passing 1 argument fixture → ("  -\talpha\n\tbeta\n", "<ul>\n<li>alpha\nbeta</li>\n</ul>\n") to containerContinuationAndListRendering(_:) started.
+◇ Test case passing 1 argument fixture → ("-\t\tX\r\n", "<ul>\n<li>\n<pre><code>  X\n</code></pre>\n</li>\n</ul>\n") to containerContinuationAndListRendering(_:) started.
+◇ Test case passing 1 argument count → 0 to invalidConsumptionFallsBackWithoutLosingSource(_:) started.
+◇ Test case passing 1 argument count → -1 to invalidConsumptionFallsBackWithoutLosingSource(_:) started.
+◇ Test case passing 1 argument count → 9223372036854775807 to invalidConsumptionFallsBackWithoutLosingSource(_:) started.
+◇ Test case passing 1 argument selectors → "," to malformedSelectorListsCannotTurnIntoDisableAll(_:) started.
+◇ Test case passing 1 argument selectors → "whitespace," to malformedSelectorListsCannotTurnIntoDisableAll(_:) started.
+◇ Test case passing 1 argument selectors → ",whitespace" to malformedSelectorListsCannotTurnIntoDisableAll(_:) started.
+◇ Test case passing 1 argument selectors → "whitespace, ,headings" to malformedSelectorListsCannotTurnIntoDisableAll(_:) started.
+◇ Test case passing 1 argument prefix → "`<!-- gmsetzer-disable -->`" to literalsAndProtectedHTMLCannotSuppress(_:) started.
+◇ Test case passing 1 argument prefix → "\<!-- gmsetzer-disable -->" to literalsAndProtectedHTMLCannotSuppress(_:) started.
+◇ Test case passing 1 argument prefix → "&lt;!-- gmsetzer-disable -->" to literalsAndProtectedHTMLCannotSuppress(_:) started.
+◇ Test case passing 1 argument prefix → "```
+<!-- gmsetzer-disable -->
+```" to literalsAndProtectedHTMLCannotSuppress(_:) started.
+◇ Test case passing 1 argument prefix → "    <!-- gmsetzer-disable -->" to literalsAndProtectedHTMLCannotSuppress(_:) started.
+◇ Test case passing 1 argument prefix → "<script>
+<!-- gmsetzer-disable -->
+</script>" to literalsAndProtectedHTMLCannotSuppress(_:) started.
+◇ Test case passing 1 argument prefix → "<![CDATA[<!-- gmsetzer-disable -->]]>" to literalsAndProtectedHTMLCannotSuppress(_:) started.
+◇ Test case passing 1 argument prefix → "<div title='<!-- gmsetzer-disable -->'></div>" to literalsAndProtectedHTMLCannotSuppress(_:) started.
+◇ Test case passing 1 argument fixture → ("[x]: /url\n---\n", "<p>---</p>\n") to definitionsDoNotCreatePhantomHeadingsOrLooseLists(_:) started.
+◇ Test case passing 1 argument fixture → ("[x]: /url\n-\n", "<p>-</p>\n") to definitionsDoNotCreatePhantomHeadingsOrLooseLists(_:) started.
+◇ Test case passing 1 argument fixture → ("[x]: /url\n===\n", "<p>===</p>\n") to definitionsDoNotCreatePhantomHeadingsOrLooseLists(_:) started.
+◇ Test case passing 1 argument fixture → ("[x]: /url\nbody\n===\n", "<h1>body</h1>\n") to definitionsDoNotCreatePhantomHeadingsOrLooseLists(_:) started.
+◇ Test case passing 1 argument fixture → ("- [x]: /url\n\n  body\n", "<ul>\n<li>body</li>\n</ul>\n") to definitionsDoNotCreatePhantomHeadingsOrLooseLists(_:) started.
+◇ Test case passing 1 argument fixture → ("- a\n\n  [x]: /url\n", "<ul>\n<li>a</li>\n</ul>\n") to definitionsDoNotCreatePhantomHeadingsOrLooseLists(_:) started.
+◇ Test case passing 1 argument fixture → ("[x]: /u\n[y]: /v\n\nbody\n", "<p>body</p>\n") to definitionsDoNotCreatePhantomHeadingsOrLooseLists(_:) started.
+◇ Test case passing 1 argument fixture → ("[x]: (balanced(url))\n", "") to definitionsDoNotCreatePhantomHeadingsOrLooseLists(_:) started.
+◇ Test case passing 1 argument fixture → ("[x]: (unbalanced\n", "<p>[x]: (unbalanced</p>\n") to definitionsDoNotCreatePhantomHeadingsOrLooseLists(_:) started.
+◇ Test case passing 1 argument text → "[^x]: body
+    second
+" to parsedChildrenRetainSnapshotOffsetsAndEnclosingBoundaries(_:) started.
+◇ Test case passing 1 argument text → "> [^x]: body
+>     second
+" to parsedChildrenRetainSnapshotOffsetsAndEnclosingBoundaries(_:) started.
+◇ Test case passing 1 argument text → "- [^x]: body
+      second
+" to parsedChildrenRetainSnapshotOffsetsAndEnclosingBoundaries(_:) started.
+◇ Test case passing 1 argument fixture → ("::: &\r\nbody\r\n", "::: &amp;\nbody\n") to customLeafFallbackUsesProjectedLinesNotSemanticSegments(_:) started.
+◇ Test case passing 1 argument fixture → ("> :::\r\n> body\r\n", "<blockquote>\n:::\nbody\n</blockquote>\n") to customLeafFallbackUsesProjectedLinesNotSemanticSegments(_:) started.
+◇ Test case passing 1 argument fixture → ("﻿> :::\r\n> body\r\n", "<blockquote>\n:::\nbody\n</blockquote>\n") to customLeafFallbackUsesProjectedLinesNotSemanticSegments(_:) started.
+◇ Test case passing 1 argument fixture → ("> :::\n> body", "<blockquote>\n:::\nbody</blockquote>\n") to customLeafFallbackUsesProjectedLinesNotSemanticSegments(_:) started.
+◇ Test case passing 1 argument fixture → ("- :::\n  body\n", "<ul>\n<li>\n:::\nbody\n</li>\n</ul>\n") to customLeafFallbackUsesProjectedLinesNotSemanticSegments(_:) started.
+◇ Test case passing 1 argument text → "- one
+- two
+" to wrappingListsPreservesTightnessAndContainerBoundaries(_:) started.
+◇ Test case passing 1 argument fixture → ("> - :::\r\n>   body\r\n", "<blockquote>\n<ul>\n<li>\n:::\nbody\n</li>\n</ul>\n</blockquote>\n") to customLeafFallbackUsesProjectedLinesNotSemanticSegments(_:) started.
+◇ Test case passing 1 argument text → "- one
+
+- two
+" to wrappingListsPreservesTightnessAndContainerBoundaries(_:) started.
+◇ Test case passing 1 argument text → "- one
+  - nested
+- two
+" to wrappingListsPreservesTightnessAndContainerBoundaries(_:) started.
+◇ Test case passing 1 argument fixture → ("- :::\n\tbody\n", "<ul>\n<li>\n:::\n  body\n</li>\n</ul>\n") to customLeafFallbackUsesProjectedLinesNotSemanticSegments(_:) started.
+◇ Test case passing 1 argument text → "- one
+
+  second
+" to wrappingListsPreservesTightnessAndContainerBoundaries(_:) started.
+◇ Test case passing 1 argument fixture → (">\t:::\r\n>\tbody\r\n", "<blockquote>\n  :::\n  body\n</blockquote>\n") to customLeafFallbackUsesProjectedLinesNotSemanticSegments(_:) started.
+◇ Test case passing 1 argument text → "> - one
+> - two
+" to wrappingListsPreservesTightnessAndContainerBoundaries(_:) started.
+◇ Test case passing 1 argument text → "- > quote
+- two
+" to wrappingListsPreservesTightnessAndContainerBoundaries(_:) started.
+◇ Test case passing 1 argument text → "- [a]: /u
+
+- two
+" to wrappingListsPreservesTightnessAndContainerBoundaries(_:) started.
+◇ Test case passing 1 argument text → "3. one
+4. two
+" to wrappingListsPreservesTightnessAndContainerBoundaries(_:) started.
+◇ Test case passing 1 argument text → "3. one
+
+4. two
+" to wrappingListsPreservesTightnessAndContainerBoundaries(_:) started.
+✔ Test invalidUTF8AndNULKeepOriginalSourceOffsets() passed after 0.500 seconds.
+✔ Test headingsAndParagraphsHaveExactOriginalByteRanges() passed after 0.500 seconds.
+◇ Test case passing 1 argument text → "# Grüße 😀
+" to leadingBOMPreservesBytesAndShiftsOnlySourceOffsets(_:) started.
+◇ Test case passing 1 argument text → "> quote
+" to leadingBOMPreservesBytesAndShiftsOnlySourceOffsets(_:) started.
+◇ Test case passing 1 argument text → "- one
+  two
+" to leadingBOMPreservesBytesAndShiftsOnlySourceOffsets(_:) started.
+✔ Test sourceHTMLIsEscapedAndBlockAnchorsAreExplicit() passed after 0.500 seconds.
+◇ Test case passing 1 argument text → "	code
+" to leadingBOMPreservesBytesAndShiftsOnlySourceOffsets(_:) started.
+◇ Test case passing 1 argument text → "```x
+z
+```
+" to leadingBOMPreservesBytesAndShiftsOnlySourceOffsets(_:) started.
+◇ Test case passing 1 argument text → "<div>
+body
+" to leadingBOMPreservesBytesAndShiftsOnlySourceOffsets(_:) started.
+◇ Test case passing 1 argument text → "[a]: /u 'title'
+
+body
+" to leadingBOMPreservesBytesAndShiftsOnlySourceOffsets(_:) started.
+◇ Test case passing 1 argument text → "
+# afternext
+" to leadingBOMPreservesBytesAndShiftsOnlySourceOffsets(_:) started.
+✔ Test codeBlocksPreserveLiteralTextAndNormaliseLineEndings(_:) with 7 test cases passed after 0.500 seconds.
+✔ Test blockPrecedenceAndHeadingDelimiters(_:) with 12 test cases passed after 0.500 seconds.
+✔ Test basicReferenceDefinitionsAreCollectedAndDoNotRender() passed after 0.500 seconds.
+✔ Test recognisesAllSevenHTMLBlockClasses(_:) with 7 test cases passed after 0.500 seconds.
+✔ Test codeBlockSegmentsExcludeFencesAndRemovedIndentation() passed after 0.500 seconds.
+✔ Test rawHTMLAndCommentPermissionAreSeparate() passed after 0.500 seconds.
+✔ Test typeSevenCannotInterruptParagraphsAndSpecialTagNamesAreExact() passed after 0.501 seconds.
+✔ Test HTMLStopsAtContainerBoundaryAndRetainsOriginalRanges() passed after 0.501 seconds.
+✔ Test commentsAreSuppressedOnlyInHTMLContext() passed after 0.501 seconds.
+✔ Test callbackProjectionsRetainOriginalCRLFAndContainerOffsets() passed after 0.505 seconds.
+✔ Test invalidInlineMatchesAreRejectedBeforeAnyMutation() passed after 0.506 seconds.
+✔ Test firstReferenceUsesSourceOrderAfterAValidStorageReordering() passed after 0.506 seconds.
+✔ Test nestedTokensKeepOrderAndEmptyCRLFPositionsAcrossLeaves() passed after 0.506 seconds.
+✔ Test customDelimitersShareTheCoreControllerAndRespectProtectedSyntax() passed after 0.506 seconds.
+✔ Test foreignRuleHandlesAreNotEligibleAndPrecedenceIsExplicit() passed after 0.506 seconds.
+✔ Test emptyProjectedPositionsAfterCRLFStayAfterTheWholeEnding() passed after 0.506 seconds.
+✔ Test preInlineTokensSurviveTextReplacement() passed after 0.506 seconds.
+✔ Test retainedHandlesFromPreviousParsesCannotCloseNewDelimiters() passed after 0.507 seconds.
+✔ Test strikethroughPairsEqualRuns() passed after 0.507 seconds.
+✔ Test tableSyntaxTokensAndPreamble() passed after 0.507 seconds.
+✔ Test autolinksKeepSourceSpelling() passed after 0.507 seconds.
+✔ Test completeChildMatchesAreBoundedAndPostInlineTransformsSeeResolvedNodes() passed after 0.507 seconds.
+✔ Test taskListItemsFollowTheMarkerLine() passed after 0.507 seconds.
+✔ Test profileSelectsBuiltinsWithoutImplementations() passed after 0.507 seconds.
+✔ Test lazyHeaderLinesKeepTheirIndentation() passed after 0.507 seconds.
+✔ Test tableCellsMapToOriginalBytes() passed after 0.507 seconds.
+✔ Test everyFeatureSwitchesIndependently() passed after 0.507 seconds.
+✔ Test invalidConfigurationIsNotADocumentFinding() passed after 0.507 seconds.
+✔ Test emptyListMarkerWhitespaceNeverBecomesADestructiveFix() passed after 0.507 seconds.
+✔ Test explicitRulesDeterministicConfigurationAndRelatedHeadings() passed after 0.507 seconds.
+✔ Test scopesExcludeCodeHTMLAndUnknownExtensionsAndKeepHardBreaks() passed after 0.507 seconds.
+✔ Test tableStructureIsValidated() passed after 0.507 seconds.
+✔ Test builderRejectsUnknownParents() passed after 0.507 seconds.
+✔ Test rejectsInvalidContentModelsAndPayloads() passed after 0.507 seconds.
+✔ Test rejectsInvalidTopologyWithoutTraversingForever() passed after 0.507 seconds.
+✔ Test builderPreservesSourceSegmentsAndSiblingOrder() passed after 0.507 seconds.
+✔ Test documentedTreesAreExecutableContracts() passed after 0.507 seconds.
+✔ Test deeplyNestedCustomTreesValidateAndRenderIteratively() passed after 0.507 seconds.
+✔ Test configurationIdentityIsCanonical() passed after 0.507 seconds.
+✔ Test rejectsRangesOutsideParentsAndOverlappingSiblings() passed after 0.507 seconds.
+✔ Test findingLimitAndCancellationAreNeverACleanPass() passed after 0.507 seconds.
+✔ Test BOMInvalidUTF8NULAndUnicodeKeepOriginalBytesInEveryFormat() passed after 0.507 seconds.
+✔ Test annotationsOffPreserveAllFormatsAndExactOwnerRanges() passed after 0.507 seconds.
+✔ Test offModeProducesNoFindingsAndDoesNoWork() passed after 0.507 seconds.
+✔ Test sharedWalkListsNodesInPreorderAndKeepsCustomContentOpaque() passed after 0.507 seconds.
+✔ Test legacyRulesKeepTheirNativeFindings() passed after 0.507 seconds.
+✔ Test documentKeysAreNormalisedRelativePaths() passed after 0.507 seconds.
+✔ Test unmatchedAndWrongWidthDisplayFencesFallBackNormally() passed after 0.507 seconds.
+✔ Test modesAreIndependentlyDisabledAndStrictProfilesRemainUnselected() passed after 0.507 seconds.
+✔ Test referenceLabelsKeepASCIIAndUnicodeFoldingRules() passed after 0.507 seconds.
+✔ Test retainedInlineContextsKeepBytesAndProjectionAcrossLeafReuse() passed after 0.507 seconds.
+✔ Test findingsFollowLocationThenRuleThenDiscriminator() passed after 0.507 seconds.
+✔ Test displayCannotConsumeAcrossEnclosingContainerBoundaries() passed after 0.507 seconds.
+✔ Test decodingSlicesRespectOffsetsAndDecodeOnlyOnce() passed after 0.507 seconds.
+✔ Test analysisAndOutlineKeepTheirOpaqueCustomContentPolicy() passed after 0.507 seconds.
+✔ Test codeHTMLDestinationsTitlesAndReferenceDefinitionsRemainProtected() passed after 0.507 seconds.
+✔ Test multilineDisplayKeepsOpaqueTeXAndExactProjectedCRLFSegments() passed after 0.507 seconds.
+✔ Test whitespaceAndCurrencyDoNotAccidentallyBecomeInlineMath() passed after 0.507 seconds.
+✔ Test fencedMathUsesDecodedLanguageAndLeavesOtherCodeLanguagesAlone() passed after 0.507 seconds.
+✔ Test typedViewRejectsOtherNodesBadIndicesAndMalformedPayloads() passed after 0.507 seconds.
+✔ Test displayIndentationAndPartialTabsKeepSemanticAndRawFormsDistinct() passed after 0.507 seconds.
+✔ Test partialTabsRetainOriginalProvenance() passed after 0.507 seconds.
+✔ Test escapedDollarsAndBackslashParityAreRespected() passed after 0.507 seconds.
+✔ Test nestedRangesExcludeAncestorPrefixesAndPreserveCRLFAndUnicode() passed after 0.507 seconds.
+✔ Test mathGFMFrontMatterAndFootnotesComposeWithoutInterpretingOpaqueBodies() passed after 0.507 seconds.
+✔ Test deepQuotesKeepTheDeclaredFallbackWithEveryProfile() passed after 0.507 seconds.
+✔ Test unmutatedExtendedSeedsActuallyExerciseEverySelectedExtension() passed after 0.507 seconds.
+✔ Test inlineMathKeepsEmphasisAndLinkLabelContext() passed after 0.507 seconds.
+✔ Test inlineTeXIsOpaqueAndPreservesOriginalSpelling() passed after 0.507 seconds.
+✔ Test looseInnerListDoesNotLoosenItsParent() passed after 0.507 seconds.
+✔ Test validatesListPayloadsAndItemParents() passed after 0.507 seconds.
+✔ Test declinedLongCustomRunsKeepProgressWithoutRescanningTheSuffix() passed after 0.507 seconds.
+✔ Test arbitraryBytesAndLongDelimiterRunsRemainUsable() passed after 0.508 seconds.
+✔ Test containerContinuationAndListRendering(_:) with 22 test cases passed after 0.507 seconds.
+✔ Test prefixHeavyInputsKeepValidTopologyAndOriginalBytes() passed after 0.507 seconds.
+✔ Test parserBoundsNestingAndRetainsOverflowSyntax() passed after 0.507 seconds.
+✔ Test mutatedDocumentsRetainTreePositionsFindingsAndGroupedOutput(seedIndex:) with 8 test cases passed after 0.507 seconds.
+✔ Test alertsTransformBeforeInlinesWithoutLosingQuoteListContext() passed after 0.507 seconds.
+✔ Test manyUnmatchedCandidatesAndLongDollarRunsRetainInput() passed after 0.507 seconds.
+✔ Test rebuiltTreesMayRemapForeignOwnersButCannotForgeSpellingOrDuplicateTokens() passed after 0.507 seconds.
+✔ Test mathCodeFencesReuseCoreGrammarAndNormalization() passed after 0.507 seconds.
+✔ Test rejectedOrThrowingTransformsKeepThePreviousSnapshot() passed after 0.507 seconds.
+✔ Test emptyAndUnclosedMathCodeFencesFollowCoreEOFPolicy() passed after 0.507 seconds.
+✔ Test reorderedPlainParagraphStorageStillBecomesCanonical() passed after 0.507 seconds.
+✔ Test oneLineDisplayBlocksPreserveWhitespaceAndResumeBody() passed after 0.507 seconds.
+✔ Test dollarsInProtectedCodeDoNotStealSubsequentPairs() passed after 0.507 seconds.
+✔ Test rendererHooksChoosePresentationAndDefaultFallbackEscapesSource() passed after 0.507 seconds.
+✔ Test bracketRulesCannotOpenDelimiterHandlesOrPartiallyMutateTheTree() passed after 0.507 seconds.
+✔ Test displaySupportsEmptyBodiesLineEndingsAndClosingAtEOF() passed after 0.507 seconds.
+✔ Test factoryPreparesEachSnapshotOnceAndDoesNotLeakStateBetweenParses() passed after 0.507 seconds.
+✔ Test legacyFindingsKeepTheirNativeTranslations() passed after 0.507 seconds.
+✔ Test bracketsRemainProtectedUnlessExplicitlyEnabledAndConsumedContextsStayProtected() passed after 0.507 seconds.
+✔ Test plainParagraphsStillPrepareRegisteredInlineRules() passed after 0.507 seconds.
+✔ Test everyBuiltInDescriptorHasEnglishAndGermanText() passed after 0.507 seconds.
+✔ Test placeholdersAreFilledInTheChosenLanguage() passed after 0.507 seconds.
+✔ Test catalogueRejectsIncompleteOrInconsistentTranslations() passed after 0.507 seconds.
+✔ Test safeURLAllowlistAndEscapedDocumentContent() passed after 0.507 seconds.
+✔ Test allowedURLSchemesAreExplicitAndValidated() passed after 0.507 seconds.
+✔ Test anchorsAreUniqueEscapedAndAvailableToTrustedHooks() passed after 0.507 seconds.
+✔ Test selectorsAndOptionsAreValidatedAndDroppedWhenInvalid() passed after 0.507 seconds.
+✔ Test directivePolicyComesFromTheNearestLayerThatSetsIt() passed after 0.507 seconds.
+✔ Test globSubsetMatchesWholeSegments() passed after 0.507 seconds.
+✔ Test everyDocumentHasARootCoveringTheSource() passed after 0.507 seconds.
+✔ Test readerDecodesStringsAndNumbersExactly() passed after 0.507 seconds.
+✔ Test extendsGraphReportsMissingOriginsOrderAndCycles() passed after 0.507 seconds.
+✔ Test rulesWithMissingFactsAreSkippedAndReported() passed after 0.507 seconds.
+✔ Test presetsResetAndEnableTheirKnownMembers() passed after 0.507 seconds.
+✔ Test validHeadingArgumentsAllowAdditionalConsumerMetadata() passed after 0.507 seconds.
+✔ Test otherFormatsAndProfilesAreReportedAsUnsupported() passed after 0.507 seconds.
+✔ Test layersApplyFromOutermostToNearestWithDefaultsFilled() passed after 0.507 seconds.
+✔ Test headingArgumentsDescribeTheActualPermittedLevel() passed after 0.507 seconds.
+✔ Test unknownKeysAndInvalidHeadingArgumentsNeverInventText() passed after 0.507 seconds.
+✔ Test configurationIssuesHaveEnglishAndGermanText() passed after 0.507 seconds.
+✔ Test nativeFindingsAndFixTitlesHaveEnglishAndGermanText() passed after 0.507 seconds.
+✔ Test presetMembersNeedingAbsentExtensionsDoNotApplySilently() passed after 0.507 seconds.
+✔ Test readerReportsSchemaProblemsWithRanges() passed after 0.507 seconds.
+✔ Test languageSelectionIsExplicitAndUnsupportedLanguagesKeepTheFallback() passed after 0.507 seconds.
+✔ Test pathOverridesApplyOnlyToMatchingKeys() passed after 0.507 seconds.
+✔ Test quoteProvenanceSurvivesATransformIntoACustomContainer() passed after 0.507 seconds.
+✔ Test readerRejectsSyntaxErrorsAndLimits() passed after 0.507 seconds.
+✔ Test nestedMarkersKeepBOMUnicodeCRLFAndUTF16Offsets() passed after 0.507 seconds.
+✔ Test readerMapsTheNativeSchema() passed after 0.507 seconds.
+✔ Test taskCheckboxesAndListMarkersAreSeparateTokensOfTheSameItem() passed after 0.507 seconds.
+✔ Test quotesOwnOnlyTheirExplicitPrefixesIncludingBlankLines() passed after 0.507 seconds.
+✔ Test projectedExtensionChildrenRetainOriginalRangesAndRemappedOwners() passed after 0.507 seconds.
+✔ Test escapingPreservesExactUTF8AcrossPlainAndSpecialRuns() passed after 0.507 seconds.
+✔ Test repeatedDisablesHaveDistinctNonUnionedScopes() passed after 0.507 seconds.
+✔ Test lineAndNextLineUsePhysicalOriginalCoordinates() passed after 0.507 seconds.
+✔ Test invalidConsumptionFallsBackWithoutLosingSource(_:) with 3 test cases passed after 0.507 seconds.
+✔ Test unknownAndUnclosedNativeCommandsAreReported() passed after 0.507 seconds.
+✔ Test multilineRuleCannotConsumePastAContainerBoundary() passed after 0.507 seconds.
+✔ Test disableAndEnableAreScopedAndLeaveNativeAnalyzerUnchanged() passed after 0.507 seconds.
+✔ Test unusedSuppressionsAreOptInAndDoNotCountTheirOwnFindings() passed after 0.507 seconds.
+✔ Test qualifiedForeignSelectorsNeedVerifiedMappingsAndBareNamesRemainAmbiguous() passed after 0.507 seconds.
+✔ Test invalidPayloadsAndSegmentsAreRejectedBeforeDocumentConstruction() passed after 0.507 seconds.
+✔ Test suppressionsCannotConcealInvalidRuleCoordinates() passed after 0.507 seconds.
+✔ Test independentlyAuthoredRuleFixtures() passed after 0.507 seconds.
+✔ Test multilineRulesSeeProjectedLinesInsideContainers() passed after 0.507 seconds.
+✔ Test safeWhitespaceAndDefinitionFixesPreserveRenderedMeaning() passed after 0.507 seconds.
+✔ Test partialTabsNeverBecomePartOfAMarker() passed after 0.507 seconds.
+✔ Test incompleteRunsDoNotClaimSuppressionsAreUnused() passed after 0.507 seconds.
+✔ Test listItemsOwnOriginalBulletOrOrderedSpellingWithoutPadding() passed after 0.507 seconds.
+✔ Test overlappingLineAndRegionSuppressionsDoNotHideUnusedEntries() passed after 0.507 seconds.
+✔ Test quotedMetadataValuesAndCommentsAreNotFlowMaps() passed after 0.507 seconds.
+✔ Test literalCodeEscapesThematicBreaksAndSetextLinesDoNotProduceMarkers() passed after 0.507 seconds.
+✔ Test zeroWidthAtTheNextLineBoundaryIsNotHiddenButEOFIsAddressable() passed after 0.507 seconds.
+✔ Test invalidRegexOptionsAreConfigurationIssues() passed after 0.507 seconds.
+✔ Test everyDirectiveIssueHasValidatedEnglishAndGermanText() passed after 0.507 seconds.
+✔ Test unavailableAndDuplicateRegistrationsAreVisible() passed after 0.507 seconds.
+✔ Test fragmentFixesDoNotRewriteLabelsOrReferenceUses() passed after 0.507 seconds.
+✔ Test referenceImagesInsideLinksKeepTheirDefinitions() passed after 0.507 seconds.
+✔ Test malformedSelectorListsCannotTurnIntoDisableAll(_:) with 4 test cases passed after 0.507 seconds.
+✔ Test rulesOnlyRunWhenSelectedAndStayOutOfCodeBlocks() passed after 0.507 seconds.
+✔ Test fileDirectivesAlsoCoverEarlierTextAndEnableCannotEnableARule() passed after 0.507 seconds.
+✔ Test prioritiesThenProfileOrderDetermineRuleSelection() passed after 0.507 seconds.
+✔ Test definitionRemovalProtectsParagraphContextAndBOM() passed after 0.507 seconds.
+✔ Test directiveLimitAndCancellationNeverUseAPartialSuppressionMap() passed after 0.507 seconds.
+✔ Test recommendedPresetHasTwelveMembersAndExtensionsAreConditional() passed after 0.507 seconds.
+✔ Test multilineExtensionsCaptureOnlyConsumedParentPrefixes() passed after 0.507 seconds.
+✔ Test disabledRulesAndDepthFallbackDoNotInventMarkers() passed after 0.507 seconds.
+✔ Test commentsInsideHTMLAndProjectedContainersAreEligible() passed after 0.507 seconds.
+✔ Test whitespaceFixRetainsMalformedBytes() passed after 0.507 seconds.
+✔ Test policyDisabledAndOffModeDoNotInterpretComments() passed after 0.506 seconds.
+✔ Test selectorsAreAtomicAndIssuesAreSeparateAndTranslated() passed after 0.507 seconds.
+✔ Test profileOptionsReachRulesAndRendererHooksAreSeparate() passed after 0.506 seconds.
+✔ Test rawHTMLContentDoesNotHideFollowingRealImages() passed after 0.506 seconds.
+✔ Test inlineHTMLAttributeWhitespaceRequiresReview() passed after 0.506 seconds.
+✔ Test suppressedCandidatesDoNotConsumeTheFindingBudget() passed after 0.507 seconds.
+✔ Test hooksCanWrapChildrenWithoutIntroducingParserDependencies() passed after 0.506 seconds.
+✔ Test fragmentAnchorsDoNotNormalizeUnicodeScalars() passed after 0.507 seconds.
+✔ Test unknownContainerContentsRemainOpaqueToWhitespace() passed after 0.506 seconds.
+✔ Test rangeContainmentAndDocumentLocationsHaveExplicitScopes() passed after 0.506 seconds.
+✔ Test lineEndingsBOMAndProjectedUnicodeKeepFindingCoordinates() passed after 0.507 seconds.
+✔ Test fixesKeepOriginalBytesAndRejectStaleOrAmbiguousEdits() passed after 0.507 seconds.
+✔ Test literalsAndProtectedHTMLCannotSuppress(_:) with 8 test cases passed after 0.507 seconds.
+✔ Test reportsValidateAndOrderFindingsWithinTheirSnapshot() passed after 0.507 seconds.
+✔ Test semanticEditsNeedReviewAndNativeLegacyRulesStaySeparate() passed after 0.507 seconds.
+✔ Test locationsKeepZeroLengthRelatedAndPhysicalLineSemantics() passed after 0.507 seconds.
+✔ Test syntaxDetailsKeepExactContainerAndCRLFOffsets() passed after 0.506 seconds.
+✔ Test metadataValidationRejectsRangesOutsideDefinition() passed after 0.506 seconds.
+✔ Test definitionsDoNotCreatePhantomHeadingsOrLooseLists(_:) with 9 test cases passed after 0.507 seconds.
+✔ Test multilineDefinitionsAndOptionalTitleFallback() passed after 0.507 seconds.
+✔ Test labelLengthAndWhitespaceRulesAreEnforced() passed after 0.507 seconds.
+✔ Test replacementDecodingDoesNotShiftReferenceDetails() passed after 0.507 seconds.
+✔ Test BOMUnicodeCRLFInvalidUTF8AndNULPreserveOriginalBytes() passed after 0.507 seconds.
+✔ Test trailingASCIIWhitespaceAndAllLineEndingsAreRetained() passed after 0.507 seconds.
+✔ Test yamlAndTomlKeepRawTextAndResumeNormalMarkdown() passed after 0.506 seconds.
+✔ Test typedViewRejectsWrongIndicesAndMalformedPayloads() passed after 0.507 seconds.
+✔ Test onlyOneFrontMatterBlockIsRecognised() passed after 0.507 seconds.
+✔ Test metadataIsOpaqueToInlinesReferencesOutlineAndNativeAnalysis() passed after 0.506 seconds.
+✔ Test renderingPolicyStaysWithTheCallerAndFallbackRemainsEscaped() passed after 0.506 seconds.
+✔ Test outlineAndCaretAffinityUseOriginalNodes() passed after 0.507 seconds.
+✔ Test onlyTheOriginalFirstPhysicalLineCanStartFrontMatter() passed after 0.506 seconds.
+✔ Test largeDanglingOpenerRetainsTheEntireDocument() passed after 0.507 seconds.
+✔ Test selectionIsExplicitAndStrictProfilesDoNotChange() passed after 0.506 seconds.
+✔ Test emptyMetadataKeepsAnInsertionRangeWithoutChildren() passed after 0.506 seconds.
+✔ Test originalUnicodeAndCRLFRoundTrips() passed after 0.506 seconds.
+✔ Test maximalInvalidSubpartsAndCheckpoints() passed after 0.507 seconds.
+✔ Test fencesAreExactlyThreeMarkersAtColumnZero() passed after 0.506 seconds.
+✔ Test gfmBodyStillHasTablesTasksAndInlineSyntax() passed after 0.506 seconds.
+✔ Test lineQueriesAndASCIIRunsAcrossCheckpoints() passed after 0.506 seconds.
+✔ Test manyCallsAndNestedDefinitionsRespectResourceLimits() passed after 0.507 seconds.
+✔ Test renderingPreservesURLSafetyHooksAnchorsAndEscapesGeneratedAttributes() passed after 0.506 seconds.
+✔ Test maximumLengthUnicodeLabelsRemainBoundedAndAddressable() passed after 0.506 seconds.
+✔ Test danglingOrMismatchedFencesFallBackWithoutSwallowingTheDocument() passed after 0.506 seconds.
+✔ Test treeIndexMatchesLinksForAnyNodeOrder() passed after 0.506 seconds.
+✔ Test formatsAreIndependentlyDisabledUsingExistingRuleControls() passed after 0.506 seconds.
+✔ Test projectedChildParsersCannotRestartDocumentStartRecognition() passed after 0.506 seconds.
+✔ Test BOMLineEndingsInvalidUTF8AndNULKeepTheOriginalSnapshot() passed after 0.506 seconds.
+✔ Test annotationModePreservesMetadataAndBody() passed after 0.507 seconds.
+✔ Test frontMatterAndFootnotesComposeWithoutInterpretingMetadata() passed after 0.506 seconds.
+✔ Test forwardAndBackwardReferencesRenderAtTheEndWithoutMovingSourceNodes() passed after 0.506 seconds.
+✔ Test annotationsOffPreserveSemanticsAndNumbering() passed after 0.506 seconds.
+✔ Test quotedAndListDefinitionsKeepExactCRLFMarkerRangesAndOwners() passed after 0.507 seconds.
+✔ Test firstCallOrderRepeatedCallsAndFirstDefinitionWins() passed after 0.506 seconds.
+✔ Test emptyBodiesAndTabsAndIndentationUseCoreProjection() passed after 0.506 seconds.
+✔ Test multilineDefinitionsParseParagraphsListsQuotesAndCode() passed after 0.506 seconds.
+✔ Test optInAndRuleDisablingAreIndependent() passed after 0.507 seconds.
+✔ Test noteHeadingsParticipateInOutlineWhileNativeAnalysisKeepsCustomContentOpaque() passed after 0.506 seconds.
+✔ Test escapedBracketsCanBePartOfAnOpaqueLabel() passed after 0.507 seconds.
+✔ Test unicodeFullCaseFoldingDoesNotCanonicallyNormalizeOrDecodeLabels() passed after 0.506 seconds.
+✔ Test missingAndMalformedLabelsRetainOrdinaryMarkdown() passed after 0.506 seconds.
+✔ Test snapshotIndexAndContextPreserveTightListSemantics() passed after 0.506 seconds.
+✔ Test tokensAndFallbackHaveExplicitSnapshotLifetimes() passed after 0.507 seconds.
+✔ Test foreignOutputsAndDuplicateRuleIdentitiesAreRejected() passed after 0.506 seconds.
+✔ Test gfmTablesTasksAndAutolinksWorkInsideAndOutsideNotes() passed after 0.506 seconds.
+✔ Test disabledRulesAlsoStopInterruptingParagraphsAndReferences() passed after 0.507 seconds.
+✔ Test explicitPrecedenceAppliesWithinTheOpeningPhase() passed after 0.507 seconds.
+✔ Test optionDefaultsValidationNamespaceAndDisabledCustomRules() passed after 0.507 seconds.
+✔ Test firstGroupDoesNotEvaluateLaterHooksAndConsumptionCanStop() passed after 0.507 seconds.
+✔ Test protectedCodeEscapesHTMLLinksAndImagesDoNotBecomeCalls() passed after 0.507 seconds.
+✔ Test cancellationAfterAnOpeningTagDoesNotDeliverAPartialGroupOrRunLaterHooks() passed after 0.507 seconds.
+✔ Test unusedDefinitionsAreHiddenAndDefaultRenderingRemainsCallerPolicy() passed after 0.507 seconds.
+✔ Test completeBlocksRetainForwardLinksListsTablesAndSourceAnchors() passed after 0.507 seconds.
+✔ Test footnoteAppendixHooksStayDeferredWhenBodyConsumptionStops() passed after 0.507 seconds.
+✔ Test bodyAndCitedNoteGraphOrderIsFiniteEvenWithCycles() passed after 0.507 seconds.
+✔ Test explicitContinuationStopsBeforeAnUnindentedBodyLine() passed after 0.507 seconds.
+✔ Test cancellationBeforeTheFirstEventDoesNotDeliverOutputAndLeavesThePlanReusable() passed after 0.507 seconds.
+✔ Test nonRenderingDefinitionsDoNotDelayTheFirstUsefulGroup() passed after 0.507 seconds.
+✔ Test emptyDocumentsAndInvalidRequestsHaveDefinedResults() passed after 0.507 seconds.
+✔ Test unknownHooksAndDocumentWrappersUseExplicitWholeDocumentFallbacks() passed after 0.507 seconds.
+✔ Test allM5CompositionsReuseContextAcrossGroupsAndPreserveCustomHookFallbacks() passed after 0.507 seconds.
+✔ Test sourceBudgetKeepsOversizedBlocksIntactAndDoesNotSplitUTF8() passed after 0.507 seconds.
+✔ Test rawHTMLCrossBlockWrappersAndUnsafeURLsKeepTheExistingPolicy() passed after 0.507 seconds.
+✔ Test recursiveExtensionsAreBoundedAndRetainOverflowSource() passed after 0.507 seconds.
+✔ Test parsedChildrenRetainSnapshotOffsetsAndEnclosingBoundaries(_:) with 3 test cases passed after 0.507 seconds.
+✔ Test invalidChildOrderTokensAndDiagnosticsFallBackAtomically() passed after 0.507 seconds.
+✔ Test footnotesUseGlobalNumberingAndALazySingleAppendix() passed after 0.507 seconds.
+✔ Test categoriesMapToPortableDiagnosticCategories() passed after 0.507 seconds.
+✔ Test optionKindsAcceptOnlyMatchingValues() passed after 0.507 seconds.
+✔ Test equivalenceNeedsVerifiedFindings() passed after 0.507 seconds.
+✔ Test legalLiteralFallbacksDoNotProduceDocumentErrors() passed after 0.507 seconds.
+✔ Test foreignSelectorsResolveOnlyQualifiedOrInsideTheirProfile() passed after 0.507 seconds.
+✔ Test builtInRulesArePlannedInTheReferenceLedger() passed after 0.507 seconds.
+✔ Test labelMatchingDoesNotApplyCanonicalNormalizationOrUnicodeSpaceCollapse() passed after 0.507 seconds.
+✔ Test autolinksDeactivateOuterLinksAndDeclarationsFollow0312() passed after 0.507 seconds.
+✔ Test manySmallInlineLeavesRetainTreeAndTokens() passed after 0.507 seconds.
+✔ Test plainParagraphRepairKeepsOriginalByteCoordinates() passed after 0.507 seconds.
+✔ Test NULReplacementAppliesToReferenceLabelsAndURLSyntax() passed after 0.507 seconds.
+✔ Test catalogueRejectsInvalidDescriptors() passed after 0.507 seconds.
+✔ Test anUnselectedImplementationDoesNotEnableSyntax() passed after 0.507 seconds.
+✔ Test ruleIDsAcceptOnlyCanonicalAndLegacyForms() passed after 0.507 seconds.
+✔ Test controllerReuseKeepsCodeAndDelimiterStateLocalToEachLeaf() passed after 0.507 seconds.
+✔ Test deepEmphasisTokensKeepExactOwnerOrderAcrossLeaves() passed after 0.507 seconds.
+✔ Test builtInCatalogueDescribesTheLegacyRulesUnchanged() passed after 0.507 seconds.
+✔ Test fullReferenceTextCanExceedTheLabelLimit() passed after 0.508 seconds.
+✔ Test safeRenderingChecksDecodedURLsAndDoesNotTrustRawHTMLPermission() passed after 0.507 seconds.
+✔ Test escapesEntitiesAndCodeAreDecodedOnlyInTheirOwnContexts() passed after 0.507 seconds.
+✔ Test UnicodeWhitespaceMatchesTheSpecificationClass() passed after 0.507 seconds.
+✔ Test referencesUseUnicodeFoldingSourceSpellingAndFirstDefinition() passed after 0.507 seconds.
+✔ Test fenceTokensRetainOriginalSpellingAndEmptyInfo() passed after 0.507 seconds.
+✔ Test objectsPreserveOrderAndRejectDuplicateKeys() passed after 0.507 seconds.
+✔ Test originalBytesAndCallerPoliciesArePreserved() passed after 0.507 seconds.
+✔ Test frontMatterRetainsTheExistingSafeFallback() passed after 0.507 seconds.
+✔ Test linksKeepProtectedDestinationsAndPreciseEmptyComponents() passed after 0.507 seconds.
+✔ Test invalidConfigurationThrows() passed after 0.507 seconds.
+✔ Test longRunsAndManyFailedOpenersRemainBounded() passed after 0.507 seconds.
+✔ Test sourceRangesPreserveEmojiPrefixesCRLFAndOriginalDelimiters() passed after 0.507 seconds.
+✔ Test defaultsPreserveHTMLTrustBoundaries() passed after 0.507 seconds.
+✔ Test selectedExtensionsShareParseAndPresentation() passed after 0.507 seconds.
+✔ Test gfmSelectionKeepsTaskListsAndTables() passed after 0.507 seconds.
+✔ Test wrappersComposeAcrossBuiltInContainers() passed after 0.507 seconds.
+✔ Test fallbackMetadataIsValidatedAndBuilderSnapshotsRemainIndependent() passed after 0.507 seconds.
+✔ Test customFallbackEscapesInvalidSourceAndHooksCanReplaceIt() passed after 0.507 seconds.
+✔ Test onlyOneBOMAtByteZeroIsIgnored() passed after 0.507 seconds.
+✔ Test handBuiltCustomLeavesCanUseRawSourceWithoutFallbackMetadata() passed after 0.507 seconds.
+✔ Test customLeafFallbackUsesProjectedLinesNotSemanticSegments(_:) with 8 test cases passed after 0.507 seconds.
+✔ Test wrappingListsPreservesTightnessAndContainerBoundaries(_:) with 9 test cases passed after 0.507 seconds.
+✔ Test leadingBOMPreservesBytesAndShiftsOnlySourceOffsets(_:) with 8 test cases passed after 0.506 seconds.
+✔ Test allFiveAlertTypesRetainBodyMarkdownAndGenerateTitles() passed after 0.506 seconds.
+✔ Test outlineIncludesBodyHeadingsWhileNativeAnalysisKeepsCustomBodiesOpaque() passed after 0.506 seconds.
+✔ Test nestedCalloutsKeepNormalListQuoteSemantics() passed after 0.506 seconds.
+✔ Test metadataCodeAndOrdinaryQuotesDoNotInventAdmonitions() passed after 0.506 seconds.
+✔ Test typedViewsRejectWrongIndicesKindsAndPayloads() passed after 0.506 seconds.
+✔ Test headerIndentationAndPartialTabPrefixesStayInsideQuotes() passed after 0.506 seconds.
+✔ Test BOMAllLineEndingsMalformedBytesAndNULRetainOriginalSource() passed after 0.506 seconds.
+✔ Test emptyAlertsAndBlankSeparatedBodiesHaveNoPhantomParagraph() passed after 0.506 seconds.
+✔ Test exactHeaderAndQuoteTokensSurviveCRLFUnicodeAndTreeReindexing() passed after 0.506 seconds.
+✔ Test ruleDisablingAndUnselectedImplementationsPreserveCoreBehavior() passed after 0.505 seconds.
+✔ Test longBracketLeavesRetainLiteralNodesAndLeafBoundaries() passed after 0.507 seconds.
+✔ Test manyCalloutsAndNestedContainersRemainFinite() passed after 0.505 seconds.
+✔ Test alertBodyKeepsMultipleBlocksAndNestedContainers() passed after 0.505 seconds.
+✔ Test allM5FeaturesComposeIncludingMathAndFootnoteCallsInTheTitle() passed after 0.505 seconds.
+✔ Test titleHTMLAndURLsStayUnderTheBaseRenderersSafetyPolicy() passed after 0.505 seconds.
+✔ Test overlappingSelectionUsesRulePrecedenceAndDefaultProfileOrder() passed after 0.505 seconds.
+✔ Test annotationModesHaveIdenticalTreesViewsAndHTML() passed after 0.505 seconds.
+✔ Test malformedCalloutMarkersRemainOrdinaryQuotes() passed after 0.505 seconds.
+✔ Test customTitlesAreParsedAsInlineMarkdownWithoutJoiningTheBody() passed after 0.505 seconds.
+✔ Test alertHeadersRequireExactUppercaseTypeOnTheFirstPhysicalQuoteLine() passed after 0.505 seconds.
+✔ Test sourceAnchorsLocalizedTitlesAndExistingHooksArePreserved() passed after 0.505 seconds.
+✔ Test bodySeparatorsAndTablesCannotConsumeTheHeaderAsSetextOrHeaderCells() passed after 0.505 seconds.
+✔ Test generatedCalloutTitlesAliasesAndUnknownTypesArePortable() passed after 0.505 seconds.
+✔ Test foldingUsesDetailsAndTitleOnlyCalloutsStayValid() passed after 0.505 seconds.
+✔ Test parserCanBeSharedAcrossConcurrentSnapshots() passed after 0.511 seconds.
+✔ Suite HTMLBlockTests passed after 0.512 seconds.
+✔ Suite InlineExtensionTests passed after 0.512 seconds.
+✔ Suite GFMTests passed after 0.512 seconds.
+✔ Suite NativeAnalysisTests passed after 0.512 seconds.
+✔ Suite SyntaxTreeTests passed after 0.512 seconds.
+✔ Suite LintAnalyzerTests passed after 0.512 seconds.
+✔ Suite InlineBufferTests passed after 0.512 seconds.
+✔ Suite MathTests passed after 0.512 seconds.
+✔ Suite ContainerTests passed after 0.512 seconds.
+✔ Suite HardeningTests passed after 0.512 seconds.
+✔ Suite TransformTests passed after 0.512 seconds.
+✔ Suite PreparedInlineTests passed after 0.512 seconds.
+✔ Suite LintMessagesTests passed after 0.512 seconds.
+✔ Suite HTMLSecurityTests passed after 0.512 seconds.
+✔ Suite DocumentTests passed after 0.512 seconds.
+✔ Suite LintConfigurationTests passed after 0.512 seconds.
+✔ Suite NativeAnalysisMessagesTests passed after 0.512 seconds.
+✔ Suite ExtensionTests passed after 0.512 seconds.
+✔ Suite LintDirectiveTests passed after 0.512 seconds.
+✔ Suite RecommendedRuleTests passed after 0.512 seconds.
+✔ Suite DiagnosticTests passed after 0.512 seconds.
+✔ Suite ReferenceDefinitionTests passed after 0.512 seconds.
+✔ Suite FrontMatterTests passed after 0.512 seconds.
+✔ Suite RegistryTests passed after 0.512 seconds.
+✔ Suite FootnoteTests passed after 0.512 seconds.
+✔ Suite ContainerExtensionTests passed after 0.512 seconds.
+✔ Test cancellingTheConsumingTaskPreventsRenderingTheNextGroup() passed after 0.508 seconds.
+✔ Suite LintCatalogTests passed after 0.512 seconds.
+✔ Suite MarkdownHTMLTests passed after 0.512 seconds.
+✔ Suite InlineTests passed after 0.512 seconds.
+✔ Test independentPlanCanBeConsumedConcurrently() passed after 0.508 seconds.
+✔ Suite M1CombinationTests passed after 0.512 seconds.
+✔ Suite AdmonitionTests passed after 0.512 seconds.
+✔ Suite LeafBlockTests passed after 0.512 seconds.
+✔ Suite ProgressiveHTMLTests passed after 0.512 seconds.
+✔ Test annotationModePreservesArbitraryByteTreesAndDiagnostics() passed after 0.784 seconds.
+✔ Suite ContainerMarkerTests passed after 0.787 seconds.
+✔ Test arbitraryBytesAgreeWithStandardLibraryReplacementDecoding() passed after 0.889 seconds.
+✔ Suite SourceIndexTests passed after 0.892 seconds.
+✔ Test run with 321 tests in 35 suites passed after 0.892 seconds.
