@@ -34,6 +34,7 @@ Since 4 December 2026 CI runs only for release tags and on manual dispatch
 | WP07 configuration | #41 / `464cb3b` | Layers, compiler, presets, path overrides, directive policy, canonical identity and the JSON/JSONC reader; issues stay separate from findings (details below the table) | Full: `swift test` and `swift test -c release` (298 tests: 285 in 33 suites plus 13 corpus tests); Python suite with `-I` and `-O -I` (76 tests); DocC build; API check (926 declarations, additive) on macOS. Linux x86_64 (PowerG5, Swift 6.4.3, clean `git archive` of `cf30873`): `swift test` and `swift test -c release` pass 298 tests, Python suite 76 tests |
 | WP08 inline directives | #42 / `102018d` | Native HTML-comment directives, separate directive issues, bounded/cancellable processing and the opt-in `unused-suppression` rule | Full Debug and Release Swift runs on macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3: 318 tests per run (305 in 34 suites plus 13 corpus tests); six DocC archives; API check (944 declarations, additive); ledger check |
 | WP10 recommended slice | #43 / `f61c5d5` | Twelve native preset rules, shared source/reference/HTML facts, English/German messages and advisory fixes; foreign aliases remain unverified | Full Debug/Release on macOS and Linux: 334 tests per run; Python 76 on both; six DocC archives; API 958 declarations; ledger passes. First measured baseline and profiled optimization below; 5 MB full-document timing gate remains open |
+| WP11a core whitespace | open | Six rules: `hard-tabs`, `multiple-blank-lines`, `final-newline`, `line-ending-style`, `indentation-character`, `multiple-consecutive-spaces`; `.consistent` now includes `final-newline`; 49 own fixture cases; no reference comparison (WP09a covers MD010/MD012/MD047) | WP11A_VALIDATION |
 
 WP07 notes. Layers apply from outermost to nearest; a preset first disables every
 rule and enables its members with default severity and options; assignments
@@ -118,7 +119,7 @@ The independently authored JSON corpus contains 76 cases. The retained
 66 against markdownlint 0.42.2 at the frozen revision: 60 match and six
 reference-link/definition cases differ (native findings, no reference finding).
 This is only a comparison of finding lines, not full option/range/message/fix
-parity. All ten foreign references remain unverified for WP11. The reference
+parity. All ten foreign references remain unverified until the alias acceptance (WP09a). The reference
 runner consumes the reference's public API; no implementation or foreign test
 body is copied. The receipt includes input, package and dependency-lock hashes.
 
@@ -1098,14 +1099,16 @@ These are planned packages, not completed work.
 | **WP06 — analysis measurement baseline** | A/J | Committed harness for pure analysis cost with frozen inputs. | Harness committed; the measured run follows owner authorisation. |
 | **WP07 — native configuration** | B | `LintConfiguration`, compiler, `.none`/`.recommended`/`.consistent`, canonical identity, JSON/JSONC reader for `.gmsetzerlint.json(c)`. | Precedence/unknown-option tests; configuration issues separate from findings. |
 | **WP08 — inline directives** | B | Native directives in eligible HTML comments only; scoped suppressions. | Code/escaped/malformed directive cases. |
-| **WP09 — markdownlint import** | B | YAML subset, MD aliases/names/tags and markdownlint directives in their profile. Scheduled after WP11, because an alias becomes executable only after its mapping is validated. | Alias validation against implemented rules; rejected YAML constructs reported. |
+| **WP09 — markdownlint import** | B | YAML subset, MD aliases/names/tags and markdownlint directives in their profile. Needs WP11a and the alias acceptance WP09a; WP11b is not a prerequisite. | Aliases run only where WP09a verified them; rejected YAML constructs reported. |
 | **WP10 — `.recommended` slice** | C/F | MD001, MD009, MD024, MD042, MD045, MD051, MD052, MD053, MD056, MD059 equivalents plus `footnote-undefined` and `frontmatter-duplicate-key`. | Complete fixtures, messages and fixes for the preset; first analysis cost measured. |
-| **WP11 — C1 whitespace and lines** | C | Tabs, blank lines, final newline, line-break style and remaining spacing rules. | Packet C evidence for these rows. |
+| **WP11a — C1 core whitespace and lines** | C | `hard-tabs` (MD010), `multiple-blank-lines` (MD012), `final-newline` (MD047), `line-ending-style`, `indentation-character`, `multiple-consecutive-spaces`. | Fixtures protect Markdown indentation, code and hard breaks; safe fixes keep structure and displayed text, structural or literal edits need review. |
+| **WP11b — C1 text hygiene** | C | `character-spacing`, `cjk-latin-spacing`, `ellipsis-character`, `hyphenated-line-break`, `invalid-utf8`, `invisible-characters`, `mojibake`, `merge-conflict-markers`, `unclosed-html-comment`. | Conservative detection, above all for mojibake, invisible characters and typography; meaning-changing fixes need review. |
+| **WP09a — markdownlint alias acceptance** | B/J | The 13 markdownlint mappings of WP10 and WP11a (MD001, MD009, MD010, MD012, MD024, MD042, MD045, MD047, MD051, MD052, MD053, MD056, MD059) against the pinned markdownlint: defaults, every supported option and normalised findings including source ranges and exclusions; the six open WP10 comparison cases are included. | Option and finding parity marked verified only with an executed receipt; fix parity is a separate dimension; unresolved aliases stay blocked. |
 | **WP12 — C2 length rules** | C | MD013, heading/line length with explicitly defined measurement units. | Unit/profile fixtures, including markdownlint counting. |
 | **WP13 — C3 headings** | C | Style, top-level heading, spacing, MD018–MD023, punctuation, emphasis used as heading. | Packet C evidence; legacy heading semantics unchanged. |
 | **WP14 — D1 lists** | D | Markers, indentation, ordered values, spacing, task checkboxes. | Packet D evidence for list rows. |
 | **WP15 — D2 quotes and inline style** | D | Blockquotes, emphasis/strong/strikethrough markers, hard breaks, horizontal rules. | Packet D evidence for the remaining rows. |
-| **WP16 — E code, HTML, extensions** | E | Code style/language, shell prompts, HTML policy, extension consistency; foreign syntax classified `unsupported-syntax`. | Packet E evidence. |
+| **WP16 — E code, HTML, extensions** | E | Code style/language, shell prompts, HTML policy, extension consistency; foreign syntax classified `unsupported-syntax`; `flavor-compatibility` (moved from C by owner decision, 4 December 2026). | Packet E evidence. |
 | **WP17 — F1 links, references, images** | F | Remaining link/reference/image and literal-URL rules, definition order/case. | Packet F evidence for these rows. |
 | **WP18 — F2 tables and footnotes** | F | MD055, MD058, MD060, padding/alignment/hidden cells, footnote rules. | Packet F evidence for the remaining rows. |
 | **WP19 — G1 front matter and schemas** | G | Front-matter structure/style and the declarative schema subset. | Packet G evidence for these rows. |
@@ -1117,8 +1120,8 @@ These are planned packages, not completed work.
 | **WP25 — hardening and performance** | J | Platforms, regressions and all-rule cost against the acceptance ceilings. | Packet J evidence. |
 | **WP26 — 1.1.0 release** | K | Release identity, notes and archives. | Packet K evidence; tag and release only after separate owner confirmation. |
 
-Order: WP01 → WP02 → WP03–WP06 → WP07–WP08 → WP10 → WP11 → WP09 →
-WP12–WP22 → WP23 → WP24–WP25 → WP26. Every rule package adds its fixtures,
+Order: WP01 → WP02 → WP03–WP06 → WP07–WP08 → WP10 → WP11a → WP11b → WP09a →
+WP09 → WP12–WP22 → WP23 → WP24–WP25 → WP26. Every rule package adds its fixtures,
 messages and ledger rows; it does not wait for J.
 
 #### Configuration and rule semantics
@@ -1376,6 +1379,12 @@ lists; rumdl MD087 (unused disable comments) joins B with inline directives;
 paste-time rules are host-supplied fragments in I; Quarto, Slidev, Dataview
 and Obsidian-tag entries are foreign syntax in E; MD057 and MD073/MD074 join
 the workspace and generated-region work in H.
+
+Owner decisions, 4 December 2026: WP11 is split into WP11a (core whitespace and
+lines) and WP11b (text hygiene); `flavor-compatibility` moves from C to E with
+WP16 (now C 37, E 15; 25 moved entries); the markdownlint alias acceptance is a
+separate package WP09a after WP11b and before WP09. Fix parity stays a separate
+evidence dimension and does not block executable aliases.
 
 ### 1.2 — additional writing syntax
 

@@ -26,13 +26,13 @@ private struct RecommendedFixture: Decodable {
     let completeness: String?
 }
 
-private func lintParser(_ extensions: [String] = []) -> MarkdownParser {
+func lintParser(_ extensions: [String] = []) -> MarkdownParser {
     MarkdownParser(profile: Profile(name: "recommended-fixture", extensions: Profile.gfm.extensions
         + extensions.map { ExtensionConfiguration($0) }),
         extensions: [FrontMatter.implementation, Footnotes.implementation])
 }
 
-private func lintRecommended(_ source: String, rule: LintRuleID, options: LintObject = .empty,
+func lintRecommended(_ source: String, rule: LintRuleID, options: LintObject = .empty,
                              extensions: [String] = []) throws -> LintReport {
     let result = LintConfigurationCompiler.compile([LintConfigurationLayer(origin: "fixture", assignments: [
         LintRuleAssignment(selector: rule.rawValue, setting: LintRuleSetting(enabled: true, options: options))])])
@@ -42,8 +42,9 @@ private func lintRecommended(_ source: String, rule: LintRuleID, options: LintOb
 }
 
 struct RecommendedRuleTests {
-    @Test func independentlyAuthoredRuleFixtures() throws {
-        let url = try #require(Bundle.module.url(forResource: "recommended-cases", withExtension: "json", subdirectory: "LintFixtures"))
+    @Test(arguments: ["recommended-cases", "whitespace-cases"])
+    func independentlyAuthoredRuleFixtures(file: String) throws {
+        let url = try #require(Bundle.module.url(forResource: file, withExtension: "json", subdirectory: "LintFixtures"))
         let fixtures = try JSONDecoder().decode([RecommendedFixture].self, from: Data(contentsOf: url))
         for fixture in fixtures {
             let rule = try #require(LintRuleID("gmsetzer.lint." + fixture.rule))
@@ -62,7 +63,7 @@ struct RecommendedRuleTests {
                 try finding.diagnostic.validate(in: report.source)
             }
         }
-        #expect(fixtures.count >= 50)
+        #expect(fixtures.count >= (file == "recommended-cases" ? 50 : 40))
     }
 
     @Test func recommendedPresetHasTwelveMembersAndExtensionsAreConditional() throws {
