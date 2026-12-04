@@ -99,9 +99,10 @@ struct WhitespaceRuleTests {
             let descriptor = try #require(catalog.descriptor(for: id))
             #expect(descriptor.category == .whitespace)
             #expect(LintMessages.text(for: descriptor.displayName, languageTag: "de") != descriptor.displayName.defaultText)
-            #expect(descriptor.references.allSatisfy { $0.equivalence == .unverified })
+            #expect(descriptor.references.allSatisfy { $0.equivalence.fixParity == .unverified })
         }
-        #expect(catalog.resolve("markdownlint/MD010").status == .unvalidatedAlias)
+        #expect(catalog.resolve("markdownlint/MD010").status == .alias)
+        #expect(catalog.resolve("markdownlint/MD009").status == .alias)
         #expect(catalog.resolve("whitespace").rules.contains(.multipleConsecutiveSpaces))
         let consistent = LintConfigurationCompiler.compile([LintConfigurationLayer(origin: "host", preset: .consistent)])
         #expect(consistent.configuration.effectiveRules(for: nil).map(\.id).contains(.finalNewline))

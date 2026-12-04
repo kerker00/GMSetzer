@@ -14,26 +14,28 @@ extension LintRuleID {
 extension RecommendedRule {
     static let whitespace: [any LintRule] = [
         Self(id: .hardTabs, name: ("Hard tabs", "Tabulatorzeichen"),
-             explanation: ("Report tab characters; code blocks are checked unless excluded.",
-                           "Meldet Tabulatorzeichen; Codeblöcke werden geprüft, sofern nicht ausgenommen."),
+             explanation: ("Report tab characters; code blocks and code spans are checked unless excluded.",
+                           "Meldet Tabulatorzeichen; Codeblöcke und Code-Spans werden geprüft, sofern nicht ausgenommen."),
              finding: ("Hard tab character.", "Tabulatorzeichen."),
              category: .whitespace, tags: ["whitespace"], foreign: ("MD010", "no-hard-tabs"),
              options: [("code_blocks", .boolean, .boolean(true), "Check code blocks too.", "Auch Codeblöcke prüfen."),
                        ("ignore_code_languages", .stringList, .array([]),
                         "Fenced code languages to skip, compared case insensitively.",
                         "Auszulassende Sprachen umzäunter Codeblöcke; Vergleich ohne Groß-/Kleinschreibung."),
-                       ("spaces_per_tab", .integer(in: 0...16), .integer(1),
-                        "Spaces that replace each tab in a proposed fix.", "Leerzeichen, die jeden Tabulator in einer vorgeschlagenen Korrektur ersetzen.")],
+                       ("spaces_per_tab", .integer(in: 0...Int.max), .integer(1),
+                        "Spaces that replace each tab in a proposed fix; a replacement longer than 4096 bytes is not proposed.",
+                        "Leerzeichen, die jeden Tabulator in einer vorgeschlagenen Korrektur ersetzen; Ersetzungen über 4096 Bytes werden nicht vorgeschlagen.")],
              fixes: .mixed),
         Self(id: .multipleBlankLines, name: ("Multiple blank lines", "Mehrere Leerzeilen"),
-             explanation: ("Report blank lines beyond the permitted number of consecutive blank lines outside code and HTML blocks.",
-                           "Meldet Leerzeilen jenseits der erlaubten Anzahl aufeinanderfolgender Leerzeilen außerhalb von Code- und HTML-Blöcken."),
+             explanation: ("Report blank lines beyond the permitted number of consecutive blank lines outside code and metadata; the empty line after a final line ending counts.",
+                           "Meldet Leerzeilen jenseits der erlaubten Anzahl aufeinanderfolgender Leerzeilen außerhalb von Code und Metadaten; die leere Zeile nach dem letzten Zeilenumbruch zählt mit."),
              finding: ("More than {maximum} consecutive blank lines.", "Mehr als {maximum} aufeinanderfolgende Leerzeilen."),
              category: .whitespace, tags: ["whitespace", "blank_lines"], foreign: ("MD012", "no-multiple-blanks"),
              options: [("maximum", .integer(in: 1...Int.max), .integer(1), "Permitted consecutive blank lines.", "Erlaubte aufeinanderfolgende Leerzeilen.")],
-             fixes: .safe),
+             fixes: .mixed),
         Self(id: .finalNewline, name: ("Final newline", "Zeilenumbruch am Dateiende"),
-             explanation: ("A non-empty document ends with a line ending.", "Ein nicht leeres Dokument endet mit einem Zeilenumbruch."),
+             explanation: ("A document whose last line has content ends with a line ending.",
+                           "Ein Dokument, dessen letzte Zeile Inhalt hat, endet mit einem Zeilenumbruch."),
              finding: ("The document does not end with a line break.", "Das Dokument endet nicht mit einem Zeilenumbruch."),
              category: .whitespace, tags: ["whitespace", "blank_lines"], foreign: ("MD047", "single-trailing-newline"),
              fixes: .mixed),
@@ -82,8 +84,8 @@ extension RecommendedRule {
             if !setting.options.flag("code_blocks") { return facts.document.nodes[index].range }
             let language = info.map { Self.asciiLowercased(String($0.prefix { $0 != " " && $0 != "\t" })) }
             return language.map(ignored.contains) == true ? facts.document.nodes[index].range : nil
-        })
-        let spaces = Array(repeating: UInt8(32), count: setting.options.integer("spaces_per_tab"))
+        } + (setting.options.flag("code_blocks") ? [] : facts.nodes(.code).map { facts.document.nodes[$0].range }))
+        let width = setting.options.integer("spaces_per_tab")
         let text = LintRanges(facts.textSpans)
         var offset = 0
         while offset < source.count {
@@ -97,23 +99,31 @@ extension RecommendedRule {
             // Only a tab inside Markdown text is prose; after a list or quote
             // marker or in indentation it sets block structure.
             let safe = text.contains(range) && !regions.code.intersects(range) && !regions.html.intersects(range)
+            let (count, overflow) = width.multipliedReportingOverflow(by: range.count)
             try emit(range, setting: setting, sink: &sink,
-                     fix: (range, Array(repeatElement(spaces, count: range.count).joined()), safe ? .safe : .reviewRequired))
+                     fix: overflow || count > 4096 ? nil : (range, Array(repeating: 32, count: count), safe ? .safe : .reviewRequired))
         }
     }
 
     private func blankLines(_ facts: RecommendedFacts, _ setting: LintEffectiveRule, _ sink: inout LintSink) throws {
         let regions = facts.protectedRegions
         let maximum = setting.options.integer("maximum")
-        var run = 0
-        for line in facts.contentLines {
+        let source = facts.document.source
+        var run = 0, kept: LintLine?
+        for line in facts.lines {
             guard !sink.isCancelled() else { throw LintStop.cancelled }
-            guard facts.isBlank(line), !regions.excludesLine(line) else { run = 0; continue }
+            let range = SourceRange(line.start, line.next)
+            guard facts.isBlank(line), !regions.code.contains(range), !regions.opaque.contains(range) else { run = 0; continue }
             run += 1
-            if run > maximum {
-                try emit(line.range, setting: setting, sink: &sink, arguments: ["maximum": .integer(maximum)],
-                         fix: (SourceRange(line.start, line.next), [], .safe))
-            }
+            if run == maximum { kept = line }
+            guard run > maximum else { continue }
+            // The empty line after a final line ending has no bytes of its own;
+            // removing the last permitted blank line's ending shortens the run.
+            let removal = line.start == source.count && line.start > 0 ? kept.map { SourceRange($0.end, $0.next) } : range
+            // Blank lines inside HTML blocks can be literal content.
+            let safety: LintFixSafety = regions.html.contains(range) ? .reviewRequired : .safe
+            try emit(line.range, setting: setting, sink: &sink, arguments: ["maximum": .integer(maximum)],
+                     fix: removal.map { ($0, [], safety) })
         }
     }
 
@@ -121,6 +131,8 @@ extension RecommendedRule {
         let source = facts.document.source
         guard let last = source.last, last != 10, last != 13 else { return }
         let line = facts.lines[facts.lines.count - 1]
+        // A last line of only spaces or tabs already reads as the final empty line.
+        guard !facts.isBlank(line) else { return }
         let ending = facts.lines.first { $0.next > $0.end }.map { Array(source[$0.end..<$0.next]) } ?? [10]
         let end = SourceRange(source.count, source.count)
         try emit(line.range, setting: setting, sink: &sink,
@@ -223,12 +235,6 @@ struct LintProtectedRegions {
     let code: LintRanges
     let html: LintRanges
     let opaque: LintRanges
-
-    /// Whether a line lies inside code, an HTML block or opaque content.
-    func excludesLine(_ line: LintLine) -> Bool {
-        let range = SourceRange(line.start, line.next)
-        return code.contains(range) || html.contains(range) || opaque.contains(range)
-    }
 }
 
 extension RecommendedFacts {

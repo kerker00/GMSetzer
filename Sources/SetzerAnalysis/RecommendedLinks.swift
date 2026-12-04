@@ -51,7 +51,7 @@ extension RecommendedRule {
             }
             for anchor in anchors { foldedAnchors[LintAnchor(anchor.text.lowercased()), default: []].insert(anchor) }
         }
-        let prohibited = Set(setting.options.strings("prohibited_texts").map { $0.lowercased() })
+        let prohibited = Set(setting.options.strings("prohibited_texts").map(Self.linkWords))
         let ignored = setting.options.text("ignored_pattern")
         let regex = ignored.isEmpty ? nil : try? Regex<AnyRegexOutput>(ignored)
         for index in links {
@@ -62,9 +62,10 @@ extension RecommendedRule {
             case .emptyLink:
                 if destination.isEmpty || destination == "#" { try emit(node.range, setting: setting, sink: &sink) }
             case .descriptiveLinkText:
-                let text = facts.text(index)
-                if prohibited.contains(text.lowercased()) {
-                    try emit(node.range, setting: setting, sink: &sink, arguments: ["text": .string(text)])
+                guard let label = Self.plainLabel(facts.document, link: index) else { continue }
+                let raw = String(decoding: facts.document.source[label.lowerBound..<label.upperBound], as: UTF8.self)
+                if prohibited.contains(Self.linkWords(raw)) {
+                    try emit(label, setting: setting, sink: &sink, arguments: ["text": .string(facts.text(index))])
                 }
             case .linkFragments:
                 guard destination.hasPrefix("#"), destination.count > 1 else { continue }
@@ -88,6 +89,42 @@ extension RecommendedRule {
             default: break
             }
         }
+    }
+
+    /// The source range of a bracketed link's text when it holds only text,
+    /// emphasis, strikethrough and breaks. Autolinks and labels containing
+    /// code, HTML, images or extension nodes are not judged.
+    static func plainLabel(_ document: Document, link: Int) -> SourceRange? {
+        let node = document.nodes[link]
+        guard node.range.lowerBound < document.source.count, document.source[node.range.lowerBound] == 91 else { return nil }
+        let children = document.children(of: link)
+        guard let first = children.first, let last = children.last else { return nil }
+        var pending = children
+        while let next = pending.popLast() {
+            switch document.nodes[next].data {
+            case .text, .softBreak, .hardBreak: break
+            case .emphasis, .strong, .strikethrough: pending += document.children(of: next)
+            default: return nil
+            }
+        }
+        return SourceRange(document.nodes[first].range.lowerBound, document.nodes[last].range.upperBound)
+    }
+
+    /// Lowercased words of a link text: every scalar that is not a letter or
+    /// number separates words, so markup, punctuation and spacing are ignored.
+    static func linkWords(_ text: String) -> String {
+        var words: [String] = [], word = ""
+        for scalar in text.lowercased().unicodeScalars {
+            switch scalar.properties.generalCategory {
+            case .uppercaseLetter, .lowercaseLetter, .titlecaseLetter, .modifierLetter, .otherLetter,
+                 .decimalNumber, .letterNumber, .otherNumber:
+                word.unicodeScalars.append(scalar)
+            default:
+                if !word.isEmpty { words.append(word); word = "" }
+            }
+        }
+        if !word.isEmpty { words.append(word) }
+        return words.joined(separator: " ")
     }
 
     /// Named native GitHub-style slug profile: lowercase letters/numbers/marks,

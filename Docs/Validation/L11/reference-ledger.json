@@ -12,6 +12,8 @@
   },
   "equivalence": {
     "unverified": "Mapped by documentation only; no executed comparison yet.",
+    "verified": "Defaults, every option and normalised findings with ranges match the pinned reference in an executed comparison; fix parity is tracked separately.",
+    "differs": "An executed comparison found a deliberate, documented difference; the alias is not applied.",
     "none": "No native rule claims this entry."
   },
   "references": [
@@ -924,7 +926,7 @@
       "rules": [
         "gmsetzer.lint.heading-increment"
       ],
-      "equivalence": "unverified"
+      "equivalence": "verified"
     },
     {
       "reference": "markdownlint",
@@ -974,7 +976,7 @@
       "rules": [
         "gmsetzer.lint.trailing-spaces"
       ],
-      "equivalence": "unverified"
+      "equivalence": "verified"
     },
     {
       "reference": "markdownlint",
@@ -984,7 +986,7 @@
       "rules": [
         "gmsetzer.lint.hard-tabs"
       ],
-      "equivalence": "unverified"
+      "equivalence": "verified"
     },
     {
       "reference": "markdownlint",
@@ -1004,7 +1006,7 @@
       "rules": [
         "gmsetzer.lint.multiple-blank-lines"
       ],
-      "equivalence": "unverified"
+      "equivalence": "verified"
     },
     {
       "reference": "markdownlint",
@@ -1094,7 +1096,7 @@
       "rules": [
         "gmsetzer.lint.duplicate-heading"
       ],
-      "equivalence": "unverified"
+      "equivalence": "verified"
     },
     {
       "reference": "markdownlint",
@@ -1274,7 +1276,7 @@
       "rules": [
         "gmsetzer.lint.empty-link"
       ],
-      "equivalence": "unverified"
+      "equivalence": "verified"
     },
     {
       "reference": "markdownlint",
@@ -1304,7 +1306,7 @@
       "rules": [
         "gmsetzer.lint.image-alt-text"
       ],
-      "equivalence": "unverified"
+      "equivalence": "verified"
     },
     {
       "reference": "markdownlint",
@@ -1324,7 +1326,7 @@
       "rules": [
         "gmsetzer.lint.final-newline"
       ],
-      "equivalence": "unverified"
+      "equivalence": "verified"
     },
     {
       "reference": "markdownlint",
@@ -1364,7 +1366,7 @@
       "rules": [
         "gmsetzer.lint.link-fragments"
       ],
-      "equivalence": "unverified"
+      "equivalence": "verified"
     },
     {
       "reference": "markdownlint",
@@ -1374,7 +1376,8 @@
       "rules": [
         "gmsetzer.lint.undefined-reference"
       ],
-      "equivalence": "unverified"
+      "equivalence": "differs",
+      "note": "CommonMark matches reference labels by Unicode case folding; the reference lowercases only. See Docs/Validation/L11/alias-acceptance.json."
     },
     {
       "reference": "markdownlint",
@@ -1384,7 +1387,7 @@
       "rules": [
         "gmsetzer.lint.unused-definition"
       ],
-      "equivalence": "unverified"
+      "equivalence": "verified"
     },
     {
       "reference": "markdownlint",
@@ -1414,7 +1417,7 @@
       "rules": [
         "gmsetzer.lint.table-column-count"
       ],
-      "equivalence": "unverified"
+      "equivalence": "verified"
     },
     {
       "reference": "markdownlint",
@@ -1434,7 +1437,7 @@
       "rules": [
         "gmsetzer.lint.descriptive-link-text"
       ],
-      "equivalence": "unverified"
+      "equivalence": "verified"
     },
     {
       "reference": "markdownlint",

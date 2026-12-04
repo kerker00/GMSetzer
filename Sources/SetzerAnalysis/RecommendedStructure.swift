@@ -7,7 +7,7 @@ extension RecommendedRule {
         if !duplicates {
             let pattern = setting.options.text("front_matter_title")
             if !facts.nodes(NodeKind("frontmatter.block")).isEmpty, !pattern.isEmpty,
-               let regex = try? Regex<AnyRegexOutput>(pattern) {
+               let regex = try? Regex<AnyRegexOutput>(pattern).ignoresCase() {
                 for node in facts.nodes(NodeKind("frontmatter.block")) {
                     let projection = LintProjection(facts.document, node: node)
                     let text = String(decoding: projection.bytes, as: UTF8.self)
@@ -104,7 +104,9 @@ extension RecommendedRule {
                     && (last.next == facts.document.source.count || blank(facts.line(containing: last.next)))
                 let start = line.start == 0 && facts.document.source.starts(with: [0xEF, 0xBB, 0xBF]) ? 3 : line.start
                 let removal = root ? SourceRange(start, last.next) : node.range
-                try emit(node.range, setting: setting, sink: &sink, arguments: ["label": .string(definition.spelling)],
+                var end = node.range.upperBound
+                while end > node.range.lowerBound, [UInt8(10), 13].contains(facts.document.source[end - 1]) { end -= 1 }
+                try emit(SourceRange(node.range.lowerBound, end), setting: setting, sink: &sink, arguments: ["label": .string(definition.spelling)],
                     fix: (removal, [], root && isolated ? .safe : .reviewRequired))
             }
         } else {
@@ -128,7 +130,8 @@ extension RecommendedRule {
             guard case .table(let attributes) = facts.document.nodes[table].data else { continue }
             for row in facts.document.children(of: table) {
                 guard !sink.isCancelled() else { throw LintStop.cancelled }
-                let raw = LintProjection(facts.document, node: row).bytes
+                let projection = LintProjection(facts.document, node: row)
+                let raw = projection.bytes
                 var start = 0, end = raw.count
                 while start < end, [UInt8(32), 9, 10, 13].contains(raw[start]) { start += 1 }
                 while end > start, [UInt8(32), 9, 10, 13].contains(raw[end - 1]) { end -= 1 }
@@ -136,11 +139,15 @@ extension RecommendedRule {
                 for offset in start..<end where raw[offset] == 124 && (offset == start || raw[offset - 1] != 92) {
                     pipes.append(offset)
                 }
-                let count = pipes.count + 1 - (pipes.first == start ? 1 : 0) - (pipes.last == end - 1 ? 1 : 0)
-                if count != attributes.alignments.count {
-                    try emit(facts.document.nodes[row].range, setting: setting, sink: &sink,
-                        arguments: ["expected": .integer(attributes.alignments.count), "actual": .integer(count)])
-                }
+                let leading = pipes.first == start ? 1 : 0
+                let count = pipes.count + 1 - leading - (pipes.last == end - 1 ? 1 : 0)
+                let expected = attributes.alignments.count
+                guard count != expected, end > start else { continue }
+                // Extra cells: from the delimiter before the first surplus cell.
+                // Missing cells: the row's last character, where they belong.
+                let range = count > expected ? projection.range(pipes[expected - 1 + leading], end) : projection.range(end - 1, end)
+                try emit(range, setting: setting, sink: &sink,
+                    arguments: ["expected": .integer(expected), "actual": .integer(count)])
             }
         }
     }

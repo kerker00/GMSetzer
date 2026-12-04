@@ -1,0 +1,2268 @@
+{
+  "reference": {
+    "catalogue": "markdownlint",
+    "revision": "92992da11c2da77f8c4261378563098f3dc77f80",
+    "version": "0.42.2"
+  },
+  "fixtures": {
+    "recommended-cases": "523c80bd8c4efe531c1af5f162517f8db63b861af33c923a8e48358d3930dca7",
+    "whitespace-cases": "9ccb441300a7be374aacaf383c22e42e6d4ec3c1018258f16c2458d1d5ae93c2",
+    "alias-cases": "60a42800905ccf02043546b64cb527c8757956c128e5f294f6a406d44977cf21"
+  },
+  "options": {
+    "MD001": {
+      "front_matter_title": {
+        "type": "string",
+        "default": "^\\s*title\\s*[:=]"
+      }
+    },
+    "MD009": {
+      "br_spaces": {
+        "type": "integer",
+        "default": 2,
+        "minimum": 0
+      },
+      "code_blocks": {
+        "type": "boolean",
+        "default": false
+      },
+      "list_item_empty_lines": {
+        "type": "boolean",
+        "default": false
+      },
+      "strict": {
+        "type": "boolean",
+        "default": false
+      }
+    },
+    "MD010": {
+      "code_blocks": {
+        "type": "boolean",
+        "default": true
+      },
+      "ignore_code_languages": {
+        "type": "array",
+        "default": [],
+        "items": "string"
+      },
+      "spaces_per_tab": {
+        "type": "integer",
+        "default": 1,
+        "minimum": 0
+      }
+    },
+    "MD012": {
+      "maximum": {
+        "type": "integer",
+        "default": 1,
+        "minimum": 1
+      }
+    },
+    "MD024": {
+      "siblings_only": {
+        "type": "boolean",
+        "default": false
+      }
+    },
+    "MD042": {},
+    "MD045": {},
+    "MD047": {},
+    "MD051": {
+      "ignore_case": {
+        "type": "boolean",
+        "default": false
+      },
+      "ignored_pattern": {
+        "type": "string",
+        "default": ""
+      }
+    },
+    "MD052": {
+      "ignored_labels": {
+        "type": "array",
+        "default": [
+          "x"
+        ],
+        "items": "string"
+      },
+      "shortcut_syntax": {
+        "type": "boolean",
+        "default": false
+      }
+    },
+    "MD053": {
+      "ignored_definitions": {
+        "type": "array",
+        "default": [
+          "//"
+        ],
+        "items": "string"
+      }
+    },
+    "MD056": {},
+    "MD059": {
+      "prohibited_texts": {
+        "type": "array",
+        "default": [
+          "click here",
+          "here",
+          "link",
+          "more"
+        ],
+        "items": "string"
+      }
+    }
+  },
+  "cases": [
+    {
+      "file": "recommended-cases",
+      "name": "first heading is free",
+      "reference": "MD001",
+      "source": "#### Harbor\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "recommended-cases",
+      "name": "a skipped heading level",
+      "reference": "MD001",
+      "source": "## Harbor\n\n##### Sound\n",
+      "options": {},
+      "findings": [
+        [
+          3
+        ]
+      ]
+    },
+    {
+      "file": "recommended-cases",
+      "name": "decreases are permitted",
+      "reference": "MD001",
+      "source": "##### Harbor\n\n# Sound\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "recommended-cases",
+      "name": "metadata title counts as h1",
+      "reference": "MD001",
+      "source": "---\ntitle: Harbor\n---\n\n### Sound\n",
+      "options": {},
+      "findings": [
+        [
+          5
+        ]
+      ]
+    },
+    {
+      "file": "recommended-cases",
+      "name": "metadata title can be disabled",
+      "reference": "MD001",
+      "source": "---\ntitle: Harbor\n---\n\n### Sound\n",
+      "options": {
+        "front_matter_title": ""
+      },
+      "findings": []
+    },
+    {
+      "file": "recommended-cases",
+      "name": "custom title pattern",
+      "reference": "MD001",
+      "source": "---\ncaption: Harbor\n---\n\n### Sound\n",
+      "options": {
+        "front_matter_title": "^caption:"
+      },
+      "findings": [
+        [
+          5
+        ]
+      ]
+    },
+    {
+      "file": "recommended-cases",
+      "name": "exact heading duplicate",
+      "reference": "MD024",
+      "source": "# Harbor\n\n## Harbor\n",
+      "options": {},
+      "findings": [
+        [
+          3
+        ]
+      ]
+    },
+    {
+      "file": "recommended-cases",
+      "name": "case is distinct",
+      "reference": "MD024",
+      "source": "# Harbor\n\n## harbor\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "recommended-cases",
+      "name": "markup spelling is distinct",
+      "reference": "MD024",
+      "source": "# Harbor *sound*\n\n## Harbor sound\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "recommended-cases",
+      "name": "internal whitespace is distinct",
+      "reference": "MD024",
+      "source": "# Harbor  sound\n\n## Harbor sound\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "recommended-cases",
+      "name": "same title different parent",
+      "reference": "MD024",
+      "source": "# Guide\n\n## North\n\n### Notes\n\n## South\n\n### Notes\n",
+      "options": {
+        "siblings_only": true
+      },
+      "findings": []
+    },
+    {
+      "file": "recommended-cases",
+      "name": "same title global",
+      "reference": "MD024",
+      "source": "# Guide\n\n## North\n\n### Notes\n\n## South\n\n### Notes\n",
+      "options": {},
+      "findings": [
+        [
+          9
+        ]
+      ]
+    },
+    {
+      "file": "recommended-cases",
+      "name": "one trailing space",
+      "reference": "MD009",
+      "source": "harbor \n",
+      "options": {},
+      "findings": [
+        [
+          1,
+          7,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "recommended-cases",
+      "name": "two trailing spaces default",
+      "reference": "MD009",
+      "source": "harbor  \n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "recommended-cases",
+      "name": "three trailing spaces",
+      "reference": "MD009",
+      "source": "harbor   \n",
+      "options": {},
+      "findings": [
+        [
+          1,
+          7,
+          3
+        ]
+      ]
+    },
+    {
+      "file": "recommended-cases",
+      "name": "strict unused break",
+      "reference": "MD009",
+      "source": "harbor  \n",
+      "options": {
+        "strict": true
+      },
+      "findings": [
+        [
+          1,
+          7,
+          2
+        ]
+      ]
+    },
+    {
+      "file": "recommended-cases",
+      "name": "strict real break",
+      "reference": "MD009",
+      "source": "harbor  \nsound\n",
+      "options": {
+        "strict": true
+      },
+      "findings": []
+    },
+    {
+      "file": "recommended-cases",
+      "name": "tab is not a break",
+      "reference": "MD009",
+      "source": "harbor\t\n",
+      "options": {},
+      "findings": [
+        [
+          1,
+          7,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "recommended-cases",
+      "name": "code is excluded by default",
+      "reference": "MD009",
+      "source": "```text\nharbor \n```\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "recommended-cases",
+      "name": "code can be included",
+      "reference": "MD009",
+      "source": "```text\nharbor \n```\n",
+      "options": {
+        "code_blocks": true
+      },
+      "findings": [
+        [
+          2,
+          7,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "recommended-cases",
+      "name": "zero break spaces",
+      "reference": "MD009",
+      "source": "harbor  \nsound\n",
+      "options": {
+        "br_spaces": 0
+      },
+      "findings": [
+        [
+          1,
+          7,
+          2
+        ]
+      ]
+    },
+    {
+      "file": "recommended-cases",
+      "name": "custom break count",
+      "reference": "MD009",
+      "source": "harbor   \nsound\n",
+      "options": {
+        "br_spaces": 3
+      },
+      "findings": []
+    },
+    {
+      "file": "recommended-cases",
+      "name": "list blank indentation allowed",
+      "reference": "MD009",
+      "source": "- harbor\n  \n  sound\n",
+      "options": {
+        "strict": true,
+        "list_item_empty_lines": true
+      },
+      "findings": []
+    },
+    {
+      "file": "recommended-cases",
+      "name": "list blank indentation rejected",
+      "reference": "MD009",
+      "source": "- harbor\n  \n  sound\n",
+      "options": {
+        "strict": true
+      },
+      "findings": [
+        [
+          2,
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "file": "recommended-cases",
+      "name": "empty destination",
+      "reference": "MD042",
+      "source": "[harbor]()\n",
+      "options": {},
+      "findings": [
+        [
+          1,
+          1,
+          10
+        ]
+      ]
+    },
+    {
+      "file": "recommended-cases",
+      "name": "empty fragment",
+      "reference": "MD042",
+      "source": "[harbor](#)\n",
+      "options": {},
+      "findings": [
+        [
+          1,
+          1,
+          11
+        ]
+      ]
+    },
+    {
+      "file": "recommended-cases",
+      "name": "nonempty destination",
+      "reference": "MD042",
+      "source": "[harbor](https://example.invalid)\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "recommended-cases",
+      "name": "reference with empty fragment",
+      "reference": "MD042",
+      "source": "[harbor][anchor]\n\n[anchor]: #\n",
+      "options": {},
+      "findings": [
+        [
+          1,
+          1,
+          16
+        ]
+      ]
+    },
+    {
+      "file": "recommended-cases",
+      "name": "image without alt",
+      "reference": "MD045",
+      "source": "![](chart.png)\n",
+      "options": {},
+      "findings": [
+        [
+          1,
+          1,
+          14
+        ]
+      ]
+    },
+    {
+      "file": "recommended-cases",
+      "name": "image with alt",
+      "reference": "MD045",
+      "source": "![Sound chart](chart.png)\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "recommended-cases",
+      "name": "whitespace alt is nonempty",
+      "reference": "MD045",
+      "source": "![ ](chart.png)\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "recommended-cases",
+      "name": "HTML image without alt",
+      "reference": "MD045",
+      "source": "<img src=\"chart.png\">\n",
+      "options": {},
+      "findings": [
+        [
+          1,
+          1,
+          21
+        ]
+      ]
+    },
+    {
+      "file": "recommended-cases",
+      "name": "HTML image hidden",
+      "reference": "MD045",
+      "source": "<img src=\"chart.png\" aria-hidden=\"true\">\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "recommended-cases",
+      "name": "HTML quoted false image",
+      "reference": "MD045",
+      "source": "<div title=\"<img src=x>\"></div>\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "recommended-cases",
+      "name": "image-like code is excluded",
+      "reference": "MD045",
+      "source": "`![](chart.png)`\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "recommended-cases",
+      "name": "fragment target exists",
+      "reference": "MD051",
+      "source": "# Sound Chart\n\n[chart](#sound-chart)\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "recommended-cases",
+      "name": "fragment target missing",
+      "reference": "MD051",
+      "source": "# Sound Chart\n\n[chart](#unknown)\n",
+      "options": {},
+      "findings": [
+        [
+          3,
+          1,
+          17
+        ]
+      ]
+    },
+    {
+      "file": "recommended-cases",
+      "name": "fragment wrong case",
+      "reference": "MD051",
+      "source": "# Harbor\n\n[chart](#Harbor)\n",
+      "options": {},
+      "findings": [
+        [
+          3,
+          1,
+          16
+        ]
+      ]
+    },
+    {
+      "file": "recommended-cases",
+      "name": "fragment case can be ignored",
+      "reference": "MD051",
+      "source": "# Harbor\n\n[chart](#Harbor)\n",
+      "options": {
+        "ignore_case": true
+      },
+      "findings": []
+    },
+    {
+      "file": "recommended-cases",
+      "name": "duplicate slug suffix",
+      "reference": "MD051",
+      "source": "# Harbor\n\n# Harbor\n\n[second](#harbor-1)\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "recommended-cases",
+      "name": "unicode encoded fragment",
+      "reference": "MD051",
+      "source": "# Café 中文\n\n[chart](#caf%C3%A9-%E4%B8%AD%E6%96%87)\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "recommended-cases",
+      "name": "HTML id anchor",
+      "reference": "MD051",
+      "source": "<span id=\"checkpoint\"></span>\n\n[go](#checkpoint)\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "recommended-cases",
+      "name": "explicit heading anchor",
+      "reference": "MD051",
+      "source": "# Harbor {#checkpoint}\n\n[go](#checkpoint)\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "recommended-cases",
+      "name": "special fragments",
+      "reference": "MD051",
+      "source": "[top](#top)\n[line](#L12C2-L14C6)\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "recommended-cases",
+      "name": "ignored generated fragment",
+      "reference": "MD051",
+      "source": "[plot](#plot-17)\n",
+      "options": {
+        "ignored_pattern": "^plot-"
+      },
+      "findings": []
+    },
+    {
+      "file": "recommended-cases",
+      "name": "undefined full reference",
+      "reference": "MD052",
+      "source": "[Harbor][unlisted]\n",
+      "options": {},
+      "findings": [
+        [
+          1,
+          1,
+          18
+        ]
+      ]
+    },
+    {
+      "file": "recommended-cases",
+      "name": "undefined collapsed reference",
+      "reference": "MD052",
+      "source": "[Harbor][]\n",
+      "options": {},
+      "findings": [
+        [
+          1,
+          1,
+          10
+        ]
+      ]
+    },
+    {
+      "file": "recommended-cases",
+      "name": "shortcut ignored",
+      "reference": "MD052",
+      "source": "[Harbor]\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "recommended-cases",
+      "name": "shortcut requested",
+      "reference": "MD052",
+      "source": "[Harbor]\n",
+      "options": {
+        "shortcut_syntax": true
+      },
+      "findings": [
+        [
+          1,
+          1,
+          8
+        ]
+      ]
+    },
+    {
+      "file": "recommended-cases",
+      "name": "ignored label",
+      "reference": "MD052",
+      "source": "[Harbor][allowed]\n",
+      "options": {
+        "ignored_labels": [
+          "allowed"
+        ]
+      },
+      "findings": []
+    },
+    {
+      "file": "recommended-cases",
+      "name": "escaped brackets",
+      "reference": "MD052",
+      "source": "\\[Harbor][unlisted]\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "recommended-cases",
+      "name": "inline code reference",
+      "reference": "MD052",
+      "source": "`[Harbor][unlisted]`\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "recommended-cases",
+      "name": "full Unicode case fold",
+      "reference": "MD052",
+      "source": "[route][STRASSE]\n\n[Straße]: /route\n",
+      "options": {},
+      "findings": [
+        [
+          1,
+          1,
+          16
+        ]
+      ]
+    },
+    {
+      "file": "recommended-cases",
+      "name": "defined reference is needed",
+      "reference": "MD053",
+      "source": "[Harbor][route]\n\n[route]: /harbor\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "recommended-cases",
+      "name": "unused definition",
+      "reference": "MD053",
+      "source": "[route]: /harbor\n",
+      "options": {},
+      "findings": [
+        [
+          1,
+          1,
+          16
+        ]
+      ]
+    },
+    {
+      "file": "recommended-cases",
+      "name": "duplicate definition",
+      "reference": "MD053",
+      "source": "[Harbor][route]\n\n[route]: /harbor\n[route]: /sound\n",
+      "options": {},
+      "findings": [
+        [
+          4,
+          1,
+          15
+        ]
+      ]
+    },
+    {
+      "file": "recommended-cases",
+      "name": "ignored comment definition",
+      "reference": "MD053",
+      "source": "[//]: # (a note)\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "recommended-cases",
+      "name": "code does not use a definition",
+      "reference": "MD053",
+      "source": "`[Harbor][route]`\n\n[route]: /harbor\n",
+      "options": {},
+      "findings": [
+        [
+          3,
+          1,
+          16
+        ]
+      ]
+    },
+    {
+      "file": "recommended-cases",
+      "name": "shortcut uses definition",
+      "reference": "MD053",
+      "source": "[route]\n\n[route]: /harbor\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "recommended-cases",
+      "name": "uneven table body",
+      "reference": "MD056",
+      "source": "| Name | Depth |\n| --- | --- |\n| Harbor |\n| Sound | 4 | extra |\n",
+      "options": {},
+      "findings": [
+        [
+          3,
+          10,
+          1
+        ],
+        [
+          4,
+          13,
+          9
+        ]
+      ]
+    },
+    {
+      "file": "recommended-cases",
+      "name": "escaped table pipes",
+      "reference": "MD056",
+      "source": "| Name | Depth |\n| --- | --- |\n| A\\|B | 7 |\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "recommended-cases",
+      "name": "generic link text",
+      "reference": "MD059",
+      "source": "[click here](/harbor)\n",
+      "options": {},
+      "findings": [
+        [
+          1,
+          2,
+          10
+        ]
+      ]
+    },
+    {
+      "file": "recommended-cases",
+      "name": "descriptive link text",
+      "reference": "MD059",
+      "source": "[Harbor chart](/harbor)\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "recommended-cases",
+      "name": "generic case variation",
+      "reference": "MD059",
+      "source": "[Click Here](/harbor)\n",
+      "options": {},
+      "findings": [
+        [
+          1,
+          2,
+          10
+        ]
+      ]
+    },
+    {
+      "file": "recommended-cases",
+      "name": "custom prohibited text",
+      "reference": "MD059",
+      "source": "[weiter](/harbor)\n",
+      "options": {
+        "prohibited_texts": [
+          "weiter"
+        ]
+      },
+      "findings": [
+        [
+          1,
+          2,
+          6
+        ]
+      ]
+    },
+    {
+      "file": "recommended-cases",
+      "name": "HTML links ignored",
+      "reference": "MD059",
+      "source": "<a href=\"/harbor\">click here</a>\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "whitespace-cases",
+      "name": "tab between words",
+      "reference": "MD010",
+      "source": "Harbor\tSound\n",
+      "options": {},
+      "findings": [
+        [
+          1,
+          7,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "whitespace-cases",
+      "name": "tab in list continuation indentation",
+      "reference": "MD010",
+      "source": "- Harbor\n\n\tSound\n",
+      "options": {},
+      "findings": [
+        [
+          3,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "whitespace-cases",
+      "name": "each tab run is one finding",
+      "reference": "MD010",
+      "source": "a\tb\t\tc\n",
+      "options": {},
+      "findings": [
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          1,
+          4,
+          2
+        ]
+      ]
+    },
+    {
+      "file": "whitespace-cases",
+      "name": "fenced code is checked by default",
+      "reference": "MD010",
+      "source": "```\n\tharbor\n```\n",
+      "options": {},
+      "findings": [
+        [
+          2,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "whitespace-cases",
+      "name": "code blocks can be excluded",
+      "reference": "MD010",
+      "source": "```\n\tharbor\n```\n",
+      "options": {
+        "code_blocks": false
+      },
+      "findings": []
+    },
+    {
+      "file": "whitespace-cases",
+      "name": "ignored fenced language",
+      "reference": "MD010",
+      "source": "```Make\n\tall\n```\n",
+      "options": {
+        "ignore_code_languages": [
+          "make"
+        ]
+      },
+      "findings": []
+    },
+    {
+      "file": "whitespace-cases",
+      "name": "indented code has no language",
+      "reference": "MD010",
+      "source": "    a\tb\n",
+      "options": {
+        "ignore_code_languages": [
+          "make"
+        ]
+      },
+      "findings": [
+        [
+          1,
+          6,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "whitespace-cases",
+      "name": "no tabs",
+      "reference": "MD010",
+      "source": "Harbor Sound\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "whitespace-cases",
+      "name": "two blank lines",
+      "reference": "MD012",
+      "source": "Harbor\n\n\nSound\n",
+      "options": {},
+      "findings": [
+        [
+          3
+        ]
+      ]
+    },
+    {
+      "file": "whitespace-cases",
+      "name": "a higher maximum",
+      "reference": "MD012",
+      "source": "Harbor\n\n\nSound\n",
+      "options": {
+        "maximum": 2
+      },
+      "findings": []
+    },
+    {
+      "file": "whitespace-cases",
+      "name": "each excess line",
+      "reference": "MD012",
+      "source": "Harbor\n\n\n\nSound\n",
+      "options": {},
+      "findings": [
+        [
+          3
+        ],
+        [
+          4
+        ]
+      ]
+    },
+    {
+      "file": "whitespace-cases",
+      "name": "whitespace-only lines are blank",
+      "reference": "MD012",
+      "source": "Harbor\n\n \t\nSound\n",
+      "options": {},
+      "findings": [
+        [
+          3
+        ]
+      ]
+    },
+    {
+      "file": "whitespace-cases",
+      "name": "fenced code content",
+      "reference": "MD012",
+      "source": "```\n\n\n\n```\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "whitespace-cases",
+      "name": "indented code interior",
+      "reference": "MD012",
+      "source": "    a\n\n\n    b\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "whitespace-cases",
+      "name": "blank lines at the end",
+      "reference": "MD012",
+      "source": "Harbor\n\n\n",
+      "options": {},
+      "findings": [
+        [
+          3
+        ],
+        [
+          4
+        ]
+      ]
+    },
+    {
+      "file": "whitespace-cases",
+      "name": "blank lines at the start",
+      "reference": "MD012",
+      "source": "\n\nHarbor\n",
+      "options": {},
+      "findings": [
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "file": "whitespace-cases",
+      "name": "HTML comment block",
+      "reference": "MD012",
+      "source": "<!--\n\n\n-->\n",
+      "options": {},
+      "findings": [
+        [
+          3
+        ]
+      ]
+    },
+    {
+      "file": "whitespace-cases",
+      "name": "CRLF blank lines",
+      "reference": "MD012",
+      "source": "Harbor\r\n\r\n\r\nSound\r\n",
+      "options": {},
+      "findings": [
+        [
+          3
+        ]
+      ]
+    },
+    {
+      "file": "whitespace-cases",
+      "name": "missing final newline",
+      "reference": "MD047",
+      "source": "Harbor",
+      "options": {},
+      "findings": [
+        [
+          1,
+          6,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "whitespace-cases",
+      "name": "final newline present",
+      "reference": "MD047",
+      "source": "Harbor\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "whitespace-cases",
+      "name": "empty document",
+      "reference": "MD047",
+      "source": "",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "whitespace-cases",
+      "name": "missing after several lines",
+      "reference": "MD047",
+      "source": "Harbor\nSound",
+      "options": {},
+      "findings": [
+        [
+          2,
+          5,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "whitespace-cases",
+      "name": "CRLF final newline",
+      "reference": "MD047",
+      "source": "Harbor\r\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "whitespace-cases",
+      "name": "whitespace-only last line",
+      "reference": "MD047",
+      "source": "Harbor\n  ",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "alias-cases",
+      "name": "default title pattern ignores case",
+      "reference": "MD001",
+      "source": "---\nTITLE: Harbor\n---\n\n### Deep\n",
+      "options": {},
+      "findings": [
+        [
+          5
+        ]
+      ]
+    },
+    {
+      "file": "alias-cases",
+      "name": "default title pattern allows equals and indentation",
+      "reference": "MD001",
+      "source": "---\n  title = Harbor\n---\n\n### Deep\n",
+      "options": {},
+      "findings": [
+        [
+          5
+        ]
+      ]
+    },
+    {
+      "file": "alias-cases",
+      "name": "custom title pattern ignores case",
+      "reference": "MD001",
+      "source": "---\nCAPTION: Harbor\n---\n\n### Deep\n",
+      "options": {
+        "front_matter_title": "^caption:"
+      },
+      "findings": [
+        [
+          5
+        ]
+      ]
+    },
+    {
+      "file": "alias-cases",
+      "name": "title pattern must match a line start",
+      "reference": "MD001",
+      "source": "---\nsubtitle: Harbor\n---\n\n### Deep\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "alias-cases",
+      "name": "title on a later metadata line",
+      "reference": "MD001",
+      "source": "---\nlayout: page\ntitle: Harbor\n---\n\n### Deep\n",
+      "options": {},
+      "findings": [
+        [
+          6
+        ]
+      ]
+    },
+    {
+      "file": "alias-cases",
+      "name": "TOML metadata title",
+      "reference": "MD001",
+      "source": "+++\ntitle = 'Harbor'\n+++\n\n### Deep\n",
+      "options": {},
+      "findings": [
+        [
+          5
+        ]
+      ]
+    },
+    {
+      "file": "alias-cases",
+      "name": "setext headings count",
+      "reference": "MD001",
+      "source": "Harbor\n======\n\n### Deep\n",
+      "options": {},
+      "findings": [
+        [
+          4
+        ]
+      ]
+    },
+    {
+      "file": "alias-cases",
+      "name": "range covers all trailing spaces",
+      "reference": "MD009",
+      "source": "Harbor   \nSound\n",
+      "options": {},
+      "findings": [
+        [
+          1,
+          7,
+          3
+        ]
+      ]
+    },
+    {
+      "file": "alias-cases",
+      "name": "code can be included with fenced code",
+      "reference": "MD009",
+      "source": "```\nHarbor  \n```\n",
+      "options": {
+        "code_blocks": true
+      },
+      "findings": []
+    },
+    {
+      "file": "alias-cases",
+      "name": "empty list line indentation rejected without strict",
+      "reference": "MD009",
+      "source": "- Harbor\n  \n  Sound\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "alias-cases",
+      "name": "empty list line indentation allowed without strict",
+      "reference": "MD009",
+      "source": "- Harbor\n  \n  Sound\n",
+      "options": {
+        "list_item_empty_lines": true
+      },
+      "findings": []
+    },
+    {
+      "file": "alias-cases",
+      "name": "break spaces at paragraph end",
+      "reference": "MD009",
+      "source": "Harbor  \n\nSound\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "alias-cases",
+      "name": "break spaces at paragraph end in strict mode",
+      "reference": "MD009",
+      "source": "Harbor  \n\nSound\n",
+      "options": {
+        "strict": true
+      },
+      "findings": [
+        [
+          1,
+          7,
+          2
+        ]
+      ]
+    },
+    {
+      "file": "alias-cases",
+      "name": "one break space permitted",
+      "reference": "MD009",
+      "source": "Harbor \nSound  \n",
+      "options": {
+        "br_spaces": 1
+      },
+      "findings": [
+        [
+          1,
+          7,
+          1
+        ],
+        [
+          2,
+          6,
+          2
+        ]
+      ]
+    },
+    {
+      "file": "alias-cases",
+      "name": "trailing spaces after non-ASCII text",
+      "reference": "MD009",
+      "source": "Straße 😀   \n",
+      "options": {},
+      "findings": [
+        [
+          1,
+          10,
+          3
+        ]
+      ]
+    },
+    {
+      "file": "alias-cases",
+      "name": "code spans are excluded with code blocks",
+      "reference": "MD010",
+      "source": "`a\tb` and\tc\n\n    \tx\n\n```\n\ty\n```\n",
+      "options": {
+        "code_blocks": false
+      },
+      "findings": [
+        [
+          1,
+          10,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "alias-cases",
+      "name": "code languages compare case insensitively",
+      "reference": "MD010",
+      "source": "```js\n\tx\n```\n\n```py\n\ty\n```\n",
+      "options": {
+        "ignore_code_languages": [
+          "JS"
+        ]
+      },
+      "findings": [
+        [
+          6,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "alias-cases",
+      "name": "spaces per tab does not change findings",
+      "reference": "MD010",
+      "source": "a\tb\n",
+      "options": {
+        "spaces_per_tab": 4
+      },
+      "findings": [
+        [
+          1,
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "alias-cases",
+      "name": "large spaces per tab is valid",
+      "reference": "MD010",
+      "source": "a\tb\n",
+      "options": {
+        "spaces_per_tab": 40
+      },
+      "findings": [
+        [
+          1,
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "alias-cases",
+      "name": "tab ranges use UTF-16 columns",
+      "reference": "MD010",
+      "source": "Straße 😀\t\tx\n",
+      "options": {},
+      "findings": [
+        [
+          1,
+          10,
+          2
+        ]
+      ]
+    },
+    {
+      "file": "alias-cases",
+      "name": "tab in a code span is checked by default",
+      "reference": "MD010",
+      "source": "`a\tb`\n",
+      "options": {},
+      "findings": [
+        [
+          1,
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "alias-cases",
+      "name": "one blank line before the end",
+      "reference": "MD012",
+      "source": "Harbor\n\n",
+      "options": {},
+      "findings": [
+        [
+          3
+        ]
+      ]
+    },
+    {
+      "file": "alias-cases",
+      "name": "a higher maximum at the end",
+      "reference": "MD012",
+      "source": "Harbor\n\n\n",
+      "options": {
+        "maximum": 2
+      },
+      "findings": [
+        [
+          4
+        ]
+      ]
+    },
+    {
+      "file": "alias-cases",
+      "name": "blank lines in an HTML block",
+      "reference": "MD012",
+      "source": "<div>\n\n\nHarbor\n</div>\n",
+      "options": {},
+      "findings": [
+        [
+          3
+        ]
+      ]
+    },
+    {
+      "file": "alias-cases",
+      "name": "blank lines in metadata",
+      "reference": "MD012",
+      "source": "---\na: 1\n\n\nb: 2\n---\n\nHarbor\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "alias-cases",
+      "name": "quote markers are not blank",
+      "reference": "MD012",
+      "source": "> a\n>\n>\n> b\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "alias-cases",
+      "name": "blank lines inside a list",
+      "reference": "MD012",
+      "source": "- a\n\n\n- b\n",
+      "options": {},
+      "findings": [
+        [
+          3
+        ]
+      ]
+    },
+    {
+      "file": "alias-cases",
+      "name": "an empty document",
+      "reference": "MD012",
+      "source": "",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "alias-cases",
+      "name": "only blank lines",
+      "reference": "MD012",
+      "source": "\n\n\n",
+      "options": {},
+      "findings": [
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ]
+      ]
+    },
+    {
+      "file": "alias-cases",
+      "name": "siblings only reports repeated siblings",
+      "reference": "MD024",
+      "source": "# A\n\n## B\n\n# C\n\n## B\n\n## B\n",
+      "options": {
+        "siblings_only": true
+      },
+      "findings": [
+        [
+          9
+        ]
+      ]
+    },
+    {
+      "file": "alias-cases",
+      "name": "setext and ATX duplicates",
+      "reference": "MD024",
+      "source": "Harbor\n======\n\n# Harbor\n",
+      "options": {},
+      "findings": [
+        [
+          4
+        ]
+      ]
+    },
+    {
+      "file": "alias-cases",
+      "name": "closing hashes are not content",
+      "reference": "MD024",
+      "source": "## Harbor ##\n\n## Harbor\n",
+      "options": {},
+      "findings": [
+        [
+          3
+        ]
+      ]
+    },
+    {
+      "file": "alias-cases",
+      "name": "range covers the whole link",
+      "reference": "MD042",
+      "source": "See [Harbor]() now\n",
+      "options": {},
+      "findings": [
+        [
+          1,
+          5,
+          10
+        ]
+      ]
+    },
+    {
+      "file": "alias-cases",
+      "name": "empty angle destination",
+      "reference": "MD042",
+      "source": "[Harbor](<>)\n",
+      "options": {},
+      "findings": [
+        [
+          1,
+          1,
+          12
+        ]
+      ]
+    },
+    {
+      "file": "alias-cases",
+      "name": "range after non-ASCII text",
+      "reference": "MD042",
+      "source": "Straße 😀 [x](#)\n",
+      "options": {},
+      "findings": [
+        [
+          1,
+          11,
+          6
+        ]
+      ]
+    },
+    {
+      "file": "alias-cases",
+      "name": "range covers the whole image",
+      "reference": "MD045",
+      "source": "See ![](/harbor.png) now\n",
+      "options": {},
+      "findings": [
+        [
+          1,
+          5,
+          16
+        ]
+      ]
+    },
+    {
+      "file": "alias-cases",
+      "name": "reference image without alt",
+      "reference": "MD045",
+      "source": "![][logo]\n\n[logo]: /logo.png\n",
+      "options": {},
+      "findings": [
+        [
+          1,
+          1,
+          9
+        ]
+      ]
+    },
+    {
+      "file": "alias-cases",
+      "name": "HTML image range",
+      "reference": "MD045",
+      "source": "Text <img src=\"a.png\"> end\n",
+      "options": {},
+      "findings": [
+        [
+          1,
+          6,
+          17
+        ]
+      ]
+    },
+    {
+      "file": "alias-cases",
+      "name": "range ends at the last character",
+      "reference": "MD047",
+      "source": "Harbor\nSound",
+      "options": {},
+      "findings": [
+        [
+          2,
+          5,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "alias-cases",
+      "name": "last character outside the BMP",
+      "reference": "MD047",
+      "source": "Harbor 😀",
+      "options": {},
+      "findings": [
+        [
+          1,
+          9,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "alias-cases",
+      "name": "trailing spaces on a content line",
+      "reference": "MD047",
+      "source": "Harbor\n\nSound  ",
+      "options": {},
+      "findings": [
+        [
+          3,
+          7,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "alias-cases",
+      "name": "tab-only last line",
+      "reference": "MD047",
+      "source": "Harbor\n\t",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "alias-cases",
+      "name": "ignored pattern is case sensitive",
+      "reference": "MD051",
+      "source": "[a](#FIG-1)\n",
+      "options": {
+        "ignored_pattern": "^fig-"
+      },
+      "findings": [
+        [
+          1,
+          1,
+          11
+        ]
+      ]
+    },
+    {
+      "file": "alias-cases",
+      "name": "ignored pattern matches anywhere",
+      "reference": "MD051",
+      "source": "[a](#xfig-1)\n",
+      "options": {
+        "ignored_pattern": "fig-"
+      },
+      "findings": []
+    },
+    {
+      "file": "alias-cases",
+      "name": "ignore case still needs a target",
+      "reference": "MD051",
+      "source": "# Harbor\n\n[a](#SOUND)\n",
+      "options": {
+        "ignore_case": true
+      },
+      "findings": [
+        [
+          3,
+          1,
+          11
+        ]
+      ]
+    },
+    {
+      "file": "alias-cases",
+      "name": "fragment range covers the whole link",
+      "reference": "MD051",
+      "source": "See [the harbor](#missing) now\n",
+      "options": {},
+      "findings": [
+        [
+          1,
+          5,
+          22
+        ]
+      ]
+    },
+    {
+      "file": "alias-cases",
+      "name": "ignored labels replace the default",
+      "reference": "MD052",
+      "source": "[a][x]\n[b][Y]\n",
+      "options": {
+        "ignored_labels": [
+          "y"
+        ]
+      },
+      "findings": [
+        [
+          1,
+          1,
+          6
+        ]
+      ]
+    },
+    {
+      "file": "alias-cases",
+      "name": "shortcut ranges",
+      "reference": "MD052",
+      "source": "[a] and [b]\n",
+      "options": {
+        "shortcut_syntax": true
+      },
+      "findings": [
+        [
+          1,
+          1,
+          3
+        ],
+        [
+          1,
+          9,
+          3
+        ]
+      ]
+    },
+    {
+      "file": "alias-cases",
+      "name": "full reference range after text",
+      "reference": "MD052",
+      "source": "Straße [Harbor][sound]\n",
+      "options": {},
+      "findings": [
+        [
+          1,
+          8,
+          15
+        ]
+      ]
+    },
+    {
+      "file": "alias-cases",
+      "name": "default ignores label x",
+      "reference": "MD052",
+      "source": "- [x] task\n- [x][x]\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "alias-cases",
+      "name": "ignored definitions replace the default",
+      "reference": "MD053",
+      "source": "[A]: /x\n[//]: # (comment)\n",
+      "options": {
+        "ignored_definitions": [
+          "a"
+        ]
+      },
+      "findings": [
+        [
+          2,
+          1,
+          17
+        ]
+      ]
+    },
+    {
+      "file": "alias-cases",
+      "name": "definition with a title",
+      "reference": "MD053",
+      "source": "[r]: /harbor \"Harbor\"\n",
+      "options": {},
+      "findings": [
+        [
+          1,
+          1,
+          21
+        ]
+      ]
+    },
+    {
+      "file": "alias-cases",
+      "name": "definition across lines",
+      "reference": "MD053",
+      "source": "[r]:\n  /harbor\n",
+      "options": {},
+      "findings": [
+        [
+          1,
+          1,
+          4
+        ]
+      ]
+    },
+    {
+      "file": "alias-cases",
+      "name": "indented definition",
+      "reference": "MD053",
+      "source": "  [r]: /harbor\n",
+      "options": {},
+      "findings": [
+        [
+          1,
+          1,
+          14
+        ]
+      ]
+    },
+    {
+      "file": "alias-cases",
+      "name": "definition in a block quote",
+      "reference": "MD053",
+      "source": "> [r]: /harbor\n",
+      "options": {},
+      "findings": [
+        [
+          1,
+          1,
+          14
+        ]
+      ]
+    },
+    {
+      "file": "alias-cases",
+      "name": "two unused definitions",
+      "reference": "MD053",
+      "source": "[a]: /x\n[b]: /y\n",
+      "options": {},
+      "findings": [
+        [
+          1,
+          1,
+          7
+        ],
+        [
+          2,
+          1,
+          7
+        ]
+      ]
+    },
+    {
+      "file": "alias-cases",
+      "name": "range starts at the first extra cell",
+      "reference": "MD056",
+      "source": "| a | b |\n|---|---|\n| 1 | 2 | 3 |\n",
+      "options": {},
+      "findings": [
+        [
+          3,
+          9,
+          5
+        ]
+      ]
+    },
+    {
+      "file": "alias-cases",
+      "name": "two extra cells",
+      "reference": "MD056",
+      "source": "| a | b |\n|---|---|\n| 1 | 2 | 3 | 4 |\n",
+      "options": {},
+      "findings": [
+        [
+          3,
+          9,
+          9
+        ]
+      ]
+    },
+    {
+      "file": "alias-cases",
+      "name": "missing cells mark the row end",
+      "reference": "MD056",
+      "source": "| a | b |\n|---|---|\n| 1 |\n",
+      "options": {},
+      "findings": [
+        [
+          3,
+          5,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "alias-cases",
+      "name": "rows without outer pipes",
+      "reference": "MD056",
+      "source": "a | b\n--|--\n1 | 2 | 3\n",
+      "options": {},
+      "findings": [
+        [
+          3,
+          7,
+          3
+        ]
+      ]
+    },
+    {
+      "file": "alias-cases",
+      "name": "single column with an extra cell",
+      "reference": "MD056",
+      "source": "| a |\n|---|\n| 1 | 2 |\n",
+      "options": {},
+      "findings": [
+        [
+          3,
+          5,
+          5
+        ]
+      ]
+    },
+    {
+      "file": "alias-cases",
+      "name": "range covers the link text",
+      "reference": "MD059",
+      "source": "x [here](/x)\n",
+      "options": {},
+      "findings": [
+        [
+          1,
+          4,
+          4
+        ]
+      ]
+    },
+    {
+      "file": "alias-cases",
+      "name": "spaces inside the brackets",
+      "reference": "MD059",
+      "source": "x [ here ](/x)\n",
+      "options": {},
+      "findings": [
+        [
+          1,
+          4,
+          6
+        ]
+      ]
+    },
+    {
+      "file": "alias-cases",
+      "name": "emphasis inside the text",
+      "reference": "MD059",
+      "source": "[**here**](/x)\n[click *here*](/y)\n[~~more~~](/z)\n",
+      "options": {},
+      "findings": [
+        [
+          1,
+          2,
+          8
+        ],
+        [
+          2,
+          2,
+          12
+        ],
+        [
+          3,
+          2,
+          8
+        ]
+      ]
+    },
+    {
+      "file": "alias-cases",
+      "name": "punctuation and symbols separate words",
+      "reference": "MD059",
+      "source": "[here!](/a)\n[(here)](/b)\n[click-here](/c)\n[click_here](/d)\n[...more](/e)\n[more…](/f)\n[here $](/g)\n",
+      "options": {},
+      "findings": [
+        [
+          1,
+          2,
+          5
+        ],
+        [
+          2,
+          2,
+          6
+        ],
+        [
+          3,
+          2,
+          10
+        ],
+        [
+          4,
+          2,
+          10
+        ],
+        [
+          5,
+          2,
+          7
+        ],
+        [
+          6,
+          2,
+          5
+        ],
+        [
+          7,
+          2,
+          6
+        ]
+      ]
+    },
+    {
+      "file": "alias-cases",
+      "name": "apostrophes and inner punctuation",
+      "reference": "MD059",
+      "source": "[here's](/a)\n[her-e](/b)\n[h.e.r.e](/c)\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "alias-cases",
+      "name": "letters outside ASCII are words",
+      "reference": "MD059",
+      "source": "[Hère](/a)\n[Ｈｅｒｅ](/b)\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "alias-cases",
+      "name": "combining marks separate words",
+      "reference": "MD059",
+      "source": "[hére](/a)\n",
+      "options": {
+        "prohibited_texts": [
+          "he re"
+        ]
+      },
+      "findings": [
+        [
+          1,
+          2,
+          5
+        ]
+      ]
+    },
+    {
+      "file": "alias-cases",
+      "name": "code HTML and images are not judged",
+      "reference": "MD059",
+      "source": "[`here`](/a)\n[<b>here</b>](/b)\n[here ![i](/i)](/c)\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "alias-cases",
+      "name": "character references stay raw",
+      "reference": "MD059",
+      "source": "[&copy;](/a)\n[&copy; here](/b)\n",
+      "options": {
+        "prohibited_texts": [
+          "copy",
+          "here"
+        ]
+      },
+      "findings": [
+        [
+          1,
+          2,
+          6
+        ]
+      ]
+    },
+    {
+      "file": "alias-cases",
+      "name": "escapes are punctuation",
+      "reference": "MD059",
+      "source": "[\\*here\\*](/a)\n[here\\!](/b)\n",
+      "options": {},
+      "findings": [
+        [
+          1,
+          2,
+          8
+        ],
+        [
+          2,
+          2,
+          6
+        ]
+      ]
+    },
+    {
+      "file": "alias-cases",
+      "name": "reference links are checked",
+      "reference": "MD059",
+      "source": "[here][r] and [here][]\n\n[r]: /x\n[here]: /y\n",
+      "options": {},
+      "findings": [
+        [
+          1,
+          2,
+          4
+        ],
+        [
+          1,
+          16,
+          4
+        ]
+      ]
+    },
+    {
+      "file": "alias-cases",
+      "name": "autolinks and images are not checked",
+      "reference": "MD059",
+      "source": "<https://here>\n\n![here](/x)\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "alias-cases",
+      "name": "link text across lines",
+      "reference": "MD059",
+      "source": "[click\nhere](/x)\n",
+      "options": {},
+      "findings": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "file": "alias-cases",
+      "name": "prohibited texts are normalised too",
+      "reference": "MD059",
+      "source": "[go](/a)\n[a b](/b)\n[Go!](/c)\n",
+      "options": {
+        "prohibited_texts": [
+          "Go!",
+          " A   B "
+        ]
+      },
+      "findings": [
+        [
+          1,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          3
+        ],
+        [
+          3,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "file": "alias-cases",
+      "name": "an empty prohibited list",
+      "reference": "MD059",
+      "source": "[here](/x)\n",
+      "options": {
+        "prohibited_texts": []
+      },
+      "findings": []
+    },
+    {
+      "file": "alias-cases",
+      "name": "lowercase without case folding",
+      "reference": "MD059",
+      "source": "[HIER](/a)\n[straße](/b)\n",
+      "options": {
+        "prohibited_texts": [
+          "hier",
+          "STRASSE"
+        ]
+      },
+      "findings": [
+        [
+          1,
+          2,
+          4
+        ]
+      ]
+    },
+    {
+      "file": "alias-cases",
+      "name": "link in a table cell",
+      "reference": "MD059",
+      "source": "| a |\n|---|\n| [here](/x) |\n",
+      "options": {},
+      "findings": [
+        [
+          3,
+          4,
+          4
+        ]
+      ]
+    },
+    {
+      "file": "alias-cases",
+      "name": "non-breaking and zero-width spaces",
+      "reference": "MD059",
+      "source": "[here ](/a)\n[here​](/b)\n",
+      "options": {},
+      "findings": [
+        [
+          1,
+          2,
+          5
+        ],
+        [
+          2,
+          2,
+          5
+        ]
+      ]
+    }
+  ]
+}

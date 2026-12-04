@@ -466,7 +466,8 @@
     "rule": "undefined-reference",
     "source": "[route][STRASSE]\n\n[Straße]: /route\n",
     "lines": [],
-    "reference": "MD052"
+    "reference": "MD052",
+    "divergence": "CommonMark matches labels by Unicode case folding, so STRASSE matches Straße; the reference lowercases only and reports the label as undefined."
   },
   {
     "name": "defined reference is needed",
