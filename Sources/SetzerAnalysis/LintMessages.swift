@@ -76,7 +76,7 @@ public enum LintMessages {
     }
 
     static func text(for message: DiagnosticMessage, languageTag: String, catalog: LintRuleCatalog) -> String {
-        guard let template = catalog.messages[message.key] else {
+        guard let template = catalog.messages[message.key] ?? configurationTemplatesByKey[message.key] else {
             return NativeAnalysisMessages.text(for: message, languageTag: languageTag)
         }
         let primary = languageTag.split(separator: "-", maxSplits: 1, omittingEmptySubsequences: false)
@@ -87,4 +87,30 @@ public enum LintMessages {
         default: return message.defaultText
         }
     }
+
+    /// Texts for configuration issues; `{subject}` names the offending item.
+    static let configurationTemplates: [LintMessageTemplate] = [
+        ("invalid-syntax", "Invalid configuration syntax: {subject}.", "Ungültige Konfigurationssyntax: {subject}."),
+        ("unknown-key", "Unknown configuration key “{subject}”.", "Unbekannter Konfigurationsschlüssel „{subject}“."),
+        ("unknown-rule", "Unknown rule selector “{subject}”.", "Unbekannter Regelselektor „{subject}“."),
+        ("unknown-option", "Unknown rule option {subject}.", "Unbekannte Regeloption {subject}."),
+        ("unknown-preset", "Unknown preset “{subject}”.", "Unbekanntes Preset „{subject}“."),
+        ("invalid-value", "Invalid value for {subject}.", "Ungültiger Wert für {subject}."),
+        ("duplicate-key", "Duplicate key “{subject}”.", "Doppelter Schlüssel „{subject}“."),
+        ("ambiguous-selector", "“{subject}” is a foreign rule name; qualify it with its catalogue, e.g. markdownlint/{subject}.",
+         "„{subject}“ ist ein fremder Regelname; bitte mit Katalog angeben, z. B. markdownlint/{subject}."),
+        ("unvalidated-alias", "“{subject}” maps to a rule whose equivalence is not verified yet; it is not applied.",
+         "„{subject}“ verweist auf eine Regel, deren Gleichwertigkeit noch nicht geprüft ist; die Angabe wird nicht angewendet."),
+        ("cycle", "Extended configurations form a cycle through “{subject}”.",
+         "Die geerbten Konfigurationen bilden einen Zyklus über „{subject}“."),
+        ("missing-origin", "Extended configuration “{subject}” was not supplied.",
+         "Die geerbte Konfiguration „{subject}“ wurde nicht übergeben."),
+        ("layer-order", "Extended configuration “{subject}” must be applied before this layer.",
+         "Die geerbte Konfiguration „{subject}“ muss vor dieser Schicht angewendet werden."),
+        ("unsupported-construct", "Unsupported configuration construct: {subject}.",
+         "Nicht unterstütztes Konfigurationskonstrukt: {subject}."),
+        ("limit-exceeded", "Configuration limit exceeded: {subject}.", "Konfigurationsgrenze überschritten: {subject}."),
+    ].map { LintMessageTemplate("gmsetzer.lint.configuration." + $0.0, english: $0.1, german: $0.2) }
+
+    static let configurationTemplatesByKey = Dictionary(uniqueKeysWithValues: configurationTemplates.map { ($0.key, $0) })
 }

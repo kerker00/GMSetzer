@@ -119,6 +119,8 @@ public enum LintAnalyzer {
                 continue
             }
             if let reason = skipReason(rule.descriptor, context: context) {
+                // Preset members that need an absent extension simply do not apply.
+                if reason.reason == .missingExtension && setting.whenExtensionsPresent { continue }
                 skipped.append(LintSkippedRule(rule: setting.id, reason: reason.reason, detail: reason.detail))
             } else {
                 runnable.append((rule, setting))
