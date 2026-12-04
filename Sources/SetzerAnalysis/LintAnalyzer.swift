@@ -133,6 +133,8 @@ public enum LintAnalyzer {
             for (rule, setting) in runnable {
                 do {
                     guard !control.isCancelled() else { throw LintStop.cancelled }
+                    let before = sink.findings.count
+                    defer { assertTranslated(sink.findings[before...], rule: rule, catalog: catalog) }
                     try rule.check(walk, setting: setting, into: &sink)
                 } catch LintStop.cancelled {
                     completeness = .cancelled
@@ -151,6 +153,19 @@ public enum LintAnalyzer {
         return LintReport(source: document.source, configurationIdentity: configuration.identity,
                           findings: findings, completeness: completeness,
                           skippedRules: skipped.sorted { $0.rule < $1.rule }, diagnosticReport: diagnostics)
+    }
+
+    /// Debug check: every message a new rule emits has English/German text.
+    private static func assertTranslated(_ findings: ArraySlice<LintFinding>, rule: any LintRule,
+                                         catalog: LintRuleCatalog) {
+        guard !rule.descriptor.id.isLegacy else { return }
+        for finding in findings {
+            let keys = [finding.diagnostic.message.key] + finding.diagnostic.fixes.map(\.message.key)
+                + finding.diagnostic.related.compactMap(\.message?.key)
+            for key in keys {
+                assert(catalog.messages[key] != nil, "\(rule.descriptor.id) emits untranslated message \(key)")
+            }
+        }
     }
 
     private static func skipReason(_ descriptor: LintRuleDescriptor,

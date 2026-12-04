@@ -60,3 +60,4 @@ Applications can use the stable key/argument catalogue for other translations.
 - ``LintFixDescriptor``
 - ``LintFixSafety``
 - ``LintFixConsent``
+- ``LintMessages``

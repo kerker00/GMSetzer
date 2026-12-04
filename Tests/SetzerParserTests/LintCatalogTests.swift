@@ -7,6 +7,7 @@ private let revision = String(repeating: "a", count: 40)
 
 private struct TestRule: LintRule {
     let descriptor: LintRuleDescriptor
+    var messages: [LintMessageTemplate] { testMessages(for: descriptor) }
     func check(_ walk: LintWalk, setting: LintEffectiveRule, into sink: inout LintSink) throws {}
 }
 
@@ -154,5 +155,12 @@ struct LintCatalogTests {
 private extension LintOptionDescriptor {
     func withName(_ name: String) -> LintOptionDescriptor {
         LintOptionDescriptor(name: name, kind: kind, defaultValue: defaultValue, explanation: explanation)
+    }
+}
+
+/// Templates whose English text equals every described default text.
+func testMessages(for descriptor: LintRuleDescriptor) -> [LintMessageTemplate] {
+    LintRuleCatalog.describedMessages(descriptor).map {
+        LintMessageTemplate($0.key, english: $0.defaultText, german: "DE " + $0.defaultText)
     }
 }

@@ -46,6 +46,10 @@ public struct LintSelectorResolution: Hashable, Sendable {
 /// custom-rule form remains possible later without changing public types.
 protocol LintRule: Sendable {
     var descriptor: LintRuleDescriptor { get }
+    /// English/German templates for every message key the rule uses: its
+    /// display name, explanation, option explanations, findings and fix titles.
+    /// The 1.0 rules' finding and fix keys stay with `NativeAnalysisMessages`.
+    var messages: [LintMessageTemplate] { get }
     /// Emits findings for one enabled setting. Must not mutate the document,
     /// reparse or consult anything outside `walk`.
     func check(_ walk: LintWalk, setting: LintEffectiveRule, into sink: inout LintSink) throws
@@ -62,6 +66,8 @@ public struct LintRuleCatalog: Sendable {
     /// Descriptors sorted by ID.
     public let descriptors: [LintRuleDescriptor]
     let rules: [any LintRule]
+    /// Message templates of all rules, by key.
+    let messages: [String: LintMessageTemplate]
     private let index: [LintRuleID: Int]
 
     /// All rules that ship with GMSetzer, including the three 1.0 rules.
@@ -77,13 +83,32 @@ public struct LintRuleCatalog: Sendable {
     init(rules: [any LintRule]) throws {
         let sorted = rules.sorted { $0.descriptor.id < $1.descriptor.id }
         var index: [LintRuleID: Int] = [:]
+        var messages: [String: LintMessageTemplate] = [:]
         for (position, rule) in sorted.enumerated() {
             let descriptor = rule.descriptor
             guard index.updateValue(position, forKey: descriptor.id) == nil else {
                 throw LintCatalogError(rule: descriptor.id.rawValue, detail: "duplicate rule ID")
             }
             try Self.validate(descriptor)
+            for template in rule.messages {
+                guard messages.updateValue(template, forKey: template.key) == nil else {
+                    throw LintCatalogError(rule: descriptor.id.rawValue, detail: "duplicate message key \(template.key)")
+                }
+                guard let english = LintMessageTemplate.placeholders(in: template.english),
+                      let german = LintMessageTemplate.placeholders(in: template.german), english == german,
+                      !template.english.isEmpty, !template.german.isEmpty else {
+                    throw LintCatalogError(rule: descriptor.id.rawValue, detail: "invalid templates for \(template.key)")
+                }
+            }
+            for message in Self.describedMessages(descriptor) {
+                guard let template = messages[message.key],
+                      LintMessageTemplate.render(template.english, arguments: message.arguments) == message.defaultText else {
+                    throw LintCatalogError(rule: descriptor.id.rawValue,
+                        detail: "missing or mismatched English/German text for \(message.key)")
+                }
+            }
         }
+        self.messages = messages
         self.rules = sorted
         self.descriptors = sorted.map(\.descriptor)
         self.index = index
@@ -150,6 +175,18 @@ public struct LintRuleCatalog: Sendable {
         String(decoding: text.utf8.map { (65...90).contains($0) ? $0 + 32 : $0 }, as: UTF8.self)
     }
 
+    /// Messages every descriptor must translate: name, explanation and the
+    /// explanation of every option, including nested object fields.
+    static func describedMessages(_ descriptor: LintRuleDescriptor) -> [DiagnosticMessage] {
+        var result = [descriptor.displayName, descriptor.explanation]
+        var pending = descriptor.options
+        while let option = pending.popLast() {
+            result.append(option.explanation)
+            if case .object(let fields) = option.kind.shape { pending += fields }
+        }
+        return result
+    }
+
     private static func validate(_ descriptor: LintRuleDescriptor) throws {
         let id = descriptor.id.rawValue
         func fail(_ detail: String) -> LintCatalogError { LintCatalogError(rule: id, detail: detail) }
@@ -191,6 +228,7 @@ public struct LintRuleCatalog: Sendable {
 enum LegacyLintRules {
     struct Rule: LintRule {
         let descriptor: LintRuleDescriptor
+        let messages: [LintMessageTemplate]
 
         /// Reuses the 1.0 findings unchanged except for provider and the
         /// configured severity. The existing trailing-whitespace fix only
@@ -207,16 +245,31 @@ enum LegacyLintRules {
     }
 
     static let all: [any LintRule] = [
-        Rule(descriptor: make(.headingLevel, name: "Heading level jump",
-            explanation: "A heading is more than one level deeper than the previous heading.",
-            category: .structure, tags: ["headings"])),
-        Rule(descriptor: make(.duplicateHeading, name: "Duplicate heading",
-            explanation: "A heading repeats the whitespace-collapsed text of an earlier heading in the document.",
-            category: .structure, tags: ["headings"])),
-        Rule(descriptor: make(.trailingWhitespace, name: "Trailing whitespace",
-            explanation: "Spaces or tabs at the end of a prose or heading line that have no Markdown meaning; hard breaks, code and HTML are excluded.",
-            category: .whitespace, tags: ["whitespace"], fixes: .safe)),
+        rule(.headingLevel, category: .structure, tags: ["headings"],
+             name: ("Heading level jump", "Sprung in der Überschriftenebene"),
+             explanation: ("A heading is more than one level deeper than the previous heading.",
+                           "Eine Überschrift liegt mehr als eine Ebene tiefer als die vorherige Überschrift.")),
+        rule(.duplicateHeading, category: .structure, tags: ["headings"],
+             name: ("Duplicate heading", "Doppelte Überschrift"),
+             explanation: ("A heading repeats the whitespace-collapsed text of an earlier heading in the document.",
+                           "Eine Überschrift wiederholt den Text einer früheren Überschrift im Dokument; Leerraum wird dabei zusammengefasst.")),
+        rule(.trailingWhitespace, category: .whitespace, tags: ["whitespace"], fixes: .safe,
+             name: ("Trailing whitespace", "Leerraum am Zeilenende"),
+             explanation: ("Spaces or tabs at the end of a prose or heading line that have no Markdown meaning; hard breaks, code and HTML are excluded.",
+                           "Leerzeichen oder Tabs am Ende einer Text- oder Überschriftenzeile ohne Markdown-Bedeutung; harte Zeilenumbrüche, Code und HTML sind ausgenommen.")),
     ]
+
+    private static func rule(_ native: NativeRule, category: LintCategory, tags: [String],
+                             fixes: LintFixCapability = .none,
+                             name: (english: String, german: String),
+                             explanation: (english: String, german: String)) -> Rule {
+        Rule(descriptor: make(native, name: name.english, explanation: explanation.english,
+                              category: category, tags: tags, fixes: fixes),
+             messages: [
+                LintMessageTemplate(native.rawValue + ".name", english: name.english, german: name.german),
+                LintMessageTemplate(native.rawValue + ".explanation", english: explanation.english, german: explanation.german),
+             ])
+    }
 
     private static func make(_ rule: NativeRule, name: String, explanation: String,
                              category: LintCategory, tags: [String],
