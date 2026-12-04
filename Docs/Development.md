@@ -472,10 +472,17 @@ Bodies, internal storage and private helpers are omitted.
 4. **Values only.** Everything is `Sendable` and `Hashable` where meaningful.
    There is no Foundation, no file or URL type and no application session type.
    The only callbacks are trusted compiled code: cancellation and a supplied tokenizer.
-5. **Built-in rules only in 1.1.** Rules are implemented inside
-   `SetzerAnalysis` and share internal traversals. A public custom-rule
-   protocol is deliberately absent; it can be added later without changing
-   these types (see open decision A).
+5. **Built-in rules only in 1.1, custom rules prepared.** Rules are
+   implemented inside `SetzerAnalysis` and share internal traversals. 1.1 has
+   no public custom-rule protocol (decision A), but the implementation must keep
+   one possible later without changing reviewed types: every built-in rule
+   conforms to one internal rule protocol whose requirements use only public
+   types (`LintRuleDescriptor`, `LintContext`, `Document`, `LintFinding`,
+   `LintFixDescriptor`); shared traversal state is reached through an internal
+   visitor interface that could later be published; `LintRuleCatalog` is built
+   from rule values rather than a hard-coded list, so it can later accept
+   additional rules; and namespaces outside `gmsetzer.` stay reserved for
+   such rules, so admitting them later is an additive change.
 
 **Module placement.** All types below live in `SetzerAnalysis`, except the
 parsing convenience facade, which lives in `GMSetzer`. `SetzerSyntax` gains no
@@ -487,7 +494,7 @@ new public type. The dependency direction is unchanged.
 /// Stable rule identity: `gmsetzer.lint.<name>` or one of the three 1.0 IDs.
 public struct LintRuleID: Hashable, Comparable, Sendable, CustomStringConvertible {
     public let rawValue: String
-    public init?(_ rawValue: String)          // rejects foreign, malformed or empty IDs
+    public init?(_ rawValue: String)          // 1.1: gmsetzer IDs only; other namespaces reserved for custom rules
     public var isLegacy: Bool { get }         // the three `gmsetzer.<name>` 1.0 IDs
     // Static constants are added per rule packet, e.g. `.headingIncrement` (decision D).
 }
@@ -810,7 +817,7 @@ public struct LintFixDescriptor: Hashable, Sendable {
     public let consent: Set<LintFixConsent>          // explicit policy needed before applying
 }
 
-/// Complete-input identity: byte length plus SHA-256 of the whole snapshot
+/// Complete-input identity: byte length plus SHA-512 of the whole snapshot
 /// (decision C), computed by an internal pure-Swift implementation.
 public struct LintSnapshotIdentity: Hashable, Sendable {
     public init(_ source: [UInt8])
@@ -882,14 +889,14 @@ These complete the signatures above. Each is a plain value; `open` marks a
 | `LintSkippedFix` | selection and reason: stale, consent missing, review required, conflict |
 | `LintFixAllResult` | final bytes, rounds used, remaining findings, stop reason (`converged`, `roundLimit`, `repeatedState`, `conflict`, `incomplete`) |
 
-##### Open decisions for the owner
+##### Owner decisions on the proposal
 
-| | Question | Recommendation |
+| | Question | Decision (owner, 4 December 2026) |
 | --- | --- | --- |
-| A | Public custom-rule protocol in 1.1? | No. Built-in rules only; a protocol can be added later without changing these types. Freezing a rule-callback API before 168 rules exist would fix the wrong shape. |
-| B | Finding order | `LintReport` follows the plan (byte location, rule ID, discriminator). `diagnosticReport` keeps the 1.0 `DiagnosticReport` order, which places severity before the code. |
-| C | Complete-snapshot precondition | Byte length plus SHA-256 over the whole snapshot, with an internal pure-Swift SHA-256 and the exact edited bytes. Retaining every full snapshot in a plan would cost memory per document. |
-| D | Static rule-ID constants | Yes. Add `LintRuleID.headingIncrement` and similar constants per packet. This catches typos at compile time and is additive. |
+| A | Public custom-rule protocol in 1.1? | **No**, but the implementation must keep it possible later; see design rule 5 for the binding constraints. |
+| B | Finding order | **As planned:** `LintReport` orders by byte location, rule ID and discriminator. `diagnosticReport` keeps the 1.0 `DiagnosticReport` order, which places severity before the code. |
+| C | Complete-snapshot precondition | **Byte length plus SHA-512** over the whole snapshot, using an internal pure-Swift SHA-512, in addition to the exact edited bytes. Full snapshots are not retained in a plan. |
+| D | Static rule-ID constants such as `LintRuleID.headingIncrement`, added per packet | Open. Recommendation: yes, because typos are caught at compile time and the constants are additive. |
 
 #### Rule families and implementation packets
 
