@@ -1,0 +1,138 @@
+{
+  "description": "Pinned upstream catalogues compared with the GMSetzer Lint reference ledger.",
+  "date": "2026-12-04",
+  "command": "python3 -I Scripts/verify_lint_reference_catalogues.py --fetch <empty-directory>",
+  "ledger": "Docs/Validation/L11/reference-ledger.json",
+  "ledgerSha256": "7c8b15a08227e35e1856b55595021ed344f165ec4668e4c3db0cbc8773d4cb2b",
+  "result": "all seven catalogues match the ledger exactly",
+  "references": [
+    {
+      "reference": "markdownlint",
+      "revision": "92992da11c2da77f8c4261378563098f3dc77f80",
+      "entries": 53,
+      "matches": true,
+      "files": [
+        {
+          "file": "markdownlint-Rules.md",
+          "url": "https://raw.githubusercontent.com/DavidAnson/markdownlint/92992da11c2da77f8c4261378563098f3dc77f80/doc/Rules.md",
+          "bytes": 74325,
+          "sha256": "268995fa33545d0e242ec5fe0f60eea375862861feb7697b378eac9a4bac39aa"
+        }
+      ]
+    },
+    {
+      "reference": "remark-lint",
+      "revision": "ce81d46b649884aae040562c670c588dd32d706d",
+      "entries": 80,
+      "matches": true,
+      "files": [
+        {
+          "file": "remark-lint-readme.md",
+          "url": "https://raw.githubusercontent.com/remarkjs/remark-lint/ce81d46b649884aae040562c670c588dd32d706d/readme.md",
+          "bytes": 38244,
+          "sha256": "3b5d28dc3b22ec848ae9b6caf2150ee5c5793fba36992ab1d6e3f773b2ad073f"
+        }
+      ]
+    },
+    {
+      "reference": "mdsmith",
+      "revision": "28af6a912eaa37361e3a6419363d43400498b9d7",
+      "entries": 74,
+      "matches": true,
+      "files": [
+        {
+          "file": "mdsmith-rules-listing.json",
+          "url": "https://api.github.com/repos/jeduden/mdsmith/contents/internal/rules?ref=28af6a912eaa37361e3a6419363d43400498b9d7",
+          "bytes": 150234,
+          "sha256": "05c8bad8f73b8f7187ea1564cb497307ade85abb3503dd2bffc26acc0229474e"
+        }
+      ]
+    },
+    {
+      "reference": "rumdl",
+      "revision": "7b3d918b5a746ed1ac12003bcc39a2eb09601de9",
+      "entries": 91,
+      "matches": true,
+      "files": [
+        {
+          "file": "rumdl-rules.json",
+          "url": "https://raw.githubusercontent.com/rvben/rumdl/7b3d918b5a746ed1ac12003bcc39a2eb09601de9/rules.json",
+          "bytes": 25559,
+          "sha256": "f3f88dd2b0b07015486ac9ddb1eeea7b8c990df62fce1ac4b9cecaaecba2a4ee"
+        }
+      ]
+    },
+    {
+      "reference": "obsidian-linter",
+      "revision": "4a73414626c3c8bd66329d4f507b724e9a436855",
+      "entries": 68,
+      "matches": true,
+      "files": [
+        {
+          "file": "obsidian-content-rules.md",
+          "url": "https://raw.githubusercontent.com/platers/obsidian-linter/4a73414626c3c8bd66329d4f507b724e9a436855/docs/docs/settings/content-rules.md",
+          "bytes": 36345,
+          "sha256": "ddebdc3f74d298b802ca28b643f8c6ae379217461590f32faac73e1989a82d19"
+        },
+        {
+          "file": "obsidian-footnote-rules.md",
+          "url": "https://raw.githubusercontent.com/platers/obsidian-linter/4a73414626c3c8bd66329d4f507b724e9a436855/docs/docs/settings/footnote-rules.md",
+          "bytes": 5507,
+          "sha256": "7ce92d1fcda2a4456b7377d6296f6613786ae13f7a5f4623832edbc53ad4440e"
+        },
+        {
+          "file": "obsidian-heading-rules.md",
+          "url": "https://raw.githubusercontent.com/platers/obsidian-linter/4a73414626c3c8bd66329d4f507b724e9a436855/docs/docs/settings/heading-rules.md",
+          "bytes": 7354,
+          "sha256": "26ade71755478839d44280791c56539c9e664338a9ae64808101b1e0c6066c9a"
+        },
+        {
+          "file": "obsidian-paste-rules.md",
+          "url": "https://raw.githubusercontent.com/platers/obsidian-linter/4a73414626c3c8bd66329d4f507b724e9a436855/docs/docs/settings/paste-rules.md",
+          "bytes": 9109,
+          "sha256": "e9c7729d75e686b2feb82db50f057518606ce0d25511402b6664c5c948d5955f"
+        },
+        {
+          "file": "obsidian-spacing-rules.md",
+          "url": "https://raw.githubusercontent.com/platers/obsidian-linter/4a73414626c3c8bd66329d4f507b724e9a436855/docs/docs/settings/spacing-rules.md",
+          "bytes": 36618,
+          "sha256": "3398095267c9ae1c9863d46947ac9edae8080bbfd2f4b9cad36adf2129277986"
+        },
+        {
+          "file": "obsidian-yaml-rules.md",
+          "url": "https://raw.githubusercontent.com/platers/obsidian-linter/4a73414626c3c8bd66329d4f507b724e9a436855/docs/docs/settings/yaml-rules.md",
+          "bytes": 40263,
+          "sha256": "a858a122beb34f6877f5494d85cae50bf15b8ce407c3d3320ea7cf8d252f0588"
+        }
+      ]
+    },
+    {
+      "reference": "mado",
+      "revision": "fa8fca7837f235efe5ed1472b237c8f56d72c2b0",
+      "entries": 38,
+      "matches": true,
+      "files": [
+        {
+          "file": "mado-README.md",
+          "url": "https://raw.githubusercontent.com/akiomik/mado/fa8fca7837f235efe5ed1472b237c8f56d72c2b0/README.md",
+          "bytes": 9601,
+          "sha256": "34fc94eaf83f988fd97dc6e402b302c049f0ef55e39e1ae4d2618b132f6e22f6"
+        }
+      ]
+    },
+    {
+      "reference": "gomarklint",
+      "revision": "250fbe1aace625f5c53f27eff3aabd1b2d0e04a0",
+      "entries": 23,
+      "matches": true,
+      "files": [
+        {
+          "file": "gomarklint-rules.md",
+          "url": "https://raw.githubusercontent.com/shinagawa-web/gomarklint/250fbe1aace625f5c53f27eff3aabd1b2d0e04a0/docs/content/docs/rules.md",
+          "bytes": 13326,
+          "sha256": "e7891e9d1c0a286be450e226271cce19ffd6f1f359c3ef5f1f44f768b12ca7e7"
+        }
+      ]
+    }
+  ]
+}
