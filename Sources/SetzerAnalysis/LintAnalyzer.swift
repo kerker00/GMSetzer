@@ -10,6 +10,7 @@ public struct LintRunControl: Sendable {
     public static let defaultMaximumFindings = 10_000
     public static let defaultMaximumDocuments = 10_000
     public static let defaultMaximumWorkspaceBytes = 256 << 20
+    public static let defaultMaximumDirectives = 10_000
 
     /// Findings kept per document.
     public var maximumFindings = defaultMaximumFindings
@@ -17,12 +18,15 @@ public struct LintRunControl: Sendable {
     public var maximumDocuments = defaultMaximumDocuments
     /// Total supplied source bytes in one workspace snapshot.
     public var maximumWorkspaceBytes = defaultMaximumWorkspaceBytes
+    /// Inline directive comments interpreted per document.
+    public var maximumDirectives = defaultMaximumDirectives
     /// Polled between rules and on every emitted finding.
     public var isCancelled: @Sendable () -> Bool = { false }
 
     public init() {}
 
     var findingLimit: Int { max(0, min(maximumFindings, Self.defaultMaximumFindings)) }
+    var directiveLimit: Int { max(0, min(maximumDirectives, Self.defaultMaximumDirectives)) }
 }
 
 /// Whether a report covers everything that was requested. Open set.
@@ -38,6 +42,8 @@ public struct LintCompleteness: RawRepresentable, Hashable, Sendable {
     public static let cancelled = LintCompleteness(rawValue: "cancelled")
     /// At least one enabled rule was skipped; see `skippedRules`.
     public static let incompleteContext = LintCompleteness(rawValue: "incomplete-context")
+    /// Too many inline directives; rules did not run with a partial suppression map.
+    public static let directiveLimitReached = LintCompleteness(rawValue: "directive-limit-reached")
 }
 
 /// Why an enabled rule did not run. Open set.
@@ -92,6 +98,9 @@ public struct LintReport: Sendable {
     public let completeness: LintCompleteness
     /// Enabled rules that did not run, sorted by rule ID.
     public let skippedRules: [LintSkippedRule]
+    /// Invalid or unsupported inline comments in original document coordinates.
+    /// These are never suppressed and are not part of `diagnosticReport`.
+    public let directiveIssues: [LintDirectiveIssue]
     /// The same findings as a validated 1.0 report, in its own order.
     public let diagnosticReport: DiagnosticReport
 }
@@ -128,11 +137,24 @@ public enum LintAnalyzer {
         }
 
         var completeness: LintCompleteness = skipped.isEmpty ? .complete : .incompleteContext
-        var sink = LintSink(limit: control.findingLimit, isCancelled: control.isCancelled)
+        var sink = LintSink(source: document.source, limit: control.findingLimit, isCancelled: control.isCancelled)
+        var directives: LintDirectives?
         if !runnable.isEmpty {
             let walk = LintWalk(document: document, context: context,
                                 enabled: Set(runnable.map(\.setting.id)))
-            for (rule, setting) in runnable {
+            do {
+                directives = try LintDirectives(walk: walk, policy: configuration.directives,
+                                               catalog: catalog, control: control)
+                walk.directives = directives
+                sink.directives = directives
+            } catch LintStop.cancelled { completeness = .cancelled }
+            catch LintStop.directiveLimit { completeness = .directiveLimitReached }
+            // Unused suppressions can be judged only after all ordinary rules.
+            let ordered = runnable.filter { $0.setting.id != .unusedSuppression }
+                + runnable.filter { $0.setting.id == .unusedSuppression }
+            for (rule, setting) in ordered {
+                guard completeness != .cancelled && completeness != .directiveLimitReached else { break }
+                if setting.id == .unusedSuppression && completeness != .complete { continue }
                 do {
                     guard !control.isCancelled() else { throw LintStop.cancelled }
                     let before = sink.findings.count
@@ -154,7 +176,8 @@ public enum LintAnalyzer {
             configurationID: configuration.identity, findings: findings.map(\.diagnostic))
         return LintReport(source: document.source, configurationIdentity: configuration.identity,
                           findings: findings, completeness: completeness,
-                          skippedRules: skipped.sorted { $0.rule < $1.rule }, diagnosticReport: diagnostics)
+                          skippedRules: skipped.sorted { $0.rule < $1.rule },
+                          directiveIssues: directives?.issues ?? [], diagnosticReport: diagnostics)
     }
 
     /// Debug check: every message a new rule emits has English/German text.
@@ -217,22 +240,28 @@ public enum LintAnalyzer {
 
 /// Internal stop signals; never escape `LintAnalyzer`.
 enum LintStop: Error {
-    case cancelled, findingLimit
+    case cancelled, findingLimit, directiveLimit
 }
 
 /// Collects findings, enforcing the finding limit and polling cancellation.
 struct LintSink {
+    let source: [UInt8]
     let limit: Int
     let isCancelled: @Sendable () -> Bool
     private(set) var findings: [LintFinding] = []
+    var directives: LintDirectives?
 
-    init(limit: Int, isCancelled: @escaping @Sendable () -> Bool) {
+    init(source: [UInt8], limit: Int, isCancelled: @escaping @Sendable () -> Bool) {
+        self.source = source
         self.limit = limit
         self.isCancelled = isCancelled
     }
 
     mutating func emit(_ finding: LintFinding) throws {
         guard !isCancelled() else { throw LintStop.cancelled }
+        // A directive must not conceal a malformed rule location or edit.
+        try finding.diagnostic.validate(in: source)
+        if directives?.suppresses(finding) == true { return }
         guard findings.count < limit else { throw LintStop.findingLimit }
         findings.append(finding)
     }
@@ -244,6 +273,7 @@ final class LintWalk {
     let document: Document
     let context: LintContext
     let enabled: Set<LintRuleID>
+    var directives: LintDirectives?
 
     init(document: Document, context: LintContext, enabled: Set<LintRuleID>) {
         self.document = document

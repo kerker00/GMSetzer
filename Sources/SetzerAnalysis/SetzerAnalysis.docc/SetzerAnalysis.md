@@ -51,6 +51,8 @@ Applications can use the stable key/argument catalogue for other translations.
 - ``LintSkippedRule``
 - ``LintSkipReason``
 - ``LintRunControl``
+- ``LintDirectiveIssue``
+- ``LintDirectiveIssueCode``
 - ``LintContext``
 - ``LintDocumentKey``
 - ``LintTokenizer``

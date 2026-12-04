@@ -1294,7 +1294,57 @@ cost; selected callbacks must be measured, not assumed free.
 
 **Planned 1.1:** an additive lint catalogue/configuration/document/workspace/fix API is specified in the [development plan](Development.md#11--comprehensive-native-markdown-linting). Existing `NativeAnalyzer` behaviour and the three-rule `NativeRule` enum remain supported unchanged. No planned name or example in that plan is an available 1.0 API. File/network acquisition and editor underlines remain consumer-owned.
 
-**In development for 1.1 (unreleased, WP03):** the rule catalogue foundation exists. `LintRuleID` validates canonical `gmsetzer.lint.<name>` IDs and the three legacy IDs; `LintRuleDescriptor` carries localisable name/explanation messages, category, tags, scope, default severity, typed options (`LintOptionKind`, `LintValue`, order-preserving `LintObject`), context requirements, required extensions, fix capability and qualified foreign references with separate option/finding/fix parity. `LintRuleCatalog.builtIn` currently describes only the three legacy rules, without foreign references. `resolve(_:profile:)` accepts canonical IDs, tags and qualified foreign references; a bare foreign name such as `MD001` resolves only inside its import profile, and an unverified mapping is reported as `unvalidatedAlias` and never runs. WP04 adds `LintAnalyzer.analyze(_:context:configuration:catalog:control:)`: all enabled rules share one lazily built walk of the document; findings are ordered by location (document-level first, then start offset, line before range, end offset), rule ID and discriminator; `LintRunControl` caps findings at 10,000 per document (callers can lower it) and polls cancellation; exceeding the cap, cancelling or skipping a rule for a missing context fact, extension or workspace scope is reported through `completeness` and `skippedRules`, never as a clean pass. Legacy rule IDs run through `NativeAnalyzer` with unchanged findings; only provider and configured severity differ. No new rule exists yet. WP05 adds `LintMessages.text(for:languageTag:)` with English and German text for every rule name, explanation and option explanation and for every finding and fix title of new rules. Each rule brings its own templates, whose `{name}` placeholders take string or integer arguments; the catalogue rejects a rule with missing, duplicate or placeholder-inconsistent texts. Unknown languages or keys and missing or invalid arguments return the message's default text, and the 1.0 rules' finding texts come unchanged from `NativeAnalysisMessages`. Choosing a language never reruns analysis. WP07 adds native configuration: `LintConfigurationReader.read(_:limits:)` turns caller-supplied JSON or JSONC bytes (`.gmsetzerlint.json(c)`) into a `LintConfigurationLayer` and returns `extends` references unresolved for the host; `LintConfigurationCompiler.compile(_:graph:catalog:limits:)` applies layers from outermost to nearest with presets (`none`, `recommended`, `consistent`, `markdownlint`), selectors, options, path overrides and the directive policy. Every problem becomes a `LintConfigurationIssue` with a range in the configuration bytes and English/German text; invalid parts are dropped and the rest still applies. `LintConfiguration.identity` is canonical and independent of process hashes, and `effectiveRules(for:)` explains each setting's origins. Presets select only rules that exist, so they are still empty; YAML and markdownlint configuration files are reported as unsupported until WP09.
+**In development for 1.1 (unreleased, WP03):** the rule catalogue foundation exists. `LintRuleID` validates canonical `gmsetzer.lint.<name>` IDs and the three legacy IDs; `LintRuleDescriptor` carries localisable name/explanation messages, category, tags, scope, default severity, typed options (`LintOptionKind`, `LintValue`, order-preserving `LintObject`), context requirements, required extensions, fix capability and qualified foreign references with separate option/finding/fix parity. `LintRuleCatalog.builtIn` describes the three legacy rules and, since WP08, the opt-in `gmsetzer.lint.unused-suppression` rule, without foreign alias claims. `resolve(_:profile:)` accepts canonical IDs, tags and qualified foreign references; a bare foreign name such as `MD001` resolves only inside its import profile, and an unverified mapping is reported as `unvalidatedAlias` and never runs. WP04 adds `LintAnalyzer.analyze(_:context:configuration:catalog:control:)`: all enabled rules share one lazily built walk of the document; findings are ordered by location (document-level first, then start offset, line before range, end offset), rule ID and discriminator; `LintRunControl` caps findings at 10,000 per document (callers can lower it) and polls cancellation; exceeding the cap, cancelling or skipping a rule for a missing context fact, extension or workspace scope is reported through `completeness` and `skippedRules`, never as a clean pass. Legacy rule IDs run through `NativeAnalyzer` with unchanged findings; only provider and configured severity differ. Other new rule families arrive in the later work packages. WP05 adds `LintMessages.text(for:languageTag:)` with English and German text for every rule name, explanation and option explanation and for every finding and fix title of new rules. Each rule brings its own templates, whose `{name}` placeholders take string or integer arguments; the catalogue rejects a rule with missing, duplicate or placeholder-inconsistent texts. Unknown languages or keys and missing or invalid arguments return the message's default text, and the 1.0 rules' finding texts come unchanged from `NativeAnalysisMessages`. Choosing a language never reruns analysis. WP07 adds native configuration: `LintConfigurationReader.read(_:limits:)` turns caller-supplied JSON or JSONC bytes (`.gmsetzerlint.json(c)`) into a `LintConfigurationLayer` and returns `extends` references unresolved for the host; `LintConfigurationCompiler.compile(_:graph:catalog:limits:)` applies layers from outermost to nearest with presets (`none`, `recommended`, `consistent`, `markdownlint`), selectors, options, path overrides and the directive policy. Every problem becomes a `LintConfigurationIssue` with a range in the configuration bytes and English/German text; invalid parts are dropped and the rest still applies. `LintConfiguration.identity` is canonical and independent of process hashes, and `effectiveRules(for:)` explains each setting's origins. Presets select only rules that exist, so they are still empty; YAML and markdownlint configuration files are reported as unsupported until WP09.
+
+
+### Native inline directives (1.1 development, WP08)
+
+Configure rules through `LintConfigurationCompiler` first. Eligible HTML comments
+may suppress findings of those rules; they never activate a disabled rule:
+
+```markdown
+<!-- gmsetzer-disable gmsetzer.trailing-whitespace -->
+This region may contain trailing whitespace.
+<!-- gmsetzer-enable gmsetzer.trailing-whitespace -->
+
+<!-- gmsetzer-disable-next-line whitespace -->
+Only the next physical line is excluded.
+```
+
+- Commands: `gmsetzer-disable`, `gmsetzer-enable`, `gmsetzer-disable-line`,
+  `gmsetzer-disable-next-line`, `gmsetzer-disable-file`.
+- Optional selectors are separated by whitespace or commas: canonical rule IDs,
+  catalogue tags, or qualified foreign aliases with a verified mapping. Native
+  names are case-sensitive. No selectors means every catalogued rule. Empty
+  comma fields, unknown commands/selectors, ambiguous bare foreign names and
+  unverified mappings reject the entire comment and change no scope.
+- Region disable starts after its comment, enable ends the region before its
+  comment. Repeating disable replaces the selected rule's previous region.
+  Line commands target the closing delimiter's physical line or its next line.
+  File commands apply to earlier and later source and document-level findings;
+  region enable does not undo a file command. A range must fit wholly inside
+  one scope; adjacent scopes are not joined. Zero-width locations exclude the
+  ending boundary except at EOF, where even an empty final line is addressable.
+- Only parser-recognised HTML comments apply. Code, escaped/entity text, raw
+  script/style/textarea/title content, quoted attributes, PI, CDATA and opaque
+  custom subtrees are excluded. Multiline comments inside lists and blockquotes
+  retain the exact original UTF-8/CRLF positions.
+- `LintReport.directiveIssues` carries invalid/unsupported directive messages
+  separately, in document coordinates, with `LintMessages` English/German
+  lookup. These issues are never suppressed or mixed into `diagnosticReport`.
+  `.complete` still means all enabled runnable rules completed, not that there
+  are no directive issues.
+- Processing is bounded by `LintRunControl.maximumDirectives` (default/maximum
+  10,000). Limit overflow reports `.directiveLimitReached`, with no rules run
+  under a partial map. Suppressed candidates do not consume the finding limit.
+- `gmsetzer.lint.unused-suppression` is an explicit opt-in rule with no automatic
+  removal fix. It reports disable comments that suppressed no finding from an
+  enabled rule. It runs only after a complete ordinary-rule run, does not count
+  its own findings as usage, and lets overlapping applicable scopes share usage.
+  It is not in the native presets and claims no foreign parity yet.
+- `.disabled` ignores all comments. Off mode produces no directive issues.
+  `.markdownlint` currently permits native directives and reports markdownlint
+  commands as unsupported; WP09 supplies that compatibility language.
 
 The planned collection is named **GMSetzer Lint**. New rules use stable,
 descriptive IDs such as `gmsetzer.lint.heading-increment`, with separately

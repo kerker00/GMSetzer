@@ -31,7 +31,8 @@ Since 4 December 2026 CI runs only for release tags and on manual dispatch
 | WP04 analysis | #38 / `8fa26e1` | `LintAnalyzer`, `LintReport`, `LintFinding`, `LintRunControl`, skipped-rule reporting, `LintContext`, `LintFixDescriptor`; `LintConfiguration` is public only as `.off` until WP07 | Same commands, filter `'Lint\|NativeAnalysis'` (29 tests); API check (836 declarations, additive) |
 | WP05 messages | #39 / `c3d8647` | `LintMessages`: English/German templates supplied by every rule and validated by the catalogue; 1.0 findings keep `NativeAnalysisMessages` | Same commands (33 tests); API check (839 declarations, additive) |
 | WP06 measurement harness | #40 / `6f6efc0` | `LintBenchmarks` target in `Tools/` (see [Performance measurements](#performance-measurements)); first measured run deferred to WP10 by owner decision. Also made WP01 upstream evidence reproducible and recorded the full validation above | Full validation at `eaa5e0f` (below); benchmark list only, no measured run |
-| WP07 configuration | open | Layers, compiler, presets, path overrides, directive policy, canonical identity and the JSON/JSONC reader; issues stay separate from findings (details below the table) | Full: `swift test` and `swift test -c release` (298 tests: 285 in 33 suites plus 13 corpus tests); Python suite with `-I` and `-O -I` (76 tests); DocC build; API check (926 declarations, additive) on macOS. Linux x86_64 (PowerG5, Swift 6.4.3, clean `git archive` of `cf30873`): `swift test` and `swift test -c release` pass 298 tests, Python suite 76 tests |
+| WP07 configuration | #41 / `464cb3b` | Layers, compiler, presets, path overrides, directive policy, canonical identity and the JSON/JSONC reader; issues stay separate from findings (details below the table) | Full: `swift test` and `swift test -c release` (298 tests: 285 in 33 suites plus 13 corpus tests); Python suite with `-I` and `-O -I` (76 tests); DocC build; API check (926 declarations, additive) on macOS. Linux x86_64 (PowerG5, Swift 6.4.3, clean `git archive` of `cf30873`): `swift test` and `swift test -c release` pass 298 tests, Python suite 76 tests |
+| WP08 inline directives | `feature/lint-inline-directives`, not yet merged | Native HTML-comment directives, separate directive issues, bounded/cancellable processing and the opt-in `unused-suppression` rule | Full Debug and Release Swift runs on macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3: 318 tests per run (305 in 34 suites plus 13 corpus tests); six DocC archives; API check (944 declarations, additive); ledger check |
 
 WP07 notes. Layers apply from outermost to nearest; a preset first disables every
 rule and enables its members with default severity and options; assignments
@@ -54,6 +55,52 @@ reported as `unsupportedConstruct` until WP09. Deviations from the proposal:
 range, and the issue codes add `invalidSyntax`, `unknownKey`, `unknownPreset`,
 `unvalidatedAlias` and `layerOrder`. Configuration issues have English and
 German texts in `LintMessages`.
+
+WP08 implements native comments only. `gmsetzer-disable` starts a source scope
+at the comment end; `gmsetzer-enable` closes selected scopes before its comment
+and cannot enable a configuration-disabled rule. `gmsetzer-disable-line` and
+`gmsetzer-disable-next-line` use the closing delimiter's physical line and the
+next line respectively, including CRLF and nested container projections.
+`gmsetzer-disable-file` covers the whole snapshot, including document findings.
+A selector list is atomic: one invalid selector rejects the entire comment.
+No list means every catalogued rule; canonical IDs, tags and qualified verified
+aliases resolve in the native profile. Unknown, ambiguous and unvalidated names
+are reported in `LintReport.directiveIssues`, with document-byte ranges and
+English/German text, separately from configuration issues and rule findings.
+
+Only actual comments in AST-recognised HTML are eligible; code, escaped/entity
+literals, opaque custom trees, attributes, PI, CDATA and raw-text element content
+are excluded. Comments can span container prefixes without losing original-byte
+positions. Native line/region suppression requires full finding containment;
+adjacent scopes are not unioned. A repeated region disable replaces that rule's
+previous scope. Empty locations at a scope's end are excluded except at EOF.
+Whole-file suppressions persist independently of region enable comments.
+
+`LintRunControl.maximumDirectives` is capped at 10,000. Exceeding it reports
+`directive-limit-reached` and runs no rule with a partial suppression map;
+cancellation likewise never produces a clean report. Suppressed candidates do
+not consume the finding budget. The new opt-in
+`gmsetzer.lint.unused-suppression` rule runs after ordinary rules and only on a
+complete run; it never counts its own findings as useful suppression and offers
+no removal fix. Overlapping effective suppressions can each be used by the same
+finding. No rumdl alias/parity is claimed before reference acceptance. Policy
+`.disabled` and off mode do not interpret comments. Policy `.markdownlint`
+currently accepts native comments and reports foreign commands as unsupported;
+foreign disable/capture/restore/configure semantics remain WP09.
+
+WP08 validation, 4 December 2026: 20 new `LintDirectiveTests`, including
+CRLF/Unicode/projected source, code/escaped/HTML exclusions, malformed lists,
+alias validation, file/document/empty locations, limits and unused scopes. A
+suppression cannot conceal an invalid rule location or edit: candidate
+validation precedes filtering. `swift test` and `swift test -c release` each
+pass 318 tests on macOS 27.0.1 arm64 / Swift 6.4.2 and Linux x86_64 / Swift
+6.4.3. The Linux source-only snapshot is based on `464cb3b`, with the WP08
+working changes; its SHA-256 is
+`61f874b9b414e01dab78b5e73eef4b9a7f3c28663cd44f0853dcb9cae7e30caf`.
+`python3 -I Scripts/build_documentation.py` builds all six DocC catalogs with
+warnings as errors; `check_public_api.py` reports 944 declarations without
+changing the frozen 1.0 baseline; `check_lint_ledger.py` passes. No benchmark,
+minimum-Swift-6.2 run, Apple cross-build or foreign parity run is claimed.
 
 For WP03–WP05 the complete `swift test`, `swift test -c release` and the full
 Python suite did not run before merge. They were run afterwards on 4 December

@@ -76,7 +76,8 @@ public enum LintMessages {
     }
 
     static func text(for message: DiagnosticMessage, languageTag: String, catalog: LintRuleCatalog) -> String {
-        guard let template = catalog.messages[message.key] ?? configurationTemplatesByKey[message.key] else {
+        guard let template = catalog.messages[message.key] ?? configurationTemplatesByKey[message.key]
+                ?? directiveTemplatesByKey[message.key] else {
             return NativeAnalysisMessages.text(for: message, languageTag: languageTag)
         }
         let primary = languageTag.split(separator: "-", maxSplits: 1, omittingEmptySubsequences: false)
@@ -113,4 +114,17 @@ public enum LintMessages {
     ].map { LintMessageTemplate("gmsetzer.lint.configuration." + $0.0, english: $0.1, german: $0.2) }
 
     static let configurationTemplatesByKey = Dictionary(uniqueKeysWithValues: configurationTemplates.map { ($0.key, $0) })
+
+    static let directiveTemplates: [LintMessageTemplate] = [
+        ("invalid-syntax", "Invalid inline directive syntax: {subject}.", "Ungültige Inline-Anweisung: {subject}."),
+        ("unknown-command", "Unknown inline directive “{subject}”.", "Unbekannte Inline-Anweisung „{subject}“."),
+        ("unknown-rule", "Unknown inline rule selector “{subject}”.", "Unbekannter Inline-Regelselektor „{subject}“."),
+        ("ambiguous-selector", "Qualify the inline selector “{subject}” with its catalogue.",
+         "Inline-Regelselektor „{subject}“ bitte mit seinem Katalog angeben."),
+        ("unvalidated-alias", "Inline alias “{subject}” has no verified mapping and is not applied.",
+         "Inline-Alias „{subject}“ hat keine geprüfte Zuordnung und wird nicht angewendet."),
+        ("unsupported-construct", "Inline directive “{subject}” is not supported yet.",
+         "Inline-Anweisung „{subject}“ wird noch nicht unterstützt."),
+    ].map { LintMessageTemplate("gmsetzer.lint.directive." + $0.0, english: $0.1, german: $0.2) }
+    static let directiveTemplatesByKey = Dictionary(uniqueKeysWithValues: directiveTemplates.map { ($0.key, $0) })
 }

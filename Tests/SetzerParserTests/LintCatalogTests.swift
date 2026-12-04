@@ -39,7 +39,7 @@ struct LintCatalogTests {
 
     @Test func builtInCatalogueDescribesTheLegacyRulesUnchanged() throws {
         let catalog = LintRuleCatalog.builtIn
-        #expect(catalog.descriptors.map(\.id.rawValue) == NativeRule.allCases.map(\.rawValue).sorted())
+        #expect(catalog.descriptors.filter { $0.id.isLegacy }.map(\.id.rawValue) == NativeRule.allCases.map(\.rawValue).sorted())
         for legacy in NativeRule.allCases {
             let descriptor = try #require(catalog.descriptor(for: LintRuleID(legacy)))
             #expect(descriptor.references.isEmpty)
