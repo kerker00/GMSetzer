@@ -13,15 +13,45 @@
     "platform": "darwin",
     "architecture": "arm64"
   },
-  "findingsSHA256": "ee9396a694a89ea61cafee1de293bd5c75d2d8b01ccc3f257039903fbd54d87e",
-  "cases": 169,
-  "comparedNatively": 168,
+  "findingsSHA256": "a8a160bc952cf2038c18b20351734f1a2e7c2f34acc3afbb6bb2e543e22329ea",
+  "cases": 232,
+  "comparedNatively": 226,
   "divergences": [
     {
       "file": "recommended-cases",
       "name": "full Unicode case fold",
       "reference": "MD052",
       "reason": "CommonMark matches labels by Unicode case folding, so STRASSE matches Straße; the reference lowercases only and reports the label as undefined."
+    },
+    {
+      "file": "length-cases",
+      "name": "decomposed accent counts once",
+      "reference": "MD013",
+      "reason": "Native lengths count visible characters; markdownlint counts UTF-16 code units."
+    },
+    {
+      "file": "length-cases",
+      "name": "emoji count once",
+      "reference": "MD013",
+      "reason": "Native lengths count visible characters; markdownlint counts UTF-16 code units."
+    },
+    {
+      "file": "length-cases",
+      "name": "joined emoji count once",
+      "reference": "MD013",
+      "reason": "Native lengths count visible characters; markdownlint counts UTF-16 code units."
+    },
+    {
+      "file": "length-cases",
+      "name": "emphasis around a link and text is reported",
+      "reference": "MD013",
+      "reason": "markdownlint exempts a line that starts with emphasis around a link even when text follows; natively only links and images may stand on the line."
+    },
+    {
+      "file": "length-cases",
+      "name": "footnote definition is measured",
+      "reference": "MD013",
+      "reason": "markdownlint exempts footnote definitions like reference definitions; natively their text is prose and is measured."
     }
   ],
   "rules": {
@@ -138,6 +168,29 @@
       ],
       "optionsExercised": [
         "prohibited_texts"
+      ]
+    },
+    "MD013": {
+      "cases": 63,
+      "options": [
+        "line_length",
+        "heading_line_length",
+        "code_block_line_length",
+        "code_blocks",
+        "tables",
+        "headings",
+        "strict",
+        "stern"
+      ],
+      "optionsExercised": [
+        "line_length",
+        "heading_line_length",
+        "code_block_line_length",
+        "code_blocks",
+        "tables",
+        "headings",
+        "strict",
+        "stern"
       ]
     }
   },

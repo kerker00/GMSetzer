@@ -52,14 +52,15 @@ enum RangeConvention {
 }
 
 /// Physical lines and UTF-16 columns as the reference counts them: LF, CRLF and
-/// CR end a line, and the empty text after a final line ending is a line.
+/// CR end a line, the empty text after a final line ending is a line, and a
+/// leading byte-order mark is removed before columns are counted.
 struct ReferenceLines {
     let source: [UInt8]
     let starts: [Int]
 
     init(_ source: [UInt8]) {
         self.source = source
-        var starts = [0], offset = 0
+        var starts = [source.starts(with: [0xEF, 0xBB, 0xBF]) ? 3 : 0], offset = starts[0]
         while offset < source.count {
             if source[offset] == 13 || source[offset] == 10 {
                 offset += source[offset] == 13 && offset + 1 < source.count && source[offset + 1] == 10 ? 2 : 1
@@ -101,7 +102,7 @@ struct AliasAcceptanceTests {
 
     private static func fixtures() throws -> [String: [String: RecommendedFixture]] {
         var result: [String: [String: RecommendedFixture]] = [:]
-        for file in ["recommended-cases", "whitespace-cases", "alias-cases"] {
+        for file in ["recommended-cases", "whitespace-cases", "alias-cases", "length-cases"] {
             let values = try JSONDecoder().decode([RecommendedFixture].self, from: resource(file))
             result[file] = Dictionary(values.map { ($0.name, $0) }, uniquingKeysWith: { first, _ in first })
         }

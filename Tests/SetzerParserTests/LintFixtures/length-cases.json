@@ -1,0 +1,773 @@
+[
+  {
+    "name": "default limit passes a short line",
+    "rule": "line-length",
+    "source": "Harbor sound.\n",
+    "lines": [],
+    "reference": "MD013"
+  },
+  {
+    "name": "default limit of eighty characters",
+    "rule": "line-length",
+    "source": "word word word word word word word word word word word word word word word word word\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD013"
+  },
+  {
+    "name": "exactly at the limit",
+    "rule": "line-length",
+    "source": "Harbor sou\n",
+    "lines": [],
+    "options": {
+      "line_length": 10
+    },
+    "reference": "MD013"
+  },
+  {
+    "name": "space after the limit is reported",
+    "rule": "line-length",
+    "source": "Harbor sound bay\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "line_length": 10
+    },
+    "reference": "MD013"
+  },
+  {
+    "name": "space only before the limit passes",
+    "rule": "line-length",
+    "source": "Harb or soundings\n",
+    "lines": [],
+    "options": {
+      "line_length": 10
+    },
+    "reference": "MD013"
+  },
+  {
+    "name": "space at the limit-th character is reported",
+    "rule": "line-length",
+    "source": "Harborsou nd\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "line_length": 10
+    },
+    "reference": "MD013"
+  },
+  {
+    "name": "space just before the limit-th character passes",
+    "rule": "line-length",
+    "source": "Harborso und\n",
+    "lines": [],
+    "options": {
+      "line_length": 10
+    },
+    "reference": "MD013"
+  },
+  {
+    "name": "tab after the limit counts as whitespace",
+    "rule": "line-length",
+    "source": "Harborsound\tbay\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "line_length": 10
+    },
+    "reference": "MD013"
+  },
+  {
+    "name": "trailing spaces beyond the limit are reported",
+    "rule": "line-length",
+    "source": "Harborsoun   \n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "line_length": 10
+    },
+    "reference": "MD013"
+  },
+  {
+    "name": "a long word passes by default",
+    "rule": "line-length",
+    "source": "Harborsoundingbay\n",
+    "lines": [],
+    "options": {
+      "line_length": 10
+    },
+    "reference": "MD013"
+  },
+  {
+    "name": "strict reports a long word",
+    "rule": "line-length",
+    "source": "Harborsoundingbay\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "line_length": 10,
+      "strict": true
+    },
+    "reference": "MD013"
+  },
+  {
+    "name": "stern reports a space anywhere",
+    "rule": "line-length",
+    "source": "Ha rborsoundingbay\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "line_length": 10,
+      "stern": true
+    },
+    "reference": "MD013"
+  },
+  {
+    "name": "stern passes a long word",
+    "rule": "line-length",
+    "source": "Harborsoundingbay\n",
+    "lines": [],
+    "options": {
+      "line_length": 10,
+      "stern": true
+    },
+    "reference": "MD013"
+  },
+  {
+    "name": "several lines and line endings",
+    "rule": "line-length",
+    "source": "short\r\nHarbor sound bay\rok\nHarbor sound bay",
+    "lines": [
+      2,
+      4
+    ],
+    "options": {
+      "line_length": 10
+    },
+    "reference": "MD013"
+  },
+  {
+    "name": "heading limit follows the line limit",
+    "rule": "line-length",
+    "source": "# Harbor sound bay\n",
+    "lines": [],
+    "options": {
+      "line_length": 20
+    },
+    "reference": "MD013"
+  },
+  {
+    "name": "explicit heading limit above the line limit",
+    "rule": "line-length",
+    "source": "# Harbor sound bay\n",
+    "lines": [],
+    "options": {
+      "line_length": 10,
+      "heading_line_length": 80
+    },
+    "reference": "MD013"
+  },
+  {
+    "name": "code limit follows the line limit",
+    "rule": "line-length",
+    "source": "```\nlet harbor = 1\n```\n",
+    "lines": [],
+    "options": {
+      "line_length": 20
+    },
+    "reference": "MD013"
+  },
+  {
+    "name": "heading uses the heading limit",
+    "rule": "line-length",
+    "source": "# Harbor sound bay\n",
+    "lines": [],
+    "options": {
+      "line_length": 10,
+      "heading_line_length": 20
+    },
+    "reference": "MD013"
+  },
+  {
+    "name": "heading over the heading limit",
+    "rule": "line-length",
+    "source": "# Harbor sound bay\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "line_length": 10
+    },
+    "reference": "MD013"
+  },
+  {
+    "name": "headings can be excluded",
+    "rule": "line-length",
+    "source": "# Harbor sound bay\n\nHarbor sound bay\n",
+    "lines": [
+      3
+    ],
+    "options": {
+      "line_length": 10,
+      "headings": false
+    },
+    "reference": "MD013"
+  },
+  {
+    "name": "setext underline belongs to the heading",
+    "rule": "line-length",
+    "source": "Harbor\n=========== =\n",
+    "lines": [
+      2
+    ],
+    "options": {
+      "line_length": 10
+    },
+    "reference": "MD013"
+  },
+  {
+    "name": "code block uses the code limit",
+    "rule": "line-length",
+    "source": "```\nlet harbor = 1\n```\n",
+    "lines": [],
+    "options": {
+      "line_length": 10,
+      "code_block_line_length": 20
+    },
+    "reference": "MD013"
+  },
+  {
+    "name": "code block over the code limit",
+    "rule": "line-length",
+    "source": "```\nlet harbor = 1\n```\n",
+    "lines": [
+      2
+    ],
+    "options": {
+      "line_length": 10
+    },
+    "reference": "MD013"
+  },
+  {
+    "name": "fence line is part of the code block",
+    "rule": "line-length",
+    "source": "```swift title=harbor bay\nx\n```\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "line_length": 10
+    },
+    "reference": "MD013"
+  },
+  {
+    "name": "indented code block",
+    "rule": "line-length",
+    "source": "    let harbor = 1\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "line_length": 10
+    },
+    "reference": "MD013"
+  },
+  {
+    "name": "code blocks can be excluded",
+    "rule": "line-length",
+    "source": "```\nlet harbor = 1\n```\n",
+    "lines": [],
+    "options": {
+      "line_length": 10,
+      "code_blocks": false
+    },
+    "reference": "MD013"
+  },
+  {
+    "name": "table rows",
+    "rule": "line-length",
+    "source": "| Harbor | Sound bay |\n| - | - |\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "line_length": 10
+    },
+    "reference": "MD013"
+  },
+  {
+    "name": "tables can be excluded",
+    "rule": "line-length",
+    "source": "| Harbor | Sound bay |\n| - | - |\n",
+    "lines": [],
+    "options": {
+      "line_length": 10,
+      "tables": false
+    },
+    "reference": "MD013"
+  },
+  {
+    "name": "table without outer pipes",
+    "rule": "line-length",
+    "source": "a | b\n- | -\nHarbor | Sound bay\n",
+    "lines": [
+      3
+    ],
+    "options": {
+      "line_length": 10
+    },
+    "reference": "MD013"
+  },
+  {
+    "name": "block quote prefix counts",
+    "rule": "line-length",
+    "source": "> Harbor sound bay\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "line_length": 10
+    },
+    "reference": "MD013"
+  },
+  {
+    "name": "html block lines are measured",
+    "rule": "line-length",
+    "source": "<div>\nHarbor sound bay\n</div>\n",
+    "lines": [
+      2
+    ],
+    "options": {
+      "line_length": 10
+    },
+    "reference": "MD013"
+  },
+  {
+    "name": "html comment is measured",
+    "rule": "line-length",
+    "source": "<!-- Harbor sound -->\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "line_length": 10
+    },
+    "reference": "MD013"
+  },
+  {
+    "name": "reference definition is exempt",
+    "rule": "line-length",
+    "source": "[x]: https://example.com/harbor \"Sound bay\"\n\n[x]\n",
+    "lines": [],
+    "options": {
+      "line_length": 10
+    },
+    "reference": "MD013"
+  },
+  {
+    "name": "multi-line reference definition is exempt",
+    "rule": "line-length",
+    "source": "[x]:\n  https://example.com/harbor\n  \"Harbor sound bay\"\n\n[x]\n",
+    "lines": [],
+    "options": {
+      "line_length": 10
+    },
+    "reference": "MD013"
+  },
+  {
+    "name": "reference definition is exempt in strict mode",
+    "rule": "line-length",
+    "source": "[x]: https://example.com/harborsound\n\n[x]\n",
+    "lines": [],
+    "options": {
+      "line_length": 10,
+      "strict": true
+    },
+    "reference": "MD013"
+  },
+  {
+    "name": "front matter is exempt",
+    "rule": "line-length",
+    "source": "---\ntitle: Harbor sound bay\n---\n",
+    "lines": [],
+    "options": {
+      "line_length": 10
+    },
+    "extensions": [
+      "frontmatter"
+    ],
+    "reference": "MD013"
+  },
+  {
+    "name": "link-only line is exempt",
+    "rule": "line-length",
+    "source": "[Harbor sound bay](https://example.com)\n",
+    "lines": [],
+    "options": {
+      "line_length": 10
+    },
+    "reference": "MD013"
+  },
+  {
+    "name": "link-only line inside a paragraph",
+    "rule": "line-length",
+    "source": "Harbor\n[Harbor sound bay](https://example.com)\n",
+    "lines": [],
+    "options": {
+      "line_length": 10
+    },
+    "reference": "MD013"
+  },
+  {
+    "name": "image-only line is exempt",
+    "rule": "line-length",
+    "source": "![Harbor sound bay](https://example.com/a.png)\n",
+    "lines": [],
+    "options": {
+      "line_length": 10
+    },
+    "reference": "MD013"
+  },
+  {
+    "name": "emphasized link-only line",
+    "rule": "line-length",
+    "source": "**[Harbor](https://example.com/harbor \"Sound bay\")**\n",
+    "lines": [],
+    "options": {
+      "line_length": 10
+    },
+    "reference": "MD013"
+  },
+  {
+    "name": "several links on one line",
+    "rule": "line-length",
+    "source": "[Harbor sound](https://e.com)[bay](https://e.com)\n",
+    "lines": [],
+    "options": {
+      "line_length": 10
+    },
+    "reference": "MD013"
+  },
+  {
+    "name": "link-only list item",
+    "rule": "line-length",
+    "source": "- [Harbor sound bay](https://example.com)\n",
+    "lines": [],
+    "options": {
+      "line_length": 10
+    },
+    "reference": "MD013"
+  },
+  {
+    "name": "link-only quote line",
+    "rule": "line-length",
+    "source": "> [Harbor sound bay](https://example.com)\n",
+    "lines": [],
+    "options": {
+      "line_length": 10
+    },
+    "reference": "MD013"
+  },
+  {
+    "name": "link-only heading",
+    "rule": "line-length",
+    "source": "# [Harbor sound bay](https://example.com)\n",
+    "lines": [],
+    "options": {
+      "line_length": 10
+    },
+    "reference": "MD013"
+  },
+  {
+    "name": "link-only table cell",
+    "rule": "line-length",
+    "source": "| [Harbor sound bay](https://example.com) |\n| - |\n",
+    "lines": [],
+    "options": {
+      "line_length": 10
+    },
+    "reference": "MD013"
+  },
+  {
+    "name": "nested image link",
+    "rule": "line-length",
+    "source": "[![Harbor sound](https://e.com/i)](https://e.com) \n",
+    "lines": [],
+    "options": {
+      "line_length": 10
+    },
+    "reference": "MD013"
+  },
+  {
+    "name": "text after a link is reported",
+    "rule": "line-length",
+    "source": "[Harbor sound bay](https://e.com) x y\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "line_length": 10
+    },
+    "reference": "MD013"
+  },
+  {
+    "name": "link-only line is reported in strict mode",
+    "rule": "line-length",
+    "source": "[Harbor sound bay](https://example.com)\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "line_length": 10,
+      "strict": true
+    },
+    "reference": "MD013"
+  },
+  {
+    "name": "link-only line passes in stern mode",
+    "rule": "line-length",
+    "source": "[Harbor sound bay](https://example.com)\n",
+    "lines": [],
+    "options": {
+      "line_length": 10,
+      "stern": true
+    },
+    "reference": "MD013"
+  },
+  {
+    "name": "autolinks with text between are reported",
+    "rule": "line-length",
+    "source": "<https://e.com/a> <https://e.com/b>\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "line_length": 10
+    },
+    "reference": "MD013"
+  },
+  {
+    "name": "code span line is reported",
+    "rule": "line-length",
+    "source": "`Harbor sound bay`\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "line_length": 10
+    },
+    "reference": "MD013"
+  },
+  {
+    "name": "hard break line",
+    "rule": "line-length",
+    "source": "Harborsoun  \nx\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "line_length": 10
+    },
+    "reference": "MD013"
+  },
+  {
+    "name": "leading byte-order mark does not count",
+    "rule": "line-length",
+    "source": "﻿Harborsoun x\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "line_length": 10
+    },
+    "reference": "MD013"
+  },
+  {
+    "name": "byte-order mark with a line at the limit",
+    "rule": "line-length",
+    "source": "﻿Harborsou x\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "line_length": 10
+    },
+    "reference": "MD013"
+  },
+  {
+    "name": "precomposed accents are one character",
+    "rule": "line-length",
+    "source": "Hafenbecké é\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "line_length": 10
+    },
+    "reference": "MD013"
+  },
+  {
+    "name": "precomposed accents at the limit",
+    "rule": "line-length",
+    "source": "Hafenbecké\n",
+    "lines": [],
+    "options": {
+      "line_length": 10
+    },
+    "reference": "MD013"
+  },
+  {
+    "name": "decomposed accent counts once",
+    "rule": "line-length",
+    "source": "éééé x\n",
+    "lines": [],
+    "options": {
+      "line_length": 10
+    },
+    "reference": "MD013",
+    "divergence": "Native lengths count visible characters; markdownlint counts UTF-16 code units."
+  },
+  {
+    "name": "emoji count once",
+    "rule": "line-length",
+    "source": "👍👍👍👍👍 x\n",
+    "lines": [],
+    "options": {
+      "line_length": 10
+    },
+    "reference": "MD013",
+    "divergence": "Native lengths count visible characters; markdownlint counts UTF-16 code units."
+  },
+  {
+    "name": "joined emoji count once",
+    "rule": "line-length",
+    "source": "👩‍👩‍👧 x x x x\n",
+    "lines": [],
+    "options": {
+      "line_length": 10
+    },
+    "reference": "MD013",
+    "divergence": "Native lengths count visible characters; markdownlint counts UTF-16 code units."
+  },
+  {
+    "name": "CJK characters count once",
+    "rule": "line-length",
+    "source": "漢漢漢漢漢漢漢漢漢 x\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "line_length": 10
+    },
+    "reference": "MD013"
+  },
+  {
+    "name": "emphasis around a link and text is reported",
+    "rule": "line-length",
+    "source": "*[Harbor](https://e.com) sound bay*\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "line_length": 10
+    },
+    "reference": "MD013",
+    "divergence": "markdownlint exempts a line that starts with emphasis around a link even when text follows; natively only links and images may stand on the line."
+  },
+  {
+    "name": "footnote definition is measured",
+    "rule": "line-length",
+    "source": "x[^1]\n\n[^1]: Harbor sound bay\n",
+    "lines": [
+      3
+    ],
+    "options": {
+      "line_length": 10
+    },
+    "extensions": [
+      "footnotes"
+    ],
+    "reference": "MD013",
+    "divergence": "markdownlint exempts footnote definitions like reference definitions; natively their text is prose and is measured."
+  },
+  {
+    "name": "a no-break space is not a break",
+    "rule": "line-length",
+    "source": "Harborsoundx bay\n",
+    "lines": [],
+    "options": {
+      "line_length": 10
+    },
+    "reference": "MD013"
+  },
+  {
+    "name": "heading length default passes",
+    "rule": "heading-length",
+    "source": "# Harbor sound\n",
+    "lines": []
+  },
+  {
+    "name": "heading length over the default",
+    "rule": "heading-length",
+    "source": "# Harbor sound bay Harbor sound bay Harbor sound bay Harbor sound bay \n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "heading length counts text without markup",
+    "rule": "heading-length",
+    "source": "## *Harbor* [sound](https://example.com/very/long/path)\n",
+    "lines": [],
+    "options": {
+      "maximum": 12
+    }
+  },
+  {
+    "name": "heading length over the limit",
+    "rule": "heading-length",
+    "source": "## Harbor sound bay\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "maximum": 12
+    }
+  },
+  {
+    "name": "setext heading length",
+    "rule": "heading-length",
+    "source": "Harbor sound bay\n----\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "maximum": 12
+    }
+  },
+  {
+    "name": "heading length counts visible characters",
+    "rule": "heading-length",
+    "source": "# ééé\n",
+    "lines": [],
+    "options": {
+      "maximum": 3
+    }
+  },
+  {
+    "name": "closing sequence does not count",
+    "rule": "heading-length",
+    "source": "# Harbor ###\n",
+    "lines": [],
+    "options": {
+      "maximum": 6
+    }
+  }
+]

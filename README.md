@@ -68,9 +68,9 @@ The in-development foundation includes native configuration, scoped inline
 directives and twelve `.recommended` checks for headings, whitespace, links,
 images, references, tables, footnotes and front-matter keys, plus six core
 whitespace and line rules (tabs, blank lines, final newline, line endings,
-indentation, repeated spaces) and nine opt-in text-hygiene checks (typography,
+indentation, repeated spaces), nine opt-in text-hygiene checks (typography,
 invalid UTF-8, invisible characters, mojibake, conflict markers, unclosed
-comments). All thirteen mapped markdownlint rule numbers are accepted aliases
+comments) and line and heading length limits counted in visible characters. All thirteen mapped markdownlint rule numbers are accepted aliases
 after an executed comparison with the pinned reference, and markdownlint
 configuration files (JSON, JSONC, YAML) and comments can be imported. Host
 applications get what a settings screen needs: typed option controls, rule
@@ -79,6 +79,7 @@ writer for `.gmsetzerlint.json`. See the
 [recommended](Docs/README.md#recommended-native-rules),
 [whitespace](Docs/README.md#core-whitespace-rules),
 [text hygiene](Docs/README.md#text-hygiene-rules),
+[length](Docs/README.md#length-rules),
 [alias](Docs/README.md#markdownlint-aliases),
 [import](Docs/README.md#markdownlint-import) and
 [settings](Docs/README.md#host-settings-support) contracts.

@@ -50,7 +50,7 @@ func lintRecommended(_ source: String, rule: LintRuleID, options: LintObject = .
 }
 
 struct RecommendedRuleTests {
-    @Test(arguments: ["recommended-cases", "whitespace-cases", "hygiene-cases", "alias-cases"])
+    @Test(arguments: ["recommended-cases", "whitespace-cases", "hygiene-cases", "alias-cases", "length-cases"])
     func independentlyAuthoredRuleFixtures(file: String) throws {
         let url = try #require(Bundle.module.url(forResource: file, withExtension: "json", subdirectory: "LintFixtures"))
         let fixtures = try JSONDecoder().decode([RecommendedFixture].self, from: Data(contentsOf: url))
