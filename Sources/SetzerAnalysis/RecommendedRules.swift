@@ -114,12 +114,11 @@ struct RecommendedRule: LintRule {
     static func markdownlintEquivalence(identifier: String, hasOptions: Bool) -> LintEquivalence {
         let options: LintParity = hasOptions ? .verified : .notApplicable
         switch identifier {
-        case "MD001", "MD009", "MD010", "MD012", "MD024", "MD042", "MD045", "MD047", "MD051", "MD053", "MD056", "MD059":
+        // MD052 is accepted with one documented deviation (owner decision,
+        // 4 December 2026): labels match by Unicode case folding as CommonMark
+        // requires, so `[x][STRASSE]` finds `[Straße]`; the reference lowercases only.
+        case "MD001", "MD009", "MD010", "MD012", "MD024", "MD042", "MD045", "MD047", "MD051", "MD052", "MD053", "MD056", "MD059":
             return LintEquivalence(optionParity: options, findingParity: .verified, fixParity: .unverified)
-        case "MD052":
-            // Labels match by Unicode case folding as CommonMark requires; the
-            // reference lowercases only, so `[x][STRASSE]` finds `[Straße]` here.
-            return LintEquivalence(optionParity: options, findingParity: .differs, fixParity: .unverified)
         default:
             return .unverified
         }

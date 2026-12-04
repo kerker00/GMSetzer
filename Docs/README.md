@@ -1315,7 +1315,7 @@ let report = try LintAnalyzer.analyze(document, context: context,
 ```
 
 The following IDs have the `gmsetzer.lint.` prefix and default warning severity.
-Since WP09a every MD number except MD052 is an accepted alias; see
+Since WP09a every MD number is an accepted alias; see
 [markdownlint aliases](#markdownlint-aliases) for what was compared.
 The legacy three-rule API keeps its original semantics.
 
@@ -1398,16 +1398,15 @@ so code, HTML, link destinations, markers and indentation are excluded.
 
 ### markdownlint aliases
 
-**Unreleased, WP09a.** Twelve native rules accept their markdownlint selector,
+**Unreleased, WP09a.** Thirteen native rules accept their markdownlint selector,
 for example `markdownlint/MD009` or, inside the markdownlint profile, `MD009`
-and `no-trailing-spaces`; `.markdownlint` enables exactly these twelve. The
+and `no-trailing-spaces`; `.markdownlint` enables exactly these thirteen. The
 mapping is pinned to markdownlint 0.42.2 at revision `92992da`.
 
 | Alias | Native rule | Options | Findings | Fixes |
 | --- | --- | --- | --- | --- |
-| MD001, MD009, MD010, MD012, MD024, MD051, MD053, MD059 | see the tables above | verified | verified | not compared |
+| MD001, MD009, MD010, MD012, MD024, MD051, MD052, MD053, MD059 | see the tables above | verified | verified (MD052: one documented deviation) | not compared |
 | MD042, MD045, MD047, MD056 | see the tables above | none upstream | verified | not compared |
-| MD052 | `undefined-reference` | verified | differs | not compared |
 
 "Verified" means that `Scripts/compare_markdownlint_aliases.mjs` ran 169 of our
 own fixture cases through the pinned release as a black box and
@@ -1419,10 +1418,10 @@ character where the native finding covers the last line, and MD053 marks the
 definition's whole first line, including indentation and quote markers.
 Findings without a reference range are compared by line.
 
-MD052 stays blocked: CommonMark matches reference labels by Unicode case
-folding, so `[route][STRASSE]` uses `[Straße]: /route`; the reference
-lowercases only and reports the label. `markdownlint/MD052` therefore resolves
-as `unvalidatedAlias` and is not applied. Regex options (`front_matter_title`,
+MD052 is accepted with one documented deviation: CommonMark matches reference
+labels by Unicode case folding, so `[route][STRASSE]` uses `[Straße]: /route`;
+the reference lowercases only and reports the label. GMSetzer follows
+CommonMark here, so the alias can report fewer findings for such labels. Regex options (`front_matter_title`,
 `ignored_pattern`) use Swift's regex grammar. Patterns valid in both grammars
 behave alike; JavaScript-only syntax is a configuration issue. Fix proposals
 are native and have not been compared with the reference's fixes. Reading

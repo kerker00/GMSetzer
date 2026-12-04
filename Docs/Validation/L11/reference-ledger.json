@@ -1376,8 +1376,8 @@
       "rules": [
         "gmsetzer.lint.undefined-reference"
       ],
-      "equivalence": "differs",
-      "note": "CommonMark matches reference labels by Unicode case folding; the reference lowercases only. See Docs/Validation/L11/alias-acceptance.json."
+      "equivalence": "verified",
+      "note": "Accepted with one documented deviation (owner decision, 2026-12-04): CommonMark matches reference labels by Unicode case folding; the reference lowercases only. See Docs/Validation/L11/alias-acceptance.json."
     },
     {
       "reference": "markdownlint",

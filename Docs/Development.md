@@ -36,7 +36,7 @@ Since 4 December 2026 CI runs only for release tags and on manual dispatch
 | WP10 recommended slice | #43 / `f61c5d5` | Twelve native preset rules, shared source/reference/HTML facts, English/German messages and advisory fixes; foreign aliases remain unverified | Full Debug/Release on macOS and Linux: 334 tests per run; Python 76 on both; six DocC archives; API 958 declarations; ledger passes. First measured baseline and profiled optimization below; 5 MB full-document timing gate remains open |
 | WP11a core whitespace | #44 / `1730dd0` | Six rules: `hard-tabs`, `multiple-blank-lines`, `final-newline`, `line-ending-style`, `indentation-character`, `multiple-consecutive-spaces`; `.consistent` now includes `final-newline`; 49 own fixture cases; no reference comparison (WP09a covers MD010/MD012/MD047) | macOS arm64 / Swift 6.4.2: `swift test` and `swift test -c release` pass 340 tests each (327 in 36 suites plus 13 corpus tests); Python 76 with `-I` and `-O -I`; ledger; six DocC archives; API 964 declarations, additive. Linux x86_64 / Swift 6.4.3 (PowerG5, clean `git archive` of `e77f69b`): Debug and Release 340 tests, Python 76. Not run: minimum Swift 6.2, Apple cross-builds, benchmarks |
 | WP11b text hygiene | #45 / `cebc545` | Nine opt-in rules: `character-spacing`, `cjk-latin-spacing`, `ellipsis-character`, `hyphenated-line-break`, `invalid-utf8`, `invisible-characters`, `mojibake`, `merge-conflict-markers`, `unclosed-html-comment`; all fixes review-required or none; 67 own fixture cases; no foreign alias | macOS arm64 / Swift 6.4.2: `swift test` and `swift test -c release` pass 346 tests each (333 in 37 suites plus 13 corpus tests); Python 76 with `-I` and `-O -I`; ledger; six DocC archives; API 973 declarations, additive. Linux x86_64 / Swift 6.4.3 (PowerG5, clean `git archive` of `e8f903a`): Debug and Release 346 tests, Python 76. Not run: minimum Swift 6.2, Apple cross-builds, benchmarks |
-| WP09a markdownlint alias acceptance | open | Twelve of the 13 mappings accepted as executable aliases (options and findings verified, fixes not compared); MD052 differs by design (Unicode case folding) and stays blocked; `.markdownlint` now enables the twelve. Native behaviour aligned where the reference is defensible: MD012 counts the empty last line and checks HTML blocks, MD047 accepts a whitespace-only last line, MD010 `code_blocks: false` skips code spans, MD001 title pattern ignores case, MD059 word normalisation; ranges of MD053/MD056/MD059 narrowed | `Scripts/compare_markdownlint_aliases.mjs` against markdownlint 0.42.2 (`92992da`, Node 26.13.1): 169 own cases, 168 match, one documented divergence ([receipt](Validation/L11/alias-acceptance.json)). macOS arm64 / Swift 6.4.2: `swift test` and `swift test -c release` pass 349 tests each (336 in 38 suites plus 13 corpus tests); Python 77 with `-I` and `-O -I`; ledger; six DocC archives; API 973 declarations, unchanged. Linux x86_64 / Swift 6.4.3 (PowerG5, clean `git archive` of `e14336d`): Debug and Release 349 tests, Python 77. Not run: minimum Swift 6.2, Apple cross-builds, benchmarks |
+| WP09a markdownlint alias acceptance | open | All 13 mappings accepted as executable aliases (options and findings verified, fixes not compared); MD052 with one documented deviation (Unicode case folding, owner decision); `.markdownlint` now enables the thirteen. Native behaviour aligned where the reference is defensible: MD012 counts the empty last line and checks HTML blocks, MD047 accepts a whitespace-only last line, MD010 `code_blocks: false` skips code spans, MD001 title pattern ignores case, MD059 word normalisation; ranges of MD053/MD056/MD059 narrowed | `Scripts/compare_markdownlint_aliases.mjs` against markdownlint 0.42.2 (`92992da`, Node 26.13.1): 169 own cases, 168 match, one documented divergence ([receipt](Validation/L11/alias-acceptance.json)). macOS arm64 / Swift 6.4.2: `swift test` and `swift test -c release` pass 349 tests each (336 in 38 suites plus 13 corpus tests); Python 77 with `-I` and `-O -I`; ledger; six DocC archives; API 973 declarations, unchanged. Linux x86_64 / Swift 6.4.3 (PowerG5, clean `git archive` of `e14336d`): Debug and Release 349 tests, Python 77. Not run: minimum Swift 6.2, Apple cross-builds, benchmarks |
 
 WP07 notes. Layers apply from outermost to nearest; a preset first disables every
 rule and enables its members with default severity and options; assignments
@@ -113,7 +113,7 @@ module, with provenance preserved. Unknown custom subtrees remain opaque;
 footnote definitions are traversed because their contents are Markdown.
 Unsupported metadata syntax is an explicit skipped rule with
 `incomplete-context`, never a clean pass. Native regex options use Swift regex
-syntax. `.markdownlint` includes only verified executable mappings (twelve since
+syntax. `.markdownlint` includes only verified executable mappings (thirteen since
 WP09a); selecting an unverified foreign alias is a configuration issue.
 
 The independently authored JSON corpus contains 76 cases. The retained
@@ -141,8 +141,8 @@ agreement, so CI needs no Node. A fixture may declare a `divergence` with its
 reason; only MD052's Unicode case-folding case does. MD047 and MD053 use a
 different range convention, which the test normalises (see Docs/README.md).
 The ledger accepts `verified` and `differs` (with a note) for mapped entries.
-Owner decision pending: MD052 could be accepted with this one documented
-deviation instead of staying blocked.
+Owner decision, 4 December 2026: MD052 is accepted as an alias with this one
+documented deviation; GMSetzer keeps CommonMark's label matching.
 
 The first executed baseline exceeded the 5/50 ms ceilings at 100 KB / 1 MB.
 A scoped 1 MB sampling profile identified temporary child/projection arrays
@@ -1424,8 +1424,8 @@ Quarto, Slidev, Dataview fields, Obsidian inline tags), 2 `host-product`
 (mdsmith git hooks and build-recipe safety) and 1 `excluded` (the obsidian-linter
 paste page's "Limitations" section, which is not a rule). No entry is `alias`
 yet: an alias is assigned only after its mapping is validated. Every mapped
-entry starts as `unverified`; since WP09a, twelve markdownlint entries are
-`verified` and MD052 is `differs`.
+entry starts as `unverified`; since WP09a, all thirteen mapped markdownlint
+entries are `verified` (MD052 with a note on its documented deviation).
 
 Classification moved 24 entries to another packet so that one rule has one
 owner; each keeps its former packet as `plannedPacket`. Examples: all

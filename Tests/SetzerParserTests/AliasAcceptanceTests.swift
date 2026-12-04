@@ -152,16 +152,10 @@ struct AliasAcceptanceTests {
             let reference = try #require(catalog.descriptor(for: id)?.references.first { $0.identifier == identifier })
             let state = entries.first { $0["entry"] as? String == identifier }?["equivalence"] as? String
             #expect(reference.equivalence.fixParity == .unverified)
-            if identifier == "MD052" {
-                #expect(reference.equivalence.findingParity == .differs)
-                #expect(resolution.status == .unvalidatedAlias)
-                #expect(state == "differs")
-            } else {
-                #expect(reference.equivalence.isExecutableAlias, "\(identifier)")
-                #expect(resolution.status == .alias, "\(identifier)")
-                #expect(state == "verified", "\(identifier)")
-                accepted.append(id)
-            }
+            #expect(reference.equivalence.isExecutableAlias, "\(identifier)")
+            #expect(resolution.status == .alias, "\(identifier)")
+            #expect(state == "verified", "\(identifier)")
+            accepted.append(id)
         }
         // No other markdownlint mapping is accepted yet.
         for descriptor in catalog.descriptors {
@@ -174,8 +168,8 @@ struct AliasAcceptanceTests {
         let bare = LintConfigurationCompiler.compile([LintConfigurationLayer(origin: "i", profile: .markdownlint, assignments: [
             LintRuleAssignment(selector: "md047", setting: LintRuleSetting(enabled: true)),
             LintRuleAssignment(selector: "reference-links-images", setting: LintRuleSetting(enabled: true))])])
-        #expect(bare.configuration.effectiveRules(for: nil).map(\.id) == [.finalNewline])
-        #expect(bare.issues.map(\.code) == [.unvalidatedAlias])
+        #expect(bare.configuration.effectiveRules(for: nil).map(\.id) == [.finalNewline, .undefinedReference])
+        #expect(bare.issues.isEmpty)
     }
 
     @Test func optionProfilesMatchThePublishedSchema() throws {
