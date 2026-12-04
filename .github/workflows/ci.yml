@@ -1,10 +1,9 @@
 name: CI
 
+# Owner decision, 4 December 2026: CI no longer runs on pull requests or
+# pushes to main. It runs for release tags (called by release.yml) and on
+# manual dispatch, e.g. `gh workflow run ci.yml --ref main`.
 on:
-  pull_request:
-    branches: [main]
-  push:
-    branches: [main]
   workflow_dispatch:
   workflow_call:
 

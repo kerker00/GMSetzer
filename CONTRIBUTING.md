@@ -23,7 +23,8 @@ checkout may be required. Preserve historical validation records as history.
    prepare the benchmark build/list and follow the measurement instructions
    in [performance measurements](Docs/Development.md#performance-measurements),
    including the direct driver for native Linux. Obtain the owner's confirmation before full benchmark runs
-   or long test runs.
+   or long test runs. CI does not run on pull requests; it runs for release
+   tags and on manual dispatch, so local validation is the PR's evidence.
 4. Follow [feature-docs](.claude/skills/feature-docs/SKILL.md) to update the
    affected documentation with the implementation, including milestone,
    contract and validation changes.
