@@ -7,6 +7,7 @@ private let revision = String(repeating: "a", count: 40)
 
 private struct TestRule: LintRule {
     let descriptor: LintRuleDescriptor
+    func check(_ walk: LintWalk, setting: LintEffectiveRule, into sink: inout LintSink) throws {}
 }
 
 private func rule(_ name: String, tags: [String] = [], options: [LintOptionDescriptor] = [],

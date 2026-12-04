@@ -1,0 +1,264 @@
+public import SetzerSyntax
+
+/// Resource limits and cancellation for one analysis run.
+///
+/// Callers can lower the limits; values above the defaults are clamped to
+/// them. Exceeding a limit or cancelling is never reported as a clean pass.
+/// Rule code is trusted compiled code: limits cannot interrupt a rule in the
+/// middle of its work and establish no hard total time or memory guarantee.
+public struct LintRunControl: Sendable {
+    public static let defaultMaximumFindings = 10_000
+    public static let defaultMaximumDocuments = 10_000
+    public static let defaultMaximumWorkspaceBytes = 256 << 20
+
+    /// Findings kept per document.
+    public var maximumFindings = defaultMaximumFindings
+    /// Documents in one workspace snapshot.
+    public var maximumDocuments = defaultMaximumDocuments
+    /// Total supplied source bytes in one workspace snapshot.
+    public var maximumWorkspaceBytes = defaultMaximumWorkspaceBytes
+    /// Polled between rules and on every emitted finding.
+    public var isCancelled: @Sendable () -> Bool = { false }
+
+    public init() {}
+
+    var findingLimit: Int { max(0, min(maximumFindings, Self.defaultMaximumFindings)) }
+}
+
+/// Whether a report covers everything that was requested. Open set.
+public struct LintCompleteness: RawRepresentable, Hashable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    /// Every enabled, runnable rule ran to completion.
+    public static let complete = LintCompleteness(rawValue: "complete")
+    /// More findings existed than `maximumFindings`; later ones are missing.
+    public static let findingLimitReached = LintCompleteness(rawValue: "finding-limit-reached")
+    /// The run was cancelled; findings are partial.
+    public static let cancelled = LintCompleteness(rawValue: "cancelled")
+    /// At least one enabled rule was skipped; see `skippedRules`.
+    public static let incompleteContext = LintCompleteness(rawValue: "incomplete-context")
+}
+
+/// Why an enabled rule did not run. Open set.
+public struct LintSkipReason: RawRepresentable, Hashable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    /// A required context fact is missing; `detail` names it.
+    public static let missingRequirement = LintSkipReason(rawValue: "missing-requirement")
+    /// A required parser extension is not listed in the context; `detail` names it.
+    public static let missingExtension = LintSkipReason(rawValue: "missing-extension")
+    /// The rule needs a workspace snapshot.
+    public static let workspaceScope = LintSkipReason(rawValue: "workspace-scope")
+    /// The configuration names a rule the catalogue does not contain.
+    public static let unknownRule = LintSkipReason(rawValue: "unknown-rule")
+}
+
+public struct LintSkippedRule: Hashable, Sendable {
+    public let rule: LintRuleID
+    public let reason: LintSkipReason
+    public let detail: String
+}
+
+/// One finding with its rule identity and fix metadata.
+public struct LintFinding: Hashable, Sendable {
+    public let rule: LintRuleID
+    /// The portable finding; its `code` is `rule.rawValue`.
+    public let diagnostic: DocumentDiagnostic
+    /// Stable tie-breaker between findings of one rule at one location.
+    public let discriminator: String
+    /// Safety metadata, parallel to `diagnostic.fixes`.
+    public let fixes: [LintFixDescriptor]
+
+    init(rule: LintRuleID, diagnostic: DocumentDiagnostic, discriminator: String = "",
+         fixes: [LintFixDescriptor] = []) {
+        precondition(diagnostic.code == rule.rawValue, "finding code must be its rule ID")
+        precondition(fixes.map(\.fix) == diagnostic.fixes, "fix metadata must parallel the diagnostic's fixes")
+        self.rule = rule
+        self.diagnostic = diagnostic
+        self.discriminator = discriminator
+        self.fixes = fixes
+    }
+}
+
+/// Findings of one analysis over an exact source snapshot.
+public struct LintReport: Sendable {
+    public let source: [UInt8]
+    public let configurationIdentity: String
+    /// Ordered by location (document-level first, then start offset, line
+    /// before range, end offset), rule ID, discriminator and emission order.
+    public let findings: [LintFinding]
+    public let completeness: LintCompleteness
+    /// Enabled rules that did not run, sorted by rule ID.
+    public let skippedRules: [LintSkippedRule]
+    /// The same findings as a validated 1.0 report, in its own order.
+    public let diagnosticReport: DiagnosticReport
+}
+
+/// Pure single-document analysis of an existing parse.
+public enum LintAnalyzer {
+    public static let provider = "gmsetzer.lint"
+    public static let version = GMSetzerVersion.current
+
+    /// Runs every enabled rule over one shared walk of the document.
+    /// No reparse, no rendering, no source mutation and no effects.
+    ///
+    /// - Throws: a diagnostic validation error if a constructed finding
+    ///   violates its contract.
+    public static func analyze(_ document: Document, context: LintContext = .init(),
+                               configuration: LintConfiguration,
+                               catalog: LintRuleCatalog = .builtIn,
+                               control: LintRunControl = .init()) throws -> LintReport {
+        let enabled = configuration.effectiveRules(for: context.key)
+        var skipped: [LintSkippedRule] = []
+        var runnable: [(rule: any LintRule, setting: LintEffectiveRule)] = []
+        for setting in enabled {
+            guard let rule = catalog.rule(for: setting.id) else {
+                skipped.append(LintSkippedRule(rule: setting.id, reason: .unknownRule, detail: ""))
+                continue
+            }
+            if let reason = skipReason(rule.descriptor, context: context) {
+                skipped.append(LintSkippedRule(rule: setting.id, reason: reason.reason, detail: reason.detail))
+            } else {
+                runnable.append((rule, setting))
+            }
+        }
+
+        var completeness: LintCompleteness = skipped.isEmpty ? .complete : .incompleteContext
+        var sink = LintSink(limit: control.findingLimit, isCancelled: control.isCancelled)
+        if !runnable.isEmpty {
+            let walk = LintWalk(document: document, context: context,
+                                enabled: Set(runnable.map(\.setting.id)))
+            for (rule, setting) in runnable {
+                do {
+                    guard !control.isCancelled() else { throw LintStop.cancelled }
+                    try rule.check(walk, setting: setting, into: &sink)
+                } catch LintStop.cancelled {
+                    completeness = .cancelled
+                    break
+                } catch LintStop.findingLimit {
+                    completeness = .findingLimitReached
+                    break
+                }
+            }
+        }
+
+        let findings = order(sink.findings)
+        let diagnostics = try DiagnosticReport(source: document.source, provider: provider,
+            providerVersion: version, dialect: context.dialect.identifier,
+            configurationID: configuration.identity, findings: findings.map(\.diagnostic))
+        return LintReport(source: document.source, configurationIdentity: configuration.identity,
+                          findings: findings, completeness: completeness,
+                          skippedRules: skipped.sorted { $0.rule < $1.rule }, diagnosticReport: diagnostics)
+    }
+
+    private static func skipReason(_ descriptor: LintRuleDescriptor,
+                                   context: LintContext) -> (reason: LintSkipReason, detail: String)? {
+        if descriptor.scope != .document { return (.workspaceScope, descriptor.scope.rawValue) }
+        for extensionName in descriptor.requiredExtensions.sorted() where !context.extensions.contains(extensionName) {
+            return (.missingExtension, extensionName)
+        }
+        for requirement in descriptor.requirements.sorted(by: { $0.rawValue < $1.rawValue })
+        where !isAvailable(requirement, in: context) {
+            return (.missingRequirement, requirement.rawValue)
+        }
+        return nil
+    }
+
+    /// Facts a single-document context can supply. Workspace facts and facts
+    /// whose context fields arrive with later packets are unavailable here.
+    private static func isAvailable(_ requirement: LintContextRequirement, in context: LintContext) -> Bool {
+        switch requirement {
+        case .documentKey: context.key != nil
+        case .tokenizer: context.tokenizer != nil
+        case .lexicon: !context.lexicons.isEmpty
+        case .pasteFragment: context.pasteFragment != nil
+        default: false
+        }
+    }
+
+    private static func order(_ findings: [LintFinding]) -> [LintFinding] {
+        func key(_ location: DiagnosticLocation) -> (Int, Int, Int, Int) {
+            switch location {
+            case .document: (0, 0, 0, 0)
+            case .line(let start): (1, start, 0, start)
+            case .source(let range): (1, range.lowerBound, 1, range.upperBound)
+            }
+        }
+        return findings.enumerated().sorted { a, b in
+            let left = key(a.element.diagnostic.location), right = key(b.element.diagnostic.location)
+            if left != right { return left < right }
+            if a.element.rule != b.element.rule { return a.element.rule < b.element.rule }
+            if a.element.discriminator != b.element.discriminator {
+                return a.element.discriminator.utf8.lexicographicallyPrecedes(b.element.discriminator.utf8)
+            }
+            return a.offset < b.offset
+        }.map(\.element)
+    }
+}
+
+/// Internal stop signals; never escape `LintAnalyzer`.
+enum LintStop: Error {
+    case cancelled, findingLimit
+}
+
+/// Collects findings, enforcing the finding limit and polling cancellation.
+struct LintSink {
+    let limit: Int
+    let isCancelled: @Sendable () -> Bool
+    private(set) var findings: [LintFinding] = []
+
+    init(limit: Int, isCancelled: @escaping @Sendable () -> Bool) {
+        self.limit = limit
+        self.isCancelled = isCancelled
+    }
+
+    mutating func emit(_ finding: LintFinding) throws {
+        guard !isCancelled() else { throw LintStop.cancelled }
+        guard findings.count < limit else { throw LintStop.findingLimit }
+        findings.append(finding)
+    }
+}
+
+/// Shared, lazily built views of one document for all rules of a run.
+/// Each view is computed at most once, so rules never repeat a traversal.
+final class LintWalk {
+    let document: Document
+    let context: LintContext
+    let enabled: Set<LintRuleID>
+
+    init(document: Document, context: LintContext, enabled: Set<LintRuleID>) {
+        self.document = document
+        self.context = context
+        self.enabled = enabled
+    }
+
+    private var nodesByKind: [NodeKind: [Int]]?
+
+    /// Node indices of `kind` in source preorder. Custom subtrees are opaque:
+    /// the custom node itself is listed, its content is not.
+    func nodes(of kind: NodeKind) -> [Int] {
+        if nodesByKind == nil {
+            var table: [NodeKind: [Int]] = [:]
+            for index in DocumentTraversal(document, includeCustomContent: false) {
+                table[document.nodes[index].kind, default: []].append(index)
+            }
+            nodesByKind = table
+        }
+        return nodesByKind?[kind] ?? []
+    }
+
+    private var legacy: [String: [DocumentDiagnostic]]?
+
+    /// Findings of the enabled 1.0 rules from one shared `NativeAnalyzer` run.
+    func legacyFindings(for id: LintRuleID) throws -> [DocumentDiagnostic] {
+        if legacy == nil {
+            let rules = Set(enabled.compactMap { NativeRule(rawValue: $0.rawValue) })
+            let report = try NativeAnalyzer.analyze(document, dialect: context.dialect,
+                                                    configuration: NativeAnalysisConfiguration(rules: rules))
+            legacy = Dictionary(grouping: report.findings, by: \.code)
+        }
+        return legacy?[id.rawValue] ?? []
+    }
+}
