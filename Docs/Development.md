@@ -14,7 +14,7 @@
 
 ## Current state
 
-**4 December 2026 planning update:** the owner selected comprehensive native linting as 1.1 and paused further consuming-editor implementation until that library milestone is ready. Vale is excluded. The [1.1 execution plan](#11--comprehensive-native-markdown-linting) defines scope, pinned references, API boundaries, packets, PR-sized work packages and acceptance gates. WP01 adds the machine-readable [reference ledger](Validation/L11/reference-ledger.json): the 427 frozen entries map to 168 planned native rules, all of which remain in 1.1 scope by owner decision. It is planned work; released runtime remains 1.0.0 and no new validation is claimed. The existing parser-throughput branch is independent and preserved.
+**4 December 2026 planning update:** the owner selected comprehensive native linting as 1.1 and paused further consuming-editor implementation until that library milestone is ready. Vale is excluded. The [1.1 execution plan](#11--comprehensive-native-markdown-linting) defines scope, pinned references, API boundaries, packets, PR-sized work packages and acceptance gates. WP01 adds the machine-readable [reference ledger](Validation/L11/reference-ledger.json): the 427 frozen entries map to 168 planned native rules, all of which remain in 1.1 scope by owner decision. WP02 records the [proposed additive API](#proposed-additive-api-wp02-for-owner-review) with the owner decisions A–D of 4 December 2026; it is not implemented. It is planned work; released runtime remains 1.0.0 and no new validation is claimed. The existing parser-throughput branch is independent and preserved.
 
 23 November 2026: M8 merged through PR #30 at `5f81308`. Release preparation
 PR #31 merged at `418882f`, setting identity `1.0.0`, finalising the notes and
@@ -445,6 +445,458 @@ per document, 10,000 workspace documents and 256 MiB supplied workspace source;
 callers can lower these. Exceeding a limit or cancellation is never a clean pass.
 Rule callbacks remain trusted compiled code; limits cannot interrupt arbitrary
 callbacks or establish a hard total-memory/time guarantee.
+
+#### Proposed additive API (WP02, for owner review)
+
+This proposal turns the planning contract above into reviewable Swift
+signatures. It is not implemented; names and shapes become binding only after
+owner review, and later packets may add members but not change reviewed ones.
+Bodies, internal storage and private helpers are omitted.
+
+**Design rules.**
+
+1. **Open value sets are structs, not enums.** Categories, fix safety,
+   completeness, context requirements, issue codes and similar sets grow with
+   the rule packets. They are `RawRepresentable` structs with static constants,
+   following `NodeKind`, so a later value never breaks an exhaustive client
+   `switch`. The only new enum is `LintValue`, because the JSON data model is closed.
+2. **Reuse validated 1.0 types.** Findings are `DocumentDiagnostic` values,
+   edits are `SuggestedFix`/`SuggestedEdit`, and messages are
+   `DiagnosticMessage` keys with typed arguments. Companion types add rule
+   identity, fix metadata and cross-document locations without widening
+   `DiagnosticCategory`, `DiagnosticLocation` or `ConfigurationIssue.Code`.
+3. **Legacy stays intact.** `NativeAnalyzer`, `NativeRule`,
+   `NativeAnalysisConfiguration` and `NativeAnalysisMessages` are unchanged.
+   The catalogue also describes the three legacy IDs with their 1.0 semantics,
+   so `LintAnalyzer` can run them; it never redirects them to new rules.
+4. **Values only.** Everything is `Sendable` and `Hashable` where meaningful.
+   There is no Foundation, no file or URL type and no application session type.
+   The only callbacks are trusted compiled code: cancellation and a supplied tokenizer.
+5. **Built-in rules only in 1.1, custom rules prepared.** Rules are
+   implemented inside `SetzerAnalysis` and share internal traversals. 1.1 has
+   no public custom-rule protocol (decision A), but the implementation must keep
+   one possible later without changing reviewed types: every built-in rule
+   conforms to one internal rule protocol whose requirements use only public
+   types (`LintRuleDescriptor`, `LintContext`, `Document`, `LintFinding`,
+   `LintFixDescriptor`); shared traversal state is reached through an internal
+   visitor interface that could later be published; `LintRuleCatalog` is built
+   from rule values rather than a hard-coded list, so it can later accept
+   additional rules; and namespaces outside `gmsetzer.` stay reserved for
+   such rules, so admitting them later is an additive change.
+
+**Module placement.** All types below live in `SetzerAnalysis`, except the
+parsing convenience facade, which lives in `GMSetzer`. `SetzerSyntax` gains no
+new public type. The dependency direction is unchanged.
+
+##### Identity, descriptors and catalogue
+
+```swift
+/// Stable rule identity: `gmsetzer.lint.<name>` or one of the three 1.0 IDs.
+public struct LintRuleID: Hashable, Comparable, Sendable, CustomStringConvertible {
+    public let rawValue: String
+    public init?(_ rawValue: String)          // 1.1: gmsetzer IDs only; other namespaces reserved for custom rules
+    public var isLegacy: Bool { get }         // the three `gmsetzer.<name>` 1.0 IDs
+    // Static constants are added per rule packet, e.g. `.headingIncrement` (decision D: yes).
+}
+
+/// Qualified foreign reference such as `markdownlint/MD001`.
+public struct LintForeignRuleReference: Hashable, Sendable {
+    public let catalogue: String              // "markdownlint", "remark-lint", ...
+    public let identifier: String             // "MD001"
+    public let names: [String]                // upstream aliases, e.g. ["heading-increment"]
+    public let revision: String               // pinned 40-hex commit
+    public let profile: String?               // option profile reproduced by the mapping
+    public let equivalence: LintEquivalence
+    public var qualifiedName: String { get }  // "markdownlint/MD001"
+}
+
+/// Parity is tracked separately per dimension; nothing is assumed.
+public struct LintEquivalence: Hashable, Sendable {
+    public let optionParity: LintParity
+    public let findingParity: LintParity
+    public let fixParity: LintParity
+    public var isExecutableAlias: Bool { get } // option and finding parity verified
+}
+public struct LintParity: RawRepresentable, Hashable, Sendable {
+    public static let unverified, verified, differs, notApplicable: LintParity
+}
+
+public struct LintCategory: RawRepresentable, Hashable, Sendable {
+    public static let structure, consistency, whitespace, accessibility,
+                      links, tables, code, metadata, metrics, project: LintCategory
+    public var diagnosticCategory: DiagnosticCategory { get } // syntax/style/accessibility
+}
+
+public struct LintContextRequirement: RawRepresentable, Hashable, Sendable {
+    public static let documentKey, workspace, resourceFacts, clock, tokenizer,
+                      lexicon, linkReceipts, generatedContent, pasteFragment: LintContextRequirement
+}
+
+public struct LintFixCapability: RawRepresentable, Hashable, Sendable {
+    public static let none, safe, reviewRequired, mixed: LintFixCapability
+}
+
+public struct LintRuleScope: RawRepresentable, Hashable, Sendable {
+    public static let document, workspace: LintRuleScope
+}
+
+public struct LintRuleDescriptor: Hashable, Sendable {
+    public let id: LintRuleID
+    public let displayName: DiagnosticMessage      // localisable, never an identifier
+    public let explanation: DiagnosticMessage
+    public let category: LintCategory
+    public let tags: [String]
+    public let scope: LintRuleScope
+    public let defaultSeverity: DiagnosticSeverity
+    public let options: [LintOptionDescriptor]      // ordered as documented
+    public let requirements: Set<LintContextRequirement>
+    public let requiredExtensions: Set<String>      // e.g. footnotes, front matter
+    public let fixes: LintFixCapability
+    public let references: [LintForeignRuleReference]
+}
+
+public struct LintOptionDescriptor: Hashable, Sendable {
+    public let name: String
+    public let kind: LintOptionKind
+    public let defaultValue: LintValue
+    public let explanation: DiagnosticMessage
+}
+/// Typed option shapes; validation lives in the configuration compiler.
+public struct LintOptionKind: Hashable, Sendable {
+    public static let boolean, string, stringList: LintOptionKind
+    public static func integer(in range: ClosedRange<Int>) -> LintOptionKind
+    public static func number(in range: ClosedRange<Double>) -> LintOptionKind
+    public static func choice(_ values: [String]) -> LintOptionKind
+    public static func list(of element: LintOptionKind) -> LintOptionKind
+    public static func object(_ fields: [LintOptionDescriptor]) -> LintOptionKind
+}
+
+public struct LintRuleCatalog: Sendable {
+    public static let builtIn: LintRuleCatalog
+    public var descriptors: [LintRuleDescriptor] { get }   // sorted by ID
+    public func descriptor(for id: LintRuleID) -> LintRuleDescriptor?
+    /// Resolves a canonical ID or a qualified alias; a bare foreign name
+    /// resolves only inside the given import profile.
+    public func resolve(_ selector: String, profile: LintImportProfile = .native) -> LintSelectorResolution
+}
+public struct LintSelectorResolution: Hashable, Sendable {
+    public let selector: String
+    public let rules: [LintRuleID]                 // empty when unknown
+    public let status: LintSelectorStatus          // .canonical, .alias, .tag, .ambiguous, .unknown, .unvalidatedAlias
+}
+public struct LintImportProfile: RawRepresentable, Hashable, Sendable {
+    public static let native, markdownlint: LintImportProfile
+}
+```
+
+##### Configuration data and compilation
+
+```swift
+/// JSON data model. Closed by the JSON specification, hence an enum.
+public enum LintValue: Hashable, Sendable {
+    case null
+    case boolean(Bool)
+    case integer(Int)
+    case number(Double)                       // finite only; rejected otherwise
+    case string(String)
+    case array([LintValue])
+    case object(LintObject)
+}
+/// Order-preserving object with unique keys (duplicates are reader issues).
+public struct LintObject: Hashable, Sendable, Sequence {
+    public init?(_ members: [(key: String, value: LintValue)])  // nil on duplicate key
+    public subscript(key: String) -> LintValue? { get }
+    public var keys: [String] { get }
+}
+
+public struct LintConfigurationFormat: RawRepresentable, Hashable, Sendable {
+    public static let json, jsonc, yamlSubset: LintConfigurationFormat
+}
+/// Caller-supplied bytes; the library never discovers or opens files.
+public struct LintConfigurationSource: Hashable, Sendable {
+    public let origin: String                 // logical name for messages, e.g. "docs/.gmsetzerlint.json"
+    public let bytes: [UInt8]
+    public let format: LintConfigurationFormat
+    public let profile: LintImportProfile
+    public init(origin: String, bytes: [UInt8], format: LintConfigurationFormat, profile: LintImportProfile = .native)
+}
+public struct LintConfigurationLimits: Hashable, Sendable {
+    public var maximumBytes = 1 << 20, maximumDepth = 64, maximumLayers = 64
+}
+public enum LintConfigurationReader {
+    /// Parses one source into a layer; `extends` references are returned for
+    /// the host to resolve, never followed by the library.
+    public static func read(_ source: LintConfigurationSource,
+                            limits: LintConfigurationLimits = .init()) -> LintConfigurationReadResult
+}
+public struct LintConfigurationReadResult: Sendable {
+    public let layer: LintConfigurationLayer?
+    public let extends: [String]
+    public let issues: [LintConfigurationIssue]
+}
+
+public struct LintPreset: RawRepresentable, Hashable, Sendable {
+    public static let none, recommended, consistent, markdownlint: LintPreset
+}
+public struct LintRuleSetting: Hashable, Sendable {
+    public var enabled: Bool?                 // nil keeps the inherited state
+    public var severity: DiagnosticSeverity?
+    public var options: LintObject
+}
+/// One ordered layer; assignment order is preserved where upstream semantics need it.
+public struct LintConfigurationLayer: Hashable, Sendable {
+    public var origin: String
+    public var profile: LintImportProfile
+    public var preset: LintPreset?
+    public var assignments: [LintRuleAssignment]
+    public var pathOverrides: [LintPathOverride]
+    public var directives: LintDirectivePolicy  // .native, .markdownlint, .disabled
+}
+public struct LintPathOverride: Hashable, Sendable {
+    public var patterns: [String]             // documented glob subset over document keys
+    public var assignments: [LintRuleAssignment]
+}
+public struct LintRuleAssignment: Hashable, Sendable {
+    public var selector: String               // canonical ID, qualified alias, tag or preset-scoped name
+    public var setting: LintRuleSetting
+    public var range: SourceRange?            // position in the configuration bytes, for issues
+}
+
+public enum LintConfigurationCompiler {
+    /// Layers run from outermost to nearest; host overrides come last.
+    /// `graph` lists each layer's resolved `extends` origins for cycle checks.
+    public static func compile(_ layers: [LintConfigurationLayer],
+                               graph: [String: [String]] = [:],
+                               catalog: LintRuleCatalog = .builtIn) -> LintConfigurationResult
+}
+public struct LintConfigurationResult: Sendable {
+    public let configuration: LintConfiguration   // always usable; invalid parts are dropped *and* reported
+    public let issues: [LintConfigurationIssue]
+}
+public struct LintConfiguration: Hashable, Sendable {
+    public static let off: LintConfiguration      // the API default: no rule enabled
+    public var identity: String { get }           // canonical, process-hash independent
+    public func effectiveRules(for key: LintDocumentKey?) -> [LintEffectiveRule]
+}
+/// Explainable effective setting: value plus the layer/selector that set it.
+public struct LintEffectiveRule: Hashable, Sendable {
+    public let id: LintRuleID
+    public let severity: DiagnosticSeverity
+    public let options: LintObject
+    public let origins: [LintSettingOrigin]
+}
+public struct LintConfigurationIssue: Hashable, Sendable {
+    public let code: LintConfigurationIssueCode   // open struct: unknownRule, unknownOption,
+                                                   // invalidValue, duplicateKey, cycle, missingOrigin,
+                                                   // unsupportedConstruct, ambiguousSelector, limitExceeded ...
+    public let origin: String
+    public let range: SourceRange?                 // inside the configuration bytes, never the document
+    public let message: DiagnosticMessage
+}
+```
+
+##### Context, analysis and reports
+
+```swift
+/// Host-supplied logical key: normalised relative path with `/`, no `..`.
+/// Not a persistent file identity.
+public struct LintDocumentKey: Hashable, Comparable, Sendable {
+    public let rawValue: String
+    public init?(path: String)
+    public var fileName: String { get }
+}
+
+public struct LintContext: Sendable {
+    public var key: LintDocumentKey?
+    public var dialect: MarkdownDialect = .commonMark
+    public var clock: LintTimestamp?               // supplied value, never the system clock
+    public var tokenizer: LintTokenizer?
+    public var lexicons: [String: [String]]        // named literal term lists
+    public var foreignRegions: [LintForeignRegion] // validated opaque regions
+    public var pasteFragment: SourceRange?         // fragment inside the supplied snapshot
+    public var facts: LintObject                   // further named, typed facts
+    public init()
+}
+public struct LintTokenizer: Sendable {
+    public let name: String                        // reported with every token count
+    public init(name: String, count: @escaping @Sendable (ArraySlice<UInt8>) -> Int)
+}
+
+public struct LintRunControl: Sendable {
+    public var maximumFindings = 10_000            // per document
+    public var maximumDocuments = 10_000
+    public var maximumWorkspaceBytes = 256 << 20
+    public var isCancelled: @Sendable () -> Bool = { false }
+    public init()
+}
+
+public enum LintAnalyzer {
+    public static let provider = "gmsetzer.lint"
+    /// Pure analysis of an existing parse: no reparse, no rendering, no effects.
+    public static func analyze(_ document: Document, context: LintContext = .init(),
+                               configuration: LintConfiguration,
+                               catalog: LintRuleCatalog = .builtIn,
+                               control: LintRunControl = .init()) throws -> LintReport
+}
+
+public struct LintFinding: Hashable, Sendable {
+    public let rule: LintRuleID
+    public let diagnostic: DocumentDiagnostic       // code == rule.rawValue
+    public let discriminator: String                // stable tie-breaker within one rule and location
+    public let fixes: [LintFixDescriptor]           // parallel to diagnostic.fixes
+}
+public struct LintCompleteness: RawRepresentable, Hashable, Sendable {
+    public static let complete, findingLimitReached, cancelled, incompleteContext: LintCompleteness
+}
+public struct LintReport: Sendable {
+    public let source: [UInt8]
+    public let configurationIdentity: String
+    public let findings: [LintFinding]              // byte location, rule ID, discriminator
+    public let completeness: LintCompleteness
+    public let skippedRules: [LintSkippedRule]      // missing requirement or extension, with reason
+    public var diagnosticReport: DiagnosticReport { get } // existing 1.0 view and ordering
+}
+```
+
+##### Workspace
+
+```swift
+public struct LintWorkspaceDocument: Sendable {
+    public let key: LintDocumentKey
+    public let document: Document
+    public var context: LintContext
+}
+public struct LintResourceStatus: RawRepresentable, Hashable, Sendable {
+    public static let present, missing, inaccessible, excluded, unknown: LintResourceStatus
+}
+public struct LintResourceFact: Hashable, Sendable {
+    public let key: LintDocumentKey
+    public let isDirectory: Bool
+    public let status: LintResourceStatus
+}
+public struct LintLinkReceipt: Hashable, Sendable {
+    public let destination: String
+    public let outcome: LintLinkOutcome             // open struct: reachable, clientError, serverError, transportError, notChecked
+    public let statusCode: Int?
+}
+public struct LintWorkspaceSnapshot: Sendable {
+    public init(documents: [LintWorkspaceDocument], resources: [LintResourceFact] = [],
+                linkReceipts: [LintLinkReceipt] = [], generatedContent: [LintDocumentKey: [UInt8]] = [:],
+                isComplete: Bool)
+}
+public struct LintLocation: Hashable, Sendable {
+    public let document: LintDocumentKey
+    public let location: DiagnosticLocation
+}
+public enum LintWorkspaceAnalyzer {
+    public static func analyze(_ snapshot: LintWorkspaceSnapshot, configuration: LintConfiguration,
+                               catalog: LintRuleCatalog = .builtIn,
+                               control: LintRunControl = .init()) throws -> WorkspaceLintReport
+}
+public struct WorkspaceLintReport: Sendable {
+    public let documents: [LintDocumentReport]                        // sorted by key
+    public let crossDocumentFindings: [LintWorkspaceFinding]          // related locations carry their key
+    public let dependencies: [LintDependencyEdge]                     // portable values for renames/moves
+    public let completeness: LintCompleteness
+}
+```
+
+##### Fixes, planning and messages
+
+```swift
+public struct LintFixSafety: RawRepresentable, Hashable, Sendable {
+    public static let safe, reviewRequired: LintFixSafety
+}
+public struct LintFixConsent: RawRepresentable, Hashable, Sendable {
+    public static let reflow, keyReorder, caseChange, linkRewrite, clockEdit: LintFixConsent
+}
+public struct LintFixDescriptor: Hashable, Sendable {
+    public let fix: SuggestedFix
+    public let safety: LintFixSafety
+    public let reason: DiagnosticMessage?            // required for reviewRequired
+    public let consent: Set<LintFixConsent>          // explicit policy needed before applying
+}
+
+/// Complete-input identity: byte length plus SHA-512 of the whole snapshot
+/// (decision C), computed by an internal pure-Swift implementation.
+public struct LintSnapshotIdentity: Hashable, Sendable {
+    public init(_ source: [UInt8])
+}
+public struct LintFixPolicy: Hashable, Sendable {
+    public var allowReviewRequired = false
+    public var consent: Set<LintFixConsent> = []
+}
+public struct LintFixSelection: Hashable, Sendable {
+    public let document: LintDocumentKey?
+    public let snapshot: LintSnapshotIdentity
+    public let finding: LintFinding
+    public let fixIndex: Int
+}
+public enum LintFixPlanner {
+    public static func plan(_ selections: [LintFixSelection], policy: LintFixPolicy = .init()) -> LintFixPlan
+}
+public struct LintFixPlan: Sendable {
+    public let targets: [LintFixTarget]               // one per document, sorted by key
+    public let conflicts: [LintFixConflict]           // overlap/insertion collisions, never resolved silently
+    public let skipped: [LintSkippedFix]              // with explainable reason
+    /// Checks every target snapshot before the host commits any change.
+    public func validate(_ snapshots: [LintDocumentKey?: [UInt8]]) throws
+    public func applying(to snapshots: [LintDocumentKey?: [UInt8]]) throws -> [LintDocumentKey?: [UInt8]]
+}
+
+public enum LintMessages {
+    public static let supportedLanguages: [String]    // ["de", "en"]
+    public static func text(for message: DiagnosticMessage, languageTag: String) -> String
+}
+```
+
+`GMSetzer` adds a convenience facade that owns parsing, so `SetzerAnalysis`
+keeps no parser dependency:
+
+```swift
+public enum MarkdownLint {
+    public static func lint(bytes: [UInt8], parser: MarkdownParser = MarkdownParser(),
+                            context: LintContext = .init(), configuration: LintConfiguration,
+                            control: LintRunControl = .init()) throws -> LintReport
+    /// Opt-in fix-all: at most `maximumRounds` (≤ 10) reparse/reanalyse rounds,
+    /// repeated-state detection and an explicit stop reason.
+    public static func fixAll(bytes: [UInt8], parser: MarkdownParser = MarkdownParser(),
+                              context: LintContext = .init(), configuration: LintConfiguration,
+                              policy: LintFixPolicy = .init(), maximumRounds: Int = 10) throws -> LintFixAllResult
+}
+```
+
+##### Supporting value types
+
+These complete the signatures above. Each is a plain value; `open` marks a
+`RawRepresentable` struct with static constants (design rule 1).
+
+| Type | Shape |
+| --- | --- |
+| `LintSelectorStatus` | open: `canonical`, `alias`, `tag`, `ambiguous`, `unknown`, `unvalidatedAlias` |
+| `LintDirectivePolicy` | open: `native`, `markdownlint`, `disabled` |
+| `LintSettingOrigin` | layer origin, selector, optional configuration range |
+| `LintConfigurationIssueCode` | open: `unknownRule`, `unknownOption`, `invalidValue`, `duplicateKey`, `cycle`, `missingOrigin`, `unsupportedConstruct`, `ambiguousSelector`, `limitExceeded` |
+| `LintTimestamp` | validated ISO 8601 date or date-time text supplied by the host; compared lexically after normalisation, never via the system clock |
+| `LintForeignRegion` | source range, grammar name (`mdx`, `quarto`, ...), validated facts as `LintObject` |
+| `LintSkippedRule` | rule ID and reason: missing requirement, missing extension, unsupported dialect |
+| `LintDocumentReport` | document key and its `LintReport` |
+| `LintWorkspaceFinding` | `LintFinding` plus its `LintLocation` and related `LintLocation`s |
+| `LintDependencyEdge` | source key, target key, kind (`link`, `include`, `catalog`, `toc`), source range |
+| `LintLinkOutcome` | open: `reachable`, `clientError`, `serverError`, `transportError`, `notChecked` |
+| `LintFixTarget` | optional document key, `LintSnapshotIdentity`, ordered `SuggestedFix` list |
+| `LintFixConflict` | the competing selections and the overlapping byte range |
+| `LintSkippedFix` | selection and reason: stale, consent missing, review required, conflict |
+| `LintFixAllResult` | final bytes, rounds used, remaining findings, stop reason (`converged`, `roundLimit`, `repeatedState`, `conflict`, `incomplete`) |
+
+##### Owner decisions on the proposal
+
+| | Question | Decision (owner, 4 December 2026) |
+| --- | --- | --- |
+| A | Public custom-rule protocol in 1.1? | **No**, but the implementation must keep it possible later; see design rule 5 for the binding constraints. |
+| B | Finding order | **As planned:** `LintReport` orders by byte location, rule ID and discriminator. `diagnosticReport` keeps the 1.0 `DiagnosticReport` order, which places severity before the code. |
+| C | Complete-snapshot precondition | **Byte length plus SHA-512** over the whole snapshot, using an internal pure-Swift SHA-512, in addition to the exact edited bytes. Full snapshots are not retained in a plan. |
+| D | Static rule-ID constants such as `LintRuleID.headingIncrement` | **Yes.** Each rule packet adds the constants for its rules; typos are caught at compile time and the additions are additive. |
 
 #### Rule families and implementation packets
 
