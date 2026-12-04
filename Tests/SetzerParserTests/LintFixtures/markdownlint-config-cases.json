@@ -1,0 +1,348 @@
+[
+  {
+    "name": "empty configuration",
+    "config": "{}",
+    "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline"
+  },
+  {
+    "name": "default false",
+    "config": "{\"default\": false}",
+    "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline"
+  },
+  {
+    "name": "default false with one rule",
+    "config": "{\"default\": false, \"MD009\": true}",
+    "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline"
+  },
+  {
+    "name": "default written last still applies first",
+    "config": "{\"MD009\": true, \"default\": false}",
+    "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline"
+  },
+  {
+    "name": "rule numbers ignore case",
+    "config": "{\"default\": false, \"md009\": true, \"Md010\": true}",
+    "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline"
+  },
+  {
+    "name": "rule names ignore case",
+    "config": "{\"default\": false, \"No-Trailing-Spaces\": true, \"single-trailing-newline\": true}",
+    "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline"
+  },
+  {
+    "name": "tags select markdownlint members",
+    "config": "{\"default\": false, \"whitespace\": true}",
+    "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline"
+  },
+  {
+    "name": "tags ignore case",
+    "config": "{\"default\": false, \"LINKS\": true}",
+    "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline"
+  },
+  {
+    "name": "tag then rule",
+    "config": "{\"default\": false, \"whitespace\": true, \"MD010\": false}",
+    "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline"
+  },
+  {
+    "name": "rule then tag",
+    "config": "{\"default\": false, \"MD010\": false, \"whitespace\": true}",
+    "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline"
+  },
+  {
+    "name": "disabling with null",
+    "config": "{\"MD009\": null, \"MD010\": null}",
+    "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline"
+  },
+  {
+    "name": "disabling tags",
+    "config": "{\"headings\": false, \"links\": false}",
+    "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline"
+  },
+  {
+    "name": "object enables with options",
+    "config": "{\"default\": false, \"MD009\": {\"br_spaces\": 1}}",
+    "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline"
+  },
+  {
+    "name": "object with enabled false",
+    "config": "{\"default\": false, \"MD009\": {\"enabled\": false, \"br_spaces\": 1}}",
+    "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline"
+  },
+  {
+    "name": "later true resets options",
+    "config": "{\"default\": false, \"MD009\": {\"br_spaces\": 1}, \"no-trailing-spaces\": true}",
+    "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline"
+  },
+  {
+    "name": "later tag resets options",
+    "config": "{\"default\": false, \"MD009\": {\"br_spaces\": 1}, \"whitespace\": true}",
+    "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline"
+  },
+  {
+    "name": "options of several rules",
+    "config": "{\"MD012\": {\"maximum\": 2}, \"MD024\": {\"siblings_only\": true}, \"MD059\": {\"prohibited_texts\": [\"ref\"]}, \"MD052\": {\"ignored_labels\": [\"missing\"]}, \"MD053\": {\"ignored_definitions\": [\"unused\"]}}",
+    "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline"
+  },
+  {
+    "name": "severities",
+    "config": "{\"default\": false, \"MD009\": \"warning\", \"MD010\": \"error\", \"MD047\": {\"severity\": \"warning\"}}",
+    "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline"
+  },
+  {
+    "name": "default warning applies to every rule",
+    "config": "{\"default\": \"warning\", \"MD010\": \"error\"}",
+    "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline"
+  },
+  {
+    "name": "explicit true after default warning is an error",
+    "config": "{\"default\": \"warning\", \"MD009\": true, \"MD010\": \"warning\"}",
+    "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline"
+  },
+  {
+    "name": "an options object after a warning tag is an error",
+    "config": "{\"default\": false, \"whitespace\": \"warning\", \"MD009\": {\"br_spaces\": 1}}",
+    "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline"
+  },
+  {
+    "name": "a tag without severity is an error",
+    "config": "{\"default\": \"warning\", \"links\": true}",
+    "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline"
+  },
+  {
+    "name": "unimplemented rules",
+    "config": "{\"default\": false, \"MD013\": true, \"line-length\": false, \"MD047\": true}",
+    "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline"
+  },
+  {
+    "name": "unknown keys are ignored",
+    "config": "{\"default\": false, \"MD999\": true, \"custom-rule\": true, \"MD045\": true}",
+    "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline"
+  },
+  {
+    "name": "schema key",
+    "config": "{\"$schema\": \"https://example.invalid/schema.json\", \"default\": false, \"MD056\": true}",
+    "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline"
+  },
+  {
+    "name": "all accepted rules alone",
+    "config": "{\"default\": false, \"MD001\": true, \"MD042\": true, \"MD045\": true, \"MD051\": true, \"MD056\": true}",
+    "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline"
+  },
+  {
+    "name": "comments: disable and enable all",
+    "config": "{\"default\": false, \"MD009\": true, \"MD010\": true, \"MD012\": true, \"MD053\": true}",
+    "source": "x \n<!-- markdownlint-disable -->\nx \nx \n<!-- markdownlint-enable -->\nx \n"
+  },
+  {
+    "name": "comments: a disable affects its own line",
+    "config": "{\"default\": false, \"MD009\": true, \"MD010\": true, \"MD012\": true, \"MD053\": true}",
+    "source": "x <!-- markdownlint-disable --> \nx \n"
+  },
+  {
+    "name": "comments: an enable affects its own line",
+    "config": "{\"default\": false, \"MD009\": true, \"MD010\": true, \"MD012\": true, \"MD053\": true}",
+    "source": "<!-- markdownlint-disable -->\nx <!-- markdownlint-enable --> \nx \n"
+  },
+  {
+    "name": "comments: enable and disable on one line",
+    "config": "{\"default\": false, \"MD009\": true, \"MD010\": true, \"MD012\": true, \"MD053\": true}",
+    "source": "<!-- markdownlint-disable -->\n<!-- markdownlint-enable --> x <!-- markdownlint-disable --> \nx \n"
+  },
+  {
+    "name": "comments: one rule by number",
+    "config": "{\"default\": false, \"MD009\": true, \"MD010\": true, \"MD012\": true, \"MD053\": true}",
+    "source": "<!-- markdownlint-disable MD009 -->\nx \nx\t\n"
+  },
+  {
+    "name": "comments: names tags and case",
+    "config": "{\"default\": false, \"MD009\": true, \"MD010\": true, \"MD012\": true, \"MD053\": true}",
+    "source": "<!-- markdownlint-disable No-Trailing-Spaces -->\nx \n<!-- MARKDOWNLINT-DISABLE hard_tab -->\nx\t\n"
+  },
+  {
+    "name": "comments: space separated list",
+    "config": "{\"default\": false, \"MD009\": true, \"MD010\": true, \"MD012\": true, \"MD053\": true}",
+    "source": "<!-- markdownlint-disable MD009 MD010 -->\nx \nx\t\n"
+  },
+  {
+    "name": "comments: comma list is one unknown name",
+    "config": "{\"default\": false, \"MD009\": true, \"MD010\": true, \"MD012\": true, \"MD053\": true}",
+    "source": "<!-- markdownlint-disable MD009,MD010 -->\nx \nx\t\n"
+  },
+  {
+    "name": "comments: unknown names are skipped",
+    "config": "{\"default\": false, \"MD009\": true, \"MD010\": true, \"MD012\": true, \"MD053\": true}",
+    "source": "<!-- markdownlint-disable MD999 MD009 because -->\nx \n"
+  },
+  {
+    "name": "comments: unavailable rules are skipped",
+    "config": "{\"default\": false, \"MD009\": true, \"MD010\": true, \"MD012\": true, \"MD053\": true}",
+    "source": "<!-- markdownlint-disable MD013 MD010 -->\nx \nx\t\n"
+  },
+  {
+    "name": "comments: disable-line",
+    "config": "{\"default\": false, \"MD009\": true, \"MD010\": true, \"MD012\": true, \"MD053\": true}",
+    "source": "x \nx <!-- markdownlint-disable-line --> \nx \n"
+  },
+  {
+    "name": "comments: disable-next-line",
+    "config": "{\"default\": false, \"MD009\": true, \"MD010\": true, \"MD012\": true, \"MD053\": true}",
+    "source": "<!-- markdownlint-disable-next-line -->\nx \nx \n"
+  },
+  {
+    "name": "comments: disable-next-line in text",
+    "config": "{\"default\": false, \"MD009\": true, \"MD010\": true, \"MD012\": true, \"MD053\": true}",
+    "source": "Text <!-- markdownlint-disable-next-line MD009 --> \nx \n"
+  },
+  {
+    "name": "comments: disable-file",
+    "config": "{\"default\": false, \"MD009\": true, \"MD010\": true, \"MD012\": true, \"MD053\": true}",
+    "source": "x \n<!-- markdownlint-disable-file -->\nx \n"
+  },
+  {
+    "name": "comments: enable after disable-file",
+    "config": "{\"default\": false, \"MD009\": true, \"MD010\": true, \"MD012\": true, \"MD053\": true}",
+    "source": "<!-- markdownlint-disable-file -->\n<!-- markdownlint-enable -->\nx \n"
+  },
+  {
+    "name": "comments: enable-file wins when later",
+    "config": "{\"default\": false, \"MD009\": true, \"MD010\": true, \"MD012\": true, \"MD053\": true}",
+    "source": "<!-- markdownlint-disable-file -->\nx \n<!-- markdownlint-enable-file -->\nx \n"
+  },
+  {
+    "name": "comments: file commands written late",
+    "config": "{\"default\": false, \"MD009\": true, \"MD010\": true, \"MD012\": true, \"MD053\": true}",
+    "source": "x \nx \n<!-- markdownlint-enable-file -->\n<!-- markdownlint-disable-file MD009 -->\nx \n"
+  },
+  {
+    "name": "comments: file and region commands",
+    "config": "{\"default\": false, \"MD009\": true, \"MD010\": true, \"MD012\": true, \"MD053\": true}",
+    "source": "<!-- markdownlint-disable-file MD009 -->\n<!-- markdownlint-disable MD010 -->\nx \nx\t\n<!-- markdownlint-enable MD009 -->\nx \n"
+  },
+  {
+    "name": "comments: capture and restore",
+    "config": "{\"default\": false, \"MD009\": true, \"MD010\": true, \"MD012\": true, \"MD053\": true}",
+    "source": "<!-- markdownlint-disable MD009 -->\n<!-- markdownlint-capture -->\n<!-- markdownlint-enable -->\nx \n<!-- markdownlint-restore -->\nx \n"
+  },
+  {
+    "name": "comments: restore without capture",
+    "config": "{\"default\": false, \"MD009\": true, \"MD010\": true, \"MD012\": true, \"MD053\": true}",
+    "source": "<!-- markdownlint-disable -->\n<!-- markdownlint-restore -->\nx \n"
+  },
+  {
+    "name": "comments: capture keeps one slot",
+    "config": "{\"default\": false, \"MD009\": true, \"MD010\": true, \"MD012\": true, \"MD053\": true}",
+    "source": "<!-- markdownlint-capture -->\n<!-- markdownlint-disable -->\n<!-- markdownlint-capture -->\n<!-- markdownlint-enable -->\n<!-- markdownlint-restore -->\nx \n<!-- markdownlint-restore -->\nx \n"
+  },
+  {
+    "name": "comments: restore affects its own line",
+    "config": "{\"default\": false, \"MD009\": true, \"MD010\": true, \"MD012\": true, \"MD053\": true}",
+    "source": "<!-- markdownlint-disable -->\n<!-- markdownlint-restore --> x \nx \n"
+  },
+  {
+    "name": "comments: a finding counts at its first line",
+    "config": "{\"default\": false, \"MD009\": true, \"MD010\": true, \"MD012\": true, \"MD053\": true}",
+    "source": "<!-- markdownlint-disable-next-line MD053 -->\n[r]:\n  /x\n"
+  },
+  {
+    "name": "comments: no space around the command",
+    "config": "{\"default\": false, \"MD009\": true, \"MD010\": true, \"MD012\": true, \"MD053\": true}",
+    "source": "<!--markdownlint-disable-->\nx \n"
+  },
+  {
+    "name": "comments: blank lines and the end",
+    "config": "{\"default\": false, \"MD009\": true, \"MD010\": true, \"MD012\": true, \"MD053\": true}",
+    "source": "<!-- markdownlint-disable MD012 -->\nx\n\n\n"
+  },
+  {
+    "name": "comments: unknown commands do nothing",
+    "config": "{\"default\": false, \"MD009\": true, \"MD010\": true, \"MD012\": true, \"MD053\": true}",
+    "source": "<!-- markdownlint-foo -->\nx \n"
+  },
+  {
+    "name": "comments: comments spanning lines do nothing",
+    "config": "{\"default\": false, \"MD009\": true, \"MD010\": true, \"MD012\": true, \"MD053\": true}",
+    "source": "x \n<!-- markdownlint-disable\n-->\nx \nx \n"
+  },
+  {
+    "name": "comments: comments in code",
+    "config": "{\"default\": false, \"MD009\": true, \"MD010\": true, \"MD012\": true, \"MD053\": true}",
+    "source": "```\n<!-- markdownlint-disable -->\n```\nx \n",
+    "divergence": "markdownlint also reads comment text inside code; GMSetzer applies only comments the parser recognises"
+  },
+  {
+    "name": "extends: nearer file adds a rule",
+    "chain": [
+      "{\"default\": false, \"MD009\": true}",
+      "{\"extends\": \"parent.json\", \"MD010\": true}"
+    ],
+    "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline"
+  },
+  {
+    "name": "extends: nearer file disables a rule",
+    "chain": [
+      "{\"MD009\": true}",
+      "{\"extends\": \"parent.json\", \"MD009\": false}"
+    ],
+    "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline"
+  },
+  {
+    "name": "extends: nearer file replaces options",
+    "chain": [
+      "{\"MD009\": {\"br_spaces\": 1}}",
+      "{\"extends\": \"parent.json\", \"MD009\": true}"
+    ],
+    "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline"
+  },
+  {
+    "name": "extends: nearer file sets a severity",
+    "chain": [
+      "{\"default\": false, \"MD009\": true}",
+      "{\"extends\": \"parent.json\", \"MD009\": \"warning\"}"
+    ],
+    "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline"
+  },
+  {
+    "name": "extends: nearer tag after extended rule",
+    "chain": [
+      "{\"default\": false, \"MD010\": false}",
+      "{\"extends\": \"parent.json\", \"whitespace\": true}"
+    ],
+    "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline"
+  },
+  {
+    "name": "extends: extended default false, nearer rule",
+    "chain": [
+      "{\"default\": false}",
+      "{\"extends\": \"parent.json\", \"MD047\": true}"
+    ],
+    "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline"
+  },
+  {
+    "name": "extends: three files",
+    "chain": [
+      "{\"default\": false, \"MD009\": true}",
+      "{\"extends\": \"parent.json\", \"MD010\": true}",
+      "{\"extends\": \"parent.json\", \"MD009\": false}"
+    ],
+    "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline"
+  },
+  {
+    "name": "extends: nearer default false keeps extended rules",
+    "chain": [
+      "{\"MD009\": true}",
+      "{\"extends\": \"parent.json\", \"default\": false}"
+    ],
+    "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline",
+    "divergence": "markdownlint merges both files, so `default: false` applies before the extended file's MD009: true; GMSetzer applies the nearer file as a later layer and disables MD009"
+  },
+  {
+    "name": "extends: overridden key keeps the extended file's position",
+    "chain": [
+      "{\"default\": false, \"MD010\": true, \"whitespace\": false}",
+      "{\"extends\": \"parent.json\", \"MD010\": true}"
+    ],
+    "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline",
+    "divergence": "merging keeps MD010 at the extended file's position, before its `whitespace: false`, so markdownlint leaves MD010 off; GMSetzer applies the nearer file's MD010: true last"
+  }
+]

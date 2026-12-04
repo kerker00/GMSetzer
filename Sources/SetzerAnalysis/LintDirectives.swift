@@ -37,6 +37,8 @@ final class LintDirectives {
         let directive: Int
         let wholeFile: Bool
         let includesEndPoint: Bool
+        /// markdownlint scopes cover whole lines and judge a finding by its start.
+        var startOnly = false
     }
     struct Entry {
         let range: SourceRange
@@ -63,6 +65,7 @@ final class LintDirectives {
         var positions: SourceIndex?
         var active: [LintRuleID: (start: Int, directive: Int)] = [:]
         var count = 0
+        var foreignComments: [(range: SourceRange, command: String, selectors: [String])] = []
         let nodes = (walk.nodes(of: .htmlBlock) + walk.nodes(of: .htmlInline)).sorted {
             walk.document.nodes[$0].range.lowerBound < walk.document.nodes[$1].range.lowerBound
         }
@@ -93,8 +96,9 @@ final class LintDirectives {
                 // Split bytes: CRLF is one Swift Character, but two whitespace bytes.
                 let words = body.split(whereSeparator: whitespace)
                 guard let first = words.first else { return }
-                let command = String(decoding: first, as: UTF8.self)
-                let foreign = command.hasPrefix("markdownlint-")
+                var command = String(decoding: first, as: UTF8.self)
+                // markdownlint compares its commands ignoring ASCII case.
+                let foreign = MarkdownlintNames.lowercased(command).hasPrefix("markdownlint-")
                 guard command.hasPrefix("gmsetzer-") || (policy == .markdownlint && foreign) else { return }
                 guard count < control.directiveLimit else { throw LintStop.directiveLimit }
                 count += 1
@@ -103,7 +107,13 @@ final class LintDirectives {
                     issues.append(.init(.invalidSyntax, range: range, subject: "unclosed comment")); return
                 }
                 if foreign {
-                    issues.append(.init(.unsupportedConstruct, range: range, subject: command)); return
+                    command = MarkdownlintNames.lowercased(command)
+                    // markdownlint ignores comments that span lines; say so instead.
+                    if body.contains(where: { $0 == 10 || $0 == 13 }) {
+                        issues.append(.init(.invalidSyntax, range: range, subject: "\(command) spanning lines")); return
+                    }
+                    foreignComments.append((range, command, words.dropFirst().map { String(decoding: $0, as: UTF8.self) }))
+                    return
                 }
                 guard ["gmsetzer-disable", "gmsetzer-enable", "gmsetzer-disable-line",
                        "gmsetzer-disable-next-line", "gmsetzer-disable-file"].contains(command) else {
@@ -172,6 +182,14 @@ final class LintDirectives {
         for (rule, pending) in active {
             add(rule, SourceRange(pending.start, source.count), pending.directive)
         }
+        if !foreignComments.isEmpty {
+            if positions == nil { positions = SourceIndex(source) }
+            applyMarkdownlint(foreignComments, positions: positions!, enabled: walk.enabled, catalog: catalog)
+            // Keep issues in document order; a comment's own issues stay in order.
+            issues = issues.enumerated().sorted {
+                ($0.element.range.lowerBound, $0.offset) < ($1.element.range.lowerBound, $1.offset)
+            }.map(\.element)
+        }
         for rule in Array(scopes.keys) {
             var indexed = scopes[rule]!
             indexed.scopes.sort {
@@ -184,9 +202,115 @@ final class LintDirectives {
         }
     }
 
-    private func add(_ rule: LintRuleID, _ range: SourceRange, _ directive: Int, wholeFile: Bool = false) {
+    private func add(_ rule: LintRuleID, _ range: SourceRange, _ directive: Int, wholeFile: Bool = false,
+                     startOnly: Bool = false) {
         scopes[rule, default: IndexedScopes()].scopes.append(Scope(range: range, directive: directive,
-            wholeFile: wholeFile, includesEndPoint: range.upperBound == sourceCount))
+            wholeFile: wholeFile, includesEndPoint: range.upperBound == sourceCount, startOnly: startOnly))
+    }
+
+    /// markdownlint's line model, in its comment profile. `disable-file` and
+    /// `enable-file` set every line's initial state, in written order. Then
+    /// each comment changes the state of its own line and the following lines:
+    /// `disable`/`enable` toggle the named rules (all when none is named),
+    /// `capture` saves the state and `restore` returns to the saved or the
+    /// initial state; `disable-line` and `disable-next-line` affect one line.
+    /// A finding is suppressed when its first byte lies on a disabled line.
+    /// Enabling cannot start a rule that the configuration leaves disabled.
+    private func applyMarkdownlint(_ comments: [(range: SourceRange, command: String, selectors: [String])],
+                                   positions: SourceIndex, enabled: Set<LintRuleID>, catalog: LintRuleCatalog) {
+        let commands = ["markdownlint-disable", "markdownlint-enable", "markdownlint-disable-line",
+                        "markdownlint-disable-next-line", "markdownlint-disable-file", "markdownlint-enable-file",
+                        "markdownlint-capture", "markdownlint-restore"]
+        let lastLine = positions.lineCount
+        func lineStart(_ line: Int) -> Int { positions.utf8Offset(ofLine: line) ?? sourceCount }
+        func addLines(_ rule: LintRuleID, _ first: Int, _ end: Int, _ directive: Int) {
+            guard first < end, first <= lastLine else { return }
+            add(rule, SourceRange(lineStart(first), end > lastLine ? sourceCount : lineStart(end)), directive,
+                wholeFile: first == 1 && end > lastLine, startOnly: true)
+        }
+        struct Parsed { let range: SourceRange; let command: String; let rules: Set<LintRuleID>?; let line: Int; let entry: Int? }
+        var parsed: [Parsed] = []
+        for comment in comments {
+            guard commands.contains(comment.command) else {
+                if comment.command == "markdownlint-configure-file" {
+                    issues.append(.init(.unsupportedConstruct, range: comment.range, subject: comment.command))
+                } else {
+                    issues.append(.init(.unknownCommand, range: comment.range, subject: comment.command))
+                }
+                continue
+            }
+            // Unknown names are reported, but the comment still applies to the
+            // known ones, as in markdownlint; rules without a native
+            // equivalent have nothing to suppress.
+            var rules: Set<LintRuleID>?
+            if !comment.selectors.isEmpty && !["markdownlint-capture", "markdownlint-restore"].contains(comment.command) {
+                var selected = Set<LintRuleID>()
+                for selector in comment.selectors {
+                    let result = catalog.resolve(selector, profile: .markdownlint)
+                    switch result.status {
+                    case .canonical, .alias, .tag: selected.formUnion(result.rules)
+                    case .unavailable: break
+                    case .unvalidatedAlias: issues.append(.init(.unvalidatedAlias, range: comment.range, subject: selector))
+                    default: issues.append(.init(.unknownRule, range: comment.range, subject: selector))
+                    }
+                }
+                if comment.command.hasPrefix("markdownlint-enable") {
+                    for rule in selected.subtracting(enabled).sorted() {
+                        issues.append(.init(.unsupportedConstruct, range: comment.range,
+                                            subject: "enabling \(rule.rawValue), which the configuration leaves disabled"))
+                    }
+                }
+                rules = selected
+            }
+            let line = positions.position(atUTF8Offset: comment.range.lowerBound)?.line ?? 1
+            var entry: Int?
+            if comment.command.hasPrefix("markdownlint-disable") {
+                entry = entries.count
+                entries.append(Entry(range: comment.range))
+            }
+            parsed.append(Parsed(range: comment.range, command: comment.command, rules: rules, line: line, entry: entry))
+        }
+        let all = Set(catalog.descriptors.map(\.id))
+        // Initial state: rule → the file comment that disabled it.
+        var initial: [LintRuleID: Int] = [:]
+        for item in parsed where item.command.hasSuffix("-file") {
+            for rule in item.rules ?? all {
+                if item.command == "markdownlint-disable-file" { initial[rule] = item.entry } else { initial[rule] = nil }
+            }
+        }
+        var state = initial
+        var opened: [LintRuleID: (line: Int, directive: Int)] = [:]
+        for (rule, directive) in initial { opened[rule] = (1, directive) }
+        var captured: [LintRuleID: Int]?
+        func transition(to target: [LintRuleID: Int], at line: Int) {
+            for rule in Set(state.keys).union(target.keys) where state[rule] != target[rule] {
+                if let open = opened.removeValue(forKey: rule) { addLines(rule, open.line, line, open.directive) }
+                if let directive = target[rule] { opened[rule] = (line, directive) }
+            }
+            state = target
+        }
+        for item in parsed {
+            switch item.command {
+            case "markdownlint-disable":
+                var target = state
+                for rule in item.rules ?? all { target[rule] = item.entry! }
+                transition(to: target, at: item.line)
+            case "markdownlint-enable":
+                var target = state
+                for rule in item.rules ?? all { target[rule] = nil }
+                transition(to: target, at: item.line)
+            case "markdownlint-capture":
+                captured = state
+            case "markdownlint-restore":
+                transition(to: captured ?? initial, at: item.line)
+            case "markdownlint-disable-line", "markdownlint-disable-next-line":
+                let target = item.line + (item.command == "markdownlint-disable-next-line" ? 1 : 0)
+                for rule in item.rules ?? all { addLines(rule, target, target + 1, item.entry!) }
+            default:
+                break
+            }
+        }
+        for (rule, open) in opened { addLines(rule, open.line, lastLine + 1, open.directive) }
     }
 
     func suppresses(_ finding: LintFinding) -> Bool {
@@ -207,10 +331,13 @@ final class LintDirectives {
         var position = low
         while position > 0 {
             position -= 1
-            if indexed.maximumEnds[position] < range.upperBound { break }
+            if indexed.maximumEnds[position] < range.lowerBound { break }
             let scope = indexed.scopes[position]
-            let contains = scope.range.contains(range)
-                && (!range.isEmpty || range.lowerBound < scope.range.upperBound || scope.includesEndPoint)
+            let contains = scope.startOnly
+                ? scope.range.lowerBound <= range.lowerBound
+                    && (range.lowerBound < scope.range.upperBound || (scope.includesEndPoint && range.lowerBound == sourceCount))
+                : scope.range.contains(range)
+                    && (!range.isEmpty || range.lowerBound < scope.range.upperBound || scope.includesEndPoint)
             if contains && (!documentLevel || scope.wholeFile) {
                 found = true
                 // The checker never makes its own suppressions look useful.

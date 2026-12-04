@@ -123,6 +123,9 @@ public struct LintConfigurationIssueCode: RawRepresentable, Hashable, Sendable {
     public static let layerOrder = LintConfigurationIssueCode(rawValue: "layer-order")
     public static let unsupportedConstruct = LintConfigurationIssueCode(rawValue: "unsupported-construct")
     public static let limitExceeded = LintConfigurationIssueCode(rawValue: "limit-exceeded")
+    /// An enabled rule of the import profile's catalogue that has no native
+    /// equivalent yet; it is not applied.
+    public static let unavailableRule = LintConfigurationIssueCode(rawValue: "unavailable-rule")
 }
 
 /// A configuration problem. It points into configuration bytes, never into

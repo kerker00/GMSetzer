@@ -34,7 +34,7 @@ private func resource(_ name: String) throws -> Data {
 /// How a rule's native source range corresponds to the reference's
 /// `[line, UTF-16 column, UTF-16 length]`. Only these two rules use a
 /// different convention; every other range is compared exactly.
-private enum RangeConvention {
+enum RangeConvention {
     case exact
     /// The reference marks only the last character of the last line.
     case lastCharacter
@@ -53,7 +53,7 @@ private enum RangeConvention {
 
 /// Physical lines and UTF-16 columns as the reference counts them: LF, CRLF and
 /// CR end a line, and the empty text after a final line ending is a line.
-private struct ReferenceLines {
+struct ReferenceLines {
     let source: [UInt8]
     let starts: [Int]
 

@@ -127,9 +127,34 @@ struct LintDirectiveTests {
         #expect(off.findings.isEmpty && off.directiveIssues.isEmpty)
         let ordinary = try directiveReport("<!-- markdownlint-disable -->\ntext \t\n")
         #expect(ordinary.findings.count == 1 && ordinary.directiveIssues.isEmpty)
-        let future = try directiveReport("<!-- markdownlint-disable -->\ntext \t\n", policy: .markdownlint)
-        #expect(future.findings.count == 1)
-        #expect(future.directiveIssues.map(\.code) == [.unsupportedConstruct])
+        let markdownlint = try directiveReport("<!-- markdownlint-disable -->\ntext \t\n", policy: .markdownlint)
+        #expect(markdownlint.findings.isEmpty && markdownlint.directiveIssues.isEmpty)
+    }
+
+    @Test func markdownlintCommentsReportWhatTheyCannotApply() throws {
+        let rules: [LintRuleID] = [.trailingSpaces, .unusedSuppression]
+        let source = """
+        <!-- markdownlint-configure-file { "MD009": false } -->
+        <!-- markdownlint-frobnicate -->
+        <!-- markdownlint-disable MD999 MD009 -->
+        x\u{20}
+        <!-- markdownlint-enable MD047 MD009 -->
+        <!-- markdownlint-disable-next-line
+        -->
+        y\u{20}
+        <!-- markdownlint-disable-line MD010 --> z
+        <!-- gmsetzer-disable-next-line gmsetzer.lint.trailing-spaces -->
+        w\u{20}
+
+        """
+        let report = try directiveReport(source, rules: rules, policy: .markdownlint)
+        #expect(report.directiveIssues.map(\.code) == [.unsupportedConstruct, .unknownCommand, .unknownRule,
+                                                       .unsupportedConstruct, .invalidSyntax])
+        #expect(report.directiveIssues[3].message.defaultText.contains("gmsetzer.lint.final-newline"))
+        // Line 8 stays reported; the disable-line suppresses nothing (MD010 is off).
+        #expect(report.findings.filter { $0.rule == .trailingSpaces }.count == 1)
+        #expect(report.findings.filter { $0.rule == .unusedSuppression }.count == 1)
+        #expect(LintMessages.text(for: report.directiveIssues[1].message, languageTag: "de").contains("markdownlint-frobnicate"))
     }
 
     @Test func suppressedCandidatesDoNotConsumeTheFindingBudget() throws {
