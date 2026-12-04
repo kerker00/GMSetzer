@@ -7,7 +7,8 @@
   "fixtures": {
     "recommended-cases": "523c80bd8c4efe531c1af5f162517f8db63b861af33c923a8e48358d3930dca7",
     "whitespace-cases": "9ccb441300a7be374aacaf383c22e42e6d4ec3c1018258f16c2458d1d5ae93c2",
-    "alias-cases": "60a42800905ccf02043546b64cb527c8757956c128e5f294f6a406d44977cf21"
+    "alias-cases": "60a42800905ccf02043546b64cb527c8757956c128e5f294f6a406d44977cf21",
+    "markdownlint-config-cases": "2baca583479a8e099c8c1e0d52f55d78194164e4f689f40dd64a4bb79bf83347"
   },
   "options": {
     "MD001": {
@@ -111,6 +112,471 @@
         ],
         "items": "string"
       }
+    }
+  },
+  "catalogue": {
+    "MD001": {
+      "names": [
+        "heading-increment"
+      ],
+      "tags": [
+        "headings"
+      ]
+    },
+    "MD003": {
+      "names": [
+        "heading-style"
+      ],
+      "tags": [
+        "headings"
+      ]
+    },
+    "MD004": {
+      "names": [
+        "ul-style"
+      ],
+      "tags": [
+        "bullet",
+        "ul"
+      ]
+    },
+    "MD005": {
+      "names": [
+        "list-indent"
+      ],
+      "tags": [
+        "bullet",
+        "ul",
+        "indentation"
+      ]
+    },
+    "MD007": {
+      "names": [
+        "ul-indent"
+      ],
+      "tags": [
+        "bullet",
+        "ul",
+        "indentation"
+      ]
+    },
+    "MD009": {
+      "names": [
+        "no-trailing-spaces"
+      ],
+      "tags": [
+        "whitespace"
+      ]
+    },
+    "MD010": {
+      "names": [
+        "no-hard-tabs"
+      ],
+      "tags": [
+        "whitespace",
+        "hard_tab"
+      ]
+    },
+    "MD011": {
+      "names": [
+        "no-reversed-links"
+      ],
+      "tags": [
+        "links"
+      ]
+    },
+    "MD012": {
+      "names": [
+        "no-multiple-blanks"
+      ],
+      "tags": [
+        "whitespace",
+        "blank_lines"
+      ]
+    },
+    "MD013": {
+      "names": [
+        "line-length"
+      ],
+      "tags": [
+        "line_length"
+      ]
+    },
+    "MD014": {
+      "names": [
+        "commands-show-output"
+      ],
+      "tags": [
+        "code"
+      ]
+    },
+    "MD018": {
+      "names": [
+        "no-missing-space-atx"
+      ],
+      "tags": [
+        "headings",
+        "atx",
+        "spaces"
+      ]
+    },
+    "MD019": {
+      "names": [
+        "no-multiple-space-atx"
+      ],
+      "tags": [
+        "headings",
+        "atx",
+        "spaces"
+      ]
+    },
+    "MD020": {
+      "names": [
+        "no-missing-space-closed-atx"
+      ],
+      "tags": [
+        "headings",
+        "spaces",
+        "atx_closed"
+      ]
+    },
+    "MD021": {
+      "names": [
+        "no-multiple-space-closed-atx"
+      ],
+      "tags": [
+        "headings",
+        "spaces",
+        "atx_closed"
+      ]
+    },
+    "MD022": {
+      "names": [
+        "blanks-around-headings"
+      ],
+      "tags": [
+        "headings",
+        "blank_lines"
+      ]
+    },
+    "MD023": {
+      "names": [
+        "heading-start-left"
+      ],
+      "tags": [
+        "headings",
+        "spaces"
+      ]
+    },
+    "MD024": {
+      "names": [
+        "no-duplicate-heading"
+      ],
+      "tags": [
+        "headings"
+      ]
+    },
+    "MD025": {
+      "names": [
+        "single-title",
+        "single-h1"
+      ],
+      "tags": [
+        "headings"
+      ]
+    },
+    "MD026": {
+      "names": [
+        "no-trailing-punctuation"
+      ],
+      "tags": [
+        "headings"
+      ]
+    },
+    "MD027": {
+      "names": [
+        "no-multiple-space-blockquote"
+      ],
+      "tags": [
+        "indentation",
+        "whitespace",
+        "blockquote"
+      ]
+    },
+    "MD028": {
+      "names": [
+        "no-blanks-blockquote"
+      ],
+      "tags": [
+        "whitespace",
+        "blockquote"
+      ]
+    },
+    "MD029": {
+      "names": [
+        "ol-prefix"
+      ],
+      "tags": [
+        "ol"
+      ]
+    },
+    "MD030": {
+      "names": [
+        "list-marker-space"
+      ],
+      "tags": [
+        "ul",
+        "whitespace",
+        "ol"
+      ]
+    },
+    "MD031": {
+      "names": [
+        "blanks-around-fences"
+      ],
+      "tags": [
+        "blank_lines",
+        "code"
+      ]
+    },
+    "MD032": {
+      "names": [
+        "blanks-around-lists"
+      ],
+      "tags": [
+        "bullet",
+        "ul",
+        "blank_lines",
+        "ol"
+      ]
+    },
+    "MD033": {
+      "names": [
+        "no-inline-html"
+      ],
+      "tags": [
+        "html"
+      ]
+    },
+    "MD034": {
+      "names": [
+        "no-bare-urls"
+      ],
+      "tags": [
+        "links",
+        "url"
+      ]
+    },
+    "MD035": {
+      "names": [
+        "hr-style"
+      ],
+      "tags": [
+        "hr"
+      ]
+    },
+    "MD036": {
+      "names": [
+        "no-emphasis-as-heading"
+      ],
+      "tags": [
+        "headings",
+        "emphasis"
+      ]
+    },
+    "MD037": {
+      "names": [
+        "no-space-in-emphasis"
+      ],
+      "tags": [
+        "whitespace",
+        "emphasis"
+      ]
+    },
+    "MD038": {
+      "names": [
+        "no-space-in-code"
+      ],
+      "tags": [
+        "whitespace",
+        "code"
+      ]
+    },
+    "MD039": {
+      "names": [
+        "no-space-in-links"
+      ],
+      "tags": [
+        "whitespace",
+        "links"
+      ]
+    },
+    "MD040": {
+      "names": [
+        "fenced-code-language"
+      ],
+      "tags": [
+        "code",
+        "language"
+      ]
+    },
+    "MD041": {
+      "names": [
+        "first-line-heading",
+        "first-line-h1"
+      ],
+      "tags": [
+        "headings"
+      ]
+    },
+    "MD042": {
+      "names": [
+        "no-empty-links"
+      ],
+      "tags": [
+        "links"
+      ]
+    },
+    "MD043": {
+      "names": [
+        "required-headings"
+      ],
+      "tags": [
+        "headings"
+      ]
+    },
+    "MD044": {
+      "names": [
+        "proper-names"
+      ],
+      "tags": [
+        "spelling"
+      ]
+    },
+    "MD045": {
+      "names": [
+        "no-alt-text"
+      ],
+      "tags": [
+        "accessibility",
+        "images"
+      ]
+    },
+    "MD046": {
+      "names": [
+        "code-block-style"
+      ],
+      "tags": [
+        "code"
+      ]
+    },
+    "MD047": {
+      "names": [
+        "single-trailing-newline"
+      ],
+      "tags": [
+        "blank_lines"
+      ]
+    },
+    "MD048": {
+      "names": [
+        "code-fence-style"
+      ],
+      "tags": [
+        "code"
+      ]
+    },
+    "MD049": {
+      "names": [
+        "emphasis-style"
+      ],
+      "tags": [
+        "emphasis"
+      ]
+    },
+    "MD050": {
+      "names": [
+        "strong-style"
+      ],
+      "tags": [
+        "emphasis"
+      ]
+    },
+    "MD051": {
+      "names": [
+        "link-fragments"
+      ],
+      "tags": [
+        "links"
+      ]
+    },
+    "MD052": {
+      "names": [
+        "reference-links-images"
+      ],
+      "tags": [
+        "links",
+        "images"
+      ]
+    },
+    "MD053": {
+      "names": [
+        "link-image-reference-definitions"
+      ],
+      "tags": [
+        "links",
+        "images"
+      ]
+    },
+    "MD054": {
+      "names": [
+        "link-image-style"
+      ],
+      "tags": [
+        "links",
+        "images"
+      ]
+    },
+    "MD055": {
+      "names": [
+        "table-pipe-style"
+      ],
+      "tags": [
+        "table"
+      ]
+    },
+    "MD056": {
+      "names": [
+        "table-column-count"
+      ],
+      "tags": [
+        "table"
+      ]
+    },
+    "MD058": {
+      "names": [
+        "blanks-around-tables"
+      ],
+      "tags": [
+        "table"
+      ]
+    },
+    "MD059": {
+      "names": [
+        "descriptive-link-text"
+      ],
+      "tags": [
+        "links",
+        "accessibility"
+      ]
+    },
+    "MD060": {
+      "names": [
+        "table-column-style"
+      ],
+      "tags": [
+        "table"
+      ]
     }
   },
   "cases": [
@@ -2263,6 +2729,1202 @@
           5
         ]
       ]
+    }
+  ],
+  "configurations": [
+    {
+      "name": "empty configuration",
+      "config": "{}",
+      "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline",
+      "findings": [
+        [
+          "MD001",
+          "error",
+          3
+        ],
+        [
+          "MD009",
+          "error",
+          7,
+          10,
+          1
+        ],
+        [
+          "MD010",
+          "error",
+          6,
+          7,
+          1
+        ],
+        [
+          "MD012",
+          "error",
+          9
+        ],
+        [
+          "MD024",
+          "error",
+          20
+        ],
+        [
+          "MD042",
+          "error",
+          22,
+          1,
+          9
+        ],
+        [
+          "MD045",
+          "error",
+          18,
+          1,
+          11
+        ],
+        [
+          "MD047",
+          "error",
+          26,
+          10,
+          1
+        ],
+        [
+          "MD051",
+          "error",
+          24,
+          1,
+          16
+        ],
+        [
+          "MD052",
+          "error",
+          10,
+          16,
+          14
+        ],
+        [
+          "MD053",
+          "error",
+          12,
+          1,
+          12
+        ],
+        [
+          "MD056",
+          "error",
+          16,
+          5,
+          1
+        ],
+        [
+          "MD059",
+          "error",
+          10,
+          2,
+          4
+        ]
+      ]
+    },
+    {
+      "name": "default false",
+      "config": "{\"default\": false}",
+      "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline",
+      "findings": []
+    },
+    {
+      "name": "default false with one rule",
+      "config": "{\"default\": false, \"MD009\": true}",
+      "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline",
+      "findings": [
+        [
+          "MD009",
+          "error",
+          7,
+          10,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "default written last still applies first",
+      "config": "{\"MD009\": true, \"default\": false}",
+      "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline",
+      "findings": [
+        [
+          "MD009",
+          "error",
+          7,
+          10,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "rule numbers ignore case",
+      "config": "{\"default\": false, \"md009\": true, \"Md010\": true}",
+      "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline",
+      "findings": [
+        [
+          "MD009",
+          "error",
+          7,
+          10,
+          1
+        ],
+        [
+          "MD010",
+          "error",
+          6,
+          7,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "rule names ignore case",
+      "config": "{\"default\": false, \"No-Trailing-Spaces\": true, \"single-trailing-newline\": true}",
+      "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline",
+      "findings": [
+        [
+          "MD009",
+          "error",
+          7,
+          10,
+          1
+        ],
+        [
+          "MD047",
+          "error",
+          26,
+          10,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "tags select markdownlint members",
+      "config": "{\"default\": false, \"whitespace\": true}",
+      "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline",
+      "findings": [
+        [
+          "MD009",
+          "error",
+          7,
+          10,
+          1
+        ],
+        [
+          "MD010",
+          "error",
+          6,
+          7,
+          1
+        ],
+        [
+          "MD012",
+          "error",
+          9
+        ]
+      ]
+    },
+    {
+      "name": "tags ignore case",
+      "config": "{\"default\": false, \"LINKS\": true}",
+      "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline",
+      "findings": [
+        [
+          "MD042",
+          "error",
+          22,
+          1,
+          9
+        ],
+        [
+          "MD051",
+          "error",
+          24,
+          1,
+          16
+        ],
+        [
+          "MD052",
+          "error",
+          10,
+          16,
+          14
+        ],
+        [
+          "MD053",
+          "error",
+          12,
+          1,
+          12
+        ],
+        [
+          "MD059",
+          "error",
+          10,
+          2,
+          4
+        ]
+      ]
+    },
+    {
+      "name": "tag then rule",
+      "config": "{\"default\": false, \"whitespace\": true, \"MD010\": false}",
+      "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline",
+      "findings": [
+        [
+          "MD009",
+          "error",
+          7,
+          10,
+          1
+        ],
+        [
+          "MD012",
+          "error",
+          9
+        ]
+      ]
+    },
+    {
+      "name": "rule then tag",
+      "config": "{\"default\": false, \"MD010\": false, \"whitespace\": true}",
+      "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline",
+      "findings": [
+        [
+          "MD009",
+          "error",
+          7,
+          10,
+          1
+        ],
+        [
+          "MD010",
+          "error",
+          6,
+          7,
+          1
+        ],
+        [
+          "MD012",
+          "error",
+          9
+        ]
+      ]
+    },
+    {
+      "name": "disabling with null",
+      "config": "{\"MD009\": null, \"MD010\": null}",
+      "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline",
+      "findings": [
+        [
+          "MD001",
+          "error",
+          3
+        ],
+        [
+          "MD012",
+          "error",
+          9
+        ],
+        [
+          "MD024",
+          "error",
+          20
+        ],
+        [
+          "MD042",
+          "error",
+          22,
+          1,
+          9
+        ],
+        [
+          "MD045",
+          "error",
+          18,
+          1,
+          11
+        ],
+        [
+          "MD047",
+          "error",
+          26,
+          10,
+          1
+        ],
+        [
+          "MD051",
+          "error",
+          24,
+          1,
+          16
+        ],
+        [
+          "MD052",
+          "error",
+          10,
+          16,
+          14
+        ],
+        [
+          "MD053",
+          "error",
+          12,
+          1,
+          12
+        ],
+        [
+          "MD056",
+          "error",
+          16,
+          5,
+          1
+        ],
+        [
+          "MD059",
+          "error",
+          10,
+          2,
+          4
+        ]
+      ]
+    },
+    {
+      "name": "disabling tags",
+      "config": "{\"headings\": false, \"links\": false}",
+      "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline",
+      "findings": [
+        [
+          "MD009",
+          "error",
+          7,
+          10,
+          1
+        ],
+        [
+          "MD010",
+          "error",
+          6,
+          7,
+          1
+        ],
+        [
+          "MD012",
+          "error",
+          9
+        ],
+        [
+          "MD045",
+          "error",
+          18,
+          1,
+          11
+        ],
+        [
+          "MD047",
+          "error",
+          26,
+          10,
+          1
+        ],
+        [
+          "MD056",
+          "error",
+          16,
+          5,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "object enables with options",
+      "config": "{\"default\": false, \"MD009\": {\"br_spaces\": 1}}",
+      "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline",
+      "findings": [
+        [
+          "MD009",
+          "error",
+          5,
+          9,
+          2
+        ],
+        [
+          "MD009",
+          "error",
+          7,
+          10,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "object with enabled false",
+      "config": "{\"default\": false, \"MD009\": {\"enabled\": false, \"br_spaces\": 1}}",
+      "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline",
+      "findings": []
+    },
+    {
+      "name": "later true resets options",
+      "config": "{\"default\": false, \"MD009\": {\"br_spaces\": 1}, \"no-trailing-spaces\": true}",
+      "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline",
+      "findings": [
+        [
+          "MD009",
+          "error",
+          7,
+          10,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "later tag resets options",
+      "config": "{\"default\": false, \"MD009\": {\"br_spaces\": 1}, \"whitespace\": true}",
+      "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline",
+      "findings": [
+        [
+          "MD009",
+          "error",
+          7,
+          10,
+          1
+        ],
+        [
+          "MD010",
+          "error",
+          6,
+          7,
+          1
+        ],
+        [
+          "MD012",
+          "error",
+          9
+        ]
+      ]
+    },
+    {
+      "name": "options of several rules",
+      "config": "{\"MD012\": {\"maximum\": 2}, \"MD024\": {\"siblings_only\": true}, \"MD059\": {\"prohibited_texts\": [\"ref\"]}, \"MD052\": {\"ignored_labels\": [\"missing\"]}, \"MD053\": {\"ignored_definitions\": [\"unused\"]}}",
+      "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline",
+      "findings": [
+        [
+          "MD001",
+          "error",
+          3
+        ],
+        [
+          "MD009",
+          "error",
+          7,
+          10,
+          1
+        ],
+        [
+          "MD010",
+          "error",
+          6,
+          7,
+          1
+        ],
+        [
+          "MD042",
+          "error",
+          22,
+          1,
+          9
+        ],
+        [
+          "MD045",
+          "error",
+          18,
+          1,
+          11
+        ],
+        [
+          "MD047",
+          "error",
+          26,
+          10,
+          1
+        ],
+        [
+          "MD051",
+          "error",
+          24,
+          1,
+          16
+        ],
+        [
+          "MD056",
+          "error",
+          16,
+          5,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "severities",
+      "config": "{\"default\": false, \"MD009\": \"warning\", \"MD010\": \"error\", \"MD047\": {\"severity\": \"warning\"}}",
+      "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline",
+      "findings": [
+        [
+          "MD009",
+          "warning",
+          7,
+          10,
+          1
+        ],
+        [
+          "MD010",
+          "error",
+          6,
+          7,
+          1
+        ],
+        [
+          "MD047",
+          "warning",
+          26,
+          10,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "default warning applies to every rule",
+      "config": "{\"default\": \"warning\", \"MD010\": \"error\"}",
+      "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline",
+      "findings": [
+        [
+          "MD001",
+          "warning",
+          3
+        ],
+        [
+          "MD009",
+          "warning",
+          7,
+          10,
+          1
+        ],
+        [
+          "MD010",
+          "error",
+          6,
+          7,
+          1
+        ],
+        [
+          "MD012",
+          "warning",
+          9
+        ],
+        [
+          "MD024",
+          "warning",
+          20
+        ],
+        [
+          "MD042",
+          "warning",
+          22,
+          1,
+          9
+        ],
+        [
+          "MD045",
+          "warning",
+          18,
+          1,
+          11
+        ],
+        [
+          "MD047",
+          "warning",
+          26,
+          10,
+          1
+        ],
+        [
+          "MD051",
+          "warning",
+          24,
+          1,
+          16
+        ],
+        [
+          "MD052",
+          "warning",
+          10,
+          16,
+          14
+        ],
+        [
+          "MD053",
+          "warning",
+          12,
+          1,
+          12
+        ],
+        [
+          "MD056",
+          "warning",
+          16,
+          5,
+          1
+        ],
+        [
+          "MD059",
+          "warning",
+          10,
+          2,
+          4
+        ]
+      ]
+    },
+    {
+      "name": "explicit true after default warning",
+      "config": "{\"default\": \"warning\", \"MD009\": true, \"MD010\": \"warning\"}",
+      "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline",
+      "findings": [
+        [
+          "MD001",
+          "warning",
+          3
+        ],
+        [
+          "MD009",
+          "error",
+          7,
+          10,
+          1
+        ],
+        [
+          "MD010",
+          "warning",
+          6,
+          7,
+          1
+        ],
+        [
+          "MD012",
+          "warning",
+          9
+        ],
+        [
+          "MD024",
+          "warning",
+          20
+        ],
+        [
+          "MD042",
+          "warning",
+          22,
+          1,
+          9
+        ],
+        [
+          "MD045",
+          "warning",
+          18,
+          1,
+          11
+        ],
+        [
+          "MD047",
+          "warning",
+          26,
+          10,
+          1
+        ],
+        [
+          "MD051",
+          "warning",
+          24,
+          1,
+          16
+        ],
+        [
+          "MD052",
+          "warning",
+          10,
+          16,
+          14
+        ],
+        [
+          "MD053",
+          "warning",
+          12,
+          1,
+          12
+        ],
+        [
+          "MD056",
+          "warning",
+          16,
+          5,
+          1
+        ],
+        [
+          "MD059",
+          "warning",
+          10,
+          2,
+          4
+        ]
+      ]
+    },
+    {
+      "name": "unimplemented rules",
+      "config": "{\"default\": false, \"MD013\": true, \"line-length\": false, \"MD047\": true}",
+      "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline",
+      "findings": [
+        [
+          "MD047",
+          "error",
+          26,
+          10,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "unknown keys are ignored",
+      "config": "{\"default\": false, \"MD999\": true, \"custom-rule\": true, \"MD045\": true}",
+      "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline",
+      "findings": [
+        [
+          "MD045",
+          "error",
+          18,
+          1,
+          11
+        ]
+      ]
+    },
+    {
+      "name": "schema key",
+      "config": "{\"$schema\": \"https://example.invalid/schema.json\", \"default\": false, \"MD056\": true}",
+      "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline",
+      "findings": [
+        [
+          "MD056",
+          "error",
+          16,
+          5,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "all accepted rules alone",
+      "config": "{\"default\": false, \"MD001\": true, \"MD042\": true, \"MD045\": true, \"MD051\": true, \"MD056\": true}",
+      "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline",
+      "findings": [
+        [
+          "MD001",
+          "error",
+          3
+        ],
+        [
+          "MD042",
+          "error",
+          22,
+          1,
+          9
+        ],
+        [
+          "MD045",
+          "error",
+          18,
+          1,
+          11
+        ],
+        [
+          "MD051",
+          "error",
+          24,
+          1,
+          16
+        ],
+        [
+          "MD056",
+          "error",
+          16,
+          5,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "comments: disable and enable all",
+      "config": "{\"default\": false, \"MD009\": true, \"MD010\": true, \"MD012\": true, \"MD053\": true}",
+      "source": "x \n<!-- markdownlint-disable -->\nx \nx \n<!-- markdownlint-enable -->\nx \n",
+      "findings": [
+        [
+          "MD009",
+          "error",
+          1,
+          2,
+          1
+        ],
+        [
+          "MD009",
+          "error",
+          6,
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "comments: a disable affects its own line",
+      "config": "{\"default\": false, \"MD009\": true, \"MD010\": true, \"MD012\": true, \"MD053\": true}",
+      "source": "x <!-- markdownlint-disable --> \nx \n",
+      "findings": []
+    },
+    {
+      "name": "comments: an enable affects its own line",
+      "config": "{\"default\": false, \"MD009\": true, \"MD010\": true, \"MD012\": true, \"MD053\": true}",
+      "source": "<!-- markdownlint-disable -->\nx <!-- markdownlint-enable --> \nx \n",
+      "findings": [
+        [
+          "MD009",
+          "error",
+          2,
+          31,
+          1
+        ],
+        [
+          "MD009",
+          "error",
+          3,
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "comments: enable and disable on one line",
+      "config": "{\"default\": false, \"MD009\": true, \"MD010\": true, \"MD012\": true, \"MD053\": true}",
+      "source": "<!-- markdownlint-disable -->\n<!-- markdownlint-enable --> x <!-- markdownlint-disable --> \nx \n",
+      "findings": []
+    },
+    {
+      "name": "comments: one rule by number",
+      "config": "{\"default\": false, \"MD009\": true, \"MD010\": true, \"MD012\": true, \"MD053\": true}",
+      "source": "<!-- markdownlint-disable MD009 -->\nx \nx\t\n",
+      "findings": [
+        [
+          "MD010",
+          "error",
+          3,
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "comments: names tags and case",
+      "config": "{\"default\": false, \"MD009\": true, \"MD010\": true, \"MD012\": true, \"MD053\": true}",
+      "source": "<!-- markdownlint-disable No-Trailing-Spaces -->\nx \n<!-- MARKDOWNLINT-DISABLE hard_tab -->\nx\t\n",
+      "findings": []
+    },
+    {
+      "name": "comments: space separated list",
+      "config": "{\"default\": false, \"MD009\": true, \"MD010\": true, \"MD012\": true, \"MD053\": true}",
+      "source": "<!-- markdownlint-disable MD009 MD010 -->\nx \nx\t\n",
+      "findings": []
+    },
+    {
+      "name": "comments: comma list is one unknown name",
+      "config": "{\"default\": false, \"MD009\": true, \"MD010\": true, \"MD012\": true, \"MD053\": true}",
+      "source": "<!-- markdownlint-disable MD009,MD010 -->\nx \nx\t\n",
+      "findings": [
+        [
+          "MD009",
+          "error",
+          2,
+          2,
+          1
+        ],
+        [
+          "MD009",
+          "error",
+          3,
+          2,
+          1
+        ],
+        [
+          "MD010",
+          "error",
+          3,
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "comments: unknown names are skipped",
+      "config": "{\"default\": false, \"MD009\": true, \"MD010\": true, \"MD012\": true, \"MD053\": true}",
+      "source": "<!-- markdownlint-disable MD999 MD009 because -->\nx \n",
+      "findings": []
+    },
+    {
+      "name": "comments: unavailable rules are skipped",
+      "config": "{\"default\": false, \"MD009\": true, \"MD010\": true, \"MD012\": true, \"MD053\": true}",
+      "source": "<!-- markdownlint-disable MD013 MD010 -->\nx \nx\t\n",
+      "findings": [
+        [
+          "MD009",
+          "error",
+          2,
+          2,
+          1
+        ],
+        [
+          "MD009",
+          "error",
+          3,
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "comments: disable-line",
+      "config": "{\"default\": false, \"MD009\": true, \"MD010\": true, \"MD012\": true, \"MD053\": true}",
+      "source": "x \nx <!-- markdownlint-disable-line --> \nx \n",
+      "findings": [
+        [
+          "MD009",
+          "error",
+          1,
+          2,
+          1
+        ],
+        [
+          "MD009",
+          "error",
+          3,
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "comments: disable-next-line",
+      "config": "{\"default\": false, \"MD009\": true, \"MD010\": true, \"MD012\": true, \"MD053\": true}",
+      "source": "<!-- markdownlint-disable-next-line -->\nx \nx \n",
+      "findings": [
+        [
+          "MD009",
+          "error",
+          3,
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "comments: disable-next-line in text",
+      "config": "{\"default\": false, \"MD009\": true, \"MD010\": true, \"MD012\": true, \"MD053\": true}",
+      "source": "Text <!-- markdownlint-disable-next-line MD009 --> \nx \n",
+      "findings": [
+        [
+          "MD009",
+          "error",
+          1,
+          51,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "comments: disable-file",
+      "config": "{\"default\": false, \"MD009\": true, \"MD010\": true, \"MD012\": true, \"MD053\": true}",
+      "source": "x \n<!-- markdownlint-disable-file -->\nx \n",
+      "findings": []
+    },
+    {
+      "name": "comments: enable after disable-file",
+      "config": "{\"default\": false, \"MD009\": true, \"MD010\": true, \"MD012\": true, \"MD053\": true}",
+      "source": "<!-- markdownlint-disable-file -->\n<!-- markdownlint-enable -->\nx \n",
+      "findings": [
+        [
+          "MD009",
+          "error",
+          3,
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "comments: enable-file wins when later",
+      "config": "{\"default\": false, \"MD009\": true, \"MD010\": true, \"MD012\": true, \"MD053\": true}",
+      "source": "<!-- markdownlint-disable-file -->\nx \n<!-- markdownlint-enable-file -->\nx \n",
+      "findings": [
+        [
+          "MD009",
+          "error",
+          2,
+          2,
+          1
+        ],
+        [
+          "MD009",
+          "error",
+          4,
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "comments: file commands written late",
+      "config": "{\"default\": false, \"MD009\": true, \"MD010\": true, \"MD012\": true, \"MD053\": true}",
+      "source": "x \nx \n<!-- markdownlint-enable-file -->\n<!-- markdownlint-disable-file MD009 -->\nx \n",
+      "findings": []
+    },
+    {
+      "name": "comments: file and region commands",
+      "config": "{\"default\": false, \"MD009\": true, \"MD010\": true, \"MD012\": true, \"MD053\": true}",
+      "source": "<!-- markdownlint-disable-file MD009 -->\n<!-- markdownlint-disable MD010 -->\nx \nx\t\n<!-- markdownlint-enable MD009 -->\nx \n",
+      "findings": [
+        [
+          "MD009",
+          "error",
+          6,
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "comments: capture and restore",
+      "config": "{\"default\": false, \"MD009\": true, \"MD010\": true, \"MD012\": true, \"MD053\": true}",
+      "source": "<!-- markdownlint-disable MD009 -->\n<!-- markdownlint-capture -->\n<!-- markdownlint-enable -->\nx \n<!-- markdownlint-restore -->\nx \n",
+      "findings": [
+        [
+          "MD009",
+          "error",
+          4,
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "comments: restore without capture",
+      "config": "{\"default\": false, \"MD009\": true, \"MD010\": true, \"MD012\": true, \"MD053\": true}",
+      "source": "<!-- markdownlint-disable -->\n<!-- markdownlint-restore -->\nx \n",
+      "findings": [
+        [
+          "MD009",
+          "error",
+          3,
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "comments: capture keeps one slot",
+      "config": "{\"default\": false, \"MD009\": true, \"MD010\": true, \"MD012\": true, \"MD053\": true}",
+      "source": "<!-- markdownlint-capture -->\n<!-- markdownlint-disable -->\n<!-- markdownlint-capture -->\n<!-- markdownlint-enable -->\n<!-- markdownlint-restore -->\nx \n<!-- markdownlint-restore -->\nx \n",
+      "findings": []
+    },
+    {
+      "name": "comments: restore affects its own line",
+      "config": "{\"default\": false, \"MD009\": true, \"MD010\": true, \"MD012\": true, \"MD053\": true}",
+      "source": "<!-- markdownlint-disable -->\n<!-- markdownlint-restore --> x \nx \n",
+      "findings": [
+        [
+          "MD009",
+          "error",
+          2,
+          32,
+          1
+        ],
+        [
+          "MD009",
+          "error",
+          3,
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "comments: a finding counts at its first line",
+      "config": "{\"default\": false, \"MD009\": true, \"MD010\": true, \"MD012\": true, \"MD053\": true}",
+      "source": "<!-- markdownlint-disable-next-line MD053 -->\n[r]:\n  /x\n",
+      "findings": []
+    },
+    {
+      "name": "comments: no space around the command",
+      "config": "{\"default\": false, \"MD009\": true, \"MD010\": true, \"MD012\": true, \"MD053\": true}",
+      "source": "<!--markdownlint-disable-->\nx \n",
+      "findings": []
+    },
+    {
+      "name": "comments: blank lines and the end",
+      "config": "{\"default\": false, \"MD009\": true, \"MD010\": true, \"MD012\": true, \"MD053\": true}",
+      "source": "<!-- markdownlint-disable MD012 -->\nx\n\n\n",
+      "findings": []
+    },
+    {
+      "name": "comments: unknown commands do nothing",
+      "config": "{\"default\": false, \"MD009\": true, \"MD010\": true, \"MD012\": true, \"MD053\": true}",
+      "source": "<!-- markdownlint-foo -->\nx \n",
+      "findings": [
+        [
+          "MD009",
+          "error",
+          2,
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "comments: comments spanning lines do nothing",
+      "config": "{\"default\": false, \"MD009\": true, \"MD010\": true, \"MD012\": true, \"MD053\": true}",
+      "source": "x \n<!-- markdownlint-disable\n-->\nx \nx \n",
+      "findings": [
+        [
+          "MD009",
+          "error",
+          1,
+          2,
+          1
+        ],
+        [
+          "MD009",
+          "error",
+          4,
+          2,
+          1
+        ],
+        [
+          "MD009",
+          "error",
+          5,
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "comments: comments in code",
+      "config": "{\"default\": false, \"MD009\": true, \"MD010\": true, \"MD012\": true, \"MD053\": true}",
+      "source": "```\n<!-- markdownlint-disable -->\n```\nx \n",
+      "findings": []
     }
   ]
 }

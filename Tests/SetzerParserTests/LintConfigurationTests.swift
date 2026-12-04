@@ -334,19 +334,23 @@ struct LintConfigurationTests {
     }
 
     @Test func otherFormatsAndProfilesAreReportedAsUnsupported() {
+        // YAML is read only for markdownlint files; native files stay JSON/JSONC.
         let yaml = read("preset: recommended\n", format: .yamlSubset)
         #expect(yaml.layer == nil)
         #expect(codes(yaml.issues) == ["unsupported-construct"])
         let markdownlint = LintConfigurationReader.read(LintConfigurationSource(origin: ".markdownlint.json",
             bytes: Array("{}".utf8), profile: .markdownlint))
-        #expect(codes(markdownlint.issues) == ["unsupported-construct"])
+        #expect(markdownlint.issues.isEmpty && markdownlint.layer?.preset == .markdownlint)
+        let other = LintConfigurationReader.read(LintConfigurationSource(origin: "o", bytes: Array("{}".utf8),
+            profile: LintImportProfile(rawValue: "remark")))
+        #expect(codes(other.issues) == ["unsupported-construct"])
         #expect(codes(read("[]", format: .json).issues) == ["invalid-value"])
     }
 
     @Test func configurationIssuesHaveEnglishAndGermanText() throws {
         let codes: [LintConfigurationIssueCode] = [.invalidSyntax, .unknownKey, .unknownRule, .unknownOption, .unknownPreset,
             .invalidValue, .duplicateKey, .ambiguousSelector, .unvalidatedAlias, .cycle, .missingOrigin, .layerOrder,
-            .unsupportedConstruct, .limitExceeded]
+            .unsupportedConstruct, .limitExceeded, .unavailableRule]
         #expect(LintMessages.configurationTemplates.count == codes.count)
         for code in codes {
             let issue = LintConfigurationIssue(code, origin: "o", range: nil, subject: "S")

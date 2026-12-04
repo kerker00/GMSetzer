@@ -9,7 +9,7 @@ public struct LintConfigurationFormat: RawRepresentable, Hashable, Sendable {
     public static let json = LintConfigurationFormat(rawValue: "json")
     /// JSON with `//` and `/* */` comments and trailing commas.
     public static let jsonc = LintConfigurationFormat(rawValue: "jsonc")
-    /// The documented YAML subset. Not read yet; reported as unsupported.
+    /// The documented YAML subset; read for markdownlint configuration files.
     public static let yamlSubset = LintConfigurationFormat(rawValue: "yaml-subset")
 }
 
@@ -19,7 +19,8 @@ public struct LintConfigurationSource: Hashable, Sendable {
     public var origin: String
     public var bytes: [UInt8]
     public var format: LintConfigurationFormat
-    /// Schema of the file: `.native` for GMSetzer Lint configuration.
+    /// Schema of the file: `.native` for GMSetzer Lint configuration,
+    /// `.markdownlint` for a `.markdownlint.json`, `.jsonc`, `.yaml` or `.yml` file.
     public var profile: LintImportProfile
 
     public init(origin: String, bytes: [UInt8], format: LintConfigurationFormat = .json,
@@ -41,14 +42,23 @@ public struct LintConfigurationReadResult: Sendable {
     public let issues: [LintConfigurationIssue]
 }
 
-/// Reads native configuration files.
+/// Reads native and markdownlint configuration files.
 ///
-/// Top-level keys: `$schema` (ignored), `extends` (string or array of
+/// Native top-level keys: `$schema` (ignored), `extends` (string or array of
 /// strings), `preset`, `directives`, `rules` and `overrides` (array of
 /// `{ "files": pattern or patterns, "rules": {…} }`). A rule value is `true`,
 /// `false`, `"off"`, a severity (`"information"`, `"warning"`, `"error"`, which
 /// also enables the rule) or an object with `enabled`, `severity` and
 /// `options`. Problems become issues with byte ranges; the rest still applies.
+///
+/// A markdownlint file (JSON, JSONC or the YAML subset) keeps markdownlint's
+/// meaning: `default`, then rule numbers, names and tags in written order,
+/// compared ignoring case. A value is `true`, `false`, `null`, `"error"`,
+/// `"warning"` or an object of options with optional `enabled` and `severity`;
+/// each value replaces the rule's whole setting. A file without `extends` is
+/// a complete configuration and starts from the `.markdownlint` preset, or
+/// from `.none` when `default` is false. The layer uses the markdownlint
+/// profile and directive policy.
 public enum LintConfigurationReader {
     public static func read(_ source: LintConfigurationSource,
                             limits: LintConfigurationLimits = .init()) -> LintConfigurationReadResult {
@@ -57,29 +67,39 @@ public enum LintConfigurationReader {
             issues.append(.init(code, origin: source.origin, range: range, subject: subject))
             return LintConfigurationReadResult(layer: nil, extends: [], issues: issues)
         }
-        guard source.profile == .native else {
-            return fail(.unsupportedConstruct, nil, "\(source.profile.rawValue) configuration files are not read yet")
+        guard source.profile == .native || source.profile == .markdownlint else {
+            return fail(.unsupportedConstruct, nil, "\(source.profile.rawValue) configuration files")
         }
-        guard source.format == .json || source.format == .jsonc else {
-            return fail(.unsupportedConstruct, nil, "\(source.format.rawValue) configuration files are not read yet")
+        let yaml = source.format == .yamlSubset
+        guard source.format == .json || source.format == .jsonc || (yaml && source.profile == .markdownlint) else {
+            return fail(.unsupportedConstruct, nil, "\(source.format.rawValue) \(source.profile.rawValue) configuration files")
         }
         guard source.bytes.count <= limits.maximumBytes else {
             return fail(.limitExceeded, nil, "\(source.bytes.count) bytes, at most \(limits.maximumBytes)")
         }
-        var parser = ConfigurationJSON(bytes: source.bytes, relaxed: source.format == .jsonc,
-                                       maximumDepth: limits.maximumDepth)
         let root: ConfigurationJSON.Node
+        let duplicates: [(key: String, range: SourceRange)]
         do {
-            root = try parser.parse()
+            if yaml {
+                var parser = ConfigurationYAML(bytes: source.bytes, maximumDepth: limits.maximumDepth)
+                root = try parser.parse()
+                duplicates = parser.duplicates
+            } else {
+                var parser = ConfigurationJSON(bytes: source.bytes, relaxed: source.format == .jsonc,
+                                               maximumDepth: limits.maximumDepth)
+                root = try parser.parse()
+                duplicates = parser.duplicates
+            }
         } catch {
             let end = min(error.offset + 1, source.bytes.count)
             return fail(error.code, SourceRange(min(error.offset, end), end), error.subject)
         }
-        for duplicate in parser.duplicates {
+        for duplicate in duplicates {
             issues.append(.init(.duplicateKey, origin: source.origin, range: duplicate.range, subject: duplicate.key))
         }
         var mapper = Mapper(origin: source.origin, issues: issues)
-        let (layer, extends) = mapper.layer(from: root, profile: source.profile)
+        let (layer, extends) = source.profile == .markdownlint ? mapper.markdownlintLayer(from: root)
+            : mapper.layer(from: root, profile: source.profile)
         return LintConfigurationReadResult(layer: layer, extends: extends, issues: mapper.issues)
     }
 }
@@ -128,6 +148,91 @@ private struct Mapper {
             }
         }
         return (layer, extends)
+    }
+
+    /// markdownlint's schema: `$schema`, `extends`, `default` and rule or tag keys.
+    mutating func markdownlintLayer(from root: ConfigurationJSON.Node) -> (LintConfigurationLayer?, [String]) {
+        let members: [ConfigurationJSON.Member]
+        switch root.value {
+        case .object(let values): members = values
+        case .null: members = []    // an empty YAML file
+        default:
+            issue(.invalidValue, root.range, "the configuration root (expected an object)")
+            return (nil, [])
+        }
+        var layer = LintConfigurationLayer(origin: origin, profile: .markdownlint)
+        layer.directives = .markdownlint
+        var extends: [String] = []
+        var initial: LintRuleSetting?
+        var initialRange: SourceRange?
+        var assignments: [LintRuleAssignment] = []
+        for member in members {
+            let range = SourceRange(member.keyRange.lowerBound, member.node.range.upperBound)
+            switch MarkdownlintNames.lowercased(member.key) {
+            case "$schema":
+                if string(member.node) == nil { issue(.invalidValue, member.node.range, "$schema") }
+            case "extends":
+                switch member.node.value {
+                case .string(let text) where !text.isEmpty: extends = [text]
+                case .null: break
+                default: issue(.invalidValue, member.node.range, "extends")
+                }
+            case "default":
+                // Applies before every rule and tag key, wherever it is written.
+                if let setting = markdownlintSetting(member.node, selector: member.key, options: false) {
+                    initial = setting; initialRange = range
+                }
+            default:
+                let tag = MarkdownlintNames.byTag[MarkdownlintNames.lowercased(member.key)] != nil
+                    && MarkdownlintNames.byName[MarkdownlintNames.lowercased(member.key)] == nil
+                if let setting = markdownlintSetting(member.node, selector: member.key, options: !tag) {
+                    assignments.append(LintRuleAssignment(selector: member.key, setting: setting, range: range))
+                }
+            }
+        }
+        if extends.isEmpty {
+            // A complete configuration: markdownlint's implicit `default: true`.
+            layer.preset = initial?.enabled == false ? LintPreset.none : .markdownlint
+            if let initial, initial.enabled == true, initial.severity != nil {
+                assignments.insert(LintRuleAssignment(selector: "default", setting: initial, range: initialRange), at: 0)
+            }
+        } else if let initial {
+            assignments.insert(LintRuleAssignment(selector: "default", setting: initial, range: initialRange), at: 0)
+        }
+        layer.assignments = assignments
+        return (layer, extends)
+    }
+
+    /// One markdownlint rule, tag or `default` value. Options of tags and
+    /// `default` are not part of markdownlint's model and are reported.
+    private mutating func markdownlintSetting(_ node: ConfigurationJSON.Node, selector: String,
+                                              options allowed: Bool) -> LintRuleSetting? {
+        switch node.value {
+        case .boolean(let enabled): return LintRuleSetting(enabled: enabled)
+        case .null: return LintRuleSetting(enabled: false)
+        case .string("error"): return LintRuleSetting(enabled: true, severity: .error)
+        case .string("warning"): return LintRuleSetting(enabled: true, severity: .warning)
+        case .object(let members):
+            var setting = LintRuleSetting(enabled: true)
+            var options: [(key: String, value: LintValue)] = []
+            for member in members {
+                switch (member.key, member.node.value) {
+                case ("enabled", .boolean(let enabled)): setting.enabled = enabled
+                case ("severity", .string("error")): setting.severity = .error
+                case ("severity", .string("warning")): setting.severity = .warning
+                case ("enabled", _), ("severity", _): issue(.invalidValue, member.node.range, selector + "." + member.key)
+                default:
+                    if allowed { options.append((member.key, member.node.lintValue)) }
+                    else { issue(.unknownOption, member.keyRange, selector + ": " + member.key) }
+                }
+            }
+            // Options of a disabled rule have no effect in markdownlint.
+            if setting.enabled == true { setting.options = LintObject(options) ?? .empty }
+            return setting
+        default:
+            issue(.invalidValue, node.range, selector)
+            return nil
+        }
     }
 
     private func string(_ node: ConfigurationJSON.Node) -> String? {

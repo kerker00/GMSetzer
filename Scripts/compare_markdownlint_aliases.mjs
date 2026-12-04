@@ -1,5 +1,6 @@
 // Run our independently authored fixture cases through the pinned markdownlint
-// release and record its normalised findings and option schema. The Swift
+// release and record its normalised findings, option schema, rule names and
+// tags, and the findings of whole configurations with inline comments. The Swift
 // alias acceptance tests compare native findings with this file; the reference
 // code is executed as a black box and nothing of it is copied.
 //
@@ -56,6 +57,18 @@ for (const rule of rules) {
   }
 }
 
+// Rule names and tag memberships, from the schema's descriptions such as
+// "MD025/single-title/single-h1 : …" and "headings : MD001, MD003, …".
+const catalogue = {};
+for (const [key, property] of Object.entries(schema.properties)) {
+  const rule = /^(MD\d{3})((?:\/[a-z0-9_-]+)+) : /.exec(property.description ?? "");
+  if (rule && rule[1] === key) catalogue[key] = { names: rule[2].slice(1).split("/"), tags: [] };
+}
+for (const [key, property] of Object.entries(schema.properties)) {
+  const tag = /^([a-z_]+) : (MD\d{3}(?:, MD\d{3})*)$/.exec(property.description ?? "");
+  if (tag && tag[1] === key) for (const rule of tag[2].split(", ")) catalogue[rule].tags.push(key);
+}
+
 // markdownlint 0.42.2 skips the reference cache when MD052/MD053 run with no
 // other rule, so one unrelated companion rule is always enabled and filtered out.
 const lintCase = (source, rule, ruleOptions) => {
@@ -83,8 +96,20 @@ for (const file of fixtureFiles) {
   }
 }
 
+// Whole markdownlint configurations: the findings of the mapped rules for one
+// sample, with markdownlint's severity.
+const configurationBytes = await readFile(resolve(fixtureDirectory, "markdownlint-config-cases.json"));
+fixtures["markdownlint-config-cases"] = hash(configurationBytes);
+const configurations = JSON.parse(configurationBytes).map(item => ({
+  name: item.name, config: item.config, source: item.source,
+  findings: lint({ strings: { fixture: item.source }, config: JSON.parse(item.config) }).fixture
+    .filter(finding => rules.includes(finding.ruleNames[0]))
+    .map(finding => [finding.ruleNames[0], finding.severity, finding.lineNumber,
+      ...(finding.errorRange ?? [])]),
+}));
+
 const findings = { reference: { catalogue: "markdownlint", revision, version: packageData.version },
-  fixtures, options, cases };
+  fixtures, options, catalogue, cases, configurations };
 const text = JSON.stringify(findings, null, 2) + "\n";
 if (check) {
   const committed = await readFile(findingsPath, "utf8").catch(() => "");
@@ -92,7 +117,7 @@ if (check) {
     console.error("markdownlint-reference.json is out of date; run without --check");
     process.exitCode = 1;
   } else {
-    console.log(`${cases.length} reference cases are current`);
+    console.log(`${cases.length} reference cases and ${configurations.length} configurations are current`);
   }
 } else {
   await writeFile(findingsPath, text);
@@ -109,7 +134,10 @@ if (check) {
     runtime: { node: process.version, platform: process.platform, architecture: process.arch },
     findingsSHA256: hash(text), cases: cases.length,
     comparedNatively: cases.length - divergences.length, divergences, rules: perRule,
+    configurations: configurations.length,
+    configurationDivergences: JSON.parse(configurationBytes).filter(item => item.divergence)
+      .map(item => ({ name: item.name, reason: item.divergence })),
   };
   await writeFile(receiptPath, JSON.stringify(receipt, null, 2) + "\n");
-  console.log(`Recorded ${cases.length} reference cases for ${rules.length} rules`);
+  console.log(`Recorded ${cases.length} reference cases for ${rules.length} rules and ${configurations.length} configurations`);
 }

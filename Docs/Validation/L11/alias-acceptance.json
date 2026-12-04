@@ -13,7 +13,7 @@
     "platform": "darwin",
     "architecture": "arm64"
   },
-  "findingsSHA256": "f7f6bbbad0c6bf2b6a3b88569b8f11f2ee728037641d10d4c379ba2c6ec9005d",
+  "findingsSHA256": "68d3105ef34a21a615c76aa0be21f791811de660e7cda5d622c10efef2388487",
   "cases": 169,
   "comparedNatively": 168,
   "divergences": [
@@ -140,5 +140,12 @@
         "prohibited_texts"
       ]
     }
-  }
+  },
+  "configurations": 52,
+  "configurationDivergences": [
+    {
+      "name": "comments: comments in code",
+      "reason": "markdownlint also reads comment text inside code; GMSetzer applies only comments the parser recognises"
+    }
+  ]
 }

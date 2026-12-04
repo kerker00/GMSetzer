@@ -108,6 +108,10 @@ public enum LintConfigurationCompiler {
         switch resolution.status {
         case .canonical, .alias, .tag: break
         case .unvalidatedAlias: issue(.unvalidatedAlias, assignment.selector); return []
+        case .unavailable:
+            // Disabling a rule that does not run changes nothing.
+            if assignment.setting.enabled != false { issue(.unavailableRule, assignment.selector) }
+            return []
         case .ambiguous: issue(.ambiguousSelector, assignment.selector); return []
         default: issue(.unknownRule, assignment.selector); return []
         }
@@ -126,8 +130,17 @@ public enum LintConfigurationCompiler {
                 }
                 accepted.append((name, value))
             }
+            // In markdownlint's model an enabling value replaces the rule's whole
+            // setting: unnamed options and the severity return to their defaults.
+            var severity = assignment.setting.severity
+            if layer.profile == .markdownlint && assignment.setting.enabled == true {
+                severity = severity ?? descriptor.defaultSeverity
+                accepted = descriptor.options.map { option in
+                    (option.name, accepted.first { $0.key == option.name }?.value ?? option.defaultValue)
+                }
+            }
             return .set(defaults(for: descriptor), enabled: assignment.setting.enabled,
-                        severity: assignment.setting.severity, options: LintObject(accepted) ?? .empty,
+                        severity: severity, options: LintObject(accepted) ?? .empty,
                         origin: origin, patterns: patterns)
         }
     }

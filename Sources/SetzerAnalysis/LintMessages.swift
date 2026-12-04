@@ -111,6 +111,8 @@ public enum LintMessages {
         ("unsupported-construct", "Unsupported configuration construct: {subject}.",
          "Nicht unterstütztes Konfigurationskonstrukt: {subject}."),
         ("limit-exceeded", "Configuration limit exceeded: {subject}.", "Konfigurationsgrenze überschritten: {subject}."),
+        ("unavailable-rule", "“{subject}” names a rule that GMSetzer does not implement yet; it is not applied.",
+         "„{subject}“ benennt eine Regel, die GMSetzer noch nicht umsetzt; die Angabe wird nicht angewendet."),
     ].map { LintMessageTemplate("gmsetzer.lint.configuration." + $0.0, english: $0.1, german: $0.2) }
 
     static let configurationTemplatesByKey = Dictionary(uniqueKeysWithValues: configurationTemplates.map { ($0.key, $0) })

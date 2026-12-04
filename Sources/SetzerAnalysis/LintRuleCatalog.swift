@@ -30,6 +30,9 @@ public struct LintSelectorStatus: RawRepresentable, Hashable, Sendable {
     /// A known foreign reference whose mapping is not yet verified; the listed
     /// rules are informative and must not run under this selector.
     public static let unvalidatedAlias = LintSelectorStatus(rawValue: "unvalidated-alias")
+    /// A rule of the import profile's catalogue without a native equivalent
+    /// yet, e.g. `MD013` in the markdownlint profile. Nothing runs.
+    public static let unavailable = LintSelectorStatus(rawValue: "unavailable")
 }
 
 /// Result of resolving one configuration selector.
@@ -137,13 +140,7 @@ public struct LintRuleCatalog: Sendable {
             }
         }
         if profile == .markdownlint {
-            // markdownlint compares rule names and aliases case-insensitively.
-            let folded = Self.asciiLowercased(selector)
-            let resolution = foreign(selector, catalogue: "markdownlint") { reference in
-                Self.asciiLowercased(reference.identifier) == folded
-                    || reference.names.contains { Self.asciiLowercased($0) == folded }
-            }
-            if resolution.status != .unknown { return resolution }
+            return markdownlint(selector)
         }
         let tagged = descriptors.filter { $0.tags.contains(selector) }.map(\.id)
         if !tagged.isEmpty {
@@ -153,6 +150,34 @@ public struct LintRuleCatalog: Sendable {
             descriptor.references.contains { $0.identifier == selector || $0.names.contains(selector) }
         }
         return LintSelectorResolution(selector: selector, rules: [], status: knownElsewhere ? .ambiguous : .unknown)
+    }
+
+    /// markdownlint's own vocabulary, compared ignoring ASCII case: rule
+    /// numbers and names, its tags with their markdownlint membership and
+    /// `default` for every rule. Native tags do not apply in this profile.
+    private func markdownlint(_ selector: String) -> LintSelectorResolution {
+        let folded = MarkdownlintNames.lowercased(selector)
+        func accepted(_ identifiers: Set<String>?) -> LintSelectorResolution {
+            let rules = descriptors.filter { descriptor in
+                descriptor.references.contains { reference in
+                    reference.catalogue == "markdownlint" && reference.equivalence.isExecutableAlias
+                        && identifiers.map { $0.contains(reference.identifier) } != false
+                }
+            }.map(\.id)
+            return LintSelectorResolution(selector: selector, rules: rules, status: .tag)
+        }
+        if folded == "default" { return accepted(nil) }
+        let resolution = foreign(selector, catalogue: "markdownlint") { reference in
+            MarkdownlintNames.lowercased(reference.identifier) == folded
+                || reference.names.contains { MarkdownlintNames.lowercased($0) == folded }
+                || MarkdownlintNames.byName[folded] == reference.identifier
+        }
+        if resolution.status != .unknown { return resolution }
+        if MarkdownlintNames.byName[folded] != nil {
+            return LintSelectorResolution(selector: selector, rules: [], status: .unavailable)
+        }
+        if let members = MarkdownlintNames.byTag[folded] { return accepted(Set(members)) }
+        return LintSelectorResolution(selector: selector, rules: [], status: .unknown)
     }
 
     private func foreign(_ selector: String, catalogue: String,
@@ -170,10 +195,6 @@ public struct LintRuleCatalog: Sendable {
         }
         return LintSelectorResolution(selector: selector, rules: rules,
                                       status: executable ? .alias : .unvalidatedAlias)
-    }
-
-    private static func asciiLowercased(_ text: String) -> String {
-        String(decoding: text.utf8.map { (65...90).contains($0) ? $0 + 32 : $0 }, as: UTF8.self)
     }
 
     /// Messages every descriptor must translate: name, explanation and the
