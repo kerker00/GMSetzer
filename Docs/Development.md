@@ -385,12 +385,37 @@ need not equal an upstream rule's defaults. Legacy parity covers semantic fields
 and configuration identity; the documented parser/provider release identity
 continues to track `GMSetzerVersion.current` rather than pretending to remain 1.0.0.
 
+**Naming decision, owner-confirmed 4 December 2026:** the rule collection is
+called **GMSetzer Lint**. Every new native rule has one stable, descriptive ID
+under `gmsetzer.lint.<name>`, for example `gmsetzer.lint.heading-increment`.
+Names use lowercase ASCII words separated by hyphens; IDs are case-sensitive
+and contain neither a release number nor a severity or translated wording.
+Display names and explanations are separately localisable. A new numbered
+`GMS001` identity scheme is not introduced.
+
+Foreign identifiers are qualified references, for example `markdownlint/MD001`,
+`remark-lint/heading-increment`, `mdsmith/MDS003` or `rumdl/MD001`. Store their
+source revision, option profile and proven equivalence level in the descriptor.
+Several references can describe one native rule; that does not create multiple
+findings or establish identical behaviour automatically. Different defaults or
+semantics need explicit profiles or distinct native rules. A reference becomes
+an executable configuration alias only after its declared mapping is validated.
+The original foreign identifier is retained for explanations and migration.
+
+Native configuration uses canonical IDs or validated qualified aliases. Bare
+foreign names/numbers are accepted only in the matching import/profile context,
+where the upstream case and ordering rules apply. Never resolve a bare `MD001`
+globally by whichever catalogue was registered first. Unknown or ambiguous
+selectors are configuration issues. Changing a translated label does not rename
+an ID; fundamentally changing a rule's meaning requires a new ID and a documented
+migration. Existing 1.0 IDs remain supported with their existing semantics.
+
 Add a parallel API. The following names and responsibilities are the planning
 contract; final additive signatures are reviewed in L11-A before rule batches:
 
 | Planned value/service | Responsibility |
 | --- | --- |
-| `LintRuleID`, `LintRuleDescriptor`, `LintRuleCatalog` | Open string identifiers, categories/tags, aliases, typed options/defaults, required context, explanation key, reference provenance and fix capability. New IDs use `gmsetzer.lint.<name>`; legacy IDs remain intact. |
+| `LintRuleID`, `LintRuleDescriptor`, `LintRuleCatalog`, `LintForeignRuleReference` | Stable descriptive IDs, localisable names, categories/tags, validated qualified aliases, typed options/defaults, required context, explanation key, reference revision/profile/equivalence and fix capability. New IDs use `gmsetzer.lint.<name>`; legacy IDs remain intact. |
 | `LintConfiguration`, `LintPreset`, `LintConfigurationCompiler` | Compile explicit layers into validated, immutable settings and a stable canonical identity. Configuration problems are separate from document findings. |
 | `LintConfigurationSource`, `LintValue`, `LintConfigurationReader` | Caller-provided bytes and logical origin; JSON/JSONC and the explicitly supported YAML data subset. JSON values include null/bool/number/string/array/object; preserve order where compatibility requires it. No path discovery or code evaluation. |
 | `LintContext`, `LintWorkspaceSnapshot` | Immutable caller-supplied logical document keys, exact source/parse snapshots, normalised relative paths and optional resource/foreign-region/build facts. No URL or application session types required. |

@@ -1294,6 +1294,12 @@ cost; selected callbacks must be measured, not assumed free.
 
 **Planned 1.1:** an additive lint catalogue/configuration/document/workspace/fix API is specified in the [development plan](Development.md#11--comprehensive-native-markdown-linting). Existing `NativeAnalyzer` behaviour and the three-rule `NativeRule` enum remain supported unchanged. No planned name or example in that plan is an available 1.0 API. File/network acquisition and editor underlines remain consumer-owned.
 
+The planned collection is named **GMSetzer Lint**. New rules use stable,
+descriptive IDs such as `gmsetzer.lint.heading-increment`, with separately
+localisable display names. Qualified foreign references such as
+`markdownlint/MD001` become configuration aliases only for validated mappings
+and declared profiles. Existing 1.0 identifiers keep their meaning.
+
 `SetzerAnalysis` depends only on `SetzerSyntax`; it never reparses, renders or
 accesses files/UI/network. `NativeAnalyzer.analyze` takes an existing document,
 `MarkdownDialect` identity (default `.commonMark`; `.gfm` and custom

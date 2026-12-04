@@ -61,7 +61,7 @@ records 2.14 / 22.33 ms for GMSetzer on the same runtime sources.
 
 ## Planned next release
 
-Version 1.1 is planned as comprehensive native Markdown linting: configurable
+Version 1.1 is planned as **GMSetzer Lint**, comprehensive native Markdown linting: configurable
 document rules, portable project/metadata checks and source-preserving advisory
 fixes. Vale is excluded. See the [implementation plan and release gates](Docs/Development.md#11--comprehensive-native-markdown-linting).
 This is not released functionality; 1.0.0 still supplies three optional native rules.
