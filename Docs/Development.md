@@ -33,7 +33,7 @@ Since 4 December 2026 CI runs only for release tags and on manual dispatch
 | WP06 measurement harness | #40 / `6f6efc0` | `LintBenchmarks` target in `Tools/` (see [Performance measurements](#performance-measurements)); first measured run deferred to WP10 by owner decision. Also made WP01 upstream evidence reproducible and recorded the full validation above | Full validation at `eaa5e0f` (below); benchmark list only, no measured run |
 | WP07 configuration | #41 / `464cb3b` | Layers, compiler, presets, path overrides, directive policy, canonical identity and the JSON/JSONC reader; issues stay separate from findings (details below the table) | Full: `swift test` and `swift test -c release` (298 tests: 285 in 33 suites plus 13 corpus tests); Python suite with `-I` and `-O -I` (76 tests); DocC build; API check (926 declarations, additive) on macOS. Linux x86_64 (PowerG5, Swift 6.4.3, clean `git archive` of `cf30873`): `swift test` and `swift test -c release` pass 298 tests, Python suite 76 tests |
 | WP08 inline directives | #42 / `102018d` | Native HTML-comment directives, separate directive issues, bounded/cancellable processing and the opt-in `unused-suppression` rule | Full Debug and Release Swift runs on macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3: 318 tests per run (305 in 34 suites plus 13 corpus tests); six DocC archives; API check (944 declarations, additive); ledger check |
-| WP10 recommended slice | Branch `feature/lint-recommended`, not merged | Twelve native preset rules, shared source/reference/HTML facts, English/German messages and advisory fixes; foreign aliases remain unverified | Full Debug/Release on macOS and Linux: 334 tests per run; Python 76 on both; six DocC archives; API 958 declarations; ledger passes. First measured baseline and profiled optimization below; 5 MB full-document timing gate remains open |
+| WP10 recommended slice | #43 / `f61c5d5` | Twelve native preset rules, shared source/reference/HTML facts, English/German messages and advisory fixes; foreign aliases remain unverified | Full Debug/Release on macOS and Linux: 334 tests per run; Python 76 on both; six DocC archives; API 958 declarations; ledger passes. First measured baseline and profiled optimization below; 5 MB full-document timing gate remains open |
 
 WP07 notes. Layers apply from outermost to nearest; a preset first disables every
 rule and enables its members with default severity and options; assignments
@@ -148,7 +148,7 @@ The Linux source-only archive SHA-256 is
 `a3d26cd691b67be132db63d5ea90e9338cd5392353c51fc0d36c680070176886`.
 Not established: minimum Swift 6.2, Apple cross-builds/minimum-OS/UI behaviour,
 fresh parser timings after relocating shared decoding, or foreign rule parity.
-This is a tested local WP10 implementation, not a merged packet or 1.1 release.
+WP10 merged through PR #43 at `f61c5d5`; it is not a 1.1 release.
 
 For WP03–WP05 the complete `swift test`, `swift test -c release` and the full
 Python suite did not run before merge. They were run afterwards on 4 December
