@@ -1,0 +1,5273 @@
+{
+  "schemaVersion": 1,
+  "captured": "2026-12-04",
+  "description": "GMSetzer Lint 1.1 frozen reference ledger: every upstream catalogue entry, its boundary class and the planned native rules it maps to. Planning data; equivalence is proven per packet.",
+  "classes": {
+    "native": "Independently implemented analysis of supported syntax or data.",
+    "alias": "Validated executable configuration alias of a native rule (assigned once the mapping is proven).",
+    "host-input": "Checked by the analysis API over caller-supplied facts; the library performs no effects.",
+    "unsupported-syntax": "Requires a foreign grammar outside 1.1; only validated foreign facts may be checked.",
+    "host-product": "Execution or distribution product owned by hosts.",
+    "excluded": "Outside 1.1 by owner decision or not a rule."
+  },
+  "equivalence": {
+    "unverified": "Mapped by documentation only; no executed comparison yet.",
+    "none": "No native rule claims this entry."
+  },
+  "references": [
+    {
+      "key": "markdownlint",
+      "name": "markdownlint",
+      "repository": "https://github.com/DavidAnson/markdownlint",
+      "revision": "92992da11c2da77f8c4261378563098f3dc77f80",
+      "catalogue": "doc/Rules.md",
+      "entries": 53
+    },
+    {
+      "key": "remark-lint",
+      "name": "remark-lint (maintained packages)",
+      "repository": "https://github.com/remarkjs/remark-lint",
+      "revision": "ce81d46b649884aae040562c670c588dd32d706d",
+      "catalogue": "readme.md",
+      "entries": 80
+    },
+    {
+      "key": "mdsmith",
+      "name": "mdsmith",
+      "repository": "https://github.com/jeduden/mdsmith",
+      "revision": "28af6a912eaa37361e3a6419363d43400498b9d7",
+      "catalogue": "internal/rules",
+      "entries": 74
+    },
+    {
+      "key": "rumdl",
+      "name": "rumdl",
+      "repository": "https://github.com/rvben/rumdl",
+      "revision": "7b3d918b5a746ed1ac12003bcc39a2eb09601de9",
+      "catalogue": "rules.json",
+      "entries": 91
+    },
+    {
+      "key": "obsidian-linter",
+      "name": "obsidian-linter (documented rules)",
+      "repository": "https://github.com/platers/obsidian-linter",
+      "revision": "4a73414626c3c8bd66329d4f507b724e9a436855",
+      "catalogue": "docs/docs/settings",
+      "entries": 68
+    },
+    {
+      "key": "mado",
+      "name": "mado (documented matrix entries)",
+      "repository": "https://github.com/akiomik/mado",
+      "revision": "fa8fca7837f235efe5ed1472b237c8f56d72c2b0",
+      "catalogue": "README.md",
+      "entries": 38
+    },
+    {
+      "key": "gomarklint",
+      "name": "gomarklint",
+      "repository": "https://github.com/shinagawa-web/gomarklint",
+      "revision": "250fbe1aace625f5c53f27eff3aabd1b2d0e04a0",
+      "catalogue": "docs/content/docs/rules.md",
+      "entries": 23
+    }
+  ],
+  "rules": [
+    {
+      "id": "gmsetzer.lint.allowed-directories",
+      "packet": "L11-H",
+      "title": "Markdown file outside allowed directories"
+    },
+    {
+      "id": "gmsetzer.lint.ambiguous-emphasis",
+      "packet": "L11-D",
+      "title": "Emphasis delimiter sequence with unpredictable meaning"
+    },
+    {
+      "id": "gmsetzer.lint.atx-heading-missing-space",
+      "packet": "L11-C",
+      "title": "No space after ATX heading marker"
+    },
+    {
+      "id": "gmsetzer.lint.atx-heading-multiple-spaces",
+      "packet": "L11-C",
+      "title": "Multiple spaces after ATX heading marker"
+    },
+    {
+      "id": "gmsetzer.lint.bare-url",
+      "packet": "L11-F",
+      "title": "URL without link syntax"
+    },
+    {
+      "id": "gmsetzer.lint.blank-line-after-frontmatter",
+      "packet": "L11-G",
+      "title": "No blank line after front matter"
+    },
+    {
+      "id": "gmsetzer.lint.blank-line-in-blockquote",
+      "packet": "L11-D",
+      "title": "Blank line between blockquotes"
+    },
+    {
+      "id": "gmsetzer.lint.blank-lines-around-blockquotes",
+      "packet": "L11-D",
+      "title": "Blockquote not surrounded by blank lines"
+    },
+    {
+      "id": "gmsetzer.lint.blank-lines-around-fences",
+      "packet": "L11-E",
+      "title": "Fenced code block not surrounded by blank lines"
+    },
+    {
+      "id": "gmsetzer.lint.blank-lines-around-headings",
+      "packet": "L11-C",
+      "title": "Heading not surrounded by blank lines"
+    },
+    {
+      "id": "gmsetzer.lint.blank-lines-around-lists",
+      "packet": "L11-D",
+      "title": "List not surrounded by blank lines"
+    },
+    {
+      "id": "gmsetzer.lint.blank-lines-around-math",
+      "packet": "L11-E",
+      "title": "Math block not surrounded by blank lines"
+    },
+    {
+      "id": "gmsetzer.lint.blank-lines-around-paragraphs",
+      "packet": "L11-G",
+      "title": "Paragraph not surrounded by exactly one blank line"
+    },
+    {
+      "id": "gmsetzer.lint.blank-lines-around-tables",
+      "packet": "L11-F",
+      "title": "Table not surrounded by blank lines"
+    },
+    {
+      "id": "gmsetzer.lint.blank-lines-around-thematic-breaks",
+      "packet": "L11-D",
+      "title": "Thematic break not surrounded by blank lines"
+    },
+    {
+      "id": "gmsetzer.lint.blockquote-indentation",
+      "packet": "L11-D",
+      "title": "Whitespace after blockquote markers"
+    },
+    {
+      "id": "gmsetzer.lint.blockquote-lazy-continuation",
+      "packet": "L11-D",
+      "title": "Blockquote line without marker"
+    },
+    {
+      "id": "gmsetzer.lint.build-section-sync",
+      "packet": "L11-H",
+      "title": "Build section differs from supplied output"
+    },
+    {
+      "id": "gmsetzer.lint.callout-type",
+      "packet": "L11-E",
+      "title": "Callout type outside the allowed set"
+    },
+    {
+      "id": "gmsetzer.lint.catalog-sync",
+      "packet": "L11-H",
+      "title": "Generated catalog differs from supplied documents"
+    },
+    {
+      "id": "gmsetzer.lint.character-spacing",
+      "packet": "L11-C",
+      "title": "Whitespace around configured characters"
+    },
+    {
+      "id": "gmsetzer.lint.checkbox-character",
+      "packet": "L11-D",
+      "title": "Task checkbox character does not follow the configured style"
+    },
+    {
+      "id": "gmsetzer.lint.checkbox-content-indent",
+      "packet": "L11-D",
+      "title": "Too much whitespace after a task checkbox"
+    },
+    {
+      "id": "gmsetzer.lint.cjk-latin-spacing",
+      "packet": "L11-C",
+      "title": "Spacing between CJK and Latin letters or digits"
+    },
+    {
+      "id": "gmsetzer.lint.closed-atx-heading-missing-space",
+      "packet": "L11-C",
+      "title": "No space inside closed ATX heading markers"
+    },
+    {
+      "id": "gmsetzer.lint.closed-atx-heading-multiple-spaces",
+      "packet": "L11-C",
+      "title": "Multiple spaces inside closed ATX heading markers"
+    },
+    {
+      "id": "gmsetzer.lint.code-block-style",
+      "packet": "L11-E",
+      "title": "Inconsistent or disallowed code block style"
+    },
+    {
+      "id": "gmsetzer.lint.code-fence-marker",
+      "packet": "L11-E",
+      "title": "Inconsistent or disallowed code fence marker"
+    },
+    {
+      "id": "gmsetzer.lint.cross-file-duplicate-content",
+      "packet": "L11-H",
+      "title": "Paragraph repeated across documents"
+    },
+    {
+      "id": "gmsetzer.lint.cross-file-links",
+      "packet": "L11-H",
+      "title": "Link to a missing local file or heading"
+    },
+    {
+      "id": "gmsetzer.lint.cross-file-unique-frontmatter",
+      "packet": "L11-H",
+      "title": "Front-matter value not unique across documents"
+    },
+    {
+      "id": "gmsetzer.lint.definition-case",
+      "packet": "L11-F",
+      "title": "Definition label not lowercase"
+    },
+    {
+      "id": "gmsetzer.lint.definition-sort",
+      "packet": "L11-F",
+      "title": "Definitions not sorted"
+    },
+    {
+      "id": "gmsetzer.lint.definition-spacing",
+      "packet": "L11-F",
+      "title": "Consecutive whitespace in definition label"
+    },
+    {
+      "id": "gmsetzer.lint.descriptive-link-text",
+      "packet": "L11-F",
+      "title": "Non-descriptive link text"
+    },
+    {
+      "id": "gmsetzer.lint.document-schema",
+      "packet": "L11-G",
+      "title": "Document structure or front matter violates its schema"
+    },
+    {
+      "id": "gmsetzer.lint.duplicate-defined-url",
+      "packet": "L11-F",
+      "title": "Several definitions with the same destination"
+    },
+    {
+      "id": "gmsetzer.lint.duplicate-definition",
+      "packet": "L11-F",
+      "title": "Duplicate definition label"
+    },
+    {
+      "id": "gmsetzer.lint.duplicate-heading",
+      "packet": "L11-C",
+      "title": "Duplicate heading text in the configured scope"
+    },
+    {
+      "id": "gmsetzer.lint.duplicate-list-markers",
+      "packet": "L11-D",
+      "title": "Repeated list or checkbox markers in one item"
+    },
+    {
+      "id": "gmsetzer.lint.ellipsis-character",
+      "packet": "L11-C",
+      "title": "Three dots instead of an ellipsis character"
+    },
+    {
+      "id": "gmsetzer.lint.emphasis-as-heading",
+      "packet": "L11-C",
+      "title": "Emphasis used instead of a heading"
+    },
+    {
+      "id": "gmsetzer.lint.emphasis-marker",
+      "packet": "L11-D",
+      "title": "Inconsistent or disallowed emphasis marker"
+    },
+    {
+      "id": "gmsetzer.lint.empty-footnote-definition",
+      "packet": "L11-F",
+      "title": "Footnote definition without content"
+    },
+    {
+      "id": "gmsetzer.lint.empty-link",
+      "packet": "L11-F",
+      "title": "Link or image without destination or text"
+    },
+    {
+      "id": "gmsetzer.lint.empty-list-item",
+      "packet": "L11-D",
+      "title": "List item without content"
+    },
+    {
+      "id": "gmsetzer.lint.empty-section",
+      "packet": "L11-G",
+      "title": "Heading without section content"
+    },
+    {
+      "id": "gmsetzer.lint.excessive-emphasis",
+      "packet": "L11-D",
+      "title": "Too much emphasis in a paragraph"
+    },
+    {
+      "id": "gmsetzer.lint.external-link-status",
+      "packet": "L11-H",
+      "title": "External link with failing supplied receipt"
+    },
+    {
+      "id": "gmsetzer.lint.fenced-code-language",
+      "packet": "L11-E",
+      "title": "Fenced code block without language"
+    },
+    {
+      "id": "gmsetzer.lint.file-extension",
+      "packet": "L11-H",
+      "title": "Markdown file extension does not match"
+    },
+    {
+      "id": "gmsetzer.lint.file-name-articles",
+      "packet": "L11-H",
+      "title": "File name starts with an article"
+    },
+    {
+      "id": "gmsetzer.lint.file-name-characters",
+      "packet": "L11-H",
+      "title": "File name with irregular characters"
+    },
+    {
+      "id": "gmsetzer.lint.file-name-consecutive-dashes",
+      "packet": "L11-H",
+      "title": "File name with consecutive dashes"
+    },
+    {
+      "id": "gmsetzer.lint.file-name-heading",
+      "packet": "L11-C",
+      "title": "Missing title heading derived from the supplied file name"
+    },
+    {
+      "id": "gmsetzer.lint.file-name-mixed-case",
+      "packet": "L11-H",
+      "title": "File name with mixed case"
+    },
+    {
+      "id": "gmsetzer.lint.file-name-outer-dashes",
+      "packet": "L11-H",
+      "title": "File name with leading or trailing dashes"
+    },
+    {
+      "id": "gmsetzer.lint.final-definition",
+      "packet": "L11-F",
+      "title": "Definition not at the end of its section"
+    },
+    {
+      "id": "gmsetzer.lint.final-newline",
+      "packet": "L11-C",
+      "title": "Document does not end with exactly one newline"
+    },
+    {
+      "id": "gmsetzer.lint.first-heading-level",
+      "packet": "L11-C",
+      "title": "First heading is not at the expected level"
+    },
+    {
+      "id": "gmsetzer.lint.first-line-heading",
+      "packet": "L11-C",
+      "title": "Document does not start with a top-level heading"
+    },
+    {
+      "id": "gmsetzer.lint.flavor-compatibility",
+      "packet": "L11-C",
+      "title": "Syntax that the declared target flavour does not render"
+    },
+    {
+      "id": "gmsetzer.lint.footnote-after-punctuation",
+      "packet": "L11-F",
+      "title": "Footnote reference before punctuation"
+    },
+    {
+      "id": "gmsetzer.lint.footnote-definition-order",
+      "packet": "L11-F",
+      "title": "Footnote definitions not in reference order"
+    },
+    {
+      "id": "gmsetzer.lint.footnote-label-sequence",
+      "packet": "L11-F",
+      "title": "Footnote labels not numbered in reference order"
+    },
+    {
+      "id": "gmsetzer.lint.footnote-undefined",
+      "packet": "L11-F",
+      "title": "Footnote reference without definition"
+    },
+    {
+      "id": "gmsetzer.lint.footnote-unused",
+      "packet": "L11-F",
+      "title": "Footnote definition without reference"
+    },
+    {
+      "id": "gmsetzer.lint.forbidden-paragraph-starts",
+      "packet": "L11-G",
+      "title": "Paragraph starts with a forbidden prefix"
+    },
+    {
+      "id": "gmsetzer.lint.forbidden-terms",
+      "packet": "L11-G",
+      "title": "Forbidden or replaceable term"
+    },
+    {
+      "id": "gmsetzer.lint.frontmatter-array-order",
+      "packet": "L11-G",
+      "title": "Front-matter array values not sorted"
+    },
+    {
+      "id": "gmsetzer.lint.frontmatter-array-style",
+      "packet": "L11-G",
+      "title": "Front-matter array not in configured form"
+    },
+    {
+      "id": "gmsetzer.lint.frontmatter-blank-lines",
+      "packet": "L11-G",
+      "title": "Leading or trailing blank lines inside front matter"
+    },
+    {
+      "id": "gmsetzer.lint.frontmatter-duplicate-array-value",
+      "packet": "L11-G",
+      "title": "Duplicate front-matter array value"
+    },
+    {
+      "id": "gmsetzer.lint.frontmatter-duplicate-key",
+      "packet": "L11-G",
+      "title": "Duplicate front-matter key",
+      "origin": "gmsetzer"
+    },
+    {
+      "id": "gmsetzer.lint.frontmatter-key-order",
+      "packet": "L11-G",
+      "title": "Front-matter keys not in configured order"
+    },
+    {
+      "id": "gmsetzer.lint.frontmatter-required-fields",
+      "packet": "L11-G",
+      "title": "Missing or empty required front-matter field"
+    },
+    {
+      "id": "gmsetzer.lint.frontmatter-tag-format",
+      "packet": "L11-G",
+      "title": "Front-matter tags with hash prefix"
+    },
+    {
+      "id": "gmsetzer.lint.frontmatter-timestamp",
+      "packet": "L11-G",
+      "title": "Front-matter timestamp differs from supplied clock"
+    },
+    {
+      "id": "gmsetzer.lint.frontmatter-title",
+      "packet": "L11-G",
+      "title": "Front-matter title differs from supplied title"
+    },
+    {
+      "id": "gmsetzer.lint.frontmatter-title-alias",
+      "packet": "L11-G",
+      "title": "Front-matter aliases miss the document title"
+    },
+    {
+      "id": "gmsetzer.lint.frontmatter-value-escaping",
+      "packet": "L11-G",
+      "title": "Front-matter value needs or lacks quoting"
+    },
+    {
+      "id": "gmsetzer.lint.hard-break-spaces",
+      "packet": "L11-D",
+      "title": "Hard break made of more trailing spaces than needed"
+    },
+    {
+      "id": "gmsetzer.lint.hard-tabs",
+      "packet": "L11-C",
+      "title": "Hard tab characters"
+    },
+    {
+      "id": "gmsetzer.lint.heading-after-thematic-break",
+      "packet": "L11-C",
+      "title": "Thematic break directly before a heading"
+    },
+    {
+      "id": "gmsetzer.lint.heading-anchor-collision",
+      "packet": "L11-F",
+      "title": "Headings that produce the same anchor"
+    },
+    {
+      "id": "gmsetzer.lint.heading-capitalization",
+      "packet": "L11-C",
+      "title": "Heading capitalization does not match the configured style"
+    },
+    {
+      "id": "gmsetzer.lint.heading-formatting",
+      "packet": "L11-C",
+      "title": "Inline formatting inside a heading"
+    },
+    {
+      "id": "gmsetzer.lint.heading-increment",
+      "packet": "L11-C",
+      "title": "Heading level increases by more than one"
+    },
+    {
+      "id": "gmsetzer.lint.heading-indentation",
+      "packet": "L11-C",
+      "title": "Indented heading"
+    },
+    {
+      "id": "gmsetzer.lint.heading-length",
+      "packet": "L11-C",
+      "title": "Heading exceeds maximum length"
+    },
+    {
+      "id": "gmsetzer.lint.heading-like-paragraph",
+      "packet": "L11-C",
+      "title": "Paragraph that looks like a heading with too many markers"
+    },
+    {
+      "id": "gmsetzer.lint.heading-style",
+      "packet": "L11-C",
+      "title": "Inconsistent or disallowed heading style"
+    },
+    {
+      "id": "gmsetzer.lint.heading-trailing-punctuation",
+      "packet": "L11-C",
+      "title": "Heading ends with punctuation"
+    },
+    {
+      "id": "gmsetzer.lint.hidden-table-cell",
+      "packet": "L11-F",
+      "title": "Table cell outside the header width"
+    },
+    {
+      "id": "gmsetzer.lint.hyphenated-line-break",
+      "packet": "L11-C",
+      "title": "Word hyphenated across a line break"
+    },
+    {
+      "id": "gmsetzer.lint.image-alt-text",
+      "packet": "L11-F",
+      "title": "Image without alternative text"
+    },
+    {
+      "id": "gmsetzer.lint.include-sync",
+      "packet": "L11-H",
+      "title": "Included section differs from supplied source"
+    },
+    {
+      "id": "gmsetzer.lint.indentation-character",
+      "packet": "L11-C",
+      "title": "Leading indentation does not use the configured character"
+    },
+    {
+      "id": "gmsetzer.lint.inline-html",
+      "packet": "L11-E",
+      "title": "Raw HTML"
+    },
+    {
+      "id": "gmsetzer.lint.invalid-utf8",
+      "packet": "L11-C",
+      "title": "Invalid UTF-8 byte sequences"
+    },
+    {
+      "id": "gmsetzer.lint.invisible-characters",
+      "packet": "L11-C",
+      "title": "Invisible or discouraged Unicode characters"
+    },
+    {
+      "id": "gmsetzer.lint.line-continuation-break",
+      "packet": "L11-D",
+      "title": "Line continuation without the configured hard break"
+    },
+    {
+      "id": "gmsetzer.lint.line-ending-style",
+      "packet": "L11-C",
+      "title": "Inconsistent or disallowed line endings"
+    },
+    {
+      "id": "gmsetzer.lint.line-length",
+      "packet": "L11-C",
+      "title": "Line exceeds maximum length"
+    },
+    {
+      "id": "gmsetzer.lint.link-confusables",
+      "packet": "L11-F",
+      "title": "Confusable characters in link destination"
+    },
+    {
+      "id": "gmsetzer.lint.link-destination-whitespace",
+      "packet": "L11-F",
+      "title": "Leading or trailing whitespace in link destination"
+    },
+    {
+      "id": "gmsetzer.lint.link-fragments",
+      "packet": "L11-F",
+      "title": "Same-document fragment without matching heading"
+    },
+    {
+      "id": "gmsetzer.lint.link-image-style",
+      "packet": "L11-F",
+      "title": "Link or image form not allowed by the configured style"
+    },
+    {
+      "id": "gmsetzer.lint.link-text-whitespace",
+      "packet": "L11-F",
+      "title": "Leading or trailing whitespace in link text"
+    },
+    {
+      "id": "gmsetzer.lint.link-title-style",
+      "packet": "L11-F",
+      "title": "Link title delimiter does not follow the configured style"
+    },
+    {
+      "id": "gmsetzer.lint.list-content-indent",
+      "packet": "L11-D",
+      "title": "Inconsistent indentation of list item content"
+    },
+    {
+      "id": "gmsetzer.lint.list-indent-consistency",
+      "packet": "L11-D",
+      "title": "Inconsistent indentation of list items at one level"
+    },
+    {
+      "id": "gmsetzer.lint.list-item-spacing",
+      "packet": "L11-D",
+      "title": "Inconsistent blank lines between list items"
+    },
+    {
+      "id": "gmsetzer.lint.list-marker-space",
+      "packet": "L11-D",
+      "title": "Spacing after list markers"
+    },
+    {
+      "id": "gmsetzer.lint.markdown-in-html",
+      "packet": "L11-E",
+      "title": "Markdown inside an HTML block that renders literally"
+    },
+    {
+      "id": "gmsetzer.lint.math-block-delimiter-lines",
+      "packet": "L11-E",
+      "title": "Math block delimiter not on its own line"
+    },
+    {
+      "id": "gmsetzer.lint.max-file-length",
+      "packet": "L11-G",
+      "title": "Document exceeds line limit"
+    },
+    {
+      "id": "gmsetzer.lint.max-section-length",
+      "packet": "L11-G",
+      "title": "Section exceeds length limits"
+    },
+    {
+      "id": "gmsetzer.lint.merge-conflict-markers",
+      "packet": "L11-C",
+      "title": "Unresolved merge conflict markers"
+    },
+    {
+      "id": "gmsetzer.lint.mojibake",
+      "packet": "L11-C",
+      "title": "Text that looks like mis-decoded UTF-8"
+    },
+    {
+      "id": "gmsetzer.lint.multiple-blank-lines",
+      "packet": "L11-C",
+      "title": "Consecutive blank lines"
+    },
+    {
+      "id": "gmsetzer.lint.multiple-consecutive-spaces",
+      "packet": "L11-C",
+      "title": "Multiple consecutive spaces in prose"
+    },
+    {
+      "id": "gmsetzer.lint.nested-code-fence",
+      "packet": "L11-E",
+      "title": "Inner fence that would close the outer fence early"
+    },
+    {
+      "id": "gmsetzer.lint.non-markdown-bullet",
+      "packet": "L11-D",
+      "title": "Bullet symbol that is not a Markdown list marker"
+    },
+    {
+      "id": "gmsetzer.lint.ordered-list-delimiter",
+      "packet": "L11-D",
+      "title": "Inconsistent ordered list delimiter"
+    },
+    {
+      "id": "gmsetzer.lint.ordered-list-prefix",
+      "packet": "L11-D",
+      "title": "Ordered list numbering does not follow the configured style"
+    },
+    {
+      "id": "gmsetzer.lint.orphaned-table-rows",
+      "packet": "L11-F",
+      "title": "Pipe rows that are not part of a table"
+    },
+    {
+      "id": "gmsetzer.lint.paragraph-conciseness",
+      "packet": "L11-G",
+      "title": "Paragraph below conciseness threshold"
+    },
+    {
+      "id": "gmsetzer.lint.paragraph-indentation",
+      "packet": "L11-G",
+      "title": "Indented paragraph continuation"
+    },
+    {
+      "id": "gmsetzer.lint.paragraph-readability",
+      "packet": "L11-G",
+      "title": "Paragraph exceeds readability threshold"
+    },
+    {
+      "id": "gmsetzer.lint.paragraph-structure",
+      "packet": "L11-G",
+      "title": "Paragraph exceeds sentence or word limits"
+    },
+    {
+      "id": "gmsetzer.lint.proper-names",
+      "packet": "L11-G",
+      "title": "Proper name with wrong capitalization"
+    },
+    {
+      "id": "gmsetzer.lint.quote-and-dash-style",
+      "packet": "L11-D",
+      "title": "Quotes or dashes do not follow the configured style"
+    },
+    {
+      "id": "gmsetzer.lint.reference-like-url",
+      "packet": "L11-F",
+      "title": "Destination that looks like a definition label"
+    },
+    {
+      "id": "gmsetzer.lint.required-headings",
+      "packet": "L11-G",
+      "title": "Headings do not match the required structure"
+    },
+    {
+      "id": "gmsetzer.lint.reversed-link",
+      "packet": "L11-F",
+      "title": "Reversed or mixed-up link/image brackets"
+    },
+    {
+      "id": "gmsetzer.lint.section-required-content",
+      "packet": "L11-G",
+      "title": "Section misses required text or pattern"
+    },
+    {
+      "id": "gmsetzer.lint.shell-prompt-without-output",
+      "packet": "L11-E",
+      "title": "Shell prompt in commands that show no output"
+    },
+    {
+      "id": "gmsetzer.lint.shortcut-reference",
+      "packet": "L11-F",
+      "title": "Shortcut reference link or image"
+    },
+    {
+      "id": "gmsetzer.lint.single-top-level-heading",
+      "packet": "L11-C",
+      "title": "More than one top-level heading"
+    },
+    {
+      "id": "gmsetzer.lint.site-navigation-targets",
+      "packet": "L11-H",
+      "title": "Site navigation entry without supplied target"
+    },
+    {
+      "id": "gmsetzer.lint.space-in-code-span",
+      "packet": "L11-E",
+      "title": "Spaces inside code span delimiters"
+    },
+    {
+      "id": "gmsetzer.lint.space-in-emphasis",
+      "packet": "L11-D",
+      "title": "Spaces inside emphasis markers"
+    },
+    {
+      "id": "gmsetzer.lint.strikethrough-marker",
+      "packet": "L11-D",
+      "title": "Inconsistent or disallowed strikethrough marker"
+    },
+    {
+      "id": "gmsetzer.lint.strong-marker",
+      "packet": "L11-D",
+      "title": "Inconsistent or disallowed strong marker"
+    },
+    {
+      "id": "gmsetzer.lint.table-column-count",
+      "packet": "L11-F",
+      "title": "Table row with wrong number of cells"
+    },
+    {
+      "id": "gmsetzer.lint.table-column-style",
+      "packet": "L11-F",
+      "title": "Table cell padding or alignment style"
+    },
+    {
+      "id": "gmsetzer.lint.table-header-formatting",
+      "packet": "L11-F",
+      "title": "Inline formatting in table headers"
+    },
+    {
+      "id": "gmsetzer.lint.table-indentation",
+      "packet": "L11-F",
+      "title": "Indented table"
+    },
+    {
+      "id": "gmsetzer.lint.table-pipe-style",
+      "packet": "L11-F",
+      "title": "Leading or trailing table pipe style"
+    },
+    {
+      "id": "gmsetzer.lint.table-readability",
+      "packet": "L11-G",
+      "title": "Table exceeds complexity limits"
+    },
+    {
+      "id": "gmsetzer.lint.table-sort",
+      "packet": "L11-F",
+      "title": "Table rows not sorted by the configured column"
+    },
+    {
+      "id": "gmsetzer.lint.term-occurrence",
+      "packet": "L11-G",
+      "title": "Term occurs outside the configured count range"
+    },
+    {
+      "id": "gmsetzer.lint.thematic-break-style",
+      "packet": "L11-D",
+      "title": "Inconsistent or disallowed thematic break style"
+    },
+    {
+      "id": "gmsetzer.lint.toc-directive-literal",
+      "packet": "L11-E",
+      "title": "Renderer-specific TOC directive that renders as text"
+    },
+    {
+      "id": "gmsetzer.lint.toc-sync",
+      "packet": "L11-H",
+      "title": "Table of contents differs from headings"
+    },
+    {
+      "id": "gmsetzer.lint.token-budget",
+      "packet": "L11-G",
+      "title": "Document exceeds token budget"
+    },
+    {
+      "id": "gmsetzer.lint.top-level-list-indent",
+      "packet": "L11-D",
+      "title": "Top-level list item is indented"
+    },
+    {
+      "id": "gmsetzer.lint.trailing-spaces",
+      "packet": "L11-C",
+      "title": "Trailing whitespace"
+    },
+    {
+      "id": "gmsetzer.lint.unclosed-code-fence",
+      "packet": "L11-E",
+      "title": "Fenced code block without closing fence"
+    },
+    {
+      "id": "gmsetzer.lint.unclosed-html-comment",
+      "packet": "L11-C",
+      "title": "HTML comment without closing delimiter"
+    },
+    {
+      "id": "gmsetzer.lint.undefined-reference",
+      "packet": "L11-F",
+      "title": "Reference without definition"
+    },
+    {
+      "id": "gmsetzer.lint.unneeded-full-reference",
+      "packet": "L11-F",
+      "title": "Full reference that could be collapsed"
+    },
+    {
+      "id": "gmsetzer.lint.unordered-list-indent",
+      "packet": "L11-D",
+      "title": "Nested bullet indentation differs from the configured width"
+    },
+    {
+      "id": "gmsetzer.lint.unordered-list-marker",
+      "packet": "L11-D",
+      "title": "Inconsistent or disallowed bullet marker"
+    },
+    {
+      "id": "gmsetzer.lint.unused-definition",
+      "packet": "L11-F",
+      "title": "Definition without reference"
+    },
+    {
+      "id": "gmsetzer.lint.unused-suppression",
+      "packet": "L11-B",
+      "title": "Inline suppression that suppresses nothing"
+    },
+    {
+      "id": "gmsetzer.lint.word-repetition",
+      "packet": "L11-G",
+      "title": "Content word repeated too often"
+    }
+  ],
+  "entries": [
+    {
+      "reference": "markdownlint",
+      "entry": "MD001",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.heading-increment"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "markdownlint",
+      "entry": "MD003",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.heading-style"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "markdownlint",
+      "entry": "MD004",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.unordered-list-marker"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "markdownlint",
+      "entry": "MD005",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.list-indent-consistency"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "markdownlint",
+      "entry": "MD007",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.unordered-list-indent"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "markdownlint",
+      "entry": "MD009",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.trailing-spaces"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "markdownlint",
+      "entry": "MD010",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.hard-tabs"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "markdownlint",
+      "entry": "MD011",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.reversed-link"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "markdownlint",
+      "entry": "MD012",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.multiple-blank-lines"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "markdownlint",
+      "entry": "MD013",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.line-length"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "markdownlint",
+      "entry": "MD014",
+      "packet": "L11-E",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.shell-prompt-without-output"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "markdownlint",
+      "entry": "MD018",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.atx-heading-missing-space"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "markdownlint",
+      "entry": "MD019",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.atx-heading-multiple-spaces"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "markdownlint",
+      "entry": "MD020",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.closed-atx-heading-missing-space"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "markdownlint",
+      "entry": "MD021",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.closed-atx-heading-multiple-spaces"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "markdownlint",
+      "entry": "MD022",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.blank-lines-around-headings"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "markdownlint",
+      "entry": "MD023",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.heading-indentation"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "markdownlint",
+      "entry": "MD024",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.duplicate-heading"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "markdownlint",
+      "entry": "MD025",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.single-top-level-heading"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "markdownlint",
+      "entry": "MD026",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.heading-trailing-punctuation"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "markdownlint",
+      "entry": "MD027",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.blockquote-indentation"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "markdownlint",
+      "entry": "MD028",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.blank-line-in-blockquote"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "markdownlint",
+      "entry": "MD029",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.ordered-list-prefix"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "markdownlint",
+      "entry": "MD030",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.list-marker-space"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "markdownlint",
+      "entry": "MD031",
+      "packet": "L11-E",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.blank-lines-around-fences"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "markdownlint",
+      "entry": "MD032",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.blank-lines-around-lists"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "markdownlint",
+      "entry": "MD033",
+      "packet": "L11-E",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.inline-html"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "markdownlint",
+      "entry": "MD034",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.bare-url"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "markdownlint",
+      "entry": "MD035",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.thematic-break-style"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "markdownlint",
+      "entry": "MD036",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.emphasis-as-heading"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "markdownlint",
+      "entry": "MD037",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.space-in-emphasis"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "markdownlint",
+      "entry": "MD038",
+      "packet": "L11-E",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.space-in-code-span"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "markdownlint",
+      "entry": "MD039",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.link-text-whitespace"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "markdownlint",
+      "entry": "MD040",
+      "packet": "L11-E",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.fenced-code-language"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "markdownlint",
+      "entry": "MD041",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.first-line-heading"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "markdownlint",
+      "entry": "MD042",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.empty-link"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "markdownlint",
+      "entry": "MD043",
+      "packet": "L11-G",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.required-headings"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "markdownlint",
+      "entry": "MD044",
+      "packet": "L11-G",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.proper-names"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "markdownlint",
+      "entry": "MD045",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.image-alt-text"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "markdownlint",
+      "entry": "MD046",
+      "packet": "L11-E",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.code-block-style"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "markdownlint",
+      "entry": "MD047",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.final-newline"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "markdownlint",
+      "entry": "MD048",
+      "packet": "L11-E",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.code-fence-marker"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "markdownlint",
+      "entry": "MD049",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.emphasis-marker"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "markdownlint",
+      "entry": "MD050",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.strong-marker"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "markdownlint",
+      "entry": "MD051",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.link-fragments"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "markdownlint",
+      "entry": "MD052",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.undefined-reference"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "markdownlint",
+      "entry": "MD053",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.unused-definition"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "markdownlint",
+      "entry": "MD054",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.link-image-style"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "markdownlint",
+      "entry": "MD055",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.table-pipe-style"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "markdownlint",
+      "entry": "MD056",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.table-column-count"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "markdownlint",
+      "entry": "MD058",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.blank-lines-around-tables"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "markdownlint",
+      "entry": "MD059",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.descriptive-link-text"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "markdownlint",
+      "entry": "MD060",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.table-column-style"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-blockquote-indentation",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.blockquote-indentation"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-checkbox-character-style",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.checkbox-character"
+      ],
+      "equivalence": "unverified",
+      "plannedPacket": "L11-C"
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-checkbox-content-indent",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.checkbox-content-indent"
+      ],
+      "equivalence": "unverified",
+      "plannedPacket": "L11-C"
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-code-block-style",
+      "packet": "L11-E",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.code-block-style"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-correct-media-syntax",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.reversed-link"
+      ],
+      "equivalence": "unverified",
+      "note": "Bracket/paren mix-up family of MD011."
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-definition-case",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.definition-case"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-definition-sort",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.definition-sort"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-definition-spacing",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.definition-spacing"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-directive-attribute-sort",
+      "packet": "L11-E",
+      "class": "unsupported-syntax",
+      "rules": [],
+      "equivalence": "none",
+      "note": "Directive grammar is foreign syntax."
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-directive-collapsed-attribute",
+      "packet": "L11-E",
+      "class": "unsupported-syntax",
+      "rules": [],
+      "equivalence": "none",
+      "note": "Directive grammar is foreign syntax."
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-directive-quote-style",
+      "packet": "L11-E",
+      "class": "unsupported-syntax",
+      "rules": [],
+      "equivalence": "none",
+      "note": "Directive grammar is foreign syntax."
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-directive-shortcut-attribute",
+      "packet": "L11-E",
+      "class": "unsupported-syntax",
+      "rules": [],
+      "equivalence": "none",
+      "note": "Directive grammar is foreign syntax."
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-directive-unique-attribute-name",
+      "packet": "L11-E",
+      "class": "unsupported-syntax",
+      "rules": [],
+      "equivalence": "none",
+      "note": "Directive grammar is foreign syntax."
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-emphasis-marker",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.emphasis-marker"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-fenced-code-flag",
+      "packet": "L11-E",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.fenced-code-language"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-fenced-code-marker",
+      "packet": "L11-E",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.code-fence-marker"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-file-extension",
+      "packet": "L11-H",
+      "class": "host-input",
+      "rules": [
+        "gmsetzer.lint.file-extension"
+      ],
+      "equivalence": "unverified",
+      "note": "File name is host-supplied."
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-final-definition",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.final-definition"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-final-newline",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.final-newline"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-first-heading-level",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.first-heading-level"
+      ],
+      "equivalence": "unverified",
+      "note": "Same concept as legacy markdownlint MD002."
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-hard-break-spaces",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.hard-break-spaces"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-heading-increment",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.heading-increment"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-heading-style",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.heading-style"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-linebreak-style",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.line-ending-style"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-link-title-style",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.link-title-style"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-list-item-bullet-indent",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.top-level-list-indent"
+      ],
+      "equivalence": "unverified",
+      "note": "Same concept as legacy markdownlint MD006."
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-list-item-content-indent",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.list-content-indent"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-list-item-indent",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.list-marker-space"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-list-item-spacing",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.list-item-spacing"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-maximum-heading-length",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.heading-length"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-maximum-line-length",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.line-length"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-mdx-jsx-attribute-sort",
+      "packet": "L11-E",
+      "class": "unsupported-syntax",
+      "rules": [],
+      "equivalence": "none",
+      "note": "MDX/JSX grammar is foreign syntax."
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-mdx-jsx-no-void-children",
+      "packet": "L11-E",
+      "class": "unsupported-syntax",
+      "rules": [],
+      "equivalence": "none",
+      "note": "MDX/JSX grammar is foreign syntax."
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-mdx-jsx-quote-style",
+      "packet": "L11-E",
+      "class": "unsupported-syntax",
+      "rules": [],
+      "equivalence": "none",
+      "note": "MDX/JSX grammar is foreign syntax."
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-mdx-jsx-self-close",
+      "packet": "L11-E",
+      "class": "unsupported-syntax",
+      "rules": [],
+      "equivalence": "none",
+      "note": "MDX/JSX grammar is foreign syntax."
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-mdx-jsx-shorthand-attribute",
+      "packet": "L11-E",
+      "class": "unsupported-syntax",
+      "rules": [],
+      "equivalence": "none",
+      "note": "MDX/JSX grammar is foreign syntax."
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-mdx-jsx-unique-attribute-name",
+      "packet": "L11-E",
+      "class": "unsupported-syntax",
+      "rules": [],
+      "equivalence": "none",
+      "note": "MDX/JSX grammar is foreign syntax."
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-media-style",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.link-image-style"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-no-blockquote-without-marker",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.blockquote-lazy-continuation"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-no-consecutive-blank-lines",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.multiple-blank-lines"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-no-duplicate-defined-urls",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.duplicate-defined-url"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-no-duplicate-definitions",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.duplicate-definition"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-no-duplicate-headings",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.duplicate-heading"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-no-duplicate-headings-in-section",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.duplicate-heading"
+      ],
+      "equivalence": "unverified",
+      "note": "Sibling-scope profile of the same rule.",
+      "plannedPacket": "L11-G"
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-no-emphasis-as-heading",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.emphasis-as-heading"
+      ],
+      "equivalence": "unverified",
+      "plannedPacket": "L11-D"
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-no-empty-url",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.empty-link"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-no-file-name-articles",
+      "packet": "L11-H",
+      "class": "host-input",
+      "rules": [
+        "gmsetzer.lint.file-name-articles"
+      ],
+      "equivalence": "unverified",
+      "note": "File name is host-supplied."
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-no-file-name-consecutive-dashes",
+      "packet": "L11-H",
+      "class": "host-input",
+      "rules": [
+        "gmsetzer.lint.file-name-consecutive-dashes"
+      ],
+      "equivalence": "unverified",
+      "note": "File name is host-supplied."
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-no-file-name-irregular-characters",
+      "packet": "L11-H",
+      "class": "host-input",
+      "rules": [
+        "gmsetzer.lint.file-name-characters"
+      ],
+      "equivalence": "unverified",
+      "note": "File name is host-supplied."
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-no-file-name-mixed-case",
+      "packet": "L11-H",
+      "class": "host-input",
+      "rules": [
+        "gmsetzer.lint.file-name-mixed-case"
+      ],
+      "equivalence": "unverified",
+      "note": "File name is host-supplied."
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-no-file-name-outer-dashes",
+      "packet": "L11-H",
+      "class": "host-input",
+      "rules": [
+        "gmsetzer.lint.file-name-outer-dashes"
+      ],
+      "equivalence": "unverified",
+      "note": "File name is host-supplied."
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-no-heading-content-indent",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.atx-heading-multiple-spaces",
+        "gmsetzer.lint.closed-atx-heading-multiple-spaces"
+      ],
+      "equivalence": "unverified",
+      "note": "Covers open and closed ATX forms."
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-no-heading-indent",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.heading-indentation"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-no-heading-like-paragraph",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.heading-like-paragraph"
+      ],
+      "equivalence": "unverified",
+      "plannedPacket": "L11-G"
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-no-heading-punctuation",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.heading-trailing-punctuation"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-no-hidden-table-cell",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.hidden-table-cell"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-no-html",
+      "packet": "L11-E",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.inline-html"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-no-literal-urls",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.bare-url"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-no-missing-blank-lines",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.blank-lines-around-headings",
+        "gmsetzer.lint.blank-lines-around-lists",
+        "gmsetzer.lint.blank-lines-around-fences",
+        "gmsetzer.lint.blank-lines-around-tables",
+        "gmsetzer.lint.blank-lines-around-blockquotes",
+        "gmsetzer.lint.blank-lines-around-thematic-breaks",
+        "gmsetzer.lint.blank-lines-around-paragraphs"
+      ],
+      "equivalence": "unverified",
+      "note": "Upstream checks blank lines between all block pairs; mapped to the block-specific rules with a combined profile."
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-no-multiple-toplevel-headings",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.single-top-level-heading"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-no-paragraph-content-indent",
+      "packet": "L11-G",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.paragraph-indentation"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-no-reference-like-url",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.reference-like-url"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-no-shell-dollars",
+      "packet": "L11-E",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.shell-prompt-without-output"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-no-shortcut-reference-image",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.shortcut-reference"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-no-shortcut-reference-link",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.shortcut-reference"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-no-table-indentation",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.table-indentation"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-no-tabs",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.hard-tabs"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-no-undefined-references",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.undefined-reference"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-no-unneeded-full-reference-image",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.unneeded-full-reference"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-no-unneeded-full-reference-link",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.unneeded-full-reference"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-no-unused-definitions",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.unused-definition"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-ordered-list-marker-style",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.ordered-list-delimiter"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-ordered-list-marker-value",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.ordered-list-prefix"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-rule-style",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.thematic-break-style"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-strikethrough-marker",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.strikethrough-marker"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-strong-marker",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.strong-marker"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-table-cell-padding",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.table-column-style"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-table-pipe-alignment",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.table-column-style"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-table-pipes",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.table-pipe-style"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "remark-lint",
+      "entry": "remark-lint-unordered-list-marker-style",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.unordered-list-marker"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS001-line-length",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.line-length"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS002-heading-style",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.heading-style"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS003-heading-increment",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.heading-increment"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS004-first-line-heading",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.first-line-heading"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS005-no-duplicate-headings",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.duplicate-heading"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS006-no-trailing-spaces",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.trailing-spaces"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS007-no-hard-tabs",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.hard-tabs"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS008-no-multiple-blanks",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.multiple-blank-lines"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS009-single-trailing-newline",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.final-newline"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS010-fenced-code-style",
+      "packet": "L11-E",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.code-fence-marker"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS011-fenced-code-language",
+      "packet": "L11-E",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.fenced-code-language"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS012-no-bare-urls",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.bare-url"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS013-blank-line-around-headings",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.blank-lines-around-headings"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS014-blank-line-around-lists",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.blank-lines-around-lists"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS015-blank-line-around-fenced-code",
+      "packet": "L11-E",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.blank-lines-around-fences"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS016-list-indent",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.list-indent-consistency"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS017-no-trailing-punctuation-in-heading",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.heading-trailing-punctuation"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS018-no-emphasis-as-heading",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.emphasis-as-heading"
+      ],
+      "equivalence": "unverified",
+      "plannedPacket": "L11-D"
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS019-catalog",
+      "packet": "L11-H",
+      "class": "host-input",
+      "rules": [
+        "gmsetzer.lint.catalog-sync"
+      ],
+      "equivalence": "unverified",
+      "note": "Catalogued documents are host-supplied."
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS020-required-structure",
+      "packet": "L11-G",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.document-schema",
+        "gmsetzer.lint.required-headings"
+      ],
+      "equivalence": "unverified",
+      "note": "Schema covers front matter and heading structure."
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS021-include",
+      "packet": "L11-H",
+      "class": "host-input",
+      "rules": [
+        "gmsetzer.lint.include-sync"
+      ],
+      "equivalence": "unverified",
+      "note": "Included content is host-supplied; nothing is read."
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS022-max-file-length",
+      "packet": "L11-G",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.max-file-length"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS023-paragraph-readability",
+      "packet": "L11-G",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.paragraph-readability"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS024-paragraph-structure",
+      "packet": "L11-G",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.paragraph-structure"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS025-table-format",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.table-pipe-style",
+        "gmsetzer.lint.table-column-count",
+        "gmsetzer.lint.blank-lines-around-tables",
+        "gmsetzer.lint.table-column-style"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS026-table-readability",
+      "packet": "L11-G",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.table-readability"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS027-cross-file-reference-integrity",
+      "packet": "L11-H",
+      "class": "host-input",
+      "rules": [
+        "gmsetzer.lint.cross-file-links"
+      ],
+      "equivalence": "unverified",
+      "note": "Needs caller-supplied workspace snapshot."
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS028-token-budget",
+      "packet": "L11-G",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.token-budget"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS029-conciseness-scoring",
+      "packet": "L11-G",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.paragraph-conciseness"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS030-empty-section-body",
+      "packet": "L11-G",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.empty-section"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS031-unclosed-code-block",
+      "packet": "L11-E",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.unclosed-code-fence"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS032-no-empty-alt-text",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.image-alt-text"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS033-directory-structure",
+      "packet": "L11-H",
+      "class": "host-input",
+      "rules": [
+        "gmsetzer.lint.allowed-directories"
+      ],
+      "equivalence": "unverified",
+      "note": "Paths are host-supplied."
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS034-markdown-flavor",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.flavor-compatibility"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS035-toc-directive",
+      "packet": "L11-E",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.toc-directive-literal"
+      ],
+      "equivalence": "unverified",
+      "note": "Literal-text check inside one document; no project input needed.",
+      "plannedPacket": "L11-H"
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS036-max-section-length",
+      "packet": "L11-G",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.max-section-length"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS037-duplicated-content",
+      "packet": "L11-H",
+      "class": "host-input",
+      "rules": [
+        "gmsetzer.lint.cross-file-duplicate-content"
+      ],
+      "equivalence": "unverified",
+      "note": "Needs caller-supplied workspace snapshot."
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS038-toc",
+      "packet": "L11-H",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.toc-sync"
+      ],
+      "equivalence": "unverified",
+      "note": "Single-document TOC; no project input needed."
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS039-build",
+      "packet": "L11-H",
+      "class": "host-input",
+      "rules": [
+        "gmsetzer.lint.build-section-sync"
+      ],
+      "equivalence": "unverified",
+      "note": "Build output is host-supplied; nothing is executed."
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS040-recipe-safety",
+      "packet": "L11-H",
+      "class": "host-product",
+      "rules": [],
+      "equivalence": "none",
+      "note": "Validates mdsmith build-recipe configuration, not Markdown; GMSetzer has no build recipes."
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS041-no-inline-html",
+      "packet": "L11-E",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.inline-html"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS042-emphasis-style",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.emphasis-marker",
+        "gmsetzer.lint.strong-marker"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS043-no-reference-style",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.link-image-style"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS044-horizontal-rule-style",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.thematic-break-style",
+        "gmsetzer.lint.blank-lines-around-thematic-breaks"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS045-list-marker-style",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.unordered-list-marker"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS046-ordered-list-numbering",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.ordered-list-prefix"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS047-ambiguous-emphasis",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.ambiguous-emphasis"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS048-git-hook-sync",
+      "packet": "L11-H",
+      "class": "host-product",
+      "rules": [],
+      "equivalence": "none",
+      "note": "Git hook installation is a host product."
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS049-no-space-in-link-text",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.link-text-whitespace"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS050-proper-names",
+      "packet": "L11-G",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.proper-names"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS051-single-h1",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.single-top-level-heading"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS052-no-space-in-code-spans",
+      "packet": "L11-E",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.space-in-code-span"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS053-no-unused-link-definitions",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.unused-definition",
+        "gmsetzer.lint.duplicate-definition"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS054-no-undefined-reference-labels",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.undefined-reference"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS055-forbidden-paragraph-starts",
+      "packet": "L11-G",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.forbidden-paragraph-starts"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS056-forbidden-text",
+      "packet": "L11-G",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.forbidden-terms"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS057-required-text-patterns",
+      "packet": "L11-G",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.section-required-content"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS058-required-mentions",
+      "packet": "L11-G",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.section-required-content"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS059-blockquote-whitespace",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.blockquote-indentation",
+        "gmsetzer.lint.blank-line-in-blockquote"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS060-occurrence",
+      "packet": "L11-G",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.term-occurrence"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS061-list-marker-space",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.list-marker-space"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS062-link-validity",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.reversed-link",
+        "gmsetzer.lint.empty-link"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS063-descriptive-link-text",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.descriptive-link-text"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS064-atx-heading-whitespace",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.atx-heading-missing-space",
+        "gmsetzer.lint.atx-heading-multiple-spaces",
+        "gmsetzer.lint.closed-atx-heading-missing-space",
+        "gmsetzer.lint.closed-atx-heading-multiple-spaces",
+        "gmsetzer.lint.heading-indentation"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS065-code-block-style",
+      "packet": "L11-E",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.code-block-style"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS066-commands-show-output",
+      "packet": "L11-E",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.shell-prompt-without-output"
+      ],
+      "equivalence": "unverified",
+      "plannedPacket": "L11-C"
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS067-callout-type",
+      "packet": "L11-E",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.callout-type"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS068-link-style",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.link-image-style"
+      ],
+      "equivalence": "unverified",
+      "note": "Path/extension policies need host-supplied project facts."
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS069-unique-frontmatter",
+      "packet": "L11-G",
+      "class": "host-input",
+      "rules": [
+        "gmsetzer.lint.cross-file-unique-frontmatter"
+      ],
+      "equivalence": "unverified",
+      "note": "Needs caller-supplied workspace snapshot."
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS070-same-file-anchor",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.link-fragments"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS071-required-frontmatter",
+      "packet": "L11-G",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.frontmatter-required-fields"
+      ],
+      "equivalence": "unverified",
+      "note": "Glob scope comes from per-path configuration overrides."
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS072-external-link-check",
+      "packet": "L11-H",
+      "class": "host-input",
+      "rules": [
+        "gmsetzer.lint.external-link-status"
+      ],
+      "equivalence": "unverified",
+      "note": "HTTP receipts are host-supplied; no network access."
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS073-slide-structure",
+      "packet": "L11-E",
+      "class": "unsupported-syntax",
+      "rules": [],
+      "equivalence": "none",
+      "note": "Slidev slide grammar is foreign syntax.",
+      "plannedPacket": "L11-C"
+    },
+    {
+      "reference": "mdsmith",
+      "entry": "MDS075-over-repetition",
+      "packet": "L11-G",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.word-repetition"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD001 heading-increment",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.heading-increment"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD003 heading-style",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.heading-style"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD004 ul-style",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.unordered-list-marker"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD005 list-indent",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.list-indent-consistency"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD007 ul-indent",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.unordered-list-indent"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD009 no-trailing-spaces",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.trailing-spaces"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD010 no-hard-tabs",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.hard-tabs"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD011 no-reversed-links",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.reversed-link"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD012 no-multiple-blanks",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.multiple-blank-lines"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD013 line-length",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.line-length"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD014 commands-show-output",
+      "packet": "L11-E",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.shell-prompt-without-output"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD018 no-missing-space-atx",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.atx-heading-missing-space"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD019 no-multiple-space-atx",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.atx-heading-multiple-spaces"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD020 no-missing-space-closed-atx",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.closed-atx-heading-missing-space"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD021 no-multiple-space-closed-atx",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.closed-atx-heading-multiple-spaces"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD022 blanks-around-headings",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.blank-lines-around-headings"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD023 heading-start-left",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.heading-indentation"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD024 no-duplicate-heading",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.duplicate-heading"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD025 single-title",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.single-top-level-heading"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD026 no-trailing-punctuation",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.heading-trailing-punctuation"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD027 no-multiple-space-blockquote",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.blockquote-indentation"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD028 no-blanks-blockquote",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.blank-line-in-blockquote"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD029 ol-prefix",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.ordered-list-prefix"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD030 list-marker-space",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.list-marker-space"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD031 blanks-around-fences",
+      "packet": "L11-E",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.blank-lines-around-fences"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD032 blanks-around-lists",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.blank-lines-around-lists"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD033 no-inline-html",
+      "packet": "L11-E",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.inline-html"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD034 no-bare-urls",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.bare-url"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD035 hr-style",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.thematic-break-style"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD036 no-emphasis-as-heading",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.emphasis-as-heading"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD037 no-space-in-emphasis",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.space-in-emphasis"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD038 no-space-in-code",
+      "packet": "L11-E",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.space-in-code-span"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD039 no-space-in-links",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.link-text-whitespace"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD040 fenced-code-language",
+      "packet": "L11-E",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.fenced-code-language"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD041 first-line-heading",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.first-line-heading"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD042 no-empty-links",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.empty-link"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD043 required-headings",
+      "packet": "L11-G",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.required-headings"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD044 proper-names",
+      "packet": "L11-G",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.proper-names"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD045 no-alt-text",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.image-alt-text"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD046 code-block-style",
+      "packet": "L11-E",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.code-block-style"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD047 single-trailing-newline",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.final-newline"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD048 code-fence-style",
+      "packet": "L11-E",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.code-fence-marker"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD049 emphasis-style",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.emphasis-marker"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD050 strong-style",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.strong-marker"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD051 link-fragments",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.link-fragments"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD052 reference-links-images",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.undefined-reference"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD053 link-image-reference-definitions",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.unused-definition"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD054 link-image-style",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.link-image-style"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD055 table-pipe-style",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.table-pipe-style"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD056 table-column-count",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.table-column-count"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD057 existing-relative-links",
+      "packet": "L11-H",
+      "class": "host-input",
+      "rules": [
+        "gmsetzer.lint.cross-file-links"
+      ],
+      "equivalence": "unverified",
+      "note": "Needs caller-supplied workspace snapshot.",
+      "plannedPacket": "L11-F"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD058 blanks-around-tables",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.blank-lines-around-tables"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD059 descriptive-link-text",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.descriptive-link-text"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD060 table-format",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.table-column-style"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD061 forbidden-terms",
+      "packet": "L11-G",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.forbidden-terms"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD062 link-destination-whitespace",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.link-destination-whitespace"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD063 heading-capitalization",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.heading-capitalization"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD064 no-multiple-consecutive-spaces",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.multiple-consecutive-spaces"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD065 blanks-around-horizontal-rules",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.blank-lines-around-thematic-breaks"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD066 footnote-validation",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.footnote-undefined",
+        "gmsetzer.lint.footnote-unused"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD067 footnote-definition-order",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.footnote-definition-order"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD068 empty-footnote-definition",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.empty-footnote-definition"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD069 no-duplicate-list-markers",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.duplicate-list-markers"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD070 nested-code-fence",
+      "packet": "L11-E",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.nested-code-fence"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD071 blank-line-after-frontmatter",
+      "packet": "L11-G",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.blank-line-after-frontmatter"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD072 frontmatter-key-sort",
+      "packet": "L11-G",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.frontmatter-key-order"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD073 toc-validation",
+      "packet": "L11-H",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.toc-sync"
+      ],
+      "equivalence": "unverified",
+      "note": "Single-document TOC check shares the generated-region rule.",
+      "plannedPacket": "L11-C"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD074 mkdocs-nav",
+      "packet": "L11-H",
+      "class": "host-input",
+      "rules": [
+        "gmsetzer.lint.site-navigation-targets"
+      ],
+      "equivalence": "unverified",
+      "note": "MkDocs configuration and file list are host-supplied.",
+      "plannedPacket": "L11-C"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD075 orphaned-table-rows",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.orphaned-table-rows"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD076 list-item-spacing",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.list-item-spacing"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD077 list-continuation-indent",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.list-content-indent"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD078 missing-chunk-labels",
+      "packet": "L11-E",
+      "class": "unsupported-syntax",
+      "rules": [],
+      "equivalence": "none",
+      "note": "Quarto executable chunks are a foreign grammar.",
+      "plannedPacket": "L11-C"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD079 chunk-label-spaces",
+      "packet": "L11-E",
+      "class": "unsupported-syntax",
+      "rules": [],
+      "equivalence": "none",
+      "note": "Quarto chunk labels are a foreign grammar.",
+      "plannedPacket": "L11-C"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD080 heading-anchor-collision",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.heading-anchor-collision"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD081 no-excessive-emphasis",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.excessive-emphasis"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD082 no-empty-sections",
+      "packet": "L11-G",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.empty-section"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD083 mojibake",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.mojibake"
+      ],
+      "equivalence": "unverified",
+      "note": "Deterministic pattern heuristic; no encoding guessing."
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD084 invisible-characters",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.invisible-characters"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD085 paragraph-continuation-indent",
+      "packet": "L11-G",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.paragraph-indentation"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD086 no-unclosed-comments",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.unclosed-html-comment"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD087 unused-disable-comment",
+      "packet": "L11-B",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.unused-suppression"
+      ],
+      "equivalence": "unverified",
+      "note": "Depends on inline directives.",
+      "plannedPacket": "L11-C"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD088 quotes-dashes",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.quote-and-dash-style"
+      ],
+      "equivalence": "unverified",
+      "note": "ASCII profile; obsidian Quote style is the typographic profile."
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD089 cjk-spacing",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.cjk-latin-spacing"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD090 no-hr-before-heading",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.heading-after-thematic-break"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD091 no-markdown-in-html",
+      "packet": "L11-E",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.markdown-in-html"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD092 merge-conflict",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.merge-conflict-markers"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD093 no-formatting-in-headings",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.heading-formatting"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD094 invalid-encoding",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.invalid-utf8"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD095 link-confusables",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.link-confusables"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD096 table-sort",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.table-sort"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "rumdl",
+      "entry": "MD097 no-formatting-in-table-headers",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.table-header-formatting"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "content: Auto-correct common misspellings",
+      "packet": "L11-G",
+      "class": "host-input",
+      "rules": [
+        "gmsetzer.lint.forbidden-terms"
+      ],
+      "equivalence": "unverified",
+      "note": "Replacement lexicon is caller-supplied; no bundled dictionary."
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "content: Blockquote style",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.blockquote-indentation"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "content: Convert bullet list markers",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.non-markdown-bullet"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "content: Default language for code fences",
+      "packet": "L11-E",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.fenced-code-language"
+      ],
+      "equivalence": "unverified",
+      "note": "Default-language fix profile."
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "content: Emphasis style",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.emphasis-marker"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "content: No bare URLs",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.bare-url"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "content: Ordered list style",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.ordered-list-prefix"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "content: Proper ellipsis",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.ellipsis-character"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "content: Quote style",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.quote-and-dash-style"
+      ],
+      "equivalence": "unverified",
+      "note": "Typographic profile."
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "content: Remove consecutive list markers",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.duplicate-list-markers"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "content: Remove empty list markers",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.empty-list-item"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "content: Remove hyphenated line breaks",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.hyphenated-line-break"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "content: Remove multiple spaces",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.multiple-consecutive-spaces"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "content: Strong style",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.strong-marker"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "content: Line break between lines with content",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.line-continuation-break"
+      ],
+      "equivalence": "unverified",
+      "note": "Hard-break policy belongs with hard breaks.",
+      "plannedPacket": "L11-C"
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "content: Unordered list style",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.unordered-list-marker"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "footnote: Footnote after punctuation",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.footnote-after-punctuation"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "footnote: Move footnotes to the bottom",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.footnote-definition-order"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "footnote: Re-index footnotes",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.footnote-label-sequence"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "heading: Capitalize headings",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.heading-capitalization"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "heading: File name heading",
+      "packet": "L11-C",
+      "class": "host-input",
+      "rules": [
+        "gmsetzer.lint.file-name-heading"
+      ],
+      "equivalence": "unverified",
+      "note": "File name is host-supplied."
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "heading: Header increment",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.heading-increment"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "heading: Headings start line",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.heading-indentation"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "heading: Remove trailing punctuation in heading",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.heading-trailing-punctuation"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "paste: Limitations",
+      "packet": "L11-I",
+      "class": "excluded",
+      "rules": [],
+      "equivalence": "none",
+      "note": "Documentation section of the paste settings page, not a rule."
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "paste: Add blockquote indentation on paste",
+      "packet": "L11-I",
+      "class": "host-input",
+      "rules": [
+        "gmsetzer.lint.blockquote-lazy-continuation"
+      ],
+      "equivalence": "unverified",
+      "note": "Paste fragment and cursor context are host-supplied.",
+      "plannedPacket": "L11-D"
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "paste: Prevent double checklist marker on Paste",
+      "packet": "L11-I",
+      "class": "host-input",
+      "rules": [
+        "gmsetzer.lint.duplicate-list-markers"
+      ],
+      "equivalence": "unverified",
+      "note": "Paste fragment and cursor context are host-supplied.",
+      "plannedPacket": "L11-D"
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "paste: Prevent double list item marker on paste",
+      "packet": "L11-I",
+      "class": "host-input",
+      "rules": [
+        "gmsetzer.lint.duplicate-list-markers"
+      ],
+      "equivalence": "unverified",
+      "note": "Paste fragment and cursor context are host-supplied.",
+      "plannedPacket": "L11-D"
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "paste: Proper ellipsis on paste",
+      "packet": "L11-I",
+      "class": "host-input",
+      "rules": [
+        "gmsetzer.lint.ellipsis-character"
+      ],
+      "equivalence": "unverified",
+      "note": "Paste fragment is host-supplied."
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "paste: Remove hyphens on paste",
+      "packet": "L11-I",
+      "class": "host-input",
+      "rules": [
+        "gmsetzer.lint.hyphenated-line-break"
+      ],
+      "equivalence": "unverified",
+      "note": "Paste fragment is host-supplied."
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "paste: Remove leading or trailing whitespace on paste",
+      "packet": "L11-I",
+      "class": "host-input",
+      "rules": [
+        "gmsetzer.lint.trailing-spaces"
+      ],
+      "equivalence": "unverified",
+      "note": "Paste fragment is host-supplied; leading whitespace needs a paste profile."
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "paste: Remove leftover footnotes from quote on paste",
+      "packet": "L11-I",
+      "class": "host-input",
+      "rules": [
+        "gmsetzer.lint.footnote-undefined"
+      ],
+      "equivalence": "unverified",
+      "note": "Paste fragment is host-supplied.",
+      "plannedPacket": "L11-F"
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "paste: Remove multiple blank lines on paste",
+      "packet": "L11-I",
+      "class": "host-input",
+      "rules": [
+        "gmsetzer.lint.multiple-blank-lines"
+      ],
+      "equivalence": "unverified",
+      "note": "Paste fragment is host-supplied."
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "spacing: Align Table Columns",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.table-column-style"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "spacing: Compact YAML",
+      "packet": "L11-G",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.frontmatter-blank-lines"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "spacing: Consecutive blank lines",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.multiple-blank-lines"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "spacing: Convert spaces to tabs",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.indentation-character"
+      ],
+      "equivalence": "unverified",
+      "note": "Opposite policy to hard-tabs; fix is review-required because tabs change Markdown structure."
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "spacing: Empty line around blockquotes",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.blank-lines-around-blockquotes"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "spacing: Empty line around code fences",
+      "packet": "L11-E",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.blank-lines-around-fences"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "spacing: Empty line around horizontal rules",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.blank-lines-around-thematic-breaks"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "spacing: Empty line around math blocks",
+      "packet": "L11-E",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.blank-lines-around-math"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "spacing: Empty line around tables",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.blank-lines-around-tables"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "spacing: Heading blank lines",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.blank-lines-around-headings"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "spacing: Line break at document end",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.final-newline"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "spacing: Move math block indicators to their own line",
+      "packet": "L11-E",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.math-block-delimiter-lines"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "spacing: Paragraph blank lines",
+      "packet": "L11-G",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.blank-lines-around-paragraphs"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "spacing: Remove empty lines between list markers",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.list-item-spacing"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "spacing: Remove link spacing",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.link-text-whitespace"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "spacing: Remove space around characters",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.character-spacing"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "spacing: Remove space before or after characters",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.character-spacing"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "spacing: Space after list markers",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.list-marker-space"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "spacing: Space between Chinese Japanese or Korean and English or numbers",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.cjk-latin-spacing"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "spacing: Trailing spaces",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.trailing-spaces"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "yaml: Add blank line after YAML",
+      "packet": "L11-G",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.blank-line-after-frontmatter"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "yaml: Dedupe YAML array values",
+      "packet": "L11-G",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.frontmatter-duplicate-array-value"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "yaml: Escape YAML special characters",
+      "packet": "L11-G",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.frontmatter-value-escaping"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "yaml: Force YAML escape",
+      "packet": "L11-G",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.frontmatter-value-escaping"
+      ],
+      "equivalence": "unverified",
+      "note": "Per-key profile."
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "yaml: Format tags in YAML",
+      "packet": "L11-G",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.frontmatter-tag-format"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "yaml: Format YAML array",
+      "packet": "L11-G",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.frontmatter-array-style"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "yaml: Insert YAML attributes",
+      "packet": "L11-G",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.frontmatter-required-fields"
+      ],
+      "equivalence": "unverified",
+      "note": "Insertion fix profile."
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "yaml: Move inline fields to YAML",
+      "packet": "L11-E",
+      "class": "unsupported-syntax",
+      "rules": [],
+      "equivalence": "none",
+      "note": "Dataview inline fields are a foreign grammar.",
+      "plannedPacket": "L11-G"
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "yaml: Move tags to YAML",
+      "packet": "L11-E",
+      "class": "unsupported-syntax",
+      "rules": [],
+      "equivalence": "none",
+      "note": "Obsidian inline tags are a foreign grammar.",
+      "plannedPacket": "L11-G"
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "yaml: Remove YAML keys",
+      "packet": "L11-G",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.document-schema"
+      ],
+      "equivalence": "unverified",
+      "note": "Disallowed-key constraint of the schema."
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "yaml: Sort YAML array values",
+      "packet": "L11-G",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.frontmatter-array-order"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "yaml: YAML key sort",
+      "packet": "L11-G",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.frontmatter-key-order"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "yaml: YAML timestamp",
+      "packet": "L11-G",
+      "class": "host-input",
+      "rules": [
+        "gmsetzer.lint.frontmatter-timestamp"
+      ],
+      "equivalence": "unverified",
+      "note": "Clock value is host-supplied."
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "yaml: YAML title",
+      "packet": "L11-G",
+      "class": "host-input",
+      "rules": [
+        "gmsetzer.lint.frontmatter-title"
+      ],
+      "equivalence": "unverified",
+      "note": "File name or title is host-supplied."
+    },
+    {
+      "reference": "obsidian-linter",
+      "entry": "yaml: YAML title alias",
+      "packet": "L11-G",
+      "class": "host-input",
+      "rules": [
+        "gmsetzer.lint.frontmatter-title-alias"
+      ],
+      "equivalence": "unverified",
+      "note": "File name fallback is host-supplied."
+    },
+    {
+      "reference": "mado",
+      "entry": "MD001",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.heading-increment"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mado",
+      "entry": "MD002",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.first-heading-level"
+      ],
+      "equivalence": "unverified",
+      "note": "Legacy markdownlint rule; separately named compatibility rule, not an alias of newer defaults."
+    },
+    {
+      "reference": "mado",
+      "entry": "MD003",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.heading-style"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mado",
+      "entry": "MD004",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.unordered-list-marker"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mado",
+      "entry": "MD005",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.list-indent-consistency"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mado",
+      "entry": "MD006",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.top-level-list-indent"
+      ],
+      "equivalence": "unverified",
+      "note": "Legacy markdownlint rule; separately named compatibility rule, not an alias of newer defaults.",
+      "plannedPacket": "L11-C"
+    },
+    {
+      "reference": "mado",
+      "entry": "MD007",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.unordered-list-indent"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mado",
+      "entry": "MD009",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.trailing-spaces"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mado",
+      "entry": "MD010",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.hard-tabs"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mado",
+      "entry": "MD012",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.multiple-blank-lines"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mado",
+      "entry": "MD013",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.line-length"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mado",
+      "entry": "MD014",
+      "packet": "L11-E",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.shell-prompt-without-output"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mado",
+      "entry": "MD018",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.atx-heading-missing-space"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mado",
+      "entry": "MD019",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.atx-heading-multiple-spaces"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mado",
+      "entry": "MD020",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.closed-atx-heading-missing-space"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mado",
+      "entry": "MD021",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.closed-atx-heading-multiple-spaces"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mado",
+      "entry": "MD022",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.blank-lines-around-headings"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mado",
+      "entry": "MD023",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.heading-indentation"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mado",
+      "entry": "MD024",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.duplicate-heading"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mado",
+      "entry": "MD025",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.single-top-level-heading"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mado",
+      "entry": "MD026",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.heading-trailing-punctuation"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mado",
+      "entry": "MD027",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.blockquote-indentation"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mado",
+      "entry": "MD028",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.blank-line-in-blockquote"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mado",
+      "entry": "MD029",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.ordered-list-prefix"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mado",
+      "entry": "MD030",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.list-marker-space"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mado",
+      "entry": "MD031",
+      "packet": "L11-E",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.blank-lines-around-fences"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mado",
+      "entry": "MD032",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.blank-lines-around-lists"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mado",
+      "entry": "MD033",
+      "packet": "L11-E",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.inline-html"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mado",
+      "entry": "MD034",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.bare-url"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mado",
+      "entry": "MD035",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.thematic-break-style"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mado",
+      "entry": "MD036",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.emphasis-as-heading"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mado",
+      "entry": "MD037",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.space-in-emphasis"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mado",
+      "entry": "MD038",
+      "packet": "L11-E",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.space-in-code-span"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mado",
+      "entry": "MD039",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.link-text-whitespace"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mado",
+      "entry": "MD040",
+      "packet": "L11-E",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.fenced-code-language"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mado",
+      "entry": "MD041",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.first-line-heading"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mado",
+      "entry": "MD046",
+      "packet": "L11-E",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.code-block-style"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "mado",
+      "entry": "MD047",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.final-newline"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "gomarklint",
+      "entry": "external-link",
+      "packet": "L11-H",
+      "class": "host-input",
+      "rules": [
+        "gmsetzer.lint.external-link-status"
+      ],
+      "equivalence": "unverified",
+      "note": "HTTP receipts are host-supplied; no network access."
+    },
+    {
+      "reference": "gomarklint",
+      "entry": "link-fragments",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.link-fragments"
+      ],
+      "equivalence": "unverified",
+      "note": "Slug algorithm is a named profile."
+    },
+    {
+      "reference": "gomarklint",
+      "entry": "final-blank-line",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.final-newline"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "gomarklint",
+      "entry": "unclosed-code-block",
+      "packet": "L11-E",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.unclosed-code-fence"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "gomarklint",
+      "entry": "empty-alt-text",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.image-alt-text"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "gomarklint",
+      "entry": "heading-level",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.heading-increment"
+      ],
+      "equivalence": "unverified",
+      "note": "Upstream minLevel default 2 needs its own profile."
+    },
+    {
+      "reference": "gomarklint",
+      "entry": "fenced-code-language",
+      "packet": "L11-E",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.fenced-code-language"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "gomarklint",
+      "entry": "duplicate-heading",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.duplicate-heading"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "gomarklint",
+      "entry": "no-multiple-blank-lines",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.multiple-blank-lines"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "gomarklint",
+      "entry": "no-setext-headings",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.heading-style"
+      ],
+      "equivalence": "unverified",
+      "note": "ATX-only profile."
+    },
+    {
+      "reference": "gomarklint",
+      "entry": "single-h1",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.single-top-level-heading"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "gomarklint",
+      "entry": "blanks-around-headings",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.blank-lines-around-headings"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "gomarklint",
+      "entry": "no-bare-urls",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.bare-url"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "gomarklint",
+      "entry": "no-empty-links",
+      "packet": "L11-F",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.empty-link"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "gomarklint",
+      "entry": "no-emphasis-as-heading",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.emphasis-as-heading"
+      ],
+      "equivalence": "unverified",
+      "plannedPacket": "L11-D"
+    },
+    {
+      "reference": "gomarklint",
+      "entry": "blanks-around-lists",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.blank-lines-around-lists"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "gomarklint",
+      "entry": "blanks-around-fences",
+      "packet": "L11-E",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.blank-lines-around-fences"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "gomarklint",
+      "entry": "no-hard-tabs",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.hard-tabs"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "gomarklint",
+      "entry": "no-trailing-punctuation",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.heading-trailing-punctuation"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "gomarklint",
+      "entry": "consistent-code-fence",
+      "packet": "L11-E",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.code-fence-marker"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "gomarklint",
+      "entry": "consistent-emphasis-style",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.emphasis-marker"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "gomarklint",
+      "entry": "consistent-list-marker",
+      "packet": "L11-D",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.unordered-list-marker"
+      ],
+      "equivalence": "unverified"
+    },
+    {
+      "reference": "gomarklint",
+      "entry": "max-line-length",
+      "packet": "L11-C",
+      "class": "native",
+      "rules": [
+        "gmsetzer.lint.line-length"
+      ],
+      "equivalence": "unverified"
+    }
+  ]
+}
