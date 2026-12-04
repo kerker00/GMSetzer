@@ -214,4 +214,11 @@ struct RecommendedRuleTests {
         let report = try LintAnalyzer.analyze(parser.parse("@Harbor \n"), configuration: config)
         #expect(report.findings.isEmpty)
     }
+
+    @Test func inlineHTMLAttributeWhitespaceRequiresReview() throws {
+        let report = try lintRecommended("Harbor <span data-label=\"a \nb\">text</span>\n", rule: .trailingSpaces)
+        let fix = try #require(report.findings.first?.fixes.first)
+        #expect(fix.safety == .reviewRequired)
+        #expect(fix.reason != nil)
+    }
 }

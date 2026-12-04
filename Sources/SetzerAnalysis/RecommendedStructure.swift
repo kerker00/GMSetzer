@@ -53,7 +53,7 @@ extension RecommendedRule {
     func trailing(_ facts: RecommendedFacts, _ setting: LintEffectiveRule, _ sink: inout LintSink) throws {
         let source = facts.document.source
         let code = LintRanges(facts.nodes(.codeBlock).map { facts.document.nodes[$0].range })
-        let html = LintRanges(facts.nodes(.htmlBlock).map { facts.document.nodes[$0].range })
+        let html = LintRanges((facts.nodes(.htmlBlock) + facts.nodes(.htmlInline)).map { facts.document.nodes[$0].range })
         let opaque = LintRanges(facts.indices.compactMap { index -> SourceRange? in
             let node = facts.document.nodes[index]
             if case .custom = node.data, node.kind != NodeKind("footnotes.definition") { return node.range }
