@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Run the approved nine-case lint baseline with the existing Release driver."""
 import argparse
+from decimal import Decimal
 import hashlib
 import json
 import os
@@ -10,6 +11,26 @@ import re
 import signal
 import subprocess
 import time
+
+
+def result_metrics(text, expected):
+    if re.findall(r"^### (.+)$", text, re.MULTILINE) != [expected]:
+        raise RuntimeError("Missing, duplicate or unexpected benchmark output; no valid timing sample")
+    metrics = {}
+    for line in text.splitlines():
+        cells = [cell.strip() for cell in line.strip("|").split("|")]
+        if not cells[0].startswith(("Time (wall clock)", "Malloc (total)", "Malloc (bytes total)")):
+            continue
+        if len(cells) != 9 or cells[0] in metrics:
+            raise RuntimeError("Invalid/duplicate metric row")
+        value, samples = Decimal(cells[3]), int(cells[8])
+        if not value.is_finite() or value < 0 or samples <= 0:
+            raise RuntimeError("Unsupported metric or empty samples")
+        metrics[cells[0]] = {"p50": str(value), "samples": samples}
+    wall = [key for key in metrics if key.startswith("Time (wall clock)")]
+    if len(metrics) != 3 or len(wall) != 1 or "(μs)" not in wall[0] or Decimal(metrics[wall[0]]["p50"]) <= 0:
+        raise RuntimeError("Expected positive wall time in microseconds and both allocation metrics")
+    return {"wallMillisecondsP50": str(Decimal(metrics[wall[0]]["p50"]) / 1000), "metrics": metrics}
 
 
 def sha(path):
@@ -83,9 +104,20 @@ def main():
         for number, name in enumerate(names if args.run else [], 1):
             case = {"name": name, "ordinal": number, "status": "running"}
             receipt["cases"].append(case); receipt["status"] = "running"; save()
-            execute([str(tool), "--command", "run", *common, "--filter", "^" + re.escape(name) + "$"], f"case-{number:02d}")
-            case["status"] = "completed"; save()
+            # The pinned driver filters baseName; list/export append tags.
+            base = name.split(" (bytes: ", 1)[0]
+            pattern = re.sub(r"([\\.^$*+?{}\[\]|()])", r"\\\1", base)
+            execute([str(tool), "--command", "run", *common, "--filter", pattern], f"case-{number:02d}")
+            stdout = output / f"case-{number:02d}.stdout"
+            case.update(result_metrics(stdout.read_text(), name))
+            case.update(status="completed", stdoutSHA256=sha(stdout), stderrSHA256=sha(output / f"case-{number:02d}.stderr"))
+            save()
             print(f"Completed {number}/9: {name.split(' (')[0]}", flush=True)
+        if any(sha(root / path) != digest for path, digest in receipt["sourceSHA256"].items()):
+            raise RuntimeError("Measurement source changed during execution")
+        if sha(tool) != receipt["binarySHA256"]["tool"] or sha(binary) != receipt["binarySHA256"]["benchmark"]:
+            raise RuntimeError("Measurement executable changed during execution")
+        receipt["sourceAndBinaryHashesUnchanged"] = True
         receipt["status"] = "completed" if args.run else "listed-only"
     except Exception as error:
         receipt["status"] = "failed"; receipt["error"] = str(error)
