@@ -55,7 +55,8 @@ public struct LintConfigurationReadResult: Sendable {
 /// meaning: `default`, then rule numbers, names and tags in written order,
 /// compared ignoring case. A value is `true`, `false`, `null`, `"error"`,
 /// `"warning"` or an object of options with optional `enabled` and `severity`;
-/// each value replaces the rule's whole setting. A file without `extends` is
+/// each value replaces the rule's whole setting, and an enabled rule without an
+/// explicit severity is an error, as in markdownlint. A file without `extends` is
 /// a complete configuration and starts from the `.markdownlint` preset, or
 /// from `.none` when `default` is false. The layer uses the markdownlint
 /// profile and directive policy.
@@ -191,10 +192,12 @@ private struct Mapper {
             }
         }
         if extends.isEmpty {
-            // A complete configuration: markdownlint's implicit `default: true`.
+            // A complete configuration: markdownlint's implicit `default: true`,
+            // applied as an assignment so that it carries markdownlint's severity.
             layer.preset = initial?.enabled == false ? LintPreset.none : .markdownlint
-            if let initial, initial.enabled == true, initial.severity != nil {
-                assignments.insert(LintRuleAssignment(selector: "default", setting: initial, range: initialRange), at: 0)
+            if initial?.enabled != false {
+                assignments.insert(LintRuleAssignment(selector: "default", setting: initial ?? LintRuleSetting(enabled: true),
+                                                      range: initialRange), at: 0)
             }
         } else if let initial {
             assignments.insert(LintRuleAssignment(selector: "default", setting: initial, range: initialRange), at: 0)

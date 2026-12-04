@@ -13,7 +13,7 @@
     "platform": "darwin",
     "architecture": "arm64"
   },
-  "findingsSHA256": "68d3105ef34a21a615c76aa0be21f791811de660e7cda5d622c10efef2388487",
+  "findingsSHA256": "ee9396a694a89ea61cafee1de293bd5c75d2d8b01ccc3f257039903fbd54d87e",
   "cases": 169,
   "comparedNatively": 168,
   "divergences": [
@@ -141,11 +141,19 @@
       ]
     }
   },
-  "configurations": 52,
+  "configurations": 63,
   "configurationDivergences": [
     {
       "name": "comments: comments in code",
       "reason": "markdownlint also reads comment text inside code; GMSetzer applies only comments the parser recognises"
+    },
+    {
+      "name": "extends: nearer default false keeps extended rules",
+      "reason": "markdownlint merges both files, so `default: false` applies before the extended file's MD009: true; GMSetzer applies the nearer file as a later layer and disables MD009"
+    },
+    {
+      "name": "extends: overridden key keeps the extended file's position",
+      "reason": "merging keeps MD010 at the extended file's position, before its `whitespace: false`, so markdownlint leaves MD010 off; GMSetzer applies the nearer file's MD010: true last"
     }
   ]
 }

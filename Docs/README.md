@@ -1440,7 +1440,8 @@ let configuration = LintConfigurationCompiler.compile([read.layer].compactMap { 
 ```
 
 The file keeps markdownlint's meaning, checked against the pinned release with
-24 whole configurations and 28 comment cases:
+26 whole configurations, 9 `extends` chains and 28 comment cases, including
+severities:
 
 - `default` applies first, wherever it is written; then rule numbers, rule
   names and markdownlint tags apply in written order, ignoring case. A tag
@@ -1453,15 +1454,25 @@ The file keeps markdownlint's meaning, checked against the pinned release with
 - A file without `extends` is complete: it starts from `.markdownlint` (the
   accepted aliases) or, with `default: false`, from no rules. A file with
   `extends` is applied as a layer after the file it extends; only its own keys
-  change settings. markdownlint merges the two files' keys into one object
-  first, so a `default` in the nearer file there also overrides rule keys of
-  the extended file; here it does not.
-- Severity: an explicit `"error"` or `"warning"` is used; without one, a rule
-  keeps GMSetzer's default (warning), while markdownlint reports `"error"`.
+  change settings.
+- Severity follows markdownlint: an enabled rule is an error unless
+  `"warning"` is given for it, so `default: "warning"` followed by
+  `MD009: true` makes MD009 an error again. Implicit `default`, tags and option
+  objects behave alike. Native GMSetzer configuration keeps its default
+  (warning); a host that prefers quieter imports adds its own layer.
 - Rules without a native equivalent yet (for example MD013) report
   `unavailableRule` when enabled and are silent when disabled; unknown keys
   report `unknownRule`. markdownlint ignores both silently.
 - The layer sets the markdownlint directive policy.
+
+`extends` chains differ in two documented cases, because markdownlint first
+merges the files' keys into one object (`{...extended, ...nearer}`) and then
+resolves it, while GMSetzer applies one layer per file: a `default` in the
+nearer file also precedes the extended file's rule keys there (so
+`default: false` keeps the extended file's `MD009: true` on), and a key that
+the nearer file repeats keeps the extended file's position there. Both cases
+are pinned by tests that require the difference to persist until it is
+resolved.
 
 The YAML subset covers one document with block and flow mappings and
 sequences, plain and quoted one-line scalars, `|`/`>` block scalars and

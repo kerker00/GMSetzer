@@ -100,9 +100,15 @@ for (const file of fixtureFiles) {
 // sample, with markdownlint's severity.
 const configurationBytes = await readFile(resolve(fixtureDirectory, "markdownlint-config-cases.json"));
 fixtures["markdownlint-config-cases"] = hash(configurationBytes);
+// An extends chain is merged as markdownlint does: the nearer file's keys
+// override the extended file's, which keep their position.
+const merged = chain => chain.map(text => JSON.parse(text)).reduce((result, file) => {
+  const { extends: _, ...keys } = file;
+  return { ...result, ...keys };
+}, {});
 const configurations = JSON.parse(configurationBytes).map(item => ({
-  name: item.name, config: item.config, source: item.source,
-  findings: lint({ strings: { fixture: item.source }, config: JSON.parse(item.config) }).fixture
+  name: item.name, ...(item.chain ? { chain: item.chain } : { config: item.config }), source: item.source,
+  findings: lint({ strings: { fixture: item.source }, config: item.chain ? merged(item.chain) : JSON.parse(item.config) }).fixture
     .filter(finding => rules.includes(finding.ruleNames[0]))
     .map(finding => [finding.ruleNames[0], finding.severity, finding.lineNumber,
       ...(finding.errorRange ?? [])]),

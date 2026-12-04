@@ -87,18 +87,26 @@
   {
     "name": "severities",
     "config": "{\"default\": false, \"MD009\": \"warning\", \"MD010\": \"error\", \"MD047\": {\"severity\": \"warning\"}}",
-    "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline",
-    "severity": true
+    "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline"
   },
   {
     "name": "default warning applies to every rule",
     "config": "{\"default\": \"warning\", \"MD010\": \"error\"}",
-    "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline",
-    "severity": true
+    "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline"
   },
   {
-    "name": "explicit true after default warning",
+    "name": "explicit true after default warning is an error",
     "config": "{\"default\": \"warning\", \"MD009\": true, \"MD010\": \"warning\"}",
+    "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline"
+  },
+  {
+    "name": "an options object after a warning tag is an error",
+    "config": "{\"default\": false, \"whitespace\": \"warning\", \"MD009\": {\"br_spaces\": 1}}",
+    "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline"
+  },
+  {
+    "name": "a tag without severity is an error",
+    "config": "{\"default\": \"warning\", \"links\": true}",
     "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline"
   },
   {
@@ -261,5 +269,80 @@
     "config": "{\"default\": false, \"MD009\": true, \"MD010\": true, \"MD012\": true, \"MD053\": true}",
     "source": "```\n<!-- markdownlint-disable -->\n```\nx \n",
     "divergence": "markdownlint also reads comment text inside code; GMSetzer applies only comments the parser recognises"
+  },
+  {
+    "name": "extends: nearer file adds a rule",
+    "chain": [
+      "{\"default\": false, \"MD009\": true}",
+      "{\"extends\": \"parent.json\", \"MD010\": true}"
+    ],
+    "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline"
+  },
+  {
+    "name": "extends: nearer file disables a rule",
+    "chain": [
+      "{\"MD009\": true}",
+      "{\"extends\": \"parent.json\", \"MD009\": false}"
+    ],
+    "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline"
+  },
+  {
+    "name": "extends: nearer file replaces options",
+    "chain": [
+      "{\"MD009\": {\"br_spaces\": 1}}",
+      "{\"extends\": \"parent.json\", \"MD009\": true}"
+    ],
+    "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline"
+  },
+  {
+    "name": "extends: nearer file sets a severity",
+    "chain": [
+      "{\"default\": false, \"MD009\": true}",
+      "{\"extends\": \"parent.json\", \"MD009\": \"warning\"}"
+    ],
+    "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline"
+  },
+  {
+    "name": "extends: nearer tag after extended rule",
+    "chain": [
+      "{\"default\": false, \"MD010\": false}",
+      "{\"extends\": \"parent.json\", \"whitespace\": true}"
+    ],
+    "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline"
+  },
+  {
+    "name": "extends: extended default false, nearer rule",
+    "chain": [
+      "{\"default\": false}",
+      "{\"extends\": \"parent.json\", \"MD047\": true}"
+    ],
+    "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline"
+  },
+  {
+    "name": "extends: three files",
+    "chain": [
+      "{\"default\": false, \"MD009\": true}",
+      "{\"extends\": \"parent.json\", \"MD010\": true}",
+      "{\"extends\": \"parent.json\", \"MD009\": false}"
+    ],
+    "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline"
+  },
+  {
+    "name": "extends: nearer default false keeps extended rules",
+    "chain": [
+      "{\"MD009\": true}",
+      "{\"extends\": \"parent.json\", \"default\": false}"
+    ],
+    "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline",
+    "divergence": "markdownlint merges both files, so `default: false` applies before the extended file's MD009: true; GMSetzer applies the nearer file as a later layer and disables MD009"
+  },
+  {
+    "name": "extends: overridden key keeps the extended file's position",
+    "chain": [
+      "{\"default\": false, \"MD010\": true, \"whitespace\": false}",
+      "{\"extends\": \"parent.json\", \"MD010\": true}"
+    ],
+    "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline",
+    "divergence": "merging keeps MD010 at the extended file's position, before its `whitespace: false`, so markdownlint leaves MD010 off; GMSetzer applies the nearer file's MD010: true last"
   }
 ]

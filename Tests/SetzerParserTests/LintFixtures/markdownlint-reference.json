@@ -8,7 +8,7 @@
     "recommended-cases": "523c80bd8c4efe531c1af5f162517f8db63b861af33c923a8e48358d3930dca7",
     "whitespace-cases": "9ccb441300a7be374aacaf383c22e42e6d4ec3c1018258f16c2458d1d5ae93c2",
     "alias-cases": "60a42800905ccf02043546b64cb527c8757956c128e5f294f6a406d44977cf21",
-    "markdownlint-config-cases": "2baca583479a8e099c8c1e0d52f55d78194164e4f689f40dd64a4bb79bf83347"
+    "markdownlint-config-cases": "a51d54c732a0bdb4387ecf57effa782e500d96c7ec5ebdc1a3beb672871a7330"
   },
   "options": {
     "MD001": {
@@ -3387,7 +3387,7 @@
       ]
     },
     {
-      "name": "explicit true after default warning",
+      "name": "explicit true after default warning is an error",
       "config": "{\"default\": \"warning\", \"MD009\": true, \"MD010\": \"warning\"}",
       "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline",
       "findings": [
@@ -3472,6 +3472,131 @@
         [
           "MD059",
           "warning",
+          10,
+          2,
+          4
+        ]
+      ]
+    },
+    {
+      "name": "an options object after a warning tag is an error",
+      "config": "{\"default\": false, \"whitespace\": \"warning\", \"MD009\": {\"br_spaces\": 1}}",
+      "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline",
+      "findings": [
+        [
+          "MD009",
+          "error",
+          5,
+          9,
+          2
+        ],
+        [
+          "MD009",
+          "error",
+          7,
+          10,
+          1
+        ],
+        [
+          "MD010",
+          "warning",
+          6,
+          7,
+          1
+        ],
+        [
+          "MD012",
+          "warning",
+          9
+        ]
+      ]
+    },
+    {
+      "name": "a tag without severity is an error",
+      "config": "{\"default\": \"warning\", \"links\": true}",
+      "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline",
+      "findings": [
+        [
+          "MD001",
+          "warning",
+          3
+        ],
+        [
+          "MD009",
+          "warning",
+          7,
+          10,
+          1
+        ],
+        [
+          "MD010",
+          "warning",
+          6,
+          7,
+          1
+        ],
+        [
+          "MD012",
+          "warning",
+          9
+        ],
+        [
+          "MD024",
+          "warning",
+          20
+        ],
+        [
+          "MD042",
+          "error",
+          22,
+          1,
+          9
+        ],
+        [
+          "MD045",
+          "warning",
+          18,
+          1,
+          11
+        ],
+        [
+          "MD047",
+          "warning",
+          26,
+          10,
+          1
+        ],
+        [
+          "MD051",
+          "error",
+          24,
+          1,
+          16
+        ],
+        [
+          "MD052",
+          "error",
+          10,
+          16,
+          14
+        ],
+        [
+          "MD053",
+          "error",
+          12,
+          1,
+          12
+        ],
+        [
+          "MD056",
+          "warning",
+          16,
+          5,
+          1
+        ],
+        [
+          "MD059",
+          "error",
           10,
           2,
           4
@@ -3924,6 +4049,320 @@
       "name": "comments: comments in code",
       "config": "{\"default\": false, \"MD009\": true, \"MD010\": true, \"MD012\": true, \"MD053\": true}",
       "source": "```\n<!-- markdownlint-disable -->\n```\nx \n",
+      "findings": []
+    },
+    {
+      "name": "extends: nearer file adds a rule",
+      "chain": [
+        "{\"default\": false, \"MD009\": true}",
+        "{\"extends\": \"parent.json\", \"MD010\": true}"
+      ],
+      "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline",
+      "findings": [
+        [
+          "MD009",
+          "error",
+          7,
+          10,
+          1
+        ],
+        [
+          "MD010",
+          "error",
+          6,
+          7,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "extends: nearer file disables a rule",
+      "chain": [
+        "{\"MD009\": true}",
+        "{\"extends\": \"parent.json\", \"MD009\": false}"
+      ],
+      "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline",
+      "findings": [
+        [
+          "MD001",
+          "error",
+          3
+        ],
+        [
+          "MD010",
+          "error",
+          6,
+          7,
+          1
+        ],
+        [
+          "MD012",
+          "error",
+          9
+        ],
+        [
+          "MD024",
+          "error",
+          20
+        ],
+        [
+          "MD042",
+          "error",
+          22,
+          1,
+          9
+        ],
+        [
+          "MD045",
+          "error",
+          18,
+          1,
+          11
+        ],
+        [
+          "MD047",
+          "error",
+          26,
+          10,
+          1
+        ],
+        [
+          "MD051",
+          "error",
+          24,
+          1,
+          16
+        ],
+        [
+          "MD052",
+          "error",
+          10,
+          16,
+          14
+        ],
+        [
+          "MD053",
+          "error",
+          12,
+          1,
+          12
+        ],
+        [
+          "MD056",
+          "error",
+          16,
+          5,
+          1
+        ],
+        [
+          "MD059",
+          "error",
+          10,
+          2,
+          4
+        ]
+      ]
+    },
+    {
+      "name": "extends: nearer file replaces options",
+      "chain": [
+        "{\"MD009\": {\"br_spaces\": 1}}",
+        "{\"extends\": \"parent.json\", \"MD009\": true}"
+      ],
+      "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline",
+      "findings": [
+        [
+          "MD001",
+          "error",
+          3
+        ],
+        [
+          "MD009",
+          "error",
+          7,
+          10,
+          1
+        ],
+        [
+          "MD010",
+          "error",
+          6,
+          7,
+          1
+        ],
+        [
+          "MD012",
+          "error",
+          9
+        ],
+        [
+          "MD024",
+          "error",
+          20
+        ],
+        [
+          "MD042",
+          "error",
+          22,
+          1,
+          9
+        ],
+        [
+          "MD045",
+          "error",
+          18,
+          1,
+          11
+        ],
+        [
+          "MD047",
+          "error",
+          26,
+          10,
+          1
+        ],
+        [
+          "MD051",
+          "error",
+          24,
+          1,
+          16
+        ],
+        [
+          "MD052",
+          "error",
+          10,
+          16,
+          14
+        ],
+        [
+          "MD053",
+          "error",
+          12,
+          1,
+          12
+        ],
+        [
+          "MD056",
+          "error",
+          16,
+          5,
+          1
+        ],
+        [
+          "MD059",
+          "error",
+          10,
+          2,
+          4
+        ]
+      ]
+    },
+    {
+      "name": "extends: nearer file sets a severity",
+      "chain": [
+        "{\"default\": false, \"MD009\": true}",
+        "{\"extends\": \"parent.json\", \"MD009\": \"warning\"}"
+      ],
+      "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline",
+      "findings": [
+        [
+          "MD009",
+          "warning",
+          7,
+          10,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "extends: nearer tag after extended rule",
+      "chain": [
+        "{\"default\": false, \"MD010\": false}",
+        "{\"extends\": \"parent.json\", \"whitespace\": true}"
+      ],
+      "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline",
+      "findings": [
+        [
+          "MD009",
+          "error",
+          7,
+          10,
+          1
+        ],
+        [
+          "MD010",
+          "error",
+          6,
+          7,
+          1
+        ],
+        [
+          "MD012",
+          "error",
+          9
+        ]
+      ]
+    },
+    {
+      "name": "extends: extended default false, nearer rule",
+      "chain": [
+        "{\"default\": false}",
+        "{\"extends\": \"parent.json\", \"MD047\": true}"
+      ],
+      "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline",
+      "findings": [
+        [
+          "MD047",
+          "error",
+          26,
+          10,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "extends: three files",
+      "chain": [
+        "{\"default\": false, \"MD009\": true}",
+        "{\"extends\": \"parent.json\", \"MD010\": true}",
+        "{\"extends\": \"parent.json\", \"MD009\": false}"
+      ],
+      "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline",
+      "findings": [
+        [
+          "MD010",
+          "error",
+          6,
+          7,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "extends: nearer default false keeps extended rules",
+      "chain": [
+        "{\"MD009\": true}",
+        "{\"extends\": \"parent.json\", \"default\": false}"
+      ],
+      "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline",
+      "findings": [
+        [
+          "MD009",
+          "error",
+          7,
+          10,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "extends: overridden key keeps the extended file's position",
+      "chain": [
+        "{\"default\": false, \"MD010\": true, \"whitespace\": false}",
+        "{\"extends\": \"parent.json\", \"MD010\": true}"
+      ],
+      "source": "# Title\n\n### Skipped\n\nTrailing  \nTabbed\there\nOne space \n\n\n[here](/x) and [ref][missing]\n\n[unused]: /u\n\n| a | b |\n|---|---|\n| 1 |\n\n![](/i.png)\n\n## Title\n\n[empty]()\n\n[frag](#nowhere)\n\nNo newline",
       "findings": []
     }
   ]

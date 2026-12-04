@@ -131,10 +131,11 @@ public enum LintConfigurationCompiler {
                 accepted.append((name, value))
             }
             // In markdownlint's model an enabling value replaces the rule's whole
-            // setting: unnamed options and the severity return to their defaults.
+            // setting: unnamed options return to their defaults, and without an
+            // explicit severity markdownlint reports an error.
             var severity = assignment.setting.severity
             if layer.profile == .markdownlint && assignment.setting.enabled == true {
-                severity = severity ?? descriptor.defaultSeverity
+                severity = severity ?? .error
                 accepted = descriptor.options.map { option in
                     (option.name, accepted.first { $0.key == option.name }?.value ?? option.defaultValue)
                 }

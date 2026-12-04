@@ -20,30 +20,35 @@ private func markdownlintNumber(_ id: LintRuleID) -> String? {
 }
 
 struct MarkdownlintImportTests {
-    /// Whole markdownlint configurations give the same findings as the pinned
-    /// release for the mapped rules; severities are compared where the
-    /// configuration states them, because GMSetzer keeps its own default.
+    /// Whole markdownlint configurations, extends chains and inline comments
+    /// give the same findings, ranges and severities as the pinned release for
+    /// the mapped rules. A documented divergence must still differ, so its
+    /// description cannot go stale.
     @Test func configurationsSelectTheSameRulesOptionsAndSeverities() throws {
         let record = try #require(try JSONSerialization.jsonObject(with: fixtureData("markdownlint-reference")) as? [String: Any])
         let configurations = try #require(record["configurations"] as? [[String: Any]])
         let cases = try #require(try JSONSerialization.jsonObject(with: fixtureData("markdownlint-config-cases")) as? [[String: Any]])
         #expect(configurations.count == cases.count)
+        var divergences = 0
         for item in configurations {
             let name = try #require(item["name"] as? String)
             let fixture = try #require(cases.first { $0["name"] as? String == name }, "\(name)")
             let source = try #require(fixture["source"] as? String)
             #expect(source == item["source"] as? String, "\(name): reference record is stale")
-            // The configuration is JSON text: key order matters to markdownlint.
-            let configText = try #require(fixture["config"] as? String)
-            #expect(configText == item["config"] as? String, "\(name): reference record is stale")
-            // A documented, deliberate difference is not compared.
-            if fixture["divergence"] != nil { continue }
-            let read = readMarkdownlint(configText)
-            let compiled = LintConfigurationCompiler.compile([try #require(read.layer)])
+            // Configurations are JSON text: key order matters to markdownlint.
+            // A chain lists the extended file first; each later file extends it.
+            let texts = try (fixture["chain"] as? [String]) ?? [#require(fixture["config"] as? String)]
+            #expect(texts == ((item["chain"] as? [String]) ?? [item["config"] as? String ?? ""]), "\(name): reference record is stale")
+            var layers: [LintConfigurationLayer] = []
+            for (index, text) in texts.enumerated() {
+                var layer = try #require(readMarkdownlint(text).layer, "\(name)")
+                layer.origin = "file\(index)"
+                layers.append(layer)
+            }
+            let compiled = LintConfigurationCompiler.compile(layers)
             var context = LintContext(); context.dialect = .gfm
             let report = try LintAnalyzer.analyze(lintParser().parse(source), context: context, configuration: compiled.configuration)
             let lines = ReferenceLines(report.source)
-            let checkSeverity = fixture["severity"] as? Bool == true
             var native: [[String]] = []
             for finding in report.findings {
                 guard let number = markdownlintNumber(finding.rule), case .source(let range) = finding.diagnostic.location else {
@@ -51,22 +56,26 @@ struct MarkdownlintImportTests {
                 }
                 let position = lines.normalise(range, RangeConvention(number)).map(String.init)
                 let severity = finding.diagnostic.severity == .error ? "error" : finding.diagnostic.severity == .warning ? "warning" : "other"
-                native.append([number] + (checkSeverity ? [severity] : []) + position)
+                native.append([number, severity] + position)
             }
             var expected: [[String]] = []
             for entry in try #require(item["findings"] as? [Any]) {
                 let values = try #require(entry as? [Any])
-                let number = try #require(values[0] as? String), severity = try #require(values[1] as? String)
-                expected.append([number] + (checkSeverity ? [severity] : []) + values.dropFirst(2).map { "\($0)" })
+                expected.append(values.map { "\($0)" })
             }
             // A finding without a reference range is compared by line.
-            let width = checkSeverity ? 3 : 2
             native = native.map { row in
-                expected.contains { $0.count == width && Array($0) == Array(row.prefix(width)) } ? Array(row.prefix(width)) : row
+                expected.contains { $0.count == 3 && Array($0) == Array(row.prefix(3)) } ? Array(row.prefix(3)) : row
             }
-            #expect(native.sorted { $0.lexicographicallyPrecedes($1) } == expected.sorted { $0.lexicographicallyPrecedes($1) },
-                    "\(name)")
+            let same = native.sorted { $0.lexicographicallyPrecedes($1) } == expected.sorted { $0.lexicographicallyPrecedes($1) }
+            if fixture["divergence"] != nil {
+                divergences += 1
+                #expect(!same, "\(name): documented divergence no longer differs")
+            } else {
+                #expect(same, "\(name): native \(native), reference \(expected)")
+            }
         }
+        #expect(divergences == 3)
     }
 
     @Test func markdownlintTableMatchesTheRecordedSchema() throws {
@@ -99,6 +108,8 @@ struct MarkdownlintImportTests {
         #expect(layer.profile == .markdownlint && layer.directives == .markdownlint && layer.preset == .markdownlint)
         #expect(layer.assignments.map(\.selector) == ["default", "MD009", "MD010", "headings"])
         #expect(layer.assignments[0].setting == LintRuleSetting(enabled: true, severity: .warning))
+        // markdownlint's implicit `default: true` becomes an assignment so that it carries its severity.
+        #expect(readMarkdownlint(#"{"MD009": true}"#).layer?.assignments.map(\.selector) == ["default", "MD009"])
         #expect(layer.assignments[1].setting == LintRuleSetting(enabled: true, severity: .error,
                                                                 options: LintObject([("br_spaces", .integer(3))])!))
         #expect(codes(root.issues) == ["unknown-option"])
@@ -113,6 +124,23 @@ struct MarkdownlintImportTests {
         #expect(codes(invalid.issues) == ["invalid-value", "invalid-value", "invalid-value", "invalid-value"])
         #expect(readMarkdownlint("// comment\n{\"MD009\": true,}", format: .jsonc).issues.isEmpty)
         #expect(codes(readMarkdownlint("[]").issues) == ["invalid-value"])
+    }
+
+    @Test func importedRulesAreErrorsUnlessASeverityIsGiven() throws {
+        func severities(_ text: String) throws -> [LintRuleID: DiagnosticSeverity] {
+            let layer = try #require(readMarkdownlint(text).layer)
+            let rules = LintConfigurationCompiler.compile([layer]).configuration.effectiveRules(for: nil)
+            return Dictionary(uniqueKeysWithValues: rules.map { ($0.id, $0.severity) })
+        }
+        let implicit = try severities("{}")
+        #expect(implicit.count == 13 && implicit.values.allSatisfy { $0 == .error })
+        let mixed = try severities(#"{"default": "warning", "MD009": true, "links": true, "MD010": {"spaces_per_tab": 2}, "MD047": "warning"}"#)
+        #expect(mixed[.trailingSpaces] == .error && mixed[.hardTabs] == .error && mixed[.emptyLink] == .error)
+        #expect(mixed[.finalNewline] == .warning && mixed[.headingIncrement] == .warning)
+        #expect(try severities(#"{"whitespace": "warning", "MD009": {"br_spaces": 1}}"#)[.trailingSpaces] == .error)
+        // Native configuration keeps GMSetzer's default severity.
+        let native = LintConfigurationCompiler.compile([LintConfigurationLayer(origin: "n", preset: .markdownlint)])
+        #expect(native.configuration.effectiveRules(for: nil).allSatisfy { $0.severity == .warning })
     }
 
     @Test func compilerReportsUnavailableAndUnknownRules() throws {

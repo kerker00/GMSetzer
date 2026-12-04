@@ -146,11 +146,12 @@ struct LintConfigurationTests {
         #expect(result.issues.allSatisfy { $0.origin == "o" && $0.range == SourceRange(0, 1) })
         #expect(result.issues[1].message.defaultText.contains("markdownlint/MD001"))
         #expect(summary(result.configuration) == ["heading-increment:error{\"maximum\":1}", "heading-style:warning"])
-        // In the markdownlint profile a bare name resolves case-insensitively.
+        // In the markdownlint profile a bare name resolves case-insensitively,
+        // and an enabled rule without a severity is an error, as in markdownlint.
         let imported = LintConfigurationCompiler.compile([LintConfigurationLayer(origin: "i", profile: .markdownlint, assignments: [
             LintRuleAssignment(selector: "md001", setting: LintRuleSetting(enabled: true))])], catalog: catalog)
         #expect(imported.issues.isEmpty)
-        #expect(summary(imported.configuration) == ["heading-increment:warning{\"maximum\":1}"])
+        #expect(summary(imported.configuration) == ["heading-increment:error{\"maximum\":1}"])
     }
 
     @Test func pathOverridesApplyOnlyToMatchingKeys() {
