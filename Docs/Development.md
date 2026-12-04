@@ -14,7 +14,7 @@
 
 ## Current state
 
-**4 December 2026 planning update:** the owner selected comprehensive native linting as 1.1 and paused further consuming-editor implementation until that library milestone is ready. Vale is excluded. The [1.1 execution plan](#11--comprehensive-native-markdown-linting) defines scope, pinned references, API boundaries, packets and acceptance gates. It is planned work; released runtime remains 1.0.0 and no new validation is claimed. The existing parser-throughput branch is independent and preserved.
+**4 December 2026 planning update:** the owner selected comprehensive native linting as 1.1 and paused further consuming-editor implementation until that library milestone is ready. Vale is excluded. The [1.1 execution plan](#11--comprehensive-native-markdown-linting) defines scope, pinned references, API boundaries, packets, PR-sized work packages and acceptance gates. It is planned work; released runtime remains 1.0.0 and no new validation is claimed. The existing parser-throughput branch is independent and preserved.
 
 23 November 2026: M8 merged through PR #30 at `5f81308`. Release preparation
 PR #31 merged at `418882f`, setting identity `1.0.0`, finalising the notes and
@@ -468,6 +468,51 @@ batch orchestrator is finalised in I. Rule families do not wait until J for test
 Each packet uses a scoped branch/PR and owner merge; do not rewrite or reuse the
 unmerged throughput branch. If that work merges separately, rebase/reconcile and
 rerun affected parser equivalence checks before combining claims.
+
+#### Work packages (PR-sized)
+
+**Owner decisions, 4 December 2026:** the packets above are split into the
+PR-sized work packages below; each uses its own branch from `main` and an owner
+merge. The `.recommended` preset is delivered early as a vertical slice (WP10)
+across C and F, so that the new API is proven on real rules before the large
+families build on it. The remaining packet order is unchanged. Scope is
+re-decided after WP01 reports the actual number of distinct native rules;
+WP20 and WP22 are the first candidates to move to a later release, which
+remains an explicit owner scope decision. These are planned packages, not
+completed work.
+
+| WP | Packet | Scope | Done when |
+| --- | --- | --- | --- |
+| **WP01 — machine-readable ledger** | A | Move the 427 frozen rows into a data file with a Python check; map every row to a planned `gmsetzer.lint.<name>` ID or a boundary class and merge overlaps. | No unclassified row; pinned revisions and counts verified; the number of distinct native rules is reported for the scope decision. |
+| **WP02 — API proposal review** | A | Final additive signatures for the planned values/services, including low-level fix metadata. Documentation only. | Owner has reviewed and accepted the signatures. |
+| **WP03 — catalogue types** | A | `LintRuleID`, `LintRuleDescriptor`, `LintRuleCatalog`, `LintForeignRuleReference`, `LintValue` and typed options; the three legacy rules described without new enum cases. | API check shows only additive changes; legacy golden results unchanged. |
+| **WP04 — analyzer and report** | A | `LintAnalyzer`, `LintReport`, `LintRunControl`: shared single traversal, deterministic ordering, completeness, limits and cancellation. | Ordering/source-position tests; off mode produces no findings. |
+| **WP05 — messages and fix metadata** | A | `LintMessages` English/German infrastructure and `LintFixDescriptor` (`safe` / `review-required`). | Every later rule can ship its messages and fixes with it. |
+| **WP06 — analysis measurement baseline** | A/J | Committed harness for pure analysis cost with frozen inputs. | Harness committed; the measured run follows owner authorisation. |
+| **WP07 — native configuration** | B | `LintConfiguration`, compiler, `.none`/`.recommended`/`.consistent`, canonical identity, JSON/JSONC reader for `.gmsetzerlint.json(c)`. | Precedence/unknown-option tests; configuration issues separate from findings. |
+| **WP08 — inline directives** | B | Native directives in eligible HTML comments only; scoped suppressions. | Code/escaped/malformed directive cases. |
+| **WP09 — markdownlint import** | B | YAML subset, MD aliases/names/tags and markdownlint directives in their profile. Scheduled after WP11, because an alias becomes executable only after its mapping is validated. | Alias validation against implemented rules; rejected YAML constructs reported. |
+| **WP10 — `.recommended` slice** | C/F | MD001, MD009, MD024, MD042, MD045, MD051, MD052, MD053, MD056, MD059 equivalents plus `footnote-undefined` and `frontmatter-duplicate-key`. | Complete fixtures, messages and fixes for the preset; first analysis cost measured. |
+| **WP11 — C1 whitespace and lines** | C | Tabs, blank lines, final newline, line-break style and remaining spacing rules. | Packet C evidence for these rows. |
+| **WP12 — C2 length rules** | C | MD013, heading/line length with explicitly defined measurement units. | Unit/profile fixtures, including markdownlint counting. |
+| **WP13 — C3 headings** | C | Style, top-level heading, spacing, MD018–MD023, punctuation, emphasis used as heading. | Packet C evidence; legacy heading semantics unchanged. |
+| **WP14 — D1 lists** | D | Markers, indentation, ordered values, spacing, task checkboxes. | Packet D evidence for list rows. |
+| **WP15 — D2 quotes and inline style** | D | Blockquotes, emphasis/strong/strikethrough markers, hard breaks, horizontal rules. | Packet D evidence for the remaining rows. |
+| **WP16 — E code, HTML, extensions** | E | Code style/language, shell prompts, HTML policy, extension consistency; foreign syntax classified `unsupported-syntax`. | Packet E evidence. |
+| **WP17 — F1 links, references, images** | F | Remaining link/reference/image and literal-URL rules, definition order/case. | Packet F evidence for these rows. |
+| **WP18 — F2 tables and footnotes** | F | MD055, MD058, MD060, padding/alignment/hidden cells, footnote rules. | Packet F evidence for the remaining rows. |
+| **WP19 — G1 front matter and schemas** | G | Front-matter structure/style and the declarative schema subset. | Packet G evidence for these rows. |
+| **WP20 — G2 metrics and structure** | G | Required sections, proper names, limits, repetition, readability, token budget. | Packet G evidence; candidate for a later release. |
+| **WP21 — H1 workspace analysis** | H | `LintWorkspaceAnalyzer`: cross-file links/fragments, slugs, file-name rules. | Packet H multi-document evidence. |
+| **WP22 — H2 generated regions** | H | TOC/catalog/include and freshness checks from supplied data. | Packet H evidence; candidate for a later release. |
+| **WP23 — fix planner** | I | `LintFixPlanner`: multi-file plans, conflicts, at most ten fix-all rounds. | Packet I evidence. |
+| **WP24 — reference acceptance** | J | Differential runs against the pinned reference tools under `Tools/`. | Packet J evidence; long runs need owner authorisation. |
+| **WP25 — hardening and performance** | J | Platforms, regressions and all-rule cost against the acceptance ceilings. | Packet J evidence. |
+| **WP26 — 1.1.0 release** | K | Release identity, notes and archives. | Packet K evidence; tag and release only after separate owner confirmation. |
+
+Order: WP01 → WP02 → WP03–WP06 → WP07–WP08 → WP10 → WP11 → WP09 →
+WP12–WP22 → WP23 → WP24–WP25 → WP26. Every rule package adds its fixtures,
+messages and ledger rows; it does not wait for J.
 
 #### Configuration and rule semantics
 
