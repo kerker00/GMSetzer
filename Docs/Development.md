@@ -1135,7 +1135,9 @@ presets join it once the configuration compiler (WP07) and the first rules
 (WP10) exist. List it with
 `swift package --package-path Tools benchmark list --target LintBenchmarks`;
 measured runs follow the [performance measurement](#performance-measurements)
-rules and need owner authorisation.
+rules and need owner authorisation. Owner decision, 4 December 2026: the first
+measured baseline runs with WP10, when the `.recommended` preset exists; an
+`.off`-only run would show little.
 Measure full compatibility/all-rule workloads separately within the existing
 all-services **10 / 200 / 1000 ms** goal. A conflict with an established parser/
 service budget requires review; never silently enlarge a gate. Workspace
