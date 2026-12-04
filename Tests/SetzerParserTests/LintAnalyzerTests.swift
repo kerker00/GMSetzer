@@ -6,6 +6,9 @@ import Testing
 private struct EmittingRule: LintRule {
     let descriptor: LintRuleDescriptor
     let locations: [(DiagnosticLocation, String)]
+    var messages: [LintMessageTemplate] {
+        testMessages(for: descriptor) + [LintMessageTemplate(descriptor.id.rawValue, english: "finding", german: "Befund")]
+    }
 
     init(_ name: String, scope: LintRuleScope = .document, requirements: Set<LintContextRequirement> = [],
          extensions: Set<String> = [], locations: [(DiagnosticLocation, String)] = []) {
