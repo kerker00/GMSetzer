@@ -946,7 +946,8 @@
       "rules": [
         "gmsetzer.lint.unordered-list-marker"
       ],
-      "equivalence": "unverified"
+      "equivalence": "verified",
+      "note": "WP14: own fixtures executed against markdownlint 0.42.2; option and finding parity verified. Fix parity not compared; see alias-acceptance.json."
     },
     {
       "reference": "markdownlint",
@@ -956,7 +957,8 @@
       "rules": [
         "gmsetzer.lint.list-indent-consistency"
       ],
-      "equivalence": "unverified"
+      "equivalence": "differs",
+      "note": "WP14: native indentation and gaps use four-column tab stops; markdownlint counts a tab as one character. Alias remains blocked; see alias-acceptance.json."
     },
     {
       "reference": "markdownlint",
@@ -966,7 +968,8 @@
       "rules": [
         "gmsetzer.lint.unordered-list-indent"
       ],
-      "equivalence": "unverified"
+      "equivalence": "differs",
+      "note": "WP14: native indentation and gaps use four-column tab stops; markdownlint counts a tab as one character. Alias remains blocked; see alias-acceptance.json."
     },
     {
       "reference": "markdownlint",
@@ -1148,7 +1151,8 @@
       "rules": [
         "gmsetzer.lint.ordered-list-prefix"
       ],
-      "equivalence": "unverified"
+      "equivalence": "verified",
+      "note": "WP14: own fixtures executed against markdownlint 0.42.2; option and finding parity verified. Fix parity not compared; see alias-acceptance.json."
     },
     {
       "reference": "markdownlint",
@@ -1158,7 +1162,8 @@
       "rules": [
         "gmsetzer.lint.list-marker-space"
       ],
-      "equivalence": "unverified"
+      "equivalence": "differs",
+      "note": "WP14: native indentation and gaps use four-column tab stops; markdownlint counts a tab as one character. Alias remains blocked; see alias-acceptance.json."
     },
     {
       "reference": "markdownlint",
@@ -1178,7 +1183,8 @@
       "rules": [
         "gmsetzer.lint.blank-lines-around-lists"
       ],
-      "equivalence": "unverified"
+      "equivalence": "verified",
+      "note": "WP14: own fixtures executed against markdownlint 0.42.2; option and finding parity verified. Fix parity not compared; see alias-acceptance.json."
     },
     {
       "reference": "markdownlint",

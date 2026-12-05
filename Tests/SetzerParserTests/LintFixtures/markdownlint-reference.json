@@ -11,6 +11,7 @@
     "length-cases": "45bd9c4655b7f9c8a6422a7e2bb90afca8e9611dced78a49aa36ce902eddaf3d",
     "heading-spacing-cases": "1291e12d9536ce7fef7fca557775f4f8e2b8c12208b94484a6c64a0122e558b4",
     "heading-style-cases": "1ee34631dff544c7cfffd2a775c5454350fcd23d4981a0f1ceeced4b9cdd4332",
+    "list-cases": "668cd659e83c6861a6e6545e66118d92c1967128336fefac41ff0daf4070c94e",
     "markdownlint-config-cases": "f5ca326ddb68008bea4e2b63259e60da5bb4f609ef621e737aadf8ef3ccf0cd0"
   },
   "options": {
@@ -31,6 +32,19 @@
           "setext",
           "setext_with_atx",
           "setext_with_atx_closed"
+        ]
+      }
+    },
+    "MD004": {
+      "style": {
+        "type": "string",
+        "default": "consistent",
+        "enum": [
+          "consistent",
+          "asterisk",
+          "plus",
+          "dash",
+          "sublist"
         ]
       }
     },
@@ -127,6 +141,19 @@
         "default": ".,;:!。，；：！"
       }
     },
+    "MD029": {
+      "style": {
+        "type": "string",
+        "default": "one_or_ordered",
+        "enum": [
+          "one",
+          "ordered",
+          "one_or_ordered",
+          "zero"
+        ]
+      }
+    },
+    "MD032": {},
     "MD036": {
       "punctuation": {
         "type": "string",
@@ -235,7 +262,46 @@
       }
     },
     "MD018": {},
-    "MD020": {}
+    "MD020": {},
+    "MD005": {},
+    "MD007": {
+      "indent": {
+        "type": "integer",
+        "default": 2,
+        "minimum": 1
+      },
+      "start_indented": {
+        "type": "boolean",
+        "default": false
+      },
+      "start_indent": {
+        "type": "integer",
+        "default": 2,
+        "minimum": 1
+      }
+    },
+    "MD030": {
+      "ul_single": {
+        "type": "integer",
+        "default": 1,
+        "minimum": 1
+      },
+      "ol_single": {
+        "type": "integer",
+        "default": 1,
+        "minimum": 1
+      },
+      "ul_multi": {
+        "type": "integer",
+        "default": 1,
+        "minimum": 1
+      },
+      "ol_multi": {
+        "type": "integer",
+        "default": 1,
+        "minimum": 1
+      }
+    }
   },
   "catalogue": {
     "MD001": {
@@ -6211,6 +6277,1171 @@
       "options": {
         "allow_preamble": true
       },
+      "findings": []
+    },
+    {
+      "file": "list-cases",
+      "name": "first bullet establishes consistent style",
+      "reference": "MD004",
+      "source": "* Harbor\n+ Sound\n- Bay\n",
+      "options": {},
+      "findings": [
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          3,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "list-cases",
+      "name": "asterisk style passes",
+      "reference": "MD004",
+      "source": "* Harbor\n* Sound\n",
+      "options": {
+        "style": "asterisk"
+      },
+      "findings": []
+    },
+    {
+      "file": "list-cases",
+      "name": "asterisk style reports others",
+      "reference": "MD004",
+      "source": "* Harbor\n+ Sound\n- Bay\n",
+      "options": {
+        "style": "asterisk"
+      },
+      "findings": [
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          3,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "list-cases",
+      "name": "plus style passes",
+      "reference": "MD004",
+      "source": "+ Harbor\n+ Sound\n",
+      "options": {
+        "style": "plus"
+      },
+      "findings": []
+    },
+    {
+      "file": "list-cases",
+      "name": "plus style reports others",
+      "reference": "MD004",
+      "source": "* Harbor\n+ Sound\n- Bay\n",
+      "options": {
+        "style": "plus"
+      },
+      "findings": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          3,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "list-cases",
+      "name": "dash style passes",
+      "reference": "MD004",
+      "source": "- Harbor\n- Sound\n",
+      "options": {
+        "style": "dash"
+      },
+      "findings": []
+    },
+    {
+      "file": "list-cases",
+      "name": "dash style reports others",
+      "reference": "MD004",
+      "source": "* Harbor\n+ Sound\n- Bay\n",
+      "options": {
+        "style": "dash"
+      },
+      "findings": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          2,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "list-cases",
+      "name": "style crosses list boundaries",
+      "reference": "MD004",
+      "source": "- Harbor\n\nText\n\n* Sound\n",
+      "options": {},
+      "findings": [
+        [
+          5,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "list-cases",
+      "name": "consistent includes nested bullets",
+      "reference": "MD004",
+      "source": "- Harbor\n  + Sound\n",
+      "options": {},
+      "findings": [
+        [
+          2,
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "list-cases",
+      "name": "sublist follows first marker per depth",
+      "reference": "MD004",
+      "source": "- Harbor\n  + Sound\n\n- Bay\n  * Cove\n",
+      "options": {
+        "style": "sublist"
+      },
+      "findings": [
+        [
+          5,
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "list-cases",
+      "name": "sublist marker differs from parent",
+      "reference": "MD004",
+      "source": "* Harbor\n  * Sound\n    * Bay\n",
+      "options": {
+        "style": "sublist"
+      },
+      "findings": [
+        [
+          2,
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "list-cases",
+      "name": "sublist cycles markers",
+      "reference": "MD004",
+      "source": "- Harbor\n  + Sound\n    * Bay\n",
+      "options": {
+        "style": "sublist"
+      },
+      "findings": []
+    },
+    {
+      "file": "list-cases",
+      "name": "ordered markers do not set bullet style",
+      "reference": "MD004",
+      "source": "1. Harbor\n\n+ Sound\n+ Bay\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "list-cases",
+      "name": "quoted unicode bullet positions",
+      "reference": "MD004",
+      "source": "﻿> - Ä😀\r\n> + 中文\r\n",
+      "options": {},
+      "findings": [
+        [
+          2,
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "list-cases",
+      "name": "aligned nested siblings pass",
+      "reference": "MD005",
+      "source": "- Harbor\n  - Sound\n  - Bay\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "list-cases",
+      "name": "misaligned nested siblings",
+      "reference": "MD005",
+      "source": "- Harbor\n   - Sound\n    - Bay\n",
+      "options": {},
+      "findings": [
+        [
+          3,
+          1,
+          6
+        ]
+      ]
+    },
+    {
+      "file": "list-cases",
+      "name": "misaligned outer siblings",
+      "reference": "MD005",
+      "source": "- Harbor\n - Sound\n",
+      "options": {},
+      "findings": [
+        [
+          2,
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "file": "list-cases",
+      "name": "ordered left alignment passes",
+      "reference": "MD005",
+      "source": "8. Harbor\n9. Sound\n10. Bay\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "list-cases",
+      "name": "ordered right alignment passes",
+      "reference": "MD005",
+      "source": " 8. Harbor\n 9. Sound\n10. Bay\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "list-cases",
+      "name": "ordered mismatch",
+      "reference": "MD005",
+      "source": " 8. Harbor\n 9. Sound\n  10. Bay\n",
+      "options": {},
+      "findings": [
+        [
+          3,
+          1,
+          6
+        ]
+      ]
+    },
+    {
+      "file": "list-cases",
+      "name": "quoted siblings",
+      "reference": "MD005",
+      "source": "> - Harbor\n>  - Sound\n",
+      "options": {},
+      "findings": [
+        [
+          2,
+          1,
+          5
+        ]
+      ]
+    },
+    {
+      "file": "list-cases",
+      "name": "tab aligned visually",
+      "reference": "MD005",
+      "source": "- Harbor\n\t- Sound\n    - Bay\n",
+      "options": {},
+      "findings": [
+        [
+          3,
+          1,
+          6
+        ]
+      ]
+    },
+    {
+      "file": "list-cases",
+      "name": "two column nested bullets pass",
+      "reference": "MD007",
+      "source": "- Harbor\n  - Sound\n    - Bay\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "list-cases",
+      "name": "three column nested bullets warn",
+      "reference": "MD007",
+      "source": "- Harbor\n   - Sound\n",
+      "options": {},
+      "findings": [
+        [
+          2,
+          1,
+          5
+        ]
+      ]
+    },
+    {
+      "file": "list-cases",
+      "name": "four column configured nested bullets",
+      "reference": "MD007",
+      "source": "- Harbor\n    - Sound\n",
+      "options": {
+        "indent": 4
+      },
+      "findings": []
+    },
+    {
+      "file": "list-cases",
+      "name": "four column configured rejects two",
+      "reference": "MD007",
+      "source": "- Harbor\n  - Sound\n",
+      "options": {
+        "indent": 4
+      },
+      "findings": [
+        [
+          2,
+          1,
+          4
+        ]
+      ]
+    },
+    {
+      "file": "list-cases",
+      "name": "outer indentation warns",
+      "reference": "MD007",
+      "source": "  - Harbor\n  - Sound\n",
+      "options": {},
+      "findings": [
+        [
+          1,
+          1,
+          4
+        ],
+        [
+          2,
+          1,
+          4
+        ]
+      ]
+    },
+    {
+      "file": "list-cases",
+      "name": "outer start indentation passes",
+      "reference": "MD007",
+      "source": "  - Harbor\n    - Sound\n",
+      "options": {
+        "start_indented": true
+      },
+      "findings": []
+    },
+    {
+      "file": "list-cases",
+      "name": "separate start indentation",
+      "reference": "MD007",
+      "source": " - Harbor\n   - Sound\n",
+      "options": {
+        "start_indented": true,
+        "start_indent": 1
+      },
+      "findings": []
+    },
+    {
+      "file": "list-cases",
+      "name": "start indent ignored without switch",
+      "reference": "MD007",
+      "source": "- Harbor\n  - Sound\n",
+      "options": {
+        "start_indent": 3
+      },
+      "findings": []
+    },
+    {
+      "file": "list-cases",
+      "name": "ordered ancestors excluded",
+      "reference": "MD007",
+      "source": "1. Harbor\n   - Sound\n       - Bay\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "list-cases",
+      "name": "ordered lists excluded",
+      "reference": "MD007",
+      "source": "  1. Harbor\n  2. Sound\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "list-cases",
+      "name": "quoted extra indentation warns",
+      "reference": "MD007",
+      "source": ">  - Harbor\n>   - Sound\n",
+      "options": {},
+      "findings": [
+        [
+          1,
+          1,
+          5
+        ],
+        [
+          2,
+          1,
+          6
+        ]
+      ]
+    },
+    {
+      "file": "list-cases",
+      "name": "tab counts four columns",
+      "reference": "MD007",
+      "source": "- Harbor\n\t- Sound\n",
+      "options": {},
+      "findings": [
+        [
+          2,
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "file": "list-cases",
+      "name": "four column tab matches configured indent",
+      "reference": "MD007",
+      "source": "- Harbor\n\t- Sound\n",
+      "options": {
+        "indent": 4
+      },
+      "findings": [
+        [
+          2,
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "file": "list-cases",
+      "name": "default repeated ones pass",
+      "reference": "MD029",
+      "source": "1. Harbor\n1. Sound\n1. Bay\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "list-cases",
+      "name": "default sequential numbers pass",
+      "reference": "MD029",
+      "source": "1. Harbor\n2. Sound\n3. Bay\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "list-cases",
+      "name": "default infers ones from second marker",
+      "reference": "MD029",
+      "source": "1. Harbor\n1. Sound\n3. Bay\n",
+      "options": {},
+      "findings": [
+        [
+          3,
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "file": "list-cases",
+      "name": "default skips a number",
+      "reference": "MD029",
+      "source": "1. Harbor\n3. Sound\n",
+      "options": {},
+      "findings": [
+        [
+          2,
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "file": "list-cases",
+      "name": "default starts at one",
+      "reference": "MD029",
+      "source": "4. Harbor\n5. Sound\n",
+      "options": {},
+      "findings": [
+        [
+          1,
+          1,
+          3
+        ],
+        [
+          2,
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "file": "list-cases",
+      "name": "zero begins a sequential list",
+      "reference": "MD029",
+      "source": "0. Harbor\n1. Sound\n2. Bay\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "list-cases",
+      "name": "default repeated zeroes warn",
+      "reference": "MD029",
+      "source": "0. Harbor\n0. Sound\n",
+      "options": {},
+      "findings": [
+        [
+          2,
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "file": "list-cases",
+      "name": "one style",
+      "reference": "MD029",
+      "source": "1. Harbor\n2. Sound\n",
+      "options": {
+        "style": "one"
+      },
+      "findings": [
+        [
+          2,
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "file": "list-cases",
+      "name": "zero style",
+      "reference": "MD029",
+      "source": "0. Harbor\n0. Sound\n1. Bay\n",
+      "options": {
+        "style": "zero"
+      },
+      "findings": [
+        [
+          3,
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "file": "list-cases",
+      "name": "ordered style rejects repeated one",
+      "reference": "MD029",
+      "source": "1. Harbor\n1. Sound\n",
+      "options": {
+        "style": "ordered"
+      },
+      "findings": [
+        [
+          2,
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "file": "list-cases",
+      "name": "explicit inference style",
+      "reference": "MD029",
+      "source": "1. Harbor\n2. Sound\n2. Bay\n",
+      "options": {
+        "style": "one_or_ordered"
+      },
+      "findings": [
+        [
+          3,
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "file": "list-cases",
+      "name": "leading zeroes represent numbers",
+      "reference": "MD029",
+      "source": "01. Harbor\n02. Sound\n04. Bay\n",
+      "options": {},
+      "findings": [
+        [
+          3,
+          1,
+          4
+        ]
+      ]
+    },
+    {
+      "file": "list-cases",
+      "name": "parenthesis delimiters",
+      "reference": "MD029",
+      "source": "1) Harbor\n3) Sound\n",
+      "options": {},
+      "findings": [
+        [
+          2,
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "file": "list-cases",
+      "name": "independent nested numbering",
+      "reference": "MD029",
+      "source": "1. Harbor\n   1. Sound\n   3. Bay\n2. Cove\n",
+      "options": {},
+      "findings": [
+        [
+          3,
+          4,
+          3
+        ]
+      ]
+    },
+    {
+      "file": "list-cases",
+      "name": "bullet prefixes excluded",
+      "reference": "MD029",
+      "source": "- Harbor\n- Sound\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "list-cases",
+      "name": "empty ordered marker is checked",
+      "reference": "MD029",
+      "source": "2.\n",
+      "options": {},
+      "findings": [
+        [
+          1,
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "file": "list-cases",
+      "name": "single spaces pass",
+      "reference": "MD030",
+      "source": "- Harbor\n- Sound\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "list-cases",
+      "name": "extra spaces warn",
+      "reference": "MD030",
+      "source": "-  Harbor\n-   Sound\n",
+      "options": {},
+      "findings": [
+        [
+          1,
+          1,
+          3
+        ],
+        [
+          2,
+          1,
+          4
+        ]
+      ]
+    },
+    {
+      "file": "list-cases",
+      "name": "ul_single option",
+      "reference": "MD030",
+      "source": "-  Harbor\n- Sound\n",
+      "options": {
+        "ul_single": 2
+      },
+      "findings": [
+        [
+          2,
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "file": "list-cases",
+      "name": "ol_single option",
+      "reference": "MD030",
+      "source": "1.  Harbor\n2. Sound\n",
+      "options": {
+        "ol_single": 2
+      },
+      "findings": [
+        [
+          2,
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "file": "list-cases",
+      "name": "wrapped paragraph makes whole list multi",
+      "reference": "MD030",
+      "source": "- Harbor\n  continuation\n- Sound\n",
+      "options": {
+        "ul_single": 1,
+        "ul_multi": 2
+      },
+      "findings": [
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          3,
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "file": "list-cases",
+      "name": "nested list makes parent multi",
+      "reference": "MD030",
+      "source": "- Harbor\n  - Sound\n- Bay\n",
+      "options": {
+        "ul_single": 1,
+        "ul_multi": 2
+      },
+      "findings": [
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          3,
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "file": "list-cases",
+      "name": "ordered multi option",
+      "reference": "MD030",
+      "source": "1. Harbor\n   continuation\n2. Sound\n",
+      "options": {
+        "ol_multi": 2
+      },
+      "findings": [
+        [
+          1,
+          1,
+          3
+        ],
+        [
+          3,
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "file": "list-cases",
+      "name": "loose list uses multi setting",
+      "reference": "MD030",
+      "source": "-  Harbor\n\n-  Sound\n",
+      "options": {
+        "ul_single": 2,
+        "ul_multi": 3
+      },
+      "findings": [
+        [
+          1,
+          1,
+          3
+        ],
+        [
+          3,
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "file": "list-cases",
+      "name": "two paragraphs make whole list multi",
+      "reference": "MD030",
+      "source": "-   Harbor\n\n    Sound\n-   Bay\n",
+      "options": {
+        "ul_multi": 3
+      },
+      "findings": []
+    },
+    {
+      "file": "list-cases",
+      "name": "empty markers are exempt",
+      "reference": "MD030",
+      "source": "-\n-    \n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "list-cases",
+      "name": "heading in item remains single line",
+      "reference": "MD030",
+      "source": "- # Harbor\n",
+      "options": {
+        "ul_single": 1,
+        "ul_multi": 2
+      },
+      "findings": []
+    },
+    {
+      "file": "list-cases",
+      "name": "task checkbox belongs to content",
+      "reference": "MD030",
+      "source": "-  [ ] Harbor\n",
+      "options": {},
+      "findings": [
+        [
+          1,
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "file": "list-cases",
+      "name": "tab expands to next physical stop",
+      "reference": "MD030",
+      "source": "-\tHarbor\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "list-cases",
+      "name": "tab and space gap differs",
+      "reference": "MD030",
+      "source": "-\t Harbor\n",
+      "options": {
+        "ul_single": 2
+      },
+      "findings": []
+    },
+    {
+      "file": "list-cases",
+      "name": "document boundaries pass",
+      "reference": "MD032",
+      "source": "- Harbor\n- Sound\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "list-cases",
+      "name": "missing both boundaries",
+      "reference": "MD032",
+      "source": "Intro\n- Harbor\n# Sound\n",
+      "options": {},
+      "findings": [
+        [
+          2
+        ],
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "file": "list-cases",
+      "name": "blank boundaries pass",
+      "reference": "MD032",
+      "source": "Intro\n\n- Harbor\n\n# Sound\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "list-cases",
+      "name": "marker changes split lists",
+      "reference": "MD032",
+      "source": "* Harbor\n+ Sound\n- Bay\n",
+      "options": {},
+      "findings": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ]
+    },
+    {
+      "file": "list-cases",
+      "name": "nested lists need no internal blanks",
+      "reference": "MD032",
+      "source": "- Harbor\n  - Sound\n- Bay\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "list-cases",
+      "name": "outer list ends on nested marker",
+      "reference": "MD032",
+      "source": "- Harbor\n  - Sound\n# Bay\n",
+      "options": {},
+      "findings": [
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "file": "list-cases",
+      "name": "lazy continuation belongs to list",
+      "reference": "MD032",
+      "source": "- Harbor\nSound\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "list-cases",
+      "name": "quote-only line counts blank",
+      "reference": "MD032",
+      "source": "> Intro\n>\n> - Harbor\n>\n> # Sound\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "list-cases",
+      "name": "quote boundaries checked",
+      "reference": "MD032",
+      "source": "> Intro\n> - Harbor\n> # Sound\n",
+      "options": {},
+      "findings": [
+        [
+          2
+        ],
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "file": "list-cases",
+      "name": "trailing blank absorbed by parser still separates",
+      "reference": "MD032",
+      "source": "- Harbor\n\n# Sound\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "list-cases",
+      "name": "front matter boundary ignored",
+      "reference": "MD032",
+      "source": "---\ntitle: Harbor\n---\n- Sound\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "list-cases",
+      "name": "unicode and carriage returns",
+      "reference": "MD032",
+      "source": "﻿Intro\r- Ä😀\r# 中文\r",
+      "options": {},
+      "findings": [
+        [
+          2
+        ],
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "file": "list-cases",
+      "name": "protected code and literal syntax unordered-list-marker",
+      "reference": "MD004",
+      "source": "```md\n-  [X] - Harbor\n• Bay\n```\n\n    -  [x] Sound\n\n\\- Harbor\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "list-cases",
+      "name": "opaque front matter unordered-list-marker",
+      "reference": "MD004",
+      "source": "---\n-  [X] Harbor\n• Sound\n---\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "list-cases",
+      "name": "protected code and literal syntax list-indent-consistency",
+      "reference": "MD005",
+      "source": "```md\n-  [X] - Harbor\n• Bay\n```\n\n    -  [x] Sound\n\n\\- Harbor\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "list-cases",
+      "name": "opaque front matter list-indent-consistency",
+      "reference": "MD005",
+      "source": "---\n-  [X] Harbor\n• Sound\n---\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "list-cases",
+      "name": "protected code and literal syntax unordered-list-indent",
+      "reference": "MD007",
+      "source": "```md\n-  [X] - Harbor\n• Bay\n```\n\n    -  [x] Sound\n\n\\- Harbor\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "list-cases",
+      "name": "opaque front matter unordered-list-indent",
+      "reference": "MD007",
+      "source": "---\n-  [X] Harbor\n• Sound\n---\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "list-cases",
+      "name": "protected code and literal syntax ordered-list-prefix",
+      "reference": "MD029",
+      "source": "```md\n-  [X] - Harbor\n• Bay\n```\n\n    -  [x] Sound\n\n\\- Harbor\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "list-cases",
+      "name": "opaque front matter ordered-list-prefix",
+      "reference": "MD029",
+      "source": "---\n-  [X] Harbor\n• Sound\n---\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "list-cases",
+      "name": "protected code and literal syntax list-marker-space",
+      "reference": "MD030",
+      "source": "```md\n-  [X] - Harbor\n• Bay\n```\n\n    -  [x] Sound\n\n\\- Harbor\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "list-cases",
+      "name": "opaque front matter list-marker-space",
+      "reference": "MD030",
+      "source": "---\n-  [X] Harbor\n• Sound\n---\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "list-cases",
+      "name": "protected code and literal syntax blank-lines-around-lists",
+      "reference": "MD032",
+      "source": "```md\n-  [X] - Harbor\n• Bay\n```\n\n    -  [x] Sound\n\n\\- Harbor\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "list-cases",
+      "name": "opaque front matter blank-lines-around-lists",
+      "reference": "MD032",
+      "source": "---\n-  [X] Harbor\n• Sound\n---\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "list-cases",
+      "name": "ordered right alignment cannot switch back to left",
+      "reference": "MD005",
+      "source": " 8. Harbor\n 9. Sound\n10. Bay\n 11. Cove\n",
+      "options": {},
+      "findings": [
+        [
+          4,
+          1,
+          5
+        ]
+      ]
+    },
+    {
+      "file": "list-cases",
+      "name": "indent before quote is structural",
+      "reference": "MD007",
+      "source": "  > - Harbor\n  >   - Sound\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "list-cases",
+      "name": "nested quote indentation is structural",
+      "reference": "MD007",
+      "source": ">   > - Harbor\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "list-cases",
+      "name": "quote separator consumes one tab column",
+      "reference": "MD007",
+      "source": ">\t- Harbor\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "list-cases",
+      "name": "ordered tab within quote keeps residual columns",
+      "reference": "MD007",
+      "source": ">\t1. Harbor\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "list-cases",
+      "name": "quote inside list preserves list indentation",
+      "reference": "MD007",
+      "source": "- > - Harbor\n",
+      "options": {},
       "findings": []
     }
   ],

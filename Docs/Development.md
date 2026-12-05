@@ -42,6 +42,56 @@ Since 4 December 2026 CI runs only for release tags and on manual dispatch
 | WP12 length rules | #49 / `ba9bc44` | `line-length` (MD013 option names; heading and code limits follow `line_length` by default; strict/stern; reference definitions, front matter and link-only lines exempt) and `heading-length` (`maximum: 60`); lengths count visible characters, extended grapheme clusters (owner decision, 4 December 2026; a column mode for wide CJK characters is deferred). MD013 is compared but not accepted: markdownlint counts UTF-16 code units | 70 own cases; 63 MD013 cases against markdownlint 0.42.2 (`compare_markdownlint_aliases.mjs`): 58 match, five documented divergences (three counting cases, emphasis around a link followed by text, footnote definitions). macOS arm64 / Swift 6.4.2: `swift test` and `swift test -c release` pass 374 tests each (361 in 41 suites plus 13 corpus tests); Python 77 with `-I` and `-O -I`; ledger; six DocC archives; API 1032 declarations, additive. Linux x86_64 / Swift 6.4.3 (PowerG5, clean `git archive` of `37772b0`): Debug and Release 374 tests, Python 77. Not run: minimum Swift 6.2, Apple cross-builds, benchmarks |
 | WP13a heading spacing | #50 / `f235c20` | Six rules for ATX separators, blank lines and heading indentation; MD019/MD021/MD022/MD023 accepted, MD018/MD020 blocked with documented differences; MD022 supports per-level counts via additive `LintOptionKind.oneOf(_:)`. Legacy rules unchanged | 102 own cases against markdownlint 0.42.2: 98 match, four documented divergences; the full reference corpus has 334 cases and 63 configurations. macOS arm64 / Swift 6.4.2: `swift test` and `swift test -c release` pass 381 tests each (368 in 42 suites plus 13 corpus tests); all 652 CommonMark and 672 GFM protected IDs pass. Python 77 with `-I` and `-O -I`; ledger; six DocC archives; API 1041 declarations, additive; reference `--check` current. Linux source transfer authorised by the owner; not run because PowerG5 was unreachable (two SSH connection timeouts on 4 December 2026; no source transferred). Also not run: minimum Swift 6.2, Apple cross-builds, benchmarks |
 | WP13b heading style and structure | #51 / `e535168` | Five rules: `heading-style` (MD003, joins `.consistent`), `single-top-level-heading` (MD025), `heading-trailing-punctuation` (MD026, review-required removal), `emphasis-as-heading` (MD036), `first-line-heading` (MD041); all five accepted. Front-matter title inference shared with `heading-increment`; foreign references carry every published name (`single-h1`, `first-line-h1`). Five comment configurations now start with a heading, and one new configuration retains the divergence that markdownlint's `enable-file` starts disabled rules. Legacy rules unchanged | 114 own cases against markdownlint 0.42.2: all match; the reference corpus has 448 cases (438 compared natively) and 64 configurations (four documented divergences). macOS arm64 / Swift 6.4.2: `swift test` and `swift test -c release` pass 388 tests each (375 in 43 suites plus 13 corpus tests); Python 77 with `-I` and `-O -I`; ledger; six DocC archives; API 1046 declarations, additive; reference `--check` current. Linux x86_64 / Swift 6.4.3 (PowerG5, clean `git archive` of `628f223`): Debug and Release 388 tests, Python 77. Not run: minimum Swift 6.2, Apple cross-builds, benchmarks |
+| WP14 lists | Local branch `feature/lint-lists-wp14`, unmerged | Fifteen native list rules; `.consistent` adds bullet style and ordered numbering. MD004, MD029 and MD032 accepted; MD005, MD007 and MD030 blocked because native geometry expands tabs at four-column stops. All proposed list edits require review; legacy rules unchanged | 187 own fixtures; 95 pinned markdownlint cases, 89 matching and six documented tab differences. macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3: Debug and Release pass 397 tests each (384 in 44 suites plus 13 corpus tests); all 652 CommonMark and 672 GFM IDs protected. macOS tools suite: 103 tests; ledger; six DocC archives; API 1061 declarations, additive; reference --check current. Minimum Swift 6.2, Apple cross-builds and benchmarks not run; footnote projection limitation below. |
+
+WP14 implements the [list rules](README.md#list-rules) with one cached list-fact
+view shared by enabled list rules. All 15 rules ship typed option metadata,
+English/German messages and source-position tests. The `.consistent` preset now
+includes unordered marker style and ordered numbering; `.recommended` keeps its
+twelve rules. No parser change or new runtime dependency is involved.
+
+The independently authored 187-case corpus includes 95 black-box executions
+against markdownlint 0.42.2. Eighty-nine match normalised findings; six record
+native four-column tab stops versus the reference's character counts, including
+one equal-location case whose measured indentation differs. MD004, MD029 and
+MD032 join the accepted aliases. MD005/MD007/MD030 remain blocked and are marked
+`differs` in the catalogue and ledger; option profiles match the schema and all
+options are exercised. Other reference catalogues remain unverified. The full
+receipt now holds 543 single-rule cases (527 compared without exceptions) and
+64 configurations. Fix parity remains unverified for every list rule.
+
+Structural edits (marker/number/delimiter, checkbox case or gap, repeated marker,
+non-Markdown bullet) are review-required. Rules that only report indentation,
+item blank lines, list boundaries or empty items offer no edit. Proposed gap
+replacements are limited to 4096 spaces; extreme indent arithmetic saturates
+rather than trapping. Tests cover exact edited-byte preconditions, CR/LF/CRLF,
+BOM/Unicode/quote projections, suppressed findings and limits, cancellation,
+opaque extension containers and 64 deterministic arbitrary-byte samples. The
+first checked checkbox is selected in physical source order, including nested
+items. Indentation before quotes is structural, while residual columns of a
+quote-separator tab remain indentation. Five column/boundary checks explicitly
+report unsupported syntax when a document has lists in footnote definitions:
+those projections lack per-line column origins. The report is incomplete, not
+a clean pass; source-only list checks remain available there.
+
+WP14 validation, 5 December 2026: `swift test --disable-sandbox` and
+`swift test --disable-sandbox -c release` each pass 397 tests on macOS arm64 /
+Swift 6.4.2 (384 in 44 suites plus 13 corpus tests). The full standard `swift
+test` and `swift test -c release` runs on PowerG5, Linux x86_64 / Swift 6.4.3,
+pass the same 397 tests each. Both platforms protect all 652 CommonMark and
+672 GFM IDs. The source-only Linux archive contains `Package.swift`, `Sources`,
+`Tests`, the ledger and licence files, based on `3a1f29e` plus the final WP14
+source changes; its SHA-256 is
+`d6eadbf7114e4f44a177234192c8b4efa466f0a3480adb88f30ef9ace5698557`.
+
+`swift test --disable-sandbox --package-path Tools/SetzerTools` passes 103 tests
+on macOS. The Swift tools' `lint-ledger --summary`, `build-docs` and `check-api`
+commands pass: six archives with warnings as errors, 1061 public source
+declarations across six modules, additive to the frozen 1.0 API (15 new rule
+constants). The reference checkout is clean at the pinned full revision;
+`compare_markdownlint_aliases.mjs --check` confirms all 543 cases and 64
+configurations are current. No minimum-Swift-6.2 run, Apple cross-build,
+consumer UI/device check or benchmark is claimed.
 
 WP07 notes. Layers apply from outermost to nearest; a preset first disables every
 rule and enables its members with default severity and options; assignments
@@ -54,7 +104,7 @@ the context lists it and are otherwise left out silently; enabled explicitly
 they are reported as skipped. Preset members whose rule does not exist yet are
 ignored; WP10 now supplies the twelve `.recommended` members; of the
 additional `.consistent` style members, `final-newline` (WP11a) and
-`heading-style` (WP13b) exist, the others are still pending. The reader parses JSON and JSONC itself (BOM, comments,
+`heading-style` (WP13b), `unordered-list-marker` and `ordered-list-prefix` (WP14) exist; the others are still pending. The reader parses JSON and JSONC itself (BOM, comments,
 trailing commas, byte ranges, depth and byte limits, duplicate keys, finite
 numbers) and maps `$schema`, `extends`, `preset`, `directives`, `rules` and
 `overrides`; a rule value is `true`, `false`, `"off"`, a severity or an object
@@ -119,8 +169,8 @@ module, with provenance preserved. Unknown custom subtrees remain opaque;
 footnote definitions are traversed because their contents are Markdown.
 Unsupported metadata syntax is an explicit skipped rule with
 `incomplete-context`, never a clean pass. Native regex options use Swift regex
-syntax. `.markdownlint` includes only verified executable mappings (twenty-two since
-WP13b); selecting an unverified foreign alias is a configuration issue.
+syntax. `.markdownlint` includes only verified executable mappings (twenty-five since
+WP14); selecting an unverified foreign alias is a configuration issue.
 
 The independently authored JSON corpus contains 76 cases. The retained
 [reference-line comparison](Validation/L11/recommended-reference.json) executes
@@ -1513,9 +1563,10 @@ Quarto, Slidev, Dataview fields, Obsidian inline tags), 2 `host-product`
 (mdsmith git hooks and build-recipe safety) and 1 `excluded` (the obsidian-linter
 paste page's "Limitations" section, which is not a rule). No entry is `alias`
 yet: an alias is assigned only after its mapping is validated. Every mapped
-entry starts as `unverified`; since WP13b, twenty-two markdownlint entries
+entry starts as `unverified`; since WP14, twenty-five markdownlint entries
 are `verified` (MD052 with a note on its documented deviation). MD018 and
 MD020 are `differs` and remain blocked as aliases; MD013 is also blocked.
+WP14 adds MD005, MD007 and MD030 as `differs` because of tab geometry.
 
 Classification moved 24 entries to another packet so that one rule has one
 owner; each keeps its former packet as `plannedPacket`. Examples: all

@@ -13,9 +13,9 @@
     "platform": "darwin",
     "architecture": "arm64"
   },
-  "findingsSHA256": "a2ec3b5e4241138641b5eab543571a89ca20fce2d4348373d37d734d0a5db274",
-  "cases": 448,
-  "comparedNatively": 438,
+  "findingsSHA256": "a4cea5a85d58bfdb761e4c4b61a6f6ca14e4f5f6beb7f92b3ee396b3bcc4b57c",
+  "cases": 543,
+  "comparedNatively": 527,
   "divergences": [
     {
       "file": "recommended-cases",
@@ -76,6 +76,42 @@
       "name": "multiline literal code",
       "reference": "MD020",
       "reason": "Native spelling checks protect multiline code spans; markdownlint reports a hash line inside the span."
+    },
+    {
+      "file": "list-cases",
+      "name": "tab aligned visually",
+      "reference": "MD005",
+      "reason": "Native indentation uses four-column tab stops; markdownlint counts a tab as one character."
+    },
+    {
+      "file": "list-cases",
+      "name": "tab counts four columns",
+      "reference": "MD007",
+      "reason": "Native indentation reports four columns for this tab; markdownlint reports one. Locations coincide, but the finding arguments differ."
+    },
+    {
+      "file": "list-cases",
+      "name": "four column tab matches configured indent",
+      "reference": "MD007",
+      "reason": "Native indentation uses four-column tab stops; markdownlint counts a tab as one character."
+    },
+    {
+      "file": "list-cases",
+      "name": "tab expands to next physical stop",
+      "reference": "MD030",
+      "reason": "Native marker gaps count four-column tab stops; markdownlint counts whitespace characters."
+    },
+    {
+      "file": "list-cases",
+      "name": "tab and space gap differs",
+      "reference": "MD030",
+      "reason": "Native marker gaps count four-column tab stops; markdownlint counts whitespace characters."
+    },
+    {
+      "file": "list-cases",
+      "name": "quote separator consumes one tab column",
+      "reference": "MD007",
+      "reason": "Native geometry retains the unconsumed columns of a tab after a quote marker; markdownlint counts characters."
     }
   ],
   "rules": {
@@ -90,6 +126,15 @@
     },
     "MD003": {
       "cases": 23,
+      "options": [
+        "style"
+      ],
+      "optionsExercised": [
+        "style"
+      ]
+    },
+    "MD004": {
+      "cases": 16,
       "options": [
         "style"
       ],
@@ -190,6 +235,20 @@
       "optionsExercised": [
         "punctuation"
       ]
+    },
+    "MD029": {
+      "cases": 18,
+      "options": [
+        "style"
+      ],
+      "optionsExercised": [
+        "style"
+      ]
+    },
+    "MD032": {
+      "cases": 14,
+      "options": [],
+      "optionsExercised": []
     },
     "MD036": {
       "cases": 18,
@@ -305,6 +364,39 @@
       "cases": 18,
       "options": [],
       "optionsExercised": []
+    },
+    "MD005": {
+      "cases": 11,
+      "options": [],
+      "optionsExercised": []
+    },
+    "MD007": {
+      "cases": 20,
+      "options": [
+        "indent",
+        "start_indented",
+        "start_indent"
+      ],
+      "optionsExercised": [
+        "indent",
+        "start_indented",
+        "start_indent"
+      ]
+    },
+    "MD030": {
+      "cases": 16,
+      "options": [
+        "ul_single",
+        "ol_single",
+        "ul_multi",
+        "ol_multi"
+      ],
+      "optionsExercised": [
+        "ul_single",
+        "ol_single",
+        "ul_multi",
+        "ol_multi"
+      ]
     }
   },
   "configurations": 64,
