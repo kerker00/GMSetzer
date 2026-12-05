@@ -278,8 +278,6 @@ Run from the repository root:
 swift test
 swift test -c release
 swift test --package-path Tools/SetzerTools
-python3 -I -m unittest discover -s Scripts
-python3 -O -I -m unittest discover -s Scripts
 swift run --package-path Tools/SetzerTools setzer-tools build-docs
 swift run --package-path Tools/SetzerTools setzer-tools check-api --graph-dir .build/documentation/symbolgraph
 swift run --package-path Tools/SetzerTools setzer-tools release-version v1.0.0
@@ -290,74 +288,83 @@ The last command is a version/notes preflight; it creates no tag.
 ### Repository tools
 
 `Tools/SetzerTools` is a separate Swift package for repository maintenance:
-release checks, the DocC build and evidence verification. It has no
-dependencies and does not depend on the library, so it builds in seconds on
-macOS and Linux and never reaches library users. `swift run --package-path Tools/SetzerTools setzer-tools help`
-lists its commands: `release-version`, `lint-ledger`, `reference-catalogues`,
-`build-docs`, `check-api`, the budget checks `parse-budget`, `m2-budget`
-and `progressive-html-budget`, and the measurement runners
-`hardening-benchmarks`, `lint-benchmarks`, `fuzz-linux`, `scan-probe`,
-`parser-comparison` and `progressive-html-matrix`. Build
-the runners with `-c release` (`swift run -c release --package-path
+release checks, the DocC build, evidence verification, generators and
+measurement runners. It has no dependencies and does not depend on the
+library, so it builds in seconds on macOS and Linux and never reaches library
+users. `swift run --package-path Tools/SetzerTools setzer-tools help` lists
+its commands:
+
+- release and documentation: `release-version`, `lint-ledger`,
+  `reference-catalogues`, `build-docs`, `check-api`;
+- budget checks: `parse-budget`, `m2-budget`, `progressive-html-budget`;
+- generators: `inline-tables` (offline, from `Scripts/Data`; `--check`
+  compares only) and `update-specs` (downloads the pinned CommonMark/GFM
+  specifications and replaces the fixtures after verifying their digests);
+- measurement runners: `hardening-benchmarks`, `lint-benchmarks`,
+  `fuzz-linux`, `scan-probe`, `parser-comparison`,
+  `progressive-html-matrix`.
+
+Build the runners with `-c release` (`swift run -c release --package-path
 Tools/SetzerTools setzer-tools …`): a Debug build hashes the multi-megabyte
-benchmark binaries about fifteen times more slowly. Its own JSON reader and writer keep member order
-and reproduce the established file layout byte for byte (two-space
-indentation, ASCII output with `\uXXXX` escapes), and SHA-256 is implemented
-from FIPS 180-4, so evidence digests need no cryptography package.
+benchmark binaries about fifteen times more slowly. Its own JSON reader and
+writer keep member order and reproduce the established file layouts byte for
+byte (two-space indentation with ASCII `\uXXXX` escapes for evidence, and the
+GFM fixture's one-space, unescaped layout), and SHA-256 is implemented from
+FIPS 180-4, so evidence digests need no cryptography package. The archived
+M6 evidence is read with the system `gzip` and a built-in tar reader, so
+nothing is extracted to disk.
 
-The repository is moving to one language (owner decision, 5 December 2026).
-These commands replaced their Python scripts in three steps (release checks,
-budget checks, then the benchmark, fuzzing and comparison runners in
-`Tools/`). The generators and `Scripts/update-specs.sh` follow last, after
-which CI no longer needs Python. Receipts written by the Swift runners record
-`Tools/SetzerTools/Sources/SetzerToolsCore/…` runner sources where earlier
-receipts recorded the `.py` runner, and spell the platform as
+The repository uses one language (owner decision, 5 December 2026). The
+Python scripts were replaced in four steps (release checks; budget checks;
+the benchmark, fuzzing and comparison runners; the generators), and CI no
+longer needs Python. The two markdownlint comparison scripts stay in
+JavaScript, because they execute the pinned markdownlint itself; they run
+only when reference results are re-recorded. Receipts written by the Swift
+runners record `Tools/SetzerTools/Sources/SetzerToolsCore/…` runner sources
+where earlier receipts recorded the `.py` runner, and spell the platform as
 `Darwin-25.2.0-arm64` (system, kernel release, architecture); archived
-evidence keeps its original files and is still verified against them. The archived M6 evidence is read with the system `gzip` and a
-built-in tar reader, so nothing is extracted to disk. The two
-markdownlint comparison scripts stay in JavaScript, because they execute the
-pinned markdownlint itself; they run only when reference results are
-re-recorded.
-
-Port evidence (5 December 2026): 46 tool tests pass on macOS arm64 / Swift
-6.4.2 and Linux x86_64 / Swift 6.4.3 (PowerG5). Against the retired Python
-scripts from `main`, `build-docs` produced a byte-identical `coverage.json`
-and report, `check-api` the same 1046 declarations and a byte-identical
-`--write-baseline` file, and `lint-ledger --summary` identical output.
-`reference-catalogues --fetch` downloaded all seven pinned catalogues on both
-platforms; every file digest equals the 4 December receipt. The remaining 43
-Python tests pass with `-I` and `-O -I`. Swift 6.2 is exercised only by CI.
-
-Budget-check port evidence (5 December 2026): 72 tool tests pass on macOS
-arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3. On the archived M1-B
-before/after results (also with `--baseline` and a regression limit), the
-frozen M2 baseline (`core` and `selected-inline`) and the M6 matrix (with and
-without `--source-root`), the new commands and the retired scripts produce
-byte-identical reports and error messages and the same exit codes. The
-remaining 20 Python tests pass with `-I` and `-O -I`. Use isolated
-writable scratch/cache/config/security/module paths in restricted environments.
-Runner port evidence (5 December 2026): 94 tool tests pass on macOS arm64 /
-Swift 6.4.2 and Linux x86_64 / Swift 6.4.3; they replace the three Python
-runner test files. The canonical HTML of all 1324 CommonMark and GFM
-specification examples gives the same digests as the retired comparison
-script (1269 accepted, 55 rejected by both). Swift `String` equality treats
-NFC and NFD as equal, so the Swift events compare Unicode scalars. The
-`lint-benchmarks` and `hardening-benchmarks --list` listings and inventories
-and the `scan-probe --asan` probe output and verdict are byte-identical to
-the retired runners; the receipts differ only in timestamps, load averages,
-the platform spelling and the recorded runner source. Timing runs, the fuzz
-campaign and the M6 matrix were not repeated for the port. The QEMU
-portability probe (`Tools/PortabilityProbe` and its runner) is retired
+evidence keeps its original files and is still verified against them. The
+QEMU portability probe (`Tools/PortabilityProbe` and its runner) is retired
 (owner decision, 5 December 2026): it proved the Swift 6.2 Linux ARM64 build
-once on 20 November 2026, before native Linux hosts were available, and is no
-longer used. Its receipt in `Docs/Validation/Portability/` stays as history;
-Linux checks now run on native hosts and in CI.
-The remaining 4 Python tests pass with `-I` and `-O -I`.
-Do not replace public tree validation with an unchecked benchmark-only path.
-Full benchmarks and long test campaigns follow existing owner authorisation.
+once on 20 November 2026, before native Linux hosts were available. Its
+receipt in `Docs/Validation/Portability/` stays as history; Linux checks now
+run on native hosts and in CI.
+
+Port evidence, all on 5 December 2026 against the retired scripts on macOS
+arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3 (PowerG5); Swift 6.2 is
+exercised only by CI:
+
+- Release checks (46 tool tests): `build-docs` produced a byte-identical
+  `coverage.json` and report, `check-api` the same 1046 declarations and a
+  byte-identical `--write-baseline` file, and `lint-ledger --summary`
+  identical output. `reference-catalogues --fetch` downloaded all seven pinned
+  catalogues on both platforms; every file digest equals the 4 December
+  receipt.
+- Budget checks (72 tool tests): on the archived M1-B before/after results
+  (also with `--baseline` and a regression limit), the frozen M2 baseline
+  (`core` and `selected-inline`) and the M6 matrix (with and without
+  `--source-root`), reports, error messages and exit codes are identical.
+- Runners (94 tool tests): the canonical HTML of all 1324 CommonMark and GFM
+  specification examples gives the same digests (1269 accepted, 55 rejected
+  by both). Swift `String` equality treats NFC and NFD as equal, so the Swift
+  events compare Unicode scalars. The `lint-benchmarks` and
+  `hardening-benchmarks --list` listings and inventories and the
+  `scan-probe --asan` probe output and verdict are byte-identical; receipts
+  differ only in timestamps, load averages, the platform spelling and the
+  recorded runner source. Timing runs, the fuzz campaign and the M6 matrix
+  were not repeated for the port.
+- Generators (103 tool tests): `inline-tables` reproduces
+  `Sources/SetzerSyntax/InlineTables.swift` byte for byte apart from the
+  generator name in its first comment line, and `update-specs` downloads both
+  pinned sources and rewrites both fixtures byte-identically.
+
+Use isolated writable scratch/cache/config/security/module paths in
+restricted environments. Do not replace public tree validation with an
+unchecked benchmark-only path. Full benchmarks and long test campaigns follow
+existing owner authorisation.
 
 `.github/workflows/ci.yml` runs minimum Swift 6.2 library/specification tests,
-optimized builds and Python checks on macOS and Linux, plus warning-as-error
+optimized builds and the repository-tool tests on macOS and Linux, plus warning-as-error
 DocC/API checks. Since 4 December 2026 (owner decision) it no longer runs on pull
 requests or pushes to `main`: the tag-triggered release workflow calls it, and it
 can be started manually with `gh workflow run ci.yml --ref <branch>`. Pull
@@ -1374,7 +1381,6 @@ swift test --filter LintFixPlannerTests
 swift test
 swift test -c release
 swift test --package-path Tools/SetzerTools
-python3 -I -m unittest discover -s Scripts
 swift run --package-path Tools/SetzerTools setzer-tools build-docs
 swift run --package-path Tools/SetzerTools setzer-tools check-api --graph-dir .build/documentation/symbolgraph
 ```

@@ -318,51 +318,68 @@ extension JSON {
     /// Pretty output with two-space indentation and a trailing newline.
     public func formatted(sortedKeys: Bool = false) -> String {
         var output = ""
-        write(to: &output, indent: 0, pretty: true, sortedKeys: sortedKeys)
+        write(to: &output, indent: 0, style: Style(pretty: true, unit: 2, asciiOnly: true, sortedKeys: sortedKeys))
         return output + "\n"
+    }
+
+    /// Pretty output with `width` spaces per level and no trailing newline;
+    /// without `asciiOnly`, characters above U+007E are written unescaped
+    /// (the layout of the GFM specification fixture).
+    public func formatted(indentWidth width: Int, asciiOnly: Bool) -> String {
+        var output = ""
+        write(to: &output, indent: 0, style: Style(pretty: true, unit: width, asciiOnly: asciiOnly, sortedKeys: false))
+        return output
     }
 
     /// Single-line output with `", "` and `": "` separators.
     public func compact(sortedKeys: Bool = false) -> String {
         var output = ""
-        write(to: &output, indent: 0, pretty: false, sortedKeys: sortedKeys)
+        write(to: &output, indent: 0, style: Style(pretty: false, unit: 0, asciiOnly: true, sortedKeys: sortedKeys))
         return output
     }
 
-    private func write(to output: inout String, indent: Int, pretty: Bool, sortedKeys: Bool) {
-        let inner = String(repeating: " ", count: indent + 2)
+    private struct Style {
+        var pretty: Bool
+        var unit: Int
+        var asciiOnly: Bool
+        var sortedKeys: Bool
+    }
+
+    private func write(to output: inout String, indent: Int, style: Style) {
+        let inner = String(repeating: " ", count: indent + style.unit)
         let outer = String(repeating: " ", count: indent)
+        let pretty = style.pretty
         switch self {
         case .null: output += "null"
         case .bool(let value): output += value ? "true" : "false"
         case .number(let value): output += value
-        case .string(let value): JSON.writeString(value, to: &output)
+        case .string(let value): JSON.writeString(value, to: &output, asciiOnly: style.asciiOnly)
         case .array(let elements):
             guard !elements.isEmpty else { output += "[]"; return }
             output += pretty ? "[\n" : "["
             for (index, element) in elements.enumerated() {
                 if index > 0 { output += pretty ? ",\n" : ", " }
                 if pretty { output += inner }
-                element.write(to: &output, indent: indent + 2, pretty: pretty, sortedKeys: sortedKeys)
+                element.write(to: &output, indent: indent + style.unit, style: style)
             }
             output += pretty ? "\n\(outer)]" : "]"
         case .object(let members):
             guard members.count > 0 else { output += "{}"; return }
             output += pretty ? "{\n" : "{"
-            let keys = sortedKeys ? members.keys.sorted { $0.unicodeScalars.lexicographicallyPrecedes($1.unicodeScalars) }
-                                  : members.keys
+            let keys = style.sortedKeys ? members.keys.sorted { $0.unicodeScalars.lexicographicallyPrecedes($1.unicodeScalars) }
+                                        : members.keys
             for (index, key) in keys.enumerated() {
                 if index > 0 { output += pretty ? ",\n" : ", " }
                 if pretty { output += inner }
-                JSON.writeString(key, to: &output)
+                JSON.writeString(key, to: &output, asciiOnly: style.asciiOnly)
                 output += ": "
-                members[key]!.write(to: &output, indent: indent + 2, pretty: pretty, sortedKeys: sortedKeys)
+                members[key]!.write(to: &output, indent: indent + style.unit, style: style)
             }
             output += pretty ? "\n\(outer)}" : "}"
         }
     }
 
-    private static func writeString(_ value: String, to output: inout String) {
+    private static func writeString(_ value: String, to output: inout String, asciiOnly: Bool) {
         output += "\""
         for scalar in value.unicodeScalars {
             switch scalar {
@@ -374,7 +391,7 @@ extension JSON {
             case "\u{8}": output += "\\b"
             case "\u{C}": output += "\\f"
             default:
-                if scalar.value < 0x20 || scalar.value > 0x7E && scalar.value != 0x7F {
+                if scalar.value < 0x20 || asciiOnly && scalar.value > 0x7E && scalar.value != 0x7F {
                     for unit in String(scalar).utf16 { output += "\\u" + hex4(unit) }
                 } else {
                     output.unicodeScalars.append(scalar)

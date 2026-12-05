@@ -21,6 +21,12 @@ let usage = """
       progressive-html-budget <evidence-dir> [--source-root <dir> [--include-measurement-tools]]
                                      verify archived M6 progressive HTML evidence and budgets
 
+    Generators (offline except update-specs):
+      inline-tables [--check]        regenerate Sources/SetzerSyntax/InlineTables.swift from Scripts/Data
+                                     (--check: fail if the checked-in file differs)
+      update-specs                   download the pinned CommonMark/GFM specifications and replace
+                                     the test fixtures after verifying their digests
+
     Measurement runners (build the measured binaries first; full runs need
     owner confirmation):
       hardening-benchmarks --tool <exe> --binary <exe> --output <dir> [--swift <exe>]
@@ -176,6 +182,22 @@ func execute(_ arguments: [String]) async throws -> Int32 {
             try ProgressiveHTMLBudget.check(directory: parsed.positional[0], sourceRoot: parsed.options["--source-root"],
                                             includeMeasurementTools: include)
         }
+    case "inline-tables":
+        let parsed = try Arguments(rest, valued: [], flags: ["--check"])
+        let root = try Repository.root()
+        let generated = try InlineTables.generate(root: root)
+        let path = Paths.join(root, InlineTables.output)
+        if parsed.flags.contains("--check") {
+            guard try Files.text(path) == generated else { throw ToolError("\(InlineTables.output) differs from its generated form") }
+            print("\(InlineTables.output) matches its pinned inputs.")
+        } else {
+            try Files.write(generated, to: path)
+            print("Wrote \(InlineTables.output)")
+        }
+    case "update-specs":
+        _ = try Arguments(rest, valued: [], flags: [])
+        try await SpecFixtures.update(root: try Repository.root())
+        print("Updated specification examples.")
     case "hardening-benchmarks":
         let parsed = try Arguments(rest, valued: ["--tool", "--binary", "--output", "--swift", "--timeout-seconds"],
                                    flags: ["--list", "--smoke", "--run-all"])

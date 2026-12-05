@@ -39,8 +39,6 @@ jobs:
         run: swift build -c release
       - name: Test repository tools
         run: swift test --package-path Tools/SetzerTools
-      - name: Test remaining offline Python scripts
-        run: python3 -I -m unittest discover -s Scripts
 
   documentation:
     name: DocC / Swift 6.2

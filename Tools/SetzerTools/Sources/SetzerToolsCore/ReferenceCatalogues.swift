@@ -1,7 +1,4 @@
 import Foundation
-#if canImport(FoundationNetworking)
-import FoundationNetworking
-#endif
 
 /// Compares the GMSetzer Lint reference ledger with the pinned upstream
 /// catalogues. Each file is parsed as text only; every ledger entry, and
@@ -156,14 +153,8 @@ public enum ReferenceCatalogues {
         let pinned = try sources(ledger["references"]?.array ?? [])
         for key in pinned.keys.sorted() {
             for source in pinned[key]! {
-                guard let url = URL(string: source.url) else { throw ToolError("invalid URL \(source.url)") }
-                var request = URLRequest(url: url, timeoutInterval: 30)
-                request.setValue("gmsetzer-ledger-check", forHTTPHeaderField: "User-Agent")
-                let (data, response) = try await URLSession.shared.data(for: request)
-                guard let status = (response as? HTTPURLResponse)?.statusCode, status == 200 else {
-                    throw ToolError("\(source.url): HTTP \((response as? HTTPURLResponse)?.statusCode ?? 0)")
-                }
-                try data.write(to: URL(fileURLWithPath: Paths.join(directory, source.name)))
+                let bytes = try await Download.bytes(source.url, userAgent: "gmsetzer-ledger-check")
+                try Data(bytes).write(to: URL(fileURLWithPath: Paths.join(directory, source.name)))
             }
         }
     }

@@ -140,9 +140,8 @@ See the [release notes](Docs/Releases/1.0.0.md),
 ## Development
 
 Run `swift test` for library/specification tests and
-`swift test --package-path Tools/SetzerTools` for the repository tools. The
-remaining offline Python scripts, which are moving to Swift, are tested with
-`python3 -I -m unittest discover -s Scripts`.
+`swift test --package-path Tools/SetzerTools` for the repository tools, which
+are written in Swift as well.
 Reference comparisons and benchmarks live in the separate `Tools/` package;
 their dependencies do not reach library users. Follow
 [CONTRIBUTING](CONTRIBUTING.md) and the [measurement instructions](Docs/Development.md#performance-measurements)
