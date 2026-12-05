@@ -76,9 +76,15 @@ public struct LintRuleCatalog: Sendable {
     /// All rules that ship with GMSetzer, including the three 1.0 rules.
     public static let builtIn: LintRuleCatalog = {
         do {
-            return try LintRuleCatalog(rules: LegacyLintRules.all + [UnusedSuppressionRule()] + RecommendedRule.all
-                + RecommendedRule.whitespace + RecommendedRule.hygiene + RecommendedRule.length + RecommendedRule.headingSpacing
-                + RecommendedRule.headingStructure + RecommendedRule.lists + RecommendedRule.inlineStyle + RecommendedRule.codeHTML + RecommendedRule.linkDetails)
+            // An explicitly typed list of groups: a long `+` chain exceeds the
+            // Swift 6.2 type checker's time limit.
+            let groups: [[any LintRule]] = [
+                LegacyLintRules.all, [UnusedSuppressionRule()], RecommendedRule.all,
+                RecommendedRule.whitespace, RecommendedRule.hygiene, RecommendedRule.length, RecommendedRule.headingSpacing,
+                RecommendedRule.headingStructure, RecommendedRule.lists, RecommendedRule.inlineStyle, RecommendedRule.codeHTML,
+                RecommendedRule.linkDetails,
+            ]
+            return try LintRuleCatalog(rules: groups.flatMap { $0 })
         } catch {
             preconditionFailure("invalid built-in lint catalogue: \(error)")
         }
