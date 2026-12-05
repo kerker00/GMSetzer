@@ -13,9 +13,9 @@
     "platform": "darwin",
     "architecture": "arm64"
   },
-  "findingsSHA256": "1e0238807808a4915d2a5b094e63a728de6f2f32b90390cfe8c538bf899e50a1",
-  "cases": 334,
-  "comparedNatively": 324,
+  "findingsSHA256": "a2ec3b5e4241138641b5eab543571a89ca20fce2d4348373d37d734d0a5db274",
+  "cases": 448,
+  "comparedNatively": 438,
   "divergences": [
     {
       "file": "recommended-cases",
@@ -86,6 +86,15 @@
       ],
       "optionsExercised": [
         "front_matter_title"
+      ]
+    },
+    "MD003": {
+      "cases": 23,
+      "options": [
+        "style"
+      ],
+      "optionsExercised": [
+        "style"
       ]
     },
     "MD009": {
@@ -160,6 +169,48 @@
       ],
       "optionsExercised": [
         "siblings_only"
+      ]
+    },
+    "MD025": {
+      "cases": 20,
+      "options": [
+        "front_matter_title",
+        "level"
+      ],
+      "optionsExercised": [
+        "front_matter_title",
+        "level"
+      ]
+    },
+    "MD026": {
+      "cases": 19,
+      "options": [
+        "punctuation"
+      ],
+      "optionsExercised": [
+        "punctuation"
+      ]
+    },
+    "MD036": {
+      "cases": 18,
+      "options": [
+        "punctuation"
+      ],
+      "optionsExercised": [
+        "punctuation"
+      ]
+    },
+    "MD041": {
+      "cases": 34,
+      "options": [
+        "allow_preamble",
+        "front_matter_title",
+        "level"
+      ],
+      "optionsExercised": [
+        "allow_preamble",
+        "front_matter_title",
+        "level"
       ]
     },
     "MD042": {
@@ -256,11 +307,15 @@
       "optionsExercised": []
     }
   },
-  "configurations": 63,
+  "configurations": 64,
   "configurationDivergences": [
     {
       "name": "comments: comments in code",
       "reason": "markdownlint also reads comment text inside code; GMSetzer applies only comments the parser recognises"
+    },
+    {
+      "name": "comments: enable-file without names starts disabled rules",
+      "reason": "markdownlint's enable-file without names also starts rules the configuration leaves disabled (here MD041); GMSetzer comments only lift suppressions and never start a disabled rule"
     },
     {
       "name": "extends: nearer default false keeps extended rules",

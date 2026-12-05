@@ -4,18 +4,7 @@ extension RecommendedRule {
     func headings(_ facts: RecommendedFacts, _ setting: LintEffectiveRule, _ sink: inout LintSink,
                   duplicates: Bool) throws {
         var previous: Int?
-        if !duplicates {
-            let pattern = setting.options.text("front_matter_title")
-            if !facts.nodes(NodeKind("frontmatter.block")).isEmpty, !pattern.isEmpty,
-               let regex = try? Regex<AnyRegexOutput>(pattern).ignoresCase() {
-                for node in facts.nodes(NodeKind("frontmatter.block")) {
-                    let projection = LintProjection(facts.document, node: node)
-                    let text = String(decoding: projection.bytes, as: UTF8.self)
-                    if text.split(whereSeparator: { $0 == "\n" || $0 == "\r" || $0 == "\r\n" })
-                        .contains(where: { $0.firstMatch(of: regex) != nil }) { previous = 1 }
-                }
-            }
-        }
+        if !duplicates, facts.frontMatterHasTitle(setting.options.text("front_matter_title")) { previous = 1 }
         struct Key: Hashable { let parent: Int; let text: [UInt8] }
         var seen: [Key: SourceRange] = [:], parents: [(level: Int, node: Int)] = []
         for index in facts.nodes(.heading) {

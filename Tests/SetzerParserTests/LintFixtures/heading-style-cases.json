@@ -1,0 +1,914 @@
+[
+  {
+    "name": "consistent open ATX passes",
+    "rule": "heading-style",
+    "source": "# Harbor\n\n## Sound\n\n### Bay\n",
+    "lines": [],
+    "reference": "MD003"
+  },
+  {
+    "name": "consistent follows first open ATX",
+    "rule": "heading-style",
+    "source": "# Harbor\n\n## Sound ##\n\nBay\n===\n",
+    "lines": [3, 5],
+    "reference": "MD003"
+  },
+  {
+    "name": "consistent follows first setext",
+    "rule": "heading-style",
+    "source": "Harbor\n======\n\n### Sound\n\nBay\n---\n",
+    "lines": [4],
+    "reference": "MD003"
+  },
+  {
+    "name": "consistent follows first closed ATX",
+    "rule": "heading-style",
+    "source": "### Harbor ###\n\nSound\n=====\n\n### Bay\n",
+    "lines": [3, 6],
+    "reference": "MD003"
+  },
+  {
+    "name": "empty open heading is open ATX",
+    "rule": "heading-style",
+    "source": "#\n\n## Sound ##\n",
+    "lines": [3],
+    "reference": "MD003"
+  },
+  {
+    "name": "empty closed heading is closed ATX",
+    "rule": "heading-style",
+    "source": "# #\n\n## Sound ##\n",
+    "lines": [],
+    "reference": "MD003"
+  },
+  {
+    "name": "escaped closing hash stays open",
+    "rule": "heading-style",
+    "source": "# Harbor \\#\n\n## Sound ##\n",
+    "lines": [3],
+    "reference": "MD003"
+  },
+  {
+    "name": "hash without separator is content",
+    "rule": "heading-style",
+    "source": "# Harbor#\n\n## Sound\n",
+    "lines": [],
+    "reference": "MD003"
+  },
+  {
+    "name": "single closing hash closes",
+    "rule": "heading-style",
+    "source": "# Harbor\n\n## Sound #\n",
+    "lines": [3],
+    "reference": "MD003"
+  },
+  {
+    "name": "indented closed heading with trailing spaces",
+    "rule": "heading-style",
+    "source": "  # Harbor ##   \n\n## Sound\n",
+    "lines": [3],
+    "reference": "MD003"
+  },
+  {
+    "name": "container headings count",
+    "rule": "heading-style",
+    "source": "> # Harbor\n\n- ## Sound ##\n",
+    "lines": [3],
+    "reference": "MD003"
+  },
+  {
+    "name": "multi-line setext counts once",
+    "rule": "heading-style",
+    "source": "# Harbor\n\nSound\nBay\n===\n",
+    "lines": [3],
+    "reference": "MD003"
+  },
+  {
+    "name": "required atx",
+    "rule": "heading-style",
+    "source": "Harbor\n===\n\n## Sound ##\n\n### Bay\n",
+    "lines": [1, 4],
+    "options": {
+      "style": "atx"
+    },
+    "reference": "MD003"
+  },
+  {
+    "name": "required atx closed",
+    "rule": "heading-style",
+    "source": "# Harbor #\n\n## Sound\n",
+    "lines": [3],
+    "options": {
+      "style": "atx_closed"
+    },
+    "reference": "MD003"
+  },
+  {
+    "name": "required setext flags every ATX",
+    "rule": "heading-style",
+    "source": "# Harbor\n\nSound\n---\n\n### Bay\n",
+    "lines": [1, 6],
+    "options": {
+      "style": "setext"
+    },
+    "reference": "MD003"
+  },
+  {
+    "name": "setext with atx accepts level three",
+    "rule": "heading-style",
+    "source": "Harbor\n===\n\nSound\n---\n\n### Bay\n",
+    "lines": [],
+    "options": {
+      "style": "setext_with_atx"
+    },
+    "reference": "MD003"
+  },
+  {
+    "name": "setext with atx rejects closed level three",
+    "rule": "heading-style",
+    "source": "Harbor\n===\n\n### Bay ###\n",
+    "lines": [4],
+    "options": {
+      "style": "setext_with_atx"
+    },
+    "reference": "MD003"
+  },
+  {
+    "name": "setext with atx rejects ATX level one",
+    "rule": "heading-style",
+    "source": "Harbor\n===\n\n# Sound\n",
+    "lines": [4],
+    "options": {
+      "style": "setext_with_atx"
+    },
+    "reference": "MD003"
+  },
+  {
+    "name": "setext with atx closed accepts closed",
+    "rule": "heading-style",
+    "source": "Harbor\n===\n\n### Bay ###\n",
+    "lines": [],
+    "options": {
+      "style": "setext_with_atx_closed"
+    },
+    "reference": "MD003"
+  },
+  {
+    "name": "setext with atx closed rejects open",
+    "rule": "heading-style",
+    "source": "Harbor\n===\n\n### Bay\n",
+    "lines": [4],
+    "options": {
+      "style": "setext_with_atx_closed"
+    },
+    "reference": "MD003"
+  },
+  {
+    "name": "front matter is not a heading",
+    "rule": "heading-style",
+    "source": "---\ntitle: Harbor\n---\n# Harbor\n\n## Sound ##\n",
+    "lines": [6],
+    "extensions": [
+      "frontmatter"
+    ],
+    "reference": "MD003"
+  },
+  {
+    "name": "CRLF and BOM",
+    "rule": "heading-style",
+    "source": "﻿# Café 😀\r\n\r\n## Sound ##\r\n",
+    "lines": [3],
+    "reference": "MD003"
+  },
+  {
+    "name": "code and HTML are not headings",
+    "rule": "heading-style",
+    "source": "# Harbor\n\n```\n## Sound ##\n```\n\n<div>\n## Bay ##\n</div>\n",
+    "lines": [],
+    "reference": "MD003"
+  },
+  {
+    "name": "one title passes",
+    "rule": "single-top-level-heading",
+    "source": "# Harbor\n\n## Sound\n\n## Bay\n",
+    "lines": [],
+    "reference": "MD025"
+  },
+  {
+    "name": "second title",
+    "rule": "single-top-level-heading",
+    "source": "# Harbor\n\n# Sound\n",
+    "lines": [3],
+    "reference": "MD025"
+  },
+  {
+    "name": "every further title",
+    "rule": "single-top-level-heading",
+    "source": "# Harbor\n\n# Sound\n\n# Bay\n",
+    "lines": [3, 5],
+    "reference": "MD025"
+  },
+  {
+    "name": "preamble disables the rule",
+    "rule": "single-top-level-heading",
+    "source": "Text\n\n# Harbor\n\n# Sound\n",
+    "lines": [],
+    "reference": "MD025"
+  },
+  {
+    "name": "blank lines before title",
+    "rule": "single-top-level-heading",
+    "source": "\n\n# Harbor\n\n# Sound\n",
+    "lines": [5],
+    "reference": "MD025"
+  },
+  {
+    "name": "comment before title",
+    "rule": "single-top-level-heading",
+    "source": "<!-- note -->\n# Harbor\n\n# Sound\n",
+    "lines": [4],
+    "reference": "MD025"
+  },
+  {
+    "name": "comment block before title",
+    "rule": "single-top-level-heading",
+    "source": "<!-- one -->\n\n<!-- two -->\n\n# Harbor\n\n# Sound\n",
+    "lines": [7],
+    "reference": "MD025"
+  },
+  {
+    "name": "quote first disables the rule",
+    "rule": "single-top-level-heading",
+    "source": "> # Harbor\n\n# Sound\n",
+    "lines": [],
+    "reference": "MD025"
+  },
+  {
+    "name": "HTML heading first disables the rule",
+    "rule": "single-top-level-heading",
+    "source": "<h1>Harbor</h1>\n\n# Sound\n\n# Bay\n",
+    "lines": [],
+    "reference": "MD025"
+  },
+  {
+    "name": "nested titles count",
+    "rule": "single-top-level-heading",
+    "source": "# Harbor\n\n> # Sound\n\n- # Bay\n",
+    "lines": [3, 5],
+    "reference": "MD025"
+  },
+  {
+    "name": "setext titles",
+    "rule": "single-top-level-heading",
+    "source": "Harbor\n======\n\nSound\n=====\n",
+    "lines": [4],
+    "reference": "MD025"
+  },
+  {
+    "name": "level two",
+    "rule": "single-top-level-heading",
+    "source": "## Harbor\n\n# Sound\n\n## Bay\n",
+    "lines": [5],
+    "options": {
+      "level": 2
+    },
+    "reference": "MD025"
+  },
+  {
+    "name": "level two repeated",
+    "rule": "single-top-level-heading",
+    "source": "## Harbor\n\n## Sound\n",
+    "lines": [3],
+    "options": {
+      "level": 2
+    },
+    "reference": "MD025"
+  },
+  {
+    "name": "front matter title flags every title",
+    "rule": "single-top-level-heading",
+    "source": "---\ntitle: Harbor\n---\n# Sound\n",
+    "lines": [4],
+    "extensions": [
+      "frontmatter"
+    ],
+    "reference": "MD025"
+  },
+  {
+    "name": "front matter title ignores case",
+    "rule": "single-top-level-heading",
+    "source": "---\nTITLE: Harbor\n---\nText\n\n# Sound\n",
+    "lines": [6],
+    "extensions": [
+      "frontmatter"
+    ],
+    "reference": "MD025"
+  },
+  {
+    "name": "title: front matter title disabled",
+    "rule": "single-top-level-heading",
+    "source": "---\ntitle: Harbor\n---\n# Sound\n",
+    "lines": [],
+    "options": {
+      "front_matter_title": ""
+    },
+    "extensions": [
+      "frontmatter"
+    ],
+    "reference": "MD025"
+  },
+  {
+    "name": "custom front matter title",
+    "rule": "single-top-level-heading",
+    "source": "---\nname: Harbor\n---\n# Sound\n\n# Bay\n",
+    "lines": [4, 6],
+    "options": {
+      "front_matter_title": "^\\s*name\\s*:"
+    },
+    "extensions": [
+      "frontmatter"
+    ],
+    "reference": "MD025"
+  },
+  {
+    "name": "title: front matter without title",
+    "rule": "single-top-level-heading",
+    "source": "---\nauthor: Ada\n---\n# Harbor\n\n# Sound\n",
+    "lines": [6],
+    "extensions": [
+      "frontmatter"
+    ],
+    "reference": "MD025"
+  },
+  {
+    "name": "TOML front matter title",
+    "rule": "single-top-level-heading",
+    "source": "+++\ntitle = 'Harbor'\n+++\n# Sound\n",
+    "lines": [4],
+    "extensions": [
+      "frontmatter"
+    ],
+    "reference": "MD025"
+  },
+  {
+    "name": "BOM and indented title",
+    "rule": "single-top-level-heading",
+    "source": "﻿   # Café 😀\n\n# Sound\n",
+    "lines": [3],
+    "reference": "MD025"
+  },
+  {
+    "name": "plain heading passes",
+    "rule": "heading-trailing-punctuation",
+    "source": "# Harbor\n\n## Sound?\n",
+    "lines": [],
+    "reference": "MD026"
+  },
+  {
+    "name": "full stop",
+    "rule": "heading-trailing-punctuation",
+    "source": "# Harbor.\n",
+    "lines": [1],
+    "reference": "MD026"
+  },
+  {
+    "name": "closed heading",
+    "rule": "heading-trailing-punctuation",
+    "source": "# Harbor. #\n",
+    "lines": [1],
+    "reference": "MD026"
+  },
+  {
+    "name": "trailing whitespace ignored",
+    "rule": "heading-trailing-punctuation",
+    "source": "# Harbor;  \n",
+    "lines": [1],
+    "reference": "MD026"
+  },
+  {
+    "name": "setext last line",
+    "rule": "heading-trailing-punctuation",
+    "source": "Harbor\nSound.\n======\n",
+    "lines": [2],
+    "reference": "MD026"
+  },
+  {
+    "name": "punctuation run",
+    "rule": "heading-trailing-punctuation",
+    "source": "# Harbor...\n",
+    "lines": [1],
+    "reference": "MD026"
+  },
+  {
+    "name": "whitespace before punctuation",
+    "rule": "heading-trailing-punctuation",
+    "source": "# Harbor .\n\n## Sound\t:\n",
+    "lines": [1, 3],
+    "reference": "MD026"
+  },
+  {
+    "name": "full-width punctuation",
+    "rule": "heading-trailing-punctuation",
+    "source": "# Café😀。\n\n## Sound！\n",
+    "lines": [1, 3],
+    "reference": "MD026"
+  },
+  {
+    "name": "character references",
+    "rule": "heading-trailing-punctuation",
+    "source": "# A&copy;\n\n## B&#169;\n\n### C&#x000A9;\n\n#### D&nope;\n\n##### E&#59;\n",
+    "lines": [],
+    "reference": "MD026"
+  },
+  {
+    "name": "reference followed by semicolon",
+    "rule": "heading-trailing-punctuation",
+    "source": "# Harbor&amp;;\n",
+    "lines": [1],
+    "reference": "MD026"
+  },
+  {
+    "name": "escaped punctuation counts",
+    "rule": "heading-trailing-punctuation",
+    "source": "# Harbor\\.\n",
+    "lines": [1],
+    "reference": "MD026"
+  },
+  {
+    "name": "code span and emphasis end",
+    "rule": "heading-trailing-punctuation",
+    "source": "# Harbor `x.`\n\n## Sound **b.**\n\n### Bay [x.](y)\n",
+    "lines": [],
+    "reference": "MD026"
+  },
+  {
+    "name": "HTML before punctuation",
+    "rule": "heading-trailing-punctuation",
+    "source": "# Harbor<br>.\n",
+    "lines": [1],
+    "reference": "MD026"
+  },
+  {
+    "name": "heading punctuation: custom punctuation",
+    "rule": "heading-trailing-punctuation",
+    "source": "# Harbor!\n\n## Sound?\n",
+    "lines": [3],
+    "options": {
+      "punctuation": ".,;:?"
+    },
+    "reference": "MD026"
+  },
+  {
+    "name": "heading punctuation: empty punctuation",
+    "rule": "heading-trailing-punctuation",
+    "source": "# Harbor.\n",
+    "lines": [],
+    "options": {
+      "punctuation": ""
+    },
+    "reference": "MD026"
+  },
+  {
+    "name": "container heading",
+    "rule": "heading-trailing-punctuation",
+    "source": "> ## Harbor:\n\n- # Sound,\n",
+    "lines": [1, 3],
+    "reference": "MD026"
+  },
+  {
+    "name": "empty heading and lone mark",
+    "rule": "heading-trailing-punctuation",
+    "source": "#\n\n# .\n",
+    "lines": [3],
+    "reference": "MD026"
+  },
+  {
+    "name": "CRLF",
+    "rule": "heading-trailing-punctuation",
+    "source": "# Harbor.\r\n\r\nSound!\r\n---\r\n",
+    "lines": [1, 3],
+    "reference": "MD026"
+  },
+  {
+    "name": "code block excluded",
+    "rule": "heading-trailing-punctuation",
+    "source": "```\n# Harbor.\n```\n",
+    "lines": [],
+    "reference": "MD026"
+  },
+  {
+    "name": "strong paragraph",
+    "rule": "emphasis-as-heading",
+    "source": "**Harbor**\n\nText\n",
+    "lines": [1],
+    "reference": "MD036"
+  },
+  {
+    "name": "emphasis variants",
+    "rule": "emphasis-as-heading",
+    "source": "*Harbor*\n\n_Sound_\n\n__Bay__\n",
+    "lines": [1, 3, 5],
+    "reference": "MD036"
+  },
+  {
+    "name": "nested emphasis",
+    "rule": "emphasis-as-heading",
+    "source": "***Harbor***\n\n*Sound **Bay***\n",
+    "lines": [],
+    "reference": "MD036"
+  },
+  {
+    "name": "punctuation inside",
+    "rule": "emphasis-as-heading",
+    "source": "**Harbor.**\n\n**Sound?**\n\n**Bay。**\n",
+    "lines": [],
+    "reference": "MD036"
+  },
+  {
+    "name": "punctuation outside",
+    "rule": "emphasis-as-heading",
+    "source": "**Harbor**.\n",
+    "lines": [],
+    "reference": "MD036"
+  },
+  {
+    "name": "text beside",
+    "rule": "emphasis-as-heading",
+    "source": "**Harbor** text\n\n**Sound** **Bay**\n",
+    "lines": [],
+    "reference": "MD036"
+  },
+  {
+    "name": "multiple lines",
+    "rule": "emphasis-as-heading",
+    "source": "**Harbor**\n**Sound**\n\n**Bay\nCove**\n",
+    "lines": [],
+    "reference": "MD036"
+  },
+  {
+    "name": "containers",
+    "rule": "emphasis-as-heading",
+    "source": "> **Harbor**\n\n- **Sound**\n\n1. **Bay**\n",
+    "lines": [],
+    "reference": "MD036"
+  },
+  {
+    "name": "inline children",
+    "rule": "emphasis-as-heading",
+    "source": "**Harbor *b* c**\n\n**Sound `c`**\n\n**[Bay](x)**\n\n**A<br>B**\n",
+    "lines": [],
+    "reference": "MD036"
+  },
+  {
+    "name": "escapes and references",
+    "rule": "emphasis-as-heading",
+    "source": "**Harbor\\.x**\n\n**Sound&copy;**\n",
+    "lines": [],
+    "reference": "MD036"
+  },
+  {
+    "name": "indentation and trailing spaces",
+    "rule": "emphasis-as-heading",
+    "source": "  **Harbor**  \n\n*Sound* \n",
+    "lines": [],
+    "reference": "MD036"
+  },
+  {
+    "name": "comment after emphasis",
+    "rule": "emphasis-as-heading",
+    "source": "**Harbor**<!-- c -->\n",
+    "lines": [1],
+    "reference": "MD036"
+  },
+  {
+    "name": "custom punctuation",
+    "rule": "emphasis-as-heading",
+    "source": "**Harbor:**\n",
+    "lines": [1],
+    "options": {
+      "punctuation": "."
+    },
+    "reference": "MD036"
+  },
+  {
+    "name": "empty punctuation",
+    "rule": "emphasis-as-heading",
+    "source": "**Harbor.**\n",
+    "lines": [1],
+    "options": {
+      "punctuation": ""
+    },
+    "reference": "MD036"
+  },
+  {
+    "name": "Unicode and CRLF",
+    "rule": "emphasis-as-heading",
+    "source": "**Café 😀**\r\n\r\nText\r\n",
+    "lines": [1],
+    "reference": "MD036"
+  },
+  {
+    "name": "strikethrough and table",
+    "rule": "emphasis-as-heading",
+    "source": "~~Harbor~~\n\n| **Sound** |\n| - |\n",
+    "lines": [],
+    "reference": "MD036"
+  },
+  {
+    "name": "hard break",
+    "rule": "emphasis-as-heading",
+    "source": "**Harbor**  \nSound\n\n**Bay**\\\n",
+    "lines": [],
+    "reference": "MD036"
+  },
+  {
+    "name": "long text",
+    "rule": "emphasis-as-heading",
+    "source": "**a b c d e f g h i j k l m n o p q r s t u v w x y z**\n",
+    "lines": [1],
+    "reference": "MD036"
+  },
+  {
+    "name": "title first",
+    "rule": "first-line-heading",
+    "source": "# Harbor\n\nText\n",
+    "lines": [],
+    "reference": "MD041"
+  },
+  {
+    "name": "text first",
+    "rule": "first-line-heading",
+    "source": "Text\n\n# Harbor\n",
+    "lines": [1],
+    "reference": "MD041"
+  },
+  {
+    "name": "blank lines then title",
+    "rule": "first-line-heading",
+    "source": "\n\n# Harbor\n",
+    "lines": [],
+    "reference": "MD041"
+  },
+  {
+    "name": "level two first",
+    "rule": "first-line-heading",
+    "source": "## Harbor\n",
+    "lines": [1],
+    "reference": "MD041"
+  },
+  {
+    "name": "level option",
+    "rule": "first-line-heading",
+    "source": "## Harbor\n\n# Sound\n",
+    "lines": [],
+    "options": {
+      "level": 2
+    },
+    "reference": "MD041"
+  },
+  {
+    "name": "level option rejects level one",
+    "rule": "first-line-heading",
+    "source": "# Harbor\n",
+    "lines": [1],
+    "options": {
+      "level": 2
+    },
+    "reference": "MD041"
+  },
+  {
+    "name": "setext levels",
+    "rule": "first-line-heading",
+    "source": "Harbor\n===\n\nSound\n---\n",
+    "lines": [],
+    "reference": "MD041"
+  },
+  {
+    "name": "setext level two first",
+    "rule": "first-line-heading",
+    "source": "Harbor\n---\n",
+    "lines": [1],
+    "reference": "MD041"
+  },
+  {
+    "name": "comments skipped",
+    "rule": "first-line-heading",
+    "source": "<!-- a -->\n<!-- b -->\n\n# Harbor\n",
+    "lines": [],
+    "reference": "MD041"
+  },
+  {
+    "name": "comment then text",
+    "rule": "first-line-heading",
+    "source": "<!-- note -->\n\nText\n",
+    "lines": [3],
+    "reference": "MD041"
+  },
+  {
+    "name": "comment with text",
+    "rule": "first-line-heading",
+    "source": "<!-- note --> Text\n",
+    "lines": [1],
+    "reference": "MD041"
+  },
+  {
+    "name": "HTML headings",
+    "rule": "first-line-heading",
+    "source": "<h1 align=\"center\"><img src=\"x\"/></h1>\n\nText\n",
+    "lines": [],
+    "reference": "MD041"
+  },
+  {
+    "name": "HTML heading spellings",
+    "rule": "first-line-heading",
+    "source": "  <H1\n>Harbor</H1>\n",
+    "lines": [],
+    "reference": "MD041"
+  },
+  {
+    "name": "HTML heading level",
+    "rule": "first-line-heading",
+    "source": "<h2>Harbor</h2>\n",
+    "lines": [1],
+    "reference": "MD041"
+  },
+  {
+    "name": "HTML heading level option",
+    "rule": "first-line-heading",
+    "source": "<h2>Harbor</h2>\n",
+    "lines": [],
+    "options": {
+      "level": 2
+    },
+    "reference": "MD041"
+  },
+  {
+    "name": "other HTML",
+    "rule": "first-line-heading",
+    "source": "<div>\n<h1>Harbor</h1>\n</div>\n",
+    "lines": [1],
+    "reference": "MD041"
+  },
+  {
+    "name": "h10 is not a heading",
+    "rule": "first-line-heading",
+    "source": "<h10>Harbor</h10>\n",
+    "lines": [1],
+    "reference": "MD041"
+  },
+  {
+    "name": "containers and code",
+    "rule": "first-line-heading",
+    "source": "> # Harbor\n",
+    "lines": [1],
+    "reference": "MD041"
+  },
+  {
+    "name": "list first",
+    "rule": "first-line-heading",
+    "source": "- # Harbor\n",
+    "lines": [1],
+    "reference": "MD041"
+  },
+  {
+    "name": "indented code first",
+    "rule": "first-line-heading",
+    "source": "    # Harbor\n",
+    "lines": [1],
+    "reference": "MD041"
+  },
+  {
+    "name": "definition first",
+    "rule": "first-line-heading",
+    "source": "[x]: /y\n\n# Harbor\n",
+    "lines": [1],
+    "reference": "MD041"
+  },
+  {
+    "name": "empty documents",
+    "rule": "first-line-heading",
+    "source": "\n\n",
+    "lines": [],
+    "reference": "MD041"
+  },
+  {
+    "name": "comment only",
+    "rule": "first-line-heading",
+    "source": "<!-- note -->\n",
+    "lines": [],
+    "reference": "MD041"
+  },
+  {
+    "name": "BOM",
+    "rule": "first-line-heading",
+    "source": "﻿Text\n",
+    "lines": [1],
+    "reference": "MD041"
+  },
+  {
+    "name": "preamble allowed",
+    "rule": "first-line-heading",
+    "source": "Text\n\n<img src=\"x\">\n\n# Harbor\n",
+    "lines": [],
+    "options": {
+      "allow_preamble": true
+    },
+    "reference": "MD041"
+  },
+  {
+    "name": "preamble then wrong level",
+    "rule": "first-line-heading",
+    "source": "Text\n\n## Harbor\n",
+    "lines": [3],
+    "options": {
+      "allow_preamble": true
+    },
+    "reference": "MD041"
+  },
+  {
+    "name": "preamble then setext",
+    "rule": "first-line-heading",
+    "source": "Text\n\nHarbor\n---\n",
+    "lines": [3],
+    "options": {
+      "allow_preamble": true
+    },
+    "reference": "MD041"
+  },
+  {
+    "name": "preamble then HTML heading",
+    "rule": "first-line-heading",
+    "source": "Text\n\n<h2>Harbor</h2>\n",
+    "lines": [3],
+    "options": {
+      "allow_preamble": true
+    },
+    "reference": "MD041"
+  },
+  {
+    "name": "preamble ignores nested headings",
+    "rule": "first-line-heading",
+    "source": "Text\n\n> ## Harbor\n\n# Sound\n",
+    "lines": [],
+    "options": {
+      "allow_preamble": true
+    },
+    "reference": "MD041"
+  },
+  {
+    "name": "preamble without heading",
+    "rule": "first-line-heading",
+    "source": "Text\n",
+    "lines": [],
+    "options": {
+      "allow_preamble": true
+    },
+    "reference": "MD041"
+  },
+  {
+    "name": "front matter title",
+    "rule": "first-line-heading",
+    "source": "---\ntitle: Harbor\n---\nText\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ],
+    "reference": "MD041"
+  },
+  {
+    "name": "front matter without title",
+    "rule": "first-line-heading",
+    "source": "---\nname: Harbor\n---\n\nText\n",
+    "lines": [5],
+    "extensions": [
+      "frontmatter"
+    ],
+    "reference": "MD041"
+  },
+  {
+    "name": "front matter title disabled",
+    "rule": "first-line-heading",
+    "source": "---\ntitle: Harbor\n---\nText\n",
+    "lines": [4],
+    "options": {
+      "front_matter_title": ""
+    },
+    "extensions": [
+      "frontmatter"
+    ],
+    "reference": "MD041"
+  },
+  {
+    "name": "front matter title with preamble",
+    "rule": "first-line-heading",
+    "source": "---\ntitle: Harbor\n---\n## Sound\n",
+    "lines": [],
+    "options": {
+      "allow_preamble": true
+    },
+    "extensions": [
+      "frontmatter"
+    ],
+    "reference": "MD041"
+  }
+]

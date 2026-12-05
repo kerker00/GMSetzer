@@ -936,7 +936,7 @@
       "rules": [
         "gmsetzer.lint.heading-style"
       ],
-      "equivalence": "unverified"
+      "equivalence": "verified"
     },
     {
       "reference": "markdownlint",
@@ -1108,7 +1108,7 @@
       "rules": [
         "gmsetzer.lint.single-top-level-heading"
       ],
-      "equivalence": "unverified"
+      "equivalence": "verified"
     },
     {
       "reference": "markdownlint",
@@ -1118,7 +1118,7 @@
       "rules": [
         "gmsetzer.lint.heading-trailing-punctuation"
       ],
-      "equivalence": "unverified"
+      "equivalence": "verified"
     },
     {
       "reference": "markdownlint",
@@ -1218,7 +1218,7 @@
       "rules": [
         "gmsetzer.lint.emphasis-as-heading"
       ],
-      "equivalence": "unverified"
+      "equivalence": "verified"
     },
     {
       "reference": "markdownlint",
@@ -1268,7 +1268,7 @@
       "rules": [
         "gmsetzer.lint.first-line-heading"
       ],
-      "equivalence": "unverified"
+      "equivalence": "verified"
     },
     {
       "reference": "markdownlint",

@@ -146,6 +146,18 @@ final class RecommendedFacts {
         let value = LintHTMLFacts.elements(self); htmlStorage = value; return value
     }
 
+    /// Whether a selected front-matter block has a line matching the `front_matter_title`
+    /// Swift regex, ignoring case. An empty or invalid pattern disables the inference.
+    func frontMatterHasTitle(_ pattern: String) -> Bool {
+        guard !nodes(NodeKind("frontmatter.block")).isEmpty, !pattern.isEmpty,
+              let regex = try? Regex<AnyRegexOutput>(pattern).ignoresCase() else { return false }
+        return nodes(NodeKind("frontmatter.block")).contains { node in
+            let text = String(decoding: LintProjection(document, node: node).bytes, as: UTF8.self)
+            return text.split(whereSeparator: { $0 == "\n" || $0 == "\r" || $0 == "\r\n" })
+                .contains { $0.firstMatch(of: regex) != nil }
+        }
+    }
+
     func text(_ index: Int) -> String { document.plainText(of: index) }
     func sourceText(_ range: SourceRange) -> String {
         String(decoding: document.source[range.lowerBound..<range.upperBound], as: UTF8.self)

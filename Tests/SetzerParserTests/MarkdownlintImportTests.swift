@@ -75,7 +75,7 @@ struct MarkdownlintImportTests {
                 #expect(same, "\(name): native \(native), reference \(expected)")
             }
         }
-        #expect(divergences == 3)
+        #expect(divergences == 4)
     }
 
     @Test func markdownlintTableMatchesTheRecordedSchema() throws {

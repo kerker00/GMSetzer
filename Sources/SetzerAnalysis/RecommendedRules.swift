@@ -104,8 +104,13 @@ struct RecommendedRule: LintRule {
                                     explanation: message("option." + $0.0, $0.3))
             }, requiredExtensions: Set(extensions), fixes: fixes,
             references: foreign.map { [LintForeignRuleReference(catalogue: "markdownlint", identifier: $0.0,
-                names: [$0.1], revision: "92992da11c2da77f8c4261378563098f3dc77f80",
+                names: Self.markdownlintNames($0.0, $0.1), revision: "92992da11c2da77f8c4261378563098f3dc77f80",
                 equivalence: Self.markdownlintEquivalence(identifier: $0.0, hasOptions: !options.isEmpty))] } ?? [])
+    }
+
+    /// Every published name, so that `single-h1` selects MD025 like `single-title`.
+    static func markdownlintNames(_ identifier: String, _ name: String) -> [String] {
+        MarkdownlintNames.rules.first { $0.identifier == identifier }?.names ?? [name]
     }
 
     /// Parity with the pinned markdownlint release, established by the alias
@@ -121,7 +126,8 @@ struct RecommendedRule: LintRule {
         // MD052 is accepted with one documented deviation (owner decision,
         // 4 December 2026): labels match by Unicode case folding as CommonMark
         // requires, so `[x][STRASSE]` finds `[Straße]`; the reference lowercases only.
-        case "MD001", "MD009", "MD010", "MD012", "MD019", "MD021", "MD022", "MD023", "MD024", "MD042", "MD045", "MD047", "MD051", "MD052", "MD053", "MD056", "MD059":
+        case "MD001", "MD003", "MD009", "MD010", "MD012", "MD019", "MD021", "MD022", "MD023", "MD024", "MD025", "MD026", "MD036",
+             "MD041", "MD042", "MD045", "MD047", "MD051", "MD052", "MD053", "MD056", "MD059":
             return LintEquivalence(optionParity: options, findingParity: .verified, fixParity: .unverified)
         default:
             return .unverified
@@ -176,6 +182,7 @@ struct RecommendedRule: LintRule {
             try hygiene(facts, setting, &sink)
             try length(facts, setting, &sink)
             try headingSpacing(facts, setting, &sink)
+            try headingStructure(facts, setting, &sink)
         }
     }
 }

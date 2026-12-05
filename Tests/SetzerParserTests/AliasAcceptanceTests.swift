@@ -13,6 +13,7 @@ private struct ReferenceRecord: Decodable {
         let minimum: Int?
         let maximum: Int?
         let items: String?
+        let `enum`: [String]?
 
         var typeName: String {
             if case .string(let name) = type.value { return name }
@@ -102,12 +103,12 @@ struct ReferenceLines {
 }
 
 struct AliasAcceptanceTests {
-    static let mapped = ["MD001", "MD009", "MD010", "MD012", "MD019", "MD021", "MD022", "MD023", "MD024", "MD042", "MD045", "MD047",
-                         "MD051", "MD052", "MD053", "MD056", "MD059"]
+    static let mapped = ["MD001", "MD003", "MD009", "MD010", "MD012", "MD019", "MD021", "MD022", "MD023", "MD024", "MD025",
+                         "MD026", "MD036", "MD041", "MD042", "MD045", "MD047", "MD051", "MD052", "MD053", "MD056", "MD059"]
 
     private static func fixtures() throws -> [String: [String: RecommendedFixture]] {
         var result: [String: [String: RecommendedFixture]] = [:]
-        for file in ["recommended-cases", "whitespace-cases", "alias-cases", "length-cases", "heading-spacing-cases"] {
+        for file in ["recommended-cases", "whitespace-cases", "alias-cases", "length-cases", "heading-spacing-cases", "heading-style-cases"] {
             let values = try JSONDecoder().decode([RecommendedFixture].self, from: resource(file))
             result[file] = Dictionary(values.map { ($0.name, $0) }, uniquingKeysWith: { first, _ in first })
         }
@@ -192,6 +193,8 @@ struct AliasAcceptanceTests {
                 #expect(option.defaultValue == profile.default.value, "\(identifier).\(option.name) default")
                 switch (option.kind.shape, profile.typeName) {
                 case (.boolean, "boolean"), (.string, "string"), (.regularExpression, "string"): break
+                case (.choice(let values), "string"):
+                    #expect(values == profile.enum, "\(identifier).\(option.name) choices")
                 case (.stringList, "array"): #expect(profile.items == "string", "\(identifier).\(option.name) items")
                 case (.integer(let range), "integer"):
                     #expect(range.lowerBound == (profile.minimum ?? Int.min) && range.upperBound == (profile.maximum ?? Int.max),
