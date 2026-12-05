@@ -119,6 +119,12 @@ struct RecommendedRule: LintRule {
     static func markdownlintEquivalence(identifier: String, hasOptions: Bool) -> LintEquivalence {
         let options: LintParity = hasOptions ? .verified : .notApplicable
         switch identifier {
+        case "MD005":
+            return LintEquivalence(optionParity: .notApplicable, findingParity: .differs, fixParity: .unverified)
+        case "MD007", "MD030":
+            // Native list geometry uses four-column tab stops, while the
+            // reference counts each tab as one character.
+            return LintEquivalence(optionParity: options, findingParity: .differs, fixParity: .unverified)
         case "MD018", "MD020":
             // The native checks protect multiline code spans; MD020 also
             // respects even escape runs and complete Unicode scalar ranges.
@@ -126,7 +132,7 @@ struct RecommendedRule: LintRule {
         // MD052 is accepted with one documented deviation (owner decision,
         // 4 December 2026): labels match by Unicode case folding as CommonMark
         // requires, so `[x][STRASSE]` finds `[Straße]`; the reference lowercases only.
-        case "MD001", "MD003", "MD009", "MD010", "MD012", "MD019", "MD021", "MD022", "MD023", "MD024", "MD025", "MD026", "MD036",
+        case "MD001", "MD003", "MD004", "MD009", "MD010", "MD012", "MD019", "MD021", "MD022", "MD023", "MD024", "MD025", "MD026", "MD029", "MD032", "MD036",
              "MD041", "MD042", "MD045", "MD047", "MD051", "MD052", "MD053", "MD056", "MD059":
             return LintEquivalence(optionParity: options, findingParity: .verified, fixParity: .unverified)
         default:
@@ -183,6 +189,7 @@ struct RecommendedRule: LintRule {
             try length(facts, setting, &sink)
             try headingSpacing(facts, setting, &sink)
             try headingStructure(facts, setting, &sink)
+            try lists(facts, setting, &sink)
         }
     }
 }
