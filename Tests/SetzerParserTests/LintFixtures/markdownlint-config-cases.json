@@ -142,7 +142,7 @@
   {
     "name": "comments: an enable affects its own line",
     "config": "{\"default\": false, \"MD009\": true, \"MD010\": true, \"MD012\": true, \"MD053\": true}",
-    "source": "<!-- markdownlint-disable -->\nx <!-- markdownlint-enable --> \nx \n"
+    "source": "# Title\n\n<!-- markdownlint-disable -->\nx <!-- markdownlint-enable --> \nx \n"
   },
   {
     "name": "comments: enable and disable on one line",
@@ -202,17 +202,17 @@
   {
     "name": "comments: enable after disable-file",
     "config": "{\"default\": false, \"MD009\": true, \"MD010\": true, \"MD012\": true, \"MD053\": true}",
-    "source": "<!-- markdownlint-disable-file -->\n<!-- markdownlint-enable -->\nx \n"
+    "source": "# Title\n\n<!-- markdownlint-disable-file -->\n<!-- markdownlint-enable -->\nx \n"
   },
   {
     "name": "comments: enable-file wins when later",
     "config": "{\"default\": false, \"MD009\": true, \"MD010\": true, \"MD012\": true, \"MD053\": true}",
-    "source": "<!-- markdownlint-disable-file -->\nx \n<!-- markdownlint-enable-file -->\nx \n"
+    "source": "# Title\n\n<!-- markdownlint-disable-file -->\nx \n<!-- markdownlint-enable-file -->\nx \n"
   },
   {
     "name": "comments: file commands written late",
     "config": "{\"default\": false, \"MD009\": true, \"MD010\": true, \"MD012\": true, \"MD053\": true}",
-    "source": "x \nx \n<!-- markdownlint-enable-file -->\n<!-- markdownlint-disable-file MD009 -->\nx \n"
+    "source": "# Title\n\nx \nx \n<!-- markdownlint-enable-file -->\n<!-- markdownlint-disable-file MD009 -->\nx \n"
   },
   {
     "name": "comments: file and region commands",
@@ -222,7 +222,7 @@
   {
     "name": "comments: capture and restore",
     "config": "{\"default\": false, \"MD009\": true, \"MD010\": true, \"MD012\": true, \"MD053\": true}",
-    "source": "<!-- markdownlint-disable MD009 -->\n<!-- markdownlint-capture -->\n<!-- markdownlint-enable -->\nx \n<!-- markdownlint-restore -->\nx \n"
+    "source": "# Title\n\n<!-- markdownlint-disable MD009 -->\n<!-- markdownlint-capture -->\n<!-- markdownlint-enable -->\nx \n<!-- markdownlint-restore -->\nx \n"
   },
   {
     "name": "comments: restore without capture",
@@ -269,6 +269,12 @@
     "config": "{\"default\": false, \"MD009\": true, \"MD010\": true, \"MD012\": true, \"MD053\": true}",
     "source": "```\n<!-- markdownlint-disable -->\n```\nx \n",
     "divergence": "markdownlint also reads comment text inside code; GMSetzer applies only comments the parser recognises"
+  },
+  {
+    "name": "comments: enable-file without names starts disabled rules",
+    "config": "{\"default\": false, \"MD009\": true}",
+    "source": "x\n\n<!-- markdownlint-enable-file -->\n",
+    "divergence": "markdownlint's enable-file without names also starts rules the configuration leaves disabled (here MD041); GMSetzer comments only lift suppressions and never start a disabled rule"
   },
   {
     "name": "extends: nearer file adds a rule",

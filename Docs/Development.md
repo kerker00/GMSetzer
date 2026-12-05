@@ -41,6 +41,7 @@ Since 4 December 2026 CI runs only for release tags and on manual dispatch
 | WP09b host settings support | #48 / `8c6b59c` | Public option shapes (`LintOptionKind.control` with open `LintOptionControl`, range/choice/element/field accessors, `accepts(_:)`); `LintRuleCatalog.availability(of:in:)` with the analyzer's skip reason; fix offer `LintFixOffer` (`all`, `safe`, `none`) as layer key `fixes`, part of `identity`; `LintConfiguration.differences(from:for:)`; `LintConfigurationLayer.resetting(_:to:catalog:)` with `LintResetTarget` (`inherited`, `ruleDefaults`), exact for every document key including path overrides; `LintConfigurationWriter` for canonical native `.gmsetzerlint.json`; configuration issues carry `selector`, `rule` and `option` | macOS arm64 / Swift 6.4.2: `swift test` and `swift test -c release` pass 368 tests each (355 in 40 suites plus 13 corpus tests); reset test checks every rule, every tag and all rules for both targets, three layer variants and four document keys, and fails under deliberate mutations of splitting and folding; Python 77 with `-I` and `-O -I`; ledger; six DocC archives; API 1030 declarations, additive; markdownlint reference `--check` current. Linux x86_64 / Swift 6.4.3 (PowerG5, clean `git archive` of `cf5ab84`): Debug and Release 368 tests, Python 77. Not run: minimum Swift 6.2, Apple cross-builds, benchmarks |
 | WP12 length rules | #49 / `ba9bc44` | `line-length` (MD013 option names; heading and code limits follow `line_length` by default; strict/stern; reference definitions, front matter and link-only lines exempt) and `heading-length` (`maximum: 60`); lengths count visible characters, extended grapheme clusters (owner decision, 4 December 2026; a column mode for wide CJK characters is deferred). MD013 is compared but not accepted: markdownlint counts UTF-16 code units | 70 own cases; 63 MD013 cases against markdownlint 0.42.2 (`compare_markdownlint_aliases.mjs`): 58 match, five documented divergences (three counting cases, emphasis around a link followed by text, footnote definitions). macOS arm64 / Swift 6.4.2: `swift test` and `swift test -c release` pass 374 tests each (361 in 41 suites plus 13 corpus tests); Python 77 with `-I` and `-O -I`; ledger; six DocC archives; API 1032 declarations, additive. Linux x86_64 / Swift 6.4.3 (PowerG5, clean `git archive` of `37772b0`): Debug and Release 374 tests, Python 77. Not run: minimum Swift 6.2, Apple cross-builds, benchmarks |
 | WP13a heading spacing | #50 / `f235c20` | Six rules for ATX separators, blank lines and heading indentation; MD019/MD021/MD022/MD023 accepted, MD018/MD020 blocked with documented differences; MD022 supports per-level counts via additive `LintOptionKind.oneOf(_:)`. Legacy rules unchanged | 102 own cases against markdownlint 0.42.2: 98 match, four documented divergences; the full reference corpus has 334 cases and 63 configurations. macOS arm64 / Swift 6.4.2: `swift test` and `swift test -c release` pass 381 tests each (368 in 42 suites plus 13 corpus tests); all 652 CommonMark and 672 GFM protected IDs pass. Python 77 with `-I` and `-O -I`; ledger; six DocC archives; API 1041 declarations, additive; reference `--check` current. Linux source transfer authorised by the owner; not run because PowerG5 was unreachable (two SSH connection timeouts on 4 December 2026; no source transferred). Also not run: minimum Swift 6.2, Apple cross-builds, benchmarks |
+| WP13b heading style and structure | Local branch, not merged | Five rules: `heading-style` (MD003, joins `.consistent`), `single-top-level-heading` (MD025), `heading-trailing-punctuation` (MD026, review-required removal), `emphasis-as-heading` (MD036), `first-line-heading` (MD041); all five accepted. Front-matter title inference shared with `heading-increment`; foreign references carry every published name (`single-h1`, `first-line-h1`). Five comment configurations now start with a heading, and one new configuration retains the divergence that markdownlint's `enable-file` starts disabled rules. Legacy rules unchanged | 114 own cases against markdownlint 0.42.2: all match; the reference corpus has 448 cases (438 compared natively) and 64 configurations (four documented divergences). macOS arm64 / Swift 6.4.2: `swift test` and `swift test -c release` pass 388 tests each (375 in 43 suites plus 13 corpus tests); Python 77 with `-I` and `-O -I`; ledger; six DocC archives; API 1046 declarations, additive; reference `--check` current. Linux x86_64 / Swift 6.4.3 (PowerG5, clean `git archive` of `628f223`): Debug and Release 388 tests, Python 77. Not run: minimum Swift 6.2, Apple cross-builds, benchmarks |
 
 WP07 notes. Layers apply from outermost to nearest; a preset first disables every
 rule and enables its members with default severity and options; assignments
@@ -51,8 +52,9 @@ Invalid parts are dropped and reported, the rest still applies, so the result
 is always usable. Preset members that need a parser extension apply only when
 the context lists it and are otherwise left out silently; enabled explicitly
 they are reported as skipped. Preset members whose rule does not exist yet are
-ignored; WP10 now supplies the twelve `.recommended` members, while the
-additional `.consistent` style members are still pending. The reader parses JSON and JSONC itself (BOM, comments,
+ignored; WP10 now supplies the twelve `.recommended` members; of the
+additional `.consistent` style members, `final-newline` (WP11a) and
+`heading-style` (WP13b) exist, the others are still pending. The reader parses JSON and JSONC itself (BOM, comments,
 trailing commas, byte ranges, depth and byte limits, duplicate keys, finite
 numbers) and maps `$schema`, `extends`, `preset`, `directives`, `rules` and
 `overrides`; a rule value is `true`, `false`, `"off"`, a severity or an object
@@ -117,8 +119,8 @@ module, with provenance preserved. Unknown custom subtrees remain opaque;
 footnote definitions are traversed because their contents are Markdown.
 Unsupported metadata syntax is an explicit skipped rule with
 `incomplete-context`, never a clean pass. Native regex options use Swift regex
-syntax. `.markdownlint` includes only verified executable mappings (seventeen since
-WP13a); selecting an unverified foreign alias is a configuration issue.
+syntax. `.markdownlint` includes only verified executable mappings (twenty-two since
+WP13b); selecting an unverified foreign alias is a configuration issue.
 
 The independently authored JSON corpus contains 76 cases. The retained
 [reference-line comparison](Validation/L11/recommended-reference.json) executes
@@ -1430,7 +1432,7 @@ Quarto, Slidev, Dataview fields, Obsidian inline tags), 2 `host-product`
 (mdsmith git hooks and build-recipe safety) and 1 `excluded` (the obsidian-linter
 paste page's "Limitations" section, which is not a rule). No entry is `alias`
 yet: an alias is assigned only after its mapping is validated. Every mapped
-entry starts as `unverified`; since WP13a, seventeen markdownlint entries
+entry starts as `unverified`; since WP13b, twenty-two markdownlint entries
 are `verified` (MD052 with a note on its documented deviation). MD018 and
 MD020 are `differs` and remain blocked as aliases; MD013 is also blocked.
 

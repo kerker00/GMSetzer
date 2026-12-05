@@ -206,7 +206,7 @@ extension RecommendedRule {
 }
 
 /// Source spelling of one ATX-like line, independently of parser recognition.
-private struct HeadingATX {
+struct HeadingATX {
     let openEnd: Int
     let end: Int
     let endsInHash: Bool
