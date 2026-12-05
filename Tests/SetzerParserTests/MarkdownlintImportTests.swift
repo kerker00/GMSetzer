@@ -98,7 +98,7 @@ struct MarkdownlintImportTests {
             == LintSelectorResolution(selector: "line-length", rules: [.lineLength], status: .unvalidatedAlias))
         // markdownlint's `whitespace` tag, not the native one with six more rules.
         #expect(catalog.resolve("whitespace", profile: .markdownlint).rules == [.trailingSpaces, .hardTabs, .multipleBlankLines].sorted())
-        #expect(catalog.resolve("hr", profile: .markdownlint) == LintSelectorResolution(selector: "hr", rules: [], status: .tag))
+        #expect(catalog.resolve("hr", profile: .markdownlint) == LintSelectorResolution(selector: "hr", rules: [.thematicBreakStyle], status: .tag))
         #expect(catalog.resolve("DEFAULT", profile: .markdownlint).rules.count == AliasAcceptanceTests.mapped.count)
         #expect(catalog.resolve("custom-rule", profile: .markdownlint).status == .unknown)
         #expect(catalog.resolve("gmsetzer.lint.mojibake", profile: .markdownlint).status == .canonical)

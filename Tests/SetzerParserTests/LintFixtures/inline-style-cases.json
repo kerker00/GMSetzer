@@ -1,0 +1,1482 @@
+[
+  {
+    "name": "blockquote-indentation: single quote separator passes",
+    "rule": "blockquote-indentation",
+    "source": "> Harbor\n> Sound\n",
+    "lines": [],
+    "reference": "MD027"
+  },
+  {
+    "name": "blockquote-indentation: multiple quote separator columns",
+    "rule": "blockquote-indentation",
+    "source": ">  Harbor\n>   Sound\n",
+    "lines": [
+      1,
+      2
+    ],
+    "reference": "MD027"
+  },
+  {
+    "name": "blockquote-indentation: nested quote separator",
+    "rule": "blockquote-indentation",
+    "source": ">  > Harbor\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD027"
+  },
+  {
+    "name": "blockquote-indentation: quote in list retains original coordinates",
+    "rule": "blockquote-indentation",
+    "source": "- >  Harbor\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD027"
+  },
+  {
+    "name": "blockquote-indentation: quote before first list marker",
+    "rule": "blockquote-indentation",
+    "source": ">  - Harbor\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD027"
+  },
+  {
+    "name": "blockquote-indentation: list items option excludes opening",
+    "rule": "blockquote-indentation",
+    "source": ">  - Harbor\n",
+    "lines": [],
+    "reference": "MD027",
+    "options": {
+      "list_items": false
+    }
+  },
+  {
+    "name": "blockquote-indentation: list items option includes opening",
+    "rule": "blockquote-indentation",
+    "source": ">  - Harbor\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD027",
+    "options": {
+      "list_items": true
+    }
+  },
+  {
+    "name": "blockquote-indentation: required nested list indentation exempt",
+    "rule": "blockquote-indentation",
+    "source": "> - Harbor\n>   - Sound\n",
+    "lines": [],
+    "reference": "MD027"
+  },
+  {
+    "name": "blockquote-indentation: list continuation is not quote padding",
+    "rule": "blockquote-indentation",
+    "source": "> - Harbor\n>    Sound\n",
+    "lines": [],
+    "reference": "MD027"
+  },
+  {
+    "name": "blockquote-indentation: indented quoted code exempt",
+    "rule": "blockquote-indentation",
+    "source": ">     Harbor\n",
+    "lines": [],
+    "reference": "MD027"
+  },
+  {
+    "name": "blockquote-indentation: fenced quoted code protects literal quotes",
+    "rule": "blockquote-indentation",
+    "source": "> ```\n> >  Harbor\n> ```\n",
+    "lines": [],
+    "reference": "MD027"
+  },
+  {
+    "name": "blockquote-indentation: blank quote lines are exempt",
+    "rule": "blockquote-indentation",
+    "source": ">   \n",
+    "lines": [],
+    "reference": "MD027",
+    "divergence": "Native checks only nonempty quote content; markdownlint also flags trailing padding on empty quote lines."
+  },
+  {
+    "name": "blockquote-indentation: BOM unicode carriage return quote",
+    "rule": "blockquote-indentation",
+    "source": "﻿>  Ä😀\r>  中文\r",
+    "lines": [
+      1,
+      2
+    ],
+    "reference": "MD027"
+  },
+  {
+    "name": "blockquote-indentation: html block inside quote exempt",
+    "rule": "blockquote-indentation",
+    "source": "> <div>\n>   Harbor\n> </div>\n",
+    "lines": [],
+    "reference": "MD027"
+  },
+  {
+    "name": "blockquote-indentation: quote tab preserves physical columns",
+    "rule": "blockquote-indentation",
+    "source": ">\tHarbor\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "blockquote-indentation: footnote quote columns unavailable",
+    "rule": "blockquote-indentation",
+    "source": "[^a]: >  Harbor\n",
+    "lines": [],
+    "extensions": [
+      "footnotes"
+    ],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "blank-line-in-blockquote: single unmarked line between quotes",
+    "rule": "blank-line-in-blockquote",
+    "source": "> Harbor\n\n> Sound\n",
+    "lines": [
+      2
+    ],
+    "reference": "MD028"
+  },
+  {
+    "name": "blank-line-in-blockquote: several unmarked lines between quotes",
+    "rule": "blank-line-in-blockquote",
+    "source": "> Harbor\n\n\n> Sound\n",
+    "lines": [
+      2,
+      3
+    ],
+    "reference": "MD028"
+  },
+  {
+    "name": "blank-line-in-blockquote: marked blank line connects quote",
+    "rule": "blank-line-in-blockquote",
+    "source": "> Harbor\n>\n> Sound\n",
+    "lines": [],
+    "reference": "MD028"
+  },
+  {
+    "name": "blank-line-in-blockquote: text separates quotes",
+    "rule": "blank-line-in-blockquote",
+    "source": "> Harbor\n\nText\n\n> Sound\n",
+    "lines": [],
+    "reference": "MD028"
+  },
+  {
+    "name": "blank-line-in-blockquote: comment separates quotes",
+    "rule": "blank-line-in-blockquote",
+    "source": "> Harbor\n\n<!-- separator -->\n\n> Sound\n",
+    "lines": [],
+    "reference": "MD028"
+  },
+  {
+    "name": "blank-line-in-blockquote: whitespace line between quotes",
+    "rule": "blank-line-in-blockquote",
+    "source": "> Harbor\n \t\n> Sound\n",
+    "lines": [
+      2
+    ],
+    "reference": "MD028"
+  },
+  {
+    "name": "blank-line-in-blockquote: nested quote separator",
+    "rule": "blank-line-in-blockquote",
+    "source": "> > Harbor\n>\n> > Sound\n",
+    "lines": [
+      2
+    ],
+    "reference": "MD028",
+    "divergence": "Native checks adjacent sibling quotes at every nesting depth; markdownlint omits this nested separator."
+  },
+  {
+    "name": "blank-line-in-blockquote: quote separator in list",
+    "rule": "blank-line-in-blockquote",
+    "source": "- > Harbor\n\n  > Sound\n",
+    "lines": [
+      2
+    ],
+    "reference": "MD028"
+  },
+  {
+    "name": "blank-line-in-blockquote: unicode CRLF separator",
+    "rule": "blank-line-in-blockquote",
+    "source": "﻿> Ä😀\r\n\r\n> 中文\r\n",
+    "lines": [
+      2
+    ],
+    "reference": "MD028"
+  },
+  {
+    "name": "blank-line-in-blockquote: one quote alone passes",
+    "rule": "blank-line-in-blockquote",
+    "source": "> Harbor\n",
+    "lines": [],
+    "reference": "MD028"
+  },
+  {
+    "name": "thematic-break-style: consistent thematic spelling",
+    "rule": "thematic-break-style",
+    "source": "---\n\n---\n",
+    "lines": [],
+    "reference": "MD035"
+  },
+  {
+    "name": "thematic-break-style: different thematic marker",
+    "rule": "thematic-break-style",
+    "source": "---\n\n***\n",
+    "lines": [
+      3
+    ],
+    "reference": "MD035"
+  },
+  {
+    "name": "thematic-break-style: different thematic spacing",
+    "rule": "thematic-break-style",
+    "source": "- - -\n\n---\n",
+    "lines": [
+      3
+    ],
+    "reference": "MD035"
+  },
+  {
+    "name": "thematic-break-style: different thematic width",
+    "rule": "thematic-break-style",
+    "source": "***\n\n****\n",
+    "lines": [
+      3
+    ],
+    "reference": "MD035"
+  },
+  {
+    "name": "thematic-break-style: explicit thematic style",
+    "rule": "thematic-break-style",
+    "source": "---\n\n***\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD035",
+    "options": {
+      "style": "***"
+    }
+  },
+  {
+    "name": "thematic-break-style: explicit spaced thematic style",
+    "rule": "thematic-break-style",
+    "source": "***\n\n* * *\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD035",
+    "options": {
+      "style": "* * *"
+    }
+  },
+  {
+    "name": "thematic-break-style: thematic trailing whitespace counts",
+    "rule": "thematic-break-style",
+    "source": "***  \n\n***\n",
+    "lines": [
+      3
+    ],
+    "reference": "MD035"
+  },
+  {
+    "name": "thematic-break-style: thematic leading indentation ignored",
+    "rule": "thematic-break-style",
+    "source": "  ***\n\n***\n",
+    "lines": [],
+    "reference": "MD035"
+  },
+  {
+    "name": "thematic-break-style: nested thematic styles share first occurrence",
+    "rule": "thematic-break-style",
+    "source": "> ---\n\n***\n",
+    "lines": [
+      3
+    ],
+    "reference": "MD035"
+  },
+  {
+    "name": "thematic-break-style: setext underlines do not count",
+    "rule": "thematic-break-style",
+    "source": "Harbor\n---\n\n***\n",
+    "lines": [],
+    "reference": "MD035"
+  },
+  {
+    "name": "thematic-break-style: invalid target style has no rewrite",
+    "rule": "thematic-break-style",
+    "source": "---\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD035",
+    "options": {
+      "style": "not a break"
+    }
+  },
+  {
+    "name": "thematic-break-style: empty target style infers first spelling",
+    "rule": "thematic-break-style",
+    "source": "---\n",
+    "lines": [],
+    "reference": "MD035",
+    "options": {
+      "style": ""
+    }
+  },
+  {
+    "name": "thematic-break-style: BOM CR thematic spelling",
+    "rule": "thematic-break-style",
+    "source": "﻿---\r\r***\r",
+    "lines": [
+      3
+    ],
+    "reference": "MD035"
+  },
+  {
+    "name": "emphasis-marker: consistent emphasis style",
+    "rule": "emphasis-marker",
+    "source": "*Harbor* and _Sound_\n",
+    "lines": [
+      1,
+      1
+    ],
+    "reference": "MD049",
+    "options": {
+      "style": "consistent"
+    }
+  },
+  {
+    "name": "emphasis-marker: asterisk emphasis style",
+    "rule": "emphasis-marker",
+    "source": "_Harbor_\n",
+    "lines": [
+      1,
+      1
+    ],
+    "reference": "MD049",
+    "options": {
+      "style": "asterisk"
+    }
+  },
+  {
+    "name": "emphasis-marker: underscore emphasis style",
+    "rule": "emphasis-marker",
+    "source": "*Harbor*\n",
+    "lines": [
+      1,
+      1
+    ],
+    "reference": "MD049",
+    "options": {
+      "style": "underscore"
+    }
+  },
+  {
+    "name": "emphasis-marker: underscore establishes style",
+    "rule": "emphasis-marker",
+    "source": "_Harbor_ then *Sound*\n",
+    "lines": [
+      1,
+      1
+    ],
+    "reference": "MD049"
+  },
+  {
+    "name": "emphasis-marker: intraword emphasis keeps asterisk",
+    "rule": "emphasis-marker",
+    "source": "a*Harbor*b\n",
+    "lines": [],
+    "reference": "MD049",
+    "options": {
+      "style": "underscore"
+    }
+  },
+  {
+    "name": "emphasis-marker: intraword one sided left",
+    "rule": "emphasis-marker",
+    "source": "a*Harbor*\n",
+    "lines": [],
+    "reference": "MD049",
+    "options": {
+      "style": "underscore"
+    }
+  },
+  {
+    "name": "emphasis-marker: intraword one sided right",
+    "rule": "emphasis-marker",
+    "source": "*Harbor*a\n",
+    "lines": [],
+    "reference": "MD049",
+    "options": {
+      "style": "underscore"
+    }
+  },
+  {
+    "name": "emphasis-marker: Unicode intraword emphasis",
+    "rule": "emphasis-marker",
+    "source": "Ä*Harbor*界\n",
+    "lines": [],
+    "reference": "MD049",
+    "options": {
+      "style": "underscore"
+    },
+    "divergence": "Native word boundaries use Unicode letters/numbers and retain valid intraword asterisks; markdownlint uses ASCII word boundaries here."
+  },
+  {
+    "name": "emphasis-marker: strong does not establish emphasis style",
+    "rule": "emphasis-marker",
+    "source": "**Harbor** and _Sound_\n",
+    "lines": [],
+    "reference": "MD049"
+  },
+  {
+    "name": "emphasis-marker: nested triple emphasis markers",
+    "rule": "emphasis-marker",
+    "source": "***Harbor***\n",
+    "lines": [
+      1,
+      1
+    ],
+    "reference": "MD049",
+    "options": {
+      "style": "underscore"
+    }
+  },
+  {
+    "name": "emphasis-marker: multiline projected emphasis",
+    "rule": "emphasis-marker",
+    "source": "> *Harbor\n> Sound*\n",
+    "lines": [
+      1,
+      2
+    ],
+    "reference": "MD049",
+    "options": {
+      "style": "underscore"
+    }
+  },
+  {
+    "name": "emphasis-marker: escaped emphasis excluded",
+    "rule": "emphasis-marker",
+    "source": "\\*Harbor\\* and _Sound_\n",
+    "lines": [],
+    "reference": "MD049"
+  },
+  {
+    "name": "emphasis-marker: quoted unicode positions",
+    "rule": "emphasis-marker",
+    "source": "﻿> *Ä😀*\r\n> _中文_\r\n",
+    "lines": [
+      2,
+      2
+    ],
+    "reference": "MD049"
+  },
+  {
+    "name": "strong-marker: consistent strong style",
+    "rule": "strong-marker",
+    "source": "**Harbor** and __Sound__\n",
+    "lines": [
+      1,
+      1
+    ],
+    "reference": "MD050",
+    "options": {
+      "style": "consistent"
+    }
+  },
+  {
+    "name": "strong-marker: asterisk strong style",
+    "rule": "strong-marker",
+    "source": "__Harbor__\n",
+    "lines": [
+      1,
+      1
+    ],
+    "reference": "MD050",
+    "options": {
+      "style": "asterisk"
+    }
+  },
+  {
+    "name": "strong-marker: underscore strong style",
+    "rule": "strong-marker",
+    "source": "**Harbor**\n",
+    "lines": [
+      1,
+      1
+    ],
+    "reference": "MD050",
+    "options": {
+      "style": "underscore"
+    }
+  },
+  {
+    "name": "strong-marker: underscore establishes strong style",
+    "rule": "strong-marker",
+    "source": "__Harbor__ then **Sound**\n",
+    "lines": [
+      1,
+      1
+    ],
+    "reference": "MD050"
+  },
+  {
+    "name": "strong-marker: intraword strong keeps asterisk",
+    "rule": "strong-marker",
+    "source": "a**Harbor**b\n",
+    "lines": [],
+    "reference": "MD050",
+    "options": {
+      "style": "underscore"
+    }
+  },
+  {
+    "name": "strong-marker: Unicode intraword strong",
+    "rule": "strong-marker",
+    "source": "Ä**Harbor**界\n",
+    "lines": [],
+    "reference": "MD050",
+    "options": {
+      "style": "underscore"
+    },
+    "divergence": "Native word boundaries use Unicode letters/numbers and retain valid intraword asterisks; markdownlint uses ASCII word boundaries here."
+  },
+  {
+    "name": "strong-marker: emphasis does not establish strong style",
+    "rule": "strong-marker",
+    "source": "*Harbor* and __Sound__\n",
+    "lines": [],
+    "reference": "MD050"
+  },
+  {
+    "name": "strong-marker: nested triple strong markers",
+    "rule": "strong-marker",
+    "source": "***Harbor***\n",
+    "lines": [
+      1,
+      1
+    ],
+    "reference": "MD050",
+    "options": {
+      "style": "underscore"
+    }
+  },
+  {
+    "name": "strong-marker: multiline projected strong",
+    "rule": "strong-marker",
+    "source": "> **Harbor\n> Sound**\n",
+    "lines": [
+      1,
+      2
+    ],
+    "reference": "MD050",
+    "options": {
+      "style": "underscore"
+    }
+  },
+  {
+    "name": "strong-marker: escaped strong excluded",
+    "rule": "strong-marker",
+    "source": "\\*\\*Harbor\\*\\* and __Sound__\n",
+    "lines": [],
+    "reference": "MD050"
+  },
+  {
+    "name": "space-in-emphasis: both inner strong gaps",
+    "rule": "space-in-emphasis",
+    "source": "Here ** Harbor ** ends\n",
+    "lines": [
+      1,
+      1
+    ],
+    "reference": "MD037"
+  },
+  {
+    "name": "space-in-emphasis: left inner emphasis gap",
+    "rule": "space-in-emphasis",
+    "source": "Here * Harbor* ends\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD037"
+  },
+  {
+    "name": "space-in-emphasis: right inner emphasis gap",
+    "rule": "space-in-emphasis",
+    "source": "Here *Harbor * ends\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD037"
+  },
+  {
+    "name": "space-in-emphasis: underscore strong gaps",
+    "rule": "space-in-emphasis",
+    "source": "Here __ Harbor __ ends\n",
+    "lines": [
+      1,
+      1
+    ],
+    "reference": "MD037"
+  },
+  {
+    "name": "space-in-emphasis: underscore single gaps",
+    "rule": "space-in-emphasis",
+    "source": "Here _ Harbor _ ends\n",
+    "lines": [
+      1,
+      1
+    ],
+    "reference": "MD037"
+  },
+  {
+    "name": "space-in-emphasis: valid parsed emphasis passes",
+    "rule": "space-in-emphasis",
+    "source": "Here *Harbor* and **Sound** end\n",
+    "lines": [],
+    "reference": "MD037"
+  },
+  {
+    "name": "space-in-emphasis: list marker is not an emphasis opener",
+    "rule": "space-in-emphasis",
+    "source": "* Harbor *\n",
+    "lines": [],
+    "reference": "MD037"
+  },
+  {
+    "name": "space-in-emphasis: unmatched marker passes",
+    "rule": "space-in-emphasis",
+    "source": "Here * Harbor\n",
+    "lines": [],
+    "reference": "MD037"
+  },
+  {
+    "name": "space-in-emphasis: whitespace only between markers passes",
+    "rule": "space-in-emphasis",
+    "source": "Here ** ** ends\n",
+    "lines": [],
+    "reference": "MD037",
+    "divergence": "Native detection needs nonblank literal content and does not infer emphasis from whitespace alone."
+  },
+  {
+    "name": "space-in-emphasis: escaped suspected emphasis passes",
+    "rule": "space-in-emphasis",
+    "source": "Here \\* Harbor\\* ends\n",
+    "lines": [],
+    "reference": "MD037"
+  },
+  {
+    "name": "space-in-emphasis: line boundaries do not pair",
+    "rule": "space-in-emphasis",
+    "source": "Here ** Harbor\nSound ** end\n",
+    "lines": [],
+    "reference": "MD037",
+    "divergence": "Native suspected emphasis pairs are confined to one physical line."
+  },
+  {
+    "name": "space-in-emphasis: inline code breaks suspected pair",
+    "rule": "space-in-emphasis",
+    "source": "Here ** `Harbor` ** ends\n",
+    "lines": [],
+    "reference": "MD037",
+    "divergence": "Native suspected emphasis pairs cannot cross protected inline code."
+  },
+  {
+    "name": "space-in-emphasis: Unicode suspected emphasis coordinates",
+    "rule": "space-in-emphasis",
+    "source": "﻿> Here ** Ä😀 ** ends\r\n",
+    "lines": [
+      1,
+      1
+    ],
+    "reference": "MD037"
+  },
+  {
+    "name": "strikethrough-marker: consistent tilde width follows first",
+    "rule": "strikethrough-marker",
+    "source": "~Harbor~ and ~~Sound~~\n",
+    "lines": [
+      1,
+      1
+    ]
+  },
+  {
+    "name": "strikethrough-marker: double tilde option",
+    "rule": "strikethrough-marker",
+    "source": "~Harbor~\n",
+    "lines": [
+      1,
+      1
+    ],
+    "options": {
+      "style": "double"
+    }
+  },
+  {
+    "name": "strikethrough-marker: single tilde option",
+    "rule": "strikethrough-marker",
+    "source": "~~Harbor~~\n",
+    "lines": [
+      1,
+      1
+    ],
+    "options": {
+      "style": "single"
+    }
+  },
+  {
+    "name": "strikethrough-marker: double tilde establishes style",
+    "rule": "strikethrough-marker",
+    "source": "~~Harbor~~ and ~Sound~\n",
+    "lines": [
+      1,
+      1
+    ]
+  },
+  {
+    "name": "strikethrough-marker: same tilde style passes",
+    "rule": "strikethrough-marker",
+    "source": "~~Harbor~~ and ~~Sound~~\n",
+    "lines": []
+  },
+  {
+    "name": "strikethrough-marker: escaped tildes are literal",
+    "rule": "strikethrough-marker",
+    "source": "\\~Harbor\\~\n",
+    "lines": []
+  },
+  {
+    "name": "strikethrough-marker: multiline strike keeps source",
+    "rule": "strikethrough-marker",
+    "source": "> ~Harbor\n> Sound~\n",
+    "lines": [
+      1,
+      2
+    ],
+    "options": {
+      "style": "double"
+    }
+  },
+  {
+    "name": "ambiguous-emphasis: unconsumed triple marker",
+    "rule": "ambiguous-emphasis",
+    "source": "Harbor *** Sound\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "ambiguous-emphasis: unconsumed underscore run",
+    "rule": "ambiguous-emphasis",
+    "source": "Harbor ____ Sound\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "ambiguous-emphasis: valid nested emphasis exempt",
+    "rule": "ambiguous-emphasis",
+    "source": "***Harbor***\n",
+    "lines": []
+  },
+  {
+    "name": "ambiguous-emphasis: short unmatched marker exempt",
+    "rule": "ambiguous-emphasis",
+    "source": "Harbor ** Sound\n",
+    "lines": []
+  },
+  {
+    "name": "ambiguous-emphasis: escaped delimiter run exempt",
+    "rule": "ambiguous-emphasis",
+    "source": "Harbor \\*** Sound\n",
+    "lines": []
+  },
+  {
+    "name": "ambiguous-emphasis: autolink delimiter run exempt",
+    "rule": "ambiguous-emphasis",
+    "source": "https://example.invalid/a***b\n",
+    "lines": []
+  },
+  {
+    "name": "ambiguous-emphasis: thematic break exempt",
+    "rule": "ambiguous-emphasis",
+    "source": "***\n",
+    "lines": []
+  },
+  {
+    "name": "hard-break-spaces: three space hard break",
+    "rule": "hard-break-spaces",
+    "source": "Harbor   \nSound\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "hard-break-spaces: two space hard break passes",
+    "rule": "hard-break-spaces",
+    "source": "Harbor  \nSound\n",
+    "lines": []
+  },
+  {
+    "name": "hard-break-spaces: backslash hard break exempt",
+    "rule": "hard-break-spaces",
+    "source": "Harbor\\\nSound\n",
+    "lines": []
+  },
+  {
+    "name": "hard-break-spaces: paragraph trailing spaces exempt",
+    "rule": "hard-break-spaces",
+    "source": "Harbor   \n",
+    "lines": []
+  },
+  {
+    "name": "hard-break-spaces: configured maximum hard break spaces",
+    "rule": "hard-break-spaces",
+    "source": "Harbor   \nSound\n",
+    "lines": [],
+    "options": {
+      "spaces": 3
+    }
+  },
+  {
+    "name": "hard-break-spaces: hard break over configured maximum",
+    "rule": "hard-break-spaces",
+    "source": "Harbor    \nSound\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "spaces": 3
+    }
+  },
+  {
+    "name": "hard-break-spaces: quoted hard break source",
+    "rule": "hard-break-spaces",
+    "source": "﻿> Ä😀   \r\n> 中文\r\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "hard-break-spaces: large maximum allocates nothing",
+    "rule": "hard-break-spaces",
+    "source": "Harbor   \nSound\n",
+    "lines": [],
+    "options": {
+      "spaces": 9223372036854775807
+    }
+  },
+  {
+    "name": "line-continuation-break: soft paragraph break requires hard break",
+    "rule": "line-continuation-break",
+    "source": "Harbor\nSound\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "line-continuation-break: backslash hard break style",
+    "rule": "line-continuation-break",
+    "source": "Harbor\nSound\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "style": "backslash"
+    }
+  },
+  {
+    "name": "line-continuation-break: explicit space style",
+    "rule": "line-continuation-break",
+    "source": "Harbor\nSound\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "style": "spaces"
+    }
+  },
+  {
+    "name": "line-continuation-break: existing hard break passes",
+    "rule": "line-continuation-break",
+    "source": "Harbor  \nSound\n",
+    "lines": []
+  },
+  {
+    "name": "line-continuation-break: separate paragraphs pass",
+    "rule": "line-continuation-break",
+    "source": "Harbor\n\nSound\n",
+    "lines": []
+  },
+  {
+    "name": "line-continuation-break: setext heading is not paragraph",
+    "rule": "line-continuation-break",
+    "source": "Harbor\nSound\n===\n",
+    "lines": []
+  },
+  {
+    "name": "line-continuation-break: quoted paragraph continuation",
+    "rule": "line-continuation-break",
+    "source": "> Harbor\n> Sound\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "line-continuation-break: single trailing space soft break",
+    "rule": "line-continuation-break",
+    "source": "Harbor \nSound\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "excessive-emphasis: entire long paragraph emphasized",
+    "rule": "excessive-emphasis",
+    "source": "**HarborSoundBayCoveLagoon**\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "excessive-emphasis: small emphasis is exempt",
+    "rule": "excessive-emphasis",
+    "source": "**Harbor**\n",
+    "lines": []
+  },
+  {
+    "name": "excessive-emphasis: low emphasized share passes",
+    "rule": "excessive-emphasis",
+    "source": "HarborSoundBayCoveLagoon **Sea**\n",
+    "lines": []
+  },
+  {
+    "name": "excessive-emphasis: configured metric threshold",
+    "rule": "excessive-emphasis",
+    "source": "**Harbor**\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "minimum_characters": 1,
+      "maximum_percentage": 50
+    }
+  },
+  {
+    "name": "excessive-emphasis: one hundred percent permits all",
+    "rule": "excessive-emphasis",
+    "source": "**HarborSoundBayCoveLagoon**\n",
+    "lines": [],
+    "options": {
+      "maximum_percentage": 100
+    }
+  },
+  {
+    "name": "excessive-emphasis: nested text counted once",
+    "rule": "excessive-emphasis",
+    "source": "***HarborSoundBayCoveLagoon***\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "excessive-emphasis: code excluded from metric",
+    "rule": "excessive-emphasis",
+    "source": "`HarborSoundBayCoveLagoon` **Sea**\n",
+    "lines": []
+  },
+  {
+    "name": "excessive-emphasis: zero metric threshold",
+    "rule": "excessive-emphasis",
+    "source": "Harbor **Sea**\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "minimum_characters": 1,
+      "maximum_percentage": 0
+    }
+  },
+  {
+    "name": "quote-and-dash-style: ascii style flags curly quotes and dash",
+    "rule": "quote-and-dash-style",
+    "source": "“Harbor” — Sound\n",
+    "lines": [
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "name": "quote-and-dash-style: ascii punctuation passes",
+    "rule": "quote-and-dash-style",
+    "source": "\"Harbor\" - Sound\n",
+    "lines": []
+  },
+  {
+    "name": "quote-and-dash-style: typographic pairs",
+    "rule": "quote-and-dash-style",
+    "source": "\"Harbor\" and 'Sound'\n",
+    "lines": [
+      1,
+      1
+    ],
+    "options": {
+      "style": "typographic"
+    }
+  },
+  {
+    "name": "quote-and-dash-style: typographic dashes",
+    "rule": "quote-and-dash-style",
+    "source": "Harbor -- Sound --- Bay\n",
+    "lines": [
+      1,
+      1
+    ],
+    "options": {
+      "style": "typographic"
+    }
+  },
+  {
+    "name": "quote-and-dash-style: apostrophe inside word exempt",
+    "rule": "quote-and-dash-style",
+    "source": "Harbor's map isn't here\n",
+    "lines": [],
+    "options": {
+      "style": "typographic"
+    }
+  },
+  {
+    "name": "quote-and-dash-style: hyphenated words exempt",
+    "rule": "quote-and-dash-style",
+    "source": "Harbor-Sound map\n",
+    "lines": [],
+    "options": {
+      "style": "typographic"
+    }
+  },
+  {
+    "name": "quote-and-dash-style: unmatched straight quote exempt",
+    "rule": "quote-and-dash-style",
+    "source": "\"Harbor\n",
+    "lines": [],
+    "options": {
+      "style": "typographic"
+    }
+  },
+  {
+    "name": "quote-and-dash-style: already typographic passes",
+    "rule": "quote-and-dash-style",
+    "source": "“Harbor” – Sound\n",
+    "lines": [],
+    "options": {
+      "style": "typographic"
+    }
+  },
+  {
+    "name": "quote-and-dash-style: autolink typography excluded",
+    "rule": "quote-and-dash-style",
+    "source": "https://example.invalid/“Harbor”\n",
+    "lines": []
+  },
+  {
+    "name": "blockquote-lazy-continuation: lazy quote continuation",
+    "rule": "blockquote-lazy-continuation",
+    "source": "> Harbor\nSound\n",
+    "lines": [
+      2
+    ]
+  },
+  {
+    "name": "blockquote-lazy-continuation: explicit quote continuation passes",
+    "rule": "blockquote-lazy-continuation",
+    "source": "> Harbor\n> Sound\n",
+    "lines": []
+  },
+  {
+    "name": "blockquote-lazy-continuation: missing inner quote marker",
+    "rule": "blockquote-lazy-continuation",
+    "source": "> > Harbor\n> Sound\n",
+    "lines": [
+      2
+    ]
+  },
+  {
+    "name": "blockquote-lazy-continuation: paragraph outside quote exempt",
+    "rule": "blockquote-lazy-continuation",
+    "source": "Harbor\nSound\n",
+    "lines": []
+  },
+  {
+    "name": "blockquote-lazy-continuation: quoted code is exempt",
+    "rule": "blockquote-lazy-continuation",
+    "source": "> ```\n> Harbor\n> ```\n",
+    "lines": []
+  },
+  {
+    "name": "blockquote-lazy-continuation: quote inside list continuation",
+    "rule": "blockquote-lazy-continuation",
+    "source": "- > Harbor\n  Sound\n",
+    "lines": [
+      2
+    ]
+  },
+  {
+    "name": "blockquote-lazy-continuation: footnote quote prefix unavailable",
+    "rule": "blockquote-lazy-continuation",
+    "source": "[^a]: > Harbor\n",
+    "lines": [],
+    "extensions": [
+      "footnotes"
+    ],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "blank-lines-around-blockquotes: missing quote boundaries",
+    "rule": "blank-lines-around-blockquotes",
+    "source": "Intro\n> Harbor\n# Sound\n",
+    "lines": [
+      2,
+      2
+    ]
+  },
+  {
+    "name": "blank-lines-around-blockquotes: blank quote boundaries pass",
+    "rule": "blank-lines-around-blockquotes",
+    "source": "Intro\n\n> Harbor\n\n# Sound\n",
+    "lines": []
+  },
+  {
+    "name": "blank-lines-around-blockquotes: quote document edges pass",
+    "rule": "blank-lines-around-blockquotes",
+    "source": "> Harbor\n",
+    "lines": []
+  },
+  {
+    "name": "blank-lines-around-blockquotes: nested quote does not need internal blanks",
+    "rule": "blank-lines-around-blockquotes",
+    "source": "> > Harbor\n",
+    "lines": []
+  },
+  {
+    "name": "blank-lines-around-blockquotes: lazy continuation is quote content",
+    "rule": "blank-lines-around-blockquotes",
+    "source": "> Harbor\nSound\n",
+    "lines": []
+  },
+  {
+    "name": "blank-lines-around-blockquotes: quote beside paragraph in list",
+    "rule": "blank-lines-around-blockquotes",
+    "source": "- Harbor\n  > Sound\n",
+    "lines": [
+      2
+    ]
+  },
+  {
+    "name": "blank-lines-around-blockquotes: selected front matter boundary exempt",
+    "rule": "blank-lines-around-blockquotes",
+    "source": "---\ntitle: Harbor\n---\n> Sound\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "blank-lines-around-thematic-breaks: missing thematic boundaries",
+    "rule": "blank-lines-around-thematic-breaks",
+    "source": "Intro\n***\nAfter\n",
+    "lines": [
+      2,
+      2
+    ]
+  },
+  {
+    "name": "blank-lines-around-thematic-breaks: blank thematic boundaries pass",
+    "rule": "blank-lines-around-thematic-breaks",
+    "source": "Intro\n\n***\n\nAfter\n",
+    "lines": []
+  },
+  {
+    "name": "blank-lines-around-thematic-breaks: thematic document edges pass",
+    "rule": "blank-lines-around-thematic-breaks",
+    "source": "***\n",
+    "lines": []
+  },
+  {
+    "name": "blank-lines-around-thematic-breaks: setext underline exempt",
+    "rule": "blank-lines-around-thematic-breaks",
+    "source": "Harbor\n---\n",
+    "lines": []
+  },
+  {
+    "name": "blank-lines-around-thematic-breaks: thematic boundary inside quote",
+    "rule": "blank-lines-around-thematic-breaks",
+    "source": "> Intro\n> ***\n> After\n",
+    "lines": [
+      2,
+      2
+    ]
+  },
+  {
+    "name": "blank-lines-around-thematic-breaks: thematic quoted blank lines pass",
+    "rule": "blank-lines-around-thematic-breaks",
+    "source": "> Intro\n>\n> ***\n>\n> After\n",
+    "lines": []
+  },
+  {
+    "name": "blank-lines-around-thematic-breaks: selected front matter separator exempt",
+    "rule": "blank-lines-around-thematic-breaks",
+    "source": "---\ntitle: Harbor\n---\n***\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "blockquote-indentation: protected literal syntax blockquote-indentation",
+    "rule": "blockquote-indentation",
+    "source": "```md\n>  ** Harbor **\n*first* _second_\n---\n```\n\n    >  ** Harbor **\n",
+    "lines": [],
+    "reference": "MD027"
+  },
+  {
+    "name": "blockquote-indentation: opaque front matter blockquote-indentation",
+    "rule": "blockquote-indentation",
+    "source": "---\nstyle: *Harbor* and _Sound_\nquote: >  ** Harbor **\n---\n",
+    "lines": [],
+    "reference": "MD027",
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "blank-line-in-blockquote: protected literal syntax blank-line-in-blockquote",
+    "rule": "blank-line-in-blockquote",
+    "source": "```md\n>  ** Harbor **\n*first* _second_\n---\n```\n\n    >  ** Harbor **\n",
+    "lines": [],
+    "reference": "MD028"
+  },
+  {
+    "name": "blank-line-in-blockquote: opaque front matter blank-line-in-blockquote",
+    "rule": "blank-line-in-blockquote",
+    "source": "---\nstyle: *Harbor* and _Sound_\nquote: >  ** Harbor **\n---\n",
+    "lines": [],
+    "reference": "MD028",
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "thematic-break-style: protected literal syntax thematic-break-style",
+    "rule": "thematic-break-style",
+    "source": "```md\n>  ** Harbor **\n*first* _second_\n---\n```\n\n    >  ** Harbor **\n",
+    "lines": [],
+    "reference": "MD035"
+  },
+  {
+    "name": "thematic-break-style: opaque front matter thematic-break-style",
+    "rule": "thematic-break-style",
+    "source": "---\nstyle: *Harbor* and _Sound_\nquote: >  ** Harbor **\n---\n",
+    "lines": [],
+    "reference": "MD035",
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "emphasis-marker: protected literal syntax emphasis-marker",
+    "rule": "emphasis-marker",
+    "source": "```md\n>  ** Harbor **\n*first* _second_\n---\n```\n\n    >  ** Harbor **\n",
+    "lines": [],
+    "reference": "MD049"
+  },
+  {
+    "name": "emphasis-marker: opaque front matter emphasis-marker",
+    "rule": "emphasis-marker",
+    "source": "---\nstyle: *Harbor* and _Sound_\nquote: >  ** Harbor **\n---\n",
+    "lines": [],
+    "reference": "MD049",
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "strong-marker: protected literal syntax strong-marker",
+    "rule": "strong-marker",
+    "source": "```md\n>  ** Harbor **\n*first* _second_\n---\n```\n\n    >  ** Harbor **\n",
+    "lines": [],
+    "reference": "MD050"
+  },
+  {
+    "name": "strong-marker: opaque front matter strong-marker",
+    "rule": "strong-marker",
+    "source": "---\nstyle: *Harbor* and _Sound_\nquote: >  ** Harbor **\n---\n",
+    "lines": [],
+    "reference": "MD050",
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "space-in-emphasis: protected literal syntax space-in-emphasis",
+    "rule": "space-in-emphasis",
+    "source": "```md\n>  ** Harbor **\n*first* _second_\n---\n```\n\n    >  ** Harbor **\n",
+    "lines": [],
+    "reference": "MD037"
+  },
+  {
+    "name": "space-in-emphasis: opaque front matter space-in-emphasis",
+    "rule": "space-in-emphasis",
+    "source": "---\nstyle: *Harbor* and _Sound_\nquote: >  ** Harbor **\n---\n",
+    "lines": [],
+    "reference": "MD037",
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "strikethrough-marker: protected literal syntax strikethrough-marker",
+    "rule": "strikethrough-marker",
+    "source": "```md\n>  ** Harbor **\n*first* _second_\n---\n```\n\n    >  ** Harbor **\n",
+    "lines": []
+  },
+  {
+    "name": "strikethrough-marker: opaque front matter strikethrough-marker",
+    "rule": "strikethrough-marker",
+    "source": "---\nstyle: *Harbor* and _Sound_\nquote: >  ** Harbor **\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "ambiguous-emphasis: protected literal syntax ambiguous-emphasis",
+    "rule": "ambiguous-emphasis",
+    "source": "```md\n>  ** Harbor **\n*first* _second_\n---\n```\n\n    >  ** Harbor **\n",
+    "lines": []
+  },
+  {
+    "name": "ambiguous-emphasis: opaque front matter ambiguous-emphasis",
+    "rule": "ambiguous-emphasis",
+    "source": "---\nstyle: *Harbor* and _Sound_\nquote: >  ** Harbor **\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "hard-break-spaces: protected literal syntax hard-break-spaces",
+    "rule": "hard-break-spaces",
+    "source": "```md\n>  ** Harbor **\n*first* _second_\n---\n```\n\n    >  ** Harbor **\n",
+    "lines": []
+  },
+  {
+    "name": "hard-break-spaces: opaque front matter hard-break-spaces",
+    "rule": "hard-break-spaces",
+    "source": "---\nstyle: *Harbor* and _Sound_\nquote: >  ** Harbor **\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "line-continuation-break: protected literal syntax line-continuation-break",
+    "rule": "line-continuation-break",
+    "source": "```md\n>  ** Harbor **\n*first* _second_\n---\n```\n\n    >  ** Harbor **\n",
+    "lines": []
+  },
+  {
+    "name": "line-continuation-break: opaque front matter line-continuation-break",
+    "rule": "line-continuation-break",
+    "source": "---\nstyle: *Harbor* and _Sound_\nquote: >  ** Harbor **\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "excessive-emphasis: protected literal syntax excessive-emphasis",
+    "rule": "excessive-emphasis",
+    "source": "```md\n>  ** Harbor **\n*first* _second_\n---\n```\n\n    >  ** Harbor **\n",
+    "lines": []
+  },
+  {
+    "name": "excessive-emphasis: opaque front matter excessive-emphasis",
+    "rule": "excessive-emphasis",
+    "source": "---\nstyle: *Harbor* and _Sound_\nquote: >  ** Harbor **\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "quote-and-dash-style: protected literal syntax quote-and-dash-style",
+    "rule": "quote-and-dash-style",
+    "source": "```md\n>  ** Harbor **\n*first* _second_\n---\n```\n\n    >  ** Harbor **\n",
+    "lines": []
+  },
+  {
+    "name": "quote-and-dash-style: opaque front matter quote-and-dash-style",
+    "rule": "quote-and-dash-style",
+    "source": "---\nstyle: *Harbor* and _Sound_\nquote: >  ** Harbor **\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "blockquote-lazy-continuation: protected literal syntax blockquote-lazy-continuation",
+    "rule": "blockquote-lazy-continuation",
+    "source": "```md\n>  ** Harbor **\n*first* _second_\n---\n```\n\n    >  ** Harbor **\n",
+    "lines": []
+  },
+  {
+    "name": "blockquote-lazy-continuation: opaque front matter blockquote-lazy-continuation",
+    "rule": "blockquote-lazy-continuation",
+    "source": "---\nstyle: *Harbor* and _Sound_\nquote: >  ** Harbor **\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "blank-lines-around-blockquotes: protected literal syntax blank-lines-around-blockquotes",
+    "rule": "blank-lines-around-blockquotes",
+    "source": "```md\n>  ** Harbor **\n*first* _second_\n---\n```\n\n    >  ** Harbor **\n",
+    "lines": []
+  },
+  {
+    "name": "blank-lines-around-blockquotes: opaque front matter blank-lines-around-blockquotes",
+    "rule": "blank-lines-around-blockquotes",
+    "source": "---\nstyle: *Harbor* and _Sound_\nquote: >  ** Harbor **\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "blank-lines-around-thematic-breaks: protected literal syntax blank-lines-around-thematic-breaks",
+    "rule": "blank-lines-around-thematic-breaks",
+    "source": "```md\n>  ** Harbor **\n*first* _second_\n---\n```\n\n    >  ** Harbor **\n",
+    "lines": []
+  },
+  {
+    "name": "blank-lines-around-thematic-breaks: opaque front matter blank-lines-around-thematic-breaks",
+    "rule": "blank-lines-around-thematic-breaks",
+    "source": "---\nstyle: *Harbor* and _Sound_\nquote: >  ** Harbor **\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ]
+  }
+]

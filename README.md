@@ -74,10 +74,12 @@ comments), line and heading length limits counted in visible characters, and
 six heading spacing checks (ATX separators, blank lines and indentation), and
 five heading style and structure checks (consistent style, a single title,
 trailing punctuation, emphasis used as a heading, a first-line heading), plus
-fifteen list checks (markers, numbering, indentation, spacing and task boxes).
-Twenty-five markdownlint rule numbers are accepted aliases after an executed
-comparison with the pinned reference; MD005, MD007, MD013, MD018, MD020 and MD030 remain blocked
-with documented differences, and markdownlint
+fifteen list checks (markers, numbering, indentation, spacing and task boxes),
+and fifteen quote/inline checks (blockquotes, emphasis, strikethrough, thematic
+breaks, hard breaks and conservative typography).
+Twenty-six markdownlint rule numbers are accepted aliases after an executed
+comparison with the pinned reference; eleven other mappings remain blocked
+with documented differences. Markdownlint
 configuration files (JSON, JSONC, YAML) and comments can be imported. Host
 applications get what a settings screen needs: typed option controls, rule
 availability, a fix offer switch, exact reset and difference helpers and a
@@ -89,6 +91,7 @@ writer for `.gmsetzerlint.json`. See the
 [heading spacing](Docs/README.md#heading-spacing-rules),
 [heading style](Docs/README.md#heading-style-and-structure-rules),
 [list](Docs/README.md#list-rules),
+[quote/inline style](Docs/README.md#quote-and-inline-style-rules),
 [alias](Docs/README.md#markdownlint-aliases),
 [import](Docs/README.md#markdownlint-import) and
 [settings](Docs/README.md#host-settings-support) contracts.

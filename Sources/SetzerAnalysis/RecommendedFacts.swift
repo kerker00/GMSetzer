@@ -135,6 +135,12 @@ final class RecommendedFacts {
     }
 
     private var referenceStorage: LintReferenceFacts?
+    private var quoteStorage: LintQuoteFacts?
+    var quotes: LintQuoteFacts {
+        if let quoteStorage { return quoteStorage }
+        let value = LintQuoteFacts(self); quoteStorage = value; return value
+    }
+
     private var listStorage: LintListFacts?
     var lists: LintListFacts {
         if let listStorage { return listStorage }

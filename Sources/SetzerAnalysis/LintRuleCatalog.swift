@@ -78,7 +78,7 @@ public struct LintRuleCatalog: Sendable {
         do {
             return try LintRuleCatalog(rules: LegacyLintRules.all + [UnusedSuppressionRule()] + RecommendedRule.all
                 + RecommendedRule.whitespace + RecommendedRule.hygiene + RecommendedRule.length + RecommendedRule.headingSpacing
-                + RecommendedRule.headingStructure + RecommendedRule.lists)
+                + RecommendedRule.headingStructure + RecommendedRule.lists + RecommendedRule.inlineStyle)
         } catch {
             preconditionFailure("invalid built-in lint catalogue: \(error)")
         }

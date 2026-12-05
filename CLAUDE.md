@@ -52,3 +52,8 @@ describes the workflow.
   executable workflows, tags, releases and visibility changes are excluded.
 - The owner authorised macOS/Linux CI and source-only release preparation on
   20 November 2026; follow [release checklist](Docs/Development.md#release-checklist).
+- The owner authorised source transfer and Debug/Release tests on the existing
+  SSH host `PowerG5` for WP15 and following GMSetzer lint packages on
+  5 December 2026. Transfer only `Package.swift`, `Sources`, `Tests`, the lint
+  reference ledger and licence files, without Git data or credentials. This
+  standing authorisation does not cover new hosts, installs or environments.
