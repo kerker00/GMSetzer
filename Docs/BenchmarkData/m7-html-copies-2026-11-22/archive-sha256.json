@@ -20,16 +20,6 @@
     "retained_sha256": "7b0655bc2337843469076e27d762973f5339e0705366f804e7fccac835dfd5a2"
   },
   {
-    "path": "measure.py",
-    "original_sha256": "b9f429c9bb48f68fa7a9ed171115c75fe69ba7e2339251e5a22643114e8abfb0",
-    "retained_sha256": "b9f429c9bb48f68fa7a9ed171115c75fe69ba7e2339251e5a22643114e8abfb0"
-  },
-  {
-    "path": "countermeasure.py",
-    "original_sha256": "34ffe785c1c19ab575a7b57b6fc19a1191c8f46f3e061f5758193b4cbb5fcd2c",
-    "retained_sha256": "34ffe785c1c19ab575a7b57b6fc19a1191c8f46f3e061f5758193b4cbb5fcd2c"
-  },
-  {
     "path": "before-timing/HardeningBenchmarks.md.gz",
     "original_sha256": "61dd2485810004905886df973c18793f4ece4872f4aee081c31850d9005d1bf1",
     "retained_sha256": "470d0575efb19ace8825ee99eba26ecd787ed888ef48a95375ca9ccbba81d388"

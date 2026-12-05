@@ -40,11 +40,6 @@
     "retained_sha256": "637619d81c94840bd18ee524fb9e3fd256421231793512b52a3d27c823a66fcd"
   },
   {
-    "path": "final-measure.py",
-    "original_sha256": "3d8b3de2c807e99a6c2a56b66a396ff64fbfdb220ddd7aadc7a45e273e01ac8b",
-    "retained_sha256": "3d8b3de2c807e99a6c2a56b66a396ff64fbfdb220ddd7aadc7a45e273e01ac8b"
-  },
-  {
     "path": "preparation/attempt-1/tools.stderr.gz",
     "original_sha256": "20178e5bc2564906301df50ba50d4acbc888e5ec29d311a0e5f637063eac3be7",
     "retained_sha256": "4f345676485dc402c741fb804d1ae00ce2144ae06b0c0f820a2a9ba3e22792e7"
