@@ -210,26 +210,6 @@
     "retained_sha256": "83acbe8b2cb3319653c3e8202e177f51b0f2c8e1c04b365f35137043d11201a4"
   },
   {
-    "path": "checks/measure.py",
-    "original_sha256": "b9f429c9bb48f68fa7a9ed171115c75fe69ba7e2339251e5a22643114e8abfb0",
-    "retained_sha256": "b9f429c9bb48f68fa7a9ed171115c75fe69ba7e2339251e5a22643114e8abfb0"
-  },
-  {
-    "path": "checks/measure-m5.py",
-    "original_sha256": "9a8306f23a06bb32baa604b0b8ec96a451127ae3caab8e45baeb625f9b3774e8",
-    "retained_sha256": "9a8306f23a06bb32baa604b0b8ec96a451127ae3caab8e45baeb625f9b3774e8"
-  },
-  {
-    "path": "checks/resume-native-b.py",
-    "original_sha256": "16264b40b523803fcb71632323efd20eca8f1b065bb6226557a38f1159e3bc1b",
-    "retained_sha256": "96a74e6e326715bf6722d8317aceeca4f1735192ac4dd54899ef9caa6dbced4d"
-  },
-  {
-    "path": "checks/run-hardening-direct.py",
-    "original_sha256": "e05f591d376d172d38f0f501169fe82d51f3ee825b5d0f5bcc939c5f79672d7b",
-    "retained_sha256": "e05f591d376d172d38f0f501169fe82d51f3ee825b5d0f5bcc939c5f79672d7b"
-  },
-  {
     "path": "checks/mac-parser-b.stderr.gz",
     "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "retained_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
@@ -275,11 +255,6 @@
     "retained_sha256": "cbecb3ccdd11a26836e6d6ccec65f3a8597d8bf184e2f60d1d65282196aea5f4"
   },
   {
-    "path": "checks/run-parser.initial.py",
-    "original_sha256": "76eed21e079937ee2e459aca7a67d807efcce877f21b3bccc4b494177d8a5ca3",
-    "retained_sha256": "76eed21e079937ee2e459aca7a67d807efcce877f21b3bccc4b494177d8a5ca3"
-  },
-  {
     "path": "preparation/candidate-a/candidate.patch.gz",
     "original_sha256": "1276453392c3b83165c863b058da5a8b961a863698b215a2f84d33d7e1fe23fb",
     "retained_sha256": "a845b9cf778a98b44e6751ae9248853b9927374dd7736c83e42db7cf9de61a29"
@@ -288,11 +263,6 @@
     "path": "checks/mac-release-b.stderr.gz",
     "original_sha256": "b85213b6d226e49b7c525eef9de7ecbdb063f705e9c0088bafbca8c19f6729a8",
     "retained_sha256": "217423ae0c98c6ee1479ba2dd7f1135d7769fe76048a3ac02571ef2a4061de7a"
-  },
-  {
-    "path": "checks/run-focused.py",
-    "original_sha256": "7b9d4ac05865093216f63487fb0c37740d02e2abcea56d4c85bf54ba4d7ce94d",
-    "retained_sha256": "7b9d4ac05865093216f63487fb0c37740d02e2abcea56d4c85bf54ba4d7ce94d"
   },
   {
     "path": "checks/mac-release-b.stdout.gz",
@@ -313,11 +283,6 @@
     "path": "checks/mac-debug-b.stdout.gz",
     "original_sha256": "92a1466c3a94556f8912a9b53cf42363ff970da1909b45a1a9f8484f085cd726",
     "retained_sha256": "5f4cf23339a1b236093641f20bf12b7048826788f811779a260f6900adfd147b"
-  },
-  {
-    "path": "checks/run-parser.py",
-    "original_sha256": "00060b8b2f9e42541c954cf74ee33ae51a7219403890e047c7bafdd922d2c808",
-    "retained_sha256": "00060b8b2f9e42541c954cf74ee33ae51a7219403890e047c7bafdd922d2c808"
   },
   {
     "path": "checks/ci-verifier.json",
@@ -380,19 +345,9 @@
     "retained_sha256": "a54f4716b4026b3469d819bd5b2d1f2334bd32d96a176a3f3efb1c994aa337b8"
   },
   {
-    "path": "checks/run-native-b.py",
-    "original_sha256": "80c4b4833301a5c2f5349266e82de291b25832cab509c4093724025584e16005",
-    "retained_sha256": "8b3d1f4cd4931a6e773882b01a2fd80c87416481b68086f1fd265ec0d11ac951"
-  },
-  {
     "path": "checks/mac-stress-build-b.stdout.gz",
     "original_sha256": "a68d3191bcbf9933e924fafcfc6c3520b33466f622ca32aba614c6e6588a9c4e",
     "retained_sha256": "9ac49485a90ce3d4f61eb48cc0957b0acaca2fa4e36d0a00f022e74167eb22ed"
-  },
-  {
-    "path": "checks/repeat.py",
-    "original_sha256": "f0064c52b166d33835dc2d405444ac81a0d78094f09f4897dfc337ccafba7ec0",
-    "retained_sha256": "f0064c52b166d33835dc2d405444ac81a0d78094f09f4897dfc337ccafba7ec0"
   },
   {
     "path": "preparation/candidate-a/stress.json",
@@ -410,24 +365,9 @@
     "retained_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
   },
   {
-    "path": "checks/repeat-b.py",
-    "original_sha256": "43b8b99283e88a5c0187d6bbd1d086455377838c2ef83cd941b30e226885f413",
-    "retained_sha256": "c1f3009b9d20d7edc9ae7ede1537dc3d99bcd00503766dc2926162adf75664aa"
-  },
-  {
-    "path": "checks/mac-b.py",
-    "original_sha256": "4157b1e7843295dd42b91fde7a9e4f122a2857727f2447ebc3798caec43c5ffa",
-    "retained_sha256": "4157b1e7843295dd42b91fde7a9e4f122a2857727f2447ebc3798caec43c5ffa"
-  },
-  {
     "path": "checks/candidate-b.patch.gz",
     "original_sha256": "546c3eed10a473dea9cd448b48955659f3eb656fc9591cd8e8c9296846d4e7b1",
     "retained_sha256": "6a2cfe62a3ee0b23aec6c26ba7a4d859f276fa8443a889a6042bdb8570295e4c"
-  },
-  {
-    "path": "checks/validate-native.py",
-    "original_sha256": "a878f68e5bc57cec057032861770cfa1e345437eb752b1eae5b47b0d559f71e9",
-    "retained_sha256": "85325251fd6d20c48c517240eeea6626c31f71398be68c3793776a0a0f8f3c66"
   },
   {
     "path": "checks/mac-m5-b.stderr.gz",
@@ -438,11 +378,6 @@
     "path": "preparation/candidate-a/mac-debug.stdout.gz",
     "original_sha256": "96fc036dcbca5bdb84a05297f964d4b939a16911b4bd7f34d087276673f615df",
     "retained_sha256": "c8f608e2515f18f69de74d4885f58d887c557f2b2f48a30e5476e0aacced3526"
-  },
-  {
-    "path": "checks/native-focused-sequence.py",
-    "original_sha256": "bf96e98dfa1613543bdd8c41da17342c48ddd91b9477c84d9666d2cbb4696fd1",
-    "retained_sha256": "2e4e9fd61dd37c9c3e015c1a1de47859804880d9eaaf9bd747baf7f5224c3578"
   },
   {
     "path": "checks/oracle-before.stderr.gz",
@@ -610,11 +545,6 @@
     "retained_sha256": "d2d14f2bc5ab07ea83bc1113bb3cd592e6b23b8176238f86597da91ac01fa19a"
   },
   {
-    "path": "checks/run-utf8.py",
-    "original_sha256": "aefdb191ccc7389cabd8e9d6e160446d1a2bc9945a7fa53ed60f136111df220c",
-    "retained_sha256": "aefdb191ccc7389cabd8e9d6e160446d1a2bc9945a7fa53ed60f136111df220c"
-  },
-  {
     "path": "preparation/candidate-a/candidate-a.patch.gz",
     "original_sha256": "30d727872f88d0b158845b5b4b32a7a96b25187d330522f5433d969bee2b463f",
     "retained_sha256": "6a98f709003188d7c52f7ccc94140177e4bf3669c12b833f232a0fda54bd9d51"
@@ -710,21 +640,6 @@
     "retained_sha256": "d704daa1b635a1f328e363b982cf82318a29858c21ecdc0295e64289605dc651"
   },
   {
-    "path": "native/resume-native-b.py",
-    "original_sha256": "16264b40b523803fcb71632323efd20eca8f1b065bb6226557a38f1159e3bc1b",
-    "retained_sha256": "96a74e6e326715bf6722d8317aceeca4f1735192ac4dd54899ef9caa6dbced4d"
-  },
-  {
-    "path": "native/run-hardening-direct.py",
-    "original_sha256": "e05f591d376d172d38f0f501169fe82d51f3ee825b5d0f5bcc939c5f79672d7b",
-    "retained_sha256": "e05f591d376d172d38f0f501169fe82d51f3ee825b5d0f5bcc939c5f79672d7b"
-  },
-  {
-    "path": "native/pack-resource.py",
-    "original_sha256": "3f799da0c98ae7f7f895af5abc6b40696f46cbe641a4998e0a7acb1f3c2dccad",
-    "retained_sha256": "3f799da0c98ae7f7f895af5abc6b40696f46cbe641a4998e0a7acb1f3c2dccad"
-  },
-  {
     "path": "native/resource-budget.stderr.gz",
     "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "retained_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
@@ -750,19 +665,9 @@
     "retained_sha256": "842fa7870449fa22e47078125252c74361e10c60c59dd79fc6c7d1ad49cf392f"
   },
   {
-    "path": "native/run-parser.initial.py",
-    "original_sha256": "76eed21e079937ee2e459aca7a67d807efcce877f21b3bccc4b494177d8a5ca3",
-    "retained_sha256": "76eed21e079937ee2e459aca7a67d807efcce877f21b3bccc4b494177d8a5ca3"
-  },
-  {
     "path": "native/hardening-setup-failed.stdout.gz",
     "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "retained_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
-  },
-  {
-    "path": "native/run-focused.py",
-    "original_sha256": "7b9d4ac05865093216f63487fb0c37740d02e2abcea56d4c85bf54ba4d7ce94d",
-    "retained_sha256": "7b9d4ac05865093216f63487fb0c37740d02e2abcea56d4c85bf54ba4d7ce94d"
   },
   {
     "path": "native/hardening-after.stdout.gz",
@@ -798,11 +703,6 @@
     "path": "native/parser-comparison.stdout.gz",
     "original_sha256": "9d5031497f8ecf13638b0fef99bab268f75ae0f8255a935bb775dd58aa04f887",
     "retained_sha256": "c2a772604dc1c6dbc9a99a3d075e2477b9b7fbe52ed730ee8d9ca8854556b379"
-  },
-  {
-    "path": "native/run-parser.py",
-    "original_sha256": "00060b8b2f9e42541c954cf74ee33ae51a7219403890e047c7bafdd922d2c808",
-    "retained_sha256": "00060b8b2f9e42541c954cf74ee33ae51a7219403890e047c7bafdd922d2c808"
   },
   {
     "path": "native/benchmark-build.stdout.gz",
@@ -870,24 +770,9 @@
     "retained_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
   },
   {
-    "path": "native/run-native-b.py",
-    "original_sha256": "80c4b4833301a5c2f5349266e82de291b25832cab509c4093724025584e16005",
-    "retained_sha256": "8b3d1f4cd4931a6e773882b01a2fd80c87416481b68086f1fd265ec0d11ac951"
-  },
-  {
     "path": "native/native-b-matrices.stdout.gz",
     "original_sha256": "4e3f2f528690c18a0f4262db66a123e7d73aed4ac9be0befa54e4cd36dd2baff",
     "retained_sha256": "4fb2a958bc2a926f4a24cd5e1cea878f6f7482d2166c2715eceedd56664df339"
-  },
-  {
-    "path": "native/validate-native.py",
-    "original_sha256": "a878f68e5bc57cec057032861770cfa1e345437eb752b1eae5b47b0d559f71e9",
-    "retained_sha256": "85325251fd6d20c48c517240eeea6626c31f71398be68c3793776a0a0f8f3c66"
-  },
-  {
-    "path": "native/native-focused-sequence.py",
-    "original_sha256": "bf96e98dfa1613543bdd8c41da17342c48ddd91b9477c84d9666d2cbb4696fd1",
-    "retained_sha256": "2e4e9fd61dd37c9c3e015c1a1de47859804880d9eaaf9bd747baf7f5224c3578"
   },
   {
     "path": "native/validation.json",
@@ -993,11 +878,6 @@
     "path": "native/native-b-matrices.stderr.gz",
     "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "retained_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
-  },
-  {
-    "path": "native/run-utf8.py",
-    "original_sha256": "aefdb191ccc7389cabd8e9d6e160446d1a2bc9945a7fa53ed60f136111df220c",
-    "retained_sha256": "aefdb191ccc7389cabd8e9d6e160446d1a2bc9945a7fa53ed60f136111df220c"
   },
   {
     "path": "native/python-optimized.stderr.gz",

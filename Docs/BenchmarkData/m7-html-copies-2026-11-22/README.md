@@ -22,7 +22,8 @@ swift package --package-path Tools --build-system native -debug-info-format none
   --target UTF8Benchmarks
 ```
 
-The retained `measure.py` and `countermeasure.py` run direct Release benchmark
+The measurement scripts `measure.py` and `countermeasure.py` were retired on
+5 December 2026 (see [retired-scripts.json](../retired-scripts.json)). They ran direct Release benchmark
 executables from the package root, with an output label and executable-directory
 argument. Use separate directories for frozen before and rebuilt after binaries;
 do not substitute a fresh build for the frozen baseline. Receipts record exact

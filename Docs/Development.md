@@ -1559,4 +1559,9 @@ recorded checkpoint, not today's release state.
 and `Validation/` retain raw measurements, logs, hashes and executed receipts.
 `Releases/` holds version-specific release notes read by automation. Those
 separate artifacts are evidence and inputs, rather than additional current
-handbooks; their machine-consumed paths and bytes are preserved.
+handbooks; their machine-consumed paths and bytes are preserved. The one-off
+Python measurement scripts once archived beside the M7 data were retired on
+5 December 2026 to keep the repository to one language;
+[BenchmarkData/retired-scripts.json](BenchmarkData/retired-scripts.json)
+records each path, digest and the last commit that contains it, and the
+directory hash manifests no longer list them.

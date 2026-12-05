@@ -1,8 +1,7 @@
 {
-  "archive-sha256.json": "09ca948c5ef5eaa5452f56e45871824efb18b76f8eb27c4c2e52a3ac14f516df",
+  "archive-sha256.json": "e7c17db06c0eda71bc62ffdba5bb7ceef9ced43d99cf6446485ea26ae53acf12",
   "harness/Scanning.swift": "cf9a7a081c19831bdff4166e2864e04fcc4ec42fbd12baa3b8dc37c6baa423cb",
   "harness/main.swift": "7f59acd7d200212db24edaa36f455b55faf2e792ee593ef93f5461c69cc37b94",
-  "harness/run.py": "d359a0ff77f822bff7140c2b870ebeab709ebfc9d3e2e209f5ce596c32169550",
   "linux-x64/build.stderr.gz": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
   "linux-x64/build.stdout.gz": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
   "linux-x64/compiler.stderr.gz": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
@@ -33,7 +32,6 @@
   "mac-release/summary.json": "d8bd41809bf5115a73beb83c351bb811bf00a766d011285f3654ca158c03f0bc",
   "preparation-five-variants/harness/Scanning.swift": "5fb41cfbe545b0168eecc2903b10875cd3bcbb129dac5c9b25918b3471307ac6",
   "preparation-five-variants/harness/main.swift": "1aed42fad1b548c44070cc91b58e7395cf43b41ac49a7ef11dab3e11f4534635",
-  "preparation-five-variants/harness/run.py": "b0f29eefd08e33981662c368137622a1c7918acf2ca110b8c2aa2e50846b1d93",
   "preparation-five-variants/mac-asan/build.stderr.gz": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
   "preparation-five-variants/mac-asan/build.stdout.gz": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
   "preparation-five-variants/mac-asan/compiler.stderr.gz": "8d30ad20a84536a2346d0e1894290e46709e5c2d11f0695c59ffb77355e589b0",

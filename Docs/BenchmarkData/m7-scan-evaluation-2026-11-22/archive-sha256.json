@@ -290,11 +290,6 @@
     "retained_sha256": "7f59acd7d200212db24edaa36f455b55faf2e792ee593ef93f5461c69cc37b94"
   },
   {
-    "path": "harness/run.py",
-    "original_sha256": "d359a0ff77f822bff7140c2b870ebeab709ebfc9d3e2e209f5ce596c32169550",
-    "retained_sha256": "d359a0ff77f822bff7140c2b870ebeab709ebfc9d3e2e209f5ce596c32169550"
-  },
-  {
     "path": "readme-example/build.stdout.gz",
     "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "retained_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"

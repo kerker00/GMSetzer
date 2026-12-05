@@ -55,11 +55,6 @@
     "retained_sha256": "f40d3f32a741faa0e64826cfbf5e220d20b0b36003c9c9a696994c7927143241"
   },
   {
-    "path": "harness/run-linux.py",
-    "original_sha256": "2679401a8ee0802ed763a3e3bac62dccac89e28ad020ea95b80b2517e4b84569",
-    "retained_sha256": "2679401a8ee0802ed763a3e3bac62dccac89e28ad020ea95b80b2517e4b84569"
-  },
-  {
     "path": "harness.stderr.gz",
     "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "retained_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"

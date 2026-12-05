@@ -45,21 +45,6 @@
     "retained_sha256": "f8b6a4dc90bc19e34649ddcad3777dbf77661a04c4f61ca9ea970194e891bd0d"
   },
   {
-    "path": "measure.py",
-    "original_sha256": "1526c0ce7168f12c239f006ab9d967592043e658250a1a1b2846b3f065cf5e39",
-    "retained_sha256": "1526c0ce7168f12c239f006ab9d967592043e658250a1a1b2846b3f065cf5e39"
-  },
-  {
-    "path": "final-measure.py",
-    "original_sha256": "773c828980e63511c0d17de81e17e5ec4705438e597f0be100ae3e9f7592500e",
-    "retained_sha256": "773c828980e63511c0d17de81e17e5ec4705438e597f0be100ae3e9f7592500e"
-  },
-  {
-    "path": "full-result.py.gz",
-    "original_sha256": "a5af698b7cf0da4e67a1aeea1c739fea09daacd6230c2a1a2a394650d13408a0",
-    "retained_sha256": "e583fe416a1132790b9d253eb5e59830f1b93ee8f78b140601786f922ddd84af"
-  },
-  {
     "path": "before-timing/UTF8Benchmarks.md.gz",
     "original_sha256": "21e37d4b376d56777ba8a3c85baf24d488d0a496ed3264b0d9f5ef5313010b7e",
     "retained_sha256": "8acd4fcd718ffd4acee4cf50ae0a1ddce55c28f64a0f3ea3213155a35d524831"

@@ -1,0 +1,177 @@
+{
+  "note": "One-off Python measurement scripts retired from the archived benchmark data on 5 December 2026 to keep the repository to one language. Restore one with: git show <last_commit>:<path>.",
+  "retired_on": "2026-12-05",
+  "last_commit": "456dd358cdcf1576cdaa102ee645f5c294d31360",
+  "scripts": [
+    {
+      "path": "Docs/BenchmarkData/m7-final-x64-2026-11-22/final-measure.py",
+      "sha256": "3d8b3de2c807e99a6c2a56b66a396ff64fbfdb220ddd7aadc7a45e273e01ac8b",
+      "lines": 70
+    },
+    {
+      "path": "Docs/BenchmarkData/m7-fuzz-2026-11-22/harness/run-linux.py",
+      "sha256": "2679401a8ee0802ed763a3e3bac62dccac89e28ad020ea95b80b2517e4b84569",
+      "lines": 133
+    },
+    {
+      "path": "Docs/BenchmarkData/m7-hardening-full-2026-11-22/analyse.py",
+      "sha256": "7015c5ca7dc96caa0eb247ea2bb2215f77fe409d81ba65f5baa7c48ff120237d",
+      "lines": 120
+    },
+    {
+      "path": "Docs/BenchmarkData/m7-html-copies-2026-11-22/countermeasure.py",
+      "sha256": "34ffe785c1c19ab575a7b57b6fc19a1191c8f46f3e061f5758193b4cbb5fcd2c",
+      "lines": 21
+    },
+    {
+      "path": "Docs/BenchmarkData/m7-html-copies-2026-11-22/measure.py",
+      "sha256": "b9f429c9bb48f68fa7a9ed171115c75fe69ba7e2339251e5a22643114e8abfb0",
+      "lines": 19
+    },
+    {
+      "path": "Docs/BenchmarkData/m7-inline-input-2026-11-22/checks/mac-b.py",
+      "sha256": "4157b1e7843295dd42b91fde7a9e4f122a2857727f2447ebc3798caec43c5ffa",
+      "lines": 16
+    },
+    {
+      "path": "Docs/BenchmarkData/m7-inline-input-2026-11-22/checks/measure-m5.py",
+      "sha256": "9a8306f23a06bb32baa604b0b8ec96a451127ae3caab8e45baeb625f9b3774e8",
+      "lines": 19
+    },
+    {
+      "path": "Docs/BenchmarkData/m7-inline-input-2026-11-22/checks/measure.py",
+      "sha256": "b9f429c9bb48f68fa7a9ed171115c75fe69ba7e2339251e5a22643114e8abfb0",
+      "lines": 19
+    },
+    {
+      "path": "Docs/BenchmarkData/m7-inline-input-2026-11-22/checks/native-focused-sequence.py",
+      "sha256": "2e4e9fd61dd37c9c3e015c1a1de47859804880d9eaaf9bd747baf7f5224c3578",
+      "lines": 14
+    },
+    {
+      "path": "Docs/BenchmarkData/m7-inline-input-2026-11-22/checks/repeat-b.py",
+      "sha256": "c1f3009b9d20d7edc9ae7ede1537dc3d99bcd00503766dc2926162adf75664aa",
+      "lines": 6
+    },
+    {
+      "path": "Docs/BenchmarkData/m7-inline-input-2026-11-22/checks/repeat.py",
+      "sha256": "f0064c52b166d33835dc2d405444ac81a0d78094f09f4897dfc337ccafba7ec0",
+      "lines": 19
+    },
+    {
+      "path": "Docs/BenchmarkData/m7-inline-input-2026-11-22/checks/resume-native-b.py",
+      "sha256": "96a74e6e326715bf6722d8317aceeca4f1735192ac4dd54899ef9caa6dbced4d",
+      "lines": 15
+    },
+    {
+      "path": "Docs/BenchmarkData/m7-inline-input-2026-11-22/checks/run-focused.py",
+      "sha256": "7b9d4ac05865093216f63487fb0c37740d02e2abcea56d4c85bf54ba4d7ce94d",
+      "lines": 32
+    },
+    {
+      "path": "Docs/BenchmarkData/m7-inline-input-2026-11-22/checks/run-hardening-direct.py",
+      "sha256": "e05f591d376d172d38f0f501169fe82d51f3ee825b5d0f5bcc939c5f79672d7b",
+      "lines": 31
+    },
+    {
+      "path": "Docs/BenchmarkData/m7-inline-input-2026-11-22/checks/run-native-b.py",
+      "sha256": "8b3d1f4cd4931a6e773882b01a2fd80c87416481b68086f1fd265ec0d11ac951",
+      "lines": 14
+    },
+    {
+      "path": "Docs/BenchmarkData/m7-inline-input-2026-11-22/checks/run-parser.initial.py",
+      "sha256": "76eed21e079937ee2e459aca7a67d807efcce877f21b3bccc4b494177d8a5ca3",
+      "lines": 17
+    },
+    {
+      "path": "Docs/BenchmarkData/m7-inline-input-2026-11-22/checks/run-parser.py",
+      "sha256": "00060b8b2f9e42541c954cf74ee33ae51a7219403890e047c7bafdd922d2c808",
+      "lines": 31
+    },
+    {
+      "path": "Docs/BenchmarkData/m7-inline-input-2026-11-22/checks/run-utf8.py",
+      "sha256": "aefdb191ccc7389cabd8e9d6e160446d1a2bc9945a7fa53ed60f136111df220c",
+      "lines": 31
+    },
+    {
+      "path": "Docs/BenchmarkData/m7-inline-input-2026-11-22/checks/validate-native.py",
+      "sha256": "85325251fd6d20c48c517240eeea6626c31f71398be68c3793776a0a0f8f3c66",
+      "lines": 14
+    },
+    {
+      "path": "Docs/BenchmarkData/m7-inline-input-2026-11-22/native/native-focused-sequence.py",
+      "sha256": "2e4e9fd61dd37c9c3e015c1a1de47859804880d9eaaf9bd747baf7f5224c3578",
+      "lines": 14
+    },
+    {
+      "path": "Docs/BenchmarkData/m7-inline-input-2026-11-22/native/pack-resource.py",
+      "sha256": "3f799da0c98ae7f7f895af5abc6b40696f46cbe641a4998e0a7acb1f3c2dccad",
+      "lines": 15
+    },
+    {
+      "path": "Docs/BenchmarkData/m7-inline-input-2026-11-22/native/resume-native-b.py",
+      "sha256": "96a74e6e326715bf6722d8317aceeca4f1735192ac4dd54899ef9caa6dbced4d",
+      "lines": 15
+    },
+    {
+      "path": "Docs/BenchmarkData/m7-inline-input-2026-11-22/native/run-focused.py",
+      "sha256": "7b9d4ac05865093216f63487fb0c37740d02e2abcea56d4c85bf54ba4d7ce94d",
+      "lines": 32
+    },
+    {
+      "path": "Docs/BenchmarkData/m7-inline-input-2026-11-22/native/run-hardening-direct.py",
+      "sha256": "e05f591d376d172d38f0f501169fe82d51f3ee825b5d0f5bcc939c5f79672d7b",
+      "lines": 31
+    },
+    {
+      "path": "Docs/BenchmarkData/m7-inline-input-2026-11-22/native/run-native-b.py",
+      "sha256": "8b3d1f4cd4931a6e773882b01a2fd80c87416481b68086f1fd265ec0d11ac951",
+      "lines": 14
+    },
+    {
+      "path": "Docs/BenchmarkData/m7-inline-input-2026-11-22/native/run-parser.initial.py",
+      "sha256": "76eed21e079937ee2e459aca7a67d807efcce877f21b3bccc4b494177d8a5ca3",
+      "lines": 17
+    },
+    {
+      "path": "Docs/BenchmarkData/m7-inline-input-2026-11-22/native/run-parser.py",
+      "sha256": "00060b8b2f9e42541c954cf74ee33ae51a7219403890e047c7bafdd922d2c808",
+      "lines": 31
+    },
+    {
+      "path": "Docs/BenchmarkData/m7-inline-input-2026-11-22/native/run-utf8.py",
+      "sha256": "aefdb191ccc7389cabd8e9d6e160446d1a2bc9945a7fa53ed60f136111df220c",
+      "lines": 31
+    },
+    {
+      "path": "Docs/BenchmarkData/m7-inline-input-2026-11-22/native/validate-native.py",
+      "sha256": "85325251fd6d20c48c517240eeea6626c31f71398be68c3793776a0a0f8f3c66",
+      "lines": 14
+    },
+    {
+      "path": "Docs/BenchmarkData/m7-scan-evaluation-2026-11-22/harness/run.py",
+      "sha256": "d359a0ff77f822bff7140c2b870ebeab709ebfc9d3e2e209f5ce596c32169550",
+      "lines": 120
+    },
+    {
+      "path": "Docs/BenchmarkData/m7-scan-evaluation-2026-11-22/preparation-five-variants/harness/run.py",
+      "sha256": "b0f29eefd08e33981662c368137622a1c7918acf2ca110b8c2aa2e50846b1d93",
+      "lines": 120
+    },
+    {
+      "path": "Docs/BenchmarkData/m7-utf8-2026-11-22/final-measure.py",
+      "sha256": "773c828980e63511c0d17de81e17e5ec4705438e597f0be100ae3e9f7592500e",
+      "lines": 48
+    },
+    {
+      "path": "Docs/BenchmarkData/m7-utf8-2026-11-22/full-result.py.gz",
+      "sha256": "e583fe416a1132790b9d253eb5e59830f1b93ee8f78b140601786f922ddd84af",
+      "lines": 22
+    },
+    {
+      "path": "Docs/BenchmarkData/m7-utf8-2026-11-22/measure.py",
+      "sha256": "1526c0ce7168f12c239f006ab9d967592043e658250a1a1b2846b3f065cf5e39",
+      "lines": 48
+    }
+  ]
+}
