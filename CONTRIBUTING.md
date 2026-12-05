@@ -19,8 +19,7 @@ checkout may be required. Preserve historical validation records as history.
    `Tests/SetzerSpecTests/Resources/baseline.json` in the same commit. Never
    remove a protected example to hide a regression.
 3. Run `swift test`; after changes to the repository tools, also run
-   `swift test --package-path Tools/SetzerTools`, and after changes to the
-   remaining Python scripts `python3 -I -m unittest discover -s Scripts`. For speed-relevant changes,
+   `swift test --package-path Tools/SetzerTools`. For speed-relevant changes,
    prepare the benchmark build/list and follow the measurement instructions
    in [performance measurements](Docs/Development.md#performance-measurements),
    including the direct driver for native Linux. Obtain the owner's confirmation before full benchmark runs

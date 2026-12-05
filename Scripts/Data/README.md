@@ -10,7 +10,8 @@
   Generation uses C/F mappings for full, locale-independent non-Turkic folding;
   S/T mappings are intentionally excluded.
 
-`Scripts/generate_inline_tables.py` regenerates the checked-in Swift source
-without network access. `Scripts/test_inline_tables.py` protects the exact
-input SHA-256 digests and byte-identical generation. Updating these pinned
+`swift run --package-path Tools/SetzerTools setzer-tools inline-tables`
+regenerates the checked-in Swift source without network access; add `--check`
+to compare only. The tool tests protect the exact input SHA-256 digests and
+byte-identical generation. Updating these pinned
 inputs is a separate, reviewable data change.

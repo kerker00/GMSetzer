@@ -6,10 +6,12 @@ by the MIT licence of GMSetzer.
 | File | Source | Licence |
 | --- | --- | --- |
 | `commonmark-0.31.2.json` | [CommonMark Spec 0.31.2](https://spec.commonmark.org/0.31.2/), `spec.json` | [CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), © John MacFarlane |
-| `gfm-0.29.json` | GFM 0.29-derived `test/spec.txt`, pinned to [swift-cmark revision 08ddb528](https://github.com/swiftlang/swift-cmark/blob/08ddb528923cc1a6527e02b7a1aee9e516ca749a/test/spec.txt), a fork of [cmark-gfm](https://github.com/github/cmark-gfm); converted by `Scripts/convert-gfm-spec.py` | [CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), © John MacFarlane, GitHub |
+| `gfm-0.29.json` | GFM 0.29-derived `test/spec.txt`, pinned to [swift-cmark revision 08ddb528](https://github.com/swiftlang/swift-cmark/blob/08ddb528923cc1a6527e02b7a1aee9e516ca749a/test/spec.txt), a fork of [cmark-gfm](https://github.com/github/cmark-gfm); converted by `setzer-tools update-specs` (`Tools/SetzerTools`) | [CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), © John MacFarlane, GitHub |
 
-Regenerate with `Scripts/update-specs.sh`. URLs/revisions and SHA-256 digests
-are fixed in that script; a changed download leaves both fixtures untouched.
+Regenerate with `swift run --package-path Tools/SetzerTools setzer-tools
+update-specs`. URLs/revisions and SHA-256 digests are fixed in
+`Tools/SetzerTools/Sources/SetzerToolsCore/Generators.swift`; a changed
+download leaves both fixtures untouched.
 Updating versions or source digests is a separate reviewed corpus change.
 The pinned Swift fork reproduces the existing fixture without changes.
 

@@ -46,8 +46,8 @@ M2 inline reference material
 
 The entity table in Sources/SetzerSyntax/InlineTables.swift is regenerated
 from swift-cmark src/entities.inc at revision
-08ddb528923cc1a6527e02b7a1aee9e516ca749a. Scripts/generate_inline_tables.py
-records pinned input hashes. The 2,125 entity names are the semicolon-terminated
+08ddb528923cc1a6527e02b7a1aee9e516ca749a. The generator
+(`setzer-tools inline-tables` in Tools/SetzerTools) records pinned input hashes. The 2,125 entity names are the semicolon-terminated
 HTML5 names; CommonMark does not accept the 106 legacy no-semicolon aliases.
 The full non-Turkic case-fold table is generated from official Unicode 17.0.0
 C/F mappings at https://www.unicode.org/Public/17.0.0/ucd/CaseFolding.txt.
