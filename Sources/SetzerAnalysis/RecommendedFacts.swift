@@ -135,6 +135,11 @@ final class RecommendedFacts {
     }
 
     private var referenceStorage: LintReferenceFacts?
+    private var linkStorage: LintLinkFacts?
+    var linkSource: LintLinkFacts {
+        if let linkStorage { return linkStorage }
+        let value = LintLinkFacts(self); linkStorage = value; return value
+    }
     private var codeStorage: LintCodeFacts?
     var code: LintCodeFacts {
         if let codeStorage { return codeStorage }

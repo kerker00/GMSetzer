@@ -1,0 +1,1834 @@
+[
+  {
+    "name": "bare-url: http",
+    "rule": "bare-url",
+    "source": "https://harbor.invalid/map\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD034"
+  },
+  {
+    "name": "bare-url: www",
+    "rule": "bare-url",
+    "source": "www.harbor.invalid\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD034"
+  },
+  {
+    "name": "bare-url: email",
+    "rule": "bare-url",
+    "source": "map@harbor.invalid\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD034"
+  },
+  {
+    "name": "bare-url: angle",
+    "rule": "bare-url",
+    "source": "<https://harbor.invalid/map>\n",
+    "lines": [],
+    "reference": "MD034"
+  },
+  {
+    "name": "bare-url: inline",
+    "rule": "bare-url",
+    "source": "[Harbor](https://harbor.invalid)\n",
+    "lines": [],
+    "reference": "MD034"
+  },
+  {
+    "name": "bare-url: reference definition",
+    "rule": "bare-url",
+    "source": "[map]: https://harbor.invalid\n",
+    "lines": [],
+    "reference": "MD034"
+  },
+  {
+    "name": "bare-url: possible reference",
+    "rule": "bare-url",
+    "source": "[https://harbor.invalid]\n",
+    "lines": [],
+    "reference": "MD034"
+  },
+  {
+    "name": "bare-url: code",
+    "rule": "bare-url",
+    "source": "`https://harbor.invalid`\n",
+    "lines": [],
+    "reference": "MD034"
+  },
+  {
+    "name": "bare-url: fence",
+    "rule": "bare-url",
+    "source": "```\nhttps://harbor.invalid\n```\n",
+    "lines": [],
+    "reference": "MD034"
+  },
+  {
+    "name": "bare-url: html",
+    "rule": "bare-url",
+    "source": "<div>\nhttps://harbor.invalid\n</div>\n",
+    "lines": [],
+    "reference": "MD034"
+  },
+  {
+    "name": "bare-url: link label",
+    "rule": "bare-url",
+    "source": "[https://harbor.invalid](/map)\n",
+    "lines": [],
+    "reference": "MD034"
+  },
+  {
+    "name": "bare-url: several",
+    "rule": "bare-url",
+    "source": "https://harbor.invalid, map@harbor.invalid.\n",
+    "lines": [
+      1,
+      1
+    ],
+    "reference": "MD034"
+  },
+  {
+    "name": "bare-url: quoted unicode",
+    "rule": "bare-url",
+    "source": "﻿> Ä😀 https://harbor.invalid\r\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD034"
+  },
+  {
+    "name": "bare-url: url punctuation",
+    "rule": "bare-url",
+    "source": "See https://harbor.invalid/map).\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD034"
+  },
+  {
+    "name": "bare-url: ftp is out of profile",
+    "rule": "bare-url",
+    "source": "ftp://harbor.invalid\n",
+    "lines": [],
+    "reference": "MD034"
+  },
+  {
+    "name": "bare-url: parenthesised path",
+    "rule": "bare-url",
+    "source": "https://harbor.invalid/map_(bay)\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD034"
+  },
+  {
+    "name": "bare-url: image alt",
+    "rule": "bare-url",
+    "source": "![https://harbor.invalid](/map)\n",
+    "lines": [],
+    "reference": "MD034"
+  },
+  {
+    "name": "reversed-link: relative",
+    "rule": "reversed-link",
+    "source": "(Harbor)[/map]\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD011"
+  },
+  {
+    "name": "reversed-link: word",
+    "rule": "reversed-link",
+    "source": "(Harbor)[map]\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD011"
+  },
+  {
+    "name": "reversed-link: image",
+    "rule": "reversed-link",
+    "source": "!(Harbor)[/map]\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD011"
+  },
+  {
+    "name": "reversed-link: proper",
+    "rule": "reversed-link",
+    "source": "[Harbor](/map)\n",
+    "lines": [],
+    "reference": "MD011"
+  },
+  {
+    "name": "reversed-link: footnote",
+    "rule": "reversed-link",
+    "source": "(Harbor)[^1]\n",
+    "lines": [],
+    "reference": "MD011"
+  },
+  {
+    "name": "reversed-link: nested",
+    "rule": "reversed-link",
+    "source": "(one (two))[https://harbor.invalid]\n",
+    "lines": [],
+    "reference": "MD011"
+  },
+  {
+    "name": "reversed-link: code",
+    "rule": "reversed-link",
+    "source": "`(Harbor)[/map]`\n",
+    "lines": [],
+    "reference": "MD011"
+  },
+  {
+    "name": "reversed-link: escaped",
+    "rule": "reversed-link",
+    "source": "\\(Harbor)[/map]\n",
+    "lines": [],
+    "reference": "MD011"
+  },
+  {
+    "name": "reversed-link: several",
+    "rule": "reversed-link",
+    "source": "(Harbor)[/map] and (Bay)[/bay]\n",
+    "lines": [
+      1,
+      1
+    ],
+    "reference": "MD011"
+  },
+  {
+    "name": "reversed-link: multiline",
+    "rule": "reversed-link",
+    "source": "(Harbor\nSound)[/map]\n",
+    "lines": [],
+    "reference": "MD011"
+  },
+  {
+    "name": "reversed-link: resolved shortcut",
+    "rule": "reversed-link",
+    "source": "(Harbor)[map]\n\n[map]: /map\n",
+    "lines": [],
+    "reference": "MD011",
+    "divergence": "A resolved shortcut reference is a real link, so the parenthesised text before it is not reversed link syntax; markdownlint matches the bracket pattern textually and reports it."
+  },
+  {
+    "name": "reversed-link: unicode",
+    "rule": "reversed-link",
+    "source": "﻿> (Ä😀)[/map]\r\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD011"
+  },
+  {
+    "name": "reversed-link: code crossed",
+    "rule": "reversed-link",
+    "source": "(Harbor `code`)[/map]\n",
+    "lines": [],
+    "reference": "MD011"
+  },
+  {
+    "name": "link-text-whitespace: leading",
+    "rule": "link-text-whitespace",
+    "source": "[ Harbor](/map)\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD039"
+  },
+  {
+    "name": "link-text-whitespace: trailing",
+    "rule": "link-text-whitespace",
+    "source": "[Harbor ](/map)\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD039"
+  },
+  {
+    "name": "link-text-whitespace: both",
+    "rule": "link-text-whitespace",
+    "source": "[ Harbor ](/map)\n",
+    "lines": [
+      1,
+      1
+    ],
+    "reference": "MD039"
+  },
+  {
+    "name": "link-text-whitespace: all spaces",
+    "rule": "link-text-whitespace",
+    "source": "[   ](/map)\n",
+    "lines": [
+      1,
+      1
+    ],
+    "reference": "MD039"
+  },
+  {
+    "name": "link-text-whitespace: plain",
+    "rule": "link-text-whitespace",
+    "source": "[Harbor](/map)\n",
+    "lines": [],
+    "reference": "MD039"
+  },
+  {
+    "name": "link-text-whitespace: image excluded",
+    "rule": "link-text-whitespace",
+    "source": "![ Harbor ](/map)\n",
+    "lines": [],
+    "reference": "MD039"
+  },
+  {
+    "name": "link-text-whitespace: autolink",
+    "rule": "link-text-whitespace",
+    "source": "<https://harbor.invalid>\n",
+    "lines": [],
+    "reference": "MD039"
+  },
+  {
+    "name": "link-text-whitespace: reference",
+    "rule": "link-text-whitespace",
+    "source": "[ Harbor ][map]\n\n[map]: /map\n",
+    "lines": [
+      1,
+      1
+    ],
+    "reference": "MD039"
+  },
+  {
+    "name": "link-text-whitespace: collapsed",
+    "rule": "link-text-whitespace",
+    "source": "[ Harbor ][]\n\n[Harbor]: /map\n",
+    "lines": [
+      1,
+      1
+    ],
+    "reference": "MD039"
+  },
+  {
+    "name": "link-text-whitespace: shortcut",
+    "rule": "link-text-whitespace",
+    "source": "[ Harbor ]\n\n[Harbor]: /map\n",
+    "lines": [
+      1,
+      1
+    ],
+    "reference": "MD039"
+  },
+  {
+    "name": "link-text-whitespace: multiline",
+    "rule": "link-text-whitespace",
+    "source": "[ one\n two ](/map)\n",
+    "lines": [
+      1,
+      2
+    ],
+    "reference": "MD039"
+  },
+  {
+    "name": "link-text-whitespace: markup",
+    "rule": "link-text-whitespace",
+    "source": "[ **Harbor** ](/map)\n",
+    "lines": [
+      1,
+      1
+    ],
+    "reference": "MD039"
+  },
+  {
+    "name": "link-text-whitespace: unicode quoted",
+    "rule": "link-text-whitespace",
+    "source": "﻿> [ Ä😀 ](/map)\r\n",
+    "lines": [
+      1,
+      1
+    ],
+    "reference": "MD039"
+  },
+  {
+    "name": "link-text-whitespace: tabs",
+    "rule": "link-text-whitespace",
+    "source": "[\tHarbor\t](/map)\n",
+    "lines": [
+      1,
+      1
+    ],
+    "reference": "MD039"
+  },
+  {
+    "name": "link-text-whitespace: entity space is content",
+    "rule": "link-text-whitespace",
+    "source": "[&#32;Harbor&#32;](/map)\n",
+    "lines": [],
+    "reference": "MD039"
+  },
+  {
+    "name": "link-text-whitespace: code padding protected",
+    "rule": "link-text-whitespace",
+    "source": "[` Harbor `](/map)\n",
+    "lines": [],
+    "reference": "MD039"
+  },
+  {
+    "name": "link-image-style: autolink default",
+    "rule": "link-image-style",
+    "source": "<https://harbor.invalid>\n",
+    "lines": [],
+    "reference": "MD054"
+  },
+  {
+    "name": "link-image-style: autolink disabled",
+    "rule": "link-image-style",
+    "source": "<https://harbor.invalid>\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "autolink": false
+    },
+    "reference": "MD054"
+  },
+  {
+    "name": "link-image-style: autolink explicit true",
+    "rule": "link-image-style",
+    "source": "<https://harbor.invalid>\n",
+    "lines": [],
+    "options": {
+      "autolink": true
+    },
+    "reference": "MD054"
+  },
+  {
+    "name": "link-image-style: inline default",
+    "rule": "link-image-style",
+    "source": "[Harbor](/map)\n",
+    "lines": [],
+    "reference": "MD054"
+  },
+  {
+    "name": "link-image-style: inline disabled",
+    "rule": "link-image-style",
+    "source": "[Harbor](/map)\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "inline": false
+    },
+    "reference": "MD054"
+  },
+  {
+    "name": "link-image-style: inline explicit true",
+    "rule": "link-image-style",
+    "source": "[Harbor](/map)\n",
+    "lines": [],
+    "options": {
+      "inline": true
+    },
+    "reference": "MD054"
+  },
+  {
+    "name": "link-image-style: full default",
+    "rule": "link-image-style",
+    "source": "[Harbor][map]\n\n[map]: /map\n",
+    "lines": [],
+    "reference": "MD054"
+  },
+  {
+    "name": "link-image-style: full disabled",
+    "rule": "link-image-style",
+    "source": "[Harbor][map]\n\n[map]: /map\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "full": false
+    },
+    "reference": "MD054"
+  },
+  {
+    "name": "link-image-style: full explicit true",
+    "rule": "link-image-style",
+    "source": "[Harbor][map]\n\n[map]: /map\n",
+    "lines": [],
+    "options": {
+      "full": true
+    },
+    "reference": "MD054"
+  },
+  {
+    "name": "link-image-style: collapsed default",
+    "rule": "link-image-style",
+    "source": "[map][]\n\n[map]: /map\n",
+    "lines": [],
+    "reference": "MD054"
+  },
+  {
+    "name": "link-image-style: collapsed disabled",
+    "rule": "link-image-style",
+    "source": "[map][]\n\n[map]: /map\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "collapsed": false
+    },
+    "reference": "MD054"
+  },
+  {
+    "name": "link-image-style: collapsed explicit true",
+    "rule": "link-image-style",
+    "source": "[map][]\n\n[map]: /map\n",
+    "lines": [],
+    "options": {
+      "collapsed": true
+    },
+    "reference": "MD054"
+  },
+  {
+    "name": "link-image-style: shortcut default",
+    "rule": "link-image-style",
+    "source": "[map]\n\n[map]: /map\n",
+    "lines": [],
+    "reference": "MD054"
+  },
+  {
+    "name": "link-image-style: shortcut disabled",
+    "rule": "link-image-style",
+    "source": "[map]\n\n[map]: /map\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "shortcut": false
+    },
+    "reference": "MD054"
+  },
+  {
+    "name": "link-image-style: shortcut explicit true",
+    "rule": "link-image-style",
+    "source": "[map]\n\n[map]: /map\n",
+    "lines": [],
+    "options": {
+      "shortcut": true
+    },
+    "reference": "MD054"
+  },
+  {
+    "name": "link-image-style: url_inline default",
+    "rule": "link-image-style",
+    "source": "[https://harbor.invalid](https://harbor.invalid)\n",
+    "lines": [],
+    "reference": "MD054"
+  },
+  {
+    "name": "link-image-style: url_inline disabled",
+    "rule": "link-image-style",
+    "source": "[https://harbor.invalid](https://harbor.invalid)\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "url_inline": false
+    },
+    "reference": "MD054"
+  },
+  {
+    "name": "link-image-style: url_inline explicit true",
+    "rule": "link-image-style",
+    "source": "[https://harbor.invalid](https://harbor.invalid)\n",
+    "lines": [],
+    "options": {
+      "url_inline": true
+    },
+    "reference": "MD054"
+  },
+  {
+    "name": "link-image-style: image inline",
+    "rule": "link-image-style",
+    "source": "![Harbor](/map)\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "inline": false
+    },
+    "reference": "MD054"
+  },
+  {
+    "name": "link-image-style: image full",
+    "rule": "link-image-style",
+    "source": "![Harbor][map]\n\n[map]: /map\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "full": false
+    },
+    "reference": "MD054"
+  },
+  {
+    "name": "link-image-style: email autolink",
+    "rule": "link-image-style",
+    "source": "<map@harbor.invalid>\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "autolink": false
+    },
+    "reference": "MD054"
+  },
+  {
+    "name": "link-image-style: bare unaffected",
+    "rule": "link-image-style",
+    "source": "https://harbor.invalid\n",
+    "lines": [],
+    "options": {
+      "autolink": false
+    },
+    "reference": "MD054"
+  },
+  {
+    "name": "link-image-style: url title exempt",
+    "rule": "link-image-style",
+    "source": "[https://harbor.invalid](https://harbor.invalid \"Harbor\")\n",
+    "lines": [],
+    "options": {
+      "url_inline": false
+    },
+    "reference": "MD054"
+  },
+  {
+    "name": "link-image-style: relative text exempt",
+    "rule": "link-image-style",
+    "source": "[/map](/map)\n",
+    "lines": [],
+    "options": {
+      "url_inline": false
+    },
+    "reference": "MD054"
+  },
+  {
+    "name": "link-image-style: image url label exempt",
+    "rule": "link-image-style",
+    "source": "![https://harbor.invalid](https://harbor.invalid)\n",
+    "lines": [],
+    "options": {
+      "url_inline": false
+    },
+    "reference": "MD054"
+  },
+  {
+    "name": "link-image-style: multiline inline",
+    "rule": "link-image-style",
+    "source": "[Harbor\nSound](/map)\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "inline": false
+    },
+    "reference": "MD054"
+  },
+  {
+    "name": "link-image-style: inline then prose",
+    "rule": "link-image-style",
+    "source": "Text [Harbor](/map) tail\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "inline": false
+    },
+    "reference": "MD054"
+  },
+  {
+    "name": "link-image-style: quoted",
+    "rule": "link-image-style",
+    "source": "﻿> [Ä😀](/map)\r\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "inline": false
+    },
+    "reference": "MD054"
+  },
+  {
+    "name": "shortcut-reference: link",
+    "rule": "shortcut-reference",
+    "source": "[map]\n\n[map]: /map\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "shortcut-reference: image",
+    "rule": "shortcut-reference",
+    "source": "![map]\n\n[map]: /map\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "shortcut-reference: unresolved",
+    "rule": "shortcut-reference",
+    "source": "[map]\n",
+    "lines": []
+  },
+  {
+    "name": "shortcut-reference: full",
+    "rule": "shortcut-reference",
+    "source": "[map][map]\n\n[map]: /map\n",
+    "lines": []
+  },
+  {
+    "name": "shortcut-reference: collapsed",
+    "rule": "shortcut-reference",
+    "source": "[map][]\n\n[map]: /map\n",
+    "lines": []
+  },
+  {
+    "name": "shortcut-reference: inline",
+    "rule": "shortcut-reference",
+    "source": "[map](/map)\n",
+    "lines": []
+  },
+  {
+    "name": "shortcut-reference: nested image",
+    "rule": "shortcut-reference",
+    "source": "[![map]](/guide)\n\n[map]: /map\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "unneeded-full-reference: same",
+    "rule": "unneeded-full-reference",
+    "source": "[map][map]\n\n[map]: /map\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "unneeded-full-reference: image",
+    "rule": "unneeded-full-reference",
+    "source": "![map][MAP]\n\n[map]: /map\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "unneeded-full-reference: different",
+    "rule": "unneeded-full-reference",
+    "source": "[Harbor][map]\n\n[map]: /map\n",
+    "lines": []
+  },
+  {
+    "name": "unneeded-full-reference: collapsed",
+    "rule": "unneeded-full-reference",
+    "source": "[map][]\n\n[map]: /map\n",
+    "lines": []
+  },
+  {
+    "name": "unneeded-full-reference: unresolved",
+    "rule": "unneeded-full-reference",
+    "source": "[map][map]\n",
+    "lines": []
+  },
+  {
+    "name": "unneeded-full-reference: unicode folding",
+    "rule": "unneeded-full-reference",
+    "source": "[Straße][STRASSE]\n\n[Strasse]: /map\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "unneeded-full-reference: entities are compared as written",
+    "rule": "unneeded-full-reference",
+    "source": "[A&amp;B][a&b]\n\n[a&b]: /map\n",
+    "lines": []
+  },
+  {
+    "name": "unneeded-full-reference: space collapse",
+    "rule": "unneeded-full-reference",
+    "source": "[Map  Bay][map bay]\n\n[map bay]: /map\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "definition-case: uppercase",
+    "rule": "definition-case",
+    "source": "[Map]: /map\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "definition-case: lowercase",
+    "rule": "definition-case",
+    "source": "[map]: /map\n",
+    "lines": []
+  },
+  {
+    "name": "definition-case: unicode",
+    "rule": "definition-case",
+    "source": "[ÄBC]: /map\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "definition-case: entity",
+    "rule": "definition-case",
+    "source": "[&#65;]: /map\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "definition-case: quoted",
+    "rule": "definition-case",
+    "source": "﻿> [MAP]: /map\r\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "definition-case: duplicate still checked",
+    "rule": "definition-case",
+    "source": "[map]: /a\n[MAP]: /b\n",
+    "lines": [
+      2
+    ]
+  },
+  {
+    "name": "definition-case: code",
+    "rule": "definition-case",
+    "source": "```\n[MAP]: /map\n```\n",
+    "lines": []
+  },
+  {
+    "name": "definition-spacing: repeated",
+    "rule": "definition-spacing",
+    "source": "[map  bay]: /map\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "definition-spacing: edges",
+    "rule": "definition-spacing",
+    "source": "[ map ]: /map\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "definition-spacing: tab",
+    "rule": "definition-spacing",
+    "source": "[map\t\tbay]: /map\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "definition-spacing: single",
+    "rule": "definition-spacing",
+    "source": "[map bay]: /map\n",
+    "lines": []
+  },
+  {
+    "name": "definition-spacing: multiline",
+    "rule": "definition-spacing",
+    "source": "[map\n bay]: /map\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "definition-spacing: entity",
+    "rule": "definition-spacing",
+    "source": "[map&#32;&#32;bay]: /map\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "definition-spacing: quoted",
+    "rule": "definition-spacing",
+    "source": "> [ map ]: /map\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "definition-sort: sorted",
+    "rule": "definition-sort",
+    "source": "[a]: /a\n[b]: /b\n",
+    "lines": []
+  },
+  {
+    "name": "definition-sort: unsorted",
+    "rule": "definition-sort",
+    "source": "[b]: /b\n[a]: /a\n",
+    "lines": [
+      2
+    ]
+  },
+  {
+    "name": "definition-sort: blank still siblings",
+    "rule": "definition-sort",
+    "source": "[b]: /b\n\n[a]: /a\n",
+    "lines": [
+      3
+    ]
+  },
+  {
+    "name": "definition-sort: paragraph splits group",
+    "rule": "definition-sort",
+    "source": "[b]: /b\n\nText\n\n[a]: /a\n",
+    "lines": []
+  },
+  {
+    "name": "definition-sort: normalised case",
+    "rule": "definition-sort",
+    "source": "[B]: /b\n[A]: /a\n",
+    "lines": [
+      2
+    ]
+  },
+  {
+    "name": "definition-sort: quote",
+    "rule": "definition-sort",
+    "source": "> [b]: /b\n> [a]: /a\n",
+    "lines": [
+      2
+    ]
+  },
+  {
+    "name": "definition-sort: containers independent",
+    "rule": "definition-sort",
+    "source": "> [z]: /z\n\n[a]: /a\n",
+    "lines": []
+  },
+  {
+    "name": "duplicate-definition: duplicate",
+    "rule": "duplicate-definition",
+    "source": "[map]: /a\n[MAP]: /b\n",
+    "lines": [
+      2
+    ]
+  },
+  {
+    "name": "duplicate-definition: distinct",
+    "rule": "duplicate-definition",
+    "source": "[a]: /a\n[b]: /a\n",
+    "lines": []
+  },
+  {
+    "name": "duplicate-definition: unicode folding",
+    "rule": "duplicate-definition",
+    "source": "[Straße]: /a\n[STRASSE]: /b\n",
+    "lines": [
+      2
+    ]
+  },
+  {
+    "name": "duplicate-definition: spacing folded",
+    "rule": "duplicate-definition",
+    "source": "[map bay]: /a\n[ map  bay ]: /b\n",
+    "lines": [
+      2
+    ]
+  },
+  {
+    "name": "duplicate-definition: three",
+    "rule": "duplicate-definition",
+    "source": "[map]: /a\n[map]: /b\n[map]: /c\n",
+    "lines": [
+      2,
+      3
+    ]
+  },
+  {
+    "name": "duplicate-definition: containers global",
+    "rule": "duplicate-definition",
+    "source": "> [map]: /a\n\n[map]: /b\n",
+    "lines": [
+      3
+    ]
+  },
+  {
+    "name": "duplicate-definition: entities are compared as written",
+    "rule": "duplicate-definition",
+    "source": "[a&b]: /a\n[a&amp;b]: /b\n",
+    "lines": []
+  },
+  {
+    "name": "duplicate-defined-url: duplicate",
+    "rule": "duplicate-defined-url",
+    "source": "[a]: /map\n[b]: /map\n",
+    "lines": [
+      2
+    ]
+  },
+  {
+    "name": "duplicate-defined-url: label duplicate excluded",
+    "rule": "duplicate-defined-url",
+    "source": "[a]: /map\n[A]: /map\n",
+    "lines": []
+  },
+  {
+    "name": "duplicate-defined-url: case retained",
+    "rule": "duplicate-defined-url",
+    "source": "[a]: /Map\n[b]: /map\n",
+    "lines": []
+  },
+  {
+    "name": "duplicate-defined-url: entities decoded",
+    "rule": "duplicate-defined-url",
+    "source": "[a]: /map?a&b\n[b]: /map?a&amp;b\n",
+    "lines": [
+      2
+    ]
+  },
+  {
+    "name": "duplicate-defined-url: encoding retained",
+    "rule": "duplicate-defined-url",
+    "source": "[a]: /a\n[b]: /%61\n",
+    "lines": []
+  },
+  {
+    "name": "duplicate-defined-url: unicode distinct",
+    "rule": "duplicate-defined-url",
+    "source": "[a]: /café\n[b]: /café\n",
+    "lines": []
+  },
+  {
+    "name": "duplicate-defined-url: titles do not alter destination",
+    "rule": "duplicate-defined-url",
+    "source": "[a]: /map \"One\"\n[b]: /map \"Two\"\n",
+    "lines": [
+      2
+    ]
+  },
+  {
+    "name": "final-definition: end",
+    "rule": "final-definition",
+    "source": "Text\n\n[map]: /map\n",
+    "lines": []
+  },
+  {
+    "name": "final-definition: before content",
+    "rule": "final-definition",
+    "source": "[map]: /map\n\nText\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "final-definition: before heading",
+    "rule": "final-definition",
+    "source": "[map]: /map\n\n# Next\n",
+    "lines": []
+  },
+  {
+    "name": "final-definition: several before content",
+    "rule": "final-definition",
+    "source": "[a]: /a\n[b]: /b\n\nText\n",
+    "lines": [
+      1,
+      2
+    ]
+  },
+  {
+    "name": "final-definition: container edge",
+    "rule": "final-definition",
+    "source": "> [map]: /map\n\nText\n",
+    "lines": []
+  },
+  {
+    "name": "final-definition: before list",
+    "rule": "final-definition",
+    "source": "[map]: /map\n\n- Text\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "final-definition: before code",
+    "rule": "final-definition",
+    "source": "[map]: /map\n\n```\ncode\n```\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "link-title-style: consistent",
+    "rule": "link-title-style",
+    "source": "[a](/a \"One\")\n[b](/b 'Two')\n",
+    "lines": [
+      2
+    ],
+    "options": {}
+  },
+  {
+    "name": "link-title-style: definition establishes first",
+    "rule": "link-title-style",
+    "source": "[a]: /a 'One'\n\n[b](/b \"Two\")\n",
+    "lines": [
+      3
+    ],
+    "options": {}
+  },
+  {
+    "name": "link-title-style: double",
+    "rule": "link-title-style",
+    "source": "[a](/a 'One')\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "style": "double"
+    }
+  },
+  {
+    "name": "link-title-style: single",
+    "rule": "link-title-style",
+    "source": "![a](/a \"One\")\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "style": "single"
+    }
+  },
+  {
+    "name": "link-title-style: parenthesis",
+    "rule": "link-title-style",
+    "source": "[a]: /a \"One\"\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "style": "parenthesis"
+    }
+  },
+  {
+    "name": "link-title-style: already parenthesis",
+    "rule": "link-title-style",
+    "source": "[a](/a (One))\n",
+    "lines": [],
+    "options": {
+      "style": "parenthesis"
+    }
+  },
+  {
+    "name": "link-title-style: unsafe quote substitution",
+    "rule": "link-title-style",
+    "source": "[a](/a 'One \"Two\"')\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "style": "double"
+    }
+  },
+  {
+    "name": "link-title-style: no title",
+    "rule": "link-title-style",
+    "source": "[a](/a)\n",
+    "lines": [],
+    "options": {}
+  },
+  {
+    "name": "link-title-style: multiline title",
+    "rule": "link-title-style",
+    "source": "> [a](/a 'One\n> Two')\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "style": "double"
+    }
+  },
+  {
+    "name": "link-destination-whitespace: literal angle",
+    "rule": "link-destination-whitespace",
+    "source": "[a](< /map >)\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "link-destination-whitespace: percent",
+    "rule": "link-destination-whitespace",
+    "source": "[a](/map%20)\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "link-destination-whitespace: percent leading",
+    "rule": "link-destination-whitespace",
+    "source": "![a](%09/map)\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "link-destination-whitespace: definition",
+    "rule": "link-destination-whitespace",
+    "source": "[a]: </map >\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "link-destination-whitespace: normal target",
+    "rule": "link-destination-whitespace",
+    "source": "[a](/map)\n",
+    "lines": []
+  },
+  {
+    "name": "link-destination-whitespace: internal encoded",
+    "rule": "link-destination-whitespace",
+    "source": "[a](/map%20bay)\n",
+    "lines": []
+  },
+  {
+    "name": "link-destination-whitespace: unicode encoded",
+    "rule": "link-destination-whitespace",
+    "source": "[a](/map%E3%80%80)\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "link-destination-whitespace: reference only once at definition",
+    "rule": "link-destination-whitespace",
+    "source": "[a][map]\n\n[map]: /map%20\n",
+    "lines": [
+      3
+    ]
+  },
+  {
+    "name": "link-confusables: delimiter",
+    "rule": "link-confusables",
+    "source": "[a](https://harbor．invalid)\n",
+    "lines": [
+      1
+    ],
+    "options": {}
+  },
+  {
+    "name": "link-confusables: bidi",
+    "rule": "link-confusables",
+    "source": "[a](/map‮)\n",
+    "lines": [
+      1
+    ],
+    "options": {}
+  },
+  {
+    "name": "link-confusables: percent",
+    "rule": "link-confusables",
+    "source": "[a](/map%EF%BC%8Fbay)\n",
+    "lines": [
+      1
+    ],
+    "options": {}
+  },
+  {
+    "name": "link-confusables: unicode normal",
+    "rule": "link-confusables",
+    "source": "[a](/Ä中文)\n",
+    "lines": [],
+    "options": {}
+  },
+  {
+    "name": "link-confusables: plain",
+    "rule": "link-confusables",
+    "source": "[a](https://harbor.invalid)\n",
+    "lines": [],
+    "options": {}
+  },
+  {
+    "name": "link-confusables: custom",
+    "rule": "link-confusables",
+    "source": "[a](/map)\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "characters": [
+        "map"
+      ]
+    }
+  },
+  {
+    "name": "link-confusables: empty list",
+    "rule": "link-confusables",
+    "source": "[a](/map‮)\n",
+    "lines": [],
+    "options": {
+      "characters": []
+    }
+  },
+  {
+    "name": "link-confusables: definition",
+    "rule": "link-confusables",
+    "source": "[a]: /map​\n",
+    "lines": [
+      1
+    ],
+    "options": {}
+  },
+  {
+    "name": "reference-like-url: label",
+    "rule": "reference-like-url",
+    "source": "[Harbor](map)\n\n[map]: /map\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "reference-like-url: image",
+    "rule": "reference-like-url",
+    "source": "![Harbor](MAP)\n\n[map]: /map\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "reference-like-url: proper inline",
+    "rule": "reference-like-url",
+    "source": "[Harbor](/map)\n\n[map]: /map\n",
+    "lines": []
+  },
+  {
+    "name": "reference-like-url: proper reference",
+    "rule": "reference-like-url",
+    "source": "[Harbor][map]\n\n[map]: /map\n",
+    "lines": []
+  },
+  {
+    "name": "reference-like-url: missing label",
+    "rule": "reference-like-url",
+    "source": "[Harbor](map)\n",
+    "lines": []
+  },
+  {
+    "name": "reference-like-url: unicode fold",
+    "rule": "reference-like-url",
+    "source": "[Harbor](STRASSE)\n\n[Straße]: /map\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "reference-like-url: autolink excluded",
+    "rule": "reference-like-url",
+    "source": "<https://harbor.invalid>\n\n[https://harbor.invalid]: /map\n",
+    "lines": []
+  },
+  {
+    "name": "heading-anchor-collision: punctuation",
+    "rule": "heading-anchor-collision",
+    "source": "## Harbor!\n\n## Harbor?\n",
+    "lines": [
+      3
+    ]
+  },
+  {
+    "name": "heading-anchor-collision: case",
+    "rule": "heading-anchor-collision",
+    "source": "## Harbor\n\n## HARBOR\n",
+    "lines": [
+      3
+    ]
+  },
+  {
+    "name": "heading-anchor-collision: distinct",
+    "rule": "heading-anchor-collision",
+    "source": "## Harbor\n\n## Bay\n",
+    "lines": []
+  },
+  {
+    "name": "heading-anchor-collision: unicode scalar distinct",
+    "rule": "heading-anchor-collision",
+    "source": "## Café\n\n## Café\n",
+    "lines": []
+  },
+  {
+    "name": "heading-anchor-collision: markup",
+    "rule": "heading-anchor-collision",
+    "source": "## *Harbor*\n\n## Harbor\n",
+    "lines": [
+      3
+    ]
+  },
+  {
+    "name": "heading-anchor-collision: quote",
+    "rule": "heading-anchor-collision",
+    "source": "> ## Harbor\n\n## Harbor\n",
+    "lines": [
+      3
+    ]
+  },
+  {
+    "name": "heading-anchor-collision: empty base",
+    "rule": "heading-anchor-collision",
+    "source": "## !!!\n\n## ???\n",
+    "lines": [
+      3
+    ]
+  },
+  {
+    "name": "bare-url: opaque metadata",
+    "rule": "bare-url",
+    "source": "---\nlabel: https://harbor.invalid\nlink: (Harbor)[/map]\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ],
+    "reference": "MD034"
+  },
+  {
+    "name": "bare-url: opaque code",
+    "rule": "bare-url",
+    "source": "```\n[MAP]: /a\n(Harbor)[/map]\n[ Harbor ](/map)\nhttps://harbor.invalid\n```\n",
+    "lines": [],
+    "reference": "MD034"
+  },
+  {
+    "name": "bare-url: foreign grammar explicit",
+    "rule": "bare-url",
+    "source": "Harbor\n",
+    "lines": [],
+    "extensions": [
+      "mdx"
+    ],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "definition-case: opaque metadata",
+    "rule": "definition-case",
+    "source": "---\nlabel: https://harbor.invalid\nlink: (Harbor)[/map]\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "definition-case: opaque code",
+    "rule": "definition-case",
+    "source": "```\n[MAP]: /a\n(Harbor)[/map]\n[ Harbor ](/map)\nhttps://harbor.invalid\n```\n",
+    "lines": []
+  },
+  {
+    "name": "definition-case: foreign grammar explicit",
+    "rule": "definition-case",
+    "source": "Harbor\n",
+    "lines": [],
+    "extensions": [
+      "mdx"
+    ],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "definition-sort: opaque metadata",
+    "rule": "definition-sort",
+    "source": "---\nlabel: https://harbor.invalid\nlink: (Harbor)[/map]\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "definition-sort: opaque code",
+    "rule": "definition-sort",
+    "source": "```\n[MAP]: /a\n(Harbor)[/map]\n[ Harbor ](/map)\nhttps://harbor.invalid\n```\n",
+    "lines": []
+  },
+  {
+    "name": "definition-sort: foreign grammar explicit",
+    "rule": "definition-sort",
+    "source": "Harbor\n",
+    "lines": [],
+    "extensions": [
+      "mdx"
+    ],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "definition-spacing: opaque metadata",
+    "rule": "definition-spacing",
+    "source": "---\nlabel: https://harbor.invalid\nlink: (Harbor)[/map]\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "definition-spacing: opaque code",
+    "rule": "definition-spacing",
+    "source": "```\n[MAP]: /a\n(Harbor)[/map]\n[ Harbor ](/map)\nhttps://harbor.invalid\n```\n",
+    "lines": []
+  },
+  {
+    "name": "definition-spacing: foreign grammar explicit",
+    "rule": "definition-spacing",
+    "source": "Harbor\n",
+    "lines": [],
+    "extensions": [
+      "mdx"
+    ],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "duplicate-defined-url: opaque metadata",
+    "rule": "duplicate-defined-url",
+    "source": "---\nlabel: https://harbor.invalid\nlink: (Harbor)[/map]\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "duplicate-defined-url: opaque code",
+    "rule": "duplicate-defined-url",
+    "source": "```\n[MAP]: /a\n(Harbor)[/map]\n[ Harbor ](/map)\nhttps://harbor.invalid\n```\n",
+    "lines": []
+  },
+  {
+    "name": "duplicate-defined-url: foreign grammar explicit",
+    "rule": "duplicate-defined-url",
+    "source": "Harbor\n",
+    "lines": [],
+    "extensions": [
+      "mdx"
+    ],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "duplicate-definition: opaque metadata",
+    "rule": "duplicate-definition",
+    "source": "---\nlabel: https://harbor.invalid\nlink: (Harbor)[/map]\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "duplicate-definition: opaque code",
+    "rule": "duplicate-definition",
+    "source": "```\n[MAP]: /a\n(Harbor)[/map]\n[ Harbor ](/map)\nhttps://harbor.invalid\n```\n",
+    "lines": []
+  },
+  {
+    "name": "duplicate-definition: foreign grammar explicit",
+    "rule": "duplicate-definition",
+    "source": "Harbor\n",
+    "lines": [],
+    "extensions": [
+      "mdx"
+    ],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "final-definition: opaque metadata",
+    "rule": "final-definition",
+    "source": "---\nlabel: https://harbor.invalid\nlink: (Harbor)[/map]\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "final-definition: opaque code",
+    "rule": "final-definition",
+    "source": "```\n[MAP]: /a\n(Harbor)[/map]\n[ Harbor ](/map)\nhttps://harbor.invalid\n```\n",
+    "lines": []
+  },
+  {
+    "name": "final-definition: foreign grammar explicit",
+    "rule": "final-definition",
+    "source": "Harbor\n",
+    "lines": [],
+    "extensions": [
+      "mdx"
+    ],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "heading-anchor-collision: opaque metadata",
+    "rule": "heading-anchor-collision",
+    "source": "---\nlabel: https://harbor.invalid\nlink: (Harbor)[/map]\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "heading-anchor-collision: opaque code",
+    "rule": "heading-anchor-collision",
+    "source": "```\n[MAP]: /a\n(Harbor)[/map]\n[ Harbor ](/map)\nhttps://harbor.invalid\n```\n",
+    "lines": []
+  },
+  {
+    "name": "heading-anchor-collision: foreign grammar explicit",
+    "rule": "heading-anchor-collision",
+    "source": "Harbor\n",
+    "lines": [],
+    "extensions": [
+      "mdx"
+    ],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "link-confusables: opaque metadata",
+    "rule": "link-confusables",
+    "source": "---\nlabel: https://harbor.invalid\nlink: (Harbor)[/map]\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "link-confusables: opaque code",
+    "rule": "link-confusables",
+    "source": "```\n[MAP]: /a\n(Harbor)[/map]\n[ Harbor ](/map)\nhttps://harbor.invalid\n```\n",
+    "lines": []
+  },
+  {
+    "name": "link-confusables: foreign grammar explicit",
+    "rule": "link-confusables",
+    "source": "Harbor\n",
+    "lines": [],
+    "extensions": [
+      "mdx"
+    ],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "link-destination-whitespace: opaque metadata",
+    "rule": "link-destination-whitespace",
+    "source": "---\nlabel: https://harbor.invalid\nlink: (Harbor)[/map]\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "link-destination-whitespace: opaque code",
+    "rule": "link-destination-whitespace",
+    "source": "```\n[MAP]: /a\n(Harbor)[/map]\n[ Harbor ](/map)\nhttps://harbor.invalid\n```\n",
+    "lines": []
+  },
+  {
+    "name": "link-destination-whitespace: foreign grammar explicit",
+    "rule": "link-destination-whitespace",
+    "source": "Harbor\n",
+    "lines": [],
+    "extensions": [
+      "mdx"
+    ],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "link-image-style: opaque metadata",
+    "rule": "link-image-style",
+    "source": "---\nlabel: https://harbor.invalid\nlink: (Harbor)[/map]\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ],
+    "reference": "MD054"
+  },
+  {
+    "name": "link-image-style: opaque code",
+    "rule": "link-image-style",
+    "source": "```\n[MAP]: /a\n(Harbor)[/map]\n[ Harbor ](/map)\nhttps://harbor.invalid\n```\n",
+    "lines": [],
+    "reference": "MD054"
+  },
+  {
+    "name": "link-image-style: foreign grammar explicit",
+    "rule": "link-image-style",
+    "source": "Harbor\n",
+    "lines": [],
+    "extensions": [
+      "mdx"
+    ],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "link-text-whitespace: opaque metadata",
+    "rule": "link-text-whitespace",
+    "source": "---\nlabel: https://harbor.invalid\nlink: (Harbor)[/map]\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ],
+    "reference": "MD039"
+  },
+  {
+    "name": "link-text-whitespace: opaque code",
+    "rule": "link-text-whitespace",
+    "source": "```\n[MAP]: /a\n(Harbor)[/map]\n[ Harbor ](/map)\nhttps://harbor.invalid\n```\n",
+    "lines": [],
+    "reference": "MD039"
+  },
+  {
+    "name": "link-text-whitespace: foreign grammar explicit",
+    "rule": "link-text-whitespace",
+    "source": "Harbor\n",
+    "lines": [],
+    "extensions": [
+      "mdx"
+    ],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "link-title-style: opaque metadata",
+    "rule": "link-title-style",
+    "source": "---\nlabel: https://harbor.invalid\nlink: (Harbor)[/map]\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "link-title-style: opaque code",
+    "rule": "link-title-style",
+    "source": "```\n[MAP]: /a\n(Harbor)[/map]\n[ Harbor ](/map)\nhttps://harbor.invalid\n```\n",
+    "lines": []
+  },
+  {
+    "name": "link-title-style: foreign grammar explicit",
+    "rule": "link-title-style",
+    "source": "Harbor\n",
+    "lines": [],
+    "extensions": [
+      "mdx"
+    ],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "reference-like-url: opaque metadata",
+    "rule": "reference-like-url",
+    "source": "---\nlabel: https://harbor.invalid\nlink: (Harbor)[/map]\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "reference-like-url: opaque code",
+    "rule": "reference-like-url",
+    "source": "```\n[MAP]: /a\n(Harbor)[/map]\n[ Harbor ](/map)\nhttps://harbor.invalid\n```\n",
+    "lines": []
+  },
+  {
+    "name": "reference-like-url: foreign grammar explicit",
+    "rule": "reference-like-url",
+    "source": "Harbor\n",
+    "lines": [],
+    "extensions": [
+      "mdx"
+    ],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "reversed-link: opaque metadata",
+    "rule": "reversed-link",
+    "source": "---\nlabel: https://harbor.invalid\nlink: (Harbor)[/map]\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ],
+    "reference": "MD011"
+  },
+  {
+    "name": "reversed-link: opaque code",
+    "rule": "reversed-link",
+    "source": "```\n[MAP]: /a\n(Harbor)[/map]\n[ Harbor ](/map)\nhttps://harbor.invalid\n```\n",
+    "lines": [],
+    "reference": "MD011"
+  },
+  {
+    "name": "reversed-link: foreign grammar explicit",
+    "rule": "reversed-link",
+    "source": "Harbor\n",
+    "lines": [],
+    "extensions": [
+      "mdx"
+    ],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "shortcut-reference: opaque metadata",
+    "rule": "shortcut-reference",
+    "source": "---\nlabel: https://harbor.invalid\nlink: (Harbor)[/map]\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "shortcut-reference: opaque code",
+    "rule": "shortcut-reference",
+    "source": "```\n[MAP]: /a\n(Harbor)[/map]\n[ Harbor ](/map)\nhttps://harbor.invalid\n```\n",
+    "lines": []
+  },
+  {
+    "name": "shortcut-reference: foreign grammar explicit",
+    "rule": "shortcut-reference",
+    "source": "Harbor\n",
+    "lines": [],
+    "extensions": [
+      "mdx"
+    ],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "unneeded-full-reference: opaque metadata",
+    "rule": "unneeded-full-reference",
+    "source": "---\nlabel: https://harbor.invalid\nlink: (Harbor)[/map]\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "unneeded-full-reference: opaque code",
+    "rule": "unneeded-full-reference",
+    "source": "```\n[MAP]: /a\n(Harbor)[/map]\n[ Harbor ](/map)\nhttps://harbor.invalid\n```\n",
+    "lines": []
+  },
+  {
+    "name": "unneeded-full-reference: foreign grammar explicit",
+    "rule": "unneeded-full-reference",
+    "source": "Harbor\n",
+    "lines": [],
+    "extensions": [
+      "mdx"
+    ],
+    "completeness": "incomplete-context"
+  }
+]
