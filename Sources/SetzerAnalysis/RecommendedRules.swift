@@ -119,6 +119,11 @@ struct RecommendedRule: LintRule {
     static func markdownlintEquivalence(identifier: String, hasOptions: Bool) -> LintEquivalence {
         let options: LintParity = hasOptions ? .verified : .notApplicable
         switch identifier {
+        case "MD027", "MD028", "MD037", "MD049", "MD050":
+            // Native quote/text protection, nested quote separators and
+            // Unicode intraword emphasis deliberately differ; see WP15's receipt.
+            return LintEquivalence(optionParity: hasOptions ? .verified : .notApplicable,
+                                   findingParity: .differs, fixParity: .unverified)
         case "MD005":
             return LintEquivalence(optionParity: .notApplicable, findingParity: .differs, fixParity: .unverified)
         case "MD007", "MD030":
@@ -132,7 +137,7 @@ struct RecommendedRule: LintRule {
         // MD052 is accepted with one documented deviation (owner decision,
         // 4 December 2026): labels match by Unicode case folding as CommonMark
         // requires, so `[x][STRASSE]` finds `[Straße]`; the reference lowercases only.
-        case "MD001", "MD003", "MD004", "MD009", "MD010", "MD012", "MD019", "MD021", "MD022", "MD023", "MD024", "MD025", "MD026", "MD029", "MD032", "MD036",
+        case "MD001", "MD003", "MD004", "MD009", "MD010", "MD012", "MD019", "MD021", "MD022", "MD023", "MD024", "MD025", "MD026", "MD029", "MD032", "MD035", "MD036",
              "MD041", "MD042", "MD045", "MD047", "MD051", "MD052", "MD053", "MD056", "MD059":
             return LintEquivalence(optionParity: options, findingParity: .verified, fixParity: .unverified)
         default:
@@ -156,12 +161,12 @@ struct RecommendedRule: LintRule {
     func emit(_ range: SourceRange, setting: LintEffectiveRule, sink: inout LintSink,
               arguments: [String: SyntaxValue] = [:], related: [RelatedDiagnosticLocation] = [],
               fix: (SourceRange, [UInt8], LintFixSafety)? = nil, consent: Set<LintFixConsent> = [],
-              findingMessage: DiagnosticMessage? = nil) throws {
+              findingMessage: DiagnosticMessage? = nil, additionalEdits: [SuggestedEdit] = []) throws {
         let text = LintMessageTemplate.render(finding.0, arguments: arguments)!
         var fixes: [LintFixDescriptor] = []
         if let (edited, replacement, safety) = fix {
             let proposal = try SuggestedFix(message: message("fix", "Apply the proposed source correction."),
-                edits: [SuggestedEdit(range: edited, expected: Array(sink.source[edited.lowerBound..<edited.upperBound]), replacement: replacement)])
+                edits: [SuggestedEdit(range: edited, expected: Array(sink.source[edited.lowerBound..<edited.upperBound]), replacement: replacement)] + additionalEdits)
             fixes = [LintFixDescriptor(fix: proposal, safety: safety,
                 reason: safety == .reviewRequired ? message("review", "This edit can change meaning or structure and needs review.") : nil,
                 consent: consent)]
@@ -190,6 +195,7 @@ struct RecommendedRule: LintRule {
             try headingSpacing(facts, setting, &sink)
             try headingStructure(facts, setting, &sink)
             try lists(facts, setting, &sink)
+            try inlineStyle(facts, setting, &sink)
         }
     }
 }

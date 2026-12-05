@@ -12,6 +12,7 @@
     "heading-spacing-cases": "1291e12d9536ce7fef7fca557775f4f8e2b8c12208b94484a6c64a0122e558b4",
     "heading-style-cases": "1ee34631dff544c7cfffd2a775c5454350fcd23d4981a0f1ceeced4b9cdd4332",
     "list-cases": "668cd659e83c6861a6e6545e66118d92c1967128336fefac41ff0daf4070c94e",
+    "inline-style-cases": "74b0a20b92c9609038dad0bcf916ef9baffaa1a44cf89398c37c9df28e4e3c29",
     "markdownlint-config-cases": "f5ca326ddb68008bea4e2b63259e60da5bb4f609ef621e737aadf8ef3ccf0cd0"
   },
   "options": {
@@ -154,6 +155,12 @@
       }
     },
     "MD032": {},
+    "MD035": {
+      "style": {
+        "type": "string",
+        "default": "consistent"
+      }
+    },
     "MD036": {
       "punctuation": {
         "type": "string",
@@ -300,6 +307,36 @@
         "type": "integer",
         "default": 1,
         "minimum": 1
+      }
+    },
+    "MD027": {
+      "list_items": {
+        "type": "boolean",
+        "default": true
+      }
+    },
+    "MD028": {},
+    "MD037": {},
+    "MD049": {
+      "style": {
+        "type": "string",
+        "default": "consistent",
+        "enum": [
+          "consistent",
+          "asterisk",
+          "underscore"
+        ]
+      }
+    },
+    "MD050": {
+      "style": {
+        "type": "string",
+        "default": "consistent",
+        "enum": [
+          "consistent",
+          "asterisk",
+          "underscore"
+        ]
       }
     }
   },
@@ -7441,6 +7478,1095 @@
       "name": "quote inside list preserves list indentation",
       "reference": "MD007",
       "source": "- > - Harbor\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "blockquote-indentation: single quote separator passes",
+      "reference": "MD027",
+      "source": "> Harbor\n> Sound\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "blockquote-indentation: multiple quote separator columns",
+      "reference": "MD027",
+      "source": ">  Harbor\n>   Sound\n",
+      "options": {},
+      "findings": [
+        [
+          1,
+          3,
+          1
+        ],
+        [
+          2,
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "blockquote-indentation: nested quote separator",
+      "reference": "MD027",
+      "source": ">  > Harbor\n",
+      "options": {},
+      "findings": [
+        [
+          1,
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "blockquote-indentation: quote in list retains original coordinates",
+      "reference": "MD027",
+      "source": "- >  Harbor\n",
+      "options": {},
+      "findings": [
+        [
+          1,
+          5,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "blockquote-indentation: quote before first list marker",
+      "reference": "MD027",
+      "source": ">  - Harbor\n",
+      "options": {},
+      "findings": [
+        [
+          1,
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "blockquote-indentation: list items option excludes opening",
+      "reference": "MD027",
+      "source": ">  - Harbor\n",
+      "options": {
+        "list_items": false
+      },
+      "findings": []
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "blockquote-indentation: list items option includes opening",
+      "reference": "MD027",
+      "source": ">  - Harbor\n",
+      "options": {
+        "list_items": true
+      },
+      "findings": [
+        [
+          1,
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "blockquote-indentation: required nested list indentation exempt",
+      "reference": "MD027",
+      "source": "> - Harbor\n>   - Sound\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "blockquote-indentation: list continuation is not quote padding",
+      "reference": "MD027",
+      "source": "> - Harbor\n>    Sound\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "blockquote-indentation: indented quoted code exempt",
+      "reference": "MD027",
+      "source": ">     Harbor\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "blockquote-indentation: fenced quoted code protects literal quotes",
+      "reference": "MD027",
+      "source": "> ```\n> >  Harbor\n> ```\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "blockquote-indentation: blank quote lines are exempt",
+      "reference": "MD027",
+      "source": ">   \n",
+      "options": {},
+      "findings": [
+        [
+          1,
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "blockquote-indentation: BOM unicode carriage return quote",
+      "reference": "MD027",
+      "source": "﻿>  Ä😀\r>  中文\r",
+      "options": {},
+      "findings": [
+        [
+          1,
+          3,
+          1
+        ],
+        [
+          2,
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "blockquote-indentation: html block inside quote exempt",
+      "reference": "MD027",
+      "source": "> <div>\n>   Harbor\n> </div>\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "blank-line-in-blockquote: single unmarked line between quotes",
+      "reference": "MD028",
+      "source": "> Harbor\n\n> Sound\n",
+      "options": {},
+      "findings": [
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "blank-line-in-blockquote: several unmarked lines between quotes",
+      "reference": "MD028",
+      "source": "> Harbor\n\n\n> Sound\n",
+      "options": {},
+      "findings": [
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ]
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "blank-line-in-blockquote: marked blank line connects quote",
+      "reference": "MD028",
+      "source": "> Harbor\n>\n> Sound\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "blank-line-in-blockquote: text separates quotes",
+      "reference": "MD028",
+      "source": "> Harbor\n\nText\n\n> Sound\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "blank-line-in-blockquote: comment separates quotes",
+      "reference": "MD028",
+      "source": "> Harbor\n\n<!-- separator -->\n\n> Sound\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "blank-line-in-blockquote: whitespace line between quotes",
+      "reference": "MD028",
+      "source": "> Harbor\n \t\n> Sound\n",
+      "options": {},
+      "findings": [
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "blank-line-in-blockquote: nested quote separator",
+      "reference": "MD028",
+      "source": "> > Harbor\n>\n> > Sound\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "blank-line-in-blockquote: quote separator in list",
+      "reference": "MD028",
+      "source": "- > Harbor\n\n  > Sound\n",
+      "options": {},
+      "findings": [
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "blank-line-in-blockquote: unicode CRLF separator",
+      "reference": "MD028",
+      "source": "﻿> Ä😀\r\n\r\n> 中文\r\n",
+      "options": {},
+      "findings": [
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "blank-line-in-blockquote: one quote alone passes",
+      "reference": "MD028",
+      "source": "> Harbor\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "thematic-break-style: consistent thematic spelling",
+      "reference": "MD035",
+      "source": "---\n\n---\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "thematic-break-style: different thematic marker",
+      "reference": "MD035",
+      "source": "---\n\n***\n",
+      "options": {},
+      "findings": [
+        [
+          3
+        ]
+      ]
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "thematic-break-style: different thematic spacing",
+      "reference": "MD035",
+      "source": "- - -\n\n---\n",
+      "options": {},
+      "findings": [
+        [
+          3
+        ]
+      ]
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "thematic-break-style: different thematic width",
+      "reference": "MD035",
+      "source": "***\n\n****\n",
+      "options": {},
+      "findings": [
+        [
+          3
+        ]
+      ]
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "thematic-break-style: explicit thematic style",
+      "reference": "MD035",
+      "source": "---\n\n***\n",
+      "options": {
+        "style": "***"
+      },
+      "findings": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "thematic-break-style: explicit spaced thematic style",
+      "reference": "MD035",
+      "source": "***\n\n* * *\n",
+      "options": {
+        "style": "* * *"
+      },
+      "findings": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "thematic-break-style: thematic trailing whitespace counts",
+      "reference": "MD035",
+      "source": "***  \n\n***\n",
+      "options": {},
+      "findings": [
+        [
+          3
+        ]
+      ]
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "thematic-break-style: thematic leading indentation ignored",
+      "reference": "MD035",
+      "source": "  ***\n\n***\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "thematic-break-style: nested thematic styles share first occurrence",
+      "reference": "MD035",
+      "source": "> ---\n\n***\n",
+      "options": {},
+      "findings": [
+        [
+          3
+        ]
+      ]
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "thematic-break-style: setext underlines do not count",
+      "reference": "MD035",
+      "source": "Harbor\n---\n\n***\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "thematic-break-style: invalid target style has no rewrite",
+      "reference": "MD035",
+      "source": "---\n",
+      "options": {
+        "style": "not a break"
+      },
+      "findings": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "thematic-break-style: empty target style infers first spelling",
+      "reference": "MD035",
+      "source": "---\n",
+      "options": {
+        "style": ""
+      },
+      "findings": []
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "thematic-break-style: BOM CR thematic spelling",
+      "reference": "MD035",
+      "source": "﻿---\r\r***\r",
+      "options": {},
+      "findings": [
+        [
+          3
+        ]
+      ]
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "emphasis-marker: consistent emphasis style",
+      "reference": "MD049",
+      "source": "*Harbor* and _Sound_\n",
+      "options": {
+        "style": "consistent"
+      },
+      "findings": [
+        [
+          1,
+          14,
+          1
+        ],
+        [
+          1,
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "emphasis-marker: asterisk emphasis style",
+      "reference": "MD049",
+      "source": "_Harbor_\n",
+      "options": {
+        "style": "asterisk"
+      },
+      "findings": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          8,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "emphasis-marker: underscore emphasis style",
+      "reference": "MD049",
+      "source": "*Harbor*\n",
+      "options": {
+        "style": "underscore"
+      },
+      "findings": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          8,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "emphasis-marker: underscore establishes style",
+      "reference": "MD049",
+      "source": "_Harbor_ then *Sound*\n",
+      "options": {},
+      "findings": [
+        [
+          1,
+          15,
+          1
+        ],
+        [
+          1,
+          21,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "emphasis-marker: intraword emphasis keeps asterisk",
+      "reference": "MD049",
+      "source": "a*Harbor*b\n",
+      "options": {
+        "style": "underscore"
+      },
+      "findings": []
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "emphasis-marker: intraword one sided left",
+      "reference": "MD049",
+      "source": "a*Harbor*\n",
+      "options": {
+        "style": "underscore"
+      },
+      "findings": []
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "emphasis-marker: intraword one sided right",
+      "reference": "MD049",
+      "source": "*Harbor*a\n",
+      "options": {
+        "style": "underscore"
+      },
+      "findings": []
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "emphasis-marker: Unicode intraword emphasis",
+      "reference": "MD049",
+      "source": "Ä*Harbor*界\n",
+      "options": {
+        "style": "underscore"
+      },
+      "findings": [
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          1,
+          9,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "emphasis-marker: strong does not establish emphasis style",
+      "reference": "MD049",
+      "source": "**Harbor** and _Sound_\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "emphasis-marker: nested triple emphasis markers",
+      "reference": "MD049",
+      "source": "***Harbor***\n",
+      "options": {
+        "style": "underscore"
+      },
+      "findings": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          12,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "emphasis-marker: multiline projected emphasis",
+      "reference": "MD049",
+      "source": "> *Harbor\n> Sound*\n",
+      "options": {
+        "style": "underscore"
+      },
+      "findings": [
+        [
+          1,
+          3,
+          1
+        ],
+        [
+          2,
+          8,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "emphasis-marker: escaped emphasis excluded",
+      "reference": "MD049",
+      "source": "\\*Harbor\\* and _Sound_\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "emphasis-marker: quoted unicode positions",
+      "reference": "MD049",
+      "source": "﻿> *Ä😀*\r\n> _中文_\r\n",
+      "options": {},
+      "findings": [
+        [
+          2,
+          3,
+          1
+        ],
+        [
+          2,
+          6,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "strong-marker: consistent strong style",
+      "reference": "MD050",
+      "source": "**Harbor** and __Sound__\n",
+      "options": {
+        "style": "consistent"
+      },
+      "findings": [
+        [
+          1,
+          16,
+          2
+        ],
+        [
+          1,
+          23,
+          2
+        ]
+      ]
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "strong-marker: asterisk strong style",
+      "reference": "MD050",
+      "source": "__Harbor__\n",
+      "options": {
+        "style": "asterisk"
+      },
+      "findings": [
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          1,
+          9,
+          2
+        ]
+      ]
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "strong-marker: underscore strong style",
+      "reference": "MD050",
+      "source": "**Harbor**\n",
+      "options": {
+        "style": "underscore"
+      },
+      "findings": [
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          1,
+          9,
+          2
+        ]
+      ]
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "strong-marker: underscore establishes strong style",
+      "reference": "MD050",
+      "source": "__Harbor__ then **Sound**\n",
+      "options": {},
+      "findings": [
+        [
+          1,
+          17,
+          2
+        ],
+        [
+          1,
+          24,
+          2
+        ]
+      ]
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "strong-marker: intraword strong keeps asterisk",
+      "reference": "MD050",
+      "source": "a**Harbor**b\n",
+      "options": {
+        "style": "underscore"
+      },
+      "findings": []
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "strong-marker: Unicode intraword strong",
+      "reference": "MD050",
+      "source": "Ä**Harbor**界\n",
+      "options": {
+        "style": "underscore"
+      },
+      "findings": [
+        [
+          1,
+          2,
+          2
+        ],
+        [
+          1,
+          10,
+          2
+        ]
+      ]
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "strong-marker: emphasis does not establish strong style",
+      "reference": "MD050",
+      "source": "*Harbor* and __Sound__\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "strong-marker: nested triple strong markers",
+      "reference": "MD050",
+      "source": "***Harbor***\n",
+      "options": {
+        "style": "underscore"
+      },
+      "findings": [
+        [
+          1,
+          2,
+          2
+        ],
+        [
+          1,
+          10,
+          2
+        ]
+      ]
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "strong-marker: multiline projected strong",
+      "reference": "MD050",
+      "source": "> **Harbor\n> Sound**\n",
+      "options": {
+        "style": "underscore"
+      },
+      "findings": [
+        [
+          1,
+          3,
+          2
+        ],
+        [
+          2,
+          8,
+          2
+        ]
+      ]
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "strong-marker: escaped strong excluded",
+      "reference": "MD050",
+      "source": "\\*\\*Harbor\\*\\* and __Sound__\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "space-in-emphasis: both inner strong gaps",
+      "reference": "MD037",
+      "source": "Here ** Harbor ** ends\n",
+      "options": {},
+      "findings": [
+        [
+          1,
+          8,
+          1
+        ],
+        [
+          1,
+          15,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "space-in-emphasis: left inner emphasis gap",
+      "reference": "MD037",
+      "source": "Here * Harbor* ends\n",
+      "options": {},
+      "findings": [
+        [
+          1,
+          7,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "space-in-emphasis: right inner emphasis gap",
+      "reference": "MD037",
+      "source": "Here *Harbor * ends\n",
+      "options": {},
+      "findings": [
+        [
+          1,
+          13,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "space-in-emphasis: underscore strong gaps",
+      "reference": "MD037",
+      "source": "Here __ Harbor __ ends\n",
+      "options": {},
+      "findings": [
+        [
+          1,
+          8,
+          1
+        ],
+        [
+          1,
+          15,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "space-in-emphasis: underscore single gaps",
+      "reference": "MD037",
+      "source": "Here _ Harbor _ ends\n",
+      "options": {},
+      "findings": [
+        [
+          1,
+          7,
+          1
+        ],
+        [
+          1,
+          14,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "space-in-emphasis: valid parsed emphasis passes",
+      "reference": "MD037",
+      "source": "Here *Harbor* and **Sound** end\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "space-in-emphasis: list marker is not an emphasis opener",
+      "reference": "MD037",
+      "source": "* Harbor *\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "space-in-emphasis: unmatched marker passes",
+      "reference": "MD037",
+      "source": "Here * Harbor\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "space-in-emphasis: whitespace only between markers passes",
+      "reference": "MD037",
+      "source": "Here ** ** ends\n",
+      "options": {},
+      "findings": [
+        [
+          1,
+          8,
+          1
+        ],
+        [
+          1,
+          8,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "space-in-emphasis: escaped suspected emphasis passes",
+      "reference": "MD037",
+      "source": "Here \\* Harbor\\* ends\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "space-in-emphasis: line boundaries do not pair",
+      "reference": "MD037",
+      "source": "Here ** Harbor\nSound ** end\n",
+      "options": {},
+      "findings": [
+        [
+          1,
+          8,
+          1
+        ],
+        [
+          2,
+          6,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "space-in-emphasis: inline code breaks suspected pair",
+      "reference": "MD037",
+      "source": "Here ** `Harbor` ** ends\n",
+      "options": {},
+      "findings": [
+        [
+          1,
+          8,
+          1
+        ],
+        [
+          1,
+          17,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "space-in-emphasis: Unicode suspected emphasis coordinates",
+      "reference": "MD037",
+      "source": "﻿> Here ** Ä😀 ** ends\r\n",
+      "options": {},
+      "findings": [
+        [
+          1,
+          10,
+          1
+        ],
+        [
+          1,
+          14,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "blockquote-indentation: protected literal syntax blockquote-indentation",
+      "reference": "MD027",
+      "source": "```md\n>  ** Harbor **\n*first* _second_\n---\n```\n\n    >  ** Harbor **\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "blockquote-indentation: opaque front matter blockquote-indentation",
+      "reference": "MD027",
+      "source": "---\nstyle: *Harbor* and _Sound_\nquote: >  ** Harbor **\n---\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "blank-line-in-blockquote: protected literal syntax blank-line-in-blockquote",
+      "reference": "MD028",
+      "source": "```md\n>  ** Harbor **\n*first* _second_\n---\n```\n\n    >  ** Harbor **\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "blank-line-in-blockquote: opaque front matter blank-line-in-blockquote",
+      "reference": "MD028",
+      "source": "---\nstyle: *Harbor* and _Sound_\nquote: >  ** Harbor **\n---\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "thematic-break-style: protected literal syntax thematic-break-style",
+      "reference": "MD035",
+      "source": "```md\n>  ** Harbor **\n*first* _second_\n---\n```\n\n    >  ** Harbor **\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "thematic-break-style: opaque front matter thematic-break-style",
+      "reference": "MD035",
+      "source": "---\nstyle: *Harbor* and _Sound_\nquote: >  ** Harbor **\n---\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "emphasis-marker: protected literal syntax emphasis-marker",
+      "reference": "MD049",
+      "source": "```md\n>  ** Harbor **\n*first* _second_\n---\n```\n\n    >  ** Harbor **\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "emphasis-marker: opaque front matter emphasis-marker",
+      "reference": "MD049",
+      "source": "---\nstyle: *Harbor* and _Sound_\nquote: >  ** Harbor **\n---\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "strong-marker: protected literal syntax strong-marker",
+      "reference": "MD050",
+      "source": "```md\n>  ** Harbor **\n*first* _second_\n---\n```\n\n    >  ** Harbor **\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "strong-marker: opaque front matter strong-marker",
+      "reference": "MD050",
+      "source": "---\nstyle: *Harbor* and _Sound_\nquote: >  ** Harbor **\n---\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "space-in-emphasis: protected literal syntax space-in-emphasis",
+      "reference": "MD037",
+      "source": "```md\n>  ** Harbor **\n*first* _second_\n---\n```\n\n    >  ** Harbor **\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "space-in-emphasis: opaque front matter space-in-emphasis",
+      "reference": "MD037",
+      "source": "---\nstyle: *Harbor* and _Sound_\nquote: >  ** Harbor **\n---\n",
       "options": {},
       "findings": []
     }

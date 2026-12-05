@@ -43,6 +43,58 @@ Since 4 December 2026 CI runs only for release tags and on manual dispatch
 | WP13a heading spacing | #50 / `f235c20` | Six rules for ATX separators, blank lines and heading indentation; MD019/MD021/MD022/MD023 accepted, MD018/MD020 blocked with documented differences; MD022 supports per-level counts via additive `LintOptionKind.oneOf(_:)`. Legacy rules unchanged | 102 own cases against markdownlint 0.42.2: 98 match, four documented divergences; the full reference corpus has 334 cases and 63 configurations. macOS arm64 / Swift 6.4.2: `swift test` and `swift test -c release` pass 381 tests each (368 in 42 suites plus 13 corpus tests); all 652 CommonMark and 672 GFM protected IDs pass. Python 77 with `-I` and `-O -I`; ledger; six DocC archives; API 1041 declarations, additive; reference `--check` current. Linux source transfer authorised by the owner; not run because PowerG5 was unreachable (two SSH connection timeouts on 4 December 2026; no source transferred). Also not run: minimum Swift 6.2, Apple cross-builds, benchmarks |
 | WP13b heading style and structure | #51 / `e535168` | Five rules: `heading-style` (MD003, joins `.consistent`), `single-top-level-heading` (MD025), `heading-trailing-punctuation` (MD026, review-required removal), `emphasis-as-heading` (MD036), `first-line-heading` (MD041); all five accepted. Front-matter title inference shared with `heading-increment`; foreign references carry every published name (`single-h1`, `first-line-h1`). Five comment configurations now start with a heading, and one new configuration retains the divergence that markdownlint's `enable-file` starts disabled rules. Legacy rules unchanged | 114 own cases against markdownlint 0.42.2: all match; the reference corpus has 448 cases (438 compared natively) and 64 configurations (four documented divergences). macOS arm64 / Swift 6.4.2: `swift test` and `swift test -c release` pass 388 tests each (375 in 43 suites plus 13 corpus tests); Python 77 with `-I` and `-O -I`; ledger; six DocC archives; API 1046 declarations, additive; reference `--check` current. Linux x86_64 / Swift 6.4.3 (PowerG5, clean `git archive` of `628f223`): Debug and Release 388 tests, Python 77. Not run: minimum Swift 6.2, Apple cross-builds, benchmarks |
 | WP14 lists | #57 / `2b35bb3` | Fifteen native list rules; `.consistent` adds bullet style and ordered numbering. MD004, MD029 and MD032 accepted; MD005, MD007 and MD030 blocked because native geometry expands tabs at four-column stops. All proposed list edits require review; legacy rules unchanged | 187 own fixtures; 95 pinned markdownlint cases, 89 matching and six documented tab differences. macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3: Debug and Release pass 397 tests each (384 in 44 suites plus 13 corpus tests); all 652 CommonMark and 672 GFM IDs protected. macOS tools suite: 103 tests; ledger; six DocC archives; API 1061 declarations, additive; reference --check current. Minimum Swift 6.2, Apple cross-builds and benchmarks not run; footnote projection limitation below. |
+| WP15 quotes and inline style | Local branch `feature/lint-quotes-inline-wp15`, unmerged | Fifteen native rules; `.consistent` adds emphasis and strong styles. MD035 accepted; MD027/MD028/MD037/MD049/MD050 blocked with explicit differences. Paired marker fixes are atomic; only trimming excess spaces from a parsed hard break is safe. | 173 own cases; 85 pinned comparisons, 78 matching and seven documented differences. macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3: Debug and Release pass 407 tests each (394 in 45 suites plus 13 corpus tests); all 652 CommonMark and 672 GFM IDs protected. macOS tools: 103 tests; ledger; six DocC archives; API 1076 declarations, additive; reference --check current. Minimum Swift 6.2, Apple cross-builds and benchmarks not run; footnote prefix limitation below. |
+
+WP15 implements the [quote and inline style rules](README.md#quote-and-inline-style-rules).
+It adds fifteen independently implemented checks, typed settings, English/German
+messages and source-position tests. The `.consistent` preset now adds emphasis
+and strong styles natively; `.recommended` remains unchanged. Each delimiter
+finding carries a complete paired edit rather than a half-correction. Quote
+depth facts use interval endpoints and linear storage even for many lazy lines
+inside deep quotes; explicit prefix scans are bounded by the parsed depth.
+
+The 173-case own corpus runs 85 cases against markdownlint 0.42.2: 78 match,
+seven deliberately differ. MD035 joins the executable aliases (now 26).
+MD027's empty-quote padding, MD028's nested separators, MD037's whitespace-only,
+multiline and code-crossing guesses, and MD049/MD050's ASCII word boundaries
+remain blocked because the native rules protect those cases or handle Unicode
+words. Option names/defaults/types/ranges match; every option is exercised.
+The full receipt contains 628 cases (605 without declared exceptions) and
+64 configurations. Upstream fix parity and other foreign mappings remain
+unverified. The native quote-tab case is not executed by the corpus runner:
+pinned markdownlint rejects its own MD027 source range for that input.
+
+The only safe new fix trims excess spaces at a parsed hard break; all typography,
+marker, suspected-emphasis and hard-break-insertion proposals require review.
+Tests cover source-order inference, atomic paired edits and stale edited bytes,
+BOM/Unicode/CR/LF/CRLF, nested quotes with 1,000 lazy lines, protected code/HTML,
+conservative typography, metric boundaries, suppression, limits, cancellation,
+empty programmatic links and arbitrary-byte inputs. Quote-prefix checks in
+selected footnote definitions explicitly skip with incomplete context because
+those projections lack per-line prefix origins, extending WP14's documented
+column boundary rather than inventing positions. No grammar change, Foundation
+or runtime dependency is introduced. The owner's standing PowerG5 source-transfer
+and Debug/Release validation authorisation for following lint packages is recorded
+in `CLAUDE.md` (5 December 2026).
+
+WP15 validation, 5 December 2026: full `swift test --disable-sandbox` and
+`swift test --disable-sandbox -c release` runs on macOS arm64 / Swift 6.4.2
+pass 407 tests each (394 in 45 suites plus 13 corpus tests). PowerG5, Linux
+x86_64 / Swift 6.4.3, passes the same 407 tests in standard Debug and Release
+runs. All 652 CommonMark and 672 GFM protected IDs pass on both platforms.
+The final source-only archive is based on `9ab5cca` plus the WP15 source/test
+and ledger changes; it contains the authorised package, source, tests, ledger
+and licence files, without Git data. Its SHA-256 is
+`d4135febdddae09a7d4c12bb01a4a97be134559d55250c6d02c7f31c70029d76`.
+
+The macOS Swift tools suite passes 103 tests. `lint-ledger --summary` passes;
+`build-docs` builds all six archives with warnings as errors; `check-api` finds
+1076 public source declarations, additive to the frozen 1.0 API (15 new rule
+constants). The reference checkout is clean at the pinned full revision and
+`compare_markdownlint_aliases.mjs --check` confirms all 628 cases and 64
+configurations. Minimum Swift 6.2, Apple cross-builds, consumer/device UI and
+benchmarks have not run. No parser performance or full foreign/fix parity is
+claimed.
 
 WP14 implements the [list rules](README.md#list-rules) with one cached list-fact
 view shared by enabled list rules. All 15 rules ship typed option metadata,
@@ -104,7 +156,8 @@ the context lists it and are otherwise left out silently; enabled explicitly
 they are reported as skipped. Preset members whose rule does not exist yet are
 ignored; WP10 now supplies the twelve `.recommended` members; of the
 additional `.consistent` style members, `final-newline` (WP11a) and
-`heading-style` (WP13b), `unordered-list-marker` and `ordered-list-prefix` (WP14) exist; the others are still pending. The reader parses JSON and JSONC itself (BOM, comments,
+`heading-style` (WP13b), `unordered-list-marker` and `ordered-list-prefix` (WP14),
+and `emphasis-marker` and `strong-marker` (WP15) exist; code-block and fence styles are still pending. The reader parses JSON and JSONC itself (BOM, comments,
 trailing commas, byte ranges, depth and byte limits, duplicate keys, finite
 numbers) and maps `$schema`, `extends`, `preset`, `directives`, `rules` and
 `overrides`; a rule value is `true`, `false`, `"off"`, a severity or an object
@@ -169,8 +222,8 @@ module, with provenance preserved. Unknown custom subtrees remain opaque;
 footnote definitions are traversed because their contents are Markdown.
 Unsupported metadata syntax is an explicit skipped rule with
 `incomplete-context`, never a clean pass. Native regex options use Swift regex
-syntax. `.markdownlint` includes only verified executable mappings (twenty-five since
-WP14); selecting an unverified foreign alias is a configuration issue.
+syntax. `.markdownlint` includes only verified executable mappings (twenty-six since
+WP15); selecting an unverified foreign alias is a configuration issue.
 
 The independently authored JSON corpus contains 76 cases. The retained
 [reference-line comparison](Validation/L11/recommended-reference.json) executes
@@ -1563,10 +1616,12 @@ Quarto, Slidev, Dataview fields, Obsidian inline tags), 2 `host-product`
 (mdsmith git hooks and build-recipe safety) and 1 `excluded` (the obsidian-linter
 paste page's "Limitations" section, which is not a rule). No entry is `alias`
 yet: an alias is assigned only after its mapping is validated. Every mapped
-entry starts as `unverified`; since WP14, twenty-five markdownlint entries
+entry starts as `unverified`; since WP15, twenty-six markdownlint entries
 are `verified` (MD052 with a note on its documented deviation). MD018 and
 MD020 are `differs` and remain blocked as aliases; MD013 is also blocked.
 WP14 adds MD005, MD007 and MD030 as `differs` because of tab geometry.
+WP15 adds MD027, MD028, MD037, MD049 and MD050 as `differs` for the protected
+quote/text cases and Unicode intraword boundaries described above.
 
 Classification moved 24 entries to another packet so that one rule has one
 owner; each keeps its former packet as `plannedPacket`. Examples: all

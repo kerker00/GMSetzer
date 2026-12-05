@@ -1294,7 +1294,7 @@ cost; selected callbacks must be measured, not assumed free.
 
 **Planned 1.1:** an additive lint catalogue/configuration/document/workspace/fix API is specified in the [development plan](Development.md#11--comprehensive-native-markdown-linting). Existing `NativeAnalyzer` behaviour and the three-rule `NativeRule` enum remain supported unchanged. No planned name or example in that plan is an available 1.0 API. File/network acquisition and editor underlines remain consumer-owned.
 
-**In development for 1.1 (unreleased, WP03):** the rule catalogue foundation exists. `LintRuleID` validates canonical `gmsetzer.lint.<name>` IDs and the three legacy IDs; `LintRuleDescriptor` carries localisable name/explanation messages, category, tags, scope, default severity, typed options (`LintOptionKind`, `LintValue`, order-preserving `LintObject`), context requirements, required extensions, fix capability and qualified foreign references with separate option/finding/fix parity. `LintRuleCatalog.builtIn` describes the three legacy rules, the opt-in `gmsetzer.lint.unused-suppression` rule and the WP10–WP14 rule families below, with separately verified foreign aliases. `resolve(_:profile:)` accepts canonical IDs, tags and qualified foreign references; a bare foreign name such as `MD001` resolves only inside its import profile, and an unverified mapping is reported as `unvalidatedAlias` and never runs. WP04 adds `LintAnalyzer.analyze(_:context:configuration:catalog:control:)`: all enabled rules share one lazily built walk of the document; findings are ordered by location (document-level first, then start offset, line before range, end offset), rule ID and discriminator; `LintRunControl` caps findings at 10,000 per document (callers can lower it) and polls cancellation; exceeding the cap, cancelling or skipping a rule for a missing context fact, extension or workspace scope is reported through `completeness` and `skippedRules`, never as a clean pass. Legacy rule IDs run through `NativeAnalyzer` with unchanged findings; only provider and configured severity differ. Other new rule families arrive in the later work packages. WP05 adds `LintMessages.text(for:languageTag:)` with English and German text for every rule name, explanation and option explanation and for every finding and fix title of new rules. Each rule brings its own templates, whose `{name}` placeholders take string or integer arguments; the catalogue rejects a rule with missing, duplicate or placeholder-inconsistent texts. Unknown languages or keys and missing or invalid arguments return the message's default text, and the 1.0 rules' finding texts come unchanged from `NativeAnalysisMessages`. Choosing a language never reruns analysis. WP07 adds native configuration: `LintConfigurationReader.read(_:limits:)` turns caller-supplied JSON or JSONC bytes (`.gmsetzerlint.json(c)`) into a `LintConfigurationLayer` and returns `extends` references unresolved for the host; `LintConfigurationCompiler.compile(_:graph:catalog:limits:)` applies layers from outermost to nearest with presets (`none`, `recommended`, `consistent`, `markdownlint`), selectors, options, path overrides and the directive policy; since WP09b also the fix offer, a writer and the helpers described under [host settings support](#host-settings-support). Every problem becomes a `LintConfigurationIssue` with a range in the configuration bytes and English/German text; invalid parts are dropped and the rest still applies. `LintConfiguration.identity` is canonical and independent of process hashes, and `effectiveRules(for:)` explains each setting's origins. Presets select only implemented members; `.recommended` now has twelve members; of the additional `.consistent` style members, `final-newline`, `heading-style`, `unordered-list-marker` and `ordered-list-prefix` exist and the others are pending. `.markdownlint` selects only verified executable mappings; since WP14 these are the twenty-five accepted aliases listed under [markdownlint aliases](#markdownlint-aliases). Since WP09 the reader also imports markdownlint configuration files (JSON, JSONC and a YAML subset); see [markdownlint import](#markdownlint-import). Native files stay JSON/JSONC.
+**In development for 1.1 (unreleased, WP03):** the rule catalogue foundation exists. `LintRuleID` validates canonical `gmsetzer.lint.<name>` IDs and the three legacy IDs; `LintRuleDescriptor` carries localisable name/explanation messages, category, tags, scope, default severity, typed options (`LintOptionKind`, `LintValue`, order-preserving `LintObject`), context requirements, required extensions, fix capability and qualified foreign references with separate option/finding/fix parity. `LintRuleCatalog.builtIn` describes the three legacy rules, the opt-in `gmsetzer.lint.unused-suppression` rule and the WP10–WP15 rule families below, with separately verified foreign aliases. `resolve(_:profile:)` accepts canonical IDs, tags and qualified foreign references; a bare foreign name such as `MD001` resolves only inside its import profile, and an unverified mapping is reported as `unvalidatedAlias` and never runs. WP04 adds `LintAnalyzer.analyze(_:context:configuration:catalog:control:)`: all enabled rules share one lazily built walk of the document; findings are ordered by location (document-level first, then start offset, line before range, end offset), rule ID and discriminator; `LintRunControl` caps findings at 10,000 per document (callers can lower it) and polls cancellation; exceeding the cap, cancelling or skipping a rule for a missing context fact, extension or workspace scope is reported through `completeness` and `skippedRules`, never as a clean pass. Legacy rule IDs run through `NativeAnalyzer` with unchanged findings; only provider and configured severity differ. Other new rule families arrive in the later work packages. WP05 adds `LintMessages.text(for:languageTag:)` with English and German text for every rule name, explanation and option explanation and for every finding and fix title of new rules. Each rule brings its own templates, whose `{name}` placeholders take string or integer arguments; the catalogue rejects a rule with missing, duplicate or placeholder-inconsistent texts. Unknown languages or keys and missing or invalid arguments return the message's default text, and the 1.0 rules' finding texts come unchanged from `NativeAnalysisMessages`. Choosing a language never reruns analysis. WP07 adds native configuration: `LintConfigurationReader.read(_:limits:)` turns caller-supplied JSON or JSONC bytes (`.gmsetzerlint.json(c)`) into a `LintConfigurationLayer` and returns `extends` references unresolved for the host; `LintConfigurationCompiler.compile(_:graph:catalog:limits:)` applies layers from outermost to nearest with presets (`none`, `recommended`, `consistent`, `markdownlint`), selectors, options, path overrides and the directive policy; since WP09b also the fix offer, a writer and the helpers described under [host settings support](#host-settings-support). Every problem becomes a `LintConfigurationIssue` with a range in the configuration bytes and English/German text; invalid parts are dropped and the rest still applies. `LintConfiguration.identity` is canonical and independent of process hashes, and `effectiveRules(for:)` explains each setting's origins. Presets select only implemented members; `.recommended` now has twelve members; of the additional `.consistent` style members, `final-newline`, `heading-style`, `unordered-list-marker`, `ordered-list-prefix`, `emphasis-marker` and `strong-marker` exist and the others are pending. `.markdownlint` selects only verified executable mappings; since WP15 these are the twenty-six accepted aliases listed under [markdownlint aliases](#markdownlint-aliases). Since WP09 the reader also imports markdownlint configuration files (JSON, JSONC and a YAML subset); see [markdownlint import](#markdownlint-import). Native files stay JSON/JSONC.
 
 
 ### Recommended native rules
@@ -1523,16 +1523,68 @@ but different measured indentation). MD004, MD029 and MD032 are accepted;
 MD005, MD007 and MD030 stay blocked, with separate option/finding/fix parity.
 Fix parity has not been compared. See the [receipt](Validation/L11/alias-acceptance.json).
 
+### Quote and inline style rules
+
+**Unreleased, WP15.** Fifteen opt-in rules cover quotes, emphasis, strikethrough,
+thematic breaks, hard breaks and conservative typography. `emphasis-marker` and
+`strong-marker` join `.consistent`; `.recommended` keeps twelve members. These
+checks use the existing parse and original UTF-8 bytes; no parser grammar is
+enabled or changed. Quote depth is counted with interval endpoints, rather
+than an ancestor array per line, so deeply nested lazy continuations retain
+linear fact storage. Explicit prefix scans are bounded by parsed quote depth;
+`>` inside quoted code cannot become an extra quote owner.
+
+| Canonical suffix / reference | Defaults and scope | Advisory fix |
+| --- | --- | --- |
+| `blockquote-indentation` / MD027 (blocked) | `list_items: true`. At most one whitespace column after an explicit quote marker before nonempty content. Code/HTML and required list-continuation padding are excluded. `false` also excludes list opening lines. Tabs use physical four-column stops. | Replace the gap, review required |
+| `blank-line-in-blockquote` / MD028 (blocked) | Each blank line separating adjacent sibling quotes warns, including nested quotes. A text or HTML-comment sibling separates them; marked blank lines within one quote pass. | None |
+| `thematic-break-style` / MD035 | `style: consistent`; an empty string also infers the first spelling. An explicit string sets exact spelling. Leading indentation is ignored; trailing whitespace counts. Setext underlines and code do not count as thematic breaks. | Replace spelling only when the target is valid thematic-break syntax and at most 4096 bytes; review required |
+| `space-in-emphasis` / MD037 (blocked) | Detect paired unparsed single/double `*` or `_` runs with internal spaces/tabs in contiguous literal text on one line. Require nonblank content; do not pair across code, parsed markup or line boundaries. | Remove both inner gaps together, review required |
+| `emphasis-marker` / MD049 (blocked) | `style: consistent`; also `asterisk`, `underscore`. Infer from the first parsed emphasis. Asterisks remain required when either outer boundary touches a Unicode letter or number. Strong style is independent. | Replace opening and closing markers together, review required |
+| `strong-marker` / MD050 (blocked) | Same style options and Unicode word-boundary policy as emphasis, with an independent first occurrence and double markers. | Replace both markers together, review required |
+| `strikethrough-marker` | `style: consistent`; also `single`, `double`. Follow the first parsed GFM strikethrough width; grammar selection remains the caller's responsibility. | Replace both tilde runs together, review required |
+| `ambiguous-emphasis` | Unconsumed runs of at least three `*` or `_` in literal visible inline text. Valid parsed nested emphasis, escaped runs, code and autolink URLs are excluded. This is a conservative authoring hint, not a claim that the parser is nondeterministic. | None |
+| `hard-break-spaces` | `spaces: 2` (minimum 2). Report only parsed space-based hard breaks above that count; backslash breaks and ordinary trailing spaces are exempt. Large configured maxima do not allocate replacements. | Trim to the configured count, safe: the existing hard break remains |
+| `line-continuation-break` | `style: spaces`; also `backslash`. Each soft break within paragraph content needs a hard break; headings and existing hard breaks are excluded. Existing trailing whitespace is replaced, retaining original CR/LF/CRLF. | Propose a hard break, review required because rendering changes |
+| `excessive-emphasis` | `maximum_percentage: 50`, `minimum_characters: 20`. Count non-whitespace Unicode scalars in parsed paragraph text; emphasis/strong descendants count once, including nested spans. Code and markup are excluded. Compare strictly above the threshold, with overflow-safe integer arithmetic. This is a defined metric, not linguistic evaluation. | None |
+| `quote-and-dash-style` | `style: ascii`; also `typographic`. ASCII flags curly quotes U+2018–U+201F and en/em dashes in visible text, suggesting straight quotes or one hyphen. Typographic only flags isolated same-line pairs of straight quotes and spaced runs of two/three hyphens, suggesting curly pairs or en/em dashes. Apostrophes inside words, escapes and autolink URLs are excluded from typographic inference. | Replace characters; typographic quote pairs form one proposal, review required |
+| `blockquote-lazy-continuation` | Every paragraph content line has all enclosing explicit quote markers. Legal lazy continuation produces one finding per physical line, without changing parsing. Code is excluded. | None |
+| `blank-lines-around-blockquotes` | Require blank lines at sibling boundaries of outermost quotes; nested quotes and document/parent edges are exempt. A selected front-matter block is not a missing separator. Lazy text remains quote content. | None |
+| `blank-lines-around-thematic-breaks` | Require blank lines at sibling boundaries of parsed thematic breaks, including containers. Document/parent edges and selected front matter are exempt. | None |
+
+Marker-style violations produce two findings, one at each original delimiter;
+each offers the same complete paired edit, retaining projected prefixes,
+BOM/Unicode and line endings. Every edit needs review except trimming excess
+spaces from an already parsed hard break. Low-level edits bind the exact edited
+bytes; complete-snapshot batch preconditions remain WP23.
+
+`blockquote-indentation` and `blockquote-lazy-continuation` explicitly report
+`unsupported-syntax` / `incomplete-context` when the document contains quotes
+inside selected footnote definitions, whose projections lack per-line prefix
+origins. They emit no findings from a guessed physical-column model. Other
+quote/inline rules remain available there.
+
+The 173 independently authored cases include 85 pinned markdownlint executions:
+78 match normalised findings and seven deliberately differ. MD035 is accepted.
+MD027 protects empty quote lines; MD028 also checks nested sibling separators;
+MD037 requires nonblank, same-line literal content and does not pair across
+code; MD049/MD050 use Unicode intraword boundaries. Those five aliases stay
+blocked, with separate option/finding/fix parity. The quote-tab case is native
+only: pinned markdownlint rejects its own MD027 range for that input. No other
+foreign-reference parity or upstream fix parity is claimed. See the
+[receipt](Validation/L11/alias-acceptance.json).
+
 ### markdownlint aliases
 
-**Unreleased, WP09a/WP13a/WP13b/WP14.** Twenty-five native rules accept their markdownlint selector,
+**Unreleased, WP09a/WP13a/WP13b/WP14/WP15.** Twenty-six native rules accept their markdownlint selector,
 for example `markdownlint/MD009` or, inside the markdownlint profile, `MD009`
-and `no-trailing-spaces`; `.markdownlint` enables exactly these twenty-five. The
+and `no-trailing-spaces`; `.markdownlint` enables exactly these twenty-six. The
 mapping is pinned to markdownlint 0.42.2 at revision `92992da`.
 
 | Alias | Native rule | Options | Findings | Fixes |
 | --- | --- | --- | --- | --- |
 | MD001, MD003, MD004, MD009, MD010, MD012, MD024, MD025, MD026, MD029, MD036, MD041, MD051, MD052, MD053, MD059 | see the tables above | verified | verified (MD052: one documented deviation) | not compared |
+| MD035 | `thematic-break-style` | verified | verified | not compared |
 | MD022 | `blank-lines-around-headings` | verified (integer or integer list) | verified | not compared |
 | MD019, MD021, MD023, MD032, MD042, MD045, MD047, MD056 | see the tables above | none upstream | verified | not compared |
 
@@ -1545,9 +1597,10 @@ conventions are normalised instead of copied: MD047 marks only the last
 character where the native finding covers the last line, and MD053 marks the
 definition's whole first line, including indentation and quote markers.
 Findings without a reference range are compared by line. The current receipt
-contains 543 single-rule cases across 31 compared rules and 64 whole
-configurations. MD005, MD007, MD013, MD018, MD020 and MD030 are compared but remain blocked; the
-receipt names their differences separately from the accepted MD052 exception.
+contains 628 single-rule cases across 37 compared rules and 64 whole
+configurations. Eleven compared aliases remain blocked: MD005, MD007, MD013,
+MD018, MD020, MD027, MD028, MD030, MD037, MD049 and MD050. The receipt names
+their differences separately from the accepted MD052 exception.
 
 MD052 is accepted with one documented deviation: CommonMark matches reference
 labels by Unicode case folding, so `[route][STRASSE]` uses `[Straße]: /route`;

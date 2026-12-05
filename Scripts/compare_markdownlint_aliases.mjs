@@ -22,11 +22,12 @@ if (!referenceRoot) {
 const revision = "92992da11c2da77f8c4261378563098f3dc77f80";
 // Accepted aliases; whole configurations are compared for these only.
 const accepted = ["MD001", "MD003", "MD004", "MD009", "MD010", "MD012", "MD019", "MD021", "MD022", "MD023", "MD024", "MD025", "MD026",
-  "MD029", "MD032", "MD036", "MD041", "MD042", "MD045", "MD047", "MD051", "MD052", "MD053", "MD056", "MD059"];
-// Compared but blocked: length units, malformed headings and tab geometry.
-const rules = [...accepted, "MD013", "MD018", "MD020", "MD005", "MD007", "MD030"];
+  "MD029", "MD032", "MD035", "MD036", "MD041", "MD042", "MD045", "MD047", "MD051", "MD052", "MD053", "MD056", "MD059"];
+// Compared but blocked: length units, malformed headings, tab geometry and
+// conservative quote/emphasis detection with Unicode word boundaries.
+const rules = [...accepted, "MD013", "MD018", "MD020", "MD005", "MD007", "MD030", "MD027", "MD028", "MD037", "MD049", "MD050"];
 const fixtureFiles = ["recommended-cases", "whitespace-cases", "alias-cases", "length-cases", "heading-spacing-cases",
-  "heading-style-cases", "list-cases"];
+  "heading-style-cases", "list-cases", "inline-style-cases"];
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const fixtureDirectory = resolve(root, "Tests/SetzerParserTests/LintFixtures");
 const findingsPath = resolve(fixtureDirectory, "markdownlint-reference.json");

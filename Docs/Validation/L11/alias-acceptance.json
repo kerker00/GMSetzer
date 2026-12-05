@@ -13,9 +13,9 @@
     "platform": "darwin",
     "architecture": "arm64"
   },
-  "findingsSHA256": "a4cea5a85d58bfdb761e4c4b61a6f6ca14e4f5f6beb7f92b3ee396b3bcc4b57c",
-  "cases": 543,
-  "comparedNatively": 527,
+  "findingsSHA256": "b0dc076c0a2e80d2b2db0cf4e59076b395064460a236134e6846c45a82904d58",
+  "cases": 628,
+  "comparedNatively": 605,
   "divergences": [
     {
       "file": "recommended-cases",
@@ -112,6 +112,48 @@
       "name": "quote separator consumes one tab column",
       "reference": "MD007",
       "reason": "Native geometry retains the unconsumed columns of a tab after a quote marker; markdownlint counts characters."
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "blockquote-indentation: blank quote lines are exempt",
+      "reference": "MD027",
+      "reason": "Native checks only nonempty quote content; markdownlint also flags trailing padding on empty quote lines."
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "blank-line-in-blockquote: nested quote separator",
+      "reference": "MD028",
+      "reason": "Native checks adjacent sibling quotes at every nesting depth; markdownlint omits this nested separator."
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "emphasis-marker: Unicode intraword emphasis",
+      "reference": "MD049",
+      "reason": "Native word boundaries use Unicode letters/numbers and retain valid intraword asterisks; markdownlint uses ASCII word boundaries here."
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "strong-marker: Unicode intraword strong",
+      "reference": "MD050",
+      "reason": "Native word boundaries use Unicode letters/numbers and retain valid intraword asterisks; markdownlint uses ASCII word boundaries here."
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "space-in-emphasis: whitespace only between markers passes",
+      "reference": "MD037",
+      "reason": "Native detection needs nonblank literal content and does not infer emphasis from whitespace alone."
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "space-in-emphasis: line boundaries do not pair",
+      "reference": "MD037",
+      "reason": "Native suspected emphasis pairs are confined to one physical line."
+    },
+    {
+      "file": "inline-style-cases",
+      "name": "space-in-emphasis: inline code breaks suspected pair",
+      "reference": "MD037",
+      "reason": "Native suspected emphasis pairs cannot cross protected inline code."
     }
   ],
   "rules": {
@@ -249,6 +291,15 @@
       "cases": 14,
       "options": [],
       "optionsExercised": []
+    },
+    "MD035": {
+      "cases": 15,
+      "options": [
+        "style"
+      ],
+      "optionsExercised": [
+        "style"
+      ]
     },
     "MD036": {
       "cases": 18,
@@ -396,6 +447,43 @@
         "ol_single",
         "ul_multi",
         "ol_multi"
+      ]
+    },
+    "MD027": {
+      "cases": 16,
+      "options": [
+        "list_items"
+      ],
+      "optionsExercised": [
+        "list_items"
+      ]
+    },
+    "MD028": {
+      "cases": 12,
+      "options": [],
+      "optionsExercised": []
+    },
+    "MD037": {
+      "cases": 15,
+      "options": [],
+      "optionsExercised": []
+    },
+    "MD049": {
+      "cases": 15,
+      "options": [
+        "style"
+      ],
+      "optionsExercised": [
+        "style"
+      ]
+    },
+    "MD050": {
+      "cases": 12,
+      "options": [
+        "style"
+      ],
+      "optionsExercised": [
+        "style"
       ]
     }
   },

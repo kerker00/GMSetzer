@@ -1131,7 +1131,8 @@
       "rules": [
         "gmsetzer.lint.blockquote-indentation"
       ],
-      "equivalence": "unverified"
+      "equivalence": "differs",
+      "note": "WP15: native quote/text protections, nested quote separators or Unicode intraword emphasis differ from the pinned reference. Alias remains blocked; see alias-acceptance.json."
     },
     {
       "reference": "markdownlint",
@@ -1141,7 +1142,8 @@
       "rules": [
         "gmsetzer.lint.blank-line-in-blockquote"
       ],
-      "equivalence": "unverified"
+      "equivalence": "differs",
+      "note": "WP15: native quote/text protections, nested quote separators or Unicode intraword emphasis differ from the pinned reference. Alias remains blocked; see alias-acceptance.json."
     },
     {
       "reference": "markdownlint",
@@ -1214,7 +1216,8 @@
       "rules": [
         "gmsetzer.lint.thematic-break-style"
       ],
-      "equivalence": "unverified"
+      "equivalence": "verified",
+      "note": "WP15: independently authored cases and every option compared against markdownlint 0.42.2; fixes not compared. See alias-acceptance.json."
     },
     {
       "reference": "markdownlint",
@@ -1234,7 +1237,8 @@
       "rules": [
         "gmsetzer.lint.space-in-emphasis"
       ],
-      "equivalence": "unverified"
+      "equivalence": "differs",
+      "note": "WP15: native quote/text protections, nested quote separators or Unicode intraword emphasis differ from the pinned reference. Alias remains blocked; see alias-acceptance.json."
     },
     {
       "reference": "markdownlint",
@@ -1354,7 +1358,8 @@
       "rules": [
         "gmsetzer.lint.emphasis-marker"
       ],
-      "equivalence": "unverified"
+      "equivalence": "differs",
+      "note": "WP15: native quote/text protections, nested quote separators or Unicode intraword emphasis differ from the pinned reference. Alias remains blocked; see alias-acceptance.json."
     },
     {
       "reference": "markdownlint",
@@ -1364,7 +1369,8 @@
       "rules": [
         "gmsetzer.lint.strong-marker"
       ],
-      "equivalence": "unverified"
+      "equivalence": "differs",
+      "note": "WP15: native quote/text protections, nested quote separators or Unicode intraword emphasis differ from the pinned reference. Alias remains blocked; see alias-acceptance.json."
     },
     {
       "reference": "markdownlint",
