@@ -63,7 +63,7 @@ committed. Resource wrapper artifacts are retained byte-for-byte so their
 original digest contract remains valid. Check them from the package root:
 
 ```sh
-python3 -I Scripts/check_progressive_html_budget.py \
+swift run --package-path Tools/SetzerTools setzer-tools progressive-html-budget \
   Docs/BenchmarkData/m7-inline-input-2026-11-22/native/resource-after \
   --source-root "$PWD" --include-measurement-tools
 ```

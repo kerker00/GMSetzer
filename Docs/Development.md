@@ -294,16 +294,19 @@ release checks, the DocC build and evidence verification. It has no
 dependencies and does not depend on the library, so it builds in seconds on
 macOS and Linux and never reaches library users. `swift run --package-path Tools/SetzerTools setzer-tools help`
 lists its commands: `release-version`, `lint-ledger`, `reference-catalogues`,
-`build-docs` and `check-api`. Its own JSON reader and writer keep member order
+`build-docs`, `check-api`, and the budget checks `parse-budget`, `m2-budget`
+and `progressive-html-budget`. Its own JSON reader and writer keep member order
 and reproduce the established file layout byte for byte (two-space
 indentation, ASCII output with `\uXXXX` escapes), and SHA-256 is implemented
 from FIPS 180-4, so evidence digests need no cryptography package.
 
 The repository is moving to one language (owner decision, 5 December 2026).
-These five commands replaced their Python scripts; the remaining Python
-scripts follow in three steps: the M1/M2/M6 budget checks, the benchmark,
-fuzzing and comparison runners in `Tools/`, and finally the generators and
-`Scripts/update-specs.sh`, after which CI no longer needs Python. The two
+These commands replaced their Python scripts in two steps (release checks,
+then budget checks). The remaining Python scripts follow in two more: the
+benchmark, fuzzing and comparison runners in `Tools/`, and finally the
+generators and `Scripts/update-specs.sh`, after which CI no longer needs
+Python. The archived M6 evidence is read with the system `gzip` and a
+built-in tar reader, so nothing is extracted to disk. The two
 markdownlint comparison scripts stay in JavaScript, because they execute the
 pinned markdownlint itself; they run only when reference results are
 re-recorded.
@@ -315,7 +318,15 @@ and report, `check-api` the same 1046 declarations and a byte-identical
 `--write-baseline` file, and `lint-ledger --summary` identical output.
 `reference-catalogues --fetch` downloaded all seven pinned catalogues on both
 platforms; every file digest equals the 4 December receipt. The remaining 43
-Python tests pass with `-I` and `-O -I`. Swift 6.2 is exercised only by CI. Use isolated
+Python tests pass with `-I` and `-O -I`. Swift 6.2 is exercised only by CI.
+
+Budget-check port evidence (5 December 2026): 72 tool tests pass on macOS
+arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3. On the archived M1-B
+before/after results (also with `--baseline` and a regression limit), the
+frozen M2 baseline (`core` and `selected-inline`) and the M6 matrix (with and
+without `--source-root`), the new commands and the retired scripts produce
+byte-identical reports and error messages and the same exit codes. The
+remaining 20 Python tests pass with `-I` and `-O -I`. Use isolated
 writable scratch/cache/config/security/module paths in restricted environments.
 Do not replace public tree validation with an unchecked benchmark-only path.
 Full benchmarks and long test campaigns follow existing owner authorisation.
@@ -429,9 +440,16 @@ explicit scoped acceptance rather than silently widening existing budgets.
 Existing gates and inputs remain in place:
 
 ```sh
-python3 -I Scripts/check_benchmark_budget.py /path/to/raw-results.md
-python3 -I Scripts/check_m2_budget.py /path/to/raw-results.md
+swift run --package-path Tools/SetzerTools setzer-tools parse-budget /path/to/raw-results.md
+swift run --package-path Tools/SetzerTools setzer-tools m2-budget /path/to/raw-results.md \
+  --baseline Docs/Validation/M1Acceptance/m2-baseline.md \
+  --allowance Docs/Validation/M1Acceptance/inline-budget.json
 ```
+
+Both print a JSON report and exit with 0 (pass), 1 (budget failure) or 2
+(invalid or incomplete data). `parse-budget` also accepts `--baseline` with
+`--max-regression-percent`; `m2-budget` accepts `--variant selected-registry`
+or `selected-inline` to count selected rule work inside the same allowance.
 
 Use each script's `--help` and the archived receipt for baseline/variant options.
 Progressive resource checking requires matching runtime/tool inventories and

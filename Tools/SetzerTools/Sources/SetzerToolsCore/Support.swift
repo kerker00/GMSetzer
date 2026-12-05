@@ -178,6 +178,11 @@ public enum Processes {
 
     /// Runs `command` and returns its standard output.
     public static func output(_ command: [String]) throws -> String {
+        String(decoding: try data(command), as: UTF8.self)
+    }
+
+    /// Runs `command` and returns its standard output as bytes.
+    public static func data(_ command: [String]) throws -> [UInt8] {
         let process = Process()
         let pipe = Pipe()
         process.executableURL = URL(fileURLWithPath: "/usr/bin/env")
@@ -189,7 +194,7 @@ public enum Processes {
         guard process.terminationReason == .exit, process.terminationStatus == 0 else {
             throw ToolError("\(command.first ?? "command") failed with status \(process.terminationStatus)")
         }
-        return String(decoding: data, as: UTF8.self)
+        return [UInt8](data)
     }
 
     /// The executable `name` on `PATH`, if any.
@@ -258,6 +263,16 @@ public enum Text {
     /// All captures of group 1 for every match of `regex`.
     public static func captures(_ regex: Regex<AnyRegexOutput>, in text: String, group: Int = 1) -> [String] {
         text.matches(of: regex).compactMap { match in match.output[group].substring.map(String.init) }
+    }
+
+    /// `text` with regular-expression metacharacters escaped.
+    public static func escapedPattern(_ text: String) -> String {
+        var escaped = ""
+        for character in text {
+            if "\\^$.|?*+()[]{}".contains(character) { escaped.append("\\") }
+            escaped.append(character)
+        }
+        return escaped
     }
 
     public static func regex(_ pattern: String, multiline: Bool = false) -> Regex<AnyRegexOutput> {

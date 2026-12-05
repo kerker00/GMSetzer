@@ -15,6 +15,39 @@ public enum JSON: Equatable, Sendable {
 
     public init(_ value: Int) { self = .number(String(value)) }
 
+    /// A finite double in its shortest round-trip spelling, as the earlier
+    /// tools wrote it (`0.1`, `100.0`, `1e-05`).
+    public init(_ value: Double) {
+        precondition(value.isFinite, "JSON numbers must be finite")
+        self = .number(value.description)
+    }
+
+    /// The numeric value of any number.
+    public var double: Double? { if case .number(let value) = self { Double(value) } else { nil } }
+
+    /// Whether this is a number spelled without fraction or exponent.
+    public var isInteger: Bool {
+        if case .number(let value) = self { !value.contains(where: { ".eE".contains($0) }) } else { false }
+    }
+
+    /// Equality that treats numbers by value, so `1` equals `1.0`.
+    public func equalsNumerically(_ other: JSON) -> Bool {
+        switch (self, other) {
+        case (.number, .number): return double == other.double
+        case (.array(let lhs), .array(let rhs)):
+            return lhs.count == rhs.count && zip(lhs, rhs).allSatisfy { $0.equalsNumerically($1) }
+        default: return self == other
+        }
+    }
+
+    /// Equality that also requires the same kind of number, integer or not.
+    public func equalsStrictly(_ other: JSON) -> Bool {
+        switch (self, other) {
+        case (.number, .number): return isInteger == other.isInteger && double == other.double
+        default: return self == other
+        }
+    }
+
     public var string: String? { if case .string(let value) = self { value } else { nil } }
     public var array: [JSON]? { if case .array(let value) = self { value } else { nil } }
     public var object: JSONObject? { if case .object(let value) = self { value } else { nil } }
