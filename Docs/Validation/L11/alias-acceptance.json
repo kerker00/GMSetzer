@@ -13,9 +13,9 @@
     "platform": "darwin",
     "architecture": "arm64"
   },
-  "findingsSHA256": "b0dc076c0a2e80d2b2db0cf4e59076b395064460a236134e6846c45a82904d58",
-  "cases": 628,
-  "comparedNatively": 605,
+  "findingsSHA256": "03b8f0dadde56f48dfd451a2287c35b86976f96c19356fb28fee030672c0c8f9",
+  "cases": 718,
+  "comparedNatively": 693,
   "divergences": [
     {
       "file": "recommended-cases",
@@ -154,6 +154,18 @@
       "name": "space-in-emphasis: inline code breaks suspected pair",
       "reference": "MD037",
       "reason": "Native suspected emphasis pairs cannot cross protected inline code."
+    },
+    {
+      "file": "code-html-cases",
+      "name": "inline-html: raw text protected",
+      "reference": "MD033",
+      "reason": "Native HTML facts protect raw-text bodies, including across inline HTML nodes; markdownlint also reports tag-shaped text inside script content."
+    },
+    {
+      "file": "code-html-cases",
+      "name": "inline-html: inline raw text protected",
+      "reference": "MD033",
+      "reason": "Native HTML facts protect raw-text bodies, including across inline HTML nodes; markdownlint also reports tag-shaped text inside script content."
     }
   ],
   "rules": {
@@ -221,6 +233,11 @@
         "maximum"
       ]
     },
+    "MD014": {
+      "cases": 13,
+      "options": [],
+      "optionsExercised": []
+    },
     "MD019": {
       "cases": 14,
       "options": [],
@@ -287,6 +304,15 @@
         "style"
       ]
     },
+    "MD031": {
+      "cases": 13,
+      "options": [
+        "list_items"
+      ],
+      "optionsExercised": [
+        "list_items"
+      ]
+    },
     "MD032": {
       "cases": 14,
       "options": [],
@@ -309,6 +335,11 @@
       "optionsExercised": [
         "punctuation"
       ]
+    },
+    "MD038": {
+      "cases": 15,
+      "options": [],
+      "optionsExercised": []
     },
     "MD041": {
       "cases": 34,
@@ -333,10 +364,28 @@
       "options": [],
       "optionsExercised": []
     },
+    "MD046": {
+      "cases": 9,
+      "options": [
+        "style"
+      ],
+      "optionsExercised": [
+        "style"
+      ]
+    },
     "MD047": {
       "cases": 10,
       "options": [],
       "optionsExercised": []
+    },
+    "MD048": {
+      "cases": 12,
+      "options": [
+        "style"
+      ],
+      "optionsExercised": [
+        "style"
+      ]
     },
     "MD051": {
       "cases": 14,
@@ -484,6 +533,28 @@
       ],
       "optionsExercised": [
         "style"
+      ]
+    },
+    "MD033": {
+      "cases": 17,
+      "options": [
+        "allowed_elements",
+        "table_allowed_elements"
+      ],
+      "optionsExercised": [
+        "allowed_elements",
+        "table_allowed_elements"
+      ]
+    },
+    "MD040": {
+      "cases": 11,
+      "options": [
+        "allowed_languages",
+        "language_only"
+      ],
+      "optionsExercised": [
+        "allowed_languages",
+        "language_only"
       ]
     }
   },

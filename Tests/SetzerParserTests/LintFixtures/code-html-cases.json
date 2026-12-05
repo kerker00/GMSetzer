@@ -1,0 +1,1650 @@
+[
+  {
+    "name": "shell-prompt-without-output: all commands have prompts",
+    "rule": "shell-prompt-without-output",
+    "source": "```sh\n$ ls\n$ pwd\n```\n",
+    "lines": [
+      2,
+      3
+    ],
+    "reference": "MD014"
+  },
+  {
+    "name": "shell-prompt-without-output: output protects prompts",
+    "rule": "shell-prompt-without-output",
+    "source": "```sh\n$ ls\nmap.md\n$ pwd\n```\n",
+    "lines": [],
+    "reference": "MD014"
+  },
+  {
+    "name": "shell-prompt-without-output: commands need no output when some output exists",
+    "rule": "shell-prompt-without-output",
+    "source": "```\n$ mkdir map\ncreated\n$ ls\n```\n",
+    "lines": [],
+    "reference": "MD014"
+  },
+  {
+    "name": "shell-prompt-without-output: indented code prompts",
+    "rule": "shell-prompt-without-output",
+    "source": "    $ ls\n    $ pwd\n",
+    "lines": [
+      1,
+      2
+    ],
+    "reference": "MD014"
+  },
+  {
+    "name": "shell-prompt-without-output: blank code lines ignored",
+    "rule": "shell-prompt-without-output",
+    "source": "```\n$ ls\n\n$ pwd\n```\n",
+    "lines": [
+      2,
+      4
+    ],
+    "reference": "MD014"
+  },
+  {
+    "name": "shell-prompt-without-output: prompt with indentation",
+    "rule": "shell-prompt-without-output",
+    "source": "```\n  $ ls\n```\n",
+    "lines": [
+      2
+    ],
+    "reference": "MD014"
+  },
+  {
+    "name": "shell-prompt-without-output: language is not inferred",
+    "rule": "shell-prompt-without-output",
+    "source": "```python\n$ ls\n```\n",
+    "lines": [
+      2
+    ],
+    "reference": "MD014"
+  },
+  {
+    "name": "shell-prompt-without-output: unprompted command counts as output",
+    "rule": "shell-prompt-without-output",
+    "source": "```\n$ ls\npwd\n```\n",
+    "lines": [],
+    "reference": "MD014"
+  },
+  {
+    "name": "shell-prompt-without-output: inline dollar text excluded",
+    "rule": "shell-prompt-without-output",
+    "source": "Use `$ ls` here\n",
+    "lines": [],
+    "reference": "MD014"
+  },
+  {
+    "name": "shell-prompt-without-output: quoted unicode positions",
+    "rule": "shell-prompt-without-output",
+    "source": "﻿> ```sh\r\n> $ echo Ä😀\r\n> ```\r\n",
+    "lines": [
+      2
+    ],
+    "reference": "MD014"
+  },
+  {
+    "name": "shell-prompt-without-output: empty code is not a command",
+    "rule": "shell-prompt-without-output",
+    "source": "```\n```\n",
+    "lines": [],
+    "reference": "MD014"
+  },
+  {
+    "name": "blank-lines-around-fences: missing both fence boundaries",
+    "rule": "blank-lines-around-fences",
+    "source": "Intro\n```\ncode\n```\nAfter\n",
+    "lines": [
+      2,
+      4
+    ],
+    "reference": "MD031"
+  },
+  {
+    "name": "blank-lines-around-fences: blank fence boundaries pass",
+    "rule": "blank-lines-around-fences",
+    "source": "Intro\n\n```\ncode\n```\n\nAfter\n",
+    "lines": [],
+    "reference": "MD031"
+  },
+  {
+    "name": "blank-lines-around-fences: document edges pass",
+    "rule": "blank-lines-around-fences",
+    "source": "```\ncode\n```\n",
+    "lines": [],
+    "reference": "MD031"
+  },
+  {
+    "name": "blank-lines-around-fences: quoted boundaries",
+    "rule": "blank-lines-around-fences",
+    "source": "> Intro\n> ```\n> code\n> ```\n> After\n",
+    "lines": [
+      2,
+      4
+    ],
+    "reference": "MD031"
+  },
+  {
+    "name": "blank-lines-around-fences: list parent edge passes",
+    "rule": "blank-lines-around-fences",
+    "source": "- ```\n  code\n  ```\n",
+    "lines": [],
+    "reference": "MD031"
+  },
+  {
+    "name": "blank-lines-around-fences: list item boundaries checked",
+    "rule": "blank-lines-around-fences",
+    "source": "- Intro\n  ```\n  code\n  ```\n  After\n",
+    "lines": [
+      2,
+      4
+    ],
+    "reference": "MD031"
+  },
+  {
+    "name": "blank-lines-around-fences: list option disables checks",
+    "rule": "blank-lines-around-fences",
+    "source": "- Intro\n  ```\n  code\n  ```\n  After\n",
+    "lines": [],
+    "reference": "MD031",
+    "options": {
+      "list_items": false
+    }
+  },
+  {
+    "name": "blank-lines-around-fences: explicit list option",
+    "rule": "blank-lines-around-fences",
+    "source": "- Intro\n  ```\n  code\n  ```\n  After\n",
+    "lines": [
+      2,
+      4
+    ],
+    "reference": "MD031",
+    "options": {
+      "list_items": true
+    }
+  },
+  {
+    "name": "blank-lines-around-fences: indented code exempt",
+    "rule": "blank-lines-around-fences",
+    "source": "Intro\n\n    code\n",
+    "lines": [],
+    "reference": "MD031"
+  },
+  {
+    "name": "blank-lines-around-fences: unclosed fence needs only leading separator",
+    "rule": "blank-lines-around-fences",
+    "source": "Intro\n```\ncode\n",
+    "lines": [
+      2
+    ],
+    "reference": "MD031"
+  },
+  {
+    "name": "blank-lines-around-fences: selected front matter exempt",
+    "rule": "blank-lines-around-fences",
+    "source": "---\ntitle: Harbor\n---\n```\ncode\n```\n",
+    "lines": [],
+    "reference": "MD031",
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "inline-html: opening tags only",
+    "rule": "inline-html",
+    "source": "a <b>x</b>\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD033"
+  },
+  {
+    "name": "inline-html: block tags",
+    "rule": "inline-html",
+    "source": "<div>\n<b>text</b>\n</div>\n",
+    "lines": [
+      1,
+      2
+    ],
+    "reference": "MD033"
+  },
+  {
+    "name": "inline-html: allowed elements",
+    "rule": "inline-html",
+    "source": "<div><b>x</b></div>\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD033",
+    "options": {
+      "allowed_elements": [
+        "div"
+      ]
+    }
+  },
+  {
+    "name": "inline-html: all elements allowed",
+    "rule": "inline-html",
+    "source": "<div><b>x</b></div>\n",
+    "lines": [],
+    "reference": "MD033",
+    "options": {
+      "allowed_elements": [
+        "div",
+        "b"
+      ]
+    }
+  },
+  {
+    "name": "inline-html: comments protected",
+    "rule": "inline-html",
+    "source": "<!-- <b> -->\n",
+    "lines": [],
+    "reference": "MD033"
+  },
+  {
+    "name": "inline-html: raw text protected",
+    "rule": "inline-html",
+    "source": "<script>\n<b>literal</b>\n</script>\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD033",
+    "divergence": "Native HTML facts protect raw-text bodies, including across inline HTML nodes; markdownlint also reports tag-shaped text inside script content."
+  },
+  {
+    "name": "inline-html: inline raw text protected",
+    "rule": "inline-html",
+    "source": "Text <script> <b>literal</b> </script> <i>real</i>\n",
+    "lines": [
+      1,
+      1
+    ],
+    "reference": "MD033",
+    "divergence": "Native HTML facts protect raw-text bodies, including across inline HTML nodes; markdownlint also reports tag-shaped text inside script content."
+  },
+  {
+    "name": "inline-html: attributes protect tag shaped strings",
+    "rule": "inline-html",
+    "source": "Text <span title=\"<b>fake</b>\">value</span>\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD033"
+  },
+  {
+    "name": "inline-html: multiline tag marks first line",
+    "rule": "inline-html",
+    "source": "<img\n src=\"x\">\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD033"
+  },
+  {
+    "name": "inline-html: code excluded",
+    "rule": "inline-html",
+    "source": "`<b>text</b>`\n\n```html\n<div>\n```\n",
+    "lines": [],
+    "reference": "MD033"
+  },
+  {
+    "name": "inline-html: table allowance only inside table",
+    "rule": "inline-html",
+    "source": "| A |\n| - |\n| <br> |\n\n<br>\n",
+    "lines": [
+      5
+    ],
+    "reference": "MD033",
+    "options": {
+      "table_allowed_elements": [
+        "br"
+      ]
+    }
+  },
+  {
+    "name": "inline-html: global allowance applies in table",
+    "rule": "inline-html",
+    "source": "| A |\n| - |\n| <b>x</b> |\n",
+    "lines": [],
+    "reference": "MD033",
+    "options": {
+      "allowed_elements": [
+        "b"
+      ]
+    }
+  },
+  {
+    "name": "inline-html: uppercase element names normalised",
+    "rule": "inline-html",
+    "source": "<B>x</B>\n",
+    "lines": [],
+    "reference": "MD033",
+    "options": {
+      "allowed_elements": [
+        "B"
+      ]
+    }
+  },
+  {
+    "name": "inline-html: declarations and CDATA protected",
+    "rule": "inline-html",
+    "source": "<!DOCTYPE html>\n\n<![CDATA[<b>]]>\n",
+    "lines": [],
+    "reference": "MD033"
+  },
+  {
+    "name": "inline-html: quoted unicode tag source",
+    "rule": "inline-html",
+    "source": "﻿> Ä😀 <span>中文</span>\r\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD033"
+  },
+  {
+    "name": "space-in-code-span: leading code space",
+    "rule": "space-in-code-span",
+    "source": "` Harbor`\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD038"
+  },
+  {
+    "name": "space-in-code-span: trailing code space",
+    "rule": "space-in-code-span",
+    "source": "`Harbor `\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD038"
+  },
+  {
+    "name": "space-in-code-span: several code edge spaces",
+    "rule": "space-in-code-span",
+    "source": "`  Harbor  `\n",
+    "lines": [
+      1,
+      1
+    ],
+    "reference": "MD038"
+  },
+  {
+    "name": "space-in-code-span: one padding space each side passes",
+    "rule": "space-in-code-span",
+    "source": "` Harbor `\n",
+    "lines": [],
+    "reference": "MD038"
+  },
+  {
+    "name": "space-in-code-span: backtick padding preserved",
+    "rule": "space-in-code-span",
+    "source": "`` `Harbor` ``\n",
+    "lines": [],
+    "reference": "MD038"
+  },
+  {
+    "name": "space-in-code-span: all spaces preserved",
+    "rule": "space-in-code-span",
+    "source": "`   `\n",
+    "lines": [],
+    "reference": "MD038"
+  },
+  {
+    "name": "space-in-code-span: plain code passes",
+    "rule": "space-in-code-span",
+    "source": "`Harbor`\n",
+    "lines": [],
+    "reference": "MD038"
+  },
+  {
+    "name": "space-in-code-span: quoted multiline padding preserved",
+    "rule": "space-in-code-span",
+    "source": "> ` Harbor\n> Sound `\n",
+    "lines": [],
+    "reference": "MD038"
+  },
+  {
+    "name": "space-in-code-span: multiline all spaces preserved",
+    "rule": "space-in-code-span",
+    "source": "` \n `\n",
+    "lines": [],
+    "reference": "MD038"
+  },
+  {
+    "name": "space-in-code-span: Unicode code span",
+    "rule": "space-in-code-span",
+    "source": "﻿> ` Ä😀`\r\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD038"
+  },
+  {
+    "name": "space-in-code-span: escaped tick text excluded",
+    "rule": "space-in-code-span",
+    "source": "\\` Harbor\\`\n",
+    "lines": [],
+    "reference": "MD038"
+  },
+  {
+    "name": "space-in-code-span: fenced code excluded",
+    "rule": "space-in-code-span",
+    "source": "```\n` Harbor`\n```\n",
+    "lines": [],
+    "reference": "MD038"
+  },
+  {
+    "name": "space-in-code-span: backtick edges need padding",
+    "rule": "space-in-code-span",
+    "source": "``  `Harbor`  ``\n",
+    "lines": [
+      1,
+      1
+    ],
+    "reference": "MD038"
+  },
+  {
+    "name": "fenced-code-language: missing language",
+    "rule": "fenced-code-language",
+    "source": "```\ncode\n```\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD040"
+  },
+  {
+    "name": "fenced-code-language: language present",
+    "rule": "fenced-code-language",
+    "source": "```swift\ncode\n```\n",
+    "lines": [],
+    "reference": "MD040"
+  },
+  {
+    "name": "fenced-code-language: allowed language list",
+    "rule": "fenced-code-language",
+    "source": "```swift\ncode\n```\n\n```rust\ncode\n```\n",
+    "lines": [
+      5
+    ],
+    "reference": "MD040",
+    "options": {
+      "allowed_languages": [
+        "swift"
+      ]
+    }
+  },
+  {
+    "name": "fenced-code-language: language matching is case sensitive",
+    "rule": "fenced-code-language",
+    "source": "```Swift\ncode\n```\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD040",
+    "options": {
+      "allowed_languages": [
+        "swift"
+      ]
+    }
+  },
+  {
+    "name": "fenced-code-language: additional info permitted by default",
+    "rule": "fenced-code-language",
+    "source": "```swift numbered\ncode\n```\n",
+    "lines": [],
+    "reference": "MD040"
+  },
+  {
+    "name": "fenced-code-language: language only forbids extra word",
+    "rule": "fenced-code-language",
+    "source": "```swift numbered\ncode\n```\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD040",
+    "options": {
+      "language_only": true
+    }
+  },
+  {
+    "name": "fenced-code-language: info surrounding spaces trimmed",
+    "rule": "fenced-code-language",
+    "source": "``` swift \ncode\n```\n",
+    "lines": [],
+    "reference": "MD040",
+    "options": {
+      "language_only": true
+    }
+  },
+  {
+    "name": "fenced-code-language: empty allowed set permits any label",
+    "rule": "fenced-code-language",
+    "source": "~~~odd-language\ncode\n~~~\n",
+    "lines": [],
+    "reference": "MD040",
+    "options": {
+      "allowed_languages": []
+    }
+  },
+  {
+    "name": "fenced-code-language: indented blocks exempt",
+    "rule": "fenced-code-language",
+    "source": "    code\n",
+    "lines": [],
+    "reference": "MD040"
+  },
+  {
+    "name": "fenced-code-language: unclosed block still needs language",
+    "rule": "fenced-code-language",
+    "source": "```\ncode\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD040"
+  },
+  {
+    "name": "fenced-code-language: explicit default language supplies proposal",
+    "rule": "fenced-code-language",
+    "source": "```\ncode\n```\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "default_language": "text"
+    }
+  },
+  {
+    "name": "fenced-code-language: disallowed default offers no fix",
+    "rule": "fenced-code-language",
+    "source": "```\ncode\n```\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "default_language": "text",
+      "allowed_languages": [
+        "swift"
+      ]
+    }
+  },
+  {
+    "name": "fenced-code-language: foreign chunk declines",
+    "rule": "fenced-code-language",
+    "source": "```{r label}\ncode\n```\n",
+    "lines": [],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "code-block-style: first indented style wins",
+    "rule": "code-block-style",
+    "source": "    code\n\n```\nother\n```\n",
+    "lines": [
+      3
+    ],
+    "reference": "MD046"
+  },
+  {
+    "name": "code-block-style: first fenced style wins",
+    "rule": "code-block-style",
+    "source": "```\ncode\n```\n\n    other\n",
+    "lines": [
+      5
+    ],
+    "reference": "MD046"
+  },
+  {
+    "name": "code-block-style: explicit fenced style",
+    "rule": "code-block-style",
+    "source": "    code\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD046",
+    "options": {
+      "style": "fenced"
+    }
+  },
+  {
+    "name": "code-block-style: explicit indented style",
+    "rule": "code-block-style",
+    "source": "```\ncode\n```\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD046",
+    "options": {
+      "style": "indented"
+    }
+  },
+  {
+    "name": "code-block-style: explicit consistent style",
+    "rule": "code-block-style",
+    "source": "~~~\ncode\n~~~\n\n    other\n",
+    "lines": [
+      5
+    ],
+    "reference": "MD046",
+    "options": {
+      "style": "consistent"
+    }
+  },
+  {
+    "name": "code-block-style: same style passes",
+    "rule": "code-block-style",
+    "source": "```\ncode\n```\n\n~~~\nother\n~~~\n",
+    "lines": [],
+    "reference": "MD046"
+  },
+  {
+    "name": "code-block-style: quoted style source",
+    "rule": "code-block-style",
+    "source": "> ```\n> code\n> ```\n\n    other\n",
+    "lines": [
+      5
+    ],
+    "reference": "MD046"
+  },
+  {
+    "name": "code-block-style: indented literal fence stays indented",
+    "rule": "code-block-style",
+    "source": "    ```\n    code\n\n    other\n",
+    "lines": []
+  },
+  {
+    "name": "code-block-style: projected partial tab fence stays fenced",
+    "rule": "code-block-style",
+    "source": "- item\n\t```\n\tcode\n\t```\n",
+    "lines": [],
+    "options": {
+      "style": "fenced"
+    }
+  },
+  {
+    "name": "code-block-style: math extension content stays opaque",
+    "rule": "code-block-style",
+    "source": "```math\ncode\n```\n\n    other\n",
+    "lines": [],
+    "extensions": [
+      "math"
+    ]
+  },
+  {
+    "name": "code-fence-marker: first backtick marker wins",
+    "rule": "code-fence-marker",
+    "source": "```\ncode\n```\n\n~~~\nother\n~~~\n",
+    "lines": [
+      5
+    ],
+    "reference": "MD048"
+  },
+  {
+    "name": "code-fence-marker: first tilde marker wins",
+    "rule": "code-fence-marker",
+    "source": "~~~\ncode\n~~~\n\n```\nother\n```\n",
+    "lines": [
+      5
+    ],
+    "reference": "MD048"
+  },
+  {
+    "name": "code-fence-marker: explicit backtick style",
+    "rule": "code-fence-marker",
+    "source": "~~~\ncode\n~~~\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD048",
+    "options": {
+      "style": "backtick"
+    }
+  },
+  {
+    "name": "code-fence-marker: explicit tilde style",
+    "rule": "code-fence-marker",
+    "source": "```\ncode\n```\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD048",
+    "options": {
+      "style": "tilde"
+    }
+  },
+  {
+    "name": "code-fence-marker: consistent marker style",
+    "rule": "code-fence-marker",
+    "source": "~~~\ncode\n~~~~\n",
+    "lines": [],
+    "reference": "MD048",
+    "options": {
+      "style": "consistent"
+    }
+  },
+  {
+    "name": "code-fence-marker: indented code exempt",
+    "rule": "code-fence-marker",
+    "source": "    code\n",
+    "lines": [],
+    "reference": "MD048"
+  },
+  {
+    "name": "code-fence-marker: unclosed fence still checked",
+    "rule": "code-fence-marker",
+    "source": "~~~\ncode\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD048",
+    "options": {
+      "style": "backtick"
+    }
+  },
+  {
+    "name": "code-fence-marker: backticks in tilde info have no rewrite",
+    "rule": "code-fence-marker",
+    "source": "~~~lang`flag\ncode\n~~~\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD048",
+    "options": {
+      "style": "backtick"
+    }
+  },
+  {
+    "name": "code-fence-marker: body tildes require longer rewritten fence",
+    "rule": "code-fence-marker",
+    "source": "```\n~~~\n```\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD048",
+    "options": {
+      "style": "tilde"
+    }
+  },
+  {
+    "name": "code-fence-marker: quoted marker positions",
+    "rule": "code-fence-marker",
+    "source": "﻿> ```\r\n> Ä😀\r\n> ```\r\n",
+    "lines": [
+      1
+    ],
+    "reference": "MD048",
+    "options": {
+      "style": "tilde"
+    }
+  },
+  {
+    "name": "unclosed-code-fence: unclosed root fence",
+    "rule": "unclosed-code-fence",
+    "source": "```swift\ncode\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "unclosed-code-fence: closed root fence passes",
+    "rule": "unclosed-code-fence",
+    "source": "```swift\ncode\n```\n",
+    "lines": []
+  },
+  {
+    "name": "unclosed-code-fence: longer closer accepted",
+    "rule": "unclosed-code-fence",
+    "source": "~~~\ncode\n~~~~\n",
+    "lines": []
+  },
+  {
+    "name": "unclosed-code-fence: short closer is body",
+    "rule": "unclosed-code-fence",
+    "source": "````\ncode\n```\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "unclosed-code-fence: empty unclosed fence",
+    "rule": "unclosed-code-fence",
+    "source": "```\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "unclosed-code-fence: parent boundary closes implicitly",
+    "rule": "unclosed-code-fence",
+    "source": "> ```\n> code\nOutside\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "unclosed-code-fence: indented backticks literal",
+    "rule": "unclosed-code-fence",
+    "source": "    ```\n",
+    "lines": []
+  },
+  {
+    "name": "nested-code-fence: dangerous inner opener",
+    "rule": "nested-code-fence",
+    "source": "```markdown\n```js\nx\n```\n",
+    "lines": [
+      2
+    ]
+  },
+  {
+    "name": "nested-code-fence: longer outer protects inner opener",
+    "rule": "nested-code-fence",
+    "source": "````markdown\n```js\nx\n```\n````\n",
+    "lines": []
+  },
+  {
+    "name": "nested-code-fence: other marker protected",
+    "rule": "nested-code-fence",
+    "source": "```markdown\n~~~js\nx\n~~~\n```\n",
+    "lines": []
+  },
+  {
+    "name": "nested-code-fence: normal code text exempt",
+    "rule": "nested-code-fence",
+    "source": "```\nlet fence = \"```js\"\n```\n",
+    "lines": []
+  },
+  {
+    "name": "nested-code-fence: quoted inner opener",
+    "rule": "nested-code-fence",
+    "source": "> ```markdown\n> ```js\n> x\n> ```\n",
+    "lines": [
+      2
+    ]
+  },
+  {
+    "name": "nested-code-fence: ordinary closing fence exempt",
+    "rule": "nested-code-fence",
+    "source": "~~~\nx\n~~~\n",
+    "lines": []
+  },
+  {
+    "name": "markdown-in-html: standalone strong in html literal",
+    "rule": "markdown-in-html",
+    "source": "<div>\n**Harbor**\n</div>\n",
+    "lines": [
+      2
+    ]
+  },
+  {
+    "name": "markdown-in-html: standalone heading in html literal",
+    "rule": "markdown-in-html",
+    "source": "<div>\n# Harbor\n</div>\n",
+    "lines": [
+      2
+    ]
+  },
+  {
+    "name": "markdown-in-html: standalone link in html literal",
+    "rule": "markdown-in-html",
+    "source": "<div>\n[Harbor](/map)\n</div>\n",
+    "lines": [
+      2
+    ]
+  },
+  {
+    "name": "markdown-in-html: raw script body protected",
+    "rule": "markdown-in-html",
+    "source": "<script>\n**Harbor**\n</script>\n",
+    "lines": []
+  },
+  {
+    "name": "markdown-in-html: nested script body protected",
+    "rule": "markdown-in-html",
+    "source": "<div>\n<script>\n**Harbor**\n</script>\n</div>\n",
+    "lines": []
+  },
+  {
+    "name": "markdown-in-html: pre body protected",
+    "rule": "markdown-in-html",
+    "source": "<div>\n<pre>\n**Harbor**\n</pre>\n</div>\n",
+    "lines": []
+  },
+  {
+    "name": "markdown-in-html: multiline comments protected",
+    "rule": "markdown-in-html",
+    "source": "<div>\n<!--\n**Harbor**\n-->\n</div>\n",
+    "lines": []
+  },
+  {
+    "name": "markdown-in-html: multiline attributes protected",
+    "rule": "markdown-in-html",
+    "source": "<div title=\"\n**Harbor**\n\">\n</div>\n",
+    "lines": []
+  },
+  {
+    "name": "markdown-in-html: ordinary html text passes",
+    "rule": "markdown-in-html",
+    "source": "<div>\nHarbor\n</div>\n",
+    "lines": []
+  },
+  {
+    "name": "markdown-in-html: Markdown outside html passes",
+    "rule": "markdown-in-html",
+    "source": "**Harbor**\n",
+    "lines": []
+  },
+  {
+    "name": "toc-directive-literal: literal [TOC]",
+    "rule": "toc-directive-literal",
+    "source": "[TOC]\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "toc-directive-literal: literal [[TOC]]",
+    "rule": "toc-directive-literal",
+    "source": "[[TOC]]\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "toc-directive-literal: literal [[_TOC_]]",
+    "rule": "toc-directive-literal",
+    "source": "[[_TOC_]]\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "toc-directive-literal: literal {:toc}",
+    "rule": "toc-directive-literal",
+    "source": "{:toc}\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "toc-directive-literal: case insensitive token",
+    "rule": "toc-directive-literal",
+    "source": "[toc]\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "toc-directive-literal: custom token",
+    "rule": "toc-directive-literal",
+    "source": "%%CONTENTS%%\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "directives": [
+        "%%CONTENTS%%"
+      ]
+    }
+  },
+  {
+    "name": "toc-directive-literal: escaped token is literal prose",
+    "rule": "toc-directive-literal",
+    "source": "\\[TOC]\n",
+    "lines": []
+  },
+  {
+    "name": "toc-directive-literal: resolved reference is not directive",
+    "rule": "toc-directive-literal",
+    "source": "[TOC]\n\n[TOC]: /map\n",
+    "lines": []
+  },
+  {
+    "name": "toc-directive-literal: inline code protected",
+    "rule": "toc-directive-literal",
+    "source": "`[TOC]`\n",
+    "lines": []
+  },
+  {
+    "name": "toc-directive-literal: surrounding prose exempt",
+    "rule": "toc-directive-literal",
+    "source": "See [TOC] here\n",
+    "lines": []
+  },
+  {
+    "name": "toc-directive-literal: comment directive is not literal",
+    "rule": "toc-directive-literal",
+    "source": "<!-- toc -->\n",
+    "lines": []
+  },
+  {
+    "name": "callout-type: built in type allowed",
+    "rule": "callout-type",
+    "source": "> [!NOTE]\n> Harbor\n",
+    "lines": [],
+    "extensions": [
+      "callouts"
+    ]
+  },
+  {
+    "name": "callout-type: built in alias allowed",
+    "rule": "callout-type",
+    "source": "> [!summary]\n> Harbor\n",
+    "lines": [],
+    "extensions": [
+      "callouts"
+    ]
+  },
+  {
+    "name": "callout-type: unknown type reported",
+    "rule": "callout-type",
+    "source": "> [!custom]\n> Harbor\n",
+    "lines": [
+      1
+    ],
+    "extensions": [
+      "callouts"
+    ]
+  },
+  {
+    "name": "callout-type: custom allow list",
+    "rule": "callout-type",
+    "source": "> [!custom]\n> Harbor\n",
+    "lines": [],
+    "options": {
+      "allowed_types": [
+        "CUSTOM"
+      ]
+    },
+    "extensions": [
+      "callouts"
+    ]
+  },
+  {
+    "name": "callout-type: empty allow list rejects all",
+    "rule": "callout-type",
+    "source": "> [!note]\n> Harbor\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "allowed_types": []
+    },
+    "extensions": [
+      "callouts"
+    ]
+  },
+  {
+    "name": "callout-type: fold and title retain type",
+    "rule": "callout-type",
+    "source": "> [!warning]- Title\n> Harbor\n",
+    "lines": [],
+    "extensions": [
+      "callouts"
+    ]
+  },
+  {
+    "name": "blank-lines-around-math: missing display boundaries",
+    "rule": "blank-lines-around-math",
+    "source": "Intro\n$$\nx\n$$\nAfter\n",
+    "lines": [
+      2,
+      4
+    ],
+    "extensions": [
+      "math"
+    ]
+  },
+  {
+    "name": "blank-lines-around-math: display blank boundaries pass",
+    "rule": "blank-lines-around-math",
+    "source": "Intro\n\n$$\nx\n$$\n\nAfter\n",
+    "lines": [],
+    "extensions": [
+      "math"
+    ]
+  },
+  {
+    "name": "blank-lines-around-math: math parent edges pass",
+    "rule": "blank-lines-around-math",
+    "source": "> $$\n> x\n> $$\n",
+    "lines": [],
+    "extensions": [
+      "math"
+    ]
+  },
+  {
+    "name": "blank-lines-around-math: fenced math boundaries",
+    "rule": "blank-lines-around-math",
+    "source": "Intro\n```math\nx\n```\nAfter\n",
+    "lines": [
+      2,
+      4
+    ],
+    "extensions": [
+      "math"
+    ]
+  },
+  {
+    "name": "blank-lines-around-math: inline math exempt",
+    "rule": "blank-lines-around-math",
+    "source": "Harbor $x$ Sound\n",
+    "lines": [],
+    "extensions": [
+      "math"
+    ]
+  },
+  {
+    "name": "blank-lines-around-math: single line display boundary",
+    "rule": "blank-lines-around-math",
+    "source": "Intro\n$$x$$\nAfter\n",
+    "lines": [
+      2,
+      2
+    ],
+    "extensions": [
+      "math"
+    ]
+  },
+  {
+    "name": "math-block-delimiter-lines: single line display reported",
+    "rule": "math-block-delimiter-lines",
+    "source": "$$x$$\n",
+    "lines": [
+      1
+    ],
+    "extensions": [
+      "math"
+    ]
+  },
+  {
+    "name": "math-block-delimiter-lines: multiline display passes",
+    "rule": "math-block-delimiter-lines",
+    "source": "$$\nx\n$$\n",
+    "lines": [],
+    "extensions": [
+      "math"
+    ]
+  },
+  {
+    "name": "math-block-delimiter-lines: inline math exempt",
+    "rule": "math-block-delimiter-lines",
+    "source": "Harbor $x$ Sound\n",
+    "lines": [],
+    "extensions": [
+      "math"
+    ]
+  },
+  {
+    "name": "math-block-delimiter-lines: fenced math exempt",
+    "rule": "math-block-delimiter-lines",
+    "source": "```math\nx\n```\n",
+    "lines": [],
+    "extensions": [
+      "math"
+    ]
+  },
+  {
+    "name": "math-block-delimiter-lines: quoted single line display",
+    "rule": "math-block-delimiter-lines",
+    "source": "> $$x$$\n",
+    "lines": [
+      1
+    ],
+    "extensions": [
+      "math"
+    ]
+  },
+  {
+    "name": "math-block-delimiter-lines: math in code protected",
+    "rule": "math-block-delimiter-lines",
+    "source": "```\n$$x$$\n```\n",
+    "lines": [],
+    "extensions": [
+      "math"
+    ]
+  },
+  {
+    "name": "flavor-compatibility: commonmark target rejects strike",
+    "rule": "flavor-compatibility",
+    "source": "~~Harbor~~\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "flavor-compatibility: gfm target accepts strike",
+    "rule": "flavor-compatibility",
+    "source": "~~Harbor~~\n",
+    "lines": [],
+    "options": {
+      "target": "gfm"
+    }
+  },
+  {
+    "name": "flavor-compatibility: explicit strike allowance",
+    "rule": "flavor-compatibility",
+    "source": "~~Harbor~~\n",
+    "lines": [],
+    "options": {
+      "allowed_extensions": [
+        "strikethrough"
+      ]
+    }
+  },
+  {
+    "name": "flavor-compatibility: table is gfm feature",
+    "rule": "flavor-compatibility",
+    "source": "| A |\n| - |\n| B |\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "flavor-compatibility: task is gfm feature",
+    "rule": "flavor-compatibility",
+    "source": "- [ ] Harbor\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "flavor-compatibility: bare autolink is gfm feature",
+    "rule": "flavor-compatibility",
+    "source": "https://example.invalid\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "flavor-compatibility: commonmark angle autolink accepted",
+    "rule": "flavor-compatibility",
+    "source": "<https://example.invalid>\n",
+    "lines": []
+  },
+  {
+    "name": "flavor-compatibility: ordinary markdown accepted",
+    "rule": "flavor-compatibility",
+    "source": "# Harbor\n\n**Sound**\n",
+    "lines": []
+  },
+  {
+    "name": "flavor-compatibility: frontmatter requires allowance",
+    "rule": "flavor-compatibility",
+    "source": "---\ntitle: Harbor\n---\n",
+    "lines": [
+      1
+    ],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "flavor-compatibility: frontmatter allowed explicitly",
+    "rule": "flavor-compatibility",
+    "source": "---\ntitle: Harbor\n---\n",
+    "lines": [],
+    "options": {
+      "allowed_extensions": [
+        "frontmatter"
+      ]
+    },
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "flavor-compatibility: gfm does not promise math",
+    "rule": "flavor-compatibility",
+    "source": "$$x$$\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "target": "gfm"
+    },
+    "extensions": [
+      "math"
+    ]
+  },
+  {
+    "name": "flavor-compatibility: math allowed explicitly",
+    "rule": "flavor-compatibility",
+    "source": "$$x$$\n",
+    "lines": [],
+    "options": {
+      "allowed_extensions": [
+        "math"
+      ]
+    },
+    "extensions": [
+      "math"
+    ]
+  },
+  {
+    "name": "flavor-compatibility: foreign grammar mdx",
+    "rule": "flavor-compatibility",
+    "source": "Harbor\n",
+    "lines": [],
+    "extensions": [
+      "mdx"
+    ],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "flavor-compatibility: foreign grammar jsx",
+    "rule": "flavor-compatibility",
+    "source": "Harbor\n",
+    "lines": [],
+    "extensions": [
+      "jsx"
+    ],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "flavor-compatibility: foreign grammar directives",
+    "rule": "flavor-compatibility",
+    "source": "Harbor\n",
+    "lines": [],
+    "extensions": [
+      "directives"
+    ],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "flavor-compatibility: foreign grammar quarto",
+    "rule": "flavor-compatibility",
+    "source": "Harbor\n",
+    "lines": [],
+    "extensions": [
+      "quarto"
+    ],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "flavor-compatibility: foreign grammar slidev",
+    "rule": "flavor-compatibility",
+    "source": "Harbor\n",
+    "lines": [],
+    "extensions": [
+      "slidev"
+    ],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "flavor-compatibility: foreign grammar dataview",
+    "rule": "flavor-compatibility",
+    "source": "Harbor\n",
+    "lines": [],
+    "extensions": [
+      "dataview"
+    ],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "flavor-compatibility: foreign grammar obsidian-tags",
+    "rule": "flavor-compatibility",
+    "source": "Harbor\n",
+    "lines": [],
+    "extensions": [
+      "obsidian-tags"
+    ],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "shell-prompt-without-output: opaque front matter",
+    "rule": "shell-prompt-without-output",
+    "source": "---\ncode: ` Harbor`\nhtml: <b>\n---\n",
+    "lines": [],
+    "reference": "MD014",
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "shell-prompt-without-output: escaped literal spellings",
+    "rule": "shell-prompt-without-output",
+    "source": "\\` Harbor\\` and \\<b> text\n",
+    "lines": [],
+    "reference": "MD014",
+    "extensions": []
+  },
+  {
+    "name": "blank-lines-around-fences: opaque front matter",
+    "rule": "blank-lines-around-fences",
+    "source": "---\ncode: ` Harbor`\nhtml: <b>\n---\n",
+    "lines": [],
+    "reference": "MD031",
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "blank-lines-around-fences: escaped literal spellings",
+    "rule": "blank-lines-around-fences",
+    "source": "\\` Harbor\\` and \\<b> text\n",
+    "lines": [],
+    "reference": "MD031",
+    "extensions": []
+  },
+  {
+    "name": "inline-html: opaque front matter",
+    "rule": "inline-html",
+    "source": "---\ncode: ` Harbor`\nhtml: <b>\n---\n",
+    "lines": [],
+    "reference": "MD033",
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "inline-html: escaped literal spellings",
+    "rule": "inline-html",
+    "source": "\\` Harbor\\` and \\<b> text\n",
+    "lines": [],
+    "reference": "MD033",
+    "extensions": []
+  },
+  {
+    "name": "space-in-code-span: opaque front matter",
+    "rule": "space-in-code-span",
+    "source": "---\ncode: ` Harbor`\nhtml: <b>\n---\n",
+    "lines": [],
+    "reference": "MD038",
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "space-in-code-span: escaped literal spellings",
+    "rule": "space-in-code-span",
+    "source": "\\` Harbor\\` and \\<b> text\n",
+    "lines": [],
+    "reference": "MD038",
+    "extensions": []
+  },
+  {
+    "name": "fenced-code-language: escaped literal spellings",
+    "rule": "fenced-code-language",
+    "source": "\\` Harbor\\` and \\<b> text\n",
+    "lines": [],
+    "reference": "MD040",
+    "extensions": []
+  },
+  {
+    "name": "code-block-style: opaque front matter",
+    "rule": "code-block-style",
+    "source": "---\ncode: ` Harbor`\nhtml: <b>\n---\n",
+    "lines": [],
+    "reference": "MD046",
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "code-block-style: escaped literal spellings",
+    "rule": "code-block-style",
+    "source": "\\` Harbor\\` and \\<b> text\n",
+    "lines": [],
+    "reference": "MD046",
+    "extensions": []
+  },
+  {
+    "name": "code-fence-marker: opaque front matter",
+    "rule": "code-fence-marker",
+    "source": "---\ncode: ` Harbor`\nhtml: <b>\n---\n",
+    "lines": [],
+    "reference": "MD048",
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "code-fence-marker: escaped literal spellings",
+    "rule": "code-fence-marker",
+    "source": "\\` Harbor\\` and \\<b> text\n",
+    "lines": [],
+    "reference": "MD048",
+    "extensions": []
+  },
+  {
+    "name": "unclosed-code-fence: opaque front matter",
+    "rule": "unclosed-code-fence",
+    "source": "---\ncode: ` Harbor`\nhtml: <b>\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "unclosed-code-fence: escaped literal spellings",
+    "rule": "unclosed-code-fence",
+    "source": "\\` Harbor\\` and \\<b> text\n",
+    "lines": [],
+    "extensions": []
+  },
+  {
+    "name": "nested-code-fence: opaque front matter",
+    "rule": "nested-code-fence",
+    "source": "---\ncode: ` Harbor`\nhtml: <b>\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "nested-code-fence: escaped literal spellings",
+    "rule": "nested-code-fence",
+    "source": "\\` Harbor\\` and \\<b> text\n",
+    "lines": [],
+    "extensions": []
+  },
+  {
+    "name": "markdown-in-html: opaque front matter",
+    "rule": "markdown-in-html",
+    "source": "---\ncode: ` Harbor`\nhtml: <b>\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "markdown-in-html: escaped literal spellings",
+    "rule": "markdown-in-html",
+    "source": "\\` Harbor\\` and \\<b> text\n",
+    "lines": [],
+    "extensions": []
+  },
+  {
+    "name": "toc-directive-literal: opaque front matter",
+    "rule": "toc-directive-literal",
+    "source": "---\ncode: ` Harbor`\nhtml: <b>\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "toc-directive-literal: escaped literal spellings",
+    "rule": "toc-directive-literal",
+    "source": "\\` Harbor\\` and \\<b> text\n",
+    "lines": [],
+    "extensions": []
+  },
+  {
+    "name": "callout-type: opaque front matter",
+    "rule": "callout-type",
+    "source": "---\ncode: ` Harbor`\nhtml: <b>\n---\n",
+    "lines": [],
+    "extensions": [
+      "callouts",
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "callout-type: escaped literal spellings",
+    "rule": "callout-type",
+    "source": "\\` Harbor\\` and \\<b> text\n",
+    "lines": [],
+    "extensions": [
+      "callouts"
+    ]
+  },
+  {
+    "name": "blank-lines-around-math: opaque front matter",
+    "rule": "blank-lines-around-math",
+    "source": "---\ncode: ` Harbor`\nhtml: <b>\n---\n",
+    "lines": [],
+    "extensions": [
+      "math",
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "blank-lines-around-math: escaped literal spellings",
+    "rule": "blank-lines-around-math",
+    "source": "\\` Harbor\\` and \\<b> text\n",
+    "lines": [],
+    "extensions": [
+      "math"
+    ]
+  },
+  {
+    "name": "math-block-delimiter-lines: opaque front matter",
+    "rule": "math-block-delimiter-lines",
+    "source": "---\ncode: ` Harbor`\nhtml: <b>\n---\n",
+    "lines": [],
+    "extensions": [
+      "math",
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "math-block-delimiter-lines: escaped literal spellings",
+    "rule": "math-block-delimiter-lines",
+    "source": "\\` Harbor\\` and \\<b> text\n",
+    "lines": [],
+    "extensions": [
+      "math"
+    ]
+  },
+  {
+    "name": "flavor-compatibility: opaque front matter",
+    "rule": "flavor-compatibility",
+    "source": "---\ncode: ` Harbor`\nhtml: <b>\n---\n",
+    "lines": [
+      1
+    ],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "flavor-compatibility: escaped literal spellings",
+    "rule": "flavor-compatibility",
+    "source": "\\` Harbor\\` and \\<b> text\n",
+    "lines": [],
+    "extensions": []
+  }
+]

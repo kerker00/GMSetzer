@@ -1,6 +1,7 @@
 import SetzerSyntax
 
 struct LintHTMLElement {
+    let owner: Int
     let name: String
     let attributes: [String: String]
     let range: SourceRange
@@ -11,7 +12,11 @@ struct LintHTMLElement {
 enum LintHTMLFacts {
     static func elements(_ facts: RecommendedFacts) -> [LintHTMLElement] {
         var result: [LintHTMLElement] = []
-        for node in facts.nodes(.htmlBlock) + facts.nodes(.htmlInline) {
+        var raw: String?
+        let nodes = (facts.nodes(.htmlBlock) + facts.nodes(.htmlInline)).sorted {
+            facts.document.nodes[$0].range.lowerBound < facts.document.nodes[$1].range.lowerBound
+        }
+        for node in nodes {
             if case .htmlBlock(let block) = facts.document.nodes[node].data,
                [.declaration, .cdata, .processingInstruction].contains(block.kind) { continue }
             let projection = LintProjection(facts.document, node: node), bytes = projection.bytes
@@ -27,7 +32,7 @@ enum LintHTMLFacts {
             func folded(_ value: ArraySlice<UInt8>) -> String {
                 String(decoding: value.map { (65...90).contains($0) ? $0 + 32 : $0 }, as: UTF8.self)
             }
-            var at = 0, raw: String?
+            var at = 0
             while at < bytes.count {
                 guard bytes[at] == 60 else { at += 1; continue }
                 if let active = raw {
@@ -77,7 +82,7 @@ enum LintHTMLFacts {
                     if attributes[key] == nil { attributes[key] = value }
                 }
                 if finished && !closing {
-                    result.append(LintHTMLElement(name: name, attributes: attributes, range: projection.range(start, at)))
+                    result.append(LintHTMLElement(owner: node, name: name, attributes: attributes, range: projection.range(start, at)))
                     if ["script", "style", "textarea", "title"].contains(name) { raw = name }
                 }
             }

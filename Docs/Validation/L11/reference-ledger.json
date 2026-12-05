@@ -1029,7 +1029,8 @@
       "rules": [
         "gmsetzer.lint.shell-prompt-without-output"
       ],
-      "equivalence": "unverified"
+      "equivalence": "verified",
+      "note": "WP16: independently authored defaults/options/findings compared against markdownlint 0.42.2; fix parity not compared. See alias-acceptance.json."
     },
     {
       "reference": "markdownlint",
@@ -1175,7 +1176,8 @@
       "rules": [
         "gmsetzer.lint.blank-lines-around-fences"
       ],
-      "equivalence": "unverified"
+      "equivalence": "verified",
+      "note": "WP16: independently authored defaults/options/findings compared against markdownlint 0.42.2; fix parity not compared. See alias-acceptance.json."
     },
     {
       "reference": "markdownlint",
@@ -1196,7 +1198,8 @@
       "rules": [
         "gmsetzer.lint.inline-html"
       ],
-      "equivalence": "unverified"
+      "equivalence": "differs",
+      "note": "WP16: native HTML facts protect raw-text bodies, including across inline HTML nodes; markdownlint reports tag-shaped text there. Alias remains blocked."
     },
     {
       "reference": "markdownlint",
@@ -1248,7 +1251,8 @@
       "rules": [
         "gmsetzer.lint.space-in-code-span"
       ],
-      "equivalence": "unverified"
+      "equivalence": "verified",
+      "note": "WP16: independently authored defaults/options/findings compared against markdownlint 0.42.2; fix parity not compared. See alias-acceptance.json."
     },
     {
       "reference": "markdownlint",
@@ -1268,7 +1272,8 @@
       "rules": [
         "gmsetzer.lint.fenced-code-language"
       ],
-      "equivalence": "unverified"
+      "equivalence": "differs",
+      "note": "WP16: default finding parity verified for upstream options; native default_language is an additional typed option, so option parity differs and the alias remains blocked. Fix parity not compared."
     },
     {
       "reference": "markdownlint",
@@ -1328,7 +1333,8 @@
       "rules": [
         "gmsetzer.lint.code-block-style"
       ],
-      "equivalence": "unverified"
+      "equivalence": "verified",
+      "note": "WP16: independently authored defaults/options/findings compared against markdownlint 0.42.2; fix parity not compared. See alias-acceptance.json."
     },
     {
       "reference": "markdownlint",
@@ -1348,7 +1354,8 @@
       "rules": [
         "gmsetzer.lint.code-fence-marker"
       ],
-      "equivalence": "unverified"
+      "equivalence": "verified",
+      "note": "WP16: independently authored defaults/options/findings compared against markdownlint 0.42.2; fix parity not compared. See alias-acceptance.json."
     },
     {
       "reference": "markdownlint",
