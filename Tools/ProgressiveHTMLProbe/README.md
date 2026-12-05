@@ -41,15 +41,15 @@ subsets before interpreting small timing differences.
 
 ## Linux RSS and allocation matrix
 
-No install, root privileges, container, host configuration or extra Python
-package is required. Use a task-specific output path that does not exist.
+No install, root privileges, container or host configuration is required; the
+runner is part of `Tools/SetzerTools`. Use a task-specific output path that does not exist.
 Compile the optional allocator only on the measured glibc host:
 
 ```sh
 cc -O2 -shared -fPIC -ftls-model=initial-exec -Wall -Wextra Tools/ProgressiveHTMLProbe/Support/allocator.c -o libgm-alloc.so
 cc -O0 -fno-builtin -Wall -Wextra Tools/ProgressiveHTMLProbe/Support/allocator-check.c -ldl -pthread -o allocator-check
 LD_PRELOAD="$PWD/libgm-alloc.so" ./allocator-check
-python3 Tools/ProgressiveHTMLProbe/run-linux-matrix.py \
+swift run -c release --package-path Tools/SetzerTools setzer-tools progressive-html-matrix \
   --binary Tools/ProgressiveHTMLProbe/.build/release/ProgressiveHTMLProbe \
   --allocator libgm-alloc.so --output /tmp/gmsetzer-m6-results
 ```

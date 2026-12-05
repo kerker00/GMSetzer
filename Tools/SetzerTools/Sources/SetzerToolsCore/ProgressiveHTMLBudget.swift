@@ -103,7 +103,8 @@ public enum ProgressiveHTMLBudget {
 
     // MARK: Evidence
 
-    /// The source files a measurement receipt must cover, relative to `root`.
+    /// The source files a measurement receipt must cover, relative to `root`:
+    /// the runtime and, with measurement tools, the probe and its runner.
     static func sourceFiles(root: String, includeMeasurementTools: Bool) -> Set<String> {
         var paths: Set<String> = ["Package.swift"]
         paths.formUnion(Files.find(below: Paths.join(root, "Sources"), suffix: ".swift").map { "Sources/" + $0 })
@@ -115,6 +116,8 @@ public enum ProgressiveHTMLBudget {
             paths.formUnion(Files.find(below: Paths.join(root, probe, "Sources"), suffix: ".swift").map { "\(probe)/Sources/\($0)" })
             let support = (try? Files.list(Paths.join(root, probe, "Support"))) ?? []
             paths.formUnion(support.filter { $0.hasSuffix(".c") }.map { "\(probe)/Support/\($0)" })
+            // The matrix runner moved from the probe directory into the tools package.
+            if Files.exists(Paths.join(root, ProgressiveMatrix.runnerSource)) { paths.insert(ProgressiveMatrix.runnerSource) }
         }
         return paths
     }

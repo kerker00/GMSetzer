@@ -27,7 +27,8 @@ whole vector fits; shorter tails use scalar access.
 From a complete checkout with the existing native Swift compiler:
 
 ```sh
-python3 -I Tools/ScanProbe/run.py --output /tmp/gmsetzer-scan-release
+swift run -c release --package-path Tools/SetzerTools setzer-tools scan-probe \
+  --output /tmp/gmsetzer-scan-release
 ```
 
 Use a new task-specific output directory. The runner selects Release `-O` and
@@ -39,7 +40,7 @@ source/binary hashes and failed correctness checks fail the receipt.
 On a Mac with AddressSanitizer support, run separately:
 
 ```sh
-python3 -I Tools/ScanProbe/run.py \
+swift run -c release --package-path Tools/SetzerTools setzer-tools scan-probe \
   --output /tmp/gmsetzer-scan-asan --asan
 ```
 

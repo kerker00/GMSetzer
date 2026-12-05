@@ -21,6 +21,27 @@ let usage = """
       progressive-html-budget <evidence-dir> [--source-root <dir> [--include-measurement-tools]]
                                      verify archived M6 progressive HTML evidence and budgets
 
+    Measurement runners (build the measured binaries first; full runs need
+    owner confirmation):
+      hardening-benchmarks --tool <exe> --binary <exe> --output <dir> [--swift <exe>]
+                [--timeout-seconds <s>] --list|--smoke|--run-all
+                                     run the 69-case hardening series
+      lint-benchmarks --tool <exe> --binary <exe> --output <dir> [--run]
+                                     list or measure the nine Lint benchmark cases
+      fuzz-linux --output <dir> [--seconds <n>]
+                                     run the libFuzzer campaign (Linux)
+      scan-probe --output <dir> [--asan]
+                                     build and run the scanner probe
+      parser-comparison --swift-probe <exe> --md4c-probe <exe> --pulldown-probe <exe>
+                --external-receipt <json> --output <dir> [--run-all]
+                                     compare canonical HTML and timings across parsers
+      progressive-html-matrix --binary <exe> --allocator <lib> --output <dir>
+                [--swift <exe>] [--smoke]
+                                     run the M6 progressive HTML matrix (Linux)
+      portability-probe --kernel <file> --initramfs <file> --binary <exe> --fixtures <dir>
+                --log <file> [--qemu <exe>] [--timeout <s>]
+                                     boot the static probe in QEMU and check its output
+
     Budget commands print a JSON report and exit with 0 (pass), 1 (budget
     failure) or 2 (invalid or incomplete data).
 
@@ -62,6 +83,20 @@ func budget(_ report: () throws -> JSON) -> Int32 {
     } catch {
         standardError("\(error)")
         return 2
+    }
+}
+
+extension Arguments {
+    /// The value of a required option.
+    func required(_ name: String) throws -> String {
+        guard let value = options[name] else { throw ToolError("\(name) is required") }
+        return value
+    }
+
+    func number<T: LosslessStringConvertible>(_ name: String, default fallback: T) throws -> T {
+        guard let text = options[name] else { return fallback }
+        guard let value = T(text) else { throw ToolError("\(name) must be a number") }
+        return value
     }
 }
 
@@ -144,6 +179,47 @@ func execute(_ arguments: [String]) async throws -> Int32 {
             try ProgressiveHTMLBudget.check(directory: parsed.positional[0], sourceRoot: parsed.options["--source-root"],
                                             includeMeasurementTools: include)
         }
+    case "hardening-benchmarks":
+        let parsed = try Arguments(rest, valued: ["--tool", "--binary", "--output", "--swift", "--timeout-seconds"],
+                                   flags: ["--list", "--smoke", "--run-all"])
+        let modes: [(String, BenchmarkRunners.Hardening.Mode)] = [("--list", .list), ("--smoke", .smoke), ("--run-all", .full)]
+        let chosen = modes.filter { parsed.flags.contains($0.0) }
+        guard chosen.count == 1 else { throw ToolError("choose exactly one of --list, --smoke or --run-all") }
+        let passed = try BenchmarkRunners.Hardening.run(tool: try parsed.required("--tool"), binary: try parsed.required("--binary"),
+                                                        output: try parsed.required("--output"),
+                                                        swift: parsed.options["--swift"] ?? "swift",
+                                                        timeout: try parsed.number("--timeout-seconds", default: 30.0),
+                                                        mode: chosen[0].1)
+        return passed ? 0 : 1
+    case "lint-benchmarks":
+        let parsed = try Arguments(rest, valued: ["--tool", "--binary", "--output"], flags: ["--run"])
+        try BenchmarkRunners.Lint.run(tool: try parsed.required("--tool"), binary: try parsed.required("--binary"),
+                                      output: try parsed.required("--output"), measure: parsed.flags.contains("--run"))
+    case "fuzz-linux":
+        let parsed = try Arguments(rest, valued: ["--output", "--seconds"], flags: [])
+        try FuzzCampaign.run(output: try parsed.required("--output"), seconds: try parsed.number("--seconds", default: 180))
+    case "scan-probe":
+        let parsed = try Arguments(rest, valued: ["--output"], flags: ["--asan"])
+        try ScanProbe.run(output: try parsed.required("--output"), asan: parsed.flags.contains("--asan"))
+    case "parser-comparison":
+        let parsed = try Arguments(rest, valued: ["--swift-probe", "--md4c-probe", "--pulldown-probe", "--external-receipt", "--output"],
+                                   flags: ["--run-all"])
+        try ParserComparison.run(swiftProbe: try parsed.required("--swift-probe"), md4cProbe: try parsed.required("--md4c-probe"),
+                                 pulldownProbe: try parsed.required("--pulldown-probe"),
+                                 externalReceipt: try parsed.required("--external-receipt"),
+                                 output: try parsed.required("--output"), runAll: parsed.flags.contains("--run-all"))
+    case "progressive-html-matrix":
+        let parsed = try Arguments(rest, valued: ["--binary", "--allocator", "--output", "--swift"], flags: ["--smoke"])
+        try ProgressiveMatrix.run(binary: try parsed.required("--binary"), allocator: try parsed.required("--allocator"),
+                                  output: try parsed.required("--output"), swift: parsed.options["--swift"] ?? "swift",
+                                  smoke: parsed.flags.contains("--smoke"))
+    case "portability-probe":
+        let parsed = try Arguments(rest, valued: ["--kernel", "--initramfs", "--binary", "--fixtures", "--log", "--qemu", "--timeout"],
+                                   flags: [])
+        try PortabilityProbe.run(kernel: try parsed.required("--kernel"), initramfs: try parsed.required("--initramfs"),
+                                 binary: try parsed.required("--binary"), fixtures: try parsed.required("--fixtures"),
+                                 log: try parsed.required("--log"), qemu: parsed.options["--qemu"] ?? "qemu-system-aarch64",
+                                 timeout: try parsed.number("--timeout", default: 120))
     case "help", "--help", "-h":
         print(usage)
     default:

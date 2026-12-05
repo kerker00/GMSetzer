@@ -294,18 +294,26 @@ release checks, the DocC build and evidence verification. It has no
 dependencies and does not depend on the library, so it builds in seconds on
 macOS and Linux and never reaches library users. `swift run --package-path Tools/SetzerTools setzer-tools help`
 lists its commands: `release-version`, `lint-ledger`, `reference-catalogues`,
-`build-docs`, `check-api`, and the budget checks `parse-budget`, `m2-budget`
-and `progressive-html-budget`. Its own JSON reader and writer keep member order
+`build-docs`, `check-api`, the budget checks `parse-budget`, `m2-budget`
+and `progressive-html-budget`, and the measurement runners
+`hardening-benchmarks`, `lint-benchmarks`, `fuzz-linux`, `scan-probe`,
+`parser-comparison`, `progressive-html-matrix` and `portability-probe`. Build
+the runners with `-c release` (`swift run -c release --package-path
+Tools/SetzerTools setzer-tools …`): a Debug build hashes the multi-megabyte
+benchmark binaries about fifteen times more slowly. Its own JSON reader and writer keep member order
 and reproduce the established file layout byte for byte (two-space
 indentation, ASCII output with `\uXXXX` escapes), and SHA-256 is implemented
 from FIPS 180-4, so evidence digests need no cryptography package.
 
 The repository is moving to one language (owner decision, 5 December 2026).
-These commands replaced their Python scripts in two steps (release checks,
-then budget checks). The remaining Python scripts follow in two more: the
-benchmark, fuzzing and comparison runners in `Tools/`, and finally the
-generators and `Scripts/update-specs.sh`, after which CI no longer needs
-Python. The archived M6 evidence is read with the system `gzip` and a
+These commands replaced their Python scripts in three steps (release checks,
+budget checks, then the benchmark, fuzzing and comparison runners in
+`Tools/`). The generators and `Scripts/update-specs.sh` follow last, after
+which CI no longer needs Python. Receipts written by the Swift runners record
+`Tools/SetzerTools/Sources/SetzerToolsCore/…` runner sources where earlier
+receipts recorded the `.py` runner, and spell the platform as
+`Darwin-25.2.0-arm64` (system, kernel release, architecture); archived
+evidence keeps its original files and is still verified against them. The archived M6 evidence is read with the system `gzip` and a
 built-in tar reader, so nothing is extracted to disk. The two
 markdownlint comparison scripts stay in JavaScript, because they execute the
 pinned markdownlint itself; they run only when reference results are
@@ -328,6 +336,18 @@ without `--source-root`), the new commands and the retired scripts produce
 byte-identical reports and error messages and the same exit codes. The
 remaining 20 Python tests pass with `-I` and `-O -I`. Use isolated
 writable scratch/cache/config/security/module paths in restricted environments.
+Runner port evidence (5 December 2026): 94 tool tests pass on macOS arm64 /
+Swift 6.4.2 and Linux x86_64 / Swift 6.4.3; they replace the three Python
+runner test files. The canonical HTML of all 1324 CommonMark and GFM
+specification examples gives the same digests as the retired comparison
+script (1269 accepted, 55 rejected by both). Swift `String` equality treats
+NFC and NFD as equal, so the Swift events compare Unicode scalars. The
+`lint-benchmarks` and `hardening-benchmarks --list` listings and inventories
+and the `scan-probe --asan` probe output and verdict are byte-identical to
+the retired runners; the receipts differ only in timestamps, load averages,
+the platform spelling and the recorded runner source. Timing runs, the fuzz
+campaign, the M6 matrix and the QEMU probe were not repeated for the port.
+The remaining 4 Python tests pass with `-I` and `-O -I`.
 Do not replace public tree validation with an unchecked benchmark-only path.
 Full benchmarks and long test campaigns follow existing owner authorisation.
 
@@ -1380,9 +1400,9 @@ measured runs follow the [performance measurement](#performance-measurements)
 rules and need owner authorisation. Owner decision, 4 December 2026: the first
 measured baseline runs with WP10, when the `.recommended` preset exists; an
 `.off`-only run would show little.
-After building/listing, `python3 -I Tools/run_lint_benchmarks.py --tool
-Tools/.build/release/BenchmarkTool --binary Tools/.build/release/LintBenchmarks
---output /path/to/new-results --run` executes the authorized nine cases through
+After building/listing, `swift run -c release --package-path Tools/SetzerTools
+setzer-tools lint-benchmarks --tool Tools/.build/release/BenchmarkTool --binary
+Tools/.build/release/LintBenchmarks --output /path/to/new-results --run` executes the authorized nine cases through
 the direct driver. It records source/binary/allocator hashes, environment,
 configuration identities, actual sizes, preflight completeness and raw output.
 Warmup is one iteration, with at most 10,000 iterations / five seconds per case.
