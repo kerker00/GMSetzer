@@ -13,9 +13,9 @@
     "platform": "darwin",
     "architecture": "arm64"
   },
-  "findingsSHA256": "387e8a42b533247f462240f0aa1bb0d2aa1c47a4d4648b18b6a46797e25964b8",
-  "cases": 800,
-  "comparedNatively": 774,
+  "findingsSHA256": "df8f98470cb2cb7687ab1eee583e0b126af04189a4f415c745523f98e1b232ba",
+  "cases": 875,
+  "comparedNatively": 849,
   "divergences": [
     {
       "file": "recommended-cases",
@@ -453,8 +453,22 @@
         "url_inline"
       ]
     },
+    "MD055": {
+      "cases": 15,
+      "options": [
+        "style"
+      ],
+      "optionsExercised": [
+        "style"
+      ]
+    },
     "MD056": {
       "cases": 7,
+      "options": [],
+      "optionsExercised": []
+    },
+    "MD058": {
+      "cases": 19,
       "options": [],
       "optionsExercised": []
     },
@@ -465,6 +479,17 @@
       ],
       "optionsExercised": [
         "prohibited_texts"
+      ]
+    },
+    "MD060": {
+      "cases": 41,
+      "options": [
+        "style",
+        "aligned_delimiter"
+      ],
+      "optionsExercised": [
+        "style",
+        "aligned_delimiter"
       ]
     },
     "MD013": {

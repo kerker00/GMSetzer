@@ -148,7 +148,7 @@ struct RecommendedRule: LintRule {
         // 4 December 2026): labels match by Unicode case folding as CommonMark
         // requires, so `[x][STRASSE]` finds `[Straße]`; the reference lowercases only.
         case "MD001", "MD003", "MD004", "MD009", "MD010", "MD012", "MD014", "MD019", "MD021", "MD022", "MD023", "MD024", "MD025", "MD026", "MD029", "MD031", "MD032",
-             "MD034", "MD035", "MD036", "MD038", "MD039", "MD041", "MD042", "MD045", "MD046", "MD047", "MD048", "MD051", "MD052", "MD053", "MD054", "MD056", "MD059":
+             "MD034", "MD035", "MD036", "MD038", "MD039", "MD041", "MD042", "MD045", "MD046", "MD047", "MD048", "MD051", "MD052", "MD053", "MD054", "MD055", "MD056", "MD058", "MD059", "MD060":
             return LintEquivalence(optionParity: options, findingParity: .verified, fixParity: .unverified)
         default:
             return .unverified
@@ -208,6 +208,7 @@ struct RecommendedRule: LintRule {
             try inlineStyle(facts, setting, &sink)
             try codeHTML(facts, setting, &sink)
             try linkDetails(facts, setting, &sink)
+            try tablesFootnotes(facts, setting, &sink)
         }
     }
 }
