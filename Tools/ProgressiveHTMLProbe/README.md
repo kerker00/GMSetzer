@@ -100,7 +100,7 @@ After collecting the complete matrix, run the offline checker from the repo
 root against the archived evidence directory:
 
 ```sh
-python3 -I Scripts/check_progressive_html_budget.py \
+swift run --package-path Tools/SetzerTools setzer-tools progressive-html-budget \
   Docs/BenchmarkData/m6-progressive-html/linux-arm64-2026-11-21 \
   --source-root .
 ```

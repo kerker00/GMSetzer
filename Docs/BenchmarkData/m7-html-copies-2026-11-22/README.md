@@ -34,7 +34,7 @@ the ordinary timing processes.
 756 raw records byte-for-byte. Check it from the package root with:
 
 ```sh
-python3 -I Scripts/check_progressive_html_budget.py \
+swift run --package-path Tools/SetzerTools setzer-tools progressive-html-budget \
   Docs/BenchmarkData/m7-html-copies-2026-11-22/resource-after \
   --source-root "$PWD" --include-measurement-tools
 ```

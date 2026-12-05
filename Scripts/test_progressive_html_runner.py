@@ -8,14 +8,12 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-from check_progressive_html_budget import source_files
-
 
 RUNNER = runpy.run_path(str(Path(__file__).resolve().parents[1] / "Tools/ProgressiveHTMLProbe/run-linux-matrix.py"))
 
 
 class ProgressiveHTMLRunnerTests(unittest.TestCase):
-    def test_runner_and_checker_cover_new_probe_sources_and_ignore_build_artifacts(self):
+    def test_runner_covers_new_probe_sources_and_ignore_build_artifacts(self):
         with tempfile.TemporaryDirectory() as scratch:
             root = Path(scratch)
             names = {"Package.swift", "Sources/Example.swift", "Tools/ProgressiveHTMLProbe/Package.swift",
@@ -28,7 +26,6 @@ class ProgressiveHTMLRunnerTests(unittest.TestCase):
                 path.touch()
             actual = {str(path.relative_to(root)) for path in RUNNER["measurement_files"](root)}
             self.assertEqual(actual, names)
-            self.assertEqual(actual, source_files(root, include_measurement_tools=True))
 
     def test_instrumentation_mismatch_fails_without_assert_statements(self):
         for allocator in (None, Path("/test/allocator.so")):
