@@ -38,9 +38,6 @@ let usage = """
       progressive-html-matrix --binary <exe> --allocator <lib> --output <dir>
                 [--swift <exe>] [--smoke]
                                      run the M6 progressive HTML matrix (Linux)
-      portability-probe --kernel <file> --initramfs <file> --binary <exe> --fixtures <dir>
-                --log <file> [--qemu <exe>] [--timeout <s>]
-                                     boot the static probe in QEMU and check its output
 
     Budget commands print a JSON report and exit with 0 (pass), 1 (budget
     failure) or 2 (invalid or incomplete data).
@@ -213,13 +210,6 @@ func execute(_ arguments: [String]) async throws -> Int32 {
         try ProgressiveMatrix.run(binary: try parsed.required("--binary"), allocator: try parsed.required("--allocator"),
                                   output: try parsed.required("--output"), swift: parsed.options["--swift"] ?? "swift",
                                   smoke: parsed.flags.contains("--smoke"))
-    case "portability-probe":
-        let parsed = try Arguments(rest, valued: ["--kernel", "--initramfs", "--binary", "--fixtures", "--log", "--qemu", "--timeout"],
-                                   flags: [])
-        try PortabilityProbe.run(kernel: try parsed.required("--kernel"), initramfs: try parsed.required("--initramfs"),
-                                 binary: try parsed.required("--binary"), fixtures: try parsed.required("--fixtures"),
-                                 log: try parsed.required("--log"), qemu: parsed.options["--qemu"] ?? "qemu-system-aarch64",
-                                 timeout: try parsed.number("--timeout", default: 120))
     case "help", "--help", "-h":
         print(usage)
     default:

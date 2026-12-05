@@ -297,7 +297,7 @@ lists its commands: `release-version`, `lint-ledger`, `reference-catalogues`,
 `build-docs`, `check-api`, the budget checks `parse-budget`, `m2-budget`
 and `progressive-html-budget`, and the measurement runners
 `hardening-benchmarks`, `lint-benchmarks`, `fuzz-linux`, `scan-probe`,
-`parser-comparison`, `progressive-html-matrix` and `portability-probe`. Build
+`parser-comparison` and `progressive-html-matrix`. Build
 the runners with `-c release` (`swift run -c release --package-path
 Tools/SetzerTools setzer-tools …`): a Debug build hashes the multi-megabyte
 benchmark binaries about fifteen times more slowly. Its own JSON reader and writer keep member order
@@ -346,7 +346,12 @@ NFC and NFD as equal, so the Swift events compare Unicode scalars. The
 and the `scan-probe --asan` probe output and verdict are byte-identical to
 the retired runners; the receipts differ only in timestamps, load averages,
 the platform spelling and the recorded runner source. Timing runs, the fuzz
-campaign, the M6 matrix and the QEMU probe were not repeated for the port.
+campaign and the M6 matrix were not repeated for the port. The QEMU
+portability probe (`Tools/PortabilityProbe` and its runner) is retired
+(owner decision, 5 December 2026): it proved the Swift 6.2 Linux ARM64 build
+once on 20 November 2026, before native Linux hosts were available, and is no
+longer used. Its receipt in `Docs/Validation/Portability/` stays as history;
+Linux checks now run on native hosts and in CI.
 The remaining 4 Python tests pass with `-I` and `-O -I`.
 Do not replace public tree validation with an unchecked benchmark-only path.
 Full benchmarks and long test campaigns follow existing owner authorisation.
