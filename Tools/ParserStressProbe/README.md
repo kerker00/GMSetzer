@@ -38,7 +38,7 @@ It is outside the CLI target. On an existing native Linux host with Swift,
 Clang, `nm` and installed Clang fuzzer/UBSan archives:
 
 ```sh
-python3 -I Tools/ParserStressProbe/Fuzzing/run-linux.py \
+swift run -c release --package-path Tools/SetzerTools setzer-tools fuzz-linux \
   --output /tmp/gmsetzer-parser-fuzz --seconds 180
 ```
 

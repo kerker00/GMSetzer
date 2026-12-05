@@ -67,7 +67,7 @@ licenses, source hashes, executable hashes and the build receipt. Pass that
 receipt to the runner:
 
 ```sh
-python3 Tools/ParserComparison/run.py \
+swift run -c release --package-path Tools/SetzerTools setzer-tools parser-comparison \
   --swift-probe "$SWIFT_PROBE" --md4c-probe "$MD4C_PROBE" \
   --pulldown-probe "$PULLDOWN_PROBE" --external-receipt "$BUILD_RECEIPT" \
   --output "$COMPARISON_OUTPUT" --run-all
