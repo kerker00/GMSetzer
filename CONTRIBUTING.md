@@ -18,8 +18,9 @@ checkout may be required. Preserve historical validation records as history.
 2. Make the change with tests. Add newly passing specification example IDs to
    `Tests/SetzerSpecTests/Resources/baseline.json` in the same commit. Never
    remove a protected example to hide a regression.
-3. Run `swift test`; after changes to spec tools, also run
-   `python3 -I -m unittest discover -s Scripts`. For speed-relevant changes,
+3. Run `swift test`; after changes to the repository tools, also run
+   `swift test --package-path Tools/SetzerTools`, and after changes to the
+   remaining Python scripts `python3 -I -m unittest discover -s Scripts`. For speed-relevant changes,
    prepare the benchmark build/list and follow the measurement instructions
    in [performance measurements](Docs/Development.md#performance-measurements),
    including the direct driver for native Linux. Obtain the owner's confirmation before full benchmark runs
@@ -28,8 +29,8 @@ checkout may be required. Preserve historical validation records as history.
 4. Follow [feature-docs](.claude/skills/feature-docs/SKILL.md) to update the
    affected documentation with the implementation, including milestone,
    contract and validation changes.
-   Build all six DocC catalogs with `python3 -I Scripts/build_documentation.py`.
-   Check the frozen 1.0 source API with `python3 -I Scripts/check_public_api.py
+   Build all six DocC catalogs with `swift run --package-path Tools/SetzerTools setzer-tools build-docs`.
+   Check the frozen 1.0 source API with `swift run --package-path Tools/SetzerTools setzer-tools check-api
    --graph-dir .build/documentation/symbolgraph`. Review behavioural/default/identifier
    changes separately; never regenerate the compatibility baseline to hide a break.
 5. Open a pull request against `main`. The owner merges.

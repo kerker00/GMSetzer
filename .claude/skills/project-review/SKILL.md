@@ -77,7 +77,7 @@ gh pr list --state open --json number,headRefName,baseRefName,title
 for p in 'import Foundation' 'fatalError(' 'try!' 'as!' 'TODO' '@unchecked Sendable' 'nonisolated(unsafe)'; do
   echo "$p: $(git grep -F -c "$p" origin/main -- 'Sources/*.swift' | awk -F: '{s+=$NF} END {print s+0}')"
 done
-swift package dump-package | python3 -I -c "import json,sys; d=json.load(sys.stdin); print(d['dependencies'])"
+swift package show-dependencies
 ```
 
 - No runtime dependencies; Foundation only where the rules allow it.

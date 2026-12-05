@@ -277,14 +277,45 @@ Run from the repository root:
 ```sh
 swift test
 swift test -c release
+swift test --package-path Tools/SetzerTools
 python3 -I -m unittest discover -s Scripts
 python3 -O -I -m unittest discover -s Scripts
-python3 -I Scripts/build_documentation.py
-python3 -I Scripts/check_public_api.py --graph-dir .build/documentation/symbolgraph
-python3 -I Scripts/check_release_version.py v1.0.0
+swift run --package-path Tools/SetzerTools setzer-tools build-docs
+swift run --package-path Tools/SetzerTools setzer-tools check-api --graph-dir .build/documentation/symbolgraph
+swift run --package-path Tools/SetzerTools setzer-tools release-version v1.0.0
 ```
 
-The last command is a version/notes preflight; it creates no tag. Use isolated
+The last command is a version/notes preflight; it creates no tag.
+
+### Repository tools
+
+`Tools/SetzerTools` is a separate Swift package for repository maintenance:
+release checks, the DocC build and evidence verification. It has no
+dependencies and does not depend on the library, so it builds in seconds on
+macOS and Linux and never reaches library users. `swift run --package-path Tools/SetzerTools setzer-tools help`
+lists its commands: `release-version`, `lint-ledger`, `reference-catalogues`,
+`build-docs` and `check-api`. Its own JSON reader and writer keep member order
+and reproduce the established file layout byte for byte (two-space
+indentation, ASCII output with `\uXXXX` escapes), and SHA-256 is implemented
+from FIPS 180-4, so evidence digests need no cryptography package.
+
+The repository is moving to one language (owner decision, 5 December 2026).
+These five commands replaced their Python scripts; the remaining Python
+scripts follow in three steps: the M1/M2/M6 budget checks, the benchmark,
+fuzzing and comparison runners in `Tools/`, and finally the generators and
+`Scripts/update-specs.sh`, after which CI no longer needs Python. The two
+markdownlint comparison scripts stay in JavaScript, because they execute the
+pinned markdownlint itself; they run only when reference results are
+re-recorded.
+
+Port evidence (5 December 2026): 46 tool tests pass on macOS arm64 / Swift
+6.4.2 and Linux x86_64 / Swift 6.4.3 (PowerG5). Against the retired Python
+scripts from `main`, `build-docs` produced a byte-identical `coverage.json`
+and report, `check-api` the same 1046 declarations and a byte-identical
+`--write-baseline` file, and `lint-ledger --summary` identical output.
+`reference-catalogues --fetch` downloaded all seven pinned catalogues on both
+platforms; every file digest equals the 4 December receipt. The remaining 43
+Python tests pass with `-I` and `-O -I`. Swift 6.2 is exercised only by CI. Use isolated
 writable scratch/cache/config/security/module paths in restricted environments.
 Do not replace public tree validation with an unchecked benchmark-only path.
 Full benchmarks and long test campaigns follow existing owner authorisation.
@@ -332,8 +363,8 @@ benchmark or stress campaign is claimed for this documentation-only change.
 Build DocC and check the inventory with:
 
 ```sh
-python3 -I Scripts/build_documentation.py
-python3 -I Scripts/check_public_api.py --graph-dir .build/documentation/symbolgraph
+swift run --package-path Tools/SetzerTools setzer-tools build-docs
+swift run --package-path Tools/SetzerTools setzer-tools check-api --graph-dir .build/documentation/symbolgraph
 ```
 
 The checker rejects removed/changed declarations, lost conformances and cases
@@ -1299,9 +1330,10 @@ swift test --filter WorkspaceLintTests
 swift test --filter LintFixPlannerTests
 swift test
 swift test -c release
+swift test --package-path Tools/SetzerTools
 python3 -I -m unittest discover -s Scripts
-python3 -I Scripts/build_documentation.py
-python3 -I Scripts/check_public_api.py --graph-dir .build/documentation/symbolgraph
+swift run --package-path Tools/SetzerTools setzer-tools build-docs
+swift run --package-path Tools/SetzerTools setzer-tools check-api --graph-dir .build/documentation/symbolgraph
 ```
 
 The named Lint test suites are planned and must be introduced by their packets;
@@ -1411,7 +1443,7 @@ equivalence status and a rationale where needed; the ledger also lists every
 planned rule with its owning packet. Check it with:
 
 ```sh
-python3 -I Scripts/check_lint_ledger.py --summary
+swift run --package-path Tools/SetzerTools setzer-tools lint-ledger --summary
 ```
 
 The check rejects unclassified or duplicate entries, unknown or malformed rule
@@ -1421,8 +1453,8 @@ that differ from the table above. On 4 December 2026 the seven catalogues were
 compared with their pinned upstream revisions: every list matches exactly. The
 [comparison receipt](Validation/L11/reference-catalogues.json) records each
 downloaded file's URL, size and SHA-256; repeat it with
-`python3 -I Scripts/verify_lint_reference_catalogues.py --fetch <empty-directory>`
-(needs network access and a Python with working TLS).
+`swift run --package-path Tools/SetzerTools setzer-tools reference-catalogues --fetch <empty-directory>`
+(needs network access).
 
 **WP01 result (planning data, no executed equivalence):** the 427 entries map to
 **168 planned native rules** (B 1, C 38, D 30, E 14, F 38, G 31, H 16).

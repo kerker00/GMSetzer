@@ -37,7 +37,9 @@ jobs:
         run: swift test
       - name: Build optimized library
         run: swift build -c release
-      - name: Test offline development scripts
+      - name: Test repository tools
+        run: swift test --package-path Tools/SetzerTools
+      - name: Test remaining offline Python scripts
         run: python3 -I -m unittest discover -s Scripts
 
   documentation:
@@ -51,6 +53,6 @@ jobs:
       - name: Select Xcode 26.2
         run: echo 'DEVELOPER_DIR=/Applications/Xcode_26.2.app/Contents/Developer' >> "$GITHUB_ENV"
       - name: Build all public documentation with warnings as errors
-        run: python3 -I Scripts/build_documentation.py --output-dir "$RUNNER_TEMP/gmsetzer-documentation"
+        run: swift run --package-path Tools/SetzerTools setzer-tools build-docs --output-dir "$RUNNER_TEMP/gmsetzer-documentation"
       - name: Check the public source API against the reviewed candidate
-        run: python3 -I Scripts/check_public_api.py --graph-dir "$RUNNER_TEMP/gmsetzer-documentation/symbolgraph"
+        run: swift run --package-path Tools/SetzerTools setzer-tools check-api --graph-dir "$RUNNER_TEMP/gmsetzer-documentation/symbolgraph"

@@ -140,15 +140,18 @@ See the [release notes](Docs/Releases/1.0.0.md),
 ## Development
 
 Run `swift test` for library/specification tests and
-`python3 -I -m unittest discover -s Scripts` for offline development-script tests.
+`swift test --package-path Tools/SetzerTools` for the repository tools. The
+remaining offline Python scripts, which are moving to Swift, are tested with
+`python3 -I -m unittest discover -s Scripts`.
 Reference comparisons and benchmarks live in the separate `Tools/` package;
 their dependencies do not reach library users. Follow
 [CONTRIBUTING](CONTRIBUTING.md) and the [measurement instructions](Docs/Development.md#performance-measurements)
 before full benchmark or long-test runs.
 
-Build the six DocC archives with `python3 -I Scripts/build_documentation.py`.
+Build the six DocC archives with
+`swift run --package-path Tools/SetzerTools setzer-tools build-docs`.
 Check public source compatibility with
-`python3 -I Scripts/check_public_api.py --graph-dir .build/documentation/symbolgraph`.
+`swift run --package-path Tools/SetzerTools setzer-tools check-api --graph-dir .build/documentation/symbolgraph`.
 
 ## Licence
 
