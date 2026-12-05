@@ -999,7 +999,8 @@
       "rules": [
         "gmsetzer.lint.reversed-link"
       ],
-      "equivalence": "unverified"
+      "equivalence": "differs",
+      "note": "WP17: a resolved shortcut reference is a real link, so parenthesised text before it is not reversed syntax; markdownlint matches the bracket pattern textually. Alias remains blocked."
     },
     {
       "reference": "markdownlint",
@@ -1209,7 +1210,8 @@
       "rules": [
         "gmsetzer.lint.bare-url"
       ],
-      "equivalence": "unverified"
+      "equivalence": "verified",
+      "note": "WP17: independently authored defaults/options/findings compared against markdownlint 0.42.2; fix parity not compared. See alias-acceptance.json."
     },
     {
       "reference": "markdownlint",
@@ -1262,7 +1264,8 @@
       "rules": [
         "gmsetzer.lint.link-text-whitespace"
       ],
-      "equivalence": "unverified"
+      "equivalence": "verified",
+      "note": "WP17: independently authored defaults/options/findings compared against markdownlint 0.42.2; fix parity not compared. See alias-acceptance.json."
     },
     {
       "reference": "markdownlint",
@@ -1418,7 +1421,8 @@
       "rules": [
         "gmsetzer.lint.link-image-style"
       ],
-      "equivalence": "unverified"
+      "equivalence": "verified",
+      "note": "WP17: independently authored defaults/options/findings compared against markdownlint 0.42.2; fix parity not compared. See alias-acceptance.json."
     },
     {
       "reference": "markdownlint",

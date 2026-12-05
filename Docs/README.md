@@ -1625,11 +1625,53 @@ also stays blocked. Every upstream option is exercised; fixes have not been
 compared. All new fixes require review and retain exact edited-byte
 preconditions. See the [receipt](Validation/L11/alias-acceptance.json).
 
+### Link, reference and image rules
+
+**Unreleased, WP17.** Seventeen opt-in rules cover parsed links, images,
+reference definitions and literal URLs; no preset changes. Shared link facts
+only locate the source spelling of nodes the parser already recognised; they
+never recognise a new link, resolve a destination or open a network
+connection. Reference labels match as CommonMark requires: Unicode case
+folding and whitespace collapsing, with escapes and entities compared as
+written, so `[a&amp;b]` and `[a&b]` are different labels.
+
+| Canonical suffix / reference | Defaults and scope | Advisory fix |
+| --- | --- | --- |
+| `bare-url` / MD034 | HTTP(S), `www.` and email addresses in parsed autolinks or literal text. Code, HTML, link/image contents and possible reference labels are protected; other schemes such as `ftp://` are out of profile. | Wrap HTTP(S) and email addresses in angle brackets, review required |
+| `reversed-link` / MD011 (blocked) | Same-line literal `(text)[destination]` pairs without nested brackets or parentheses; footnote-like labels, parsed links, code and HTML are excluded. | Swap both bracket pairs when the target has no whitespace or backslash, review required |
+| `link-text-whitespace` / MD039 | ASCII edge whitespace inside parsed link text; images and autolinks are excluded. | Remove both gaps together, review required |
+| `link-image-style` / MD054 | `autolink`, `inline`, `full`, `collapsed`, `shortcut`, `url_inline`, all `true`. Bare GFM URLs belong to `bare-url`; `url_inline` covers absolute HTTP(S) links whose text equals their destination and which have no title. | None |
+| `shortcut-reference` | Resolved shortcut reference links and images; unresolved literal brackets do not count. | None |
+| `unneeded-full-reference` | A resolved full reference whose source label and explicit reference normalise to the same label. | Remove the repeated reference label (`[x][x]` to `[x][]`), review required |
+| `link-title-style` | `style: consistent`; also `double`, `single`, `parenthesis`. Link, image and definition titles; consistency follows the first title delimiter. | Change both delimiters when the title contains neither new delimiter, review required |
+| `link-destination-whitespace` | Leading or trailing whitespace in decoded link, image and definition destinations, including percent-encoded UTF-8. Reference links are reported once, at their definition. | Trim literal ASCII edge whitespace, review required |
+| `link-confusables` | `characters`: a finite list of delimiter lookalikes, invisible and bidi controls and Cyrillic lookalikes; an empty list disables findings. Checks decoded, percent-decoded destinations, reporting reference links at their definition. Not a complete Unicode confusables, IDNA or phishing check. | None |
+| `reference-like-url` | An inline destination that normalises to an existing definition label. | None |
+| `definition-case` | Decoded definition labels use lowercase Unicode spelling. | Lowercase a contiguous plain label when CommonMark label identity is kept, review required |
+| `definition-spacing` | Decoded definition labels have no edge or repeated whitespace. | Collapse a contiguous plain label when CommonMark label identity is kept, review required |
+| `definition-sort` | Adjacent sibling definitions sort by the UTF-8 bytes of their normalised labels; other siblings split groups. | None; definitions are never moved |
+| `duplicate-definition` | Later definitions of the same label, with the first as a related location. First-definition resolution is unchanged. | None |
+| `duplicate-defined-url` | Distinct labels with the same decoded destination bytes; case, percent spelling and Unicode normalisation stay distinct. | None |
+| `final-definition` | After a definition, only further sibling definitions, a heading or the container end may follow. | None; nothing is moved |
+| `heading-anchor-collision` | Repeated unsuffixed bases in the native GitHub-style slug profile; other renderers' anchor policies are not inferred. | None |
+
+Declared MDX, JSX, directives, Quarto, Slidev, Dataview or Obsidian inline-tag
+grammars make these rules skip with `unsupported-syntax` and
+`incomplete-context`, as for the code and HTML rules.
+
+The 221 independently authored cases include 82 pinned markdownlint
+executions: 81 match normalised findings. MD034, MD039 and MD054 are accepted.
+MD011 stays blocked: a resolved shortcut reference such as `[map]` in
+`(Harbor)[map]` is a real link, so the text before it is not reversed syntax,
+while markdownlint matches the bracket pattern textually. Every upstream option
+is exercised; fixes have not been compared. See the
+[receipt](Validation/L11/alias-acceptance.json).
+
 ### markdownlint aliases
 
-**Unreleased, WP09a/WP13a/WP13b/WP14/WP15/WP16.** Thirty-one native rules accept their markdownlint selector,
+**Unreleased, WP09a/WP13a/WP13b/WP14/WP15/WP16/WP17.** Thirty-four native rules accept their markdownlint selector,
 for example `markdownlint/MD009` or, inside the markdownlint profile, `MD009`
-and `no-trailing-spaces`; `.markdownlint` enables exactly these thirty-one. The
+and `no-trailing-spaces`; `.markdownlint` enables exactly these thirty-four. The
 mapping is pinned to markdownlint 0.42.2 at revision `92992da`.
 
 | Alias | Native rule | Options | Findings | Fixes |
@@ -1637,8 +1679,9 @@ mapping is pinned to markdownlint 0.42.2 at revision `92992da`.
 | MD001, MD003, MD004, MD009, MD010, MD012, MD024, MD025, MD026, MD029, MD036, MD041, MD051, MD052, MD053, MD059 | see the tables above | verified | verified (MD052: one documented deviation) | not compared |
 | MD035 | `thematic-break-style` | verified | verified | not compared |
 | MD031, MD046, MD048 | see the code/HTML table above | verified | verified | not compared |
+| MD054 | `link-image-style` | verified | verified | not compared |
 | MD022 | `blank-lines-around-headings` | verified (integer or integer list) | verified | not compared |
-| MD014, MD019, MD021, MD023, MD032, MD038, MD042, MD045, MD047, MD056 | see the tables above | none upstream | verified | not compared |
+| MD014, MD019, MD021, MD023, MD032, MD034, MD038, MD039, MD042, MD045, MD047, MD056 | see the tables above | none upstream | verified | not compared |
 
 "Verified" means that `Scripts/compare_markdownlint_aliases.mjs` ran the retained
 fixture corpus through the pinned release as a black box and
@@ -1649,9 +1692,9 @@ conventions are normalised instead of copied: MD047 marks only the last
 character where the native finding covers the last line, and MD053 marks the
 definition's whole first line, including indentation and quote markers.
 Findings without a reference range are compared by line. The current receipt
-contains 718 single-rule cases across 44 compared rules and 64 whole
-configurations. Thirteen compared aliases remain blocked: MD005, MD007, MD013,
-MD018, MD020, MD027, MD028, MD030, MD033, MD037, MD040, MD049 and MD050. The receipt names
+contains 800 single-rule cases across 48 compared rules and 64 whole
+configurations. Fourteen compared aliases remain blocked: MD005, MD007, MD011,
+MD013, MD018, MD020, MD027, MD028, MD030, MD033, MD037, MD040, MD049 and MD050. The receipt names
 their differences separately from the accepted MD052 exception.
 
 MD052 is accepted with one documented deviation: CommonMark matches reference

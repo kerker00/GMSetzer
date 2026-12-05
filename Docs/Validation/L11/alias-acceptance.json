@@ -13,9 +13,9 @@
     "platform": "darwin",
     "architecture": "arm64"
   },
-  "findingsSHA256": "03b8f0dadde56f48dfd451a2287c35b86976f96c19356fb28fee030672c0c8f9",
-  "cases": 718,
-  "comparedNatively": 693,
+  "findingsSHA256": "387e8a42b533247f462240f0aa1bb0d2aa1c47a4d4648b18b6a46797e25964b8",
+  "cases": 800,
+  "comparedNatively": 774,
   "divergences": [
     {
       "file": "recommended-cases",
@@ -166,6 +166,12 @@
       "name": "inline-html: inline raw text protected",
       "reference": "MD033",
       "reason": "Native HTML facts protect raw-text bodies, including across inline HTML nodes; markdownlint also reports tag-shaped text inside script content."
+    },
+    {
+      "file": "link-detail-cases",
+      "name": "reversed-link: resolved shortcut",
+      "reference": "MD011",
+      "reason": "A resolved shortcut reference is a real link, so the parenthesised text before it is not reversed link syntax; markdownlint matches the bracket pattern textually and reports it."
     }
   ],
   "rules": {
@@ -318,6 +324,11 @@
       "options": [],
       "optionsExercised": []
     },
+    "MD034": {
+      "cases": 19,
+      "options": [],
+      "optionsExercised": []
+    },
     "MD035": {
       "cases": 15,
       "options": [
@@ -338,6 +349,11 @@
     },
     "MD038": {
       "cases": 15,
+      "options": [],
+      "optionsExercised": []
+    },
+    "MD039": {
+      "cases": 18,
       "options": [],
       "optionsExercised": []
     },
@@ -416,6 +432,25 @@
       ],
       "optionsExercised": [
         "ignored_definitions"
+      ]
+    },
+    "MD054": {
+      "cases": 30,
+      "options": [
+        "autolink",
+        "inline",
+        "full",
+        "collapsed",
+        "shortcut",
+        "url_inline"
+      ],
+      "optionsExercised": [
+        "autolink",
+        "inline",
+        "full",
+        "collapsed",
+        "shortcut",
+        "url_inline"
       ]
     },
     "MD056": {
@@ -556,6 +591,11 @@
         "allowed_languages",
         "language_only"
       ]
+    },
+    "MD011": {
+      "cases": 15,
+      "options": [],
+      "optionsExercised": []
     }
   },
   "configurations": 64,
