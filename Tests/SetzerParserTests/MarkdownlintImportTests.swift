@@ -91,18 +91,18 @@ struct MarkdownlintImportTests {
     @Test func profileVocabularyResolvesOnlyMarkdownlintMeanings() {
         let catalog = LintRuleCatalog.builtIn
         #expect(catalog.resolve("Single-Trailing-Newline", profile: .markdownlint).rules == [.finalNewline])
-        #expect(catalog.resolve("MD014", profile: .markdownlint).status == .unavailable)
-        #expect(catalog.resolve("commands-show-output", profile: .markdownlint).status == .unavailable)
+        #expect(catalog.resolve("MD034", profile: .markdownlint).status == .unavailable)
+        #expect(catalog.resolve("no-bare-urls", profile: .markdownlint).status == .unavailable)
         // Mapped natively but not accepted as an alias.
         #expect(catalog.resolve("line-length", profile: .markdownlint)
             == LintSelectorResolution(selector: "line-length", rules: [.lineLength], status: .unvalidatedAlias))
-        // markdownlint's `whitespace` tag, not the native one with six more rules.
-        #expect(catalog.resolve("whitespace", profile: .markdownlint).rules == [.trailingSpaces, .hardTabs, .multipleBlankLines].sorted())
+        // Only verified markdownlint members, excluding native-only checks.
+        #expect(catalog.resolve("whitespace", profile: .markdownlint).rules == [.trailingSpaces, .hardTabs, .multipleBlankLines, .spaceInCodeSpan].sorted())
         #expect(catalog.resolve("hr", profile: .markdownlint) == LintSelectorResolution(selector: "hr", rules: [.thematicBreakStyle], status: .tag))
         #expect(catalog.resolve("DEFAULT", profile: .markdownlint).rules.count == AliasAcceptanceTests.mapped.count)
         #expect(catalog.resolve("custom-rule", profile: .markdownlint).status == .unknown)
         #expect(catalog.resolve("gmsetzer.lint.mojibake", profile: .markdownlint).status == .canonical)
-        #expect(catalog.resolve("MD014").status == .unknown)
+        #expect(catalog.resolve("MD034").status == .unknown)
         #expect(catalog.resolve("MD013").status == .ambiguous)
     }
 
@@ -148,13 +148,13 @@ struct MarkdownlintImportTests {
     }
 
     @Test func compilerReportsUnavailableAndUnknownRules() throws {
-        let read = readMarkdownlint(#"{"MD014": true, "commands-show-output": false, "MD999": true, "MD052": {"shortcut_syntax": true}}"#)
+        let read = readMarkdownlint(#"{"MD034": true, "no-bare-urls": false, "MD999": true, "MD052": {"shortcut_syntax": true}}"#)
         let compiled = LintConfigurationCompiler.compile([try #require(read.layer)])
         #expect(codes(compiled.issues) == ["unavailable-rule", "unknown-rule"])
         #expect(compiled.issues.first?.range.map { Array(read.layer!.assignments[0].selector.utf8).count <= $0.count } == true)
         let reference = try #require(compiled.configuration.effectiveRules(for: nil).first { $0.id == .undefinedReference })
         #expect(reference.options["shortcut_syntax"] == .boolean(true))
-        #expect(LintMessages.text(for: compiled.issues[0].message, languageTag: "de").contains("MD014"))
+        #expect(LintMessages.text(for: compiled.issues[0].message, languageTag: "de").contains("MD034"))
     }
 
     @Test func yamlFilesMeanTheSameAsJSON() throws {

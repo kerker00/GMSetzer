@@ -37,7 +37,8 @@ struct RecommendedFixture: Decodable {
 func lintParser(_ extensions: [String] = []) -> MarkdownParser {
     MarkdownParser(profile: Profile(name: "recommended-fixture", extensions: Profile.gfm.extensions
         + extensions.map { ExtensionConfiguration($0) }),
-        extensions: [FrontMatter.implementation, Footnotes.implementation])
+        extensions: [FrontMatter.implementation, Footnotes.implementation, Math.implementation,
+                     Alert.implementation, Callout.implementation])
 }
 
 func lintRecommended(_ source: String, rule: LintRuleID, options: LintObject = .empty,
@@ -51,7 +52,7 @@ func lintRecommended(_ source: String, rule: LintRuleID, options: LintObject = .
 
 struct RecommendedRuleTests {
     @Test(arguments: ["recommended-cases", "whitespace-cases", "hygiene-cases", "alias-cases", "length-cases", "heading-spacing-cases",
-                           "heading-style-cases", "list-cases", "inline-style-cases"])
+                           "heading-style-cases", "list-cases", "inline-style-cases", "code-html-cases"])
     func independentlyAuthoredRuleFixtures(file: String) throws {
         let url = try #require(Bundle.module.url(forResource: file, withExtension: "json", subdirectory: "LintFixtures"))
         let fixtures = try JSONDecoder().decode([RecommendedFixture].self, from: Data(contentsOf: url))

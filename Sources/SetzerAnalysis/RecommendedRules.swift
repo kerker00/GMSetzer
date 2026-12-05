@@ -119,6 +119,12 @@ struct RecommendedRule: LintRule {
     static func markdownlintEquivalence(identifier: String, hasOptions: Bool) -> LintEquivalence {
         let options: LintParity = hasOptions ? .verified : .notApplicable
         switch identifier {
+        case "MD040":
+            // The native default-language proposal is an additional option.
+            // Default finding parity is recorded separately from option parity.
+            return LintEquivalence(optionParity: .differs, findingParity: .verified, fixParity: .unverified)
+        case "MD033":
+            return LintEquivalence(optionParity: .verified, findingParity: .differs, fixParity: .unverified)
         case "MD027", "MD028", "MD037", "MD049", "MD050":
             // Native quote/text protection, nested quote separators and
             // Unicode intraword emphasis deliberately differ; see WP15's receipt.
@@ -137,8 +143,8 @@ struct RecommendedRule: LintRule {
         // MD052 is accepted with one documented deviation (owner decision,
         // 4 December 2026): labels match by Unicode case folding as CommonMark
         // requires, so `[x][STRASSE]` finds `[Straße]`; the reference lowercases only.
-        case "MD001", "MD003", "MD004", "MD009", "MD010", "MD012", "MD019", "MD021", "MD022", "MD023", "MD024", "MD025", "MD026", "MD029", "MD032", "MD035", "MD036",
-             "MD041", "MD042", "MD045", "MD047", "MD051", "MD052", "MD053", "MD056", "MD059":
+        case "MD001", "MD003", "MD004", "MD009", "MD010", "MD012", "MD014", "MD019", "MD021", "MD022", "MD023", "MD024", "MD025", "MD026", "MD029", "MD031", "MD032", "MD035", "MD036", "MD038",
+             "MD041", "MD042", "MD045", "MD046", "MD047", "MD048", "MD051", "MD052", "MD053", "MD056", "MD059":
             return LintEquivalence(optionParity: options, findingParity: .verified, fixParity: .unverified)
         default:
             return .unverified
@@ -196,6 +202,7 @@ struct RecommendedRule: LintRule {
             try headingStructure(facts, setting, &sink)
             try lists(facts, setting, &sink)
             try inlineStyle(facts, setting, &sink)
+            try codeHTML(facts, setting, &sink)
         }
     }
 }

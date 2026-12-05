@@ -44,6 +44,69 @@ Since 4 December 2026 CI runs only for release tags and on manual dispatch
 | WP13b heading style and structure | #51 / `e535168` | Five rules: `heading-style` (MD003, joins `.consistent`), `single-top-level-heading` (MD025), `heading-trailing-punctuation` (MD026, review-required removal), `emphasis-as-heading` (MD036), `first-line-heading` (MD041); all five accepted. Front-matter title inference shared with `heading-increment`; foreign references carry every published name (`single-h1`, `first-line-h1`). Five comment configurations now start with a heading, and one new configuration retains the divergence that markdownlint's `enable-file` starts disabled rules. Legacy rules unchanged | 114 own cases against markdownlint 0.42.2: all match; the reference corpus has 448 cases (438 compared natively) and 64 configurations (four documented divergences). macOS arm64 / Swift 6.4.2: `swift test` and `swift test -c release` pass 388 tests each (375 in 43 suites plus 13 corpus tests); Python 77 with `-I` and `-O -I`; ledger; six DocC archives; API 1046 declarations, additive; reference `--check` current. Linux x86_64 / Swift 6.4.3 (PowerG5, clean `git archive` of `628f223`): Debug and Release 388 tests, Python 77. Not run: minimum Swift 6.2, Apple cross-builds, benchmarks |
 | WP14 lists | #57 / `2b35bb3` | Fifteen native list rules; `.consistent` adds bullet style and ordered numbering. MD004, MD029 and MD032 accepted; MD005, MD007 and MD030 blocked because native geometry expands tabs at four-column stops. All proposed list edits require review; legacy rules unchanged | 187 own fixtures; 95 pinned markdownlint cases, 89 matching and six documented tab differences. macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3: Debug and Release pass 397 tests each (384 in 44 suites plus 13 corpus tests); all 652 CommonMark and 672 GFM IDs protected. macOS tools suite: 103 tests; ledger; six DocC archives; API 1061 declarations, additive; reference --check current. Minimum Swift 6.2, Apple cross-builds and benchmarks not run; footnote projection limitation below. |
 | WP15 quotes and inline style | #58 / `987393d` | Fifteen native rules; `.consistent` adds emphasis and strong styles. MD035 accepted; MD027/MD028/MD037/MD049/MD050 blocked with explicit differences. Paired marker fixes are atomic; only trimming excess spaces from a parsed hard break is safe. | 173 own cases; 85 pinned comparisons, 78 matching and seven documented differences. macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3: Debug and Release pass 407 tests each (394 in 45 suites plus 13 corpus tests); all 652 CommonMark and 672 GFM IDs protected. macOS tools: 103 tests; ledger; six DocC archives; API 1076 declarations, additive; reference --check current. Minimum Swift 6.2, Apple cross-builds and benchmarks not run; footnote prefix limitation below. |
+| WP16 code, HTML and extensions | Local, unmerged | Fifteen native rules; code-block and fence styles complete `.consistent`. MD014/MD031/MD038/MD046/MD048 accepted; MD033/MD040 blocked. Foreign grammars and braced chunk info explicitly skip; all proposed edits require review. | 183 own cases; 90 pinned comparisons, 88 matching and two raw-text differences. macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3: Debug and Release pass 418 tests each (405 in 46 suites plus 13 corpus tests); all 652 CommonMark and 672 GFM IDs protected. macOS tools: 103 tests; ledger; six DocC archives; API 1091 declarations, additive; reference --check current. Minimum Swift 6.2, Apple cross-builds and benchmarks not run. |
+
+WP16 implements the [code, HTML and extension rules](README.md#code-html-and-extension-rules).
+Fifteen checks add typed options, English/German messages and original-byte
+locations without changing parser grammars or dependencies. Cached code facts
+distinguish fences from indented code through body source segments, including
+partly consumed tabs. The code-block and fence style rules complete all eight
+`.consistent` additions; `.recommended` retains twelve members.
+
+Fence-marker proposals edit both ends atomically and extend the new markers
+past closing-like body runs, up to 4096 bytes; unclosed blocks and incompatible
+backtick info strings get no proposal. Code-span proposals retain necessary
+backtick padding, shell-prompt removal requires a block without output, and
+missing-language proposals require an explicit valid/allowed `default_language`.
+All WP16 fixes require review. Neither language inference nor code execution
+occurs. Nested-fence warnings respect the three-column closing-fence bound,
+including indentation already removed from body segments; tab-ambiguous
+candidates remain excluded. The regression test distinguishes deeply indented
+literal markers from actual potential inner openers.
+
+Known callout and math payloads require their selected extensions. HTML policy
+uses parsed opening tags and protects comments, attributes and raw-text bodies;
+the shared scanner now preserves raw-text state across separate inline nodes,
+also correcting image/link facts there. Markdown-in-HTML only scans a small
+set of standalone source patterns without a second parse; tags are grouped by
+owning block once. TOC checks report literal renderer-specific source tokens;
+flavour compatibility reports known parsed features for a declared target.
+Declared MDX/JSX/directives/Quarto/Slidev/Dataview/Obsidian-tag grammars and braced
+fence info make the WP16 family report `unsupported-syntax` / `incomplete-context`,
+without guessed findings. Unknown custom trees remain opaque.
+
+The 183-case own corpus includes 90 black-box executions against markdownlint
+0.42.2: 88 match, two retain MD033's deliberate raw-text protection difference.
+MD014, MD031, MD038, MD046 and MD048 join the accepted aliases (now 31).
+MD033 options match but findings differ. MD040 findings under upstream options
+match, while its extra native `default_language` option makes option parity
+differ; both aliases remain blocked. Every upstream option is exercised; no
+upstream fix parity is claimed. The full receipt contains 718 cases across
+44 compared rules (693 without declared finding exceptions) and 64
+configurations. Tests also cover paired edits, stale edited bytes, source-order
+inference, BOM/Unicode/CR/LF/CRLF, projections, opaque content, extension
+requirements, foreign grammars, 1,000 HTML blocks, suppression, cancellation,
+finding limits and arbitrary bytes.
+
+WP16 validation, 5 December 2026: full `swift test --disable-sandbox` and
+`swift test --disable-sandbox -c release` runs pass 418 tests each on macOS
+arm64 / Swift 6.4.2 (405 in 46 suites plus 13 corpus tests). Standard `swift
+test` and `swift test -c release` runs on PowerG5, Linux x86_64 / Swift 6.4.3,
+pass the same 418 tests each. All 652 CommonMark and 672 GFM protected IDs pass
+in every run. The final source-only archive is based on `ef526d6` plus WP16
+source/test and ledger changes; all 166 payload files match the local snapshot.
+It contains only the authorised package, source, tests, ledger and licence
+files, without Git data or credentials. Its SHA-256 is
+`0914f37a1b28535ad5cf2a121e372649bece5eabef34293ca0039b6750451ec3`.
+
+The macOS Swift tools suite passes 103 tests. `lint-ledger --summary` passes;
+`build-docs` builds all six archives with warnings as errors; `check-api` finds
+1091 public source declarations, additive to the frozen 1.0 API (15 new rule
+constants). The reference checkout is clean at the pinned full revision and
+`compare_markdownlint_aliases.mjs --check` confirms all 718 cases and 64
+configurations. Minimum Swift 6.2, Apple cross-builds, consumer/device UI and
+benchmarks have not run. No parser performance or full foreign/fix parity is
+claimed.
 
 WP15 implements the [quote and inline style rules](README.md#quote-and-inline-style-rules).
 It adds fifteen independently implemented checks, typed settings, English/German
@@ -157,7 +220,8 @@ they are reported as skipped. Preset members whose rule does not exist yet are
 ignored; WP10 now supplies the twelve `.recommended` members; of the
 additional `.consistent` style members, `final-newline` (WP11a) and
 `heading-style` (WP13b), `unordered-list-marker` and `ordered-list-prefix` (WP14),
-and `emphasis-marker` and `strong-marker` (WP15) exist; code-block and fence styles are still pending. The reader parses JSON and JSONC itself (BOM, comments,
+`emphasis-marker` and `strong-marker` (WP15), and `code-block-style` and
+`code-fence-marker` (WP16) complete all eight additions. The reader parses JSON and JSONC itself (BOM, comments,
 trailing commas, byte ranges, depth and byte limits, duplicate keys, finite
 numbers) and maps `$schema`, `extends`, `preset`, `directives`, `rules` and
 `overrides`; a rule value is `true`, `false`, `"off"`, a severity or an object
@@ -222,8 +286,8 @@ module, with provenance preserved. Unknown custom subtrees remain opaque;
 footnote definitions are traversed because their contents are Markdown.
 Unsupported metadata syntax is an explicit skipped rule with
 `incomplete-context`, never a clean pass. Native regex options use Swift regex
-syntax. `.markdownlint` includes only verified executable mappings (twenty-six since
-WP15); selecting an unverified foreign alias is a configuration issue.
+syntax. `.markdownlint` includes only verified executable mappings (thirty-one since
+WP16); selecting an unverified foreign alias is a configuration issue.
 
 The independently authored JSON corpus contains 76 cases. The retained
 [reference-line comparison](Validation/L11/recommended-reference.json) executes
@@ -1616,12 +1680,14 @@ Quarto, Slidev, Dataview fields, Obsidian inline tags), 2 `host-product`
 (mdsmith git hooks and build-recipe safety) and 1 `excluded` (the obsidian-linter
 paste page's "Limitations" section, which is not a rule). No entry is `alias`
 yet: an alias is assigned only after its mapping is validated. Every mapped
-entry starts as `unverified`; since WP15, twenty-six markdownlint entries
+entry starts as `unverified`; since WP16, thirty-one markdownlint entries
 are `verified` (MD052 with a note on its documented deviation). MD018 and
 MD020 are `differs` and remain blocked as aliases; MD013 is also blocked.
 WP14 adds MD005, MD007 and MD030 as `differs` because of tab geometry.
 WP15 adds MD027, MD028, MD037, MD049 and MD050 as `differs` for the protected
 quote/text cases and Unicode intraword boundaries described above.
+WP16 adds MD033 as `differs` for raw-text protection and MD040 as `differs`
+for its extra native option; MD040 findings under upstream options are verified.
 
 Classification moved 24 entries to another packet so that one rule has one
 owner; each keeps its former packet as `plannedPacket`. Examples: all

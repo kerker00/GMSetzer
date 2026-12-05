@@ -76,9 +76,12 @@ five heading style and structure checks (consistent style, a single title,
 trailing punctuation, emphasis used as a heading, a first-line heading), plus
 fifteen list checks (markers, numbering, indentation, spacing and task boxes),
 and fifteen quote/inline checks (blockquotes, emphasis, strikethrough, thematic
-breaks, hard breaks and conservative typography).
-Twenty-six markdownlint rule numbers are accepted aliases after an executed
-comparison with the pinned reference; eleven other mappings remain blocked
+breaks, hard breaks and conservative typography), plus fifteen code/HTML and
+extension checks (fences, languages, shell prompts, HTML policy, callouts,
+math and target-flavour compatibility). All eight `.consistent` style additions
+are implemented. Foreign grammars are explicitly reported as unsupported.
+Thirty-one markdownlint rule numbers are accepted aliases after an executed
+comparison with the pinned reference; thirteen other mappings remain blocked
 with documented differences. Markdownlint
 configuration files (JSON, JSONC, YAML) and comments can be imported. Host
 applications get what a settings screen needs: typed option controls, rule
@@ -92,6 +95,7 @@ writer for `.gmsetzerlint.json`. See the
 [heading style](Docs/README.md#heading-style-and-structure-rules),
 [list](Docs/README.md#list-rules),
 [quote/inline style](Docs/README.md#quote-and-inline-style-rules),
+[code/HTML/extensions](Docs/README.md#code-html-and-extension-rules),
 [alias](Docs/README.md#markdownlint-aliases),
 [import](Docs/README.md#markdownlint-import) and
 [settings](Docs/README.md#host-settings-support) contracts.
