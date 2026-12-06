@@ -102,6 +102,8 @@ public struct LintContextRequirement: RawRepresentable, Hashable, Sendable {
     public static let workspace = LintContextRequirement(rawValue: "workspace")
     public static let resourceFacts = LintContextRequirement(rawValue: "resource-facts")
     public static let clock = LintContextRequirement(rawValue: "clock")
+    public static let documentTitle = LintContextRequirement(rawValue: "document-title")
+    public static let documentSchema = LintContextRequirement(rawValue: "document-schema")
     public static let tokenizer = LintContextRequirement(rawValue: "tokenizer")
     public static let lexicon = LintContextRequirement(rawValue: "lexicon")
     public static let linkReceipts = LintContextRequirement(rawValue: "link-receipts")

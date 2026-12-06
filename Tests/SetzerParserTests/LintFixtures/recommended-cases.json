@@ -672,13 +672,13 @@
     ]
   },
   {
-    "name": "unsupported flow map is not clean",
+    "name": "native typed flow map is supported",
     "rule": "frontmatter-duplicate-key",
     "source": "---\nport: {depth: 3}\n---\n",
     "lines": [],
     "extensions": [
       "frontmatter"
     ],
-    "completeness": "incomplete-context"
+    "completeness": "complete"
   }
 ]

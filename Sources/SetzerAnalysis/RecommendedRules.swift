@@ -26,6 +26,7 @@ struct RecommendedRule: LintRule {
     let tags: [String]
     var foreign: (String, String)? = nil
     var options: [(String, LintOptionKind, LintValue, String, String)] = []
+    var requirements: Set<LintContextRequirement> = []
     var extensions: [String] = []
     var fixes: LintFixCapability = .none
 
@@ -102,7 +103,7 @@ struct RecommendedRule: LintRule {
             category: category, tags: tags, options: options.map {
                 LintOptionDescriptor(name: $0.0, kind: $0.1, defaultValue: $0.2,
                                     explanation: message("option." + $0.0, $0.3))
-            }, requiredExtensions: Set(extensions), fixes: fixes,
+            }, requirements: requirements, requiredExtensions: Set(extensions), fixes: fixes,
             references: foreign.map { [LintForeignRuleReference(catalogue: "markdownlint", identifier: $0.0,
                 names: Self.markdownlintNames($0.0, $0.1), revision: "92992da11c2da77f8c4261378563098f3dc77f80",
                 equivalence: Self.markdownlintEquivalence(identifier: $0.0, hasOptions: !options.isEmpty))] } ?? [])
@@ -162,6 +163,8 @@ struct RecommendedRule: LintRule {
             .map { LintMessageTemplate(id.rawValue + "." + $0.0, english: $0.1.0, german: $0.1.1) }
         + options.map { LintMessageTemplate(id.rawValue + ".option." + $0.0, english: $0.3, german: $0.4) }
         + (id == .blankLinesAroundHeadings ? Self.headingBlankLineMessages : [])
+        + (id == .documentSchema ? LintDataMessages.templates : [])
+        + (id == .frontmatterRequiredFields ? Self.frontmatterDefaultMessages : [])
     }
 
     func message(_ suffix: String, _ text: String, _ arguments: [String: SyntaxValue] = [:]) -> DiagnosticMessage {
@@ -209,6 +212,7 @@ struct RecommendedRule: LintRule {
             try codeHTML(facts, setting, &sink)
             try linkDetails(facts, setting, &sink)
             try tablesFootnotes(facts, setting, &sink)
+            try frontmatter(facts, setting, &sink)
         }
     }
 }

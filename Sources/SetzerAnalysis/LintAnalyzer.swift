@@ -220,6 +220,9 @@ public enum LintAnalyzer {
         case .tokenizer: context.tokenizer != nil
         case .lexicon: !context.lexicons.isEmpty
         case .pasteFragment: context.pasteFragment != nil
+        case .clock: context.expectedTimestamp != nil
+        case .documentTitle: context.expectedTitle != nil
+        case .documentSchema: context.schema != nil
         default: false
         }
     }

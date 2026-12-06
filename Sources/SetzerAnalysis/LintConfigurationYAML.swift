@@ -25,14 +25,18 @@ struct ConfigurationYAML {
 
     let bytes: [UInt8]
     let maximumDepth: Int
+    /// Metadata readers retain every member so duplicates can be reported with
+    /// their exact object path. Configuration keeps its existing first-wins tree.
+    let preserveMembers: Bool
     private var lines: [Line] = []
     private var row = 0
     private var depth = 0
     private(set) var duplicates: [(key: String, range: SourceRange)] = []
 
-    init(bytes: [UInt8], maximumDepth: Int) {
+    init(bytes: [UInt8], maximumDepth: Int, preserveMembers: Bool = false) {
         self.bytes = bytes
         self.maximumDepth = maximumDepth
+        self.preserveMembers = preserveMembers
     }
 
     mutating func parse() throws(Failure) -> Node {
@@ -181,9 +185,11 @@ struct ConfigurationYAML {
             } else {
                 node = try inlineValue(at: value, line: line, parentIndent: indent)
             }
-            if seen.insert(key).inserted {
+            let first = seen.insert(key).inserted
+            if first || preserveMembers {
                 members.append(Member(key: key, keyRange: keyRange, node: node))
-            } else {
+            }
+            if !first {
                 duplicates.append((key, keyRange))
             }
             end = node.range.upperBound
@@ -197,6 +203,7 @@ struct ConfigurationYAML {
     /// A block mapping key at `column`: its text, range and the colon offset.
     private func keyEnd(at column: Int, line: Line) throws(Failure) -> (String, SourceRange, Int)? {
         let first = bytes[column]
+        if preserveMembers, Array("@`,]}%".utf8).contains(first) { throw syntax("reserved metadata key syntax", at: column) }
         if first == UInt8(ascii: "?") && (column + 1 == line.end || bytes[column + 1] == 0x20) {
             throw unsupported("complex mapping keys", at: column)
         }
@@ -285,7 +292,7 @@ struct ConfigurationYAML {
     }
 
     /// A plain scalar, typed by the YAML 1.2 core schema.
-    private func plain(_ start: Int, _ end: Int) throws(Failure) -> Node {
+    private func plain(_ start: Int, _ end: Int, inFlow: Bool = false) throws(Failure) -> Node {
         let range = SourceRange(start, end)
         let text = try decoded(start, end)
         switch text {
@@ -297,15 +304,29 @@ struct ConfigurationYAML {
         default: break
         }
         let scalars = Array(text.utf8)
+        if preserveMembers, let first = scalars.first {
+            if Array("@`,]}%".utf8).contains(first)
+                || ([UInt8(45), 63, 58].contains(first) && (scalars.count == 1 || scalars[1] == 32 || scalars[1] == 9))
+                || (inFlow && scalars.contains(where: { [UInt8(91), 93, 123, 125].contains($0) }))
+                || scalars.indices.contains(where: { scalars[$0] == 58 && ($0 + 1 == scalars.count || scalars[$0 + 1] == 32 || scalars[$0 + 1] == 9) }) {
+                throw syntax("reserved metadata plain-scalar syntax", at: start)
+            }
+        }
         func digits(_ values: ArraySlice<UInt8>, _ allowed: (UInt8) -> Bool) -> Bool { !values.isEmpty && values.allSatisfy(allowed) }
         let decimal: (UInt8) -> Bool = { (48...57).contains($0) }
-        if scalars.starts(with: Array("0o".utf8)), digits(scalars.dropFirst(2), { (48...55).contains($0) }),
-           let value = Int(String(decoding: scalars.dropFirst(2), as: UTF8.self), radix: 8) {
+        if scalars.starts(with: Array("0o".utf8)), digits(scalars.dropFirst(2), { (48...55).contains($0) }) {
+            guard let value = Int(String(decoding: scalars.dropFirst(2), as: UTF8.self), radix: 8) else {
+                if preserveMembers { throw syntax("out-of-range metadata integer", at: start) }
+                return Node(value: .string(text), range: range)
+            }
             return Node(value: .integer(value), range: range)
         }
         if scalars.starts(with: Array("0x".utf8)),
-           digits(scalars.dropFirst(2), { decimal($0) || (97...102).contains($0) || (65...70).contains($0) }),
-           let value = Int(String(decoding: scalars.dropFirst(2), as: UTF8.self), radix: 16) {
+           digits(scalars.dropFirst(2), { decimal($0) || (97...102).contains($0) || (65...70).contains($0) }) {
+            guard let value = Int(String(decoding: scalars.dropFirst(2), as: UTF8.self), radix: 16) else {
+                if preserveMembers { throw syntax("out-of-range metadata integer", at: start) }
+                return Node(value: .string(text), range: range)
+            }
             return Node(value: .integer(value), range: range)
         }
         let unsigned = scalars.first == 43 || scalars.first == 45 ? scalars.dropFirst() : scalars[...]
@@ -319,6 +340,7 @@ struct ConfigurationYAML {
             if let exact = Int(exactly: value) { return Node(value: .integer(exact), range: range) }
             return Node(value: .number(value), range: range)
         }
+        if preserveMembers, Self.isFloat(unsigned) { throw syntax("out-of-range metadata number", at: start) }
         return Node(value: .string(text), range: range)
     }
 
@@ -427,6 +449,9 @@ struct ConfigurationYAML {
             if probe < bytes.count { probe += bytes[probe] == 0x0D && probe + 1 < bytes.count && bytes[probe + 1] == 0x0A ? 2 : 1 }
         }
         let indent = contentIndent ?? 0
+        if preserveMembers, folded, raw.contains(where: { $0.start + indent < $0.end && bytes[$0.start + indent] == 32 }) {
+            throw unsupported("more-indented folded metadata content", at: column)
+        }
         var parts: [String] = []
         for item in raw {
             let from = min(item.start + indent, item.end)
@@ -491,10 +516,13 @@ struct ConfigurationYAML {
                 offset += 1
                 skipFlowTrivia(&offset)
                 guard case .string(let key) = item.value else { throw unsupported("non-string flow mapping keys", at: item.range.lowerBound) }
+                if preserveMembers, key == "<<" { throw unsupported("merge keys", at: item.range.lowerBound) }
                 let value = try flowScalarOrCollection(at: &offset, inMapping: true)
-                if seen.insert(key).inserted {
+                let first = seen.insert(key).inserted
+                if first || preserveMembers {
                     members.append(Member(key: key, keyRange: item.range, node: value))
-                } else {
+                }
+                if !first {
                     duplicates.append((key, item.range))
                 }
             } else {
@@ -535,7 +563,7 @@ struct ConfigurationYAML {
             var end = offset
             while end > start, bytes[end - 1] == 0x20 || bytes[end - 1] == 0x09 { end -= 1 }
             guard end > start else { throw syntax("a value is missing", at: start) }
-            return try plain(start, end)
+            return try plain(start, end, inFlow: true)
         }
     }
 }

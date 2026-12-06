@@ -83,7 +83,10 @@ image checks (bare and reversed URLs, link forms and titles, destinations,
 definition order, case and duplicates, heading anchors), plus thirteen table
 and footnote checks (blank lines, pipe and column style, hidden cells, orphaned
 rows, header formatting, indentation, sorting, unused, empty, ordered and
-numbered footnotes, footnotes before punctuation). All eight
+numbered footnotes, footnotes before punctuation), plus thirteen front-matter
+and schema checks (spacing, key/array styles, required fields, tags, supplied
+titles/timestamps and compiled native document schemas). Typed metadata and
+the bounded schema validator are also available independently. All eight
 `.consistent` style additions are implemented. Foreign grammars are explicitly
 reported as unsupported.
 Thirty-seven markdownlint rule numbers are accepted aliases after an executed
@@ -104,6 +107,7 @@ writer for `.gmsetzerlint.json`. See the
 [code/HTML/extensions](Docs/README.md#code-html-and-extension-rules),
 [links/references/images](Docs/README.md#link-reference-and-image-rules),
 [tables/footnotes](Docs/README.md#table-and-footnote-rules),
+[metadata/schemas](Docs/README.md#front-matter-and-schema-rules),
 [alias](Docs/README.md#markdownlint-aliases),
 [import](Docs/README.md#markdownlint-import) and
 [settings](Docs/README.md#host-settings-support) contracts.

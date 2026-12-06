@@ -28,6 +28,9 @@ struct RecommendedFixture: Decodable {
     let reference: String?
     /// Why native findings knowingly differ from the reference for this case.
     let divergence: String?
+    let expectedTitle: String?
+    let expectedTimestamp: String?
+    let schema: FixtureValue?
 
     var lintOptions: LintObject {
         LintObject((options ?? [:]).sorted { $0.key < $1.key }.map { ($0.key, $0.value.value) })!
@@ -42,23 +45,28 @@ func lintParser(_ extensions: [String] = []) -> MarkdownParser {
 }
 
 func lintRecommended(_ source: String, rule: LintRuleID, options: LintObject = .empty,
-                             extensions: [String] = []) throws -> LintReport {
+                             extensions: [String] = [], expectedTitle: String? = nil,
+                             expectedTimestamp: String? = nil, schema: LintSchema? = nil) throws -> LintReport {
     let result = LintConfigurationCompiler.compile([LintConfigurationLayer(origin: "fixture", assignments: [
         LintRuleAssignment(selector: rule.rawValue, setting: LintRuleSetting(enabled: true, options: options))])])
     #expect(result.issues.isEmpty)
     var context = LintContext(); context.extensions = Set(extensions); context.dialect = .gfm
+    context.expectedTitle = expectedTitle; context.expectedTimestamp = expectedTimestamp; context.schema = schema
     return try LintAnalyzer.analyze(lintParser(extensions).parse(source), context: context, configuration: result.configuration)
 }
 
 struct RecommendedRuleTests {
     @Test(arguments: ["recommended-cases", "whitespace-cases", "hygiene-cases", "alias-cases", "length-cases", "heading-spacing-cases",
-                           "heading-style-cases", "list-cases", "inline-style-cases", "code-html-cases", "link-detail-cases", "table-footnote-cases"])
+                           "heading-style-cases", "list-cases", "inline-style-cases", "code-html-cases", "link-detail-cases", "table-footnote-cases", "frontmatter-cases"])
     func independentlyAuthoredRuleFixtures(file: String) throws {
         let url = try #require(Bundle.module.url(forResource: file, withExtension: "json", subdirectory: "LintFixtures"))
         let fixtures = try JSONDecoder().decode([RecommendedFixture].self, from: Data(contentsOf: url))
         for fixture in fixtures {
             let rule = try #require(LintRuleID("gmsetzer.lint." + fixture.rule))
-            let report = try lintRecommended(fixture.source, rule: rule, options: fixture.lintOptions, extensions: fixture.extensions ?? [])
+            let schema = fixture.schema.map { LintSchema.read($0.value) }
+            #expect(schema == nil || schema?.issues.isEmpty == true)
+            let report = try lintRecommended(fixture.source, rule: rule, options: fixture.lintOptions, extensions: fixture.extensions ?? [],
+                                            expectedTitle: fixture.expectedTitle, expectedTimestamp: fixture.expectedTimestamp, schema: schema?.schema)
             let sourceIndex = SourceIndex(report.source)
             let lines = report.findings.compactMap { finding -> Int? in
                 if case .source(let range) = finding.diagnostic.location { return sourceIndex.position(atUTF8Offset: range.lowerBound)?.line }
