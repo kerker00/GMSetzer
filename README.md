@@ -80,10 +80,13 @@ breaks, hard breaks and conservative typography), plus fifteen code/HTML and
 extension checks (fences, languages, shell prompts, HTML policy, callouts,
 math and target-flavour compatibility), plus seventeen link, reference and
 image checks (bare and reversed URLs, link forms and titles, destinations,
-definition order, case and duplicates, heading anchors). All eight
+definition order, case and duplicates, heading anchors), plus thirteen table
+and footnote checks (blank lines, pipe and column style, hidden cells, orphaned
+rows, header formatting, indentation, sorting, unused, empty, ordered and
+numbered footnotes, footnotes before punctuation). All eight
 `.consistent` style additions are implemented. Foreign grammars are explicitly
 reported as unsupported.
-Thirty-four markdownlint rule numbers are accepted aliases after an executed
+Thirty-seven markdownlint rule numbers are accepted aliases after an executed
 comparison with the pinned reference; fourteen other mappings remain blocked
 with documented differences. Markdownlint
 configuration files (JSON, JSONC, YAML) and comments can be imported. Host
@@ -100,6 +103,7 @@ writer for `.gmsetzerlint.json`. See the
 [quote/inline style](Docs/README.md#quote-and-inline-style-rules),
 [code/HTML/extensions](Docs/README.md#code-html-and-extension-rules),
 [links/references/images](Docs/README.md#link-reference-and-image-rules),
+[tables/footnotes](Docs/README.md#table-and-footnote-rules),
 [alias](Docs/README.md#markdownlint-aliases),
 [import](Docs/README.md#markdownlint-import) and
 [settings](Docs/README.md#host-settings-support) contracts.

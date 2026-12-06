@@ -1,0 +1,1144 @@
+[
+  {
+    "name": "blank-lines-around-tables: text before and quote after",
+    "rule": "blank-lines-around-tables",
+    "source": "Text\n| a | b |\n|---|---|\n| 1 | 2 |\n> q\n",
+    "lines": [
+      2,
+      4
+    ],
+    "reference": "MD058"
+  },
+  {
+    "name": "blank-lines-around-tables: separated by blank lines",
+    "rule": "blank-lines-around-tables",
+    "source": "Text\n\n| a |\n|---|\n\n> q\n",
+    "lines": [],
+    "reference": "MD058"
+  },
+  {
+    "name": "blank-lines-around-tables: lazy text belongs to the table",
+    "rule": "blank-lines-around-tables",
+    "source": "| a |\n|---|\n| 1 |\nafter\n\nText\n",
+    "lines": [],
+    "reference": "MD058"
+  },
+  {
+    "name": "blank-lines-around-tables: heading after",
+    "rule": "blank-lines-around-tables",
+    "source": "| a |\n|---|\n# H\n",
+    "lines": [
+      2
+    ],
+    "reference": "MD058"
+  },
+  {
+    "name": "blank-lines-around-tables: list items",
+    "rule": "blank-lines-around-tables",
+    "source": "- x\n- | a |\n  |---|\n- y\n",
+    "lines": [
+      2,
+      3
+    ],
+    "reference": "MD058"
+  },
+  {
+    "name": "blank-lines-around-tables: blockquote",
+    "rule": "blank-lines-around-tables",
+    "source": "> t\n> | a |\n> |---|\n",
+    "lines": [
+      2
+    ],
+    "reference": "MD058"
+  },
+  {
+    "name": "blank-lines-around-tables: blank quote line",
+    "rule": "blank-lines-around-tables",
+    "source": "> | a |\n> |---|\n>\n> x\n",
+    "lines": [],
+    "reference": "MD058"
+  },
+  {
+    "name": "blank-lines-around-tables: quote list after",
+    "rule": "blank-lines-around-tables",
+    "source": "> | a |\n> |---|\n> - x\n",
+    "lines": [
+      2
+    ],
+    "reference": "MD058"
+  },
+  {
+    "name": "blank-lines-around-tables: front matter",
+    "rule": "blank-lines-around-tables",
+    "source": "---\nt: 1\n---\n| a |\n|---|\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ],
+    "reference": "MD058"
+  },
+  {
+    "name": "blank-lines-around-tables: whole-line HTML comments",
+    "rule": "blank-lines-around-tables",
+    "source": "<!-- c -->\n| a |\n|---|\n<!-- d -->\n",
+    "lines": [],
+    "reference": "MD058"
+  },
+  {
+    "name": "blank-lines-around-tables: raw HTML before",
+    "rule": "blank-lines-around-tables",
+    "source": "<pre>\nx\n</pre>\n| a |\n|---|\n",
+    "lines": [
+      4
+    ],
+    "reference": "MD058"
+  },
+  {
+    "name": "blank-lines-around-tables: comment after text",
+    "rule": "blank-lines-around-tables",
+    "source": "x <!-- c -->\n| a |\n|---|\n",
+    "lines": [
+      2
+    ],
+    "reference": "MD058"
+  },
+  {
+    "name": "blank-lines-around-tables: fence after",
+    "rule": "blank-lines-around-tables",
+    "source": "| b |\n|---|\n```\nx\n```\n",
+    "lines": [
+      2
+    ],
+    "reference": "MD058"
+  },
+  {
+    "name": "blank-lines-around-tables: thematic break before",
+    "rule": "blank-lines-around-tables",
+    "source": "* * *\n| a |\n|---|\n",
+    "lines": [
+      2
+    ],
+    "reference": "MD058"
+  },
+  {
+    "name": "table-pipe-style: consistent with the first header",
+    "rule": "table-pipe-style",
+    "source": "| a | b |\n| --- | ---\n  1 | 2 |\n",
+    "lines": [
+      2,
+      3
+    ],
+    "reference": "MD055"
+  },
+  {
+    "name": "table-pipe-style: no leading or trailing",
+    "rule": "table-pipe-style",
+    "source": "| a | b |\n|---|---|\n",
+    "lines": [
+      1,
+      1,
+      2,
+      2
+    ],
+    "options": {
+      "style": "no_leading_or_trailing"
+    },
+    "reference": "MD055"
+  },
+  {
+    "name": "table-pipe-style: leading only",
+    "rule": "table-pipe-style",
+    "source": "a | b |\n--|--\n",
+    "lines": [
+      1,
+      1,
+      2
+    ],
+    "options": {
+      "style": "leading_only"
+    },
+    "reference": "MD055"
+  },
+  {
+    "name": "table-pipe-style: trailing only",
+    "rule": "table-pipe-style",
+    "source": "a | b |\n--|--|\n| 1 | 2\n",
+    "lines": [
+      3,
+      3
+    ],
+    "options": {
+      "style": "trailing_only"
+    },
+    "reference": "MD055"
+  },
+  {
+    "name": "table-pipe-style: leading and trailing",
+    "rule": "table-pipe-style",
+    "source": "a | b\n--|--\n",
+    "lines": [
+      1,
+      1,
+      2,
+      2
+    ],
+    "options": {
+      "style": "leading_and_trailing"
+    },
+    "reference": "MD055"
+  },
+  {
+    "name": "table-pipe-style: consistent across tables",
+    "rule": "table-pipe-style",
+    "source": "a | b\n--|--\n|1|2|\n\n| x |\n|---|\n",
+    "lines": [
+      3,
+      3,
+      5,
+      5,
+      6,
+      6
+    ],
+    "reference": "MD055"
+  },
+  {
+    "name": "table-pipe-style: per table",
+    "rule": "table-pipe-style",
+    "source": "a | b\n--|--\n|1|2|\n\n| x |\n|---|\n",
+    "lines": [
+      3,
+      3
+    ],
+    "options": {
+      "style": "per_table"
+    },
+    "reference": "MD055"
+  },
+  {
+    "name": "table-pipe-style: lazy row",
+    "rule": "table-pipe-style",
+    "source": "| a | b |\n|---|---|\nafter\n",
+    "lines": [
+      3,
+      3
+    ],
+    "reference": "MD055"
+  },
+  {
+    "name": "table-pipe-style: escaped trailing pipe is content",
+    "rule": "table-pipe-style",
+    "source": "| a | b \\|\n|---|---|\n",
+    "lines": [
+      2
+    ],
+    "reference": "MD055"
+  },
+  {
+    "name": "table-pipe-style: list item",
+    "rule": "table-pipe-style",
+    "source": "- | a |\n  |---|\n  | 1\n",
+    "lines": [
+      3
+    ],
+    "reference": "MD055"
+  },
+  {
+    "name": "table-pipe-style: blockquote",
+    "rule": "table-pipe-style",
+    "source": "> | a |\n> |---|\n> 1 |\n",
+    "lines": [
+      3
+    ],
+    "reference": "MD055"
+  },
+  {
+    "name": "table-column-style: any reports the closest style",
+    "rule": "table-column-style",
+    "source": "| a | b |\n|---|---|\n| 1 |  2 |\n",
+    "lines": [
+      3
+    ],
+    "reference": "MD060"
+  },
+  {
+    "name": "table-column-style: any accepts compact",
+    "rule": "table-column-style",
+    "source": "| a | b |\n| --- | --- |\n| 1 | 2 |\n",
+    "lines": [],
+    "reference": "MD060"
+  },
+  {
+    "name": "table-column-style: any accepts tight",
+    "rule": "table-column-style",
+    "source": "|a|b|\n|-|-|\n",
+    "lines": [],
+    "reference": "MD060"
+  },
+  {
+    "name": "table-column-style: compact padding",
+    "rule": "table-column-style",
+    "source": "| a | b |\n|---|---|\n| 1 |  2 |\n",
+    "lines": [
+      2,
+      2,
+      2,
+      2,
+      3
+    ],
+    "options": {
+      "style": "compact"
+    },
+    "reference": "MD060"
+  },
+  {
+    "name": "table-column-style: compact missing spaces",
+    "rule": "table-column-style",
+    "source": "| a | b |\n| --- | --- |\n|1 | 2|\n",
+    "lines": [
+      3,
+      3
+    ],
+    "options": {
+      "style": "compact"
+    },
+    "reference": "MD060"
+  },
+  {
+    "name": "table-column-style: tight padding",
+    "rule": "table-column-style",
+    "source": "| a | b |\n|---|---|\n|1|2 |\n",
+    "lines": [
+      1,
+      1,
+      1,
+      1,
+      3
+    ],
+    "options": {
+      "style": "tight"
+    },
+    "reference": "MD060"
+  },
+  {
+    "name": "table-column-style: aligned pipes",
+    "rule": "table-column-style",
+    "source": "| a  | b |\n|----|---|\n| 1 | 2 |\n",
+    "lines": [
+      3,
+      3
+    ],
+    "options": {
+      "style": "aligned"
+    },
+    "reference": "MD060"
+  },
+  {
+    "name": "table-column-style: aligned emoji width",
+    "rule": "table-column-style",
+    "source": "| R | E |\n| - | --- |\n| Y | ✅ |\n",
+    "lines": [
+      2,
+      3
+    ],
+    "options": {
+      "style": "aligned"
+    },
+    "reference": "MD060"
+  },
+  {
+    "name": "table-column-style: aligned CJK width",
+    "rule": "table-column-style",
+    "source": "| 日本 | b |\n| ---- | - |\n| xx   | y |\n",
+    "lines": [],
+    "options": {
+      "style": "aligned"
+    },
+    "reference": "MD060"
+  },
+  {
+    "name": "table-column-style: aligned extra and short rows",
+    "rule": "table-column-style",
+    "source": "| a | b |\n|---|---|\n| 1 | 2 | 3 |\n| 1 |\n",
+    "lines": [],
+    "options": {
+      "style": "aligned"
+    },
+    "reference": "MD060"
+  },
+  {
+    "name": "table-column-style: aligned without outer pipes",
+    "rule": "table-column-style",
+    "source": "a | b\n--|--\n1 | 2\n",
+    "lines": [],
+    "options": {
+      "style": "aligned"
+    },
+    "reference": "MD060"
+  },
+  {
+    "name": "table-column-style: aligned indented header",
+    "rule": "table-column-style",
+    "source": "  | a | b |\n|---|---|\n",
+    "lines": [
+      2,
+      2,
+      2
+    ],
+    "options": {
+      "style": "aligned"
+    },
+    "reference": "MD060"
+  },
+  {
+    "name": "table-column-style: compact aligned delimiter",
+    "rule": "table-column-style",
+    "source": "| abc | b |\n| --- | --- |\n| 1 | 2 |\n",
+    "lines": [
+      2
+    ],
+    "options": {
+      "style": "compact",
+      "aligned_delimiter": true
+    },
+    "reference": "MD060"
+  },
+  {
+    "name": "table-column-style: any aligned delimiter",
+    "rule": "table-column-style",
+    "source": "|abc|b|\n|---|---|\n|1|2|\n",
+    "lines": [
+      2
+    ],
+    "options": {
+      "aligned_delimiter": true
+    },
+    "reference": "MD060"
+  },
+  {
+    "name": "table-column-style: compact empty cells",
+    "rule": "table-column-style",
+    "source": "| a | |\n| --- | --- |\n|  | 2 |\n",
+    "lines": [
+      3,
+      3
+    ],
+    "options": {
+      "style": "compact"
+    },
+    "reference": "MD060"
+  },
+  {
+    "name": "table-column-style: compact empty cell without space",
+    "rule": "table-column-style",
+    "source": "|a||\n| --- | --- |\n",
+    "lines": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "options": {
+      "style": "compact"
+    },
+    "reference": "MD060"
+  },
+  {
+    "name": "table-column-style: tight empty cell",
+    "rule": "table-column-style",
+    "source": "| a | |\n|---|---|\n",
+    "lines": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "options": {
+      "style": "tight"
+    },
+    "reference": "MD060"
+  },
+  {
+    "name": "table-column-style: compact without outer pipes",
+    "rule": "table-column-style",
+    "source": "a | b\n--- | ---\n1 | 2\n",
+    "lines": [],
+    "options": {
+      "style": "compact"
+    },
+    "reference": "MD060"
+  },
+  {
+    "name": "table-column-style: compact in a blockquote",
+    "rule": "table-column-style",
+    "source": "> | a |b |\n> | --- | --- |\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "style": "compact"
+    },
+    "reference": "MD060"
+  },
+  {
+    "name": "table-column-style: compact escaped pipe",
+    "rule": "table-column-style",
+    "source": "| a \\| x | c |\n| --- | --- |\n",
+    "lines": [],
+    "options": {
+      "style": "compact"
+    },
+    "reference": "MD060"
+  },
+  {
+    "name": "table-column-style: compact tab padding",
+    "rule": "table-column-style",
+    "source": "| a\t| b |\n| --- | --- |\n",
+    "lines": [],
+    "options": {
+      "style": "compact"
+    },
+    "reference": "MD060"
+  },
+  {
+    "name": "table-column-style: compact extra spaces",
+    "rule": "table-column-style",
+    "source": "| a |   b |\n| --- | --- |\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "style": "compact"
+    },
+    "reference": "MD060"
+  },
+  {
+    "name": "table-column-style: compact lazy row",
+    "rule": "table-column-style",
+    "source": "| a | b |\n| --- | --- |\nlazy\n",
+    "lines": [],
+    "options": {
+      "style": "compact"
+    },
+    "reference": "MD060"
+  },
+  {
+    "name": "hidden-table-cell: cell beyond the header",
+    "rule": "hidden-table-cell",
+    "source": "| a | b |\n|---|---|\n| 1 | 2 | 3 |\n",
+    "lines": [
+      3
+    ]
+  },
+  {
+    "name": "hidden-table-cell: short row",
+    "rule": "hidden-table-cell",
+    "source": "| a | b |\n|---|---|\n| 1 | 2 |\n| 1 |\n",
+    "lines": []
+  },
+  {
+    "name": "orphaned-table-rows: rows without delimiter",
+    "rule": "orphaned-table-rows",
+    "source": "| a | b |\n| 1 | 2 |\n",
+    "lines": [
+      1,
+      2
+    ]
+  },
+  {
+    "name": "orphaned-table-rows: row after a blank line",
+    "rule": "orphaned-table-rows",
+    "source": "| a |\n|---|\n| 1 |\n\n| 2 |\n",
+    "lines": [
+      5
+    ]
+  },
+  {
+    "name": "orphaned-table-rows: pipe inside text",
+    "rule": "orphaned-table-rows",
+    "source": "Text with a | pipe |\n",
+    "lines": []
+  },
+  {
+    "name": "orphaned-table-rows: escaped final pipe",
+    "rule": "orphaned-table-rows",
+    "source": "| escaped \\|\n",
+    "lines": []
+  },
+  {
+    "name": "table-header-formatting: strong and emphasis",
+    "rule": "table-header-formatting",
+    "source": "| **Name** | *b* |\n|---|---|\n| 1 | 2 |\n",
+    "lines": [
+      1,
+      1
+    ]
+  },
+  {
+    "name": "table-header-formatting: body formatting",
+    "rule": "table-header-formatting",
+    "source": "| Name | b |\n|---|---|\n| **1** | 2 |\n",
+    "lines": []
+  },
+  {
+    "name": "table-header-formatting: strikethrough",
+    "rule": "table-header-formatting",
+    "source": "| ~~x~~ |\n|---|\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "table-indentation: indented rows",
+    "rule": "table-indentation",
+    "source": "   | a |\n  |---|\n | 1 |\n",
+    "lines": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "name": "table-indentation: list content edge",
+    "rule": "table-indentation",
+    "source": "- item\n\n  | a |\n  |---|\n  | 1 |\n",
+    "lines": []
+  },
+  {
+    "name": "table-indentation: quoted delimiter",
+    "rule": "table-indentation",
+    "source": "> | a |\n>  |---|\n> | 1 |\n",
+    "lines": [
+      2
+    ]
+  },
+  {
+    "name": "table-sort: text order",
+    "rule": "table-sort",
+    "source": "| n |\n|---|\n| b |\n| a |\n",
+    "lines": [
+      4
+    ]
+  },
+  {
+    "name": "table-sort: numeric column",
+    "rule": "table-sort",
+    "source": "| n | v |\n|---|---|\n| x | 10 |\n| y | 9 |\n",
+    "lines": [
+      4
+    ],
+    "options": {
+      "column": 2
+    }
+  },
+  {
+    "name": "table-sort: descending",
+    "rule": "table-sort",
+    "source": "| n |\n|---|\n| 1 |\n| 2 |\n",
+    "lines": [
+      4
+    ],
+    "options": {
+      "order": "descending"
+    }
+  },
+  {
+    "name": "table-sort: case is ignored",
+    "rule": "table-sort",
+    "source": "| n |\n|---|\n| apple |\n| Banana |\n",
+    "lines": []
+  },
+  {
+    "name": "footnote-unused: unused definition",
+    "rule": "footnote-unused",
+    "source": "[^b]: unused\n\nText[^a]\n\n[^a]: A\n",
+    "lines": [
+      1
+    ],
+    "extensions": [
+      "footnotes"
+    ]
+  },
+  {
+    "name": "footnote-unused: all used",
+    "rule": "footnote-unused",
+    "source": "Text[^a]\n\n[^a]: A\n",
+    "lines": [],
+    "extensions": [
+      "footnotes"
+    ]
+  },
+  {
+    "name": "empty-footnote-definition: empty definition",
+    "rule": "empty-footnote-definition",
+    "source": "Note[^n] and[^m]\n\n[^n]: First\n\n[^m]:\n",
+    "lines": [
+      5
+    ],
+    "extensions": [
+      "footnotes"
+    ]
+  },
+  {
+    "name": "empty-footnote-definition: continuation content",
+    "rule": "empty-footnote-definition",
+    "source": "Note[^n]\n\n[^n]: First\n    more\n",
+    "lines": [],
+    "extensions": [
+      "footnotes"
+    ]
+  },
+  {
+    "name": "footnote-definition-order: reversed definitions",
+    "rule": "footnote-definition-order",
+    "source": "A[^1] B[^2]\n\n[^2]: two\n[^1]: one\n",
+    "lines": [
+      4
+    ],
+    "extensions": [
+      "footnotes"
+    ]
+  },
+  {
+    "name": "footnote-definition-order: reference order",
+    "rule": "footnote-definition-order",
+    "source": "A[^x] B[^y]\n\n[^x]: one\n[^y]: two\n",
+    "lines": [],
+    "extensions": [
+      "footnotes"
+    ]
+  },
+  {
+    "name": "footnote-label-sequence: numbers out of sequence",
+    "rule": "footnote-label-sequence",
+    "source": "A[^2] B[^1]\n\n[^1]: one\n[^2]: two\n",
+    "lines": [
+      1,
+      1
+    ],
+    "extensions": [
+      "footnotes"
+    ]
+  },
+  {
+    "name": "footnote-label-sequence: named labels are not counted",
+    "rule": "footnote-label-sequence",
+    "source": "A[^note] B[^1] C[^2]\n\n[^note]: n\n[^1]: one\n[^2]: two\n",
+    "lines": [],
+    "extensions": [
+      "footnotes"
+    ]
+  },
+  {
+    "name": "footnote-label-sequence: repeated references",
+    "rule": "footnote-label-sequence",
+    "source": "A[^1] B[^2] C[^1]\n\n[^1]: one\n[^2]: two\n",
+    "lines": [],
+    "extensions": [
+      "footnotes"
+    ]
+  },
+  {
+    "name": "footnote-after-punctuation: before a full stop",
+    "rule": "footnote-after-punctuation",
+    "source": "Text[^1].\n\n[^1]: A\n",
+    "lines": [
+      1
+    ],
+    "extensions": [
+      "footnotes"
+    ]
+  },
+  {
+    "name": "footnote-after-punctuation: after a full stop",
+    "rule": "footnote-after-punctuation",
+    "source": "Text.[^1]\n\n[^1]: A\n",
+    "lines": [],
+    "extensions": [
+      "footnotes"
+    ]
+  },
+  {
+    "name": "footnote-after-punctuation: run of references",
+    "rule": "footnote-after-punctuation",
+    "source": "Text[^1][^2], more\n\n[^1]: A\n[^2]: B\n",
+    "lines": [
+      1
+    ],
+    "extensions": [
+      "footnotes"
+    ]
+  },
+  {
+    "name": "blank-lines-around-tables: CRLF line endings",
+    "rule": "blank-lines-around-tables",
+    "source": "Text\r\n| a |\r\n|---|\r\n> q\r\n",
+    "lines": [
+      2,
+      3
+    ],
+    "reference": "MD058"
+  },
+  {
+    "name": "blank-lines-around-tables: list item paragraph after a blank line",
+    "rule": "blank-lines-around-tables",
+    "source": "- | a |\n  |---|\n\n  para\n",
+    "lines": [],
+    "reference": "MD058"
+  },
+  {
+    "name": "blank-lines-around-tables: nested quote and list",
+    "rule": "blank-lines-around-tables",
+    "source": "> - x\n>   | a |\n>   |---|\n",
+    "lines": [
+      2
+    ],
+    "reference": "MD058"
+  },
+  {
+    "name": "blank-lines-around-tables: comment line then text after",
+    "rule": "blank-lines-around-tables",
+    "source": "| a |\n|---|\n<!-- c -->\ntext\n",
+    "lines": [],
+    "reference": "MD058"
+  },
+  {
+    "name": "blank-lines-around-tables: definition before",
+    "rule": "blank-lines-around-tables",
+    "source": "[x]: /u\n| a |\n|---|\n",
+    "lines": [
+      2
+    ],
+    "reference": "MD058"
+  },
+  {
+    "name": "table-pipe-style: CRLF delimiter",
+    "rule": "table-pipe-style",
+    "source": "| a |\r\n|---\r\n",
+    "lines": [
+      2
+    ],
+    "reference": "MD055"
+  },
+  {
+    "name": "table-pipe-style: emoji last character",
+    "rule": "table-pipe-style",
+    "source": "| a | ✅\n|---|---|\n",
+    "lines": [
+      2
+    ],
+    "reference": "MD055"
+  },
+  {
+    "name": "table-pipe-style: astral last character",
+    "rule": "table-pipe-style",
+    "source": "| a | 😀\n|---|---|\n",
+    "lines": [
+      2
+    ],
+    "reference": "MD055"
+  },
+  {
+    "name": "table-pipe-style: single pipe row",
+    "rule": "table-pipe-style",
+    "source": "|a|\n|-|\n|\n",
+    "lines": [],
+    "reference": "MD055"
+  },
+  {
+    "name": "table-column-style: CRLF compact",
+    "rule": "table-column-style",
+    "source": "| a |b |\r\n| --- | --- |\r\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "style": "compact"
+    },
+    "reference": "MD060"
+  },
+  {
+    "name": "table-column-style: aligned astral emoji",
+    "rule": "table-column-style",
+    "source": "| R | E |\n| - | -- |\n| Y | 😀 |\n",
+    "lines": [
+      2,
+      3
+    ],
+    "options": {
+      "style": "aligned"
+    },
+    "reference": "MD060"
+  },
+  {
+    "name": "table-column-style: aligned combining mark",
+    "rule": "table-column-style",
+    "source": "| é | b |\n| - | - |\n",
+    "lines": [],
+    "options": {
+      "style": "aligned"
+    },
+    "reference": "MD060"
+  },
+  {
+    "name": "table-column-style: compact escaped pipe in code",
+    "rule": "table-column-style",
+    "source": "| `a\\|b` | c |\n| --- | --- |\n",
+    "lines": [],
+    "options": {
+      "style": "compact"
+    },
+    "reference": "MD060"
+  },
+  {
+    "name": "table-column-style: aligned list item",
+    "rule": "table-column-style",
+    "source": "- | a | b |\n  |---|---|\n",
+    "lines": [],
+    "options": {
+      "style": "aligned"
+    },
+    "reference": "MD060"
+  },
+  {
+    "name": "table-column-style: tight trailing whitespace",
+    "rule": "table-column-style",
+    "source": "|a|b|  \n|-|-|\n",
+    "lines": [],
+    "options": {
+      "style": "tight"
+    },
+    "reference": "MD060"
+  },
+  {
+    "name": "table-column-style: compact alignment colons",
+    "rule": "table-column-style",
+    "source": "| a | b |\n| :-- | --: |\n",
+    "lines": [],
+    "options": {
+      "style": "compact"
+    },
+    "reference": "MD060"
+  },
+  {
+    "name": "table-column-style: any prefers alignment",
+    "rule": "table-column-style",
+    "source": "| a | b |\n|---|---|\n|1|2|\n",
+    "lines": [
+      3
+    ],
+    "reference": "MD060"
+  },
+  {
+    "name": "table-column-style: any tie between aligned and compact",
+    "rule": "table-column-style",
+    "source": "|a | b|\n| - | - |\n",
+    "lines": [
+      2,
+      2
+    ],
+    "reference": "MD060"
+  },
+  {
+    "name": "table-column-style: tight aligned delimiter",
+    "rule": "table-column-style",
+    "source": "|abc|b|\n|---|---|\n",
+    "lines": [
+      2
+    ],
+    "options": {
+      "style": "tight",
+      "aligned_delimiter": true
+    },
+    "reference": "MD060"
+  },
+  {
+    "name": "table-column-style: aligned delimiter with aligned style",
+    "rule": "table-column-style",
+    "source": "| a | b |\n|---|--|\n",
+    "lines": [
+      2
+    ],
+    "options": {
+      "style": "aligned",
+      "aligned_delimiter": true
+    },
+    "reference": "MD060"
+  },
+  {
+    "name": "table-column-style: aligned CJK fullwidth",
+    "rule": "table-column-style",
+    "source": "| ＡＢ | c |\n| ---- | - |\n",
+    "lines": [],
+    "options": {
+      "style": "aligned"
+    },
+    "reference": "MD060"
+  },
+  {
+    "name": "table-column-style: aligned tab in cell",
+    "rule": "table-column-style",
+    "source": "| a\t| b |\n| - | - |\n",
+    "lines": [
+      2,
+      2
+    ],
+    "options": {
+      "style": "aligned"
+    },
+    "reference": "MD060"
+  },
+  {
+    "name": "table-column-style: aligned tab after cell text",
+    "rule": "table-column-style",
+    "source": "| a\t| b |\n| -| - |\n",
+    "lines": [],
+    "options": {
+      "style": "aligned"
+    },
+    "reference": "MD060"
+  },
+  {
+    "name": "table-column-style: aligned empty cell shifts pipes",
+    "rule": "table-column-style",
+    "source": "| a | b |\n|---|---|\n| x | | y |\n",
+    "lines": [
+      3,
+      3
+    ],
+    "options": {
+      "style": "aligned"
+    },
+    "reference": "MD060"
+  },
+  {
+    "name": "table-column-style: aligned surplus cells after the edge",
+    "rule": "table-column-style",
+    "source": "| a | b |\n|---|---|\n|1|2|3|4|5|6|7|8|9|\n",
+    "lines": [
+      3,
+      3
+    ],
+    "options": {
+      "style": "aligned"
+    },
+    "reference": "MD060"
+  },
+  {
+    "name": "table-column-style: aligned surplus cell after a gap",
+    "rule": "table-column-style",
+    "source": "| a | b |\n|---|---|\n| 1 |  2 | 3 |\n",
+    "lines": [
+      3,
+      3
+    ],
+    "options": {
+      "style": "aligned"
+    },
+    "reference": "MD060"
+  },
+  {
+    "name": "table-column-style: aligned skipped header column",
+    "rule": "table-column-style",
+    "source": "| a | b |\n|---|---|\n|     1 | 2 |\n",
+    "lines": [
+      3
+    ],
+    "options": {
+      "style": "aligned"
+    },
+    "reference": "MD060"
+  },
+  {
+    "name": "table-column-style: aligned Hebrew nonspacing mark",
+    "rule": "table-column-style",
+    "source": "| aׇ | b |\n| - | - |\n",
+    "lines": [],
+    "options": {
+      "style": "aligned"
+    },
+    "reference": "MD060"
+  },
+  {
+    "name": "table-column-style: aligned Arabic nonspacing mark",
+    "rule": "table-column-style",
+    "source": "| aٰ | b |\n| - | - |\n",
+    "lines": [],
+    "options": {
+      "style": "aligned"
+    },
+    "reference": "MD060"
+  },
+  {
+    "name": "table-column-style: aligned spacing vowel sign",
+    "rule": "table-column-style",
+    "source": "| aा | b |\n| - | - |\n",
+    "lines": [
+      2,
+      2
+    ],
+    "options": {
+      "style": "aligned"
+    },
+    "reference": "MD060"
+  },
+  {
+    "name": "table-column-style: aligned joined emoji",
+    "rule": "table-column-style",
+    "source": "| 👩‍💻 | b |\n| -- | - |\n",
+    "lines": [],
+    "options": {
+      "style": "aligned"
+    },
+    "reference": "MD060"
+  },
+  {
+    "name": "table-column-style: aligned keycap emoji",
+    "rule": "table-column-style",
+    "source": "| 1️⃣ | b |\n| -- | - |\n",
+    "lines": [],
+    "options": {
+      "style": "aligned"
+    },
+    "reference": "MD060"
+  },
+  {
+    "name": "table-column-style: aligned emoji presentation selector",
+    "rule": "table-column-style",
+    "source": "| ❤️ | b |\n| -- | - |\n",
+    "lines": [],
+    "options": {
+      "style": "aligned"
+    },
+    "reference": "MD060"
+  },
+  {
+    "name": "table-column-style: aligned skin tone modifier",
+    "rule": "table-column-style",
+    "source": "| 👩🏽 | b |\n| -- | - |\n",
+    "lines": [],
+    "options": {
+      "style": "aligned"
+    },
+    "reference": "MD060"
+  },
+  {
+    "name": "table-column-style: aligned regional indicator flag",
+    "rule": "table-column-style",
+    "source": "| 🇩🇪 | b |\n| -- | - |\n",
+    "lines": [],
+    "options": {
+      "style": "aligned"
+    },
+    "reference": "MD060"
+  },
+  {
+    "name": "table-column-style: enclosing keycap on a letter stays nonspacing",
+    "rule": "table-column-style",
+    "source": "| a⃣ | b |\n| - | - |\n",
+    "lines": [],
+    "options": {
+      "style": "aligned"
+    },
+    "reference": "MD060"
+  }
+]

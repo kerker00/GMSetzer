@@ -1432,7 +1432,8 @@
       "rules": [
         "gmsetzer.lint.table-pipe-style"
       ],
-      "equivalence": "unverified"
+      "equivalence": "verified",
+      "note": "WP18: independently authored defaults/options/findings compared against markdownlint 0.42.2; fix parity not compared. See alias-acceptance.json."
     },
     {
       "reference": "markdownlint",
@@ -1452,7 +1453,8 @@
       "rules": [
         "gmsetzer.lint.blank-lines-around-tables"
       ],
-      "equivalence": "unverified"
+      "equivalence": "verified",
+      "note": "WP18: independently authored defaults/options/findings compared against markdownlint 0.42.2; fix parity not compared. See alias-acceptance.json."
     },
     {
       "reference": "markdownlint",
@@ -1472,7 +1474,8 @@
       "rules": [
         "gmsetzer.lint.table-column-style"
       ],
-      "equivalence": "unverified"
+      "equivalence": "verified",
+      "note": "WP18: independently authored defaults/options/findings compared against markdownlint 0.42.2; fix parity not compared. See alias-acceptance.json."
     },
     {
       "reference": "remark-lint",

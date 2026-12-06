@@ -105,11 +105,11 @@ struct ReferenceLines {
 struct AliasAcceptanceTests {
     static let mapped = ["MD001", "MD003", "MD004", "MD009", "MD010", "MD012", "MD014", "MD019", "MD021", "MD022", "MD023", "MD024", "MD025",
                          "MD026", "MD029", "MD031", "MD032", "MD034", "MD035", "MD036", "MD038", "MD039", "MD041", "MD042", "MD045", "MD046", "MD047", "MD048",
-                         "MD051", "MD052", "MD053", "MD054", "MD056", "MD059"]
+                         "MD051", "MD052", "MD053", "MD054", "MD055", "MD056", "MD058", "MD059", "MD060"]
 
     private static func fixtures() throws -> [String: [String: RecommendedFixture]] {
         var result: [String: [String: RecommendedFixture]] = [:]
-        for file in ["recommended-cases", "whitespace-cases", "alias-cases", "length-cases", "heading-spacing-cases", "heading-style-cases", "list-cases", "inline-style-cases", "code-html-cases", "link-detail-cases"] {
+        for file in ["recommended-cases", "whitespace-cases", "alias-cases", "length-cases", "heading-spacing-cases", "heading-style-cases", "list-cases", "inline-style-cases", "code-html-cases", "link-detail-cases", "table-footnote-cases"] {
             let values = try JSONDecoder().decode([RecommendedFixture].self, from: resource(file))
             result[file] = Dictionary(values.map { ($0.name, $0) }, uniquingKeysWith: { first, _ in first })
         }

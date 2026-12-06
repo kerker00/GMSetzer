@@ -1667,11 +1667,50 @@ while markdownlint matches the bracket pattern textually. Every upstream option
 is exercised; fixes have not been compared. See the
 [receipt](Validation/L11/alias-acceptance.json).
 
+### Table and footnote rules
+
+**Unreleased, WP18.** Thirteen opt-in rules cover parsed GFM tables and
+footnotes; no preset changes. Table rules read each row's physical line: the
+header row, the delimiter row (which is not a tree node) and the body rows,
+including lazy rows that GFM adds to a table without a blank line. Unescaped
+pipes divide cells; `\|` is content. The five footnote rules need the
+`footnotes` extension and are skipped with `missing-extension` without it.
+
+| Canonical suffix / reference | Defaults and scope | Advisory fix |
+| --- | --- | --- |
+| `blank-lines-around-tables` / MD058 | A blank line, inside the same quote markers, between a table and the lines before and after it. Lazy text after a table belongs to it; document edges, front matter and whole-line HTML comments are exempt. | Insert a blank line that repeats quote markers and the line ending, review required; none when a list marker shares the table's line |
+| `table-pipe-style` / MD055 | `style: consistent` takes the first table's header row for the document; also `leading_only`, `trailing_only`, `leading_and_trailing`, `no_leading_or_trailing` and `per_table` (each table's header row). Reports the first or last character of each row that differs. | None |
+| `table-column-style` / MD060 | `style: any` accepts a table that is aligned, compact or tight and otherwise reports the closest style; `aligned_delimiter: false`. Aligned pipes share the header pipes' display columns up to the table's right edge, where wide East Asian characters and emoji presentation sequences count two columns and tabs, controls and nonspacing/enclosing marks none. Compact cells have one space of padding and tight cells none; edges without a pipe are not padded. | Insert, shorten or remove padding, safe; none for alignment or where removing a space would escape a pipe |
+| `hidden-table-cell` | Body cells beyond the header width, which GFM drops. | None |
+| `orphaned-table-rows` | Paragraph lines that start and end with an unescaped pipe: rows without header and delimiter row, or rows cut off from their table by a blank line. | None |
+| `table-header-formatting` | Emphasis, strong emphasis and strikethrough in header cells. | Keep the formatted text and drop its markers, review required |
+| `table-indentation` | Rows that do not start at their container's content edge; a delimiter row is checked when it repeats the header row's container prefix. | Remove the indentation, review required |
+| `table-sort` | `column: 1`, `order: ascending` (or `descending`). Two decimal numbers compare numerically, other cells by Unicode-lowercased scalar order; missing cells are empty. | None; rows are never moved |
+| `footnote-unused` | Footnote definitions whose normalised label no reference uses. | None |
+| `empty-footnote-definition` | Footnote definitions without content. | None |
+| `footnote-definition-order` | Used definitions follow the order of their first references; unused and repeated definitions are ignored. | None; definitions are never moved |
+| `footnote-label-sequence` | Numeric labels count 1, 2, 3 in the order of their first references; named labels are neither checked nor counted. | None; nothing is renumbered |
+| `footnote-after-punctuation` | A reference directly before `.`, `,`, `;`, `:`, `!` or `?`. | Move the punctuation before the whole run of adjacent references, review required; none after other punctuation |
+
+Declared foreign grammars make these rules skip with `unsupported-syntax` and
+`incomplete-context`, as for the link rules. The punctuation rule also explicitly
+skips source-free footnote references supplied by a programmatic tree, so
+following adjacent references always moves backwards through nonempty ranges.
+Alignment groups valid UTF-8 by extended grapheme cluster, including joined
+emoji, keycaps and skin-tone sequences. Nonspacing/enclosing marks contribute
+no width; spacing vowel signs retain their columns. Malformed bytes are counted
+individually without changing their source coordinates.
+
+The 112 independently authored cases include 84 pinned markdownlint
+executions, and all 84 match the normalised findings with their ranges. MD055,
+MD058 and MD060 are accepted. Every upstream option is exercised; fixes have
+not been compared. See the [receipt](Validation/L11/alias-acceptance.json).
+
 ### markdownlint aliases
 
-**Unreleased, WP09a/WP13a/WP13b/WP14/WP15/WP16/WP17.** Thirty-four native rules accept their markdownlint selector,
+**Unreleased, WP09a/WP13a/WP13b/WP14/WP15/WP16/WP17/WP18.** Thirty-seven native rules accept their markdownlint selector,
 for example `markdownlint/MD009` or, inside the markdownlint profile, `MD009`
-and `no-trailing-spaces`; `.markdownlint` enables exactly these thirty-four. The
+and `no-trailing-spaces`; `.markdownlint` enables exactly these thirty-seven. The
 mapping is pinned to markdownlint 0.42.2 at revision `92992da`.
 
 | Alias | Native rule | Options | Findings | Fixes |
@@ -1680,8 +1719,9 @@ mapping is pinned to markdownlint 0.42.2 at revision `92992da`.
 | MD035 | `thematic-break-style` | verified | verified | not compared |
 | MD031, MD046, MD048 | see the code/HTML table above | verified | verified | not compared |
 | MD054 | `link-image-style` | verified | verified | not compared |
+| MD055, MD060 | see the table/footnote table above | verified | verified | not compared |
 | MD022 | `blank-lines-around-headings` | verified (integer or integer list) | verified | not compared |
-| MD014, MD019, MD021, MD023, MD032, MD034, MD038, MD039, MD042, MD045, MD047, MD056 | see the tables above | none upstream | verified | not compared |
+| MD014, MD019, MD021, MD023, MD032, MD034, MD038, MD039, MD042, MD045, MD047, MD056, MD058 | see the tables above | none upstream | verified | not compared |
 
 "Verified" means that `Scripts/compare_markdownlint_aliases.mjs` ran the retained
 fixture corpus through the pinned release as a black box and
@@ -1692,7 +1732,7 @@ conventions are normalised instead of copied: MD047 marks only the last
 character where the native finding covers the last line, and MD053 marks the
 definition's whole first line, including indentation and quote markers.
 Findings without a reference range are compared by line. The current receipt
-contains 800 single-rule cases across 48 compared rules and 64 whole
+contains 884 single-rule cases across 51 compared rules and 64 whole
 configurations. Fourteen compared aliases remain blocked: MD005, MD007, MD011,
 MD013, MD018, MD020, MD027, MD028, MD030, MD033, MD037, MD040, MD049 and MD050. The receipt names
 their differences separately from the accepted MD052 exception.

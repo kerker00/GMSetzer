@@ -15,6 +15,7 @@
     "inline-style-cases": "74b0a20b92c9609038dad0bcf916ef9baffaa1a44cf89398c37c9df28e4e3c29",
     "code-html-cases": "648c2b2216b7b5f35260f091672842011b7daf69ad9824df1b7a8e781c107ae4",
     "link-detail-cases": "576f9ed63b2973f464037ad01d80436742eb23ad13b04eb2d35449c932fc2383",
+    "table-footnote-cases": "0f1e58510ad8f53b8d48e7c25b889b38e2577902c779ab89c321b5f0336985b7",
     "markdownlint-config-cases": "f5ca326ddb68008bea4e2b63259e60da5bb4f609ef621e737aadf8ef3ccf0cd0"
   },
   "options": {
@@ -278,7 +279,22 @@
         "default": true
       }
     },
+    "MD055": {
+      "style": {
+        "type": "string",
+        "default": "consistent",
+        "enum": [
+          "consistent",
+          "leading_only",
+          "trailing_only",
+          "leading_and_trailing",
+          "no_leading_or_trailing",
+          "per_table"
+        ]
+      }
+    },
     "MD056": {},
+    "MD058": {},
     "MD059": {
       "prohibited_texts": {
         "type": "array",
@@ -289,6 +305,22 @@
           "more"
         ],
         "items": "string"
+      }
+    },
+    "MD060": {
+      "style": {
+        "type": "string",
+        "default": "any",
+        "enum": [
+          "any",
+          "aligned",
+          "compact",
+          "tight"
+        ]
+      },
+      "aligned_delimiter": {
+        "type": "boolean",
+        "default": false
       }
     },
     "MD013": {
@@ -10673,6 +10705,1298 @@
       "reference": "MD011",
       "source": "```\n[MAP]: /a\n(Harbor)[/map]\n[ Harbor ](/map)\nhttps://harbor.invalid\n```\n",
       "options": {},
+      "findings": []
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "blank-lines-around-tables: text before and quote after",
+      "reference": "MD058",
+      "source": "Text\n| a | b |\n|---|---|\n| 1 | 2 |\n> q\n",
+      "options": {},
+      "findings": [
+        [
+          2
+        ],
+        [
+          4
+        ]
+      ]
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "blank-lines-around-tables: separated by blank lines",
+      "reference": "MD058",
+      "source": "Text\n\n| a |\n|---|\n\n> q\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "blank-lines-around-tables: lazy text belongs to the table",
+      "reference": "MD058",
+      "source": "| a |\n|---|\n| 1 |\nafter\n\nText\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "blank-lines-around-tables: heading after",
+      "reference": "MD058",
+      "source": "| a |\n|---|\n# H\n",
+      "options": {},
+      "findings": [
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "blank-lines-around-tables: list items",
+      "reference": "MD058",
+      "source": "- x\n- | a |\n  |---|\n- y\n",
+      "options": {},
+      "findings": [
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ]
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "blank-lines-around-tables: blockquote",
+      "reference": "MD058",
+      "source": "> t\n> | a |\n> |---|\n",
+      "options": {},
+      "findings": [
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "blank-lines-around-tables: blank quote line",
+      "reference": "MD058",
+      "source": "> | a |\n> |---|\n>\n> x\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "blank-lines-around-tables: quote list after",
+      "reference": "MD058",
+      "source": "> | a |\n> |---|\n> - x\n",
+      "options": {},
+      "findings": [
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "blank-lines-around-tables: front matter",
+      "reference": "MD058",
+      "source": "---\nt: 1\n---\n| a |\n|---|\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "blank-lines-around-tables: whole-line HTML comments",
+      "reference": "MD058",
+      "source": "<!-- c -->\n| a |\n|---|\n<!-- d -->\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "blank-lines-around-tables: raw HTML before",
+      "reference": "MD058",
+      "source": "<pre>\nx\n</pre>\n| a |\n|---|\n",
+      "options": {},
+      "findings": [
+        [
+          4
+        ]
+      ]
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "blank-lines-around-tables: comment after text",
+      "reference": "MD058",
+      "source": "x <!-- c -->\n| a |\n|---|\n",
+      "options": {},
+      "findings": [
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "blank-lines-around-tables: fence after",
+      "reference": "MD058",
+      "source": "| b |\n|---|\n```\nx\n```\n",
+      "options": {},
+      "findings": [
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "blank-lines-around-tables: thematic break before",
+      "reference": "MD058",
+      "source": "* * *\n| a |\n|---|\n",
+      "options": {},
+      "findings": [
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-pipe-style: consistent with the first header",
+      "reference": "MD055",
+      "source": "| a | b |\n| --- | ---\n  1 | 2 |\n",
+      "options": {},
+      "findings": [
+        [
+          2,
+          11,
+          1
+        ],
+        [
+          3,
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-pipe-style: no leading or trailing",
+      "reference": "MD055",
+      "source": "| a | b |\n|---|---|\n",
+      "options": {
+        "style": "no_leading_or_trailing"
+      },
+      "findings": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          9,
+          1
+        ],
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          2,
+          9,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-pipe-style: leading only",
+      "reference": "MD055",
+      "source": "a | b |\n--|--\n",
+      "options": {
+        "style": "leading_only"
+      },
+      "findings": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          7,
+          1
+        ],
+        [
+          2,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-pipe-style: trailing only",
+      "reference": "MD055",
+      "source": "a | b |\n--|--|\n| 1 | 2\n",
+      "options": {
+        "style": "trailing_only"
+      },
+      "findings": [
+        [
+          3,
+          1,
+          1
+        ],
+        [
+          3,
+          7,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-pipe-style: leading and trailing",
+      "reference": "MD055",
+      "source": "a | b\n--|--\n",
+      "options": {
+        "style": "leading_and_trailing"
+      },
+      "findings": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          5,
+          1
+        ],
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          2,
+          5,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-pipe-style: consistent across tables",
+      "reference": "MD055",
+      "source": "a | b\n--|--\n|1|2|\n\n| x |\n|---|\n",
+      "options": {},
+      "findings": [
+        [
+          3,
+          1,
+          1
+        ],
+        [
+          3,
+          5,
+          1
+        ],
+        [
+          5,
+          1,
+          1
+        ],
+        [
+          5,
+          5,
+          1
+        ],
+        [
+          6,
+          1,
+          1
+        ],
+        [
+          6,
+          5,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-pipe-style: per table",
+      "reference": "MD055",
+      "source": "a | b\n--|--\n|1|2|\n\n| x |\n|---|\n",
+      "options": {
+        "style": "per_table"
+      },
+      "findings": [
+        [
+          3,
+          1,
+          1
+        ],
+        [
+          3,
+          5,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-pipe-style: lazy row",
+      "reference": "MD055",
+      "source": "| a | b |\n|---|---|\nafter\n",
+      "options": {},
+      "findings": [
+        [
+          3,
+          1,
+          1
+        ],
+        [
+          3,
+          5,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-pipe-style: escaped trailing pipe is content",
+      "reference": "MD055",
+      "source": "| a | b \\|\n|---|---|\n",
+      "options": {},
+      "findings": [
+        [
+          2,
+          9,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-pipe-style: list item",
+      "reference": "MD055",
+      "source": "- | a |\n  |---|\n  | 1\n",
+      "options": {},
+      "findings": [
+        [
+          3,
+          5,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-pipe-style: blockquote",
+      "reference": "MD055",
+      "source": "> | a |\n> |---|\n> 1 |\n",
+      "options": {},
+      "findings": [
+        [
+          3,
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-column-style: any reports the closest style",
+      "reference": "MD060",
+      "source": "| a | b |\n|---|---|\n| 1 |  2 |\n",
+      "options": {},
+      "findings": [
+        [
+          3,
+          10,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-column-style: any accepts compact",
+      "reference": "MD060",
+      "source": "| a | b |\n| --- | --- |\n| 1 | 2 |\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-column-style: any accepts tight",
+      "reference": "MD060",
+      "source": "|a|b|\n|-|-|\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-column-style: compact padding",
+      "reference": "MD060",
+      "source": "| a | b |\n|---|---|\n| 1 |  2 |\n",
+      "options": {
+        "style": "compact"
+      },
+      "findings": [
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          2,
+          5,
+          1
+        ],
+        [
+          2,
+          5,
+          1
+        ],
+        [
+          2,
+          9,
+          1
+        ],
+        [
+          3,
+          5,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-column-style: compact missing spaces",
+      "reference": "MD060",
+      "source": "| a | b |\n| --- | --- |\n|1 | 2|\n",
+      "options": {
+        "style": "compact"
+      },
+      "findings": [
+        [
+          3,
+          1,
+          1
+        ],
+        [
+          3,
+          7,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-column-style: tight padding",
+      "reference": "MD060",
+      "source": "| a | b |\n|---|---|\n|1|2 |\n",
+      "options": {
+        "style": "tight"
+      },
+      "findings": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          5,
+          1
+        ],
+        [
+          1,
+          5,
+          1
+        ],
+        [
+          1,
+          9,
+          1
+        ],
+        [
+          3,
+          6,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-column-style: aligned pipes",
+      "reference": "MD060",
+      "source": "| a  | b |\n|----|---|\n| 1 | 2 |\n",
+      "options": {
+        "style": "aligned"
+      },
+      "findings": [
+        [
+          3,
+          5,
+          1
+        ],
+        [
+          3,
+          9,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-column-style: aligned emoji width",
+      "reference": "MD060",
+      "source": "| R | E |\n| - | --- |\n| Y | ✅ |\n",
+      "options": {
+        "style": "aligned"
+      },
+      "findings": [
+        [
+          2,
+          11,
+          1
+        ],
+        [
+          3,
+          9,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-column-style: aligned CJK width",
+      "reference": "MD060",
+      "source": "| 日本 | b |\n| ---- | - |\n| xx   | y |\n",
+      "options": {
+        "style": "aligned"
+      },
+      "findings": []
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-column-style: aligned extra and short rows",
+      "reference": "MD060",
+      "source": "| a | b |\n|---|---|\n| 1 | 2 | 3 |\n| 1 |\n",
+      "options": {
+        "style": "aligned"
+      },
+      "findings": []
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-column-style: aligned without outer pipes",
+      "reference": "MD060",
+      "source": "a | b\n--|--\n1 | 2\n",
+      "options": {
+        "style": "aligned"
+      },
+      "findings": []
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-column-style: aligned indented header",
+      "reference": "MD060",
+      "source": "  | a | b |\n|---|---|\n",
+      "options": {
+        "style": "aligned"
+      },
+      "findings": [
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          2,
+          5,
+          1
+        ],
+        [
+          2,
+          9,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-column-style: compact aligned delimiter",
+      "reference": "MD060",
+      "source": "| abc | b |\n| --- | --- |\n| 1 | 2 |\n",
+      "options": {
+        "style": "compact",
+        "aligned_delimiter": true
+      },
+      "findings": [
+        [
+          2,
+          13,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-column-style: any aligned delimiter",
+      "reference": "MD060",
+      "source": "|abc|b|\n|---|---|\n|1|2|\n",
+      "options": {
+        "aligned_delimiter": true
+      },
+      "findings": [
+        [
+          2,
+          9,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-column-style: compact empty cells",
+      "reference": "MD060",
+      "source": "| a | |\n| --- | --- |\n|  | 2 |\n",
+      "options": {
+        "style": "compact"
+      },
+      "findings": [
+        [
+          3,
+          1,
+          1
+        ],
+        [
+          3,
+          4,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-column-style: compact empty cell without space",
+      "reference": "MD060",
+      "source": "|a||\n| --- | --- |\n",
+      "options": {
+        "style": "compact"
+      },
+      "findings": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          3,
+          1
+        ],
+        [
+          1,
+          3,
+          1
+        ],
+        [
+          1,
+          4,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-column-style: tight empty cell",
+      "reference": "MD060",
+      "source": "| a | |\n|---|---|\n",
+      "options": {
+        "style": "tight"
+      },
+      "findings": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          5,
+          1
+        ],
+        [
+          1,
+          5,
+          1
+        ],
+        [
+          1,
+          7,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-column-style: compact without outer pipes",
+      "reference": "MD060",
+      "source": "a | b\n--- | ---\n1 | 2\n",
+      "options": {
+        "style": "compact"
+      },
+      "findings": []
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-column-style: compact in a blockquote",
+      "reference": "MD060",
+      "source": "> | a |b |\n> | --- | --- |\n",
+      "options": {
+        "style": "compact"
+      },
+      "findings": [
+        [
+          1,
+          7,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-column-style: compact escaped pipe",
+      "reference": "MD060",
+      "source": "| a \\| x | c |\n| --- | --- |\n",
+      "options": {
+        "style": "compact"
+      },
+      "findings": []
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-column-style: compact tab padding",
+      "reference": "MD060",
+      "source": "| a\t| b |\n| --- | --- |\n",
+      "options": {
+        "style": "compact"
+      },
+      "findings": []
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-column-style: compact extra spaces",
+      "reference": "MD060",
+      "source": "| a |   b |\n| --- | --- |\n",
+      "options": {
+        "style": "compact"
+      },
+      "findings": [
+        [
+          1,
+          5,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-column-style: compact lazy row",
+      "reference": "MD060",
+      "source": "| a | b |\n| --- | --- |\nlazy\n",
+      "options": {
+        "style": "compact"
+      },
+      "findings": []
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "blank-lines-around-tables: CRLF line endings",
+      "reference": "MD058",
+      "source": "Text\r\n| a |\r\n|---|\r\n> q\r\n",
+      "options": {},
+      "findings": [
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ]
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "blank-lines-around-tables: list item paragraph after a blank line",
+      "reference": "MD058",
+      "source": "- | a |\n  |---|\n\n  para\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "blank-lines-around-tables: nested quote and list",
+      "reference": "MD058",
+      "source": "> - x\n>   | a |\n>   |---|\n",
+      "options": {},
+      "findings": [
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "blank-lines-around-tables: comment line then text after",
+      "reference": "MD058",
+      "source": "| a |\n|---|\n<!-- c -->\ntext\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "blank-lines-around-tables: definition before",
+      "reference": "MD058",
+      "source": "[x]: /u\n| a |\n|---|\n",
+      "options": {},
+      "findings": [
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-pipe-style: CRLF delimiter",
+      "reference": "MD055",
+      "source": "| a |\r\n|---\r\n",
+      "options": {},
+      "findings": [
+        [
+          2,
+          4,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-pipe-style: emoji last character",
+      "reference": "MD055",
+      "source": "| a | ✅\n|---|---|\n",
+      "options": {},
+      "findings": [
+        [
+          2,
+          9,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-pipe-style: astral last character",
+      "reference": "MD055",
+      "source": "| a | 😀\n|---|---|\n",
+      "options": {},
+      "findings": [
+        [
+          2,
+          9,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-pipe-style: single pipe row",
+      "reference": "MD055",
+      "source": "|a|\n|-|\n|\n",
+      "options": {},
+      "findings": []
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-column-style: CRLF compact",
+      "reference": "MD060",
+      "source": "| a |b |\r\n| --- | --- |\r\n",
+      "options": {
+        "style": "compact"
+      },
+      "findings": [
+        [
+          1,
+          5,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-column-style: aligned astral emoji",
+      "reference": "MD060",
+      "source": "| R | E |\n| - | -- |\n| Y | 😀 |\n",
+      "options": {
+        "style": "aligned"
+      },
+      "findings": [
+        [
+          2,
+          10,
+          1
+        ],
+        [
+          3,
+          10,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-column-style: aligned combining mark",
+      "reference": "MD060",
+      "source": "| é | b |\n| - | - |\n",
+      "options": {
+        "style": "aligned"
+      },
+      "findings": []
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-column-style: compact escaped pipe in code",
+      "reference": "MD060",
+      "source": "| `a\\|b` | c |\n| --- | --- |\n",
+      "options": {
+        "style": "compact"
+      },
+      "findings": []
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-column-style: aligned list item",
+      "reference": "MD060",
+      "source": "- | a | b |\n  |---|---|\n",
+      "options": {
+        "style": "aligned"
+      },
+      "findings": []
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-column-style: tight trailing whitespace",
+      "reference": "MD060",
+      "source": "|a|b|  \n|-|-|\n",
+      "options": {
+        "style": "tight"
+      },
+      "findings": []
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-column-style: compact alignment colons",
+      "reference": "MD060",
+      "source": "| a | b |\n| :-- | --: |\n",
+      "options": {
+        "style": "compact"
+      },
+      "findings": []
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-column-style: any prefers alignment",
+      "reference": "MD060",
+      "source": "| a | b |\n|---|---|\n|1|2|\n",
+      "options": {},
+      "findings": [
+        [
+          3,
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-column-style: any tie between aligned and compact",
+      "reference": "MD060",
+      "source": "|a | b|\n| - | - |\n",
+      "options": {},
+      "findings": [
+        [
+          2,
+          5,
+          1
+        ],
+        [
+          2,
+          9,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-column-style: tight aligned delimiter",
+      "reference": "MD060",
+      "source": "|abc|b|\n|---|---|\n",
+      "options": {
+        "style": "tight",
+        "aligned_delimiter": true
+      },
+      "findings": [
+        [
+          2,
+          9,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-column-style: aligned delimiter with aligned style",
+      "reference": "MD060",
+      "source": "| a | b |\n|---|--|\n",
+      "options": {
+        "style": "aligned",
+        "aligned_delimiter": true
+      },
+      "findings": [
+        [
+          2,
+          8,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-column-style: aligned CJK fullwidth",
+      "reference": "MD060",
+      "source": "| ＡＢ | c |\n| ---- | - |\n",
+      "options": {
+        "style": "aligned"
+      },
+      "findings": []
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-column-style: aligned tab in cell",
+      "reference": "MD060",
+      "source": "| a\t| b |\n| - | - |\n",
+      "options": {
+        "style": "aligned"
+      },
+      "findings": [
+        [
+          2,
+          5,
+          1
+        ],
+        [
+          2,
+          9,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-column-style: aligned tab after cell text",
+      "reference": "MD060",
+      "source": "| a\t| b |\n| -| - |\n",
+      "options": {
+        "style": "aligned"
+      },
+      "findings": []
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-column-style: aligned empty cell shifts pipes",
+      "reference": "MD060",
+      "source": "| a | b |\n|---|---|\n| x | | y |\n",
+      "options": {
+        "style": "aligned"
+      },
+      "findings": [
+        [
+          3,
+          7,
+          1
+        ],
+        [
+          3,
+          11,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-column-style: aligned surplus cells after the edge",
+      "reference": "MD060",
+      "source": "| a | b |\n|---|---|\n|1|2|3|4|5|6|7|8|9|\n",
+      "options": {
+        "style": "aligned"
+      },
+      "findings": [
+        [
+          3,
+          3,
+          1
+        ],
+        [
+          3,
+          7,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-column-style: aligned surplus cell after a gap",
+      "reference": "MD060",
+      "source": "| a | b |\n|---|---|\n| 1 |  2 | 3 |\n",
+      "options": {
+        "style": "aligned"
+      },
+      "findings": [
+        [
+          3,
+          10,
+          1
+        ],
+        [
+          3,
+          14,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-column-style: aligned skipped header column",
+      "reference": "MD060",
+      "source": "| a | b |\n|---|---|\n|     1 | 2 |\n",
+      "options": {
+        "style": "aligned"
+      },
+      "findings": [
+        [
+          3,
+          13,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-column-style: aligned Hebrew nonspacing mark",
+      "reference": "MD060",
+      "source": "| aׇ | b |\n| - | - |\n",
+      "options": {
+        "style": "aligned"
+      },
+      "findings": []
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-column-style: aligned Arabic nonspacing mark",
+      "reference": "MD060",
+      "source": "| aٰ | b |\n| - | - |\n",
+      "options": {
+        "style": "aligned"
+      },
+      "findings": []
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-column-style: aligned spacing vowel sign",
+      "reference": "MD060",
+      "source": "| aा | b |\n| - | - |\n",
+      "options": {
+        "style": "aligned"
+      },
+      "findings": [
+        [
+          2,
+          5,
+          1
+        ],
+        [
+          2,
+          9,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-column-style: aligned joined emoji",
+      "reference": "MD060",
+      "source": "| 👩‍💻 | b |\n| -- | - |\n",
+      "options": {
+        "style": "aligned"
+      },
+      "findings": []
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-column-style: aligned keycap emoji",
+      "reference": "MD060",
+      "source": "| 1️⃣ | b |\n| -- | - |\n",
+      "options": {
+        "style": "aligned"
+      },
+      "findings": []
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-column-style: aligned emoji presentation selector",
+      "reference": "MD060",
+      "source": "| ❤️ | b |\n| -- | - |\n",
+      "options": {
+        "style": "aligned"
+      },
+      "findings": []
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-column-style: aligned skin tone modifier",
+      "reference": "MD060",
+      "source": "| 👩🏽 | b |\n| -- | - |\n",
+      "options": {
+        "style": "aligned"
+      },
+      "findings": []
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-column-style: aligned regional indicator flag",
+      "reference": "MD060",
+      "source": "| 🇩🇪 | b |\n| -- | - |\n",
+      "options": {
+        "style": "aligned"
+      },
+      "findings": []
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-column-style: enclosing keycap on a letter stays nonspacing",
+      "reference": "MD060",
+      "source": "| a⃣ | b |\n| - | - |\n",
+      "options": {
+        "style": "aligned"
+      },
       "findings": []
     }
   ],
