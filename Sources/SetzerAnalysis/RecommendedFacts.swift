@@ -135,6 +135,18 @@ final class RecommendedFacts {
     }
 
     private var referenceStorage: LintReferenceFacts?
+    private var metadataStorage: LintMetadataReadResult?
+    private var metadataViewStorage: NativeMetadataView?
+    func metadataView(_ metadata: LintMetadata?) -> NativeMetadataView {
+        if let metadataViewStorage { return metadataViewStorage }
+        let value = NativeMetadataView(metadata, insertion: document.source.starts(with: [0xEF, 0xBB, 0xBF]) ? 3 : 0)
+        metadataViewStorage = value; return value
+    }
+    func metadata(isCancelled: @escaping @Sendable () -> Bool) -> LintMetadataReadResult {
+        if let metadataStorage { return metadataStorage }
+        let value = LintMetadataReader.read(document, isCancelled: isCancelled)
+        metadataStorage = value; return value
+    }
     private var linkStorage: LintLinkFacts?
     var linkSource: LintLinkFacts {
         if let linkStorage { return linkStorage }

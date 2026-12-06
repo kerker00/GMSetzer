@@ -1,0 +1,1265 @@
+[
+  {
+    "name": "blank-line-after-frontmatter: following paragraph",
+    "rule": "blank-line-after-frontmatter",
+    "source": "---\ntitle: Harbor\n---\nText\n",
+    "lines": [
+      4
+    ],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "blank-line-after-frontmatter: blank present",
+    "rule": "blank-line-after-frontmatter",
+    "source": "---\ntitle: Harbor\n---\n\nText\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "blank-line-after-frontmatter: EOF",
+    "rule": "blank-line-after-frontmatter",
+    "source": "---\ntitle: Harbor\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "blank-line-after-frontmatter: no metadata",
+    "rule": "blank-line-after-frontmatter",
+    "source": "# Harbor\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "blank-line-after-frontmatter: TOML CRLF",
+    "rule": "blank-line-after-frontmatter",
+    "source": "+++\r\ntitle = \"Harbor\"\r\n+++\r\n# H\r\n",
+    "lines": [
+      4
+    ],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "blank-line-after-frontmatter: whitespace blank",
+    "rule": "blank-line-after-frontmatter",
+    "source": "---\na: 1\n---\n \t\nText\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "frontmatter-blank-lines: edges",
+    "rule": "frontmatter-blank-lines",
+    "source": "---\n\ntitle: Harbor\n\n---\n",
+    "lines": [
+      2,
+      4
+    ],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "frontmatter-blank-lines: interior allowed",
+    "rule": "frontmatter-blank-lines",
+    "source": "---\na: 1\n\nb: 2\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "frontmatter-blank-lines: one each allowed",
+    "rule": "frontmatter-blank-lines",
+    "source": "---\n\na: 1\n\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ],
+    "options": {
+      "maximum": 1
+    }
+  },
+  {
+    "name": "frontmatter-blank-lines: comments retained",
+    "rule": "frontmatter-blank-lines",
+    "source": "---\n# note\na: 1\n# tail\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "frontmatter-blank-lines: scalar tail protected",
+    "rule": "frontmatter-blank-lines",
+    "source": "---\ntitle: |+\n  Harbor\n\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "frontmatter-blank-lines: all blank",
+    "rule": "frontmatter-blank-lines",
+    "source": "---\n\n\n---\n",
+    "lines": [
+      2,
+      3
+    ],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "frontmatter-key-order: reversed",
+    "rule": "frontmatter-key-order",
+    "source": "---\nz: 1\na: 2\n---\n",
+    "lines": [
+      3
+    ],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "frontmatter-key-order: sorted",
+    "rule": "frontmatter-key-order",
+    "source": "---\na: 1\nz: 2\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "frontmatter-key-order: priority",
+    "rule": "frontmatter-key-order",
+    "source": "---\na: 1\ntitle: H\n---\n",
+    "lines": [
+      3
+    ],
+    "extensions": [
+      "frontmatter"
+    ],
+    "options": {
+      "order": [
+        "title"
+      ]
+    }
+  },
+  {
+    "name": "frontmatter-key-order: nested mapping",
+    "rule": "frontmatter-key-order",
+    "source": "---\nx:\n  z: 1\n  a: 2\n---\n",
+    "lines": [
+      4
+    ],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "frontmatter-key-order: selected root only",
+    "rule": "frontmatter-key-order",
+    "source": "---\nx:\n  z: 1\n  a: 2\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ],
+    "options": {
+      "keys": [
+        "$"
+      ]
+    }
+  },
+  {
+    "name": "frontmatter-key-order: selected pointer",
+    "rule": "frontmatter-key-order",
+    "source": "---\nx:\n  z: 1\n  a: 2\n---\n",
+    "lines": [
+      4
+    ],
+    "extensions": [
+      "frontmatter"
+    ],
+    "options": {
+      "keys": [
+        "/x"
+      ]
+    }
+  },
+  {
+    "name": "frontmatter-key-order: case folded",
+    "rule": "frontmatter-key-order",
+    "source": "---\na: 1\nB: 2\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ],
+    "options": {
+      "case_sensitive": false
+    }
+  },
+  {
+    "name": "frontmatter-key-order: duplicate priority",
+    "rule": "frontmatter-key-order",
+    "source": "---\na: 1\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ],
+    "completeness": "incomplete-context",
+    "options": {
+      "order": [
+        "a",
+        "a"
+      ]
+    }
+  },
+  {
+    "name": "frontmatter-array-order: ascending reversed",
+    "rule": "frontmatter-array-order",
+    "source": "---\ntags: [b, a]\n---\n",
+    "lines": [
+      2
+    ],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "frontmatter-array-order: ascending numbers",
+    "rule": "frontmatter-array-order",
+    "source": "---\ntags: [-1, 0, 2]\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "frontmatter-array-order: descending",
+    "rule": "frontmatter-array-order",
+    "source": "---\ntags: [2, 1, 0]\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ],
+    "options": {
+      "order": "descending"
+    }
+  },
+  {
+    "name": "frontmatter-array-order: exact big integers",
+    "rule": "frontmatter-array-order",
+    "source": "---\ntags: [9007199254740993, 9007199254740992]\n---\n",
+    "lines": [
+      2
+    ],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "frontmatter-array-order: type rank",
+    "rule": "frontmatter-array-order",
+    "source": "---\ntags: [null, false, true, 1, a]\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "frontmatter-array-order: block array",
+    "rule": "frontmatter-array-order",
+    "source": "---\ntags:\n  - z\n  - a\n---\n",
+    "lines": [
+      4
+    ],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "frontmatter-array-order: collection unsupported",
+    "rule": "frontmatter-array-order",
+    "source": "---\ntags: [[a], [b]]\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "frontmatter-array-order: selected skips collection",
+    "rule": "frontmatter-array-order",
+    "source": "---\ntags: [a, b]\nother: [[a]]\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ],
+    "options": {
+      "keys": [
+        "tags"
+      ]
+    }
+  },
+  {
+    "name": "frontmatter-array-style: mixed",
+    "rule": "frontmatter-array-style",
+    "source": "---\na: [one]\nb:\n  - two\n---\n",
+    "lines": [
+      4
+    ],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "frontmatter-array-style: flow",
+    "rule": "frontmatter-array-style",
+    "source": "---\na:\n  - one\n---\n",
+    "lines": [
+      3
+    ],
+    "extensions": [
+      "frontmatter"
+    ],
+    "options": {
+      "style": "flow"
+    }
+  },
+  {
+    "name": "frontmatter-array-style: block",
+    "rule": "frontmatter-array-style",
+    "source": "---\na: [one, two]\n---\n",
+    "lines": [
+      2
+    ],
+    "extensions": [
+      "frontmatter"
+    ],
+    "options": {
+      "style": "block"
+    }
+  },
+  {
+    "name": "frontmatter-array-style: empty exempt",
+    "rule": "frontmatter-array-style",
+    "source": "---\na: []\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ],
+    "options": {
+      "style": "block"
+    }
+  },
+  {
+    "name": "frontmatter-array-style: empty does not establish",
+    "rule": "frontmatter-array-style",
+    "source": "---\na: []\nb:\n  - one\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "frontmatter-array-style: TOML block unsupported",
+    "rule": "frontmatter-array-style",
+    "source": "+++\na = [\"one\"]\n+++\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ],
+    "completeness": "incomplete-context",
+    "options": {
+      "style": "block"
+    }
+  },
+  {
+    "name": "frontmatter-duplicate-array-value: strings",
+    "rule": "frontmatter-duplicate-array-value",
+    "source": "---\ntags: [a, a]\n---\n",
+    "lines": [
+      2
+    ],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "frontmatter-duplicate-array-value: numeric equality",
+    "rule": "frontmatter-duplicate-array-value",
+    "source": "---\na: [1, 1.0, 1e0]\n---\n",
+    "lines": [
+      2,
+      2
+    ],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "frontmatter-duplicate-array-value: distinct type",
+    "rule": "frontmatter-duplicate-array-value",
+    "source": "---\na: [1, \"1\", true]\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "frontmatter-duplicate-array-value: distinct Unicode bytes",
+    "rule": "frontmatter-duplicate-array-value",
+    "source": "---\na: [\"é\", \"é\"]\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "frontmatter-duplicate-array-value: object order irrelevant",
+    "rule": "frontmatter-duplicate-array-value",
+    "source": "---\na: [{x: 1, y: 2}, {y: 2, x: 1}]\n---\n",
+    "lines": [
+      2
+    ],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "frontmatter-duplicate-array-value: nested arrays",
+    "rule": "frontmatter-duplicate-array-value",
+    "source": "---\na: [[1], [1]]\n---\n",
+    "lines": [
+      2
+    ],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "frontmatter-duplicate-array-value: selected",
+    "rule": "frontmatter-duplicate-array-value",
+    "source": "---\na: [1, 1]\nb: [1, 2]\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ],
+    "options": {
+      "keys": [
+        "b"
+      ]
+    }
+  },
+  {
+    "name": "frontmatter-required-fields: absent",
+    "rule": "frontmatter-required-fields",
+    "source": "# H\n",
+    "lines": [
+      1
+    ],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "frontmatter-required-fields: present",
+    "rule": "frontmatter-required-fields",
+    "source": "---\ntitle: H\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "frontmatter-required-fields: empty text",
+    "rule": "frontmatter-required-fields",
+    "source": "---\ntitle: \"\"\n---\n",
+    "lines": [
+      2
+    ],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "frontmatter-required-fields: null",
+    "rule": "frontmatter-required-fields",
+    "source": "---\ntitle:\n---\n",
+    "lines": [
+      2
+    ],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "frontmatter-required-fields: empty array",
+    "rule": "frontmatter-required-fields",
+    "source": "---\ntitle: []\n---\n",
+    "lines": [
+      2
+    ],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "frontmatter-required-fields: false nonempty",
+    "rule": "frontmatter-required-fields",
+    "source": "---\ntitle: false\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "frontmatter-required-fields: zero nonempty",
+    "rule": "frontmatter-required-fields",
+    "source": "---\ntitle: 0\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "frontmatter-required-fields: empty permitted",
+    "rule": "frontmatter-required-fields",
+    "source": "---\ntitle:\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ],
+    "options": {
+      "allow_empty": true
+    }
+  },
+  {
+    "name": "frontmatter-required-fields: nested missing",
+    "rule": "frontmatter-required-fields",
+    "source": "---\nmeta: {}\n---\n",
+    "lines": [
+      2
+    ],
+    "extensions": [
+      "frontmatter"
+    ],
+    "options": {
+      "fields": [
+        "/meta/title"
+      ]
+    }
+  },
+  {
+    "name": "frontmatter-required-fields: literal dot",
+    "rule": "frontmatter-required-fields",
+    "source": "---\na.b: H\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ],
+    "options": {
+      "fields": [
+        "a.b"
+      ]
+    }
+  },
+  {
+    "name": "frontmatter-required-fields: pointer escape",
+    "rule": "frontmatter-required-fields",
+    "source": "---\n\"a/b\": H\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ],
+    "options": {
+      "fields": [
+        "/a~1b"
+      ]
+    }
+  },
+  {
+    "name": "frontmatter-required-fields: bad pointer",
+    "rule": "frontmatter-required-fields",
+    "source": "---\ntitle: H\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ],
+    "completeness": "incomplete-context",
+    "options": {
+      "fields": [
+        "/a~3b"
+      ]
+    }
+  },
+  {
+    "name": "frontmatter-tag-format: hash removed",
+    "rule": "frontmatter-tag-format",
+    "source": "---\ntags: [\"#one\", two]\n---\n",
+    "lines": [
+      2
+    ],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "frontmatter-tag-format: hash required",
+    "rule": "frontmatter-tag-format",
+    "source": "---\ntags: [one, \"#two\"]\n---\n",
+    "lines": [
+      2
+    ],
+    "extensions": [
+      "frontmatter"
+    ],
+    "options": {
+      "style": "hash"
+    }
+  },
+  {
+    "name": "frontmatter-tag-format: double hash normalized",
+    "rule": "frontmatter-tag-format",
+    "source": "---\ntags: \"##one\"\n---\n",
+    "lines": [
+      2
+    ],
+    "extensions": [
+      "frontmatter"
+    ],
+    "options": {
+      "style": "hash"
+    }
+  },
+  {
+    "name": "frontmatter-tag-format: hash only",
+    "rule": "frontmatter-tag-format",
+    "source": "---\ntags: \"#\"\n---\n",
+    "lines": [
+      2
+    ],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "frontmatter-tag-format: empty array",
+    "rule": "frontmatter-tag-format",
+    "source": "---\ntags: []\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "frontmatter-tag-format: number unsupported",
+    "rule": "frontmatter-tag-format",
+    "source": "---\ntags: 3\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "frontmatter-tag-format: array type unsupported",
+    "rule": "frontmatter-tag-format",
+    "source": "---\ntags: [one, 3]\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "frontmatter-value-escaping: consistent",
+    "rule": "frontmatter-value-escaping",
+    "source": "---\na: \"one\"\nb: two\n---\n",
+    "lines": [
+      3
+    ],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "frontmatter-value-escaping: single required",
+    "rule": "frontmatter-value-escaping",
+    "source": "---\na: \"one\"\n---\n",
+    "lines": [
+      2
+    ],
+    "extensions": [
+      "frontmatter"
+    ],
+    "options": {
+      "style": "single"
+    }
+  },
+  {
+    "name": "frontmatter-value-escaping: plain simple",
+    "rule": "frontmatter-value-escaping",
+    "source": "---\na: \"one\"\n---\n",
+    "lines": [
+      2
+    ],
+    "extensions": [
+      "frontmatter"
+    ],
+    "options": {
+      "style": "plain"
+    }
+  },
+  {
+    "name": "frontmatter-value-escaping: typed plain protected",
+    "rule": "frontmatter-value-escaping",
+    "source": "---\na: \"true\"\nb: \"12\"\nc: \"null\"\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ],
+    "options": {
+      "style": "plain"
+    }
+  },
+  {
+    "name": "frontmatter-value-escaping: flow punctuation protected",
+    "rule": "frontmatter-value-escaping",
+    "source": "---\na: [\"one,two\", \"{x}\"]\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ],
+    "options": {
+      "style": "plain"
+    }
+  },
+  {
+    "name": "frontmatter-value-escaping: block scalar protected",
+    "rule": "frontmatter-value-escaping",
+    "source": "---\na: |\n  text\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ],
+    "options": {
+      "style": "double"
+    }
+  },
+  {
+    "name": "frontmatter-value-escaping: TOML stays quoted",
+    "rule": "frontmatter-value-escaping",
+    "source": "+++\na = \"one\"\n+++\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ],
+    "options": {
+      "style": "plain"
+    }
+  },
+  {
+    "name": "frontmatter-value-escaping: selected literal",
+    "rule": "frontmatter-value-escaping",
+    "source": "---\na: one\nb: two\n---\n",
+    "lines": [
+      3
+    ],
+    "extensions": [
+      "frontmatter"
+    ],
+    "options": {
+      "keys": [
+        "b"
+      ],
+      "style": "double"
+    }
+  },
+  {
+    "name": "frontmatter-title: host missing",
+    "rule": "frontmatter-title",
+    "source": "---\ntitle: old\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "frontmatter-title: match",
+    "rule": "frontmatter-title",
+    "source": "---\ntitle: \"Harbor\"\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ],
+    "expectedTitle": "Harbor"
+  },
+  {
+    "name": "frontmatter-title: mismatch",
+    "rule": "frontmatter-title",
+    "source": "---\ntitle: old\n---\n",
+    "lines": [
+      2
+    ],
+    "extensions": [
+      "frontmatter"
+    ],
+    "expectedTitle": "Harbor"
+  },
+  {
+    "name": "frontmatter-title: field absent",
+    "rule": "frontmatter-title",
+    "source": "---\nx: 1\n---\n",
+    "lines": [
+      2
+    ],
+    "extensions": [
+      "frontmatter"
+    ],
+    "expectedTitle": "Harbor"
+  },
+  {
+    "name": "frontmatter-title: empty host",
+    "rule": "frontmatter-title",
+    "source": "---\ntitle: old\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ],
+    "completeness": "incomplete-context",
+    "expectedTitle": ""
+  },
+  {
+    "name": "frontmatter-title: nested field",
+    "rule": "frontmatter-title",
+    "source": "---\nmeta: {name: old}\n---\n",
+    "lines": [
+      2
+    ],
+    "extensions": [
+      "frontmatter"
+    ],
+    "expectedTitle": "Harbor",
+    "options": {
+      "key": "/meta/name"
+    }
+  },
+  {
+    "name": "frontmatter-timestamp: host missing",
+    "rule": "frontmatter-timestamp",
+    "source": "---\nupdated: old\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "frontmatter-timestamp: match",
+    "rule": "frontmatter-timestamp",
+    "source": "---\nupdated: \"Harbor\"\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ],
+    "expectedTimestamp": "Harbor"
+  },
+  {
+    "name": "frontmatter-timestamp: mismatch",
+    "rule": "frontmatter-timestamp",
+    "source": "---\nupdated: old\n---\n",
+    "lines": [
+      2
+    ],
+    "extensions": [
+      "frontmatter"
+    ],
+    "expectedTimestamp": "Harbor"
+  },
+  {
+    "name": "frontmatter-timestamp: field absent",
+    "rule": "frontmatter-timestamp",
+    "source": "---\nx: 1\n---\n",
+    "lines": [
+      2
+    ],
+    "extensions": [
+      "frontmatter"
+    ],
+    "expectedTimestamp": "Harbor"
+  },
+  {
+    "name": "frontmatter-timestamp: empty host",
+    "rule": "frontmatter-timestamp",
+    "source": "---\nupdated: old\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ],
+    "completeness": "incomplete-context",
+    "expectedTimestamp": ""
+  },
+  {
+    "name": "frontmatter-timestamp: nested field",
+    "rule": "frontmatter-timestamp",
+    "source": "---\nmeta: {name: old}\n---\n",
+    "lines": [
+      2
+    ],
+    "extensions": [
+      "frontmatter"
+    ],
+    "expectedTimestamp": "Harbor",
+    "options": {
+      "key": "/meta/name"
+    }
+  },
+  {
+    "name": "frontmatter-title-alias: host missing",
+    "rule": "frontmatter-title-alias",
+    "source": "---\naliases: [old]\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "frontmatter-title-alias: already there",
+    "rule": "frontmatter-title-alias",
+    "source": "---\naliases: [old, Harbor]\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ],
+    "expectedTitle": "Harbor"
+  },
+  {
+    "name": "frontmatter-title-alias: scalar match",
+    "rule": "frontmatter-title-alias",
+    "source": "---\naliases: Harbor\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ],
+    "expectedTitle": "Harbor"
+  },
+  {
+    "name": "frontmatter-title-alias: missing title",
+    "rule": "frontmatter-title-alias",
+    "source": "---\naliases: [old]\n---\n",
+    "lines": [
+      2
+    ],
+    "extensions": [
+      "frontmatter"
+    ],
+    "expectedTitle": "Harbor"
+  },
+  {
+    "name": "frontmatter-title-alias: missing field",
+    "rule": "frontmatter-title-alias",
+    "source": "---\nx: 1\n---\n",
+    "lines": [
+      2
+    ],
+    "extensions": [
+      "frontmatter"
+    ],
+    "expectedTitle": "Harbor"
+  },
+  {
+    "name": "frontmatter-title-alias: case insensitive",
+    "rule": "frontmatter-title-alias",
+    "source": "---\naliases: harbor\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ],
+    "expectedTitle": "Harbor",
+    "options": {
+      "case_sensitive": false
+    }
+  },
+  {
+    "name": "frontmatter-title-alias: bad type",
+    "rule": "frontmatter-title-alias",
+    "source": "---\naliases: [1]\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ],
+    "expectedTitle": "Harbor",
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "document-schema: host missing",
+    "rule": "document-schema",
+    "source": "---\ntitle: H\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "document-schema: valid",
+    "rule": "document-schema",
+    "source": "---\ntitle: Harbor\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ],
+    "schema": {
+      "type": "object",
+      "required": [
+        "metadata"
+      ],
+      "properties": {
+        "metadata": {
+          "type": "object",
+          "required": [
+            "title"
+          ],
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 3
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "document-schema: short",
+    "rule": "document-schema",
+    "source": "---\ntitle: H\n---\n",
+    "lines": [
+      2
+    ],
+    "extensions": [
+      "frontmatter"
+    ],
+    "schema": {
+      "type": "object",
+      "required": [
+        "metadata"
+      ],
+      "properties": {
+        "metadata": {
+          "type": "object",
+          "required": [
+            "title"
+          ],
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 3
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "document-schema: wrong type",
+    "rule": "document-schema",
+    "source": "---\ntitle: 1\n---\n",
+    "lines": [
+      2
+    ],
+    "extensions": [
+      "frontmatter"
+    ],
+    "schema": {
+      "type": "object",
+      "required": [
+        "metadata"
+      ],
+      "properties": {
+        "metadata": {
+          "type": "object",
+          "required": [
+            "title"
+          ],
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 3
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "document-schema: missing",
+    "rule": "document-schema",
+    "source": "---\nother: H\n---\n",
+    "lines": [
+      2
+    ],
+    "extensions": [
+      "frontmatter"
+    ],
+    "schema": {
+      "type": "object",
+      "required": [
+        "metadata"
+      ],
+      "properties": {
+        "metadata": {
+          "type": "object",
+          "required": [
+            "title"
+          ],
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 3
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "document-schema: missing metadata",
+    "rule": "document-schema",
+    "source": "# H\n",
+    "lines": [
+      1
+    ],
+    "extensions": [
+      "frontmatter"
+    ],
+    "schema": {
+      "type": "object",
+      "required": [
+        "metadata"
+      ],
+      "properties": {
+        "metadata": {
+          "type": "object",
+          "required": [
+            "title"
+          ],
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 3
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "document-schema: headings",
+    "rule": "document-schema",
+    "source": "---\ntitle: Harbor\n---\n# H\n",
+    "lines": [
+      4
+    ],
+    "extensions": [
+      "frontmatter"
+    ],
+    "schema": {
+      "properties": {
+        "headings": {
+          "items": {
+            "properties": {
+              "level": {
+                "minimum": 2
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "frontmatter-key-order: reject alias",
+    "rule": "frontmatter-key-order",
+    "source": "---\na: *ref\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "frontmatter-key-order: reject tag",
+    "rule": "frontmatter-key-order",
+    "source": "---\na: !tag value\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "frontmatter-key-order: reject anchor",
+    "rule": "frontmatter-key-order",
+    "source": "---\na: &ref value\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "frontmatter-key-order: reject inline null",
+    "rule": "frontmatter-key-order",
+    "source": "---\na: b: c\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "frontmatter-key-order: reject nonfinite",
+    "rule": "frontmatter-key-order",
+    "source": "---\na: 1e9999\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "frontmatter-key-order: reject reserved",
+    "rule": "frontmatter-key-order",
+    "source": "---\na: @value\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "frontmatter-key-order: reject duplicate",
+    "rule": "frontmatter-key-order",
+    "source": "---\na: 1\na: 2\n---\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ],
+    "completeness": "incomplete-context"
+  }
+]

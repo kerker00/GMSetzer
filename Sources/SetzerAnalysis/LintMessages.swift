@@ -77,7 +77,7 @@ public enum LintMessages {
 
     static func text(for message: DiagnosticMessage, languageTag: String, catalog: LintRuleCatalog) -> String {
         guard let template = catalog.messages[message.key] ?? configurationTemplatesByKey[message.key]
-                ?? directiveTemplatesByKey[message.key] else {
+                ?? directiveTemplatesByKey[message.key] ?? LintDataMessages.byKey[message.key] else {
             return NativeAnalysisMessages.text(for: message, languageTag: languageTag)
         }
         let primary = languageTag.split(separator: "-", maxSplits: 1, omittingEmptySubsequences: false)

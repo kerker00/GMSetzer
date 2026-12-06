@@ -1332,7 +1332,7 @@ The legacy three-rule API keeps its original semantics.
 | `table-column-count` / MD056 | In parsed GFM tables, each source row must match the header column count, including cells the parser pads or discards. Escaped pipes do not delimit cells. Extra cells are marked from the pipe before the first surplus cell to the row end; missing cells mark the row's last character. Unparsed table-like text is excluded. | None |
 | `descriptive-link-text` / MD059 | `prohibited_texts: ["click here", "here", "link", "more"]`. `[here](/map)`, `[Click-here!](/map)` and `[**more**](/map)` warn. The link text's source is lowercased and every character other than a letter or number separates words, so markup, punctuation and spacing are ignored; prohibited texts are normalised the same way. Character references stay as written. Links whose text contains code, HTML or an image, autolinks and raw HTML links are not judged. The finding covers the link text. | None |
 | `footnote-undefined` | Requires `footnotes`; `[^missing]` warns when no matching definition exists. Selected footnote bodies are checked; other custom syntax remains opaque. | None |
-| `frontmatter-duplicate-key` | Requires `frontmatter`; repeated mapping keys in the same path warn. Supported: YAML indentation mappings/simple quoted keys/block scalar values; TOML simple/dotted keys and ordinary tables. | Duplicate-line removal requires review; prior key is related |
+| `frontmatter-duplicate-key` | Requires `frontmatter`; repeated mapping keys in the same path warn. The established key-only YAML/TOML profile remains supported; WP19 adds typed YAML flow mappings and nested sequences. | Existing duplicate-line removal requires review; expanded grammar has related locations without removal proposals |
 
 Regex options use Swift's regex grammar, validated by the compiler; invalid
 patterns are configuration issues. `ignored_pattern` matches the decoded
@@ -1343,12 +1343,15 @@ encoded Unicode scalars, without canonical-equivalence normalisation. Reference
 labels reuse the parser's full Unicode folding and ASCII whitespace policy.
 
 The metadata rule is a declared mapping subset, not a YAML/TOML validator.
-Flow maps, aliases/anchors/tags, tab-indented YAML keys, TOML array tables,
+Aliases/anchors/tags, tab-indented YAML keys, TOML array tables,
 multiline TOML strings and complex/unsupported quoted-key escapes cause an
 `unsupported-syntax` skip with `incomplete-context`. Braces in quoted scalar
 values/comments are ordinary text. No key is silently sorted or deduplicated.
 The two extension rules are silently inapplicable when selected by the preset
 without their extension; explicitly enabling them then produces a skip.
+The newer [metadata rules](#front-matter-and-schema-rules) use the typed subset
+below; the original key-only reader remains a fallback for previously accepted
+inputs, including repeated TOML section declarations.
 
 All findings/fixes have English/German messages and original-byte locations.
 Always check `completeness`; cancellation or the 10,000-finding cap leaves a
@@ -1705,6 +1708,142 @@ The 112 independently authored cases include 84 pinned markdownlint
 executions, and all 84 match the normalised findings with their ranges. MD055,
 MD058 and MD060 are accepted. Every upstream option is exercised; fixes have
 not been compared. See the [receipt](Validation/L11/alias-acceptance.json).
+
+### Front matter and schema rules
+
+**Unreleased, WP19.** Thirteen opt-in rules require the `frontmatter` parser
+extension and matching `LintContext.extensions`; no preset changes. All IDs
+have the `gmsetzer.lint.` prefix. The parser and HTML renderer still retain
+opaque front matter; these analysis rules decode a bounded data view without
+changing the Markdown tree. Unsupported or duplicate data makes these rules
+skip with `unsupported-syntax` and `incomplete-context`, rather than treating
+it as an empty mapping. `frontmatter-duplicate-key` separately reports duplicates.
+Declared foreign grammars are unsupported, as for the table rules.
+
+| Canonical suffix | Defaults and scope | Advisory fix |
+| --- | --- | --- |
+| `blank-line-after-frontmatter` | Blank line before following Markdown; EOF exempt. | Insert the original line ending, review required |
+| `frontmatter-blank-lines` | `maximum: 0` blank lines at each metadata edge; interior lines and comments are retained. The tail of a final YAML block scalar is protected. | Remove excess edge lines, review required |
+| `frontmatter-key-order` | `keys: []`, `order: []`, `case_sensitive: true`. Priority names first, then UTF-8 lexical order within each selected mapping; optional locale-free Unicode lowercase. | None; keys are never moved |
+| `frontmatter-array-order` | `keys: []`, `order: ascending`, `case_sensitive: false`. Scalar arrays sort null, booleans, numbers, strings, then by value; integers compare exactly. `descending` reverses the order. Selected collection elements are unsupported. | None; values are never moved |
+| `frontmatter-array-style` | `keys: []`, `style: consistent` follows the first selected nonempty array; also `flow` or YAML `block`. Empty arrays remain flow; TOML has no block arrays. | Bounded value-preserving proposals when source layout/comments permit, review required |
+| `frontmatter-duplicate-array-value` | `keys: []`. Typed equality ignores object member order, source annotations and integral numeric spelling; decoded string/key bytes remain distinct. | None; values are never deduplicated |
+| `frontmatter-required-fields` | `fields: ["title"]`, `allow_empty: false`, `defaults: []`. Missing, null, whitespace-only string and empty collection values warn; false and zero are nonempty. | Only explicit `{field, value}` string defaults; no invented values or nested containers, review required |
+| `frontmatter-tag-format` | `keys: ["tags"]`, `style: no_hash`; also `hash`. Fields must be strings or string arrays. Multiple leading hashes normalise to zero or one; a hash-only value gets no empty-tag proposal. | Quote the corrected decoded string, review required |
+| `frontmatter-value-escaping` | `keys: []`, `style: consistent`; also `plain`, `single`, `double`. Follow the first selected string's spelling; block scalars are protected. Quotes required for type/syntax remain; TOML strings remain quoted. | Change scalar spelling, review required |
+| `frontmatter-title` | `key: title`; exact `LintContext.expectedTitle`, without filename/heading inference. | Replace a simple scalar or insert a root YAML field; pure case changes require `caseChange`, review required |
+| `frontmatter-title-alias` | `key: aliases`, `case_sensitive: true`. String/list contains `expectedTitle`; optional Unicode lowercase comparison. | Retain aliases and add the supplied title, review required |
+| `frontmatter-timestamp` | `key: updated`; exact `LintContext.expectedTimestamp`. The host supplies already formatted text; no clock/timezone conversion. | Replace a simple scalar or insert a root YAML field; `clockEdit` consent, review required |
+| `document-schema` | `LintContext.schema` validates the instance described below. | None |
+
+`keys: []` selects every value; nonempty `keys` selects exactly the named nodes,
+not their descendants. A literal name such as `a.b` names a root key. A leading
+`/` selects a strict JSON Pointer (`~0` for `~`, `~1` for `/`); `$` selects the
+root. Arrays use canonical decimal indices. Missing selected nodes are ignored;
+required/title/timestamp rules instead report missing fields. Invalid selectors
+and duplicate priority/default paths are explicit unsupported settings. Missing
+host facts are skips; empty supplied titles/timestamps are unsupported.
+
+All proposals require review, retain expected source bytes and are limited to
+4096 replacement bytes. Block scalar replacements, automatic reorder/deduplication,
+implicit nested-container creation and insertion into existing TOML are withheld.
+Missing metadata may receive a new YAML block only from an explicit host value
+or configured default; BOM and line endings are preserved. Comments outside an
+edited range remain verbatim; collection edits containing comments are withheld.
+
+#### Typed metadata subset
+
+`LintMetadataReader.read(document, limits:isCancelled:)` distinguishes absent
+metadata (`isPresent == false`) from present but unsupported data (`metadata ==
+nil` with issues). Successful `LintMetadata` contains ordered typed members,
+decoded values, spelling styles and original UTF-8 ranges. `member(named:)`
+matches exact UTF-8 bytes, without Unicode normalisation. Public value equality
+also retains exact string/key bytes and source/style annotations; rule/schema
+semantic equality deliberately ignores the latter annotations.
+
+The YAML subset includes space-indented mappings/sequences, flow collections,
+one-line quoted/plain scalars, comments and literal/folded block scalars with
+chomping. Plain values use the existing core null/boolean/finite decimal,
+octal/hex integer and floating-point reader; integral floats normalise to
+integers. Anchors, aliases, tags, merges, directives, complex keys, multiple
+documents, multiline plain/quoted scalars, explicit block indentation indicators
+and more-indented folded content are rejected. Raw controls, malformed UTF-8
+and non-finite/out-of-range recognised numbers are errors. This is a declared
+subset, rather than a complete YAML implementation.
+
+The TOML subset includes ordinary tables, dotted/quoted keys, single-line
+basic/literal strings, booleans, finite decimal numbers and recursive arrays
+with multiline whitespace/comments. Repeated table declarations, inline/array
+tables, multiline strings, temporal literals and radix/underscore numbers are
+unsupported. Quote timestamp text explicitly. Integral TOML floats retain their
+number type. Full TOML compatibility is not claimed.
+
+`LintDataLimits` defaults cap input at 65,536 bytes, depth 32, 10,000 nodes,
+1,000 data issues and 100,000 schema checks. Callers may lower these caps;
+negative values clamp to zero and larger values to the defaults. Metadata
+issues include code, literal path, current/prior ranges and English/German
+messages. Cancelled or over-limit work never returns valid clean data.
+Reader/compiler failures retain one status issue even when the finding allowance
+is zero; schema validation instead exposes its independent `stopReason`.
+
+#### Native schema subset
+
+`LintSchema.read(LintValue, limits:)` compiles the immutable `gmsetzer.schema.v1`
+dialect. It rejects the entire definition on unknown keywords or invalid data;
+it never loads a schema, resolves a reference or executes a plugin. It supports:
+
+- Optional `$schema: "gmsetzer.schema.v1"`; `type` as one name or a nonempty
+  list of `null`, `boolean`, `integer`, `number`, `string`, `array`, `object`.
+  `number` accepts integers; `integer` requires the stored integer type.
+- `properties`, string-list `required`, boolean `additionalProperties` (default
+  true) and `items` for nested objects/sequences. Constraints apply to their
+  corresponding data type; declare `type` to reject other types.
+- Nonempty `enum`, finite `minimum`/`maximum`, nonnegative integer
+  `minLength`/`maxLength` and `minItems`/`maxItems`; reversed bounds are invalid.
+  String lengths count extended grapheme clusters, array lengths count items.
+- Exact UTF-8 `literal` and bounded `glob` (at most 256 bytes): `*` spans
+  graphemes and `?` consumes one; other characters match literal bytes.
+  Character classes and backslash escaping are unsupported.
+- `agreements: [{left: ["path", "segments"], right: ["other"]}]` compares
+  present values within an object, using literal member names/canonical array
+  indices and semantic equality. Missing either side fails the agreement.
+
+This is neither full JSON Schema nor CUE. `validate(typedNode, limits:isCancelled:)`
+can be used independently of Markdown and returns `isComplete`, `stopReason`,
+`issues` and `isValid`. Programmatic duplicate/non-finite data, work limits and
+cancellation cannot produce a valid result, even with zero finding allowance.
+Integer bounds beyond Double's precision remain exact; enum/agreement object
+order is irrelevant, but decoded string/key bytes are not normalised.
+
+The `document-schema` rule validates a derived root object with `metadata`
+(omitted when absent) and `headings` (an ordered array of `{level, text}`).
+Heading text is the existing plain-text projection; each derived value points
+to the original heading range. No filename or application-specific kind is
+inferred. The same compiled schema can validate a caller's own typed kind data.
+
+```swift
+let definition = LintValue.object(LintObject([
+    ("type", .string("object")),
+    ("required", .array([.string("metadata")])),
+    ("properties", .object(LintObject([
+        ("metadata", .object(LintObject([
+            ("type", .string("object")),
+            ("required", .array([.string("title")]))
+        ])!))
+    ])!))
+])!)
+let compiled = LintSchema.read(definition)
+var context = LintContext()
+context.extensions = ["frontmatter"]
+context.expectedTitle = "Harbor"
+context.expectedTimestamp = "2026-12-06T12:00:00Z"
+context.schema = compiled.schema // Check compiled.issues before analysis.
+// Enable gmsetzer.lint.document-schema and other desired rules explicitly.
+```
+
+The independently authored metadata corpus and typed API tests establish this
+native contract. They do not establish parity with mdsmith, Obsidian, remark,
+JSON Schema or CUE; those foreign mappings remain unverified.
 
 ### markdownlint aliases
 

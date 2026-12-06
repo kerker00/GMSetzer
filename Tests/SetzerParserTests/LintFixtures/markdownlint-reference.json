@@ -5,7 +5,7 @@
     "version": "0.42.2"
   },
   "fixtures": {
-    "recommended-cases": "523c80bd8c4efe531c1af5f162517f8db63b861af33c923a8e48358d3930dca7",
+    "recommended-cases": "791ba85f10efc1415fbaca67efab234eb6bb0d282915d9fa217e1b6412e62f6a",
     "whitespace-cases": "9ccb441300a7be374aacaf383c22e42e6d4ec3c1018258f16c2458d1d5ae93c2",
     "alias-cases": "60a42800905ccf02043546b64cb527c8757956c128e5f294f6a406d44977cf21",
     "length-cases": "45bd9c4655b7f9c8a6422a7e2bb90afca8e9611dced78a49aa36ce902eddaf3d",

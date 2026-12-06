@@ -4,8 +4,10 @@ Analyze an existing Markdown snapshot using explicit native rules.
 
 ## Overview
 
-No rule is enabled by default. The provider checks heading-level jumps,
-duplicate headings and trailing whitespace; it is not a complete linter.
+No rule is enabled by default. `NativeAnalyzer` supplies the three stable
+1.0 rules for heading-level jumps, duplicate headings and trailing whitespace.
+The additive `LintAnalyzer` catalogue is in development for 1.1 and also
+supports typed metadata and compiled native document schemas.
 Callers choose rule subsets and source-scoped suppressions. Findings and
 suggested fixes retain byte locations and original-byte preconditions, without
 UI, file I/O, implicit parsing or source mutation.
@@ -87,3 +89,18 @@ Applications can use the stable key/argument catalogue for other translations.
 - ``LintConfigurationWriteResult``
 - ``LintRuleDifference``
 - ``LintResetTarget``
+
+### Native metadata and schemas (in development for 1.1)
+- ``LintMetadataReader``
+- ``LintMetadataReadResult``
+- ``LintMetadata``
+- ``LintMetadataValue``
+- ``LintMetadataNode``
+- ``LintMetadataMember``
+- ``LintMetadataStyle``
+- ``LintDataLimits``
+- ``LintDataIssue``
+- ``LintDataIssueCode``
+- ``LintSchema``
+- ``LintSchemaReadResult``
+- ``LintSchemaValidationResult``

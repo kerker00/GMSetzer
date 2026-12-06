@@ -145,7 +145,23 @@ enum LintMetadataKeys {
 extension RecommendedRule {
     func metadata(_ facts: RecommendedFacts, _ setting: LintEffectiveRule, _ sink: inout LintSink) throws {
         for node in facts.nodes(NodeKind("frontmatter.block")) {
-            for duplicate in try LintMetadataKeys.duplicates(facts, node: node) {
+            let duplicates: [LintMetadataKeys.Duplicate]
+            do { duplicates = try LintMetadataKeys.duplicates(facts, node: node) }
+            catch {
+                // Preserve the established key-only profile and its proposals.
+                // The typed reader adds nested sequences/flow mappings without
+                // guessing a whole-line removal for a duplicate inside a value.
+                let result = facts.metadata(isCancelled: sink.isCancelled)
+                if result.issues.contains(where: { $0.code == .cancelled }) { throw LintStop.cancelled }
+                guard result.isPresent, result.issues.allSatisfy({ $0.code == .duplicateKey }) else { throw error }
+                for issue in result.issues {
+                    guard let range = issue.range, let original = issue.original else { continue }
+                    try emit(range, setting: setting, sink: &sink, arguments: ["key": .string(issue.path.joined(separator: "."))],
+                             related: [.init(.source(original))])
+                }
+                continue
+            }
+            for duplicate in duplicates {
                 try emit(duplicate.range, setting: setting, sink: &sink,
                     arguments: ["key": .string(duplicate.name)],
                     related: [RelatedDiagnosticLocation(.source(duplicate.original))],

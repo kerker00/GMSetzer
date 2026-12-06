@@ -46,7 +46,58 @@ Since 4 December 2026 CI runs only for release tags and on manual dispatch
 | WP15 quotes and inline style | #58 / `987393d` | Fifteen native rules; `.consistent` adds emphasis and strong styles. MD035 accepted; MD027/MD028/MD037/MD049/MD050 blocked with explicit differences. Paired marker fixes are atomic; only trimming excess spaces from a parsed hard break is safe. | 173 own cases; 85 pinned comparisons, 78 matching and seven documented differences. macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3: Debug and Release pass 407 tests each (394 in 45 suites plus 13 corpus tests); all 652 CommonMark and 672 GFM IDs protected. macOS tools: 103 tests; ledger; six DocC archives; API 1076 declarations, additive; reference --check current. Minimum Swift 6.2, Apple cross-builds and benchmarks not run; footnote prefix limitation below. |
 | WP16 code, HTML and extensions | #59 / `6399668` | Fifteen native rules; code-block and fence styles complete `.consistent`. MD014/MD031/MD038/MD046/MD048 accepted; MD033/MD040 blocked. Foreign grammars and braced chunk info explicitly skip; all proposed edits require review. | 183 own cases; 90 pinned comparisons, 88 matching and two raw-text differences. macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3: Debug and Release pass 418 tests each (405 in 46 suites plus 13 corpus tests); all 652 CommonMark and 672 GFM IDs protected. macOS tools: 103 tests; ledger; six DocC archives; API 1091 declarations, additive; reference --check current. Minimum Swift 6.2, Apple cross-builds and benchmarks not run. |
 | WP17 links, references and images | #60 / `afb2239` | Seventeen native rules for literal URLs, link forms, titles and destinations, definition case/spacing/order/duplicates and heading anchors; no preset changes. MD034/MD039/MD054 accepted; MD011 blocked. Reference labels keep CommonMark matching (escapes and entities as written); all proposed edits require review. | 221 own cases; 82 pinned comparisons, 81 matching and one resolved-shortcut difference. macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3: Debug and Release pass 418 tests each (405 in 46 suites plus 13 corpus tests); all 652 CommonMark and 672 GFM IDs protected. macOS tools: 103 tests; ledger; six DocC archives; API 1108 declarations, additive; reference --check current. Minimum Swift 6.2, Apple cross-builds and benchmarks not run. |
-| WP18 tables and footnotes | Local, unmerged | Thirteen native rules for table blank lines, pipe and column style, hidden cells, orphaned rows, header formatting, indentation and sorting, and unused, empty, ordered, numbered and punctuation-adjacent footnotes; no preset changes. MD055/MD058/MD060 accepted. Padding proposals are safe; other proposals require review; nothing is moved or renumbered. | 112 own cases; 84 pinned comparisons, all matching. macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3: Debug and Release pass 429 tests each (416 in 47 suites plus 13 corpus tests); all 652 CommonMark and 672 GFM IDs protected. macOS tools: 103 tests; ledger; six DocC archives; API 1121 declarations, additive; reference --check current. Minimum Swift 6.2, Apple cross-builds and benchmarks not run. |
+| WP18 tables and footnotes | #62 / `204b9d9` | Thirteen native rules for table blank lines, pipe and column style, hidden cells, orphaned rows, header formatting, indentation and sorting, and unused, empty, ordered, numbered and punctuation-adjacent footnotes; no preset changes. MD055/MD058/MD060 accepted. Padding proposals are safe; other proposals require review; nothing is moved or renumbered. | 112 own cases; 84 pinned comparisons, all matching. macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3: Debug and Release pass 429 tests each (416 in 47 suites plus 13 corpus tests); all 652 CommonMark and 672 GFM IDs protected. macOS tools: 103 tests; ledger; six DocC archives; API 1121 declarations, additive; reference --check current. Minimum Swift 6.2, Apple cross-builds and benchmarks not run. |
+| WP19 front matter and schemas | Local, unmerged | Thirteen native metadata/schema rules, a reusable typed YAML/TOML subset reader, bounded compiled `gmsetzer.schema.v1` validation and explicit host title/timestamp inputs. Existing duplicate-key grammar expands without changing earlier key-only proposals. All new fixes require review; presets and accepted aliases are unchanged. | 101 own rule cases and typed API/adversarial tests. macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3: Debug and Release pass 449 tests each (436 in 48 suites plus 13 corpus tests). Tools: 103 tests; ledger; six DocC archives; frozen API 1224 declarations, additive; pinned reference --check current (884 cases, 64 configurations). Minimum Swift 6.2, Apple cross-builds, consumer UI, benchmarks and foreign metadata/schema parity not run. |
+
+WP19 implements the [front-matter and schema contract](README.md#front-matter-and-schema-rules).
+The Markdown extension still retains opaque raw front matter. Analysis decodes
+the declared data subset once and shares a preorder view with per-container
+byte-key indices. Ordered member/value/source annotations remain distinct;
+duplicate keys and unsupported data never become an empty successful mapping.
+The original key-only duplicate reader remains available for earlier accepted
+inputs; the typed fallback adds flow mappings and nested sequences, with related
+locations and no guessed line-removal fix.
+
+`LintSchema` compiles the named native dialect from `LintValue`, rejects unknown
+constructs and validates arbitrary caller-supplied typed data independently of
+Markdown. Required/allowed keys, primitive types, enum/range/count, nested values,
+literal/glob patterns and field agreements have bounded work and explicit
+incomplete/cancelled outcomes. Numeric bounds retain integer precision beyond
+Double's exact range. The document instance exposes metadata and plain heading
+text/levels; titles and already formatted timestamps come only from the host.
+No Foundation, runtime dependency, file, network, clock or locale access is added.
+
+The 101 independently authored rule cases cover all thirteen IDs; twenty new
+Swift tests cover typed YAML/TOML, exact Unicode identity, source locations,
+invalid syntax, schema compilation/constraints, resource limits/cancellation,
+host facts, stale fixes, explicit defaults, aliases, BOM and all three line
+endings. A deterministic 120-case malformed-byte probe checks ranged outcomes.
+A focused Swift review found a grapheme/ASCII-delimiter mismatch: combining
+marks after `/` or `#` could hide pointer segments or tag prefixes. Both scans
+now use bytes and retain following Unicode scalars, with regression tests.
+All metadata edits require review; clock/case changes carry their named consent.
+Nothing is silently reordered, deduplicated or populated with guessed values.
+
+Validation on 6 December 2026: full macOS Debug and Release pass all 449 tests,
+including every protected CommonMark/GFM ID (652/672). The tools suite passes
+103 tests; the reference ledger still maps 427 entries to 168 planned rules.
+Six DocC archives build with warnings as errors, and the frozen 1.0 API check
+passes with 1224 declarations across six modules. The pinned markdownlint check
+still has 884 cases and 64 configurations; only fixture/provenance hashes changed
+after the former unsupported flow-map fixture became supported. No new foreign
+alias or metadata/schema parity is claimed. The documentation example also
+passes a separate `swiftc -typecheck`.
+
+PowerG5 Linux x86_64 / Swift 6.4.3 passes Debug and Release with all 449 tests
+and every protected CommonMark/GFM ID on the final 188-file source-only archive,
+SHA-256 `4b6a4bcca9c159dee6eba889117187dfa74354a0e169ce12e2109cb283285fa5`.
+Every transferred file was compared with the local bytes; the archive includes
+only `Package.swift`, `Sources`, `Tests`, the reference ledger, `LICENSE` and
+`NOTICE`, without Git data or credentials. The review was rechecked after the
+Unicode correction and hash-only receipt refresh; no unresolved finding remains.
+Minimum Swift 6.2, Apple cross-builds, consumer UI, fresh benchmarks and foreign
+metadata/schema parity remain unvalidated; this is a locally completed package,
+not an accepted or published 1.1 milestone.
 
 WP16 implements the [code, HTML and extension rules](README.md#code-html-and-extension-rules).
 Fifteen checks add typed options, English/German messages and original-byte

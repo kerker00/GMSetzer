@@ -64,6 +64,13 @@ public struct LintContext: Sendable {
     public var pasteFragment: SourceRange?
     /// Further named, typed facts.
     public var facts: LintObject = .empty
+    /// Expected title text; never inferred from a filename or process state.
+    public var expectedTitle: String?
+    /// Expected serialized timestamp text, supplied and formatted by the host.
+    /// The library neither reads a clock nor converts time zones.
+    public var expectedTimestamp: String?
+    /// Compiled native schema for the document's metadata/headings instance.
+    public var schema: LintSchema?
 
     public init() {}
 }
