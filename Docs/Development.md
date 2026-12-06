@@ -46,7 +46,7 @@ Since 4 December 2026 CI runs only for release tags and on manual dispatch
 | WP15 quotes and inline style | #58 / `987393d` | Fifteen native rules; `.consistent` adds emphasis and strong styles. MD035 accepted; MD027/MD028/MD037/MD049/MD050 blocked with explicit differences. Paired marker fixes are atomic; only trimming excess spaces from a parsed hard break is safe. | 173 own cases; 85 pinned comparisons, 78 matching and seven documented differences. macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3: Debug and Release pass 407 tests each (394 in 45 suites plus 13 corpus tests); all 652 CommonMark and 672 GFM IDs protected. macOS tools: 103 tests; ledger; six DocC archives; API 1076 declarations, additive; reference --check current. Minimum Swift 6.2, Apple cross-builds and benchmarks not run; footnote prefix limitation below. |
 | WP16 code, HTML and extensions | #59 / `6399668` | Fifteen native rules; code-block and fence styles complete `.consistent`. MD014/MD031/MD038/MD046/MD048 accepted; MD033/MD040 blocked. Foreign grammars and braced chunk info explicitly skip; all proposed edits require review. | 183 own cases; 90 pinned comparisons, 88 matching and two raw-text differences. macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3: Debug and Release pass 418 tests each (405 in 46 suites plus 13 corpus tests); all 652 CommonMark and 672 GFM IDs protected. macOS tools: 103 tests; ledger; six DocC archives; API 1091 declarations, additive; reference --check current. Minimum Swift 6.2, Apple cross-builds and benchmarks not run. |
 | WP17 links, references and images | #60 / `afb2239` | Seventeen native rules for literal URLs, link forms, titles and destinations, definition case/spacing/order/duplicates and heading anchors; no preset changes. MD034/MD039/MD054 accepted; MD011 blocked. Reference labels keep CommonMark matching (escapes and entities as written); all proposed edits require review. | 221 own cases; 82 pinned comparisons, 81 matching and one resolved-shortcut difference. macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3: Debug and Release pass 418 tests each (405 in 46 suites plus 13 corpus tests); all 652 CommonMark and 672 GFM IDs protected. macOS tools: 103 tests; ledger; six DocC archives; API 1108 declarations, additive; reference --check current. Minimum Swift 6.2, Apple cross-builds and benchmarks not run. |
-| WP18 tables and footnotes | Local, unmerged | Thirteen native rules for table blank lines, pipe and column style, hidden cells, orphaned rows, header formatting, indentation and sorting, and unused, empty, ordered, numbered and punctuation-adjacent footnotes; no preset changes. MD055/MD058/MD060 accepted. Padding proposals are safe; other proposals require review; nothing is moved or renumbered. | 103 own cases; 75 pinned comparisons, all matching. macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3: Debug and Release pass 425 tests each (412 in 47 suites plus 13 corpus tests); all 652 CommonMark and 672 GFM IDs protected. macOS tools: 103 tests; ledger; six DocC archives; API 1121 declarations, additive; reference --check current. Minimum Swift 6.2, Apple cross-builds and benchmarks not run. |
+| WP18 tables and footnotes | Local, unmerged | Thirteen native rules for table blank lines, pipe and column style, hidden cells, orphaned rows, header formatting, indentation and sorting, and unused, empty, ordered, numbered and punctuation-adjacent footnotes; no preset changes. MD055/MD058/MD060 accepted. Padding proposals are safe; other proposals require review; nothing is moved or renumbered. | 112 own cases; 84 pinned comparisons, all matching. macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3: Debug and Release pass 429 tests each (416 in 47 suites plus 13 corpus tests); all 652 CommonMark and 672 GFM IDs protected. macOS tools: 103 tests; ledger; six DocC archives; API 1121 declarations, additive; reference --check current. Minimum Swift 6.2, Apple cross-builds and benchmarks not run. |
 
 WP16 implements the [code, HTML and extension rules](README.md#code-html-and-extension-rules).
 Fifteen checks add typed options, English/German messages and original-byte
@@ -157,10 +157,13 @@ locations without changing parser grammars, presets or dependencies. Table
 rules read each row's physical line: the delimiter row, which is not a tree
 node, is the line after the header row, and lazy rows count as rows. Unescaped
 pipes divide cells, as for `table-column-count`. Alignment uses a native
-display-width profile instead of font metrics: East Asian Wide/Fullwidth and
-default emoji presentation take two columns; controls such as tabs, combining
-marks and invisible format controls none. Aligned pipes match the header's
-pipe columns up to the table's right edge, beyond which GFM drops surplus
+display-width profile instead of font metrics: East Asian Wide/Fullwidth
+characters and emoji presentation sequences take two columns. Valid UTF-8 is
+segmented by extended grapheme cluster, keeping joined emoji, keycaps and
+skin-tone sequences together; malformed bytes retain their original coordinates
+and count one column each. Controls such as tabs, nonspacing/enclosing marks
+and selected invisible format controls take none. Spacing vowel signs retain
+their columns. Aligned pipes match the header's pipe columns up to the table's right edge, beyond which GFM drops surplus
 cells.
 
 Compact and tight padding proposals are safe because cell edges are trimmed
@@ -172,13 +175,13 @@ renumbered. The footnote rules require the `footnotes` extension. Declared
 foreign grammars make the family report `unsupported-syntax` /
 `incomplete-context`, as for WP17.
 
-The 103-case own corpus includes 75 black-box executions against markdownlint
+The 112-case own corpus includes 84 black-box executions against markdownlint
 0.42.2, all matching with their ranges. MD055, MD058 and MD060 join the
 accepted aliases (now 37). Every upstream option is exercised; no upstream fix
-parity is claimed. The full receipt contains 875 cases across 51 compared
-rules (849 without declared finding exceptions) and 64 configurations.
+parity is claimed. The full receipt contains 884 cases across 51 compared
+rules (858 without declared finding exceptions) and 64 configurations.
 
-WP18 validation, 5 December 2026: `swift test` and `swift test -c release`
+Initial WP18 validation, 5 December 2026: `swift test` and `swift test -c release`
 pass 425 tests each on macOS arm64 / Swift 6.4.2 (412 in 47 suites plus 13
 corpus tests) and on PowerG5, Linux x86_64 / Swift 6.4.3, with a source-only
 transfer of the authorised package, source, tests, ledger and licence files,
@@ -190,6 +193,35 @@ additive to the frozen 1.0 API (13 new rule constants).
 `compare_markdownlint_aliases.mjs --check` confirms all 875 cases and 64
 configurations. Minimum Swift 6.2 (CI only), Apple cross-builds,
 consumer/device UI and benchmarks have not run.
+
+WP18 review corrections, 6 December 2026: table alignment now recognises
+nonspacing/enclosing Unicode marks beyond the original interval list and
+counts joined emoji, keycaps and skin-tone sequences as two display columns.
+Spacing vowel signs keep their columns; malformed UTF-8 keeps byte-based
+source coordinates. Independently authored regressions failed before the
+corrections and match pinned MD060 afterwards. A programmatically supplied
+footnote reference with an empty source range previously trapped punctuation
+analysis in a non-decreasing adjacency walk; an isolated reproduction was
+terminated after two seconds. It now explicitly reports unsupported syntax
+and incomplete context. Regression tests also check 32 deterministic arbitrary
+table-row byte samples and verify that every proposed safe edit preserves HTML.
+
+Final WP18 validation, 6 December 2026: full `swift test --disable-sandbox`
+and `swift test --disable-sandbox -c release` runs pass 429 tests each on
+macOS arm64 / Swift 6.4.2 (416 in 47 suites plus 13 corpus tests). Standard
+`swift test` and `swift test -c release` runs on PowerG5, Linux x86_64 /
+Swift 6.4.3, pass the same 429 tests each. All 652 CommonMark and 672 GFM
+protected IDs pass in every run. The source-only archive is based on `0e084bf`
+plus the review corrections; all 176 authorised payload files match the local
+snapshot. It contains no Git data or credentials. Its SHA-256 is
+`c1695dfdfff70daf4dd4df148861d63dec474ccb45e88ed34905f1288eadf6fb`.
+
+The final macOS tools suite passes 103 tests. `lint-ledger --summary` passes;
+`build-docs` builds six archives with warnings as errors; the frozen 1.0 API
+check passes with 1121 public source declarations across six modules. The
+pinned reference `--check` confirms all 884 cases and 64 configurations.
+Minimum Swift 6.2, Apple cross-builds, consumer/device UI, benchmarks and
+upstream fix parity were not checked on this final snapshot.
 
 WP15 implements the [quote and inline style rules](README.md#quote-and-inline-style-rules).
 It adds fifteen independently implemented checks, typed settings, English/German

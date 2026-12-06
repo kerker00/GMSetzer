@@ -107,6 +107,68 @@ struct TableFootnoteRuleTests {
         #expect(RecommendedRule.displayWidth("é") == 1)
     }
 
+    @Test func nonspacingMarksOutsideTheOriginalIntervalsDoNotShiftPipes() throws {
+        let options = LintObject([("style", .string("aligned"))])!
+        for mark in ["\u{05C7}", "\u{0670}"] {
+            let source = "| a" + mark + " | b |\n| - | - |\n"
+            #expect(try lintRecommended(source, rule: .tableColumnStyle, options: options).findings.isEmpty)
+            #expect(RecommendedRule.displayWidth(mark.unicodeScalars.first!) == 0)
+        }
+        // Spacing vowel signs keep a display column in this native profile.
+        #expect(RecommendedRule.displayWidth("\u{093E}") == 1)
+    }
+
+    @Test func sourceFreeFootnoteReferenceReportsIncompleteContext() throws {
+        var builder = DocumentBuilder(source: [46])
+        let paragraph = try builder.append(.paragraph, range: SourceRange(0, 1))
+        try builder.append(.custom(kind: NodeKind("footnotes.reference"), role: .inline,
+            attributes: ["label": .string("1"), "number": .integer(1), "occurrence": .integer(1)]),
+            range: SourceRange(0, 0), to: paragraph)
+        let configuration = LintConfigurationCompiler.compile([.init(origin: "host", assignments: [
+            .init(selector: LintRuleID.footnoteAfterPunctuation.rawValue, setting: .init(enabled: true))])]).configuration
+        var context = LintContext(); context.extensions = ["footnotes"]
+        let report = try LintAnalyzer.analyze(builder.build(), context: context, configuration: configuration)
+        #expect(report.completeness == .incompleteContext && report.findings.isEmpty)
+        #expect(report.skippedRules.first?.reason == .unsupportedSyntax)
+    }
+
+    @Test func emojiSequencesOccupyOneDisplayCellPair() throws {
+        let options = LintObject([("style", .string("aligned"))])!
+        for emoji in ["👩‍💻", "1️⃣", "1⃣", "#️⃣", "*️⃣", "❤️", "👩🏽", "🇩🇪"] {
+            let source = "| " + emoji + " | b |\n| -- | - |\n"
+            #expect(try lintRecommended(source, rule: .tableColumnStyle, options: options).findings.isEmpty)
+        }
+        #expect(try lintRecommended("| a\u{20E3} | b |\n| - | - |\n", rule: .tableColumnStyle, options: options).findings.isEmpty)
+    }
+
+    @Test func arbitraryRowBytesKeepFindingsAndSafeEditsValid() throws {
+        let rules = RecommendedRule.tablesFootnotes + RecommendedRule.footnoteRules
+        let configuration = LintConfigurationCompiler.compile([.init(origin: "test", assignments: rules.map {
+            .init(selector: $0.descriptor.id.rawValue, setting: .init(enabled: true))
+        })]).configuration
+        let parser = lintParser(["footnotes"])
+        var context = LintContext(); context.extensions = ["footnotes"]; context.dialect = .gfm
+        let alphabet = Array("|`*~[]^:!\\ \t\r\n012Ä😀".utf8) + [0, 255]
+        var state: UInt64 = 4718
+        for _ in 0..<32 {
+            var bytes = Array("| a | b |\n|---|---|\n| ".utf8)
+            for _ in 0..<128 {
+                state = state &* 6_364_136_223_846_793_005 &+ 1
+                bytes.append(alphabet[Int((state >> 32) % UInt64(alphabet.count))])
+            }
+            bytes.append(contentsOf: Array(" | x |\n\nText[^n].\n\n[^n]: Body\n".utf8))
+            let report = try LintAnalyzer.analyze(parser.parse(bytes: bytes), context: context, configuration: configuration)
+            #expect(report.completeness == .complete)
+            for finding in report.findings {
+                try finding.diagnostic.validate(in: bytes)
+                for fix in finding.fixes {
+                    let changed = try fix.fix.applying(to: bytes)
+                    if fix.safety == .safe { #expect(HTMLRenderer().render(parser.parse(bytes: changed)) == HTMLRenderer().render(parser.parse(bytes: bytes))) }
+                }
+            }
+        }
+    }
+
     @Test func sortComparesNumbersNumericallyAndTextWithoutCase() {
         #expect(RecommendedRule.compareCells("9", "10") < 0)
         #expect(RecommendedRule.compareCells("-2.5", "1") < 0)

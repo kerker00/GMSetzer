@@ -15,7 +15,7 @@
     "inline-style-cases": "74b0a20b92c9609038dad0bcf916ef9baffaa1a44cf89398c37c9df28e4e3c29",
     "code-html-cases": "648c2b2216b7b5f35260f091672842011b7daf69ad9824df1b7a8e781c107ae4",
     "link-detail-cases": "576f9ed63b2973f464037ad01d80436742eb23ad13b04eb2d35449c932fc2383",
-    "table-footnote-cases": "7b4ec3dfb1fa801f94388e8a3617e7f4186cb1a80558dc7b8ccbb12205808ac4",
+    "table-footnote-cases": "0f1e58510ad8f53b8d48e7c25b889b38e2577902c779ab89c321b5f0336985b7",
     "markdownlint-config-cases": "f5ca326ddb68008bea4e2b63259e60da5bb4f609ef621e737aadf8ef3ccf0cd0"
   },
   "options": {
@@ -11897,6 +11897,107 @@
           1
         ]
       ]
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-column-style: aligned Hebrew nonspacing mark",
+      "reference": "MD060",
+      "source": "| aׇ | b |\n| - | - |\n",
+      "options": {
+        "style": "aligned"
+      },
+      "findings": []
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-column-style: aligned Arabic nonspacing mark",
+      "reference": "MD060",
+      "source": "| aٰ | b |\n| - | - |\n",
+      "options": {
+        "style": "aligned"
+      },
+      "findings": []
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-column-style: aligned spacing vowel sign",
+      "reference": "MD060",
+      "source": "| aा | b |\n| - | - |\n",
+      "options": {
+        "style": "aligned"
+      },
+      "findings": [
+        [
+          2,
+          5,
+          1
+        ],
+        [
+          2,
+          9,
+          1
+        ]
+      ]
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-column-style: aligned joined emoji",
+      "reference": "MD060",
+      "source": "| 👩‍💻 | b |\n| -- | - |\n",
+      "options": {
+        "style": "aligned"
+      },
+      "findings": []
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-column-style: aligned keycap emoji",
+      "reference": "MD060",
+      "source": "| 1️⃣ | b |\n| -- | - |\n",
+      "options": {
+        "style": "aligned"
+      },
+      "findings": []
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-column-style: aligned emoji presentation selector",
+      "reference": "MD060",
+      "source": "| ❤️ | b |\n| -- | - |\n",
+      "options": {
+        "style": "aligned"
+      },
+      "findings": []
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-column-style: aligned skin tone modifier",
+      "reference": "MD060",
+      "source": "| 👩🏽 | b |\n| -- | - |\n",
+      "options": {
+        "style": "aligned"
+      },
+      "findings": []
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-column-style: aligned regional indicator flag",
+      "reference": "MD060",
+      "source": "| 🇩🇪 | b |\n| -- | - |\n",
+      "options": {
+        "style": "aligned"
+      },
+      "findings": []
+    },
+    {
+      "file": "table-footnote-cases",
+      "name": "table-column-style: enclosing keycap on a letter stays nonspacing",
+      "reference": "MD060",
+      "source": "| a⃣ | b |\n| - | - |\n",
+      "options": {
+        "style": "aligned"
+      },
+      "findings": []
     }
   ],
   "configurations": [

@@ -1680,7 +1680,7 @@ pipes divide cells; `\|` is content. The five footnote rules need the
 | --- | --- | --- |
 | `blank-lines-around-tables` / MD058 | A blank line, inside the same quote markers, between a table and the lines before and after it. Lazy text after a table belongs to it; document edges, front matter and whole-line HTML comments are exempt. | Insert a blank line that repeats quote markers and the line ending, review required; none when a list marker shares the table's line |
 | `table-pipe-style` / MD055 | `style: consistent` takes the first table's header row for the document; also `leading_only`, `trailing_only`, `leading_and_trailing`, `no_leading_or_trailing` and `per_table` (each table's header row). Reports the first or last character of each row that differs. | None |
-| `table-column-style` / MD060 | `style: any` accepts a table that is aligned, compact or tight and otherwise reports the closest style; `aligned_delimiter: false`. Aligned pipes share the header pipes' display columns up to the table's right edge, where wide East Asian and emoji characters count two columns and tabs, controls and combining marks none. Compact cells have one space of padding and tight cells none; edges without a pipe are not padded. | Insert, shorten or remove padding, safe; none for alignment or where removing a space would escape a pipe |
+| `table-column-style` / MD060 | `style: any` accepts a table that is aligned, compact or tight and otherwise reports the closest style; `aligned_delimiter: false`. Aligned pipes share the header pipes' display columns up to the table's right edge, where wide East Asian characters and emoji presentation sequences count two columns and tabs, controls and nonspacing/enclosing marks none. Compact cells have one space of padding and tight cells none; edges without a pipe are not padded. | Insert, shorten or remove padding, safe; none for alignment or where removing a space would escape a pipe |
 | `hidden-table-cell` | Body cells beyond the header width, which GFM drops. | None |
 | `orphaned-table-rows` | Paragraph lines that start and end with an unescaped pipe: rows without header and delimiter row, or rows cut off from their table by a blank line. | None |
 | `table-header-formatting` | Emphasis, strong emphasis and strikethrough in header cells. | Keep the formatted text and drop its markers, review required |
@@ -1693,10 +1693,16 @@ pipes divide cells; `\|` is content. The five footnote rules need the
 | `footnote-after-punctuation` | A reference directly before `.`, `,`, `;`, `:`, `!` or `?`. | Move the punctuation before the whole run of adjacent references, review required; none after other punctuation |
 
 Declared foreign grammars make these rules skip with `unsupported-syntax` and
-`incomplete-context`, as for the link rules.
+`incomplete-context`, as for the link rules. The punctuation rule also explicitly
+skips source-free footnote references supplied by a programmatic tree, so
+following adjacent references always moves backwards through nonempty ranges.
+Alignment groups valid UTF-8 by extended grapheme cluster, including joined
+emoji, keycaps and skin-tone sequences. Nonspacing/enclosing marks contribute
+no width; spacing vowel signs retain their columns. Malformed bytes are counted
+individually without changing their source coordinates.
 
-The 103 independently authored cases include 75 pinned markdownlint
-executions, and all 75 match the normalised findings with their ranges. MD055,
+The 112 independently authored cases include 84 pinned markdownlint
+executions, and all 84 match the normalised findings with their ranges. MD055,
 MD058 and MD060 are accepted. Every upstream option is exercised; fixes have
 not been compared. See the [receipt](Validation/L11/alias-acceptance.json).
 
@@ -1726,7 +1732,7 @@ conventions are normalised instead of copied: MD047 marks only the last
 character where the native finding covers the last line, and MD053 marks the
 definition's whole first line, including indentation and quote markers.
 Findings without a reference range are compared by line. The current receipt
-contains 875 single-rule cases across 51 compared rules and 64 whole
+contains 884 single-rule cases across 51 compared rules and 64 whole
 configurations. Fourteen compared aliases remain blocked: MD005, MD007, MD011,
 MD013, MD018, MD020, MD027, MD028, MD030, MD033, MD037, MD040, MD049 and MD050. The receipt names
 their differences separately from the accepted MD052 exception.

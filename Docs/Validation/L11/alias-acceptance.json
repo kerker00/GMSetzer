@@ -13,9 +13,9 @@
     "platform": "darwin",
     "architecture": "arm64"
   },
-  "findingsSHA256": "df8f98470cb2cb7687ab1eee583e0b126af04189a4f415c745523f98e1b232ba",
-  "cases": 875,
-  "comparedNatively": 849,
+  "findingsSHA256": "1e153434c921b6b3fc592128f99241e3b286c65f251654c249dda0d0b75574c7",
+  "cases": 884,
+  "comparedNatively": 858,
   "divergences": [
     {
       "file": "recommended-cases",
@@ -482,7 +482,7 @@
       ]
     },
     "MD060": {
-      "cases": 41,
+      "cases": 50,
       "options": [
         "style",
         "aligned_delimiter"

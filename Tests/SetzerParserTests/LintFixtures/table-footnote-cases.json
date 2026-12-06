@@ -1047,5 +1047,98 @@
       "style": "aligned"
     },
     "reference": "MD060"
+  },
+  {
+    "name": "table-column-style: aligned Hebrew nonspacing mark",
+    "rule": "table-column-style",
+    "source": "| aׇ | b |\n| - | - |\n",
+    "lines": [],
+    "options": {
+      "style": "aligned"
+    },
+    "reference": "MD060"
+  },
+  {
+    "name": "table-column-style: aligned Arabic nonspacing mark",
+    "rule": "table-column-style",
+    "source": "| aٰ | b |\n| - | - |\n",
+    "lines": [],
+    "options": {
+      "style": "aligned"
+    },
+    "reference": "MD060"
+  },
+  {
+    "name": "table-column-style: aligned spacing vowel sign",
+    "rule": "table-column-style",
+    "source": "| aा | b |\n| - | - |\n",
+    "lines": [
+      2,
+      2
+    ],
+    "options": {
+      "style": "aligned"
+    },
+    "reference": "MD060"
+  },
+  {
+    "name": "table-column-style: aligned joined emoji",
+    "rule": "table-column-style",
+    "source": "| 👩‍💻 | b |\n| -- | - |\n",
+    "lines": [],
+    "options": {
+      "style": "aligned"
+    },
+    "reference": "MD060"
+  },
+  {
+    "name": "table-column-style: aligned keycap emoji",
+    "rule": "table-column-style",
+    "source": "| 1️⃣ | b |\n| -- | - |\n",
+    "lines": [],
+    "options": {
+      "style": "aligned"
+    },
+    "reference": "MD060"
+  },
+  {
+    "name": "table-column-style: aligned emoji presentation selector",
+    "rule": "table-column-style",
+    "source": "| ❤️ | b |\n| -- | - |\n",
+    "lines": [],
+    "options": {
+      "style": "aligned"
+    },
+    "reference": "MD060"
+  },
+  {
+    "name": "table-column-style: aligned skin tone modifier",
+    "rule": "table-column-style",
+    "source": "| 👩🏽 | b |\n| -- | - |\n",
+    "lines": [],
+    "options": {
+      "style": "aligned"
+    },
+    "reference": "MD060"
+  },
+  {
+    "name": "table-column-style: aligned regional indicator flag",
+    "rule": "table-column-style",
+    "source": "| 🇩🇪 | b |\n| -- | - |\n",
+    "lines": [],
+    "options": {
+      "style": "aligned"
+    },
+    "reference": "MD060"
+  },
+  {
+    "name": "table-column-style: enclosing keycap on a letter stays nonspacing",
+    "rule": "table-column-style",
+    "source": "| a⃣ | b |\n| - | - |\n",
+    "lines": [],
+    "options": {
+      "style": "aligned"
+    },
+    "reference": "MD060"
   }
 ]

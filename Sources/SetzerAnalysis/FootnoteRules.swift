@@ -92,7 +92,13 @@ extension RecommendedRule {
         case .footnoteAfterPunctuation:
             let punctuation: Set<UInt8> = [46, 44, 59, 58, 33, 63]
             var starts: [Int: Int] = [:]
-            for reference in references { starts[facts.document.nodes[reference].range.upperBound] = facts.document.nodes[reference].range.lowerBound }
+            for reference in references {
+                let range = facts.document.nodes[reference].range
+                guard !range.isEmpty else {
+                    throw LintUnsupportedSyntax(detail: "Footnote punctuation checks require nonempty reference source ranges.")
+                }
+                starts[range.upperBound] = range.lowerBound
+            }
             for reference in references {
                 let range = facts.document.nodes[reference].range
                 guard range.upperBound < source.count, punctuation.contains(source[range.upperBound]) else { continue }

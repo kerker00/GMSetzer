@@ -46,8 +46,8 @@ extension RecommendedRule {
              options: [("style", .choice(["consistent", "leading_only", "trailing_only", "leading_and_trailing", "no_leading_or_trailing", "per_table"]), .string("consistent"),
                         "Required leading/trailing pipe style.", "Verlangter Stil der Rand-Pipes.")]),
         Self(id: .tableColumnStyle, name: ("Table column style", "Stil der Tabellenspalten"),
-             explanation: ("Aligned tables keep their pipes in the header pipes' display columns, up to the table's right edge; East Asian wide and emoji-presentation characters count two columns, and tabs, other controls and combining marks none. Compact cells have one space of padding, tight cells none; outer edges without a pipe are not padded. Any accepts a table matching one style and otherwise reports the closest style. Padding corrections never change cell content.",
-                           "Ausgerichtete Tabellen halten ihre Pipes bis zum rechten Tabellenrand in den Anzeigespalten der Kopfzeilen-Pipes; ostasiatisch breite und Emoji-Zeichen zählen zwei Spalten, Tabulatoren, andere Steuerzeichen und kombinierende Zeichen keine. Kompakte Zellen haben ein Leerzeichen Polsterung, enge keine; Ränder ohne Pipe werden nicht gepolstert. Any akzeptiert eine Tabelle, die einem Stil entspricht, und meldet sonst den nächstliegenden. Polsterkorrekturen ändern nie den Zellinhalt."),
+             explanation: ("Aligned tables keep their pipes in the header pipes' display columns, up to the table's right edge; East Asian wide characters and emoji presentation sequences count two columns, and tabs, other controls and nonspacing/enclosing marks none. Compact cells have one space of padding, tight cells none; outer edges without a pipe are not padded. Any accepts a table matching one style and otherwise reports the closest style. Padding corrections never change cell content.",
+                           "Ausgerichtete Tabellen halten ihre Pipes bis zum rechten Tabellenrand in den Anzeigespalten der Kopfzeilen-Pipes; ostasiatisch breite Zeichen und Emoji-Präsentationsfolgen zählen zwei Spalten, Tabulatoren, andere Steuerzeichen sowie nichtabständige und einschließende Markierungen keine. Kompakte Zellen haben ein Leerzeichen Polsterung, enge keine; Ränder ohne Pipe werden nicht gepolstert. Any akzeptiert eine Tabelle, die einem Stil entspricht, und meldet sonst den nächstliegenden. Polsterkorrekturen ändern nie den Zellinhalt."),
              finding: ("Table pipe does not match column style {style}.", "Tabellen-Pipe entspricht nicht dem Spaltenstil {style}."), category: .tables, tags: ["table"],
              foreign: ("MD060", "table-column-style"),
              options: [("style", .choice(["any", "aligned", "compact", "tight"]), .string("any"), "Required column style.", "Verlangter Spaltenstil."),
@@ -357,25 +357,61 @@ extension RecommendedRule {
         var result: [Int] = [], column = 0, at = line.line.start
         result.reserveCapacity(line.pipes.count)
         for pipe in line.pipes {
-            while at < pipe {
-                var iterator = source[at..<line.line.end].makeIterator(), decoder = UTF8()
-                if case .scalarValue(let scalar) = decoder.decode(&iterator) {
-                    column += displayWidth(scalar); at += UTF8.width(scalar)
-                } else { column += 1; at += 1 }
+            // Pipe offsets already delimit disjoint source slices. Segment valid
+            // UTF-8 by Character so joined emoji do not accumulate scalar widths.
+            // Keep the byte-wise fallback for malformed source, where replacement
+            // characters would otherwise lose the original byte coordinates.
+            if let text = String(validating: source[at..<pipe], as: UTF8.self) {
+                for character in text { column += clusterDisplayWidth(character) }
+                at = pipe
+            } else {
+                while at < pipe {
+                    var iterator = source[at..<pipe].makeIterator(), decoder = UTF8()
+                    if case .scalarValue(let scalar) = decoder.decode(&iterator) {
+                        column += displayWidth(scalar); at += UTF8.width(scalar)
+                    } else { column += 1; at += 1 }
+                }
             }
             result.append(column)
         }
         return result
     }
 
+    /// Native emoji presentation profile over one extended grapheme cluster.
+    /// Valid emoji joins, keycaps and presentation selectors occupy two columns;
+    /// skin-tone modifiers do not add width to a modifier base. Other clusters
+    /// retain their scalar widths, including spacing vowel signs.
+    private static func clusterDisplayWidth(_ character: Character) -> Int {
+        var width = 0, modifiers = 0
+        var emoji = false, modifierBase = false, joined = false, presentation = false, keycap = false, keycapBase = false
+        for scalar in character.unicodeScalars {
+            let columns = displayWidth(scalar), value = scalar.value
+            width += columns
+            if scalar.properties.isEmojiModifier { modifiers += columns }
+            modifierBase = modifierBase || scalar.properties.isEmojiModifierBase
+            // Digits, # and * become emoji only with a keycap enclosing mark.
+            emoji = emoji || (scalar.properties.isEmoji && value != 35 && value != 42 && !(48...57).contains(value))
+            joined = joined || value == 0x200D
+            presentation = presentation || value == 0xFE0F
+            keycap = keycap || value == 0x20E3
+            keycapBase = keycapBase || value == 35 || value == 42 || (48...57).contains(value)
+        }
+        if (emoji && (joined || presentation)) || (keycap && keycapBase) { return 2 }
+        return modifierBase ? width - modifiers : width
+    }
+
     /// Display columns of a scalar in a monospaced editor: East Asian Wide and
     /// Fullwidth characters and default emoji presentation take two columns;
-    /// control characters such as tabs, combining marks, variation selectors
-    /// and invisible format controls take none.
+    /// control characters such as tabs, nonspacing/enclosing marks, variation
+    /// selectors and the selected invisible format controls take none.
     static func displayWidth(_ scalar: Unicode.Scalar) -> Int {
         let value = scalar.value
         if value < 0x20 || (0x7F...0x9F).contains(value) { return 0 }
         if value < 0x300 { return 1 }
+        switch scalar.properties.generalCategory {
+        case .nonspacingMark, .enclosingMark: return 0
+        default: break
+        }
         if zeroWidth.contains(where: { $0.contains(value) }) { return 0 }
         return wide.contains(where: { $0.contains(value) }) ? 2 : 1
     }
