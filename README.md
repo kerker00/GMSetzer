@@ -64,6 +64,10 @@ records 2.14 / 22.33 ms for GMSetzer on the same runtime sources.
 Version 1.1 is planned as **GMSetzer Lint**, comprehensive native Markdown linting: configurable
 document rules, portable project/metadata checks and source-preserving advisory
 fixes. Vale is excluded. See the [implementation plan and release gates](Docs/Development.md#11--comprehensive-native-markdown-linting).
+The development catalogue now implements all 168 planned native rule IDs, plus
+three legacy rules. Fix planning, reference acceptance and release validation
+remain in progress.
+
 The in-development foundation includes native configuration, scoped inline
 directives and twelve `.recommended` checks for headings, whitespace, links,
 images, references, tables, footnotes and front-matter keys, plus six core
@@ -112,6 +116,7 @@ writer for `.gmsetzerlint.json`. See the
 [metadata/schemas](Docs/README.md#front-matter-and-schema-rules),
 [structure/metrics](Docs/README.md#document-structure-and-metric-rules),
 [workspace/filenames](Docs/README.md#workspace-and-filename-rules),
+[remaining headings/generated content](Docs/README.md#remaining-heading-and-generated-content-rules),
 [alias](Docs/README.md#markdownlint-aliases),
 [import](Docs/README.md#markdownlint-import) and
 [settings](Docs/README.md#host-settings-support) contracts.

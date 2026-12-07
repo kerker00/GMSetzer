@@ -241,6 +241,7 @@ public enum LintAnalyzer {
         case .clock: context.expectedTimestamp != nil
         case .documentTitle: context.expectedTitle != nil
         case .documentSchema: context.schema != nil
+        case .generatedContent: context.generatedRegions != nil
         default: false
         }
     }

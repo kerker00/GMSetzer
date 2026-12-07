@@ -2072,9 +2072,119 @@ paragraph comparison caps 100,000 visited paragraphs/1,000,000 projected bytes (
 1,000,000 equality bytes per selector. Failed shared indexes are remembered.
 Configured string lists cap 256 entries/16,384 bytes. Exceeding preflight limits
 returns `workspaceLimitReached`; a declined rule index returns an unsupported
-skip and incomplete context. Supplied `generatedContent` is reserved for WP22
-and is not inspected by these rules. These limits are not a hard total-memory or
+skip and incomplete context. These WP21 rules do not compare supplied `generatedContent`; the workspace
+preflight and WP22 generators below now account for it. These limits are not a hard total-memory or
 time guarantee for host callbacks or pre-existing parses.
+
+### Remaining heading and generated-content rules
+
+**Unreleased, WP22.** The ten rules below complete the 168 planned native rule
+IDs. This is implementation coverage; 1.1 fix planning, reference acceptance,
+platform/performance gates and release approval remain separate. Presets and the
+37 executable markdownlint aliases are unchanged. No foreign parity, file move,
+automatic rewrite or renderer compatibility is claimed by this packet.
+
+| Native ID suffix | Explicit native profile and defaults |
+| --- | --- |
+| `file-name-heading` | Requires `LintContext.key`. The first top-level heading matches the filename stem (last suffix removed) and `level: 1`. `separators: true` converts ASCII dash/underscore to spaces and collapses ASCII whitespace; `match_case: false` uses locale-free scalar lowercase. Exact Unicode spelling stays distinct. Missing title is document-level; an empty filename stem is unsupported. |
+| `first-heading-level` | First top-level parsed heading uses `level: 1`, including setext headings. Preamble is allowed; nested headings are not the document title. `required: false`; true also reports an absent heading at document level. No front-matter title inference. |
+| `heading-after-thematic-break` | A heading immediately follows a thematic-break sibling in the same parsed container. Blank lines are trivia; comments and other parsed siblings interrupt adjacency. Code and setext underlines are not mistaken for breaks. |
+| `heading-capitalization` | `style: "sentence"` requires the first cased scalar to be uppercase. `title` requires the first cased scalar of every Unicode word; remaining letters are preserved. `lowercase`/`uppercase` compare full words against scalar case conversion. `exceptions: []` contains exact exempt words; an exempt first word still occupies the first sentence position. Decoded heading text includes code text/image alt text; no locale, language detection or linguistic title-case claim. |
+| `heading-formatting` | Reports each outermost forbidden emphasis/strong/strikethrough/code/link/image/raw-HTML node inside a heading. `allowed: []` accepts those named kinds (`html` for raw HTML). Allowed containers are still traversed; opaque extensions are excluded. Escaped/entity punctuation alone is not formatting. |
+| `heading-like-paragraph` | The first projected paragraph line begins with at least seven literal ASCII hashes, followed by whitespace or line end. Quotes/list prefixes are projected away. Escaped/entity hashes, inline/fenced/indented code and continuation lines are excluded. Findings cover the exact hash run. |
+| `toc-sync` | Checks declared TOC bodies against the current heading list. `minimum_level: 2`, `maximum_level: 6`, `required: false`. All parsed headings outside generated bodies participate, including nested containers. No region is required unless explicitly requested. |
+| `catalog-sync` | Workspace rule. Declared catalog bodies match an ordered list of links to supplied documents, using each input's first top-level heading outside generated bodies as its title. Missing parses/titles are incomplete; empty input lists generate an empty body. |
+| `include-sync` | Workspace rule. Declared include bodies equal a single supplied document's exact source or an explicitly selected input range. Bytes, malformed UTF-8 and line endings are preserved. No recursive expansion or file loading. |
+| `build-section-sync` | Workspace rule. Declared build bodies equal supplied `generatedContent` bytes. Each declared input must have a current full-snapshot identity captured by the host when it produced output. Absent output/inputs/identities and stale receipts are incomplete. Nothing is executed and no clock is read. |
+
+Every rule offers findings without fixes. Meaning-changing heading edits,
+generated link rewrites and build output replacement remain host review choices.
+Per-path settings, severities, inline suppressions and finding limits apply as
+usual, and dependencies remain available for inspected suppressed workspace
+findings. Missing context never becomes an invented successful comparison.
+
+`LintContext.generatedRegions` is an optional authoritative array of
+`LintGeneratedRegion` values. Each value carries a kind (`toc`, `catalog`,
+`include`, `build`), exact body range, ordered input keys, optional include
+`inputRange`, optional build `contentKey` and build `inputSnapshots`.
+Empty ranges are allowed at addressable source boundaries; overlapping ranges,
+repeated insertion points, scalar/malformed-subpart/CRLF interiors and out-of-source
+ranges are rejected. TOC regions take no external inputs. Catalog regions take
+keys only; includes need exactly one key; builds need an output key and identities
+for precisely their declared inputs. Repeated input keys are unsupported.
+
+For the three workspace generators, nil means region declarations were not
+supplied (`missingRequirement: generated-content`); an empty array explicitly
+declares no generated bodies. The document-only TOC rule can run without a key
+or workspace. When regions are nil, it recognizes these exact standalone comment
+lines in root-level parsed HTML, excluding code, attributes, processing
+instructions, declarations, CDATA and raw-text elements:
+
+```markdown
+<!-- gmsetzer:toc:start -->
+- [Start](#start)
+<!-- gmsetzer:toc:end -->
+
+## Start
+```
+
+The body starts after the opening marker's line ending and ends at the closing
+line's start; markers are never body bytes. Unpaired, reversed or nested native
+markers make the rule incomplete. An explicitly supplied array, including `[]`,
+disables marker discovery. Foreign TOC directives/markers are not interpreted.
+
+The canonical TOC is an unordered Markdown list, with two spaces per level above
+`minimum_level`. Catalog entries preserve supplied input order. Labels collapse
+ASCII whitespace and escape Markdown punctuation; empty/control-bearing titles
+are unsupported. Destinations percent-encode non-unreserved UTF-8 bytes; catalog
+paths are relative to the owning document's parent. TOC anchors reuse
+`LintSlugPolicy.native`, or the workspace's caller-selected policy, with duplicate
+suffixes; generated bodies are excluded to avoid self-reference. A declined slug
+prevents a complete generated comparison. Existing local fragment rules retain
+their established semantics. This is a declared native format, not a generic TOC
+renderer. Output uses the owning source's first physical line-ending spelling,
+or LF when none exists, with one final ending for a nonempty list and no extra
+blank lines. Comparison is exact; includes and build bytes are never normalized.
+
+```swift
+let inputKey = LintDocumentKey(path: "parts/note.md")!
+let outputKey = LintDocumentKey(path: "build/note.txt")!
+let input = MarkdownParser().parse("# Input\n")
+var context = LintContext()
+context.generatedRegions = [LintGeneratedRegion(
+    kind: .build, range: SourceRange(0, 4), inputs: [inputKey],
+    contentKey: outputKey,
+    inputSnapshots: [inputKey: LintSnapshotIdentity(input.source)])]
+let hostDocument = LintWorkspaceDocument(key: LintDocumentKey(path: "index.md")!,
+    document: MarkdownParser().parse("old\n"), context: context)
+// Supply hostDocument, the input parse and generatedContent[outputKey] in one
+// LintWorkspaceSnapshot; opt into LintRuleID.buildSectionSync to compare them.
+```
+
+`LintSnapshotIdentity` retains source byte count and a 64-byte SHA-512 digest,
+without retaining the source. It is also the accepted identity foundation for
+WP23 fix plans. The implementation uses standard-library integer operations,
+independently written from [FIPS 180-4](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf);
+constants are derived from fractional prime roots. It is a snapshot fingerprint,
+with no NIST module-validation claim. Own byte fixtures exercise padding/block
+boundaries and malformed data against Python's standard-library digest as a
+black box. Current input identities are cached per workspace run. Build receipts
+establish correspondence to declared inputs and supplied output only; the library
+cannot establish whether a host declared every real build dependency.
+
+Limits: 1000 generated bodies per document; 100,000 supplied bodies/input
+references per workspace (including build receipt identity-key visits); source plus generated output share the existing
+workspace byte limit (default 256 MiB). Generated keys join the 4096-byte key and
+16 MiB fact-spelling limits. Individual bodies, expected output and TOC/catalog
+output cap at 1,000,000 bytes; labels cap at 16,384 bytes. Each generator rule
+compares at most 16 MiB per document and visits 100,000 explicit inputs; an
+exhausted comparison budget stops the rule before later include copies. Native
+marker scanning caps 1,000,000 projected HTML bytes and 10,000 comments. The
+heading-like profile caps 100,000 paragraphs/1,000,000 projected bytes, heading
+capitalization caps 1,000,000 decoded bytes, and configurable lists retain the
+256-entry/16,384-byte allowance. Exceeding a rule limit is an unsupported skip
+with incomplete context; workspace preflight limits use `workspaceLimitReached`.
+These are bounded library passes, not hard time limits for trusted callbacks.
 
 ### markdownlint aliases
 

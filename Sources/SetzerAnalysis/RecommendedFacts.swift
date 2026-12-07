@@ -134,6 +134,12 @@ final class RecommendedFacts {
         lineStorage = result; return result
     }
 
+    private var generatedStorage: Result<GeneratedRegionFacts, any Error>?
+    func generatedRegions(isCancelled: @escaping @Sendable () -> Bool) throws -> GeneratedRegionFacts {
+        if let generatedStorage { return try generatedStorage.get() }
+        let result = Result { try GeneratedRegionFacts(self, isCancelled: isCancelled) }
+        generatedStorage = result; return try result.get()
+    }
     private var referenceStorage: LintReferenceFacts?
     private var metricStorage: Result<MetricFacts, any Error>?
     func metrics(isCancelled: @Sendable () -> Bool) throws -> MetricFacts {

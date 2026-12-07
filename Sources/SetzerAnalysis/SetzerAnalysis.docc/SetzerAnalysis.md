@@ -11,6 +11,9 @@ supports typed metadata, compiled native document schemas, structure checks,
 literal terminology rules and deterministic text metrics.
 `LintWorkspaceAnalyzer` jointly checks supplied parses, resource facts, explicit
 link receipts and navigation entries without filesystem or network access.
+The remaining heading and generated-content checks complete all planned native
+rule IDs, with explicit include ranges and supplied build-output snapshots.
+Fix planning and 1.1 acceptance remain in development.
 Callers choose rule subsets and source-scoped suppressions. Findings and
 suggested fixes retain byte locations and original-byte preconditions, without
 UI, file I/O, implicit parsing or source mutation.
@@ -32,6 +35,9 @@ Applications can use the stable key/argument catalogue for other translations.
 - ``LintSlugPolicy``
 - ``LintNavigationEntry``
 - ``LintDependencyEdge``
+- ``LintGeneratedRegion``
+- ``LintGeneratedRegionKind``
+- ``LintSnapshotIdentity``
 
 ### Native rules
 - ``NativeAnalyzer``

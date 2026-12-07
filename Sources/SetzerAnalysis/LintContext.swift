@@ -78,6 +78,9 @@ public struct LintContext: Sendable {
     public var expectedTimestamp: String?
     /// Compiled native schema for the document's metadata/headings instance.
     public var schema: LintSchema?
+    /// Authoritative generated bodies in this exact snapshot. nil lets the TOC
+    /// rule discover native markers; [] explicitly declares no generated body.
+    public var generatedRegions: [LintGeneratedRegion]?
 
     public init() {}
 }

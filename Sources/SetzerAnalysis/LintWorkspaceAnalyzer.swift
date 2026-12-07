@@ -15,14 +15,34 @@ public enum LintWorkspaceAnalyzer {
         let byteLimit = max(0, min(control.maximumWorkspaceBytes, LintRunControl.defaultMaximumWorkspaceBytes))
         guard snapshot.documents.count <= documentLimit else { return stopped(.workspaceLimitReached, "Workspace document limit reached.") }
         guard snapshot.resources.count <= 100_000, snapshot.linkReceipts.count <= 100_000,
-              (snapshot.navigation?.count ?? 0) <= 100_000 else { return stopped(.workspaceLimitReached, "Workspace fact limit reached.") }
-        var bytes = 0, nodes = 0, factBytes = 0
+              (snapshot.navigation?.count ?? 0) <= 100_000, snapshot.generatedContent.count <= 100_000 else { return stopped(.workspaceLimitReached, "Workspace fact limit reached.") }
+        var bytes = 0, nodes = 0, factBytes = 0, regions = 0, inputs = 0
         for input in snapshot.documents {
             if control.isCancelled() { return stopped(.cancelled, "Cancelled during workspace preflight.") }
             guard input.document.source.count <= byteLimit - bytes,
                   input.document.nodes.count <= 1_000_000 - nodes,
                   input.key.rawValue.utf8.count <= 4096 else { return stopped(.workspaceLimitReached, "Workspace source, node or key limit reached.") }
             bytes += input.document.source.count; nodes += input.document.nodes.count
+        }
+        for (key, content) in snapshot.generatedContent {
+            if control.isCancelled() { return stopped(.cancelled, "Cancelled during generated-content preflight.") }
+            guard content.count <= byteLimit - bytes, key.rawValue.utf8.count <= 4096 else { return stopped(.workspaceLimitReached, "Workspace generated-content byte/key limit reached.") }
+            bytes += content.count
+        }
+        for input in snapshot.documents {
+            for region in input.context.generatedRegions ?? [] {
+                if control.isCancelled() { return stopped(.cancelled, "Cancelled during generated-region preflight.") }
+                regions += 1
+                guard regions <= 100_000, region.inputs.count <= 100_000 - inputs, region.inputSnapshots.count <= 10_000 else { return stopped(.workspaceLimitReached, "Workspace generated-region input limit reached.") }
+                inputs += region.inputs.count
+                guard region.inputSnapshots.count <= 100_000 - inputs else { return stopped(.workspaceLimitReached, "Workspace generated-region input limit reached.") }
+                inputs += region.inputSnapshots.count
+                for key in region.inputs + Array(region.inputSnapshots.keys) + (region.contentKey.map { [$0] } ?? []) {
+                    let count = key.rawValue.utf8.count
+                    guard count <= 4096, count <= (16 << 20) - factBytes else { return stopped(.workspaceLimitReached, "Workspace generated-input key limit reached.") }
+                    factBytes += count
+                }
+            }
         }
         for count in snapshot.resources.map({ $0.key.rawValue.utf8.count })
             + snapshot.linkReceipts.map({ $0.destination.utf8.count })

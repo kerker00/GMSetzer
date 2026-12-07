@@ -116,6 +116,7 @@ public struct LintDependencyKind: RawRepresentable, Hashable, Sendable {
     public static let catalog = Self(rawValue: "catalog")
     public static let toc = Self(rawValue: "toc")
     public static let navigation = Self(rawValue: "navigation")
+    public static let build = Self(rawValue: "build")
 }
 public struct LintDependencyEdge: Hashable, Sendable {
     public let source: LintDocumentKey

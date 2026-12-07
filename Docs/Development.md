@@ -49,7 +49,53 @@ Since 4 December 2026 CI runs only for release tags and on manual dispatch
 | WP18 tables and footnotes | #62 / `204b9d9` | Thirteen native rules for table blank lines, pipe and column style, hidden cells, orphaned rows, header formatting, indentation and sorting, and unused, empty, ordered, numbered and punctuation-adjacent footnotes; no preset changes. MD055/MD058/MD060 accepted. Padding proposals are safe; other proposals require review; nothing is moved or renumbered. | 112 own cases; 84 pinned comparisons, all matching. macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3: Debug and Release pass 429 tests each (416 in 47 suites plus 13 corpus tests); all 652 CommonMark and 672 GFM IDs protected. macOS tools: 103 tests; ledger; six DocC archives; API 1121 declarations, additive; reference --check current. Minimum Swift 6.2, Apple cross-builds and benchmarks not run. |
 | WP19 front matter and schemas | #63 / `3e6db7b` | Thirteen native metadata/schema rules, a reusable typed YAML/TOML subset reader, bounded compiled `gmsetzer.schema.v1` validation and explicit host title/timestamp inputs. Existing duplicate-key grammar expands without changing earlier key-only proposals. All new fixes require review; presets and accepted aliases are unchanged. | 101 own rule cases and typed API/adversarial tests. macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3: Debug and Release pass 449 tests each (436 in 48 suites plus 13 corpus tests). Tools: 103 tests; ledger; six DocC archives; frozen API 1224 declarations, additive; pinned reference --check current (884 cases, 64 configurations). Minimum Swift 6.2, Apple cross-builds, consumer UI, benchmarks and foreign metadata/schema parity not run. |
 | WP20 metrics and structure | #64 / `bcde127` | Seventeen opt-in rules for required headings/content, empty sections, source/prose limits, paragraph/table metrics, configured terms/spellings/repetition, explicit token counts and paragraph layout. Cached scalar provenance, section prefix queries and bounded multi-pattern matching; every proposal requires review. Additive content category and option-aware availability; presets unchanged; MD043/MD044 stay unverified. | 153 own rule cases and nineteen focused Swift tests, including malformed-byte probes and review regressions. macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3: Debug and Release pass 468 tests each (455 in 49 suites plus 13 corpus tests); every protected CommonMark/GFM ID passes. Tools: 103 tests; ledger; six DocC archives; frozen API 1243 declarations, additive; pinned reference --check current at 884 cases and 64 configurations. Minimum Swift 6.2, Apple cross-builds, consumer UI, benchmarks and foreign metric parity not checked. |
-| WP21 workspace analysis | Local, unmerged | Twelve native workspace/filename rules; supplied parses, resources, HTTP receipts and navigation; exact keys, selectable base slugs, cross-file locations and dependency edges. No I/O, fixes, preset or alias changes. | 143 independently authored rule cases and nineteen focused workspace/API tests. macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3: Debug and Release pass 487 tests each (474 in 50 suites plus 13 corpus tests); all 652 CommonMark and 672 GFM IDs protected. Tools: 103 tests; ledger; six DocC archives; frozen API 1340 declarations, additive; documentation example typechecks; pinned reference --check unchanged at 884 cases and 64 configurations. Minimum Swift 6.2, Apple cross-builds, consumer UI, new benchmarks and foreign workspace/filename parity not checked. |
+| WP21 workspace analysis | #65 / `613e202` | Twelve native workspace/filename rules; supplied parses, resources, HTTP receipts and navigation; exact keys, selectable base slugs, cross-file locations and dependency edges. No I/O, fixes, preset or alias changes. | 143 independently authored rule cases and nineteen focused workspace/API tests. macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3: Debug and Release pass 487 tests each (474 in 50 suites plus 13 corpus tests); all 652 CommonMark and 672 GFM IDs protected. Tools: 103 tests; ledger; six DocC archives; frozen API 1340 declarations, additive; documentation example typechecks; pinned reference --check unchanged at 884 cases and 64 configurations. Minimum Swift 6.2, Apple cross-builds, consumer UI, new benchmarks and foreign workspace/filename parity not checked. |
+| WP22 remaining rules | Local, unmerged | Four generated-content profiles (TOC, catalog, exact includes and supplied build receipts), six outstanding heading profiles, explicit generated regions and full-snapshot identity foundation brought forward from WP23. All 168 planned native IDs exist; presets/aliases unchanged; no new edits or I/O. | 125 own rule cases, 267 own byte/digest cases and sixteen typed API/control/regression tests. macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3: Debug and Release pass 503 tests each (490 in 51 suites plus 13 corpus tests); all 652 CommonMark and 672 GFM IDs protected. Tools: 103 tests; ledger; six DocC archives; frozen API 1371 declarations, additive; documentation example typechecks; pinned reference --check unchanged at 884 cases and 64 configurations. Minimum Swift 6.2, Apple cross-builds, independent exact-revision client, fresh all-rule timings and full foreign parity not checked. |
+
+WP22 implements the [remaining heading and generated-content contract](README.md#remaining-heading-and-generated-content-rules).
+Native rule-ID coverage is 168/168 plus three legacy rules. WP22 incorporates the
+six earlier packet-C omissions along with packet H's four generated-region rules.
+Generated comparisons consume current parses, explicit body/input ranges and
+supplied output bytes, with byte-boundary checks, shared slugs and keyed dependency
+edges. Build receipts match complete input snapshot identities (byte count plus
+independently implemented SHA-512); this accepted WP23 foundation is brought
+forward without claiming that the fix planner exists. No auto rewrite, process
+execution, filesystem or network access is added. All-reference acceptance,
+fix planning, platform/performance gates and 1.1 release approval remain open.
+
+Final WP22 validation on 7 December 2026 used the exact 215-file source-only
+archive (package manifest, Sources, Tests, lint ledger, LICENSE and NOTICE),
+SHA-256 `36a41ab756bdae6f187d52882f03a72e59de0be89447b06f4098cd443e7b4e88`.
+Every file was compared with local bytes before transfer, and PowerG5 reported
+the matching digest. The existing Linux x86_64 / Swift 6.4.3 installation ran
+Debug and Release without Git data, credentials, installs or a new environment.
+Review covered all API/heading/generated/index/identity/fixture/documentation
+slices, with four corrected issues: target filename preservation in relative
+paths, stopping include work after comparison-budget exhaustion, accounting
+receipt identity-key visits, and enforcing the shared anchor budget before
+further host callbacks. No unresolved finding remains. SHA-512 fixtures were
+independently authored byte inputs, compared with Python 3.9.6 hashlib as a black
+box; no foreign implementation or test body was copied. The full-snapshot identity
+is the accepted byte-count/SHA-512 design from owner decision C, not a new hash
+profile or a claim that the WP23 fix planner is complete.
+
+The scoped WP22 completion assessment distinguishes code, execution and publication:
+
+| Acceptance area | Current evidence and remaining work |
+| --- | --- |
+| Native rule inventory | WP22 contains 168/168 planned IDs plus three legacy rules; `main` at `613e202` has 158/168 until owner merge. This is native-profile coverage, not reference parity. |
+| Fix planning (WP23) | Advisory descriptors already exist; complete-source identity is now implemented. Multi-file conflict/staleness planning and bounded reparse/fix-all orchestration are still absent. |
+| References (WP24) | The existing 884-case/64-configuration markdownlint check remains current, with 37 executable aliases. Full frozen-catalogue/option acceptance remains open; unverified mappings stay blocked. |
+| Portability/performance (WP25) | Current macOS/Linux lanes are recorded with this packet. Minimum Swift 6.2, declared Apple target builds, an independent exact-revision client and measured all-rule costs are not established by these local tests. Older WP10 timings do not validate WP22; its full-document 5 MB timing gate is still open. |
+| Compatibility/docs | Protected 652 CommonMark/672 GFM IDs and the frozen 1.0 API remain intact; six DocC catalogs pass. Runtime manifest, licences and notices are unchanged; library Sources have no Foundation imports or new runtime dependencies. |
+| CI/release | Latest successful CI observed on 7 December is [run 47534124148](https://github.com/kerker00/GMSetzer/actions/runs/47534124148) at `6d26a13`, not this branch. Published runtime remains v1.0.0; WP26 identity, notes, merged-source CI, independent exact-version validation and owner tag/publication approval remain outstanding. |
+| Package Index | The [public listing](https://swiftpackageindex.com/kerker00/GMSetzer) exists for v1.0.0/main; the page observed on 7 December says last updated 25 November. It establishes no build/doc evidence for this unpublished WP22 source. No submission or listing change was made. |
+
+Next implementation is WP23, followed by WP24–WP25 acceptance and WP26 release
+preparation. Full benchmarks/long differential campaigns require the owner's
+confirmation under the existing workflow; source-only preparation does not
+authorize a tag or publication. Linux aarch64, fresh anonymous-clone and
+consumer UI checks were not run in this scoped rule-completion assessment.
 
 WP21 implements the [workspace and filename contract](README.md#workspace-and-filename-rules).
 Shared bounded indexes resolve paths/anchors and compare prose paragraphs or
@@ -57,9 +103,8 @@ selected semantic metadata values. Unknown/excluded/inaccessible data remain
 incomplete, including directory descendants; navigation locations retain exact
 snapshot boundaries. The same per-path settings, directives and finding budgets
 cover document and workspace rules. Seven filename checks need only a document
-key. Generated content validation remains WP22; six earlier packet-C IDs also
-remain outstanding. Rule-ID implementation coverage is 158/168 (about 94%),
-plus three legacy descriptors; this does not establish 1.1 acceptance or release.
+key. WP21 reached 158/168 planned IDs plus three legacy descriptors. The ten remaining
+IDs are now covered by WP22 above; neither count establishes 1.1 acceptance or release.
 
 Final WP21 validation on 7 December 2026 used the exact 205-file source-only
 archive (package manifest, Sources, Tests, lint ledger, LICENSE and NOTICE),
@@ -136,13 +181,10 @@ unavailable native rules, and remain blocked as executable aliases; no new
 foreign parity or preset member is claimed. Minimum Swift 6.2, Apple cross-builds,
 consumer UI, fresh benchmarks and foreign metric parity remain unvalidated.
 
-The executable catalogue covers 158 of the 168 planned native IDs, plus the
-three legacy rules. Packet G has no missing native ID. Six earlier packet-C
-IDs (`file-name-heading`, `first-heading-level`, `heading-after-thematic-break`,
-`heading-capitalization`, `heading-formatting`, `heading-like-paragraph`) and
-four packet-H generated-region IDs remain (`toc-sync`, `catalog-sync`,
-`include-sync`, `build-section-sync`). These counts describe implementation coverage;
-the 1.1 acceptance, performance, portability and release gates are still open.
+The executable catalogue covers all 168 planned native IDs, plus the three legacy
+rules. No native rule ID is missing in packets B–H. These counts describe
+implementation coverage; the 1.1 reference, fix, performance, portability and
+release acceptance gates are still open.
 
 WP19 implements the [front-matter and schema contract](README.md#front-matter-and-schema-rules).
 The Markdown extension still retains opaque raw front matter. Analysis decodes
@@ -675,7 +717,7 @@ by CI.
 | `SetzerParser` | Block/inline parser, profiles, checked custom rules and transforms | `SetzerSyntax` |
 | `SetzerExtensions` | Optional front matter, footnotes, math, alerts and callouts | `SetzerParser`, `SetzerSyntax` |
 | `SetzerHTML` | Full/prepared HTML, safe defaults, anchors and hooks | `SetzerSyntax` |
-| `SetzerAnalysis` | Three opt-in native rules over an existing document; optional English/German messages | `SetzerSyntax` |
+| `SetzerAnalysis` | Three stable 1.0 native rules; unreleased configurable document/workspace, metadata and generated-content analysis with advisory fix metadata and English/German messages | `SetzerSyntax` |
 | `GMSetzer` | Re-exports, validated `MarkdownHTML`, footnote/admonition HTML composition | All five products |
 
 Parsing works over contiguous UTF-8 bytes and a flat value tree. The pipeline
@@ -1652,7 +1694,7 @@ These are planned packages, not completed work.
 | **WP19 — G1 front matter and schemas** | G | Front-matter structure/style and the declarative schema subset. | Packet G evidence for these rows. |
 | **WP20 — G2 metrics and structure** | G | Required sections, proper names, limits, repetition, readability, token budget. | Packet G evidence. |
 | **WP21 — H1 workspace analysis** | H | `LintWorkspaceAnalyzer`: cross-file links/fragments, slugs, file-name rules. | Packet H multi-document evidence. |
-| **WP22 — H2 generated regions** | H | TOC/catalog/include and freshness checks from supplied data. | Packet H evidence. |
+| **WP22 — H2 generated regions and C completion** | H/C | TOC/catalog/include and supplied build freshness; six outstanding heading rules. Full-snapshot identity foundation brought forward from WP23. | Packet H/C evidence. |
 | **WP23 — fix planner** | I | `LintFixPlanner`: multi-file plans, conflicts, at most ten fix-all rounds. | Packet I evidence. |
 | **WP24 — reference acceptance** | J | Differential runs against the pinned reference tools under `Tools/`. | Packet J evidence; long runs need owner authorisation. |
 | **WP25 — hardening and performance** | J | Platforms, regressions and all-rule cost against the acceptance ceilings. | Packet J evidence. |
