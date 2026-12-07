@@ -1,0 +1,166 @@
+import SetzerSyntax
+
+/// Decoded prose with scalar provenance. Changed spellings (entities/escapes)
+/// retain their whole contributing leaf range; only exact contiguous source
+/// matches can receive replacement proposals.
+struct MetricText {
+    struct Unit { let scalar: Unicode.Scalar; let range: SourceRange; let exact: Bool }
+    struct Word {
+        let text: String
+        let start: Int
+        let end: Int
+    }
+    let units: [Unit]
+    let text: String
+    let words: [Word]
+    let sentences: Int
+    let characters: Int
+
+    init(_ units: [Unit]) {
+        self.units = units
+        text = String(String.UnicodeScalarView(units.map(\.scalar)))
+        characters = text.count
+        var words: [Word] = [], at = 0
+        while at < units.count {
+            guard Self.word(units[at].scalar) else { at += 1; continue }
+            let start = at; at += 1
+            while at < units.count {
+                if Self.word(units[at].scalar) { at += 1 }
+                else if [UInt32(39), 0x2019].contains(units[at].scalar.value), at + 1 < units.count, Self.word(units[at + 1].scalar) { at += 2 }
+                else { break }
+            }
+            let value = String(String.UnicodeScalarView(units[start..<at].map(\.scalar)))
+            words.append(.init(text: value, start: start, end: at))
+        }
+        self.words = words
+        var count = 0, pending = false, wordAt = 0
+        for index in units.indices {
+            if wordAt < words.count, words[wordAt].start == index { pending = true; wordAt += 1 }
+            let scalar = units[index].scalar.value
+            if [UInt32(46), 33, 63, 0x3002, 0xFF01, 0xFF1F].contains(scalar) {
+                let decimal = scalar == 46 && index > 0 && index + 1 < units.count
+                    && units[index - 1].scalar.properties.numericType == .decimal
+                    && units[index + 1].scalar.properties.numericType == .decimal
+                if !decimal, pending { count += 1; pending = false }
+            }
+        }
+        sentences = count + (pending ? 1 : 0)
+    }
+
+    static func word(_ scalar: Unicode.Scalar) -> Bool {
+        if scalar.value == 95 || scalar.properties.isAlphabetic { return true }
+        switch scalar.properties.generalCategory {
+        case .decimalNumber, .letterNumber, .otherNumber, .nonspacingMark, .spacingMark, .enclosingMark: return true
+        default: return false
+        }
+    }
+    func wordPosition(_ index: Int) -> Bool {
+        let scalar = units[index].scalar
+        return Self.word(scalar) || ([UInt32(39), 0x2019].contains(scalar.value) && index > 0 && index + 1 < units.count
+            && Self.word(units[index - 1].scalar) && Self.word(units[index + 1].scalar))
+    }
+
+    func range(_ start: Int, _ end: Int) -> SourceRange {
+        SourceRange(units[start].range.lowerBound, units[end - 1].range.upperBound)
+    }
+    func literalRange(_ start: Int, _ end: Int, source: [UInt8]) -> SourceRange? {
+        guard start < end else { return nil }
+        let values = units[start..<end]
+        var next = values.first!.range.lowerBound
+        for unit in values {
+            guard unit.exact, unit.range.lowerBound == next else { return nil }
+            next = unit.range.upperBound
+        }
+        let range = SourceRange(values.first!.range.lowerBound, next)
+        let bytes = values.flatMap { Array(String($0.scalar).utf8) }
+        return source[range.lowerBound..<range.upperBound].elementsEqual(bytes) ? range : nil
+    }
+
+    static func build(_ facts: RecommendedFacts, node: Int, raw: Bool = false,
+                      isCancelled: @Sendable () -> Bool) throws -> Self {
+        let document = facts.document
+        var units: [Unit] = [], pending = [node], remaining = 1_000_000
+        func append(_ text: String, ranges: [SourceRange], fallback: SourceRange) throws {
+            guard text.utf8.count <= remaining else { throw LintUnsupportedSyntax(detail: "Metric projection exceeds its byte/scalar budget.") }
+            remaining -= text.utf8.count
+            let source = ranges.flatMap { Array(document.source[$0.lowerBound..<$0.upperBound]) }
+            let exact = source.elementsEqual(text.utf8)
+            let mapped = exact || String(decoding: source, as: UTF8.self).utf8.elementsEqual(text.utf8)
+            var segment = 0, offset = ranges.first?.lowerBound ?? fallback.lowerBound, rawAt = 0
+            for scalar in text.unicodeScalars {
+                let (size, valid) = mapped && rawAt < source.count ? LintUTF8.sequence(source, at: rawAt, end: source.count) : (scalar.utf8.count, false)
+                if mapped {
+                    while segment < ranges.count, offset == ranges[segment].upperBound {
+                        segment += 1; if segment < ranges.count { offset = ranges[segment].lowerBound }
+                    }
+                }
+                if mapped, segment < ranges.count, size <= ranges[segment].upperBound - offset {
+                    units.append(.init(scalar: scalar, range: SourceRange(offset, offset + size), exact: valid))
+                } else { units.append(.init(scalar: scalar, range: fallback, exact: false)) }
+                if mapped {
+                    rawAt += size
+                    var left = size
+                    while left > 0, segment < ranges.count {
+                        let consumed = min(left, ranges[segment].upperBound - offset)
+                        left -= consumed; offset += consumed
+                        if left > 0 { segment += 1; if segment < ranges.count { offset = ranges[segment].lowerBound } }
+                    }
+                }
+            }
+        }
+        if raw {
+            let value = document.nodes[node]
+            let ranges = value.sourceSegments.isEmpty ? [value.range] : value.sourceSegments
+            guard ranges.reduce(0, { $0 + $1.count }) <= remaining else { throw LintUnsupportedSyntax(detail: "Raw metric projection exceeds its byte budget.") }
+            try append(String(decoding: ranges.flatMap { Array(document.source[$0.lowerBound..<$0.upperBound]) }, as: UTF8.self), ranges: ranges, fallback: value.range)
+        } else {
+            while let next = pending.popLast() {
+                if isCancelled() { throw LintStop.cancelled }
+                let value = document.nodes[next]
+                switch value.data {
+                case .text(let text):
+                    try append(text, ranges: value.sourceSegments.isEmpty ? [value.range] : value.sourceSegments, fallback: value.range)
+                case .softBreak, .hardBreak:
+                    units.append(.init(scalar: " ", range: value.range, exact: false))
+                case .code, .codeBlock, .htmlInline, .htmlBlock, .custom, .image:
+                    // A barrier prevents matches/words from joining across an
+                    // excluded region. Image alternative text is excluded too.
+                    units.append(.init(scalar: "\0", range: value.range, exact: false))
+                case .link where value.range.isEmpty || document.source[value.range.lowerBound] != 91:
+                    units.append(.init(scalar: "\0", range: value.range, exact: false))
+                default:
+                    let start = pending.count
+                    var child = value.firstChild
+                    while let item = child { pending.append(item); child = document.nodes[item].nextSibling }
+                    pending[start...].reverse()
+                }
+            }
+        }
+        for index in units.indices.dropFirst() {
+            guard units[index - 1].range.lowerBound <= units[index].range.lowerBound,
+                  units[index - 1].range.upperBound <= units[index].range.upperBound else {
+                throw LintUnsupportedSyntax(detail: "Metric text needs source-ordered scalar provenance.")
+            }
+        }
+        return Self(units)
+    }
+
+    /// Explicit English ASCII vowel-run heuristic, not a pronunciation model.
+    /// Non-ASCII alphabetic words decline the Flesch estimate.
+    var englishSyllables: Int? {
+        var total = 0
+        for word in words {
+            let lower = Array(word.text.lowercased().unicodeScalars)
+            if lower.contains(where: { $0.value > 127 && Self.word($0) }) { return nil }
+            let letters = lower.filter { (97...122).contains($0.value) }.map(\.value)
+            var runs = 0, vowel = false
+            for letter in letters {
+                let next = [UInt32(97), 101, 105, 111, 117, 121].contains(letter)
+                if next && !vowel { runs += 1 }; vowel = next
+            }
+            if letters.count > 2, letters.last == 101, runs > 1, letters[letters.count - 2] != 108 { runs -= 1 }
+            total += max(1, runs)
+        }
+        return total
+    }
+}

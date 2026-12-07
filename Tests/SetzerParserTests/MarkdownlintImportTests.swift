@@ -88,11 +88,13 @@ struct MarkdownlintImportTests {
         }
     }
 
-    @Test func profileVocabularyResolvesOnlyMarkdownlintMeanings() {
+    @Test func profileVocabularyResolvesOnlyMarkdownlintMeanings() throws {
         let catalog = LintRuleCatalog.builtIn
         #expect(catalog.resolve("Single-Trailing-Newline", profile: .markdownlint).rules == [.finalNewline])
-        #expect(catalog.resolve("MD043", profile: .markdownlint).status == .unavailable)
-        #expect(catalog.resolve("required-headings", profile: .markdownlint).status == .unavailable)
+        #expect(catalog.resolve("MD043", profile: .markdownlint).status == .unvalidatedAlias)
+        #expect(catalog.resolve("required-headings", profile: .markdownlint).status == .unvalidatedAlias)
+        let empty = try LintRuleCatalog(rules: [])
+        #expect(empty.resolve("MD043", profile: .markdownlint).status == .unavailable)
         // Mapped natively but not accepted as an alias.
         #expect(catalog.resolve("line-length", profile: .markdownlint)
             == LintSelectorResolution(selector: "line-length", rules: [.lineLength], status: .unvalidatedAlias))
@@ -102,7 +104,7 @@ struct MarkdownlintImportTests {
         #expect(catalog.resolve("DEFAULT", profile: .markdownlint).rules.count == AliasAcceptanceTests.mapped.count)
         #expect(catalog.resolve("custom-rule", profile: .markdownlint).status == .unknown)
         #expect(catalog.resolve("gmsetzer.lint.mojibake", profile: .markdownlint).status == .canonical)
-        #expect(catalog.resolve("MD043").status == .unknown)
+        #expect(catalog.resolve("MD043").status == .ambiguous)
         #expect(catalog.resolve("MD013").status == .ambiguous)
     }
 
@@ -147,10 +149,10 @@ struct MarkdownlintImportTests {
         #expect(native.configuration.effectiveRules(for: nil).allSatisfy { $0.severity == .warning })
     }
 
-    @Test func compilerReportsUnavailableAndUnknownRules() throws {
+    @Test func compilerReportsUnverifiedAndUnknownRules() throws {
         let read = readMarkdownlint(#"{"MD043": true, "required-headings": false, "MD999": true, "MD052": {"shortcut_syntax": true}}"#)
         let compiled = LintConfigurationCompiler.compile([try #require(read.layer)])
-        #expect(codes(compiled.issues) == ["unavailable-rule", "unknown-rule"])
+        #expect(codes(compiled.issues) == ["unvalidated-alias", "unvalidated-alias", "unknown-rule"])
         #expect(compiled.issues.first?.range.map { Array(read.layer!.assignments[0].selector.utf8).count <= $0.count } == true)
         let reference = try #require(compiled.configuration.effectiveRules(for: nil).first { $0.id == .undefinedReference })
         #expect(reference.options["shortcut_syntax"] == .boolean(true))

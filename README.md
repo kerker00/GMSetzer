@@ -86,7 +86,9 @@ rows, header formatting, indentation, sorting, unused, empty, ordered and
 numbered footnotes, footnotes before punctuation), plus thirteen front-matter
 and schema checks (spacing, key/array styles, required fields, tags, supplied
 titles/timestamps and compiled native document schemas). Typed metadata and
-the bounded schema validator are also available independently. All eight
+the bounded schema validator are also available independently. Seventeen further
+rules cover required document structure, terminology, paragraph and table limits,
+named readability estimates and explicit token budgets. All eight
 `.consistent` style additions are implemented. Foreign grammars are explicitly
 reported as unsupported.
 Thirty-seven markdownlint rule numbers are accepted aliases after an executed
@@ -108,6 +110,7 @@ writer for `.gmsetzerlint.json`. See the
 [links/references/images](Docs/README.md#link-reference-and-image-rules),
 [tables/footnotes](Docs/README.md#table-and-footnote-rules),
 [metadata/schemas](Docs/README.md#front-matter-and-schema-rules),
+[structure/metrics](Docs/README.md#document-structure-and-metric-rules),
 [alias](Docs/README.md#markdownlint-aliases),
 [import](Docs/README.md#markdownlint-import) and
 [settings](Docs/README.md#host-settings-support) contracts.

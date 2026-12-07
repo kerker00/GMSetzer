@@ -47,7 +47,77 @@ Since 4 December 2026 CI runs only for release tags and on manual dispatch
 | WP16 code, HTML and extensions | #59 / `6399668` | Fifteen native rules; code-block and fence styles complete `.consistent`. MD014/MD031/MD038/MD046/MD048 accepted; MD033/MD040 blocked. Foreign grammars and braced chunk info explicitly skip; all proposed edits require review. | 183 own cases; 90 pinned comparisons, 88 matching and two raw-text differences. macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3: Debug and Release pass 418 tests each (405 in 46 suites plus 13 corpus tests); all 652 CommonMark and 672 GFM IDs protected. macOS tools: 103 tests; ledger; six DocC archives; API 1091 declarations, additive; reference --check current. Minimum Swift 6.2, Apple cross-builds and benchmarks not run. |
 | WP17 links, references and images | #60 / `afb2239` | Seventeen native rules for literal URLs, link forms, titles and destinations, definition case/spacing/order/duplicates and heading anchors; no preset changes. MD034/MD039/MD054 accepted; MD011 blocked. Reference labels keep CommonMark matching (escapes and entities as written); all proposed edits require review. | 221 own cases; 82 pinned comparisons, 81 matching and one resolved-shortcut difference. macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3: Debug and Release pass 418 tests each (405 in 46 suites plus 13 corpus tests); all 652 CommonMark and 672 GFM IDs protected. macOS tools: 103 tests; ledger; six DocC archives; API 1108 declarations, additive; reference --check current. Minimum Swift 6.2, Apple cross-builds and benchmarks not run. |
 | WP18 tables and footnotes | #62 / `204b9d9` | Thirteen native rules for table blank lines, pipe and column style, hidden cells, orphaned rows, header formatting, indentation and sorting, and unused, empty, ordered, numbered and punctuation-adjacent footnotes; no preset changes. MD055/MD058/MD060 accepted. Padding proposals are safe; other proposals require review; nothing is moved or renumbered. | 112 own cases; 84 pinned comparisons, all matching. macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3: Debug and Release pass 429 tests each (416 in 47 suites plus 13 corpus tests); all 652 CommonMark and 672 GFM IDs protected. macOS tools: 103 tests; ledger; six DocC archives; API 1121 declarations, additive; reference --check current. Minimum Swift 6.2, Apple cross-builds and benchmarks not run. |
-| WP19 front matter and schemas | Local, unmerged | Thirteen native metadata/schema rules, a reusable typed YAML/TOML subset reader, bounded compiled `gmsetzer.schema.v1` validation and explicit host title/timestamp inputs. Existing duplicate-key grammar expands without changing earlier key-only proposals. All new fixes require review; presets and accepted aliases are unchanged. | 101 own rule cases and typed API/adversarial tests. macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3: Debug and Release pass 449 tests each (436 in 48 suites plus 13 corpus tests). Tools: 103 tests; ledger; six DocC archives; frozen API 1224 declarations, additive; pinned reference --check current (884 cases, 64 configurations). Minimum Swift 6.2, Apple cross-builds, consumer UI, benchmarks and foreign metadata/schema parity not run. |
+| WP19 front matter and schemas | #63 / `3e6db7b` | Thirteen native metadata/schema rules, a reusable typed YAML/TOML subset reader, bounded compiled `gmsetzer.schema.v1` validation and explicit host title/timestamp inputs. Existing duplicate-key grammar expands without changing earlier key-only proposals. All new fixes require review; presets and accepted aliases are unchanged. | 101 own rule cases and typed API/adversarial tests. macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3: Debug and Release pass 449 tests each (436 in 48 suites plus 13 corpus tests). Tools: 103 tests; ledger; six DocC archives; frozen API 1224 declarations, additive; pinned reference --check current (884 cases, 64 configurations). Minimum Swift 6.2, Apple cross-builds, consumer UI, benchmarks and foreign metadata/schema parity not run. |
+| WP20 metrics and structure | Local, unmerged | Seventeen opt-in rules for required headings/content, empty sections, source/prose limits, paragraph/table metrics, configured terms/spellings/repetition, explicit token counts and paragraph layout. Cached scalar provenance, section prefix queries and bounded multi-pattern matching; every proposal requires review. Additive content category and option-aware availability; presets unchanged; MD043/MD044 stay unverified. | 153 own rule cases and nineteen focused Swift tests, including malformed-byte probes and review regressions. macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3: Debug and Release pass 468 tests each (455 in 49 suites plus 13 corpus tests); every protected CommonMark/GFM ID passes. Tools: 103 tests; ledger; six DocC archives; frozen API 1243 declarations, additive; pinned reference --check current at 884 cases and 64 configurations. Minimum Swift 6.2, Apple cross-builds, consumer UI, benchmarks and foreign metric parity not checked. |
+
+WP20 implements the [structure and metric contract](README.md#document-structure-and-metric-rules).
+One bounded prose/outline pass retains scalar provenance and source-ordered
+sections. Prefix sums and binary searches answer nested section queries without
+rescanning their bodies; a multi-pattern automaton handles configured literal
+terms, names and occurrences. Decoded entities/escapes, formatting gaps, malformed
+UTF-8 and lowercasing expansions preserve original source locations. Protected
+code/HTML/metadata/image/autolink/opaque regions do not silently become prose.
+Only exact contiguous literals outside links can receive spelling replacements.
+
+The named metrics are explicit algorithms, without language detection or semantic
+claims: Unicode word/sentence segmentation, source-line and displayed-grapheme
+counts, English Flesch with a declared ASCII syllable heuristic, lexical density
+against an explicit stop-word list and either host-tokenizer counts or an opted-in
+byte estimate. The tokenizer consumes the exact source snapshot, reports its
+name and is polled for cancellation before/after its trusted closure. No model,
+dictionary, locale, clock, file or network service is loaded by the library.
+
+All seventeen rules add typed options and English/German messages. The additive
+`availability(of:in:options:)` accepts validated effective options and handles
+explicit token estimates without a tokenizer; the original overload and all
+1.0 declarations remain intact. Missing named lexicons, unsupported footnote
+indentation, malformed policies and exhausted budgets are explicit incomplete
+outcomes. New paragraph-layout proposals require `reflow`; spelling-only changes
+require `caseChange`; no semantic/content rewrite is silently applied.
+
+The 153 own fixtures exercise every rule. Nineteen focused Swift tests add
+source coordinates, Unicode expansion/canonical distinctions, overlapping
+patterns, section/body scopes, empty/opaque/comment bodies, explicit replacements,
+tokenizer identity, option-aware settings, English metric inputs, stale edits,
+BOM/LF/CRLF/CR, nested lists/quotes/tasks, work/finding limits and cancellation.
+A deterministic 120-case arbitrary-byte probe checks reports and proposed edits.
+The focused Swift review found incorrect list padding after blank marker lines
+and settings preflight that could bypass declared caps/bounds on empty input.
+The corrected code treats blank/over-four-column marker gaps as one padding
+column, checks settings before empty returns and validates bounded lists before
+folding or matching; regression cases cover these paths and their adjacent states.
+The supplemental review reproduced a raw HTML name proposal rewriting an image
+`src` with case consent alone. Raw HTML matches now receive findings without
+generic spelling proposals; regression cases cover `src`, `href` and inline
+attributes while retaining ordinary prose corrections. Empty required-heading
+settings also bypass prose projection work, as their disabled contract requires.
+
+Final validation on 7 December 2026: full macOS arm64 / Swift 6.4.2 Debug and
+Release pass all 468 tests, including every protected CommonMark/GFM example
+(652/672). PowerG5 Linux x86_64 / Swift 6.4.3 passes both configurations with
+the same 468 tests on the final 196-file source-only archive, SHA-256
+`0401675a4338df537a48d4eb26b5e60eeada0ddb3e5884e81a4a613cbff4d4bc`.
+Every transferred file was compared with the local bytes. The archive contains
+only `Package.swift`, `Sources`, `Tests`, the reference ledger, `LICENSE` and
+`NOTICE`, without Git data or credentials. All confirmed review findings are
+corrected; no unresolved finding remains on this snapshot.
+
+The tools suite passes 103 tests; the ledger still maps 427 entries to 168
+planned native IDs. Six DocC archives build with warnings as errors; the frozen
+1.0 API check passes at 1243 source declarations across six modules, additive.
+The documentation example separately passes `swiftc -typecheck`. The existing
+pinned markdownlint reference remains byte-current at 884 cases and 64
+configurations. MD043/MD044 now resolve as unverified mappings, rather than
+unavailable native rules, and remain blocked as executable aliases; no new
+foreign parity or preset member is claimed. Minimum Swift 6.2, Apple cross-builds,
+consumer UI, fresh benchmarks and foreign metric parity remain unvalidated.
+
+The executable catalogue covers 146 of the 168 planned native IDs, plus the
+three legacy rules. Packet G has no missing native ID. Six earlier packet-C
+IDs (`file-name-heading`, `first-heading-level`, `heading-after-thematic-break`,
+`heading-capitalization`, `heading-formatting`, `heading-like-paragraph`) and
+all sixteen packet-H IDs remain. These counts describe implementation coverage;
+the 1.1 acceptance, performance, portability and release gates are still open.
 
 WP19 implements the [front-matter and schema contract](README.md#front-matter-and-schema-rules).
 The Markdown extension still retains opaque raw front matter. Analysis decodes
@@ -96,8 +166,8 @@ only `Package.swift`, `Sources`, `Tests`, the reference ledger, `LICENSE` and
 `NOTICE`, without Git data or credentials. The review was rechecked after the
 Unicode correction and hash-only receipt refresh; no unresolved finding remains.
 Minimum Swift 6.2, Apple cross-builds, consumer UI, fresh benchmarks and foreign
-metadata/schema parity remain unvalidated; this is a locally completed package,
-not an accepted or published 1.1 milestone.
+metadata/schema parity remain unvalidated. WP19 is merged in PR #63 (`3e6db7b`);
+the broader 1.1 milestone remains unreleased with its other acceptance gates open.
 
 WP16 implements the [code, HTML and extension rules](README.md#code-html-and-extension-rules).
 Fifteen checks add typed options, English/German messages and original-byte

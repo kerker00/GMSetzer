@@ -129,7 +129,7 @@ public enum LintAnalyzer {
                 skipped.append(LintSkippedRule(rule: setting.id, reason: .unknownRule, detail: ""))
                 continue
             }
-            if let reason = skipReason(rule.descriptor, context: context) {
+            if let reason = skipReason(rule.descriptor, context: context, options: setting.options) {
                 // Preset members that need an absent extension simply do not apply.
                 if reason.reason == .missingExtension && setting.whenExtensionsPresent { continue }
                 skipped.append(LintSkippedRule(rule: setting.id, reason: reason.reason, detail: reason.detail))
@@ -200,13 +200,14 @@ public enum LintAnalyzer {
     }
 
     static func skipReason(_ descriptor: LintRuleDescriptor,
-                                   context: LintContext) -> (reason: LintSkipReason, detail: String)? {
+                                   context: LintContext, options: LintObject = .empty) -> (reason: LintSkipReason, detail: String)? {
         if descriptor.scope != .document { return (.workspaceScope, descriptor.scope.rawValue) }
         for extensionName in descriptor.requiredExtensions.sorted() where !context.extensions.contains(extensionName) {
             return (.missingExtension, extensionName)
         }
         for requirement in descriptor.requirements.sorted(by: { $0.rawValue < $1.rawValue })
         where !isAvailable(requirement, in: context) {
+            if descriptor.id == .tokenBudget, requirement == .tokenizer, options.text("mode") == "estimate" { continue }
             return (.missingRequirement, requirement.rawValue)
         }
         return nil
