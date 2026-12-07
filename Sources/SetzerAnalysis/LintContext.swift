@@ -10,20 +10,27 @@ public struct LintDocumentKey: Hashable, Comparable, Sendable, CustomStringConve
     /// Normalises `.` and empty segments away. Returns `nil` for empty or
     /// absolute paths, `..` segments, backslashes and NUL bytes.
     public init?(path: String) {
-        guard !path.hasPrefix("/"), !path.utf8.contains(0), !path.utf8.contains(UInt8(ascii: "\\")) else { return nil }
-        var segments: [Substring] = []
-        for segment in path.split(separator: "/", omittingEmptySubsequences: true) where segment != "." {
-            guard segment != ".." else { return nil }
-            segments.append(segment)
+        let bytes = Array(path.utf8)
+        guard bytes.first != 47, !bytes.contains(0), !bytes.contains(92) else { return nil }
+        var segments: [[UInt8]] = []
+        for part in bytes.split(separator: 47) where !part.elementsEqual([46]) {
+            guard !part.elementsEqual([46, 46]) else { return nil }
+            segments.append(Array(part))
         }
         guard !segments.isEmpty else { return nil }
-        rawValue = segments.joined(separator: "/")
+        rawValue = String(decoding: Array(segments.joined(separator: [47])), as: UTF8.self)
     }
 
-    /// The last path segment.
+    /// The last path segment, delimited by the ASCII slash byte.
     public var fileName: String {
-        String(rawValue.split(separator: "/").last ?? Substring(rawValue))
+        String(decoding: rawValue.utf8.split(separator: 47).last!, as: UTF8.self)
     }
+
+    /// Paths compare exact UTF-8 bytes, including case and Unicode spelling.
+    public static func == (lhs: Self, rhs: Self) -> Bool {
+        lhs.rawValue.utf8.elementsEqual(rhs.rawValue.utf8)
+    }
+    public func hash(into hasher: inout Hasher) { hasher.combine(Array(rawValue.utf8)) }
 
     public var description: String { rawValue }
 

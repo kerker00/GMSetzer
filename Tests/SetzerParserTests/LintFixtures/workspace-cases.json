@@ -1,0 +1,2320 @@
+[
+  {
+    "name": "existing exact path",
+    "rule": "cross-file-links",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "[map](b.md)\n"
+      },
+      {
+        "path": "b.md",
+        "source": "# Heading\n"
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "missing closed inventory",
+    "rule": "cross-file-links",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "[map](missing.md)\n"
+      },
+      {
+        "path": "b.md",
+        "source": "# Heading\n"
+      }
+    ],
+    "expected": [
+      "a.md:1"
+    ]
+  },
+  {
+    "name": "partial inventory is unknown",
+    "rule": "cross-file-links",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "[map](missing.md)\n"
+      }
+    ],
+    "expected": [],
+    "complete": false,
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "known missing in partial inventory",
+    "rule": "cross-file-links",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "[map](missing.md)\n"
+      }
+    ],
+    "expected": [
+      "a.md:1"
+    ],
+    "complete": false,
+    "resources": [
+      {
+        "path": "missing.md",
+        "status": "missing"
+      }
+    ],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "resource inaccessible",
+    "rule": "cross-file-links",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "[map](other.md)\n"
+      },
+      {
+        "path": "b.md",
+        "source": "# Heading\n"
+      }
+    ],
+    "expected": [],
+    "resources": [
+      {
+        "path": "other.md",
+        "status": "inaccessible"
+      }
+    ],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "resource excluded",
+    "rule": "cross-file-links",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "[map](other.md)\n"
+      },
+      {
+        "path": "b.md",
+        "source": "# Heading\n"
+      }
+    ],
+    "expected": [],
+    "resources": [
+      {
+        "path": "other.md",
+        "status": "excluded"
+      }
+    ],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "resource unknown",
+    "rule": "cross-file-links",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "[map](other.md)\n"
+      },
+      {
+        "path": "b.md",
+        "source": "# Heading\n"
+      }
+    ],
+    "expected": [],
+    "resources": [
+      {
+        "path": "other.md",
+        "status": "unknown"
+      }
+    ],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "resource future",
+    "rule": "cross-file-links",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "[map](other.md)\n"
+      },
+      {
+        "path": "b.md",
+        "source": "# Heading\n"
+      }
+    ],
+    "expected": [],
+    "resources": [
+      {
+        "path": "other.md",
+        "status": "future"
+      }
+    ],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "present opaque resource",
+    "rule": "cross-file-links",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "[map](image.png)\n"
+      },
+      {
+        "path": "b.md",
+        "source": "# Heading\n"
+      }
+    ],
+    "expected": [],
+    "resources": [
+      {
+        "path": "image.png",
+        "status": "present"
+      }
+    ]
+  },
+  {
+    "name": "opaque target anchors unknown",
+    "rule": "cross-file-links",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "[map](image.png#tag)\n"
+      },
+      {
+        "path": "b.md",
+        "source": "# Heading\n"
+      }
+    ],
+    "expected": [],
+    "resources": [
+      {
+        "path": "image.png",
+        "status": "present"
+      }
+    ],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "target heading",
+    "rule": "cross-file-links",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "[map](b.md#heading)\n"
+      },
+      {
+        "path": "b.md",
+        "source": "# Heading\n"
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "missing target heading",
+    "rule": "cross-file-links",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "[map](b.md#absent)\n"
+      },
+      {
+        "path": "b.md",
+        "source": "# Heading\n"
+      }
+    ],
+    "expected": [
+      "a.md:1"
+    ]
+  },
+  {
+    "name": "exact target case",
+    "rule": "cross-file-links",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "[map](B.md)\n"
+      },
+      {
+        "path": "b.md",
+        "source": "# Heading\n"
+      }
+    ],
+    "expected": [
+      "a.md:1"
+    ]
+  },
+  {
+    "name": "exact fragment case",
+    "rule": "cross-file-links",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "[map](b.md#Heading)\n"
+      },
+      {
+        "path": "b.md",
+        "source": "# Heading\n"
+      }
+    ],
+    "expected": [
+      "a.md:1"
+    ]
+  },
+  {
+    "name": "duplicate slugs collision",
+    "rule": "cross-file-links",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "[map](b.md#a-1-1)\n"
+      },
+      {
+        "path": "b.md",
+        "source": "# A\n\n# A-1\n\n# A\n\n# A-1\n"
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "duplicate slug",
+    "rule": "cross-file-links",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "[map](b.md#a-2)\n"
+      },
+      {
+        "path": "b.md",
+        "source": "# A\n\n# A\n\n# A\n"
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "unicode slug",
+    "rule": "cross-file-links",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "[map](b.md#%C3%BCber)\n"
+      },
+      {
+        "path": "b.md",
+        "source": "# Über\n"
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "canonical slug remains distinct",
+    "rule": "cross-file-links",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "[map](b.md#e%CC%81)\n"
+      },
+      {
+        "path": "b.md",
+        "source": "# é\n"
+      }
+    ],
+    "expected": [
+      "a.md:1"
+    ]
+  },
+  {
+    "name": "unicode file spelling",
+    "rule": "cross-file-links",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "[map](%C3%A9.md)\n"
+      }
+    ],
+    "expected": [
+      "a.md:1"
+    ]
+  },
+  {
+    "name": "html id",
+    "rule": "cross-file-links",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "[map](b.md#custom)\n"
+      },
+      {
+        "path": "b.md",
+        "source": "<span id=\"custom\"></span>\n"
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "named anchor",
+    "rule": "cross-file-links",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "[map](b.md#custom)\n"
+      },
+      {
+        "path": "b.md",
+        "source": "<a name=\"custom\"></a>\n"
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "explicit anchor",
+    "rule": "cross-file-links",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "[map](b.md#chosen)\n"
+      },
+      {
+        "path": "b.md",
+        "source": "# Heading {#chosen}\n"
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "empty fragment needs only file",
+    "rule": "cross-file-links",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "[map](b.md#)\n"
+      },
+      {
+        "path": "b.md",
+        "source": "# Heading\n"
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "query ignored for lookup",
+    "rule": "cross-file-links",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "[map](b.md?x=3#heading)\n"
+      },
+      {
+        "path": "b.md",
+        "source": "# Heading\n"
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "remote ignored",
+    "rule": "cross-file-links",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "[map](https://example.invalid/map#x)\n"
+      },
+      {
+        "path": "b.md",
+        "source": "# Heading\n"
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "mail ignored",
+    "rule": "cross-file-links",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "[map](mailto:editor@example.invalid)\n"
+      },
+      {
+        "path": "b.md",
+        "source": "# Heading\n"
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "protocol relative ignored",
+    "rule": "cross-file-links",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "[map](//example.invalid/a)\n"
+      },
+      {
+        "path": "b.md",
+        "source": "# Heading\n"
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "encoded separator rejected",
+    "rule": "cross-file-links",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "[map](dir%2Fb.md)\n"
+      },
+      {
+        "path": "b.md",
+        "source": "# Heading\n"
+      }
+    ],
+    "expected": [],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "encoded backslash rejected",
+    "rule": "cross-file-links",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "[map](dir%5Cb.md)\n"
+      },
+      {
+        "path": "b.md",
+        "source": "# Heading\n"
+      }
+    ],
+    "expected": [],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "invalid percent rejected",
+    "rule": "cross-file-links",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "[map](b.md#%ZZ)\n"
+      },
+      {
+        "path": "b.md",
+        "source": "# Heading\n"
+      }
+    ],
+    "expected": [],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "invalid UTF8 rejected",
+    "rule": "cross-file-links",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "[map](b.md#%FF)\n"
+      },
+      {
+        "path": "b.md",
+        "source": "# Heading\n"
+      }
+    ],
+    "expected": [],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "root escape rejected",
+    "rule": "cross-file-links",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "[map](../b.md)\n"
+      },
+      {
+        "path": "b.md",
+        "source": "# Heading\n"
+      }
+    ],
+    "expected": [],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "no inferred html mapping",
+    "rule": "cross-file-links",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "[map](b.html)\n"
+      },
+      {
+        "path": "b.md",
+        "source": "# Heading\n"
+      }
+    ],
+    "expected": [
+      "a.md:1"
+    ]
+  },
+  {
+    "name": "top is not invented",
+    "rule": "cross-file-links",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "[map](b.md#top)\n"
+      },
+      {
+        "path": "b.md",
+        "source": "# Heading\n"
+      }
+    ],
+    "expected": [
+      "a.md:1"
+    ]
+  },
+  {
+    "name": "relative parent cycle",
+    "rule": "cross-file-links",
+    "documents": [
+      {
+        "path": "docs/a.md",
+        "source": "[b](../b.md#heading)\n"
+      },
+      {
+        "path": "b.md",
+        "source": "# Heading\n\n[a](docs/a.md)\n"
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "root relative key",
+    "rule": "cross-file-links",
+    "documents": [
+      {
+        "path": "docs/a.md",
+        "source": "[b](/b.md)\n"
+      },
+      {
+        "path": "b.md",
+        "source": "ok\n"
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "dot and encoded dot segments",
+    "rule": "cross-file-links",
+    "documents": [
+      {
+        "path": "docs/a.md",
+        "source": "[b](./%2E%2E/b.md)\n"
+      },
+      {
+        "path": "b.md",
+        "source": "ok\n"
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "same document fragment",
+    "rule": "cross-file-links",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "# Title\n\n[map](#title)\n"
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "missing same document fragment",
+    "rule": "cross-file-links",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "# Title\n\n[map](#missing)\n"
+      }
+    ],
+    "expected": [
+      "a.md:3"
+    ]
+  },
+  {
+    "name": "reference image destination",
+    "rule": "cross-file-links",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "![map][m]\n\n[m]: missing.png\n"
+      }
+    ],
+    "expected": [
+      "a.md:1"
+    ]
+  },
+  {
+    "name": "code and html links excluded",
+    "rule": "cross-file-links",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "`[x](missing.md)`\n\n```\n[x](missing.md)\n```\n\n<a href=\"missing.md\">x</a>\n"
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "directory exclusion covers descendants",
+    "rule": "cross-file-links",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "[x](private/map.md)\n"
+      }
+    ],
+    "expected": [],
+    "resources": [
+      {
+        "path": "private",
+        "status": "excluded",
+        "directory": true
+      }
+    ],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "exact child overrides excluded directory",
+    "rule": "cross-file-links",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "[x](private/map.md)\n"
+      }
+    ],
+    "expected": [],
+    "resources": [
+      {
+        "path": "private",
+        "status": "excluded",
+        "directory": true
+      },
+      {
+        "path": "private/map.md",
+        "status": "present"
+      }
+    ]
+  },
+  {
+    "name": "missing and unknown retained together",
+    "rule": "cross-file-links",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "[x](missing.md) [y](hidden.md)\n"
+      }
+    ],
+    "expected": [
+      "a.md:1"
+    ],
+    "resources": [
+      {
+        "path": "hidden.md",
+        "status": "unknown"
+      }
+    ],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "external reachable",
+    "rule": "external-link-status",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "[map](https://example.invalid)\n"
+      }
+    ],
+    "expected": [],
+    "receipts": [
+      {
+        "destination": "https://example.invalid",
+        "outcome": "reachable",
+        "status": null
+      }
+    ],
+    "completeness": "complete"
+  },
+  {
+    "name": "external client-error",
+    "rule": "external-link-status",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "[map](https://example.invalid)\n"
+      }
+    ],
+    "expected": [
+      "a.md:1"
+    ],
+    "receipts": [
+      {
+        "destination": "https://example.invalid",
+        "outcome": "client-error",
+        "status": 404
+      }
+    ],
+    "completeness": "complete"
+  },
+  {
+    "name": "external server-error",
+    "rule": "external-link-status",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "[map](https://example.invalid)\n"
+      }
+    ],
+    "expected": [
+      "a.md:1"
+    ],
+    "receipts": [
+      {
+        "destination": "https://example.invalid",
+        "outcome": "server-error",
+        "status": null
+      }
+    ],
+    "completeness": "complete"
+  },
+  {
+    "name": "external transport-error",
+    "rule": "external-link-status",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "[map](https://example.invalid)\n"
+      }
+    ],
+    "expected": [
+      "a.md:1"
+    ],
+    "receipts": [
+      {
+        "destination": "https://example.invalid",
+        "outcome": "transport-error",
+        "status": null
+      }
+    ],
+    "completeness": "complete"
+  },
+  {
+    "name": "external not-checked",
+    "rule": "external-link-status",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "[map](https://example.invalid)\n"
+      }
+    ],
+    "expected": [],
+    "receipts": [
+      {
+        "destination": "https://example.invalid",
+        "outcome": "not-checked",
+        "status": null
+      }
+    ],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "external future",
+    "rule": "external-link-status",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "[map](https://example.invalid)\n"
+      }
+    ],
+    "expected": [],
+    "receipts": [
+      {
+        "destination": "https://example.invalid",
+        "outcome": "future",
+        "status": null
+      }
+    ],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "missing receipt",
+    "rule": "external-link-status",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "[map](https://example.invalid)\n"
+      }
+    ],
+    "expected": [],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "receipt fragments exact",
+    "rule": "external-link-status",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "[map](https://example.invalid#tag)\n"
+      }
+    ],
+    "expected": [],
+    "receipts": [
+      {
+        "destination": "https://example.invalid",
+        "outcome": "reachable"
+      }
+    ],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "non HTTP excluded",
+    "rule": "external-link-status",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "[mail](mailto:a@example.invalid) [local](b.md)\n"
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "all failures retained despite unknown",
+    "rule": "external-link-status",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "[a](https://a.invalid) [b](https://b.invalid)\n"
+      }
+    ],
+    "expected": [
+      "a.md:1"
+    ],
+    "receipts": [
+      {
+        "destination": "https://a.invalid",
+        "outcome": "server-error"
+      }
+    ],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "paragraph duplicate",
+    "rule": "cross-file-duplicate-content",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "same **paragraph**.\n"
+      },
+      {
+        "path": "b.md",
+        "source": "same paragraph.\n"
+      }
+    ],
+    "expected": [
+      "a.md:1",
+      "b.md:1"
+    ],
+    "options": {
+      "minimum_bytes": 1
+    }
+  },
+  {
+    "name": "prose whitespace",
+    "rule": "cross-file-duplicate-content",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "same  paragraph.\n"
+      },
+      {
+        "path": "b.md",
+        "source": "same\nparagraph.\n"
+      }
+    ],
+    "expected": [
+      "a.md:1",
+      "b.md:1"
+    ],
+    "options": {
+      "minimum_bytes": 1
+    }
+  },
+  {
+    "name": "paragraph case distinct",
+    "rule": "cross-file-duplicate-content",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "Same paragraph.\n"
+      },
+      {
+        "path": "b.md",
+        "source": "same paragraph.\n"
+      }
+    ],
+    "expected": [],
+    "options": {
+      "minimum_bytes": 1
+    }
+  },
+  {
+    "name": "unicode spelling distinct",
+    "rule": "cross-file-duplicate-content",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "é\n"
+      },
+      {
+        "path": "b.md",
+        "source": "é\n"
+      }
+    ],
+    "expected": [],
+    "options": {
+      "minimum_bytes": 1
+    }
+  },
+  {
+    "name": "code only excluded",
+    "rule": "cross-file-duplicate-content",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "`hidden`\n"
+      },
+      {
+        "path": "b.md",
+        "source": "`hidden`\n"
+      }
+    ],
+    "expected": [],
+    "options": {
+      "minimum_bytes": 1
+    }
+  },
+  {
+    "name": "headings excluded",
+    "rule": "cross-file-duplicate-content",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "# Title\n"
+      },
+      {
+        "path": "b.md",
+        "source": "# Title\n"
+      }
+    ],
+    "expected": [],
+    "options": {
+      "minimum_bytes": 1
+    }
+  },
+  {
+    "name": "same document only",
+    "rule": "cross-file-duplicate-content",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "same paragraph.\n\nsame paragraph.\n"
+      }
+    ],
+    "expected": [],
+    "options": {
+      "minimum_bytes": 1
+    }
+  },
+  {
+    "name": "default duplicate threshold",
+    "rule": "cross-file-duplicate-content",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "short\n"
+      },
+      {
+        "path": "b.md",
+        "source": "short\n"
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "default long duplicate",
+    "rule": "cross-file-duplicate-content",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "A portable paragraph with enough original prose to exceed the default eighty byte comparison threshold.\n"
+      },
+      {
+        "path": "b.md",
+        "source": "A portable paragraph with enough original prose to exceed the default eighty byte comparison threshold.\n"
+      }
+    ],
+    "expected": [
+      "a.md:1",
+      "b.md:1"
+    ]
+  },
+  {
+    "name": "unique ids",
+    "rule": "cross-file-unique-frontmatter",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "---\nid: one\n---\n",
+        "extensions": [
+          "frontmatter"
+        ]
+      },
+      {
+        "path": "b.md",
+        "source": "---\nid: two\n---\n",
+        "extensions": [
+          "frontmatter"
+        ]
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "duplicate ids",
+    "rule": "cross-file-unique-frontmatter",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "---\nid: one\n---\n",
+        "extensions": [
+          "frontmatter"
+        ]
+      },
+      {
+        "path": "b.md",
+        "source": "---\nid: one\n---\n",
+        "extensions": [
+          "frontmatter"
+        ]
+      }
+    ],
+    "expected": [
+      "a.md:2",
+      "b.md:2"
+    ]
+  },
+  {
+    "name": "explicit null unique value",
+    "rule": "cross-file-unique-frontmatter",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "---\nid: null\n---\n",
+        "extensions": [
+          "frontmatter"
+        ]
+      },
+      {
+        "path": "b.md",
+        "source": "---\nid: null\n---\n",
+        "extensions": [
+          "frontmatter"
+        ]
+      }
+    ],
+    "expected": [
+      "a.md:2",
+      "b.md:2"
+    ]
+  },
+  {
+    "name": "absent field ignored",
+    "rule": "cross-file-unique-frontmatter",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "---\ntitle: x\n---\n",
+        "extensions": [
+          "frontmatter"
+        ]
+      },
+      {
+        "path": "b.md",
+        "source": "---\ntitle: x\n---\n",
+        "extensions": [
+          "frontmatter"
+        ]
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "numeric semantic equality",
+    "rule": "cross-file-unique-frontmatter",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "---\nid: 1\n---\n",
+        "extensions": [
+          "frontmatter"
+        ]
+      },
+      {
+        "path": "b.md",
+        "source": "---\nid: 1.0\n---\n",
+        "extensions": [
+          "frontmatter"
+        ]
+      }
+    ],
+    "expected": [
+      "a.md:2",
+      "b.md:2"
+    ]
+  },
+  {
+    "name": "object order ignored",
+    "rule": "cross-file-unique-frontmatter",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "---\nid: {a: 1, b: 2}\n---\n",
+        "extensions": [
+          "frontmatter"
+        ]
+      },
+      {
+        "path": "b.md",
+        "source": "---\nid: {b: 2, a: 1}\n---\n",
+        "extensions": [
+          "frontmatter"
+        ]
+      }
+    ],
+    "expected": [
+      "a.md:2",
+      "b.md:2"
+    ]
+  },
+  {
+    "name": "array order matters",
+    "rule": "cross-file-unique-frontmatter",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "---\nid: [1, 2]\n---\n",
+        "extensions": [
+          "frontmatter"
+        ]
+      },
+      {
+        "path": "b.md",
+        "source": "---\nid: [2, 1]\n---\n",
+        "extensions": [
+          "frontmatter"
+        ]
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "literal canonical strings distinct",
+    "rule": "cross-file-unique-frontmatter",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "---\nid: é\n---\n",
+        "extensions": [
+          "frontmatter"
+        ]
+      },
+      {
+        "path": "b.md",
+        "source": "---\nid: é\n---\n",
+        "extensions": [
+          "frontmatter"
+        ]
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "nested field",
+    "rule": "cross-file-unique-frontmatter",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "---\nmeta: {id: one}\n---\n",
+        "extensions": [
+          "frontmatter"
+        ]
+      },
+      {
+        "path": "b.md",
+        "source": "---\nmeta: {id: one}\n---\n",
+        "extensions": [
+          "frontmatter"
+        ]
+      }
+    ],
+    "expected": [
+      "a.md:2",
+      "b.md:2"
+    ],
+    "options": {
+      "fields": [
+        "/meta/id"
+      ]
+    }
+  },
+  {
+    "name": "invalid selector explicit skip",
+    "rule": "cross-file-unique-frontmatter",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "---\nid: x\n---\n",
+        "extensions": [
+          "frontmatter"
+        ]
+      },
+      {
+        "path": "b.md",
+        "source": "---\nid: x\n---\n",
+        "extensions": [
+          "frontmatter"
+        ]
+      }
+    ],
+    "expected": [],
+    "options": {
+      "fields": [
+        "/bad~2"
+      ]
+    },
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "duplicate metadata rejected",
+    "rule": "cross-file-unique-frontmatter",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "---\nid: x\nid: x\n---\n",
+        "extensions": [
+          "frontmatter"
+        ]
+      },
+      {
+        "path": "b.md",
+        "source": "---\nid: x\n---\n",
+        "extensions": [
+          "frontmatter"
+        ]
+      }
+    ],
+    "expected": [],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "no uniqueness fields",
+    "rule": "cross-file-unique-frontmatter",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "---\nid: x\n---\n",
+        "extensions": [
+          "frontmatter"
+        ]
+      },
+      {
+        "path": "b.md",
+        "source": "---\nid: x\n---\n",
+        "extensions": [
+          "frontmatter"
+        ]
+      }
+    ],
+    "expected": [],
+    "options": {
+      "fields": []
+    }
+  },
+  {
+    "name": "missing metadata extension on target",
+    "rule": "cross-file-unique-frontmatter",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "---\nid: x\n---\n",
+        "extensions": [
+          "frontmatter"
+        ]
+      },
+      {
+        "path": "b.md",
+        "source": "text\n"
+      }
+    ],
+    "expected": [],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "missing navigation input",
+    "rule": "site-navigation-targets",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "navigation source\n"
+      },
+      {
+        "path": "b.md",
+        "source": "# Heading\n"
+      }
+    ],
+    "expected": [],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "explicit empty navigation",
+    "rule": "site-navigation-targets",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "navigation source\n"
+      },
+      {
+        "path": "b.md",
+        "source": "# Heading\n"
+      }
+    ],
+    "expected": [],
+    "completeness": "complete",
+    "navigation": []
+  },
+  {
+    "name": "existing navigation",
+    "rule": "site-navigation-targets",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "navigation source\n"
+      },
+      {
+        "path": "b.md",
+        "source": "# Heading\n"
+      }
+    ],
+    "expected": [],
+    "completeness": "complete",
+    "navigation": [
+      {
+        "path": "a.md",
+        "destination": "b.md#heading"
+      }
+    ]
+  },
+  {
+    "name": "missing navigation",
+    "rule": "site-navigation-targets",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "navigation source\n"
+      },
+      {
+        "path": "b.md",
+        "source": "# Heading\n"
+      }
+    ],
+    "expected": [
+      "a.md:0"
+    ],
+    "completeness": "complete",
+    "navigation": [
+      {
+        "path": "a.md",
+        "destination": "absent.md"
+      }
+    ]
+  },
+  {
+    "name": "missing navigation anchor",
+    "rule": "site-navigation-targets",
+    "documents": [
+      {
+        "path": "a.md",
+        "source": "navigation source\n"
+      },
+      {
+        "path": "b.md",
+        "source": "# Heading\n"
+      }
+    ],
+    "expected": [
+      "a.md:0"
+    ],
+    "completeness": "complete",
+    "navigation": [
+      {
+        "path": "a.md",
+        "destination": "b.md#absent"
+      }
+    ]
+  },
+  {
+    "name": "file-extension map.md",
+    "rule": "file-extension",
+    "documents": [
+      {
+        "path": "map.md",
+        "source": ""
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "file-extension map.MD",
+    "rule": "file-extension",
+    "documents": [
+      {
+        "path": "map.MD",
+        "source": ""
+      }
+    ],
+    "expected": [
+      "map.MD:0"
+    ]
+  },
+  {
+    "name": "file-extension map.markdown",
+    "rule": "file-extension",
+    "documents": [
+      {
+        "path": "map.markdown",
+        "source": ""
+      }
+    ],
+    "expected": [
+      "map.markdown:0"
+    ]
+  },
+  {
+    "name": "file-extension map",
+    "rule": "file-extension",
+    "documents": [
+      {
+        "path": "map",
+        "source": ""
+      }
+    ],
+    "expected": [
+      "map:0"
+    ]
+  },
+  {
+    "name": "file-extension .md",
+    "rule": "file-extension",
+    "documents": [
+      {
+        "path": ".md",
+        "source": ""
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "file-extension docs/map.md",
+    "rule": "file-extension",
+    "documents": [
+      {
+        "path": "docs/map.md",
+        "source": ""
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "file-extension map.md.bak",
+    "rule": "file-extension",
+    "documents": [
+      {
+        "path": "map.md.bak",
+        "source": ""
+      }
+    ],
+    "expected": [
+      "map.md.bak:0"
+    ]
+  },
+  {
+    "name": "file-extension map.",
+    "rule": "file-extension",
+    "documents": [
+      {
+        "path": "map.",
+        "source": ""
+      }
+    ],
+    "expected": [
+      "map.:0"
+    ]
+  },
+  {
+    "name": "file-extension map.markdown",
+    "rule": "file-extension",
+    "documents": [
+      {
+        "path": "map.markdown",
+        "source": ""
+      }
+    ],
+    "expected": [],
+    "options": {
+      "extensions": [
+        "md",
+        "markdown"
+      ]
+    }
+  },
+  {
+    "name": "file-extension map.md",
+    "rule": "file-extension",
+    "documents": [
+      {
+        "path": "map.md",
+        "source": ""
+      }
+    ],
+    "expected": [],
+    "options": {
+      "extensions": [
+        "md",
+        "markdown"
+      ]
+    }
+  },
+  {
+    "name": "file-extension map.mdx",
+    "rule": "file-extension",
+    "documents": [
+      {
+        "path": "map.mdx",
+        "source": ""
+      }
+    ],
+    "expected": [
+      "map.mdx:0"
+    ],
+    "options": {
+      "extensions": [
+        "md",
+        "markdown"
+      ]
+    }
+  },
+  {
+    "name": "allowed-directories map.md",
+    "rule": "allowed-directories",
+    "documents": [
+      {
+        "path": "map.md",
+        "source": ""
+      }
+    ],
+    "expected": [
+      "map.md:0"
+    ],
+    "options": {
+      "directories": [
+        "docs"
+      ]
+    }
+  },
+  {
+    "name": "allowed-directories docs/map.md",
+    "rule": "allowed-directories",
+    "documents": [
+      {
+        "path": "docs/map.md",
+        "source": ""
+      }
+    ],
+    "expected": [],
+    "options": {
+      "directories": [
+        "docs"
+      ]
+    }
+  },
+  {
+    "name": "allowed-directories docs/deep/map.md",
+    "rule": "allowed-directories",
+    "documents": [
+      {
+        "path": "docs/deep/map.md",
+        "source": ""
+      }
+    ],
+    "expected": [],
+    "options": {
+      "directories": [
+        "docs"
+      ]
+    }
+  },
+  {
+    "name": "allowed-directories docs-other/map.md",
+    "rule": "allowed-directories",
+    "documents": [
+      {
+        "path": "docs-other/map.md",
+        "source": ""
+      }
+    ],
+    "expected": [
+      "docs-other/map.md:0"
+    ],
+    "options": {
+      "directories": [
+        "docs"
+      ]
+    }
+  },
+  {
+    "name": "allowed-directories map.md",
+    "rule": "allowed-directories",
+    "documents": [
+      {
+        "path": "map.md",
+        "source": ""
+      }
+    ],
+    "expected": [],
+    "options": {
+      "directories": [
+        "."
+      ],
+      "recursive": false
+    }
+  },
+  {
+    "name": "allowed-directories docs/map.md",
+    "rule": "allowed-directories",
+    "documents": [
+      {
+        "path": "docs/map.md",
+        "source": ""
+      }
+    ],
+    "expected": [
+      "docs/map.md:0"
+    ],
+    "options": {
+      "directories": [
+        "."
+      ],
+      "recursive": false
+    }
+  },
+  {
+    "name": "allowed-directories docs/map.md",
+    "rule": "allowed-directories",
+    "documents": [
+      {
+        "path": "docs/map.md",
+        "source": ""
+      }
+    ],
+    "expected": [],
+    "options": {
+      "directories": [
+        "docs"
+      ],
+      "recursive": false
+    }
+  },
+  {
+    "name": "allowed-directories docs/deep/map.md",
+    "rule": "allowed-directories",
+    "documents": [
+      {
+        "path": "docs/deep/map.md",
+        "source": ""
+      }
+    ],
+    "expected": [
+      "docs/deep/map.md:0"
+    ],
+    "options": {
+      "directories": [
+        "docs"
+      ],
+      "recursive": false
+    }
+  },
+  {
+    "name": "allowed-directories any/map.md",
+    "rule": "allowed-directories",
+    "documents": [
+      {
+        "path": "any/map.md",
+        "source": ""
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "file-name-articles the-map.md",
+    "rule": "file-name-articles",
+    "documents": [
+      {
+        "path": "the-map.md",
+        "source": ""
+      }
+    ],
+    "expected": [
+      "the-map.md:0"
+    ]
+  },
+  {
+    "name": "file-name-articles The_Map.md",
+    "rule": "file-name-articles",
+    "documents": [
+      {
+        "path": "The_Map.md",
+        "source": ""
+      }
+    ],
+    "expected": [
+      "The_Map.md:0"
+    ]
+  },
+  {
+    "name": "file-name-articles an-map.md",
+    "rule": "file-name-articles",
+    "documents": [
+      {
+        "path": "an-map.md",
+        "source": ""
+      }
+    ],
+    "expected": [
+      "an-map.md:0"
+    ]
+  },
+  {
+    "name": "file-name-articles a map.md",
+    "rule": "file-name-articles",
+    "documents": [
+      {
+        "path": "a map.md",
+        "source": ""
+      }
+    ],
+    "expected": [
+      "a map.md:0"
+    ]
+  },
+  {
+    "name": "file-name-articles theory.md",
+    "rule": "file-name-articles",
+    "documents": [
+      {
+        "path": "theory.md",
+        "source": ""
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "file-name-articles the.md",
+    "rule": "file-name-articles",
+    "documents": [
+      {
+        "path": "the.md",
+        "source": ""
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "file-name-articles boat.md",
+    "rule": "file-name-articles",
+    "documents": [
+      {
+        "path": "boat.md",
+        "source": ""
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "file-name-articles die-map.md",
+    "rule": "file-name-articles",
+    "documents": [
+      {
+        "path": "die-map.md",
+        "source": ""
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "file-name-articles die-map.md",
+    "rule": "file-name-articles",
+    "documents": [
+      {
+        "path": "die-map.md",
+        "source": ""
+      }
+    ],
+    "expected": [
+      "die-map.md:0"
+    ],
+    "options": {
+      "articles": [
+        "die"
+      ]
+    }
+  },
+  {
+    "name": "file-name-articles the-map.md",
+    "rule": "file-name-articles",
+    "documents": [
+      {
+        "path": "the-map.md",
+        "source": ""
+      }
+    ],
+    "expected": [],
+    "options": {
+      "articles": [
+        "die"
+      ]
+    }
+  },
+  {
+    "name": "file-name-characters map.md",
+    "rule": "file-name-characters",
+    "documents": [
+      {
+        "path": "map.md",
+        "source": ""
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "file-name-characters Map_2.0.md",
+    "rule": "file-name-characters",
+    "documents": [
+      {
+        "path": "Map_2.0.md",
+        "source": ""
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "file-name-characters bad name.md",
+    "rule": "file-name-characters",
+    "documents": [
+      {
+        "path": "bad name.md",
+        "source": ""
+      }
+    ],
+    "expected": [
+      "bad name.md:0"
+    ]
+  },
+  {
+    "name": "file-name-characters é.md",
+    "rule": "file-name-characters",
+    "documents": [
+      {
+        "path": "é.md",
+        "source": ""
+      }
+    ],
+    "expected": [
+      "é.md:0"
+    ]
+  },
+  {
+    "name": "file-name-characters é.md",
+    "rule": "file-name-characters",
+    "documents": [
+      {
+        "path": "é.md",
+        "source": ""
+      }
+    ],
+    "expected": [
+      "é.md:0"
+    ]
+  },
+  {
+    "name": "file-name-characters boat😀.md",
+    "rule": "file-name-characters",
+    "documents": [
+      {
+        "path": "boat😀.md",
+        "source": ""
+      }
+    ],
+    "expected": [
+      "boat😀.md:0"
+    ]
+  },
+  {
+    "name": "file-name-characters .md",
+    "rule": "file-name-characters",
+    "documents": [
+      {
+        "path": ".md",
+        "source": ""
+      }
+    ],
+    "expected": [
+      ".md:0"
+    ]
+  },
+  {
+    "name": "file-name-characters é.md",
+    "rule": "file-name-characters",
+    "documents": [
+      {
+        "path": "é.md",
+        "source": ""
+      }
+    ],
+    "expected": [],
+    "options": {
+      "unicode": true
+    }
+  },
+  {
+    "name": "file-name-characters é.md",
+    "rule": "file-name-characters",
+    "documents": [
+      {
+        "path": "é.md",
+        "source": ""
+      }
+    ],
+    "expected": [],
+    "options": {
+      "unicode": true
+    }
+  },
+  {
+    "name": "file-name-characters 中文.md",
+    "rule": "file-name-characters",
+    "documents": [
+      {
+        "path": "中文.md",
+        "source": ""
+      }
+    ],
+    "expected": [],
+    "options": {
+      "unicode": true
+    }
+  },
+  {
+    "name": "file-name-characters boat😀.md",
+    "rule": "file-name-characters",
+    "documents": [
+      {
+        "path": "boat😀.md",
+        "source": ""
+      }
+    ],
+    "expected": [
+      "boat😀.md:0"
+    ],
+    "options": {
+      "unicode": true
+    }
+  },
+  {
+    "name": "file-name-consecutive-dashes map--boat.md",
+    "rule": "file-name-consecutive-dashes",
+    "documents": [
+      {
+        "path": "map--boat.md",
+        "source": ""
+      }
+    ],
+    "expected": [
+      "map--boat.md:0"
+    ]
+  },
+  {
+    "name": "file-name-consecutive-dashes map-boat.md",
+    "rule": "file-name-consecutive-dashes",
+    "documents": [
+      {
+        "path": "map-boat.md",
+        "source": ""
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "file-name-consecutive-dashes map__boat.md",
+    "rule": "file-name-consecutive-dashes",
+    "documents": [
+      {
+        "path": "map__boat.md",
+        "source": ""
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "file-name-consecutive-dashes map--.md",
+    "rule": "file-name-consecutive-dashes",
+    "documents": [
+      {
+        "path": "map--.md",
+        "source": ""
+      }
+    ],
+    "expected": [
+      "map--.md:0"
+    ]
+  },
+  {
+    "name": "file-name-outer-dashes -map.md",
+    "rule": "file-name-outer-dashes",
+    "documents": [
+      {
+        "path": "-map.md",
+        "source": ""
+      }
+    ],
+    "expected": [
+      "-map.md:0"
+    ]
+  },
+  {
+    "name": "file-name-outer-dashes map-.md",
+    "rule": "file-name-outer-dashes",
+    "documents": [
+      {
+        "path": "map-.md",
+        "source": ""
+      }
+    ],
+    "expected": [
+      "map-.md:0"
+    ]
+  },
+  {
+    "name": "file-name-outer-dashes map-boat.md",
+    "rule": "file-name-outer-dashes",
+    "documents": [
+      {
+        "path": "map-boat.md",
+        "source": ""
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "file-name-outer-dashes -.md",
+    "rule": "file-name-outer-dashes",
+    "documents": [
+      {
+        "path": "-.md",
+        "source": ""
+      }
+    ],
+    "expected": [
+      "-.md:0"
+    ]
+  },
+  {
+    "name": "file-name-outer-dashes map–.md",
+    "rule": "file-name-outer-dashes",
+    "documents": [
+      {
+        "path": "map–.md",
+        "source": ""
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "file-name-mixed-case Map.md",
+    "rule": "file-name-mixed-case",
+    "documents": [
+      {
+        "path": "Map.md",
+        "source": ""
+      }
+    ],
+    "expected": [
+      "Map.md:0"
+    ]
+  },
+  {
+    "name": "file-name-mixed-case MAP.md",
+    "rule": "file-name-mixed-case",
+    "documents": [
+      {
+        "path": "MAP.md",
+        "source": ""
+      }
+    ],
+    "expected": [
+      "MAP.md:0"
+    ]
+  },
+  {
+    "name": "file-name-mixed-case map.md",
+    "rule": "file-name-mixed-case",
+    "documents": [
+      {
+        "path": "map.md",
+        "source": ""
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "file-name-mixed-case 中文.md",
+    "rule": "file-name-mixed-case",
+    "documents": [
+      {
+        "path": "中文.md",
+        "source": ""
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "file-name-mixed-case é.md",
+    "rule": "file-name-mixed-case",
+    "documents": [
+      {
+        "path": "é.md",
+        "source": ""
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "file-name-mixed-case É.md",
+    "rule": "file-name-mixed-case",
+    "documents": [
+      {
+        "path": "É.md",
+        "source": ""
+      }
+    ],
+    "expected": [
+      "É.md:0"
+    ]
+  },
+  {
+    "name": "file-name-mixed-case MAP.md",
+    "rule": "file-name-mixed-case",
+    "documents": [
+      {
+        "path": "MAP.md",
+        "source": ""
+      }
+    ],
+    "expected": [],
+    "options": {
+      "style": "either"
+    }
+  },
+  {
+    "name": "file-name-mixed-case map.md",
+    "rule": "file-name-mixed-case",
+    "documents": [
+      {
+        "path": "map.md",
+        "source": ""
+      }
+    ],
+    "expected": [],
+    "options": {
+      "style": "either"
+    }
+  },
+  {
+    "name": "file-name-mixed-case Map.md",
+    "rule": "file-name-mixed-case",
+    "documents": [
+      {
+        "path": "Map.md",
+        "source": ""
+      }
+    ],
+    "expected": [
+      "Map.md:0"
+    ],
+    "options": {
+      "style": "either"
+    }
+  },
+  {
+    "name": "file-name-mixed-case MAP.md",
+    "rule": "file-name-mixed-case",
+    "documents": [
+      {
+        "path": "MAP.md",
+        "source": ""
+      }
+    ],
+    "expected": [],
+    "options": {
+      "style": "uppercase"
+    }
+  },
+  {
+    "name": "file-name-mixed-case map.md",
+    "rule": "file-name-mixed-case",
+    "documents": [
+      {
+        "path": "map.md",
+        "source": ""
+      }
+    ],
+    "expected": [
+      "map.md:0"
+    ],
+    "options": {
+      "style": "uppercase"
+    }
+  },
+  {
+    "name": "file-name-mixed-case É.md",
+    "rule": "file-name-mixed-case",
+    "documents": [
+      {
+        "path": "É.md",
+        "source": ""
+      }
+    ],
+    "expected": [],
+    "options": {
+      "style": "uppercase"
+    }
+  }
+]

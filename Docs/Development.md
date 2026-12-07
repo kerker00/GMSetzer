@@ -48,7 +48,31 @@ Since 4 December 2026 CI runs only for release tags and on manual dispatch
 | WP17 links, references and images | #60 / `afb2239` | Seventeen native rules for literal URLs, link forms, titles and destinations, definition case/spacing/order/duplicates and heading anchors; no preset changes. MD034/MD039/MD054 accepted; MD011 blocked. Reference labels keep CommonMark matching (escapes and entities as written); all proposed edits require review. | 221 own cases; 82 pinned comparisons, 81 matching and one resolved-shortcut difference. macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3: Debug and Release pass 418 tests each (405 in 46 suites plus 13 corpus tests); all 652 CommonMark and 672 GFM IDs protected. macOS tools: 103 tests; ledger; six DocC archives; API 1108 declarations, additive; reference --check current. Minimum Swift 6.2, Apple cross-builds and benchmarks not run. |
 | WP18 tables and footnotes | #62 / `204b9d9` | Thirteen native rules for table blank lines, pipe and column style, hidden cells, orphaned rows, header formatting, indentation and sorting, and unused, empty, ordered, numbered and punctuation-adjacent footnotes; no preset changes. MD055/MD058/MD060 accepted. Padding proposals are safe; other proposals require review; nothing is moved or renumbered. | 112 own cases; 84 pinned comparisons, all matching. macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3: Debug and Release pass 429 tests each (416 in 47 suites plus 13 corpus tests); all 652 CommonMark and 672 GFM IDs protected. macOS tools: 103 tests; ledger; six DocC archives; API 1121 declarations, additive; reference --check current. Minimum Swift 6.2, Apple cross-builds and benchmarks not run. |
 | WP19 front matter and schemas | #63 / `3e6db7b` | Thirteen native metadata/schema rules, a reusable typed YAML/TOML subset reader, bounded compiled `gmsetzer.schema.v1` validation and explicit host title/timestamp inputs. Existing duplicate-key grammar expands without changing earlier key-only proposals. All new fixes require review; presets and accepted aliases are unchanged. | 101 own rule cases and typed API/adversarial tests. macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3: Debug and Release pass 449 tests each (436 in 48 suites plus 13 corpus tests). Tools: 103 tests; ledger; six DocC archives; frozen API 1224 declarations, additive; pinned reference --check current (884 cases, 64 configurations). Minimum Swift 6.2, Apple cross-builds, consumer UI, benchmarks and foreign metadata/schema parity not run. |
-| WP20 metrics and structure | Local, unmerged | Seventeen opt-in rules for required headings/content, empty sections, source/prose limits, paragraph/table metrics, configured terms/spellings/repetition, explicit token counts and paragraph layout. Cached scalar provenance, section prefix queries and bounded multi-pattern matching; every proposal requires review. Additive content category and option-aware availability; presets unchanged; MD043/MD044 stay unverified. | 153 own rule cases and nineteen focused Swift tests, including malformed-byte probes and review regressions. macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3: Debug and Release pass 468 tests each (455 in 49 suites plus 13 corpus tests); every protected CommonMark/GFM ID passes. Tools: 103 tests; ledger; six DocC archives; frozen API 1243 declarations, additive; pinned reference --check current at 884 cases and 64 configurations. Minimum Swift 6.2, Apple cross-builds, consumer UI, benchmarks and foreign metric parity not checked. |
+| WP20 metrics and structure | #64 / `bcde127` | Seventeen opt-in rules for required headings/content, empty sections, source/prose limits, paragraph/table metrics, configured terms/spellings/repetition, explicit token counts and paragraph layout. Cached scalar provenance, section prefix queries and bounded multi-pattern matching; every proposal requires review. Additive content category and option-aware availability; presets unchanged; MD043/MD044 stay unverified. | 153 own rule cases and nineteen focused Swift tests, including malformed-byte probes and review regressions. macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3: Debug and Release pass 468 tests each (455 in 49 suites plus 13 corpus tests); every protected CommonMark/GFM ID passes. Tools: 103 tests; ledger; six DocC archives; frozen API 1243 declarations, additive; pinned reference --check current at 884 cases and 64 configurations. Minimum Swift 6.2, Apple cross-builds, consumer UI, benchmarks and foreign metric parity not checked. |
+| WP21 workspace analysis | Local, unmerged | Twelve native workspace/filename rules; supplied parses, resources, HTTP receipts and navigation; exact keys, selectable base slugs, cross-file locations and dependency edges. No I/O, fixes, preset or alias changes. | 143 independently authored rule cases and nineteen focused workspace/API tests. macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3: Debug and Release pass 487 tests each (474 in 50 suites plus 13 corpus tests); all 652 CommonMark and 672 GFM IDs protected. Tools: 103 tests; ledger; six DocC archives; frozen API 1340 declarations, additive; documentation example typechecks; pinned reference --check unchanged at 884 cases and 64 configurations. Minimum Swift 6.2, Apple cross-builds, consumer UI, new benchmarks and foreign workspace/filename parity not checked. |
+
+WP21 implements the [workspace and filename contract](README.md#workspace-and-filename-rules).
+Shared bounded indexes resolve paths/anchors and compare prose paragraphs or
+selected semantic metadata values. Unknown/excluded/inaccessible data remain
+incomplete, including directory descendants; navigation locations retain exact
+snapshot boundaries. The same per-path settings, directives and finding budgets
+cover document and workspace rules. Seven filename checks need only a document
+key. Generated content validation remains WP22; six earlier packet-C IDs also
+remain outstanding. Rule-ID implementation coverage is 158/168 (about 94%),
+plus three legacy descriptors; this does not establish 1.1 acceptance or release.
+
+Final WP21 validation on 7 December 2026 used the exact 205-file source-only
+archive (package manifest, Sources, Tests, lint ledger, LICENSE and NOTICE),
+SHA-256 `1415a82b0f60bd8a009a9088abdb96ef521904e643b813ba675cfd115ae989c1`.
+Every archived file was compared with local bytes before transfer; the existing
+PowerG5 host reported Linux x86_64 / Swift 6.4.3 and the matching archive digest.
+No Git data, credentials, installs or additional execution environment were used.
+The final source passes Debug/Release on both hosts. Review corrections cover
+HTTP-only scope, failed-selector index accounting, excluded-paragraph budgets
+and byte-distinct canonical Unicode targets sharing one navigation location.
+All changed API/engine, rule/index, fixture and documentation slices were reviewed;
+no unresolved finding remains. The minimum Swift, cross-build, consumer and
+measurement gaps listed in the table remain open, as do the 1.1 release gates.
 
 WP20 implements the [structure and metric contract](README.md#document-structure-and-metric-rules).
 One bounded prose/outline pass retains scalar provenance and source-ordered
@@ -112,11 +136,12 @@ unavailable native rules, and remain blocked as executable aliases; no new
 foreign parity or preset member is claimed. Minimum Swift 6.2, Apple cross-builds,
 consumer UI, fresh benchmarks and foreign metric parity remain unvalidated.
 
-The executable catalogue covers 146 of the 168 planned native IDs, plus the
+The executable catalogue covers 158 of the 168 planned native IDs, plus the
 three legacy rules. Packet G has no missing native ID. Six earlier packet-C
 IDs (`file-name-heading`, `first-heading-level`, `heading-after-thematic-break`,
 `heading-capitalization`, `heading-formatting`, `heading-like-paragraph`) and
-all sixteen packet-H IDs remain. These counts describe implementation coverage;
+four packet-H generated-region IDs remain (`toc-sync`, `catalog-sync`,
+`include-sync`, `build-section-sync`). These counts describe implementation coverage;
 the 1.1 acceptance, performance, portability and release gates are still open.
 
 WP19 implements the [front-matter and schema contract](README.md#front-matter-and-schema-rules).

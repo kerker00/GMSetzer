@@ -83,7 +83,7 @@ public struct LintRuleCatalog: Sendable {
                 RecommendedRule.whitespace, RecommendedRule.hygiene, RecommendedRule.length, RecommendedRule.headingSpacing,
                 RecommendedRule.headingStructure, RecommendedRule.lists, RecommendedRule.inlineStyle, RecommendedRule.codeHTML,
                 RecommendedRule.linkDetails, RecommendedRule.tablesFootnotes, RecommendedRule.footnoteRules, RecommendedRule.frontmatter,
-                RecommendedRule.metricRules,
+                RecommendedRule.metricRules, ProjectRule.all,
             ]
             return try LintRuleCatalog(rules: groups.flatMap { $0 })
         } catch {

@@ -111,6 +111,7 @@ writer for `.gmsetzerlint.json`. See the
 [tables/footnotes](Docs/README.md#table-and-footnote-rules),
 [metadata/schemas](Docs/README.md#front-matter-and-schema-rules),
 [structure/metrics](Docs/README.md#document-structure-and-metric-rules),
+[workspace/filenames](Docs/README.md#workspace-and-filename-rules),
 [alias](Docs/README.md#markdownlint-aliases),
 [import](Docs/README.md#markdownlint-import) and
 [settings](Docs/README.md#host-settings-support) contracts.

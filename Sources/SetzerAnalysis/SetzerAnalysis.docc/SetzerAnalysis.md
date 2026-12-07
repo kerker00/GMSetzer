@@ -9,6 +9,8 @@ No rule is enabled by default. `NativeAnalyzer` supplies the three stable
 The additive `LintAnalyzer` catalogue is in development for 1.1 and also
 supports typed metadata, compiled native document schemas, structure checks,
 literal terminology rules and deterministic text metrics.
+`LintWorkspaceAnalyzer` jointly checks supplied parses, resource facts, explicit
+link receipts and navigation entries without filesystem or network access.
 Callers choose rule subsets and source-scoped suppressions. Findings and
 suggested fixes retain byte locations and original-byte preconditions, without
 UI, file I/O, implicit parsing or source mutation.
@@ -18,6 +20,18 @@ language tags, keys or invalid arguments retain a message's default text.
 Applications can use the stable key/argument catalogue for other translations.
 
 ## Topics
+
+### Workspace analysis (in development for 1.1)
+- ``LintWorkspaceAnalyzer``
+- ``LintWorkspaceSnapshot``
+- ``LintWorkspaceDocument``
+- ``WorkspaceLintReport``
+- ``LintWorkspaceFinding``
+- ``LintResourceFact``
+- ``LintLinkReceipt``
+- ``LintSlugPolicy``
+- ``LintNavigationEntry``
+- ``LintDependencyEdge``
 
 ### Native rules
 - ``NativeAnalyzer``
