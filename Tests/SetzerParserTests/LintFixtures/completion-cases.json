@@ -1,0 +1,1878 @@
+[
+  {
+    "name": "filename matching",
+    "rule": "file-name-heading",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "# Doc\n"
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "filename wrong",
+    "rule": "file-name-heading",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "# Different\n"
+      }
+    ],
+    "expected": [
+      "doc.md:1"
+    ]
+  },
+  {
+    "name": "filename missing",
+    "rule": "file-name-heading",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "text\n"
+      }
+    ],
+    "expected": [
+      "doc.md:0"
+    ]
+  },
+  {
+    "name": "filename empty",
+    "rule": "file-name-heading",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": ""
+      }
+    ],
+    "expected": [
+      "doc.md:0"
+    ]
+  },
+  {
+    "name": "filename level",
+    "rule": "file-name-heading",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "## Doc\n"
+      }
+    ],
+    "expected": [
+      "doc.md:1"
+    ]
+  },
+  {
+    "name": "filename configured level",
+    "rule": "file-name-heading",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "## Doc\n"
+      }
+    ],
+    "expected": [],
+    "options": {
+      "level": 2
+    }
+  },
+  {
+    "name": "filename format decoded",
+    "rule": "file-name-heading",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "# **Doc**\n"
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "filename preamble",
+    "rule": "file-name-heading",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "text\n\n# Doc\n"
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "filename nested is not title",
+    "rule": "file-name-heading",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "> # Doc\n"
+      }
+    ],
+    "expected": [
+      "doc.md:0"
+    ]
+  },
+  {
+    "name": "filename case exact",
+    "rule": "file-name-heading",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "# Doc\n"
+      }
+    ],
+    "expected": [
+      "doc.md:1"
+    ],
+    "options": {
+      "match_case": true
+    }
+  },
+  {
+    "name": "filename setext",
+    "rule": "file-name-heading",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "Doc\n===\n"
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "filename separators",
+    "rule": "file-name-heading",
+    "documents": [
+      {
+        "path": "blue-boat.md",
+        "source": "# Blue Boat\n"
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "filename literal separators",
+    "rule": "file-name-heading",
+    "documents": [
+      {
+        "path": "blue-boat.md",
+        "source": "# blue-boat\n"
+      }
+    ],
+    "expected": [],
+    "options": {
+      "separators": false
+    }
+  },
+  {
+    "name": "filename unicode identity",
+    "rule": "file-name-heading",
+    "documents": [
+      {
+        "path": "é.md",
+        "source": "# é\n"
+      }
+    ],
+    "expected": [
+      "é.md:1"
+    ]
+  },
+  {
+    "name": "absent",
+    "rule": "first-heading-level",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": ""
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "required empty",
+    "rule": "first-heading-level",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": ""
+      }
+    ],
+    "expected": [
+      "doc.md:0"
+    ],
+    "options": {
+      "required": true
+    }
+  },
+  {
+    "name": "first level",
+    "rule": "first-heading-level",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "### Start\n"
+      }
+    ],
+    "expected": [
+      "doc.md:1"
+    ]
+  },
+  {
+    "name": "expected level",
+    "rule": "first-heading-level",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "### Start\n"
+      }
+    ],
+    "expected": [],
+    "options": {
+      "level": 3
+    }
+  },
+  {
+    "name": "preamble",
+    "rule": "first-heading-level",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "text\n\n# Start\n"
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "ignore later level",
+    "rule": "first-heading-level",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "# Start\n\n### Next\n"
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "nested only",
+    "rule": "first-heading-level",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "> # Start\n"
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "nested not first",
+    "rule": "first-heading-level",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "> # Nested\n\n## Actual\n"
+      }
+    ],
+    "expected": [
+      "doc.md:3"
+    ]
+  },
+  {
+    "name": "setext level two",
+    "rule": "first-heading-level",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "Start\n---\n"
+      }
+    ],
+    "expected": [
+      "doc.md:1"
+    ]
+  },
+  {
+    "name": "code excluded",
+    "rule": "first-heading-level",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "```\n# Start\n```\n"
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "adjacent",
+    "rule": "heading-after-thematic-break",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "---\n# H\n"
+      }
+    ],
+    "expected": [
+      "doc.md:2"
+    ]
+  },
+  {
+    "name": "blank trivia",
+    "rule": "heading-after-thematic-break",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "---\n\n# H\n"
+      }
+    ],
+    "expected": [
+      "doc.md:3"
+    ]
+  },
+  {
+    "name": "comment interrupts",
+    "rule": "heading-after-thematic-break",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "---\n<!-- note -->\n\n# H\n"
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "paragraph interrupts",
+    "rule": "heading-after-thematic-break",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "---\n\ntext\n\n# H\n"
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "setext is heading",
+    "rule": "heading-after-thematic-break",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "Title\n---\n\n# H\n"
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "quote siblings",
+    "rule": "heading-after-thematic-break",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "> ---\n> # H\n"
+      }
+    ],
+    "expected": [
+      "doc.md:2"
+    ]
+  },
+  {
+    "name": "different container",
+    "rule": "heading-after-thematic-break",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "---\n\n> # H\n"
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "nested list siblings",
+    "rule": "heading-after-thematic-break",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "- ---\n  # H\n"
+      }
+    ],
+    "expected": [
+      "doc.md:2"
+    ]
+  },
+  {
+    "name": "no preceding break",
+    "rule": "heading-after-thematic-break",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "# H\n\n---\n"
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "code break excluded",
+    "rule": "heading-after-thematic-break",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "```\n---\n```\n\n# H\n"
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "sentence lower",
+    "rule": "heading-capitalization",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "# lower title\n"
+      }
+    ],
+    "expected": [
+      "doc.md:1"
+    ]
+  },
+  {
+    "name": "sentence proper names",
+    "rule": "heading-capitalization",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "# Upper iOS\n"
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "sentence symbols",
+    "rule": "heading-capitalization",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "# 123 blue\n"
+      }
+    ],
+    "expected": [
+      "doc.md:1"
+    ]
+  },
+  {
+    "name": "uncased prefix",
+    "rule": "heading-capitalization",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "# 中文 blue\n"
+      }
+    ],
+    "expected": [
+      "doc.md:1"
+    ]
+  },
+  {
+    "name": "accent uppercase",
+    "rule": "heading-capitalization",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "# Élan\n"
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "accent lower",
+    "rule": "heading-capitalization",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "# élan\n"
+      }
+    ],
+    "expected": [
+      "doc.md:1"
+    ]
+  },
+  {
+    "name": "combining upper",
+    "rule": "heading-capitalization",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "# Élan\n"
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "word title",
+    "rule": "heading-capitalization",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "# Blue boat\n"
+      }
+    ],
+    "expected": [
+      "doc.md:1"
+    ],
+    "options": {
+      "style": "title"
+    }
+  },
+  {
+    "name": "title done",
+    "rule": "heading-capitalization",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "# Blue Boat\n"
+      }
+    ],
+    "expected": [],
+    "options": {
+      "style": "title"
+    }
+  },
+  {
+    "name": "title exceptions",
+    "rule": "heading-capitalization",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "# Blue iOS\n"
+      }
+    ],
+    "expected": [],
+    "options": {
+      "style": "title",
+      "exceptions": [
+        "iOS"
+      ]
+    }
+  },
+  {
+    "name": "sentence exception occupies first",
+    "rule": "heading-capitalization",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "# iOS boat\n"
+      }
+    ],
+    "expected": [],
+    "options": {
+      "exceptions": [
+        "iOS"
+      ]
+    }
+  },
+  {
+    "name": "lowercase",
+    "rule": "heading-capitalization",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "# Blue\n"
+      }
+    ],
+    "expected": [
+      "doc.md:1"
+    ],
+    "options": {
+      "style": "lowercase"
+    }
+  },
+  {
+    "name": "uppercase",
+    "rule": "heading-capitalization",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "# BLUE\n"
+      }
+    ],
+    "expected": [],
+    "options": {
+      "style": "uppercase"
+    }
+  },
+  {
+    "name": "unicode expansion",
+    "rule": "heading-capitalization",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "# ß\n"
+      }
+    ],
+    "expected": [
+      "doc.md:1"
+    ],
+    "options": {
+      "style": "uppercase"
+    }
+  },
+  {
+    "name": "CJK only",
+    "rule": "heading-capitalization",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "# 中文\n"
+      }
+    ],
+    "expected": [],
+    "options": {
+      "style": "title"
+    }
+  },
+  {
+    "name": "empty heading",
+    "rule": "heading-capitalization",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "#\n"
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "decoded entity",
+    "rule": "heading-capitalization",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "# &#98;lue\n"
+      }
+    ],
+    "expected": [
+      "doc.md:1"
+    ]
+  },
+  {
+    "name": "inline code text",
+    "rule": "heading-capitalization",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "# `blue` Boat\n"
+      }
+    ],
+    "expected": [
+      "doc.md:1"
+    ]
+  },
+  {
+    "name": "emphasis",
+    "rule": "heading-formatting",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "# *H*\n"
+      }
+    ],
+    "expected": [
+      "doc.md:1"
+    ]
+  },
+  {
+    "name": "outermost strong",
+    "rule": "heading-formatting",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "# **H *nested***\n"
+      }
+    ],
+    "expected": [
+      "doc.md:1"
+    ]
+  },
+  {
+    "name": "code",
+    "rule": "heading-formatting",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "# `H`\n"
+      }
+    ],
+    "expected": [
+      "doc.md:1"
+    ]
+  },
+  {
+    "name": "link",
+    "rule": "heading-formatting",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "# [H](x)\n"
+      }
+    ],
+    "expected": [
+      "doc.md:1"
+    ]
+  },
+  {
+    "name": "image",
+    "rule": "heading-formatting",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "# ![H](x)\n"
+      }
+    ],
+    "expected": [
+      "doc.md:1"
+    ]
+  },
+  {
+    "name": "HTML nodes",
+    "rule": "heading-formatting",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "# <b>H</b>\n"
+      }
+    ],
+    "expected": [
+      "doc.md:1",
+      "doc.md:1"
+    ]
+  },
+  {
+    "name": "plain",
+    "rule": "heading-formatting",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "# H\n"
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "escaped",
+    "rule": "heading-formatting",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "# \\*H\\*\n"
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "entity",
+    "rule": "heading-formatting",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "# &ast;H&ast;\n"
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "allowed strong",
+    "rule": "heading-formatting",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "# **H**\n"
+      }
+    ],
+    "expected": [],
+    "options": {
+      "allowed": [
+        "strong"
+      ]
+    }
+  },
+  {
+    "name": "inspect allowed outer",
+    "rule": "heading-formatting",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "# **H *nested***\n"
+      }
+    ],
+    "expected": [
+      "doc.md:1"
+    ],
+    "options": {
+      "allowed": [
+        "strong"
+      ]
+    }
+  },
+  {
+    "name": "unknown option kind",
+    "rule": "heading-formatting",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "# H\n"
+      }
+    ],
+    "expected": [],
+    "options": {
+      "allowed": [
+        "future"
+      ]
+    },
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "seven",
+    "rule": "heading-like-paragraph",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "####### H\n"
+      }
+    ],
+    "expected": [
+      "doc.md:1"
+    ]
+  },
+  {
+    "name": "eight",
+    "rule": "heading-like-paragraph",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "######## H\n"
+      }
+    ],
+    "expected": [
+      "doc.md:1"
+    ]
+  },
+  {
+    "name": "no following space",
+    "rule": "heading-like-paragraph",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "#######H\n"
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "escaped",
+    "rule": "heading-like-paragraph",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "\\####### H\n"
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "entity",
+    "rule": "heading-like-paragraph",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "&#35;###### H\n"
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "code",
+    "rule": "heading-like-paragraph",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "`####### H`\n"
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "fenced",
+    "rule": "heading-like-paragraph",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "```\n####### H\n```\n"
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "indented",
+    "rule": "heading-like-paragraph",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "    ####### H\n"
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "quote",
+    "rule": "heading-like-paragraph",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "> ####### H\n"
+      }
+    ],
+    "expected": [
+      "doc.md:1"
+    ]
+  },
+  {
+    "name": "list",
+    "rule": "heading-like-paragraph",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "- ####### H\n"
+      }
+    ],
+    "expected": [
+      "doc.md:1"
+    ]
+  },
+  {
+    "name": "continuation",
+    "rule": "heading-like-paragraph",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "text\n####### H\n"
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "six valid",
+    "rule": "heading-like-paragraph",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "###### H\n"
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "no text",
+    "rule": "heading-like-paragraph",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "#######\n"
+      }
+    ],
+    "expected": [
+      "doc.md:1"
+    ]
+  },
+  {
+    "name": "BOM",
+    "rule": "heading-like-paragraph",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "﻿####### H\n"
+      }
+    ],
+    "expected": [
+      "doc.md:1"
+    ]
+  },
+  {
+    "name": "tab",
+    "rule": "heading-like-paragraph",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "#######\tH\n"
+      }
+    ],
+    "expected": [
+      "doc.md:1"
+    ]
+  },
+  {
+    "name": "current toc",
+    "rule": "toc-sync",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "# Title\n\n<!-- gmsetzer:toc:start -->\n- [Start](#start)\n<!-- gmsetzer:toc:end -->\n\n## Start\n"
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "stale toc",
+    "rule": "toc-sync",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "# Title\n\n<!-- gmsetzer:toc:start -->\nold\n<!-- gmsetzer:toc:end -->\n\n## Start\n"
+      }
+    ],
+    "expected": [
+      "doc.md:4"
+    ]
+  },
+  {
+    "name": "empty toc",
+    "rule": "toc-sync",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "# Title\n\n<!-- gmsetzer:toc:start -->\n<!-- gmsetzer:toc:end -->\n\n## Start\n"
+      }
+    ],
+    "expected": [
+      "doc.md:4"
+    ]
+  },
+  {
+    "name": "no selected headings",
+    "rule": "toc-sync",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "# Title\n\n<!-- gmsetzer:toc:start -->\n<!-- gmsetzer:toc:end -->\n\n# Other title\n"
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "minimum option",
+    "rule": "toc-sync",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "# Title\n\n<!-- gmsetzer:toc:start -->\n- [Other title](#other-title)\n<!-- gmsetzer:toc:end -->\n\n# Other title\n"
+      }
+    ],
+    "expected": [
+      "doc.md:4"
+    ],
+    "options": {
+      "minimum_level": 1
+    }
+  },
+  {
+    "name": "minimum includes title",
+    "rule": "toc-sync",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "<!-- gmsetzer:toc:start -->\n- [Title](#title)\n<!-- gmsetzer:toc:end -->\n\n# Title\n"
+      }
+    ],
+    "expected": [],
+    "options": {
+      "minimum_level": 1
+    }
+  },
+  {
+    "name": "nested toc",
+    "rule": "toc-sync",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "# Title\n\n<!-- gmsetzer:toc:start -->\n- [Start](#start)\n  - [Deep](#deep)\n<!-- gmsetzer:toc:end -->\n\n## Start\n\n### Deep\n"
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "maximum level",
+    "rule": "toc-sync",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "# Title\n\n<!-- gmsetzer:toc:start -->\n- [Start](#start)\n<!-- gmsetzer:toc:end -->\n\n## Start\n\n### Deep\n"
+      }
+    ],
+    "expected": [],
+    "options": {
+      "maximum_level": 2
+    }
+  },
+  {
+    "name": "duplicate toc anchors",
+    "rule": "toc-sync",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "# Title\n\n<!-- gmsetzer:toc:start -->\n- [A](#a)\n- [A](#a-1)\n<!-- gmsetzer:toc:end -->\n\n## A\n\n## A\n"
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "unicode toc",
+    "rule": "toc-sync",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "# Title\n\n<!-- gmsetzer:toc:start -->\n- [Über](#%C3%BCber)\n<!-- gmsetzer:toc:end -->\n\n## Über\n"
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "punctuation label",
+    "rule": "toc-sync",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "# Title\n\n<!-- gmsetzer:toc:start -->\n- [A \\[B\\]](#a-b)\n<!-- gmsetzer:toc:end -->\n\n## A [B]\n"
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "format decoded toc",
+    "rule": "toc-sync",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "# Title\n\n<!-- gmsetzer:toc:start -->\n- [Blue](#blue)\n<!-- gmsetzer:toc:end -->\n\n## **Blue**\n"
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "stale body headings excluded",
+    "rule": "toc-sync",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "# Title\n\n<!-- gmsetzer:toc:start -->\n# Wrong\n<!-- gmsetzer:toc:end -->\n\n## Start\n"
+      }
+    ],
+    "expected": [
+      "doc.md:4"
+    ]
+  },
+  {
+    "name": "no toc optional",
+    "rule": "toc-sync",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "## Start\n"
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "no toc required",
+    "rule": "toc-sync",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "## Start\n"
+      }
+    ],
+    "expected": [
+      "doc.md:0"
+    ],
+    "options": {
+      "required": true
+    }
+  },
+  {
+    "name": "code markers ignored",
+    "rule": "toc-sync",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "```\n<!-- gmsetzer:toc:start -->\n<!-- gmsetzer:toc:end -->\n```\n\n## Start\n"
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "quoted markers ignored",
+    "rule": "toc-sync",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "> <!-- gmsetzer:toc:start -->\n> <!-- gmsetzer:toc:end -->\n\n## Start\n"
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "raw HTML marker ignored",
+    "rule": "toc-sync",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "<script>\n<!-- gmsetzer:toc:start -->\n<!-- gmsetzer:toc:end -->\n</script>\n"
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "attribute marker ignored",
+    "rule": "toc-sync",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "<div title=\"<!-- gmsetzer:toc:start -->\">x</div>\n"
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "unpaired marker incomplete",
+    "rule": "toc-sync",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "<!-- gmsetzer:toc:start -->\ntext\n"
+      }
+    ],
+    "expected": [],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "closing marker incomplete",
+    "rule": "toc-sync",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "<!-- gmsetzer:toc:end -->\n"
+      }
+    ],
+    "expected": [],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "nested marker incomplete",
+    "rule": "toc-sync",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "<!-- gmsetzer:toc:start -->\n<!-- gmsetzer:toc:start -->\n<!-- gmsetzer:toc:end -->\n<!-- gmsetzer:toc:end -->\n"
+      }
+    ],
+    "expected": [],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "reversed levels incomplete",
+    "rule": "toc-sync",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": ""
+      }
+    ],
+    "expected": [],
+    "options": {
+      "minimum_level": 5,
+      "maximum_level": 2
+    },
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "CRLF toc",
+    "rule": "toc-sync",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "<!-- gmsetzer:toc:start -->\r\n- [Start](#start)\r\n<!-- gmsetzer:toc:end -->\r\n\r\n## Start\r\n"
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "CR toc",
+    "rule": "toc-sync",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "<!-- gmsetzer:toc:start -->\r- [Start](#start)\r<!-- gmsetzer:toc:end -->\r\r## Start\r"
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "include True",
+    "rule": "include-sync",
+    "mode": "workspace",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "fresh\n",
+        "regions": [
+          {
+            "kind": "include",
+            "lower": 0,
+            "upper": 6,
+            "inputs": [
+              "input.md"
+            ]
+          }
+        ]
+      },
+      {
+        "path": "input.md",
+        "source": "fresh\n",
+        "regions": []
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "include False",
+    "rule": "include-sync",
+    "mode": "workspace",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "old\n",
+        "regions": [
+          {
+            "kind": "include",
+            "lower": 0,
+            "upper": 4,
+            "inputs": [
+              "input.md"
+            ]
+          }
+        ]
+      },
+      {
+        "path": "input.md",
+        "source": "fresh\n",
+        "regions": []
+      }
+    ],
+    "expected": [
+      "doc.md:1"
+    ]
+  },
+  {
+    "name": "include explicit slice",
+    "rule": "include-sync",
+    "mode": "workspace",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "slice\n",
+        "regions": [
+          {
+            "kind": "include",
+            "lower": 0,
+            "upper": 6,
+            "inputs": [
+              "input.md"
+            ],
+            "inputLower": 7,
+            "inputUpper": 13
+          }
+        ]
+      },
+      {
+        "path": "input.md",
+        "source": "before\nslice\nafter\n",
+        "regions": []
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "include missing parse",
+    "rule": "include-sync",
+    "mode": "workspace",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "old\n",
+        "regions": [
+          {
+            "kind": "include",
+            "lower": 0,
+            "upper": 4,
+            "inputs": [
+              "missing.md"
+            ]
+          }
+        ]
+      }
+    ],
+    "expected": [],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "include empty bytes",
+    "rule": "include-sync",
+    "mode": "workspace",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "old\n",
+        "regions": [
+          {
+            "kind": "include",
+            "lower": 0,
+            "upper": 4,
+            "inputs": [
+              "input.md"
+            ]
+          }
+        ]
+      },
+      {
+        "path": "input.md",
+        "source": "",
+        "regions": []
+      }
+    ],
+    "expected": [
+      "doc.md:1"
+    ]
+  },
+  {
+    "name": "include exact endings",
+    "rule": "include-sync",
+    "mode": "workspace",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "fresh\r\n",
+        "regions": [
+          {
+            "kind": "include",
+            "lower": 0,
+            "upper": 7,
+            "inputs": [
+              "input.md"
+            ]
+          }
+        ]
+      },
+      {
+        "path": "input.md",
+        "source": "fresh\n",
+        "regions": []
+      }
+    ],
+    "expected": [
+      "doc.md:1"
+    ]
+  },
+  {
+    "name": "include nonrecursive self",
+    "rule": "include-sync",
+    "mode": "workspace",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "same\n",
+        "regions": [
+          {
+            "kind": "include",
+            "lower": 0,
+            "upper": 5,
+            "inputs": [
+              "doc.md"
+            ]
+          }
+        ]
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "generated context absent",
+    "rule": "include-sync",
+    "mode": "workspace",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "text\n"
+      }
+    ],
+    "expected": [],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "generated context empty",
+    "rule": "include-sync",
+    "mode": "workspace",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "text\n",
+        "regions": []
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "catalog True",
+    "rule": "catalog-sync",
+    "mode": "workspace",
+    "documents": [
+      {
+        "path": "index.md",
+        "source": "- [Blue](docs/blue.md)\n",
+        "regions": [
+          {
+            "kind": "catalog",
+            "lower": 0,
+            "upper": 23,
+            "inputs": [
+              "docs/blue.md"
+            ]
+          }
+        ]
+      },
+      {
+        "path": "docs/blue.md",
+        "source": "# Blue\n",
+        "regions": []
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "catalog False",
+    "rule": "catalog-sync",
+    "mode": "workspace",
+    "documents": [
+      {
+        "path": "index.md",
+        "source": "old\n",
+        "regions": [
+          {
+            "kind": "catalog",
+            "lower": 0,
+            "upper": 4,
+            "inputs": [
+              "docs/blue.md"
+            ]
+          }
+        ]
+      },
+      {
+        "path": "docs/blue.md",
+        "source": "# Blue\n",
+        "regions": []
+      }
+    ],
+    "expected": [
+      "index.md:1"
+    ]
+  },
+  {
+    "name": "catalog preserves input order",
+    "rule": "catalog-sync",
+    "mode": "workspace",
+    "documents": [
+      {
+        "path": "docs/index.md",
+        "source": "- [Zed](../z.md)\n- [Alpha](a.md)\n",
+        "regions": [
+          {
+            "kind": "catalog",
+            "lower": 0,
+            "upper": 33,
+            "inputs": [
+              "z.md",
+              "docs/a.md"
+            ]
+          }
+        ]
+      },
+      {
+        "path": "docs/a.md",
+        "source": "# Alpha\n",
+        "regions": []
+      },
+      {
+        "path": "z.md",
+        "source": "# Zed\n",
+        "regions": []
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "catalog unicode escaped key",
+    "rule": "catalog-sync",
+    "mode": "workspace",
+    "documents": [
+      {
+        "path": "index.md",
+        "source": "- [Über](%C3%BCber%23map.md)\n",
+        "regions": [
+          {
+            "kind": "catalog",
+            "lower": 0,
+            "upper": 30,
+            "inputs": [
+              "über#map.md"
+            ]
+          }
+        ]
+      },
+      {
+        "path": "über#map.md",
+        "source": "# Über\n",
+        "regions": []
+      }
+    ],
+    "expected": []
+  },
+  {
+    "name": "catalog missing title incomplete",
+    "rule": "catalog-sync",
+    "mode": "workspace",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "old\n",
+        "regions": [
+          {
+            "kind": "catalog",
+            "lower": 0,
+            "upper": 4,
+            "inputs": [
+              "input.md"
+            ]
+          }
+        ]
+      },
+      {
+        "path": "input.md",
+        "source": "text\n",
+        "regions": []
+      }
+    ],
+    "expected": [],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "catalog empty list",
+    "rule": "catalog-sync",
+    "mode": "workspace",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "old\n",
+        "regions": [
+          {
+            "kind": "catalog",
+            "lower": 0,
+            "upper": 4,
+            "inputs": []
+          }
+        ]
+      }
+    ],
+    "expected": [
+      "doc.md:1"
+    ]
+  },
+  {
+    "name": "current build",
+    "rule": "build-section-sync",
+    "mode": "workspace",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "new\n",
+        "regions": [
+          {
+            "kind": "build",
+            "lower": 0,
+            "upper": 4,
+            "inputs": [
+              "input.md"
+            ],
+            "contentKey": "out.bin",
+            "snapshots": {
+              "input.md": "input\n"
+            }
+          }
+        ]
+      },
+      {
+        "path": "input.md",
+        "source": "input\n",
+        "regions": []
+      }
+    ],
+    "expected": [],
+    "completeness": "complete",
+    "generatedContent": {
+      "out.bin": "new\n"
+    }
+  },
+  {
+    "name": "different build",
+    "rule": "build-section-sync",
+    "mode": "workspace",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "old\n",
+        "regions": [
+          {
+            "kind": "build",
+            "lower": 0,
+            "upper": 4,
+            "inputs": [
+              "input.md"
+            ],
+            "contentKey": "out.bin",
+            "snapshots": {
+              "input.md": "input\n"
+            }
+          }
+        ]
+      },
+      {
+        "path": "input.md",
+        "source": "input\n",
+        "regions": []
+      }
+    ],
+    "expected": [
+      "doc.md:1"
+    ],
+    "completeness": "complete",
+    "generatedContent": {
+      "out.bin": "new\n"
+    }
+  },
+  {
+    "name": "stale build receipt",
+    "rule": "build-section-sync",
+    "mode": "workspace",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "old\n",
+        "regions": [
+          {
+            "kind": "build",
+            "lower": 0,
+            "upper": 4,
+            "inputs": [
+              "input.md"
+            ],
+            "contentKey": "out.bin",
+            "snapshots": {
+              "input.md": "old input\n"
+            }
+          }
+        ]
+      },
+      {
+        "path": "input.md",
+        "source": "input\n",
+        "regions": []
+      }
+    ],
+    "expected": [],
+    "completeness": "incomplete-context",
+    "generatedContent": {
+      "out.bin": "new\n"
+    }
+  },
+  {
+    "name": "build no declared inputs",
+    "rule": "build-section-sync",
+    "mode": "workspace",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "new\n",
+        "regions": [
+          {
+            "kind": "build",
+            "lower": 0,
+            "upper": 4,
+            "inputs": [],
+            "contentKey": "out.bin"
+          }
+        ]
+      }
+    ],
+    "expected": [],
+    "generatedContent": {
+      "out.bin": "new\n"
+    }
+  },
+  {
+    "name": "missing build output",
+    "rule": "build-section-sync",
+    "mode": "workspace",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "old\n",
+        "regions": [
+          {
+            "kind": "build",
+            "lower": 0,
+            "upper": 4,
+            "inputs": [],
+            "contentKey": "out.bin"
+          }
+        ]
+      }
+    ],
+    "expected": [],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "missing build snapshot identities",
+    "rule": "build-section-sync",
+    "mode": "workspace",
+    "documents": [
+      {
+        "path": "doc.md",
+        "source": "old\n",
+        "regions": [
+          {
+            "kind": "build",
+            "lower": 0,
+            "upper": 4,
+            "inputs": [
+              "input.md"
+            ],
+            "contentKey": "out.bin"
+          }
+        ]
+      },
+      {
+        "path": "input.md",
+        "source": "text\n",
+        "regions": []
+      }
+    ],
+    "expected": [],
+    "completeness": "incomplete-context",
+    "generatedContent": {
+      "out.bin": "new\n"
+    }
+  }
+]

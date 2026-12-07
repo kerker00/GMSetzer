@@ -8,8 +8,9 @@
 [![CommonMark](https://img.shields.io/badge/CommonMark-652%2F652-brightgreen)](Tests/SetzerSpecTests/Resources/README.md)
 [![GFM](https://img.shields.io/badge/GFM-672%2F672-brightgreen)](Tests/SetzerSpecTests/Resources/README.md)
 
-A pure Swift Markdown parser with CommonMark, GitHub Flavored Markdown,
-optional extensions, exact source positions and safe-default HTML output.
+A pure Swift Markdown toolkit with CommonMark and GitHub Flavored Markdown
+parsing, HTML rendering, optional extensions and exact source positions.
+Configurable native Markdown linting is in development for 1.1.
 The library has no runtime dependencies and supports Linux.
 
 Developed by **Markus Müller** with assistance from **Claude (Anthropic)**
@@ -36,6 +37,69 @@ Raw HTML is escaped by default, HTML comments are omitted, and dangerous URL
 schemes are neutralised. Allowing raw HTML is explicit; it does not sanitise
 HTML supplied by your own renderer hooks.
 
+## GMSetzer Lint — 1.1 in development
+
+The development catalogue implements **all 168 planned native rule IDs**, plus
+three legacy rules. Rules are opt-in and analyze existing parses or explicitly
+supplied workspace snapshots. The library never discovers files, makes network
+requests or executes build commands.
+
+- **Configuration and settings:** JSON/JSONC layers, presets, per-path overrides,
+  scoped inline suppressions and markdownlint configuration import, including a
+  supported YAML subset. Host applications get typed option controls, defaults,
+  availability, reset/difference helpers and a configuration writer.
+- **Document checks:** whitespace, text hygiene, headings, lists, quotes, inline
+  style, code, HTML, links, images, tables and footnotes; typed front matter and
+  portable schemas; document structure, terminology, explicit text metrics and
+  token budgets. Unsupported foreign grammars are reported explicitly.
+- **Workspace checks:** filename and directory conventions, local links and
+  fragments, caller-selected slugs, duplicate paragraphs, unique metadata,
+  supplied navigation targets and HTTP status receipts. Unknown, excluded or
+  inaccessible targets remain incomplete instead of becoming missing-file errors.
+- **Generated content:** validate tables of contents, document catalogs, exact
+  included source slices and supplied build output. Build receipts use complete
+  input snapshot identities to detect stale declared inputs.
+- **Findings and advisory fixes:** exact source locations, English/German
+  messages and fix-safety metadata. Suggested edits retain original-byte
+  preconditions; review and consent requirements remain explicit.
+
+Thirty-seven markdownlint rule numbers are accepted aliases after executed
+comparisons with the pinned reference. Other foreign mappings retain their
+recorded unverified or differing status. Native rule-ID coverage does not imply
+full reference parity or release acceptance.
+
+With a development revision containing the 1.1 API:
+
+```swift
+import GMSetzer
+
+let document = MarkdownParser().parse("## Start\n\n#### Details\n")
+let configuration = LintConfigurationCompiler.compile([
+    LintConfigurationLayer(origin: "host", preset: .recommended)
+]).configuration
+let report = try LintAnalyzer.analyze(document, configuration: configuration)
+```
+
+WP22 validation on macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3
+passes **503 tests in both Debug and Release**, including all protected CommonMark
+and GFM examples. DocC, the frozen 1.0 source API check and the repository tools
+also pass. These checks validate the development source; minimum-toolchain and final
+release validation remain open.
+
+Before 1.1 is ready, the remaining work is multi-file fix planning and bounded
+fix-all, full reference acceptance, platform/performance checks and release
+preparation. **The published release remains 1.0.0**, with three optional native
+analysis rules. See the [implementation status and release gates](Docs/Development.md#current-state).
+
+The [package guide](Docs/README.md#analysis-and-suggested-fixes) documents
+all rule families, options, exclusions and fix policies, including
+[metadata/schemas](Docs/README.md#front-matter-and-schema-rules),
+[structure/metrics](Docs/README.md#document-structure-and-metric-rules),
+[workspace/filenames](Docs/README.md#workspace-and-filename-rules),
+[headings/generated content](Docs/README.md#remaining-heading-and-generated-content-rules),
+[markdownlint aliases](Docs/README.md#markdownlint-aliases) and
+[host settings](Docs/README.md#host-settings-support).
+
 ## Performance
 
 The **M7 measurement snapshot** (runtime `f2e0a0e`), measured on
@@ -59,65 +123,7 @@ Actual inputs are 100,284 and 1,000,100 UTF-8 bytes. See
 [23 November control check](https://github.com/kerker00/GMSetzer/blob/418882ff66357ce17e968d389b62d77296d665db/Docs/Benchmarks.md#readme-control-check-23-november-2026)
 records 2.14 / 22.33 ms for GMSetzer on the same runtime sources.
 
-## Planned next release
-
-Version 1.1 is planned as **GMSetzer Lint**, comprehensive native Markdown linting: configurable
-document rules, portable project/metadata checks and source-preserving advisory
-fixes. Vale is excluded. See the [implementation plan and release gates](Docs/Development.md#11--comprehensive-native-markdown-linting).
-The in-development foundation includes native configuration, scoped inline
-directives and twelve `.recommended` checks for headings, whitespace, links,
-images, references, tables, footnotes and front-matter keys, plus six core
-whitespace and line rules (tabs, blank lines, final newline, line endings,
-indentation, repeated spaces), nine opt-in text-hygiene checks (typography,
-invalid UTF-8, invisible characters, mojibake, conflict markers, unclosed
-comments), line and heading length limits counted in visible characters, and
-six heading spacing checks (ATX separators, blank lines and indentation), and
-five heading style and structure checks (consistent style, a single title,
-trailing punctuation, emphasis used as a heading, a first-line heading), plus
-fifteen list checks (markers, numbering, indentation, spacing and task boxes),
-and fifteen quote/inline checks (blockquotes, emphasis, strikethrough, thematic
-breaks, hard breaks and conservative typography), plus fifteen code/HTML and
-extension checks (fences, languages, shell prompts, HTML policy, callouts,
-math and target-flavour compatibility), plus seventeen link, reference and
-image checks (bare and reversed URLs, link forms and titles, destinations,
-definition order, case and duplicates, heading anchors), plus thirteen table
-and footnote checks (blank lines, pipe and column style, hidden cells, orphaned
-rows, header formatting, indentation, sorting, unused, empty, ordered and
-numbered footnotes, footnotes before punctuation), plus thirteen front-matter
-and schema checks (spacing, key/array styles, required fields, tags, supplied
-titles/timestamps and compiled native document schemas). Typed metadata and
-the bounded schema validator are also available independently. Seventeen further
-rules cover required document structure, terminology, paragraph and table limits,
-named readability estimates and explicit token budgets. All eight
-`.consistent` style additions are implemented. Foreign grammars are explicitly
-reported as unsupported.
-Thirty-seven markdownlint rule numbers are accepted aliases after an executed
-comparison with the pinned reference; fourteen other mappings remain blocked
-with documented differences. Markdownlint
-configuration files (JSON, JSONC, YAML) and comments can be imported. Host
-applications get what a settings screen needs: typed option controls, rule
-availability, a fix offer switch, exact reset and difference helpers and a
-writer for `.gmsetzerlint.json`. See the
-[recommended](Docs/README.md#recommended-native-rules),
-[whitespace](Docs/README.md#core-whitespace-rules),
-[text hygiene](Docs/README.md#text-hygiene-rules),
-[length](Docs/README.md#length-rules),
-[heading spacing](Docs/README.md#heading-spacing-rules),
-[heading style](Docs/README.md#heading-style-and-structure-rules),
-[list](Docs/README.md#list-rules),
-[quote/inline style](Docs/README.md#quote-and-inline-style-rules),
-[code/HTML/extensions](Docs/README.md#code-html-and-extension-rules),
-[links/references/images](Docs/README.md#link-reference-and-image-rules),
-[tables/footnotes](Docs/README.md#table-and-footnote-rules),
-[metadata/schemas](Docs/README.md#front-matter-and-schema-rules),
-[structure/metrics](Docs/README.md#document-structure-and-metric-rules),
-[workspace/filenames](Docs/README.md#workspace-and-filename-rules),
-[alias](Docs/README.md#markdownlint-aliases),
-[import](Docs/README.md#markdownlint-import) and
-[settings](Docs/README.md#host-settings-support) contracts.
-This is unreleased; 1.0.0 still supplies three optional native rules.
-
-## What it provides
+## Released 1.0 capabilities
 
 - CommonMark and GFM tables, task lists, strikethrough, extended autolinks and
   rendering policies, tested against all 652 CommonMark / 672 pinned GFM examples.

@@ -23,6 +23,18 @@ final class WorkspaceFacts {
     private var anchorFailures: [LintDocumentKey: String] = [:]
     private var metadataFailures: [LintDocumentKey: String] = [:]
     private var uniqueFailures: [[[UInt8]]: String] = [:]
+    private var identityCache: [LintDocumentKey: LintSnapshotIdentity] = [:]
+    private var generatedPositions: [LintDocumentKey: SourceIndex] = [:]
+    func identity(_ key: LintDocumentKey) -> LintSnapshotIdentity {
+        if let value = identityCache[key] { return value }
+        let value = LintSnapshotIdentity(byKey[key]!.document.source)
+        identityCache[key] = value; return value
+    }
+    func validateInputRange(_ range: SourceRange, key: LintDocumentKey) throws {
+        let index = generatedPositions[key] ?? SourceIndex(byKey[key]!.document.source)
+        generatedPositions[key] = index
+        guard index.utf16Range(for: range) != nil else { throw LintWorkspaceError(detail: "Include input range is outside its snapshot or splits source boundaries.") }
+    }
     private var paragraphFailure: String?
     private var budgetFailure: String?
     private var derivedCount = 0
@@ -117,40 +129,11 @@ final class WorkspaceFacts {
     }
     private func computeAnchors(_ key: LintDocumentKey) throws -> (values: Set<[UInt8]>, complete: Bool) {
         if let value = anchorCache[key] { return value }
-        let view = facts(key)
-        var values: Set<[UInt8]> = [], slugs: Set<[UInt8]> = [], suffixes: [[UInt8]: Int] = [:]
-        var complete = true, count = 0, bytes = 0
-        func insert(_ text: String) throws {
-            count += 1; bytes += text.utf8.count
-            guard count <= 100_000, bytes <= 1_000_000 else { throw LintUnsupportedSyntax(detail: "Document anchor index exceeds 100000 entries or 1000000 bytes.") }
-            try reserve(text.utf8.count)
-            values.insert(Array(text.utf8))
-        }
-        for element in view.html {
-            try poll()
-            if let id = element.attributes["id"] { try insert(id) }
-            if element.name == "a", let name = element.attributes["name"] { try insert(name) }
-        }
-        for index in view.nodes(.heading) {
-            try poll()
-            let title = view.text(index)
-            if let base = snapshot.slugPolicy.slug(title), base.utf8.count <= 4096 {
-                let key = Array(base.utf8)
-                var number = suffixes[key] ?? 0, slug = number == 0 ? base : base + "-" + String(number)
-                while slugs.contains(Array(slug.utf8)) { try poll(); number += 1; slug = base + "-" + String(number) }
-                suffixes[key] = number + 1; slugs.insert(Array(slug.utf8)); try insert(slug)
-            } else { complete = false }
-            // Same intentionally small explicit-anchor grammar as local links.
-            let text = Array(title.utf8)
-            if text.last == 125, let opening = text.lastIndex(of: 123), opening + 2 < text.count, text[opening + 1] == 35 {
-                let custom = text[(opening + 2)..<(text.count - 1)]
-                if !custom.isEmpty, custom.allSatisfy({ (97...122).contains($0) || (48...57).contains($0) || $0 == 45 || $0 == 95 }) {
-                    try insert(String(decoding: custom, as: UTF8.self))
-                }
-            }
-        }
-        let result = (values, complete); anchorCache[key] = result; return result
+        let anchors = try LintHeadingAnchors(facts(key), policy: snapshot.slugPolicy, isCancelled: control.isCancelled, reserve: reserve)
+        let result = (Set(anchors.entries.map { Array($0.utf8) }), anchors.complete)
+        anchorCache[key] = result; return result
     }
+
     func resourceStatus(_ key: LintDocumentKey) -> LintResourceStatus {
         if byKey[key] != nil { return .present }
         if let resource = resources[key] { return resource.status }
