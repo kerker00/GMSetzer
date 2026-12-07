@@ -1,0 +1,1299 @@
+[
+  {
+    "name": "single replacement",
+    "source": "abc",
+    "actions": [
+      {
+        "edits": [
+          {
+            "lower": 1,
+            "upper": 2,
+            "replacement": "B"
+          }
+        ]
+      }
+    ],
+    "expected": "aBc"
+  },
+  {
+    "name": "adjacent replacements",
+    "source": "abc",
+    "actions": [
+      {
+        "edits": [
+          {
+            "lower": 0,
+            "upper": 1,
+            "replacement": "A"
+          }
+        ]
+      },
+      {
+        "edits": [
+          {
+            "lower": 1,
+            "upper": 2,
+            "replacement": "B"
+          }
+        ]
+      }
+    ],
+    "expected": "ABc"
+  },
+  {
+    "name": "disjoint multi edit transaction",
+    "source": "abcde",
+    "actions": [
+      {
+        "edits": [
+          {
+            "lower": 0,
+            "upper": 1,
+            "replacement": "A"
+          },
+          {
+            "lower": 4,
+            "upper": 5,
+            "replacement": "E"
+          }
+        ]
+      }
+    ],
+    "expected": "AbcdE"
+  },
+  {
+    "name": "prefix insertion",
+    "source": "abc",
+    "actions": [
+      {
+        "edits": [
+          {
+            "lower": 0,
+            "upper": 0,
+            "replacement": "X"
+          }
+        ]
+      }
+    ],
+    "expected": "Xabc"
+  },
+  {
+    "name": "suffix insertion",
+    "source": "abc",
+    "actions": [
+      {
+        "edits": [
+          {
+            "lower": 3,
+            "upper": 3,
+            "replacement": "X"
+          }
+        ]
+      }
+    ],
+    "expected": "abcX"
+  },
+  {
+    "name": "empty source insertion",
+    "source": "",
+    "actions": [
+      {
+        "edits": [
+          {
+            "lower": 0,
+            "upper": 0,
+            "replacement": "X"
+          }
+        ]
+      }
+    ],
+    "expected": "X"
+  },
+  {
+    "name": "whole deletion",
+    "source": "abc",
+    "actions": [
+      {
+        "edits": [
+          {
+            "lower": 0,
+            "upper": 3,
+            "replacement": ""
+          }
+        ]
+      }
+    ],
+    "expected": ""
+  },
+  {
+    "name": "no change",
+    "source": "abc",
+    "actions": [
+      {
+        "edits": [
+          {
+            "lower": 1,
+            "upper": 2,
+            "replacement": "b"
+          }
+        ]
+      }
+    ],
+    "expected": "abc",
+    "skipped": [
+      "no-change"
+    ]
+  },
+  {
+    "name": "duplicate transactions",
+    "source": "abc",
+    "actions": [
+      {
+        "edits": [
+          {
+            "lower": 1,
+            "upper": 2,
+            "replacement": "B"
+          }
+        ]
+      },
+      {
+        "edits": [
+          {
+            "lower": 1,
+            "upper": 2,
+            "replacement": "B"
+          }
+        ]
+      }
+    ],
+    "expected": "aBc",
+    "skipped": [
+      "duplicate"
+    ]
+  },
+  {
+    "name": "different overlapping replacements",
+    "source": "abc",
+    "actions": [
+      {
+        "edits": [
+          {
+            "lower": 0,
+            "upper": 2,
+            "replacement": "A"
+          }
+        ]
+      },
+      {
+        "edits": [
+          {
+            "lower": 1,
+            "upper": 3,
+            "replacement": "B"
+          }
+        ]
+      }
+    ],
+    "expected": "abc",
+    "conflicts": 1,
+    "skipped": [
+      "conflict",
+      "conflict"
+    ]
+  },
+  {
+    "name": "same span different replacements",
+    "source": "abc",
+    "actions": [
+      {
+        "edits": [
+          {
+            "lower": 1,
+            "upper": 2,
+            "replacement": "A"
+          }
+        ]
+      },
+      {
+        "edits": [
+          {
+            "lower": 1,
+            "upper": 2,
+            "replacement": "B"
+          }
+        ]
+      }
+    ],
+    "expected": "abc",
+    "conflicts": 1,
+    "skipped": [
+      "conflict",
+      "conflict"
+    ]
+  },
+  {
+    "name": "two different insertions",
+    "source": "abc",
+    "actions": [
+      {
+        "edits": [
+          {
+            "lower": 1,
+            "upper": 1,
+            "replacement": "A"
+          }
+        ]
+      },
+      {
+        "edits": [
+          {
+            "lower": 1,
+            "upper": 1,
+            "replacement": "B"
+          }
+        ]
+      }
+    ],
+    "expected": "abc",
+    "conflicts": 1,
+    "skipped": [
+      "conflict",
+      "conflict"
+    ]
+  },
+  {
+    "name": "insertion at deletion start",
+    "source": "abc",
+    "actions": [
+      {
+        "edits": [
+          {
+            "lower": 1,
+            "upper": 1,
+            "replacement": "X"
+          }
+        ]
+      },
+      {
+        "edits": [
+          {
+            "lower": 1,
+            "upper": 2,
+            "replacement": ""
+          }
+        ]
+      }
+    ],
+    "expected": "abc",
+    "conflicts": 1,
+    "skipped": [
+      "conflict",
+      "conflict"
+    ]
+  },
+  {
+    "name": "insertion at deletion end",
+    "source": "abc",
+    "actions": [
+      {
+        "edits": [
+          {
+            "lower": 2,
+            "upper": 2,
+            "replacement": "X"
+          }
+        ]
+      },
+      {
+        "edits": [
+          {
+            "lower": 1,
+            "upper": 2,
+            "replacement": ""
+          }
+        ]
+      }
+    ],
+    "expected": "abc",
+    "conflicts": 1,
+    "skipped": [
+      "conflict",
+      "conflict"
+    ]
+  },
+  {
+    "name": "insertion inside replacement",
+    "source": "abcde",
+    "actions": [
+      {
+        "edits": [
+          {
+            "lower": 2,
+            "upper": 2,
+            "replacement": "X"
+          }
+        ]
+      },
+      {
+        "edits": [
+          {
+            "lower": 1,
+            "upper": 4,
+            "replacement": "B"
+          }
+        ]
+      }
+    ],
+    "expected": "abcde",
+    "conflicts": 1,
+    "skipped": [
+      "conflict",
+      "conflict"
+    ]
+  },
+  {
+    "name": "conflict removes full transaction",
+    "source": "abcdef",
+    "actions": [
+      {
+        "edits": [
+          {
+            "lower": 0,
+            "upper": 1,
+            "replacement": "A"
+          },
+          {
+            "lower": 4,
+            "upper": 5,
+            "replacement": "E"
+          }
+        ]
+      },
+      {
+        "edits": [
+          {
+            "lower": 0,
+            "upper": 2,
+            "replacement": "B"
+          }
+        ]
+      }
+    ],
+    "expected": "abcdef",
+    "conflicts": 1,
+    "skipped": [
+      "conflict",
+      "conflict"
+    ]
+  },
+  {
+    "name": "chain blocks all participants",
+    "source": "abcde",
+    "actions": [
+      {
+        "edits": [
+          {
+            "lower": 0,
+            "upper": 2,
+            "replacement": "A"
+          }
+        ]
+      },
+      {
+        "edits": [
+          {
+            "lower": 1,
+            "upper": 4,
+            "replacement": "B"
+          }
+        ]
+      },
+      {
+        "edits": [
+          {
+            "lower": 3,
+            "upper": 5,
+            "replacement": "C"
+          }
+        ]
+      }
+    ],
+    "expected": "abcde",
+    "conflicts": 2,
+    "skipped": [
+      "conflict",
+      "conflict",
+      "conflict"
+    ]
+  },
+  {
+    "name": "review denied",
+    "source": "abc",
+    "actions": [
+      {
+        "edits": [
+          {
+            "lower": 1,
+            "upper": 2,
+            "replacement": "B"
+          }
+        ],
+        "safety": "review-required"
+      }
+    ],
+    "expected": "abc",
+    "skipped": [
+      "review-required"
+    ]
+  },
+  {
+    "name": "review granted",
+    "source": "abc",
+    "actions": [
+      {
+        "edits": [
+          {
+            "lower": 1,
+            "upper": 2,
+            "replacement": "B"
+          }
+        ],
+        "safety": "review-required"
+      }
+    ],
+    "expected": "aBc",
+    "allowReview": true
+  },
+  {
+    "name": "missing reflow",
+    "source": "abc",
+    "actions": [
+      {
+        "edits": [
+          {
+            "lower": 1,
+            "upper": 2,
+            "replacement": "B"
+          }
+        ],
+        "consent": [
+          "reflow"
+        ]
+      }
+    ],
+    "expected": "abc",
+    "skipped": [
+      "consent-required"
+    ]
+  },
+  {
+    "name": "granted reflow",
+    "source": "abc",
+    "actions": [
+      {
+        "edits": [
+          {
+            "lower": 1,
+            "upper": 2,
+            "replacement": "B"
+          }
+        ],
+        "consent": [
+          "reflow"
+        ]
+      }
+    ],
+    "expected": "aBc",
+    "consent": [
+      "reflow"
+    ]
+  },
+  {
+    "name": "review grant does not grant reflow",
+    "source": "abc",
+    "actions": [
+      {
+        "edits": [
+          {
+            "lower": 1,
+            "upper": 2,
+            "replacement": "B"
+          }
+        ],
+        "safety": "review-required",
+        "consent": [
+          "reflow"
+        ]
+      }
+    ],
+    "expected": "abc",
+    "allowReview": true,
+    "skipped": [
+      "consent-required"
+    ]
+  },
+  {
+    "name": "missing key-reorder",
+    "source": "abc",
+    "actions": [
+      {
+        "edits": [
+          {
+            "lower": 1,
+            "upper": 2,
+            "replacement": "B"
+          }
+        ],
+        "consent": [
+          "key-reorder"
+        ]
+      }
+    ],
+    "expected": "abc",
+    "skipped": [
+      "consent-required"
+    ]
+  },
+  {
+    "name": "granted key-reorder",
+    "source": "abc",
+    "actions": [
+      {
+        "edits": [
+          {
+            "lower": 1,
+            "upper": 2,
+            "replacement": "B"
+          }
+        ],
+        "consent": [
+          "key-reorder"
+        ]
+      }
+    ],
+    "expected": "aBc",
+    "consent": [
+      "key-reorder"
+    ]
+  },
+  {
+    "name": "review grant does not grant key-reorder",
+    "source": "abc",
+    "actions": [
+      {
+        "edits": [
+          {
+            "lower": 1,
+            "upper": 2,
+            "replacement": "B"
+          }
+        ],
+        "safety": "review-required",
+        "consent": [
+          "key-reorder"
+        ]
+      }
+    ],
+    "expected": "abc",
+    "allowReview": true,
+    "skipped": [
+      "consent-required"
+    ]
+  },
+  {
+    "name": "missing case-change",
+    "source": "abc",
+    "actions": [
+      {
+        "edits": [
+          {
+            "lower": 1,
+            "upper": 2,
+            "replacement": "B"
+          }
+        ],
+        "consent": [
+          "case-change"
+        ]
+      }
+    ],
+    "expected": "abc",
+    "skipped": [
+      "consent-required"
+    ]
+  },
+  {
+    "name": "granted case-change",
+    "source": "abc",
+    "actions": [
+      {
+        "edits": [
+          {
+            "lower": 1,
+            "upper": 2,
+            "replacement": "B"
+          }
+        ],
+        "consent": [
+          "case-change"
+        ]
+      }
+    ],
+    "expected": "aBc",
+    "consent": [
+      "case-change"
+    ]
+  },
+  {
+    "name": "review grant does not grant case-change",
+    "source": "abc",
+    "actions": [
+      {
+        "edits": [
+          {
+            "lower": 1,
+            "upper": 2,
+            "replacement": "B"
+          }
+        ],
+        "safety": "review-required",
+        "consent": [
+          "case-change"
+        ]
+      }
+    ],
+    "expected": "abc",
+    "allowReview": true,
+    "skipped": [
+      "consent-required"
+    ]
+  },
+  {
+    "name": "missing link-rewrite",
+    "source": "abc",
+    "actions": [
+      {
+        "edits": [
+          {
+            "lower": 1,
+            "upper": 2,
+            "replacement": "B"
+          }
+        ],
+        "consent": [
+          "link-rewrite"
+        ]
+      }
+    ],
+    "expected": "abc",
+    "skipped": [
+      "consent-required"
+    ]
+  },
+  {
+    "name": "granted link-rewrite",
+    "source": "abc",
+    "actions": [
+      {
+        "edits": [
+          {
+            "lower": 1,
+            "upper": 2,
+            "replacement": "B"
+          }
+        ],
+        "consent": [
+          "link-rewrite"
+        ]
+      }
+    ],
+    "expected": "aBc",
+    "consent": [
+      "link-rewrite"
+    ]
+  },
+  {
+    "name": "review grant does not grant link-rewrite",
+    "source": "abc",
+    "actions": [
+      {
+        "edits": [
+          {
+            "lower": 1,
+            "upper": 2,
+            "replacement": "B"
+          }
+        ],
+        "safety": "review-required",
+        "consent": [
+          "link-rewrite"
+        ]
+      }
+    ],
+    "expected": "abc",
+    "allowReview": true,
+    "skipped": [
+      "consent-required"
+    ]
+  },
+  {
+    "name": "missing clock-edit",
+    "source": "abc",
+    "actions": [
+      {
+        "edits": [
+          {
+            "lower": 1,
+            "upper": 2,
+            "replacement": "B"
+          }
+        ],
+        "consent": [
+          "clock-edit"
+        ]
+      }
+    ],
+    "expected": "abc",
+    "skipped": [
+      "consent-required"
+    ]
+  },
+  {
+    "name": "granted clock-edit",
+    "source": "abc",
+    "actions": [
+      {
+        "edits": [
+          {
+            "lower": 1,
+            "upper": 2,
+            "replacement": "B"
+          }
+        ],
+        "consent": [
+          "clock-edit"
+        ]
+      }
+    ],
+    "expected": "aBc",
+    "consent": [
+      "clock-edit"
+    ]
+  },
+  {
+    "name": "review grant does not grant clock-edit",
+    "source": "abc",
+    "actions": [
+      {
+        "edits": [
+          {
+            "lower": 1,
+            "upper": 2,
+            "replacement": "B"
+          }
+        ],
+        "safety": "review-required",
+        "consent": [
+          "clock-edit"
+        ]
+      }
+    ],
+    "expected": "abc",
+    "allowReview": true,
+    "skipped": [
+      "consent-required"
+    ]
+  },
+  {
+    "name": "consent does not grant review",
+    "source": "abc",
+    "actions": [
+      {
+        "edits": [
+          {
+            "lower": 1,
+            "upper": 2,
+            "replacement": "B"
+          }
+        ],
+        "safety": "review-required",
+        "consent": [
+          "case-change"
+        ]
+      }
+    ],
+    "expected": "abc",
+    "consent": [
+      "case-change"
+    ],
+    "skipped": [
+      "review-required"
+    ]
+  },
+  {
+    "name": "both grants",
+    "source": "abc",
+    "actions": [
+      {
+        "edits": [
+          {
+            "lower": 1,
+            "upper": 2,
+            "replacement": "B"
+          }
+        ],
+        "safety": "review-required",
+        "consent": [
+          "case-change"
+        ]
+      }
+    ],
+    "expected": "aBc",
+    "allowReview": true,
+    "consent": [
+      "case-change"
+    ]
+  },
+  {
+    "name": "unknown safety",
+    "source": "abc",
+    "actions": [
+      {
+        "edits": [
+          {
+            "lower": 1,
+            "upper": 2,
+            "replacement": "B"
+          }
+        ],
+        "safety": "future"
+      }
+    ],
+    "expected": "abc",
+    "completeness": "incomplete-context",
+    "skipped": [
+      "unsupported-safety"
+    ]
+  },
+  {
+    "name": "invalid negative index",
+    "source": "abc",
+    "actions": [
+      {
+        "edits": [
+          {
+            "lower": 1,
+            "upper": 2,
+            "replacement": "B"
+          }
+        ],
+        "fixIndex": -1
+      }
+    ],
+    "expected": "abc",
+    "completeness": "incomplete-context",
+    "skipped": [
+      "invalid-selection"
+    ]
+  },
+  {
+    "name": "invalid large index",
+    "source": "abc",
+    "actions": [
+      {
+        "edits": [
+          {
+            "lower": 1,
+            "upper": 2,
+            "replacement": "B"
+          }
+        ],
+        "fixIndex": 2
+      }
+    ],
+    "expected": "abc",
+    "completeness": "incomplete-context",
+    "skipped": [
+      "invalid-selection"
+    ]
+  },
+  {
+    "name": "changed unedited suffix",
+    "source": "abc",
+    "actions": [
+      {
+        "edits": [
+          {
+            "lower": 0,
+            "upper": 1,
+            "replacement": "A"
+          }
+        ]
+      }
+    ],
+    "expected": "abc",
+    "snapshots": {
+      "@": "abX"
+    },
+    "error": "stale-snapshot"
+  },
+  {
+    "name": "changed source length",
+    "source": "abc",
+    "actions": [
+      {
+        "edits": [
+          {
+            "lower": 0,
+            "upper": 1,
+            "replacement": "A"
+          }
+        ]
+      }
+    ],
+    "expected": "abc",
+    "snapshots": {
+      "@": "abcd"
+    },
+    "error": "stale-snapshot"
+  },
+  {
+    "name": "missing target snapshot",
+    "source": "abc",
+    "actions": [
+      {
+        "edits": [
+          {
+            "lower": 0,
+            "upper": 1,
+            "replacement": "A"
+          }
+        ]
+      }
+    ],
+    "expected": "abc",
+    "snapshots": {},
+    "error": "missing-snapshot"
+  },
+  {
+    "name": "mixed complete identities",
+    "source": "abc",
+    "actions": [
+      {
+        "edits": [
+          {
+            "lower": 0,
+            "upper": 1,
+            "replacement": "A"
+          }
+        ]
+      },
+      {
+        "edits": [
+          {
+            "lower": 1,
+            "upper": 2,
+            "replacement": "B"
+          }
+        ],
+        "identitySource": "abX"
+      }
+    ],
+    "expected": "abc",
+    "completeness": "incomplete-context",
+    "skipped": [
+      "stale",
+      "stale"
+    ]
+  },
+  {
+    "name": "unicode exact scalar",
+    "source": "é😀x",
+    "actions": [
+      {
+        "edits": [
+          {
+            "lower": 2,
+            "upper": 6,
+            "replacement": "X"
+          }
+        ]
+      }
+    ],
+    "expected": "éXx"
+  },
+  {
+    "name": "unicode scalar interior",
+    "source": "é😀x",
+    "actions": [
+      {
+        "edits": [
+          {
+            "lower": 1,
+            "upper": 2,
+            "replacement": "X"
+          }
+        ]
+      }
+    ],
+    "expected": "é😀x",
+    "error": "invalid-boundary"
+  },
+  {
+    "name": "emoji interior",
+    "source": "é😀x",
+    "actions": [
+      {
+        "edits": [
+          {
+            "lower": 3,
+            "upper": 4,
+            "replacement": "X"
+          }
+        ]
+      }
+    ],
+    "expected": "é😀x",
+    "error": "invalid-boundary"
+  },
+  {
+    "name": "CRLF interior",
+    "source": "a\r\nb",
+    "actions": [
+      {
+        "edits": [
+          {
+            "lower": 1,
+            "upper": 2,
+            "replacement": ""
+          }
+        ]
+      }
+    ],
+    "expected": "a\r\nb",
+    "error": "invalid-boundary"
+  },
+  {
+    "name": "CRLF whole",
+    "source": "a\r\nb",
+    "actions": [
+      {
+        "edits": [
+          {
+            "lower": 1,
+            "upper": 3,
+            "replacement": "\n"
+          }
+        ]
+      }
+    ],
+    "expected": "a\nb"
+  },
+  {
+    "name": "combining scalar exact",
+    "source": "éx",
+    "actions": [
+      {
+        "edits": [
+          {
+            "lower": 1,
+            "upper": 3,
+            "replacement": ""
+          }
+        ]
+      }
+    ],
+    "expected": "ex"
+  },
+  {
+    "name": "BOM exact",
+    "source": "﻿abc",
+    "actions": [
+      {
+        "edits": [
+          {
+            "lower": 0,
+            "upper": 3,
+            "replacement": ""
+          }
+        ]
+      }
+    ],
+    "expected": "abc"
+  },
+  {
+    "name": "range geometry (0, 1)",
+    "source": "abc",
+    "actions": [
+      {
+        "edits": [
+          {
+            "lower": 0,
+            "upper": 1,
+            "replacement": "A"
+          }
+        ]
+      },
+      {
+        "edits": [
+          {
+            "lower": 0,
+            "upper": 1,
+            "replacement": "X"
+          }
+        ]
+      }
+    ],
+    "expected": "abc",
+    "conflicts": 1,
+    "geometryOnly": true,
+    "skipped": [
+      "conflict",
+      "conflict"
+    ]
+  },
+  {
+    "name": "range geometry (1, 2)",
+    "source": "abc",
+    "actions": [
+      {
+        "edits": [
+          {
+            "lower": 0,
+            "upper": 1,
+            "replacement": "A"
+          }
+        ]
+      },
+      {
+        "edits": [
+          {
+            "lower": 1,
+            "upper": 2,
+            "replacement": "X"
+          }
+        ]
+      }
+    ],
+    "expected": "abc",
+    "conflicts": 0,
+    "geometryOnly": true
+  },
+  {
+    "name": "range geometry (0, 0)",
+    "source": "abc",
+    "actions": [
+      {
+        "edits": [
+          {
+            "lower": 0,
+            "upper": 1,
+            "replacement": "A"
+          }
+        ]
+      },
+      {
+        "edits": [
+          {
+            "lower": 0,
+            "upper": 0,
+            "replacement": "X"
+          }
+        ]
+      }
+    ],
+    "expected": "abc",
+    "conflicts": 1,
+    "geometryOnly": true,
+    "skipped": [
+      "conflict",
+      "conflict"
+    ]
+  },
+  {
+    "name": "range geometry (1, 1)",
+    "source": "abc",
+    "actions": [
+      {
+        "edits": [
+          {
+            "lower": 0,
+            "upper": 1,
+            "replacement": "A"
+          }
+        ]
+      },
+      {
+        "edits": [
+          {
+            "lower": 1,
+            "upper": 1,
+            "replacement": "X"
+          }
+        ]
+      }
+    ],
+    "expected": "abc",
+    "conflicts": 1,
+    "geometryOnly": true,
+    "skipped": [
+      "conflict",
+      "conflict"
+    ]
+  },
+  {
+    "name": "range geometry (2, 2)",
+    "source": "abc",
+    "actions": [
+      {
+        "edits": [
+          {
+            "lower": 0,
+            "upper": 1,
+            "replacement": "A"
+          }
+        ]
+      },
+      {
+        "edits": [
+          {
+            "lower": 2,
+            "upper": 2,
+            "replacement": "X"
+          }
+        ]
+      }
+    ],
+    "expected": "abc",
+    "conflicts": 0,
+    "geometryOnly": true
+  },
+  {
+    "name": "range geometry (2, 3)",
+    "source": "abc",
+    "actions": [
+      {
+        "edits": [
+          {
+            "lower": 0,
+            "upper": 1,
+            "replacement": "A"
+          }
+        ]
+      },
+      {
+        "edits": [
+          {
+            "lower": 2,
+            "upper": 3,
+            "replacement": "X"
+          }
+        ]
+      }
+    ],
+    "expected": "abc",
+    "conflicts": 0,
+    "geometryOnly": true
+  }
+]
