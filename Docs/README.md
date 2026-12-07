@@ -1965,6 +1965,117 @@ native profile. MD043/MD044 references are now described but remain unverified,
 so foreign selectors stay blocked; `.markdownlint` still has 37 members.
 No mdsmith, remark, rumdl or Obsidian parity is claimed for this packet.
 
+### Workspace and filename rules
+
+**Unreleased, WP21.** `LintWorkspaceAnalyzer` consumes a `LintWorkspaceSnapshot`
+of existing parses, logical keys and optional host facts. It never loads a path,
+requests a URL, reparses, renders or changes source. Single-document filename
+rules also run through `LintAnalyzer` when `LintContext.key` is supplied.
+Presets and the 37 accepted markdownlint aliases are unchanged; these twelve
+native rules make no foreign parity claim.
+
+```swift
+let configuration = LintConfigurationCompiler.compile([
+    LintConfigurationLayer(origin: "host", assignments: [
+        LintRuleAssignment(selector: LintRuleID.crossFileLinks.rawValue,
+                           setting: LintRuleSetting(enabled: true))
+    ])
+]).configuration
+let snapshot = LintWorkspaceSnapshot(documents: [
+    LintWorkspaceDocument(key: LintDocumentKey(path: "index.md")!,
+        document: MarkdownParser().parse("[Guide](docs/guide.md#start)\n")),
+    LintWorkspaceDocument(key: LintDocumentKey(path: "docs/guide.md")!,
+        document: MarkdownParser().parse("# Start\n"))
+], isComplete: true)
+let report = try LintWorkspaceAnalyzer.analyze(snapshot, configuration: configuration)
+// report.crossDocumentFindings is empty; dependencies contains the link edge.
+```
+
+A key normalizes empty and `.` segments, rejecting absolute keys, `..`, NUL
+and backslash. ASCII slash bytes delimit segments even beside combining marks.
+Key equality, hashing and ordering use exact UTF-8 bytes: case and canonically
+equivalent Unicode spellings remain distinct. A snapshot rejects duplicate keys,
+conflicting resource/receipt facts, a document context naming another key and
+navigation locations outside their source snapshot or inside a scalar, malformed
+UTF-8 subpart or CRLF. Identical repeated facts are permitted. These are host
+input errors (`LintWorkspaceError` or diagnostic validation errors).
+
+`isComplete: true` declares a closed resource inventory: an absent key is
+missing. With `false`, absent keys are unknown and the aggregate report is
+incomplete. Explicit `unknown`, `inaccessible`, `excluded` or future resource
+statuses remain unknown even in a closed snapshot. Directory facts extend those
+states to descendants; exact supplied children take precedence. Supplied parses
+establish file presence. A present resource without a parse can establish
+existence, but cannot establish fragment validity. No directory-index, extension,
+HTML-to-Markdown, case or Unicode-normalization guess is made.
+
+Relative links resolve against the source key's parent; a leading slash refers
+to the logical workspace root. Query text is ignored for local lookup. Path and
+fragment separators are split before percent decoding; encoded path separators,
+malformed encoding, invalid UTF-8, controls, backslashes, root escapes and a
+root-only target are unsupported, explicitly making that rule incomplete.
+Parsed Markdown links, resolved references and images participate, including
+same-document fragments; raw HTML links and code are excluded. Scheme-bearing
+and protocol-relative URLs are external to local lookup. Empty fragments need
+only a present target. Special `top`/line anchors are not invented.
+
+`LintSlugPolicy.native` reuses GMSetzer's locale-free lowercase letter/number/
+mark/underscore/dash profile; ASCII spaces/tabs become dashes. A host may supply
+a named deterministic `@Sendable (String) -> String?` base-slug callback.
+Duplicate bases receive numeric suffixes in source order, avoiding collisions
+with earlier literal bases. Returning nil or a base over 4096 bytes declines a
+heading grammar: missing-anchor claims then remain incomplete, while known
+anchors can still pass. HTML `id`, `<a name>` and the existing small `{#id}`
+heading grammar also supply exact anchors. Callbacks are trusted compiled work;
+there is no claim of renderer or GitHub parity or hard callback time limits.
+
+| Native ID suffix | Scope, defaults and contract |
+| --- | --- |
+| `allowed-directories` | Document key. `directories: []` disables the check; `.` means root, other entries are normalized relative directories. `recursive: true` accepts descendants. |
+| `file-extension` | Document key. `extensions: ["md"]`, exact case-sensitive final suffixes without dots or slashes; empty suffix lists are unsupported. |
+| `file-name-articles` | Document key. `articles: ["a", "an", "the"]`; locale-free lowercase comparison followed by ASCII space, dash or underscore. No language detection. |
+| `file-name-characters` | Document key. Nonempty stem accepts ASCII letters/digits/dot/underscore/dash. `unicode: false`; true additionally accepts Unicode letter/number/mark categories. |
+| `file-name-consecutive-dashes` | Document key. No adjacent ASCII dashes in the stem. |
+| `file-name-mixed-case` | Document key. `style: "lowercase"`; also `uppercase` and `either` (one uniform case). Scalar case conversion, no locale. |
+| `file-name-outer-dashes` | Document key. Stem cannot start or end with ASCII dash. |
+| `cross-file-links` | Workspace. Resolve local paths and fragments against supplied resources/parses. Missing targets are findings; unknown targets are skips/incompleteness. |
+| `cross-file-duplicate-content` | Workspace. `minimum_bytes: 80` after collapsing ASCII whitespace in decoded prose-only paragraphs. Paragraphs containing code, images, HTML, autolinks or opaque inline regions are excluded; headings and code blocks are excluded. Case and Unicode spelling stay exact. Each occurrence points to the first occurrence in another document; repeats within one document alone do not count. |
+| `cross-file-unique-frontmatter` | Workspace/frontmatter extension context. `fields: ["id"]` (empty disables comparison), distinct exact keys or JSON Pointers, compared independently across all supplied documents. Missing fields are ignored; null participates; object order and integral numeric spelling do not affect semantic equality. Unsupported metadata or missing target extension context prevents a complete comparison. |
+| `external-link-status` | Workspace. HTTP(S) links/images use an exact destination-to-`LintLinkReceipt` mapping, including any query/fragment. The supplied outcome is authoritative; optional status code is explanatory. Client/server/transport failures are findings; absent, `notChecked` or future outcomes are incomplete. Local destinations are ignored without path decoding. No network or receipt-age inference. |
+| `site-navigation-targets` | Workspace. Optional typed `navigation` entries pair a `LintLocation` with a destination relative to that location's document key. Nil means unsupplied; an empty list means no entries. Local destinations use the cross-file link policy. No MkDocs/configuration parsing is implied. |
+
+Filename stems exclude the final dot and suffix. Filename findings have document
+locations and no text edits. All twelve rules offer no fixes; file moves and link
+rewrites require host policy and later batch planning. Per-path settings apply to
+the source document; disabling a target's checks does not remove its parse from
+resolution or equality comparisons. Inline directives and `maximumFindings`
+apply jointly to document and workspace findings. Dependencies remain available
+when a finding is suppressed and include unresolved local targets, for host move/
+rename tools; they describe inspected references, not a complete project graph.
+
+`WorkspaceLintReport.documents` is sorted by exact key and contains document-only
+findings plus every rule skip/directive issue. `crossDocumentFindings` retains the
+same per-source location/rule/discriminator order, with related locations bound
+to their document keys by emission identity, including byte-distinct canonical
+Unicode spellings at the same source location. Related cross-file locations are companion values, never
+mislabelled same-document diagnostic ranges. Dependencies sort by source key,
+source range, kind and target key. Cancellation/limits retain partial results;
+aggregate completeness preserves the strongest document stop reason. A partial
+inventory is also identified in `issues`.
+
+Workspace controls clamp to 10,000 documents and 256 MiB supplied document source;
+preflight additionally caps 1,000,000 AST nodes, 4096-byte keys/fact destinations,
+100,000 facts per resource/receipt/navigation collection and 16 MiB combined fact
+spellings. Indexes cap 100,000 combined derived entries and 16 MiB derived bytes;
+paragraph comparison caps 100,000 visited paragraphs/1,000,000 projected bytes (including excluded inline barriers), anchor indexes
+100,000 entries/1,000,000 bytes per target, and metadata comparison 256 attempted distinct selectors/
+1,000,000 equality bytes per selector. Failed shared indexes are remembered.
+Configured string lists cap 256 entries/16,384 bytes. Exceeding preflight limits
+returns `workspaceLimitReached`; a declined rule index returns an unsupported
+skip and incomplete context. Supplied `generatedContent` is reserved for WP22
+and is not inspected by these rules. These limits are not a hard total-memory or
+time guarantee for host callbacks or pre-existing parses.
+
 ### markdownlint aliases
 
 **Unreleased, WP09a/WP13a/WP13b/WP14/WP15/WP16/WP17/WP18.** Thirty-seven native rules accept their markdownlint selector,

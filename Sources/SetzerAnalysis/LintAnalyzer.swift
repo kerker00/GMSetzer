@@ -42,6 +42,8 @@ public struct LintCompleteness: RawRepresentable, Hashable, Sendable {
     public static let cancelled = LintCompleteness(rawValue: "cancelled")
     /// At least one enabled rule was skipped; see `skippedRules`.
     public static let incompleteContext = LintCompleteness(rawValue: "incomplete-context")
+    /// A workspace source, document or supplied-fact preflight limit was reached.
+    public static let workspaceLimitReached = LintCompleteness(rawValue: "workspace-limit-reached")
     /// Too many inline directives; rules did not run with a partial suppression map.
     public static let directiveLimitReached = LintCompleteness(rawValue: "directive-limit-reached")
 }
@@ -121,6 +123,12 @@ public enum LintAnalyzer {
                                configuration: LintConfiguration,
                                catalog: LintRuleCatalog = .builtIn,
                                control: LintRunControl = .init()) throws -> LintReport {
+        try run(document, context: context, configuration: configuration, catalog: catalog, control: control).report
+    }
+
+    static func run(_ document: Document, context: LintContext, configuration: LintConfiguration,
+                    catalog: LintRuleCatalog, control: LintRunControl, workspace: WorkspaceFacts? = nil)
+        throws -> (report: LintReport, cross: [LintWorkspaceFinding]) {
         let enabled = configuration.effectiveRules(for: context.key)
         var skipped: [LintSkippedRule] = []
         var runnable: [(rule: any LintRule, setting: LintEffectiveRule)] = []
@@ -129,7 +137,7 @@ public enum LintAnalyzer {
                 skipped.append(LintSkippedRule(rule: setting.id, reason: .unknownRule, detail: ""))
                 continue
             }
-            if let reason = skipReason(rule.descriptor, context: context, options: setting.options) {
+            if let reason = skipReason(rule.descriptor, context: context, options: setting.options, workspace: workspace) {
                 // Preset members that need an absent extension simply do not apply.
                 if reason.reason == .missingExtension && setting.whenExtensionsPresent { continue }
                 skipped.append(LintSkippedRule(rule: setting.id, reason: reason.reason, detail: reason.detail))
@@ -144,7 +152,7 @@ public enum LintAnalyzer {
         var directives: LintDirectives?
         if !runnable.isEmpty {
             let walk = LintWalk(document: document, context: context,
-                                enabled: Set(runnable.map(\.setting.id)))
+                                enabled: Set(runnable.map(\.setting.id)), workspace: workspace)
             do {
                 directives = try LintDirectives(walk: walk, policy: configuration.directives,
                                                catalog: catalog, control: control)
@@ -176,14 +184,22 @@ public enum LintAnalyzer {
             }
         }
 
-        let findings = order(sink.findings)
+        let ordered = order(sink.findings)
+        let findings = ordered.map { sink.findings[$0] }.filter { catalog.descriptor(for: $0.rule)?.scope != .workspace }
+        let cross = ordered.compactMap { index -> LintWorkspaceFinding? in
+            let finding = sink.findings[index]
+            guard catalog.descriptor(for: finding.rule)?.scope == .workspace else { return nil }
+            return LintWorkspaceFinding(finding: finding,
+                location: .init(document: context.key!, location: finding.diagnostic.location),
+                related: sink.workspaceRelated[index] ?? [])
+        }
         let diagnostics = try DiagnosticReport(source: document.source, provider: provider,
             providerVersion: version, dialect: context.dialect.identifier,
             configurationID: configuration.identity, findings: findings.map(\.diagnostic))
-        return LintReport(source: document.source, configurationIdentity: configuration.identity,
+        return (LintReport(source: document.source, configurationIdentity: configuration.identity,
                           findings: findings, completeness: completeness,
                           skippedRules: skipped.sorted { $0.rule < $1.rule },
-                          directiveIssues: directives?.issues ?? [], diagnosticReport: diagnostics)
+                          directiveIssues: directives?.issues ?? [], diagnosticReport: diagnostics), cross)
     }
 
     /// Debug check: every message a new rule emits has English/German text.
@@ -200,13 +216,14 @@ public enum LintAnalyzer {
     }
 
     static func skipReason(_ descriptor: LintRuleDescriptor,
-                                   context: LintContext, options: LintObject = .empty) -> (reason: LintSkipReason, detail: String)? {
-        if descriptor.scope != .document { return (.workspaceScope, descriptor.scope.rawValue) }
+                                   context: LintContext, options: LintObject = .empty, workspace: WorkspaceFacts? = nil) -> (reason: LintSkipReason, detail: String)? {
+        if descriptor.scope != .document && workspace == nil { return (.workspaceScope, descriptor.scope.rawValue) }
         for extensionName in descriptor.requiredExtensions.sorted() where !context.extensions.contains(extensionName) {
             return (.missingExtension, extensionName)
         }
         for requirement in descriptor.requirements.sorted(by: { $0.rawValue < $1.rawValue })
         where !isAvailable(requirement, in: context) {
+            if workspace != nil && [.workspace, .resourceFacts, .linkReceipts].contains(requirement) { continue }
             if descriptor.id == .tokenBudget, requirement == .tokenizer, options.text("mode") == "estimate" { continue }
             return (.missingRequirement, requirement.rawValue)
         }
@@ -228,7 +245,7 @@ public enum LintAnalyzer {
         }
     }
 
-    private static func order(_ findings: [LintFinding]) -> [LintFinding] {
+    private static func order(_ findings: [LintFinding]) -> [Int] {
         func key(_ location: DiagnosticLocation) -> (Int, Int, Int, Int) {
             switch location {
             case .document: (0, 0, 0, 0)
@@ -240,11 +257,11 @@ public enum LintAnalyzer {
             let left = key(a.element.diagnostic.location), right = key(b.element.diagnostic.location)
             if left != right { return left < right }
             if a.element.rule != b.element.rule { return a.element.rule < b.element.rule }
-            if a.element.discriminator != b.element.discriminator {
+            if !a.element.discriminator.utf8.elementsEqual(b.element.discriminator.utf8) {
                 return a.element.discriminator.utf8.lexicographicallyPrecedes(b.element.discriminator.utf8)
             }
             return a.offset < b.offset
-        }.map(\.element)
+        }.map(\.offset)
     }
 }
 
@@ -261,6 +278,7 @@ struct LintSink {
     let fixes: LintFixOffer
     private(set) var findings: [LintFinding] = []
     var directives: LintDirectives?
+    var workspaceRelated: [Int: [LintLocation]] = [:]
     init(source: [UInt8], limit: Int, isCancelled: @escaping @Sendable () -> Bool, fixes: LintFixOffer = .all) {
         self.source = source
         self.limit = limit
@@ -295,20 +313,23 @@ final class LintWalk {
     let document: Document
     let context: LintContext
     let enabled: Set<LintRuleID>
+    let workspace: WorkspaceFacts?
     var directives: LintDirectives?
     private var recommendedStorage: RecommendedFacts?
 
     var recommended: RecommendedFacts {
         if let recommendedStorage { return recommendedStorage }
-        let value = RecommendedFacts(document: document, context: context)
+        let value = workspace.flatMap { workspace in context.key.map { workspace.facts($0) } }
+            ?? RecommendedFacts(document: document, context: context)
         recommendedStorage = value
         return value
     }
 
-    init(document: Document, context: LintContext, enabled: Set<LintRuleID>) {
+    init(document: Document, context: LintContext, enabled: Set<LintRuleID>, workspace: WorkspaceFacts? = nil) {
         self.document = document
         self.context = context
         self.enabled = enabled
+        self.workspace = workspace
     }
 
     private var nodesByKind: [NodeKind: [Int]]?
