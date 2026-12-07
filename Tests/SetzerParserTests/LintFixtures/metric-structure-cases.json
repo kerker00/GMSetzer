@@ -1,0 +1,1611 @@
+[
+  {
+    "name": "required-headings: disabled by empty",
+    "rule": "required-headings",
+    "source": "# H\n",
+    "lines": []
+  },
+  {
+    "name": "required-headings: exact levels",
+    "rule": "required-headings",
+    "source": "# Harbor\n\n## Map\n",
+    "lines": [],
+    "options": {
+      "headings": [
+        "# Harbor",
+        "## Map"
+      ]
+    }
+  },
+  {
+    "name": "required-headings: wrong level",
+    "rule": "required-headings",
+    "source": "# Harbor\n\n### Map\n",
+    "lines": [
+      3
+    ],
+    "options": {
+      "headings": [
+        "# Harbor",
+        "## Map"
+      ]
+    }
+  },
+  {
+    "name": "required-headings: missing EOF",
+    "rule": "required-headings",
+    "source": "# Harbor\n",
+    "lines": [
+      2
+    ],
+    "options": {
+      "headings": [
+        "# Harbor",
+        "## Map"
+      ]
+    }
+  },
+  {
+    "name": "required-headings: extra",
+    "rule": "required-headings",
+    "source": "# Harbor\n\n## Other\n",
+    "lines": [
+      3
+    ],
+    "options": {
+      "headings": [
+        "# Harbor"
+      ]
+    }
+  },
+  {
+    "name": "required-headings: wildcards",
+    "rule": "required-headings",
+    "source": "# First\n\n## Other\n\n## Map\n\n### Last\n",
+    "lines": [],
+    "options": {
+      "headings": [
+        "+",
+        "*",
+        "## Map",
+        "*"
+      ]
+    }
+  },
+  {
+    "name": "required-headings: wildcard backtracking",
+    "rule": "required-headings",
+    "source": "# A\n\n## Map\n\n## X\n\n## Map\n",
+    "lines": [],
+    "options": {
+      "headings": [
+        "# A",
+        "*",
+        "## Map"
+      ]
+    }
+  },
+  {
+    "name": "required-headings: case default",
+    "rule": "required-headings",
+    "source": "# HARBOR\n",
+    "lines": [],
+    "options": {
+      "headings": [
+        "# Harbor"
+      ]
+    }
+  },
+  {
+    "name": "required-headings: case exact",
+    "rule": "required-headings",
+    "source": "# HARBOR\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "headings": [
+        "# Harbor"
+      ],
+      "match_case": true
+    }
+  },
+  {
+    "name": "required-headings: decoded heading",
+    "rule": "required-headings",
+    "source": "# **Harbor** &amp; Map\n",
+    "lines": [],
+    "options": {
+      "headings": [
+        "# Harbor & Map"
+      ]
+    }
+  },
+  {
+    "name": "required-headings: invalid format",
+    "rule": "required-headings",
+    "source": "# Harbor\n",
+    "lines": [],
+    "completeness": "incomplete-context",
+    "options": {
+      "headings": [
+        "Harbor"
+      ]
+    }
+  },
+  {
+    "name": "required-headings: setext",
+    "rule": "required-headings",
+    "source": "Harbor\n======\n",
+    "lines": [],
+    "options": {
+      "headings": [
+        "# Harbor"
+      ]
+    }
+  },
+  {
+    "name": "empty-section: empty",
+    "rule": "empty-section",
+    "source": "# H\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "empty-section: paragraph",
+    "rule": "empty-section",
+    "source": "# H\n\nText\n",
+    "lines": []
+  },
+  {
+    "name": "empty-section: nested content",
+    "rule": "empty-section",
+    "source": "# H\n\n## Child\n\nText\n",
+    "lines": []
+  },
+  {
+    "name": "empty-section: direct content only",
+    "rule": "empty-section",
+    "source": "# H\n\n## Child\n\nText\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "include_subsections": false
+    }
+  },
+  {
+    "name": "empty-section: heading tree empty",
+    "rule": "empty-section",
+    "source": "# H\n\n## Child\n",
+    "lines": [
+      1,
+      3
+    ]
+  },
+  {
+    "name": "empty-section: reference only",
+    "rule": "empty-section",
+    "source": "# H\n\n[x]: /path\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "empty-section: comment only",
+    "rule": "empty-section",
+    "source": "# H\n\n<!-- note -->\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "empty-section: code counts",
+    "rule": "empty-section",
+    "source": "# H\n\n```\ncode\n```\n",
+    "lines": []
+  },
+  {
+    "name": "empty-section: image counts",
+    "rule": "empty-section",
+    "source": "# H\n\n![](/map)\n",
+    "lines": []
+  },
+  {
+    "name": "empty-section: thematic break counts",
+    "rule": "empty-section",
+    "source": "# H\n\n---\n",
+    "lines": []
+  },
+  {
+    "name": "empty-section: preamble ignored",
+    "rule": "empty-section",
+    "source": "text\n",
+    "lines": []
+  },
+  {
+    "name": "section-required-content: literal present",
+    "rule": "section-required-content",
+    "source": "# H\n\nRequired words.\n",
+    "lines": [],
+    "options": {
+      "required": [
+        "required"
+      ]
+    }
+  },
+  {
+    "name": "section-required-content: missing literal",
+    "rule": "section-required-content",
+    "source": "# H\n\nOther words.\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "required": [
+        "required"
+      ]
+    }
+  },
+  {
+    "name": "section-required-content: own title not body",
+    "rule": "section-required-content",
+    "source": "# Required\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "required": [
+        "Required"
+      ]
+    }
+  },
+  {
+    "name": "section-required-content: selected title",
+    "rule": "section-required-content",
+    "source": "# A\n\nText\n\n# B\n\nWord\n",
+    "lines": [
+      5
+    ],
+    "options": {
+      "headings": [
+        "B"
+      ],
+      "required": [
+        "Text"
+      ]
+    }
+  },
+  {
+    "name": "section-required-content: nested body",
+    "rule": "section-required-content",
+    "source": "# A\n\n## B\n\nWord\n",
+    "lines": [],
+    "options": {
+      "required": [
+        "Word"
+      ]
+    }
+  },
+  {
+    "name": "section-required-content: direct body only",
+    "rule": "section-required-content",
+    "source": "# A\n\n## B\n\nWord\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "required": [
+        "Word"
+      ],
+      "include_subsections": false
+    }
+  },
+  {
+    "name": "section-required-content: glob",
+    "rule": "section-required-content",
+    "source": "# H\n\nA red boat.\n",
+    "lines": [],
+    "options": {
+      "patterns": [
+        "*red*"
+      ]
+    }
+  },
+  {
+    "name": "section-required-content: glob single scalar",
+    "rule": "section-required-content",
+    "source": "# H\n\n日\n",
+    "lines": [],
+    "options": {
+      "patterns": [
+        "?"
+      ]
+    }
+  },
+  {
+    "name": "section-required-content: not across blocks",
+    "rule": "section-required-content",
+    "source": "# H\n\none\n\ntwo\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "required": [
+        "one two"
+      ]
+    }
+  },
+  {
+    "name": "section-required-content: protect code",
+    "rule": "section-required-content",
+    "source": "# H\n\n`required`\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "required": [
+        "required"
+      ]
+    }
+  },
+  {
+    "name": "section-required-content: bad glob",
+    "rule": "section-required-content",
+    "source": "# H\n",
+    "lines": [],
+    "completeness": "incomplete-context",
+    "options": {
+      "patterns": [
+        "[abc]"
+      ]
+    }
+  },
+  {
+    "name": "max-file-length: empty",
+    "rule": "max-file-length",
+    "source": "",
+    "lines": [],
+    "options": {
+      "maximum": 0
+    }
+  },
+  {
+    "name": "max-file-length: BOM only",
+    "rule": "max-file-length",
+    "source": "﻿",
+    "lines": [],
+    "options": {
+      "maximum": 0
+    }
+  },
+  {
+    "name": "max-file-length: final newline exempt",
+    "rule": "max-file-length",
+    "source": "one\n",
+    "lines": [],
+    "options": {
+      "maximum": 1
+    }
+  },
+  {
+    "name": "max-file-length: beyond limit",
+    "rule": "max-file-length",
+    "source": "one\ntwo\n",
+    "lines": [
+      2
+    ],
+    "options": {
+      "maximum": 1
+    }
+  },
+  {
+    "name": "max-file-length: no final newline",
+    "rule": "max-file-length",
+    "source": "one\ntwo",
+    "lines": [
+      2
+    ],
+    "options": {
+      "maximum": 1
+    }
+  },
+  {
+    "name": "max-file-length: blank line counts",
+    "rule": "max-file-length",
+    "source": "one\n\n",
+    "lines": [
+      2
+    ],
+    "options": {
+      "maximum": 1
+    }
+  },
+  {
+    "name": "max-file-length: CRLF",
+    "rule": "max-file-length",
+    "source": "one\r\ntwo\r\n",
+    "lines": [
+      2
+    ],
+    "options": {
+      "maximum": 1
+    }
+  },
+  {
+    "name": "max-file-length: CR",
+    "rule": "max-file-length",
+    "source": "one\rtwo\r",
+    "lines": [
+      2
+    ],
+    "options": {
+      "maximum": 1
+    }
+  },
+  {
+    "name": "max-file-length: code counts",
+    "rule": "max-file-length",
+    "source": "```\none\n```\n",
+    "lines": [
+      2
+    ],
+    "options": {
+      "maximum": 1
+    }
+  },
+  {
+    "name": "max-section-length: words",
+    "rule": "max-section-length",
+    "source": "# H\n\none two three\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "maximum_words": 2,
+      "maximum_lines": 0
+    }
+  },
+  {
+    "name": "max-section-length: lines",
+    "rule": "max-section-length",
+    "source": "# H\n\none\ntwo\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "maximum_lines": 2,
+      "maximum_words": 0
+    }
+  },
+  {
+    "name": "max-section-length: bounds exact",
+    "rule": "max-section-length",
+    "source": "# H\none\n",
+    "lines": [],
+    "options": {
+      "maximum_lines": 1,
+      "maximum_words": 1
+    }
+  },
+  {
+    "name": "max-section-length: zero disables",
+    "rule": "max-section-length",
+    "source": "# H\n\none two three\n",
+    "lines": [],
+    "options": {
+      "maximum_words": 0,
+      "maximum_lines": 0
+    }
+  },
+  {
+    "name": "max-section-length: headings excluded words",
+    "rule": "max-section-length",
+    "source": "# Many heading words\n",
+    "lines": [],
+    "options": {
+      "maximum_words": 1,
+      "maximum_lines": 0
+    }
+  },
+  {
+    "name": "max-section-length: nested word counts",
+    "rule": "max-section-length",
+    "source": "# H\n\n## Child\n\none two\n",
+    "lines": [
+      1,
+      3
+    ],
+    "options": {
+      "maximum_words": 1,
+      "maximum_lines": 0
+    }
+  },
+  {
+    "name": "max-section-length: direct section stops",
+    "rule": "max-section-length",
+    "source": "# H\n\n## Child\n\none two\n",
+    "lines": [
+      3
+    ],
+    "options": {
+      "maximum_words": 1,
+      "maximum_lines": 0,
+      "include_subsections": false
+    }
+  },
+  {
+    "name": "max-section-length: code excluded words",
+    "rule": "max-section-length",
+    "source": "# H\n\n```\none two three\n```\n",
+    "lines": [],
+    "options": {
+      "maximum_words": 1,
+      "maximum_lines": 0
+    }
+  },
+  {
+    "name": "paragraph-structure: word count",
+    "rule": "paragraph-structure",
+    "source": "one two three\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "maximum_words": 2
+    }
+  },
+  {
+    "name": "paragraph-structure: exact limit",
+    "rule": "paragraph-structure",
+    "source": "one two\n",
+    "lines": [],
+    "options": {
+      "maximum_words": 2
+    }
+  },
+  {
+    "name": "paragraph-structure: sentences",
+    "rule": "paragraph-structure",
+    "source": "One. Two? Three!\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "maximum_sentences": 2
+    }
+  },
+  {
+    "name": "paragraph-structure: decimal punctuation",
+    "rule": "paragraph-structure",
+    "source": "Value 3.14 is fine.\n",
+    "lines": [],
+    "options": {
+      "maximum_sentences": 1
+    }
+  },
+  {
+    "name": "paragraph-structure: apostrophe one word",
+    "rule": "paragraph-structure",
+    "source": "don't stop\n",
+    "lines": [],
+    "options": {
+      "maximum_words": 2
+    }
+  },
+  {
+    "name": "paragraph-structure: Unicode graphemes",
+    "rule": "paragraph-structure",
+    "source": "é é 中文 😀\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "maximum_words": 2
+    }
+  },
+  {
+    "name": "paragraph-structure: code excluded",
+    "rule": "paragraph-structure",
+    "source": "one `two three`\n",
+    "lines": [],
+    "options": {
+      "maximum_words": 1
+    }
+  },
+  {
+    "name": "paragraph-structure: HTML barrier",
+    "rule": "paragraph-structure",
+    "source": "one <b>two</b>\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "maximum_words": 1
+    }
+  },
+  {
+    "name": "paragraph-structure: image excluded",
+    "rule": "paragraph-structure",
+    "source": "one ![two three](/map)\n",
+    "lines": [],
+    "options": {
+      "maximum_words": 1
+    }
+  },
+  {
+    "name": "paragraph-structure: zero limits",
+    "rule": "paragraph-structure",
+    "source": "one two three. Four!\n",
+    "lines": [],
+    "options": {
+      "maximum_words": 0,
+      "maximum_sentences": 0
+    }
+  },
+  {
+    "name": "paragraph-readability: short excluded",
+    "rule": "paragraph-readability",
+    "source": "Extraordinary institutionalization.\n",
+    "lines": []
+  },
+  {
+    "name": "paragraph-readability: simple estimate",
+    "rule": "paragraph-readability",
+    "source": "The cat sat.\n",
+    "lines": [],
+    "options": {
+      "minimum_words": 1,
+      "minimum": 100
+    }
+  },
+  {
+    "name": "paragraph-readability: complex estimate",
+    "rule": "paragraph-readability",
+    "source": "Institutionalization institutionalization institutionalization.\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "minimum_words": 1
+    }
+  },
+  {
+    "name": "paragraph-readability: non ASCII explicit",
+    "rule": "paragraph-readability",
+    "source": "Café text.\n",
+    "lines": [],
+    "completeness": "incomplete-context",
+    "options": {
+      "minimum_words": 1
+    }
+  },
+  {
+    "name": "paragraph-readability: no prose",
+    "rule": "paragraph-readability",
+    "source": "```\nInstitutionalization\n```\n",
+    "lines": [],
+    "options": {
+      "minimum_words": 1
+    }
+  },
+  {
+    "name": "paragraph-conciseness: short excluded",
+    "rule": "paragraph-conciseness",
+    "source": "the and of\n",
+    "lines": []
+  },
+  {
+    "name": "paragraph-conciseness: all stop words",
+    "rule": "paragraph-conciseness",
+    "source": "the and of\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "minimum_words": 1
+    }
+  },
+  {
+    "name": "paragraph-conciseness: all content",
+    "rule": "paragraph-conciseness",
+    "source": "blue boat sails\n",
+    "lines": [],
+    "options": {
+      "minimum_words": 1
+    }
+  },
+  {
+    "name": "paragraph-conciseness: custom list",
+    "rule": "paragraph-conciseness",
+    "source": "one two three\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "minimum_words": 1,
+      "stop_words": [
+        "one",
+        "two"
+      ],
+      "minimum": 50
+    }
+  },
+  {
+    "name": "paragraph-conciseness: exact threshold",
+    "rule": "paragraph-conciseness",
+    "source": "the boat\n",
+    "lines": [],
+    "options": {
+      "minimum_words": 1,
+      "minimum": 50
+    }
+  },
+  {
+    "name": "paragraph-conciseness: case policy",
+    "rule": "paragraph-conciseness",
+    "source": "THE AND OF\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "minimum_words": 1
+    }
+  },
+  {
+    "name": "table-readability: columns",
+    "rule": "table-readability",
+    "source": "| a | b |\n|---|---|\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "maximum_columns": 1
+    }
+  },
+  {
+    "name": "table-readability: rows",
+    "rule": "table-readability",
+    "source": "| a |\n|---|\n| 1 |\n| 2 |\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "maximum_rows": 1
+    }
+  },
+  {
+    "name": "table-readability: long cell",
+    "rule": "table-readability",
+    "source": "| longer |\n|---|\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "maximum_cell_length": 3
+    }
+  },
+  {
+    "name": "table-readability: grapheme cell",
+    "rule": "table-readability",
+    "source": "| é😀 |\n|---|\n",
+    "lines": [],
+    "options": {
+      "maximum_cell_length": 2
+    }
+  },
+  {
+    "name": "table-readability: code in cell",
+    "rule": "table-readability",
+    "source": "| `longer` |\n|---|\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "maximum_cell_length": 3
+    }
+  },
+  {
+    "name": "table-readability: limits off",
+    "rule": "table-readability",
+    "source": "| longer | longer |\n|---|---|\n",
+    "lines": [],
+    "options": {
+      "maximum_columns": 0,
+      "maximum_rows": 0,
+      "maximum_cell_length": 0
+    }
+  },
+  {
+    "name": "table-readability: not a table",
+    "rule": "table-readability",
+    "source": "a | b\n",
+    "lines": []
+  },
+  {
+    "name": "proper-names: no configured names",
+    "rule": "proper-names",
+    "source": "github\n",
+    "lines": []
+  },
+  {
+    "name": "proper-names: configured spelling",
+    "rule": "proper-names",
+    "source": "github GitHub\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "names": [
+        "GitHub"
+      ]
+    }
+  },
+  {
+    "name": "proper-names: whole words",
+    "rule": "proper-names",
+    "source": "mygithub githubber\n",
+    "lines": [],
+    "options": {
+      "names": [
+        "GitHub"
+      ]
+    }
+  },
+  {
+    "name": "proper-names: formatted name",
+    "rule": "proper-names",
+    "source": "git**hub**\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "names": [
+        "GitHub"
+      ]
+    }
+  },
+  {
+    "name": "proper-names: decoded entity",
+    "rule": "proper-names",
+    "source": "git&#104;ub\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "names": [
+        "GitHub"
+      ]
+    }
+  },
+  {
+    "name": "proper-names: protect code",
+    "rule": "proper-names",
+    "source": "`github`\n\n```\ngithub\n```\n",
+    "lines": [],
+    "options": {
+      "names": [
+        "GitHub"
+      ]
+    }
+  },
+  {
+    "name": "proper-names: code opt in",
+    "rule": "proper-names",
+    "source": "`github`\n\n```\ngithub\n```\n",
+    "lines": [
+      1,
+      4
+    ],
+    "options": {
+      "names": [
+        "GitHub"
+      ],
+      "code_blocks": true
+    }
+  },
+  {
+    "name": "proper-names: HTML opt in",
+    "rule": "proper-names",
+    "source": "<div>github</div>\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "names": [
+        "GitHub"
+      ],
+      "html_elements": true
+    }
+  },
+  {
+    "name": "proper-names: protect HTML",
+    "rule": "proper-names",
+    "source": "<div>github</div>\n",
+    "lines": [],
+    "options": {
+      "names": [
+        "GitHub"
+      ]
+    }
+  },
+  {
+    "name": "proper-names: protect destination",
+    "rule": "proper-names",
+    "source": "[Map](https://github.com)\n",
+    "lines": [],
+    "options": {
+      "names": [
+        "GitHub"
+      ]
+    }
+  },
+  {
+    "name": "proper-names: protect autolink",
+    "rule": "proper-names",
+    "source": "https://github.com\n",
+    "lines": [],
+    "options": {
+      "names": [
+        "GitHub"
+      ]
+    }
+  },
+  {
+    "name": "proper-names: host lexicon",
+    "rule": "proper-names",
+    "source": "github\n",
+    "lines": [
+      1
+    ],
+    "lexicons": {
+      "brands": [
+        "GitHub"
+      ]
+    },
+    "options": {
+      "lexicon": "brands"
+    }
+  },
+  {
+    "name": "proper-names: missing host lexicon",
+    "rule": "proper-names",
+    "source": "github\n",
+    "lines": [],
+    "completeness": "incomplete-context",
+    "options": {
+      "lexicon": "brands"
+    }
+  },
+  {
+    "name": "proper-names: ambiguous names",
+    "rule": "proper-names",
+    "source": "github\n",
+    "lines": [],
+    "completeness": "incomplete-context",
+    "options": {
+      "names": [
+        "GitHub",
+        "Github"
+      ]
+    }
+  },
+  {
+    "name": "forbidden-terms: none",
+    "rule": "forbidden-terms",
+    "source": "teh text\n",
+    "lines": []
+  },
+  {
+    "name": "forbidden-terms: literal",
+    "rule": "forbidden-terms",
+    "source": "Bad word.\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "terms": [
+        "bad"
+      ]
+    }
+  },
+  {
+    "name": "forbidden-terms: case exact",
+    "rule": "forbidden-terms",
+    "source": "Bad word.\n",
+    "lines": [],
+    "options": {
+      "terms": [
+        "bad"
+      ],
+      "match_case": true
+    }
+  },
+  {
+    "name": "forbidden-terms: word boundary",
+    "rule": "forbidden-terms",
+    "source": "badger notbad\n",
+    "lines": [],
+    "options": {
+      "terms": [
+        "bad"
+      ]
+    }
+  },
+  {
+    "name": "forbidden-terms: substring opt in",
+    "rule": "forbidden-terms",
+    "source": "badger notbad\n",
+    "lines": [
+      1,
+      1
+    ],
+    "options": {
+      "terms": [
+        "bad"
+      ],
+      "whole_words": false
+    }
+  },
+  {
+    "name": "forbidden-terms: decoded source",
+    "rule": "forbidden-terms",
+    "source": "b&#97;d\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "terms": [
+        "bad"
+      ]
+    }
+  },
+  {
+    "name": "forbidden-terms: explicit replacement",
+    "rule": "forbidden-terms",
+    "source": "teh text\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "replacements": [
+        {
+          "term": "teh",
+          "replacement": "the"
+        }
+      ]
+    }
+  },
+  {
+    "name": "forbidden-terms: stop at code barrier",
+    "rule": "forbidden-terms",
+    "source": "bad`hidden`word\n",
+    "lines": [],
+    "options": {
+      "terms": [
+        "bad word"
+      ]
+    }
+  },
+  {
+    "name": "forbidden-terms: apostrophe boundary",
+    "rule": "forbidden-terms",
+    "source": "can't can\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "terms": [
+        "can"
+      ]
+    }
+  },
+  {
+    "name": "forbidden-terms: cross soft break",
+    "rule": "forbidden-terms",
+    "source": "bad\nword\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "terms": [
+        "bad word"
+      ]
+    }
+  },
+  {
+    "name": "forbidden-terms: host terms",
+    "rule": "forbidden-terms",
+    "source": "bad\n",
+    "lines": [
+      1
+    ],
+    "lexicons": {
+      "avoid": [
+        "bad"
+      ]
+    },
+    "options": {
+      "lexicon": "avoid"
+    }
+  },
+  {
+    "name": "forbidden-paragraph-starts: first decoded",
+    "rule": "forbidden-paragraph-starts",
+    "source": "**Bad** start\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "prefixes": [
+        "bad"
+      ]
+    }
+  },
+  {
+    "name": "forbidden-paragraph-starts: not interior",
+    "rule": "forbidden-paragraph-starts",
+    "source": "A bad start\n",
+    "lines": [],
+    "options": {
+      "prefixes": [
+        "bad"
+      ]
+    }
+  },
+  {
+    "name": "forbidden-paragraph-starts: word boundary",
+    "rule": "forbidden-paragraph-starts",
+    "source": "badger\n",
+    "lines": [],
+    "options": {
+      "prefixes": [
+        "bad"
+      ]
+    }
+  },
+  {
+    "name": "forbidden-paragraph-starts: code barrier",
+    "rule": "forbidden-paragraph-starts",
+    "source": "`x` bad start\n",
+    "lines": [],
+    "options": {
+      "prefixes": [
+        "bad"
+      ]
+    }
+  },
+  {
+    "name": "forbidden-paragraph-starts: heading exempt",
+    "rule": "forbidden-paragraph-starts",
+    "source": "# Bad start\n",
+    "lines": [],
+    "options": {
+      "prefixes": [
+        "bad"
+      ]
+    }
+  },
+  {
+    "name": "forbidden-paragraph-starts: list paragraph",
+    "rule": "forbidden-paragraph-starts",
+    "source": "- Bad start\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "prefixes": [
+        "bad"
+      ]
+    }
+  },
+  {
+    "name": "term-occurrence: above maximum",
+    "rule": "term-occurrence",
+    "source": "boat boat\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "terms": [
+        "boat"
+      ]
+    }
+  },
+  {
+    "name": "term-occurrence: within bounds",
+    "rule": "term-occurrence",
+    "source": "boat\n",
+    "lines": [],
+    "options": {
+      "terms": [
+        "boat"
+      ],
+      "minimum": 1,
+      "maximum": 1
+    }
+  },
+  {
+    "name": "term-occurrence: missing minimum",
+    "rule": "term-occurrence",
+    "source": "other\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "terms": [
+        "boat"
+      ],
+      "minimum": 1
+    }
+  },
+  {
+    "name": "term-occurrence: paragraph scopes",
+    "rule": "term-occurrence",
+    "source": "boat\n\nboat\n",
+    "lines": [],
+    "options": {
+      "terms": [
+        "boat"
+      ],
+      "scope": "paragraph"
+    }
+  },
+  {
+    "name": "term-occurrence: document scope",
+    "rule": "term-occurrence",
+    "source": "boat\n\nboat\n",
+    "lines": [
+      3
+    ],
+    "options": {
+      "terms": [
+        "boat"
+      ]
+    }
+  },
+  {
+    "name": "term-occurrence: section scopes",
+    "rule": "term-occurrence",
+    "source": "# One\n\nboat\n\n# Two\n\nother\n",
+    "lines": [
+      5
+    ],
+    "options": {
+      "terms": [
+        "boat"
+      ],
+      "scope": "section",
+      "minimum": 1
+    }
+  },
+  {
+    "name": "term-occurrence: overlap substrings",
+    "rule": "term-occurrence",
+    "source": "aaa\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "terms": [
+        "aa"
+      ],
+      "whole_words": false,
+      "maximum": 1
+    }
+  },
+  {
+    "name": "term-occurrence: invalid bounds",
+    "rule": "term-occurrence",
+    "source": "boat\n",
+    "lines": [],
+    "completeness": "incomplete-context",
+    "options": {
+      "terms": [
+        "boat"
+      ],
+      "minimum": 2,
+      "maximum": 1
+    }
+  },
+  {
+    "name": "word-repetition: fourth occurrence",
+    "rule": "word-repetition",
+    "source": "boat boat boat boat\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "word-repetition: paragraph reset",
+    "rule": "word-repetition",
+    "source": "boat boat\n\nboat boat\n",
+    "lines": [],
+    "options": {
+      "maximum": 2
+    }
+  },
+  {
+    "name": "word-repetition: case folded",
+    "rule": "word-repetition",
+    "source": "Boat BOAT boat\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "maximum": 2
+    }
+  },
+  {
+    "name": "word-repetition: ignored",
+    "rule": "word-repetition",
+    "source": "boat boat boat boat\n",
+    "lines": [],
+    "options": {
+      "ignore": [
+        "BOAT"
+      ]
+    }
+  },
+  {
+    "name": "word-repetition: short words ignored",
+    "rule": "word-repetition",
+    "source": "a a a a\n",
+    "lines": []
+  },
+  {
+    "name": "word-repetition: configured length",
+    "rule": "word-repetition",
+    "source": "a a a a\n",
+    "lines": [
+      1
+    ],
+    "options": {
+      "minimum_length": 1
+    }
+  },
+  {
+    "name": "word-repetition: no normalization",
+    "rule": "word-repetition",
+    "source": "é é é é\n",
+    "lines": [],
+    "options": {
+      "maximum": 2,
+      "minimum_length": 1
+    }
+  },
+  {
+    "name": "token-budget: host missing",
+    "rule": "token-budget",
+    "source": "text\n",
+    "lines": [],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "token-budget: host within limit",
+    "rule": "token-budget",
+    "source": "text\n",
+    "lines": [],
+    "tokenCount": 10,
+    "options": {
+      "maximum": 10
+    }
+  },
+  {
+    "name": "token-budget: host over limit",
+    "rule": "token-budget",
+    "source": "text\n",
+    "lines": [
+      1
+    ],
+    "tokenCount": 11,
+    "tokenizerName": "own-counter",
+    "options": {
+      "maximum": 10
+    }
+  },
+  {
+    "name": "token-budget: negative host result",
+    "rule": "token-budget",
+    "source": "text\n",
+    "lines": [],
+    "tokenCount": -1,
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "token-budget: estimate requires opt in",
+    "rule": "token-budget",
+    "source": "12345",
+    "lines": [
+      1
+    ],
+    "options": {
+      "mode": "estimate",
+      "maximum": 1,
+      "bytes_per_token": 4
+    }
+  },
+  {
+    "name": "token-budget: estimate exact",
+    "rule": "token-budget",
+    "source": "1234",
+    "lines": [],
+    "options": {
+      "mode": "estimate",
+      "maximum": 1,
+      "bytes_per_token": 4
+    }
+  },
+  {
+    "name": "token-budget: UTF8 bytes",
+    "rule": "token-budget",
+    "source": "日日",
+    "lines": [
+      1
+    ],
+    "options": {
+      "mode": "estimate",
+      "maximum": 1,
+      "bytes_per_token": 4
+    }
+  },
+  {
+    "name": "token-budget: empty estimate",
+    "rule": "token-budget",
+    "source": "",
+    "lines": [],
+    "options": {
+      "mode": "estimate",
+      "maximum": 0
+    }
+  },
+  {
+    "name": "paragraph-indentation: root excess",
+    "rule": "paragraph-indentation",
+    "source": "one\n  two\n",
+    "lines": [
+      2
+    ]
+  },
+  {
+    "name": "paragraph-indentation: root no excess",
+    "rule": "paragraph-indentation",
+    "source": "one\ntwo\n",
+    "lines": []
+  },
+  {
+    "name": "paragraph-indentation: quote excess",
+    "rule": "paragraph-indentation",
+    "source": "> one\n>   two\n",
+    "lines": [
+      2
+    ]
+  },
+  {
+    "name": "paragraph-indentation: quote separator",
+    "rule": "paragraph-indentation",
+    "source": "> one\n> two\n",
+    "lines": []
+  },
+  {
+    "name": "paragraph-indentation: list required",
+    "rule": "paragraph-indentation",
+    "source": "- one\n  two\n",
+    "lines": []
+  },
+  {
+    "name": "paragraph-indentation: list extra",
+    "rule": "paragraph-indentation",
+    "source": "- one\n    two\n",
+    "lines": [
+      2
+    ]
+  },
+  {
+    "name": "paragraph-indentation: task required",
+    "rule": "paragraph-indentation",
+    "source": "- [ ] one\n  two\n",
+    "lines": []
+  },
+  {
+    "name": "paragraph-indentation: lazy continuation",
+    "rule": "paragraph-indentation",
+    "source": "- one\ntwo\n",
+    "lines": []
+  },
+  {
+    "name": "paragraph-indentation: footnote skip",
+    "rule": "paragraph-indentation",
+    "source": "[^x]: one\n      two\n",
+    "lines": [],
+    "extensions": [
+      "footnotes"
+    ],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "blank-lines-around-paragraphs: before heading",
+    "rule": "blank-lines-around-paragraphs",
+    "source": "text\n# H\n",
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "blank-lines-around-paragraphs: after heading",
+    "rule": "blank-lines-around-paragraphs",
+    "source": "# H\ntext\n",
+    "lines": [
+      2
+    ]
+  },
+  {
+    "name": "blank-lines-around-paragraphs: separated",
+    "rule": "blank-lines-around-paragraphs",
+    "source": "# H\n\ntext\n",
+    "lines": []
+  },
+  {
+    "name": "blank-lines-around-paragraphs: excess",
+    "rule": "blank-lines-around-paragraphs",
+    "source": "# H\n\n\ntext\n",
+    "lines": [
+      4
+    ]
+  },
+  {
+    "name": "blank-lines-around-paragraphs: document edge",
+    "rule": "blank-lines-around-paragraphs",
+    "source": "text\n",
+    "lines": []
+  },
+  {
+    "name": "blank-lines-around-paragraphs: container edge",
+    "rule": "blank-lines-around-paragraphs",
+    "source": "> text\n",
+    "lines": []
+  },
+  {
+    "name": "blank-lines-around-paragraphs: list default",
+    "rule": "blank-lines-around-paragraphs",
+    "source": "- # H\n  text\n",
+    "lines": []
+  },
+  {
+    "name": "blank-lines-around-paragraphs: list opt in",
+    "rule": "blank-lines-around-paragraphs",
+    "source": "- # H\n  text\n",
+    "lines": [
+      2
+    ],
+    "options": {
+      "list_items": true
+    }
+  },
+  {
+    "name": "blank-lines-around-paragraphs: quote boundary",
+    "rule": "blank-lines-around-paragraphs",
+    "source": "> # H\n> text\n",
+    "lines": [
+      2
+    ]
+  },
+  {
+    "name": "blank-lines-around-paragraphs: frontmatter exempt",
+    "rule": "blank-lines-around-paragraphs",
+    "source": "---\ntitle: H\n---\ntext\n",
+    "lines": [],
+    "extensions": [
+      "frontmatter"
+    ]
+  },
+  {
+    "name": "blank-lines-around-paragraphs: fence boundary",
+    "rule": "blank-lines-around-paragraphs",
+    "source": "text\n```\ncode\n```\n",
+    "lines": [
+      1
+    ]
+  }
+]

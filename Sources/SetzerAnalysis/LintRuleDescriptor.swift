@@ -84,6 +84,7 @@ public struct LintCategory: RawRepresentable, Hashable, Sendable {
     public static let code = LintCategory(rawValue: "code")
     public static let metadata = LintCategory(rawValue: "metadata")
     public static let metrics = LintCategory(rawValue: "metrics")
+    public static let content = LintCategory(rawValue: "content")
     public static let project = LintCategory(rawValue: "project")
 
     /// The portable 1.0 category used for `DocumentDiagnostic` findings.

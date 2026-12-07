@@ -135,6 +135,12 @@ final class RecommendedFacts {
     }
 
     private var referenceStorage: LintReferenceFacts?
+    private var metricStorage: Result<MetricFacts, any Error>?
+    func metrics(isCancelled: @Sendable () -> Bool) throws -> MetricFacts {
+        if let metricStorage { return try metricStorage.get() }
+        let result = Result { try MetricFacts(self, isCancelled: isCancelled) }
+        metricStorage = result; return try result.get()
+    }
     private var metadataStorage: LintMetadataReadResult?
     private var metadataViewStorage: NativeMetadataView?
     func metadataView(_ metadata: LintMetadata?) -> NativeMetadataView {

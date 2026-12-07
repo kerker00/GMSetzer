@@ -165,6 +165,7 @@ struct RecommendedRule: LintRule {
         + (id == .blankLinesAroundHeadings ? Self.headingBlankLineMessages : [])
         + (id == .documentSchema ? LintDataMessages.templates : [])
         + (id == .frontmatterRequiredFields ? Self.frontmatterDefaultMessages : [])
+        + (id == .forbiddenTerms ? Self.metricReplacementMessages : [])
     }
 
     func message(_ suffix: String, _ text: String, _ arguments: [String: SyntaxValue] = [:]) -> DiagnosticMessage {
@@ -213,6 +214,7 @@ struct RecommendedRule: LintRule {
             try linkDetails(facts, setting, &sink)
             try tablesFootnotes(facts, setting, &sink)
             try frontmatter(facts, setting, &sink)
+            try metricRules(facts, setting, &sink)
         }
     }
 }

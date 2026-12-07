@@ -1845,6 +1845,126 @@ The independently authored metadata corpus and typed API tests establish this
 native contract. They do not establish parity with mdsmith, Obsidian, remark,
 JSON Schema or CUE; those foreign mappings remain unverified.
 
+### Document structure and metric rules
+
+**Unreleased, WP20.** Seventeen opt-in rules cover the remaining packet G checks. Defaults do
+not add rules to any preset. These checks use the parsed tree and a shared,
+bounded decoded prose view; metadata, code, HTML, images, autolinks and opaque
+inline regions are protected. Ordinary link labels remain prose. Enabling
+`proper-names` code/HTML options explicitly adds those raw node bodies.
+Declared foreign grammars cause an `unsupported-syntax` / `incomplete-context`
+skip. Always inspect completeness when work, context or a declared profile is
+unsupported.
+
+| Canonical suffix | Defaults and scope | Advisory fix |
+| --- | --- | --- |
+| `required-headings` | `headings: []`, `match_case: false`. Exact ordered `# Title` entries compare heading levels and decoded titles; `*` accepts zero or more headings and `+` exactly one. Empty requirements disable the check. | None; missing headings are not invented |
+| `empty-section` | `include_subsections: true`. A heading needs a body block before the next heading at its level or above. Nested body content counts; heading-only trees, references and comments do not. Code, tables, images, thematic breaks and opaque blocks count. | None |
+| `section-required-content` | `headings: []` selects all sections; `required: []`, `patterns: []`, `match_case: false`, `include_subsections: true`. Each literal/glob must match a single body prose block; all heading titles are excluded. Section selection uses literal decoded titles. | None |
+| `max-file-length` | `maximum: 1000` physical source lines, including metadata/code/blanks. Empty input and BOM alone have zero lines; the final line ending creates no extra line. | None |
+| `max-section-length` | `maximum_lines: 200`, `maximum_words: 2000`, `include_subsections: true`; zero disables a limit. The owning heading is excluded. Source lines include blank/code lines; prose words exclude all headings and protected regions. | None |
+| `paragraph-structure` | `maximum_words: 150`, `maximum_sentences: 6`; zero disables a limit. Count decoded paragraph prose only. | None |
+| `paragraph-readability` | `minimum: 60`, `minimum_words: 10`, `language: en`. Explicit English Flesch estimate using the formula/heuristic below; shorter paragraphs are exempt. | None |
+| `paragraph-conciseness` | `minimum: 50`, `minimum_words: 10`, `stop_words`: the descriptor's small explicit English list. Estimate lexical density from words outside that list; shorter paragraphs are exempt. | None |
+| `table-readability` | `maximum_columns: 8`, `maximum_rows: 30` body rows, `maximum_cell_length: 80`; zero disables a limit. Cell lengths count displayed extended grapheme clusters, including code and image alternative text. Hidden cells belong to `hidden-table-cell`. | None |
+| `proper-names` | `names: []`, `lexicon: ""`, `code_blocks: false`, `html_elements: false`. Compare explicit required spellings with locale-free scalar lowercase and word boundaries. Raw HTML opt-in includes attributes; no dictionary is bundled. | Correct exact contiguous literal spelling outside links, review required and `caseChange` consent |
+| `forbidden-terms` | `terms: []`, `lexicon: ""`, `match_case: false`, `whole_words: true`, `replacements: []`. Explicit `{term, replacement}` pairs add their terms; all dictionaries/replacements come from configuration or the host. | Only an explicit replacement at a contiguous literal outside links; review required. Pure case edits require `caseChange`, multiline edits `reflow` |
+| `forbidden-paragraph-starts` | `prefixes: []`, `match_case: false`, `whole_words: true`. Match at the first non-whitespace decoded paragraph scalar; protected regions remain barriers. Headings are exempt. | None |
+| `term-occurrence` | `terms: []`, `lexicon: ""`, `match_case: false`, `whole_words: true`, `minimum: 0`, `maximum: 1`, `scope: document` (also `section`, `paragraph`). Overlapping occurrences count; literals never span blocks. Section scope includes descendants and excludes its own heading; the preamble has no section scope. | None |
+| `word-repetition` | `maximum: 3`, `minimum_length: 3` graphemes, `ignore: []`. Count scalar-lowercased words independently in each paragraph; every occurrence beyond the maximum warns with the first as a related location. No stemming or linguistic word classification. | None |
+| `token-budget` | `maximum: 8192`, `mode: tokenizer`, `bytes_per_token: 4`. Consume the host's named `LintTokenizer` over the complete original byte snapshot. Explicit `estimate` mode uses byte counts instead. | None |
+| `blank-lines-around-paragraphs` | `list_items: false`. Exactly one blank source line between paragraphs and adjacent sibling blocks. Document/container edges and front matter are exempt; list-item paragraphs are opt-in. | Insert/remove blank lines while retaining quote prefixes, BOM and EOL spelling; review required and `reflow` consent |
+| `paragraph-indentation` | Continuation lines have no indentation beyond required list/quote prefixes. Physical four-column tab stops are measured; list task boxes do not increase continuation padding. Footnote container columns remain unsupported. | Remove excess whitespace while preserving container prefixes; partial-tab proposals withheld; review required and `reflow` consent |
+
+The prose segmentation profile is Unicode scalar based: letters, numeric
+scalars, marks and underscores form words; ASCII/curly apostrophes join a word
+only between word scalars. CJK runs form one word, rather than dictionary-based
+segmentation. `.`, `!`, `?`, `。`, `！`, `？` terminate pending sentences;
+decimal dots do not terminate a sentence, but still separate word runs.
+Abbreviations, meaning and language are not inferred. Case-insensitive matching
+lowercases each scalar independently and retains expansions' original ranges;
+it is neither full case folding nor Unicode normalisation. Entire expansions
+must match, so half of a lowercased scalar is never a separate occurrence.
+
+Formatting markers do not split prose words. Soft/hard breaks contribute a
+space; code, HTML, images, autolinks and opaque inline content create barriers.
+Literal matches cannot cross these barriers. Globs match a whole single prose
+block, with `*` spanning scalars and `?` consuming one scalar; there are no
+character classes, escapes or regex execution. For instance, `*required*` finds
+a block containing the literal text. Required section content excludes heading
+titles; occurrence section scopes can also count descendant heading titles.
+
+English Flesch Reading Ease uses
+`206.835 - 1.015 * words / sentences - 84.6 * syllables / words`, as described
+by [Microsoft Support](https://support.microsoft.com/en-us/word/get-your-document-s-readability-and-level-statistics-in-microsoft-word).
+The independent native syllable estimate counts ASCII `a e i o u y` vowel runs,
+subtracts one final `e` run when more than one exists except after `l`, and uses
+at least one syllable per word. Curly apostrophes are allowed; non-ASCII word
+scalars decline the estimate explicitly. Numbers/underscores do not contribute
+vowel runs. `language: en` is the caller's assumption; there is no language
+detection, pronunciation model or parity claim with Word or other lint tools.
+Scores are reported to one decimal place with their word/sentence/estimated
+syllable inputs. This formula does not establish comprehension or writing quality.
+
+Conciseness is a separately named lexical-density estimate:
+`100 * words not in stop_words / words`. The exact list is configurable and
+case comparison uses the same scalar policy. It is not a semantic redundancy
+score. Table readability likewise names structural counts and limits, without
+a linguistic claim.
+
+Token-budget's default descriptor requires a tokenizer. The host supplies its
+name and trusted compiled closure; the library loads no model/tokenizer and
+does not interrupt the closure. Cancellation is checked before and after the
+call; empty names and negative counts are unsupported results. The supplied
+snapshot includes BOM, metadata, Markdown and original line endings. Explicit
+`estimate` mode uses `ceil(original UTF-8 bytes / bytes_per_token)`, labels the
+finding `estimate:utf8-bytes/N` and never represents it as a model count.
+Zero bytes estimate zero tokens, and integer arithmetic avoids overflow.
+
+The existing `catalog.availability(of:in:)` keeps its signature and evaluates
+defaults. The additive `availability(of:in:options:)` accepts validated effective
+options, so settings can advertise estimate mode without a host tokenizer:
+
+```swift
+let layer = LintConfigurationLayer(origin: "host", assignments: [
+    LintRuleAssignment(selector: LintRuleID.tokenBudget.rawValue,
+        setting: LintRuleSetting(enabled: true,
+            options: LintObject([("mode", .string("estimate")),
+                                 ("maximum", .integer(4096))])!))
+])
+let compiled = LintConfigurationCompiler.compile([layer])
+let context = LintContext()
+let effective = compiled.configuration.effectiveRules(for: nil)[0]
+let availability = LintRuleCatalog.builtIn.availability(
+    of: effective.id, in: context, options: effective.options)
+```
+
+Named `lexicon` options append exactly `LintContext.lexicons[name]`; missing
+named lists skip explicitly. Unspecified lists mean no term/name requirements.
+Ambiguous names, duplicate folded literal patterns, malformed heading/glob syntax and
+reversed occurrence bounds are unsupported settings, rather than guessed policy.
+Every proposal retains original-byte preconditions and is at most 4096 bytes.
+Entities/escapes and matches spanning formatting, line breaks or link labels
+receive findings without a source rewrite. Invalid UTF-8 subparts keep their
+original ranges; unaffected valid text retains exact byte locations.
+Raw HTML opt-in also produces findings without spelling proposals, protecting
+attribute/resource targets from generic case edits.
+
+One cached prose/outline pass supports section prefix sums and binary searches;
+a multi-pattern scalar automaton searches each selected text once per rule.
+The native metric profile caps combined prose projection at 1,000,000 bytes,
+prose/body blocks at 100,000, configured pattern/selection/ignore lists at 256
+entries and 16,384 combined bytes, replacement pairs at 256, and globs at 256
+bytes each. A rule has 2,000,000 matching/query steps and 100,000 matches across
+its blocks. Stop/cancellation never becomes a clean pass. The host tokenizer
+closure is trusted work outside those matching limits. Raw file-line, token,
+table and paragraph-layout rules do not need the cached prose projection.
+
+The 153 own rule fixtures plus typed/projection/budget tests establish the
+native profile. MD043/MD044 references are now described but remain unverified,
+so foreign selectors stay blocked; `.markdownlint` still has 37 members.
+No mdsmith, remark, rumdl or Obsidian parity is claimed for this packet.
+
 ### markdownlint aliases
 
 **Unreleased, WP09a/WP13a/WP13b/WP14/WP15/WP16/WP17/WP18.** Thirty-seven native rules accept their markdownlint selector,

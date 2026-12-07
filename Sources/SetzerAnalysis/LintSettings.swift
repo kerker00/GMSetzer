@@ -16,10 +16,17 @@ extension LintRuleCatalog {
     /// Whether `rule` would run for a document analysed with `context`. The
     /// answer matches the skip reason `LintAnalyzer` reports for an enabled rule.
     public func availability(of rule: LintRuleID, in context: LintContext) -> LintRuleAvailability {
+        availability(of: rule, in: context, options: .empty)
+    }
+
+    /// Availability for validated effective options. In particular, an explicit
+    /// token-budget estimate can run without a host tokenizer. The original
+    /// overload uses rule defaults and retains its source signature.
+    public func availability(of rule: LintRuleID, in context: LintContext, options: LintObject) -> LintRuleAvailability {
         guard let descriptor = descriptor(for: rule) else {
             return LintRuleAvailability(rule: rule, reason: .unknownRule, detail: "")
         }
-        let skip = LintAnalyzer.skipReason(descriptor, context: context)
+        let skip = LintAnalyzer.skipReason(descriptor, context: context, options: options)
         return LintRuleAvailability(rule: rule, reason: skip?.reason, detail: skip?.detail ?? "")
     }
 }

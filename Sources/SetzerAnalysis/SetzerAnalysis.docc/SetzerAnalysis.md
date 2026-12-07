@@ -7,7 +7,8 @@ Analyze an existing Markdown snapshot using explicit native rules.
 No rule is enabled by default. `NativeAnalyzer` supplies the three stable
 1.0 rules for heading-level jumps, duplicate headings and trailing whitespace.
 The additive `LintAnalyzer` catalogue is in development for 1.1 and also
-supports typed metadata and compiled native document schemas.
+supports typed metadata, compiled native document schemas, structure checks,
+literal terminology rules and deterministic text metrics.
 Callers choose rule subsets and source-scoped suppressions. Findings and
 suggested fixes retain byte locations and original-byte preconditions, without
 UI, file I/O, implicit parsing or source mutation.
