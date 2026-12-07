@@ -36,3 +36,12 @@ linting, networking, file access or UI work runs implicitly in the background.
 - ``MarkdownHTML``
 - ``FootnotesHTMLRenderer``
 - ``AdmonitionHTML``
+
+### Parse-owning lint and bounded fix-all (in development for 1.1)
+- ``MarkdownLint``
+- ``MarkdownLintError``
+- ``LintFixAllResult``
+- ``LintFixAllStopReason``
+- ``LintFixAllIssue``
+- ``LintFixAllIssueCode``
+- ``LintFixRound``

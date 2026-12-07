@@ -44,6 +44,8 @@ public struct LintCompleteness: RawRepresentable, Hashable, Sendable {
     public static let incompleteContext = LintCompleteness(rawValue: "incomplete-context")
     /// A workspace source, document or supplied-fact preflight limit was reached.
     public static let workspaceLimitReached = LintCompleteness(rawValue: "workspace-limit-reached")
+    /// A fix-planning selection, edit, source or collision allowance was reached.
+    public static let fixLimitReached = LintCompleteness(rawValue: "fix-limit-reached")
     /// Too many inline directives; rules did not run with a partial suppression map.
     public static let directiveLimitReached = LintCompleteness(rawValue: "directive-limit-reached")
 }

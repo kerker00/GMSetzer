@@ -13,7 +13,8 @@ literal terminology rules and deterministic text metrics.
 link receipts and navigation entries without filesystem or network access.
 The remaining heading and generated-content checks complete all planned native
 rule IDs, with explicit include ranges and supplied build-output snapshots.
-Fix planning and 1.1 acceptance remain in development.
+`LintFixPlanner` combines selected fixes into bounded, complete-snapshot plans
+with explicit conflicts and policy skips. Final 1.1 acceptance remains open.
 Callers choose rule subsets and source-scoped suppressions. Findings and
 suggested fixes retain byte locations and original-byte preconditions, without
 UI, file I/O, implicit parsing or source mutation.
@@ -125,3 +126,15 @@ Applications can use the stable key/argument catalogue for other translations.
 - ``LintSchema``
 - ``LintSchemaReadResult``
 - ``LintSchemaValidationResult``
+
+### Batch fix planning (in development for 1.1)
+- ``LintFixPlanner``
+- ``LintFixPolicy``
+- ``LintFixSelection``
+- ``LintFixPlan``
+- ``LintFixTarget``
+- ``LintFixConflict``
+- ``LintSkippedFix``
+- ``LintFixSkipReason``
+- ``LintFixPlanError``
+- ``LintFixPlanErrorCode``

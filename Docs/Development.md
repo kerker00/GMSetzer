@@ -50,7 +50,8 @@ Since 4 December 2026 CI runs only for release tags and on manual dispatch
 | WP19 front matter and schemas | #63 / `3e6db7b` | Thirteen native metadata/schema rules, a reusable typed YAML/TOML subset reader, bounded compiled `gmsetzer.schema.v1` validation and explicit host title/timestamp inputs. Existing duplicate-key grammar expands without changing earlier key-only proposals. All new fixes require review; presets and accepted aliases are unchanged. | 101 own rule cases and typed API/adversarial tests. macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3: Debug and Release pass 449 tests each (436 in 48 suites plus 13 corpus tests). Tools: 103 tests; ledger; six DocC archives; frozen API 1224 declarations, additive; pinned reference --check current (884 cases, 64 configurations). Minimum Swift 6.2, Apple cross-builds, consumer UI, benchmarks and foreign metadata/schema parity not run. |
 | WP20 metrics and structure | #64 / `bcde127` | Seventeen opt-in rules for required headings/content, empty sections, source/prose limits, paragraph/table metrics, configured terms/spellings/repetition, explicit token counts and paragraph layout. Cached scalar provenance, section prefix queries and bounded multi-pattern matching; every proposal requires review. Additive content category and option-aware availability; presets unchanged; MD043/MD044 stay unverified. | 153 own rule cases and nineteen focused Swift tests, including malformed-byte probes and review regressions. macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3: Debug and Release pass 468 tests each (455 in 49 suites plus 13 corpus tests); every protected CommonMark/GFM ID passes. Tools: 103 tests; ledger; six DocC archives; frozen API 1243 declarations, additive; pinned reference --check current at 884 cases and 64 configurations. Minimum Swift 6.2, Apple cross-builds, consumer UI, benchmarks and foreign metric parity not checked. |
 | WP21 workspace analysis | #65 / `613e202` | Twelve native workspace/filename rules; supplied parses, resources, HTTP receipts and navigation; exact keys, selectable base slugs, cross-file locations and dependency edges. No I/O, fixes, preset or alias changes. | 143 independently authored rule cases and nineteen focused workspace/API tests. macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3: Debug and Release pass 487 tests each (474 in 50 suites plus 13 corpus tests); all 652 CommonMark and 672 GFM IDs protected. Tools: 103 tests; ledger; six DocC archives; frozen API 1340 declarations, additive; documentation example typechecks; pinned reference --check unchanged at 884 cases and 64 configurations. Minimum Swift 6.2, Apple cross-builds, consumer UI, new benchmarks and foreign workspace/filename parity not checked. |
-| WP22 remaining rules | Local, unmerged | Four generated-content profiles (TOC, catalog, exact includes and supplied build receipts), six outstanding heading profiles, explicit generated regions and full-snapshot identity foundation brought forward from WP23. All 168 planned native IDs exist; presets/aliases unchanged; no new edits or I/O. | 125 own rule cases, 267 own byte/digest cases and sixteen typed API/control/regression tests. macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3: Debug and Release pass 503 tests each (490 in 51 suites plus 13 corpus tests); all 652 CommonMark and 672 GFM IDs protected. Tools: 103 tests; ledger; six DocC archives; frozen API 1371 declarations, additive; documentation example typechecks; pinned reference --check unchanged at 884 cases and 64 configurations. Minimum Swift 6.2, Apple cross-builds, independent exact-revision client, fresh all-rule timings and full foreign parity not checked. |
+| WP22 remaining rules | #66 / `58d0aae` | Four generated-content profiles (TOC, catalog, exact includes and supplied build receipts), six outstanding heading profiles, explicit generated regions and full-snapshot identity foundation brought forward from WP23. All 168 planned native IDs exist; presets/aliases unchanged; no new edits or I/O. | 125 own rule cases, 267 own byte/digest cases and sixteen typed API/control/regression tests. macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3: Debug and Release pass 503 tests each (490 in 51 suites plus 13 corpus tests); all 652 CommonMark and 672 GFM IDs protected. Tools: 103 tests; ledger; six DocC archives; frozen API 1371 declarations, additive; documentation example typechecks; pinned reference --check unchanged at 884 cases and 64 configurations. Minimum Swift 6.2, Apple cross-builds, independent exact-revision client, fresh all-rule timings and full foreign parity not checked. |
+| WP23 fix planner | Local, unmerged | Parser-independent multi-document transaction planning, explicit policy/consent skips, whole-source validation, and parse-owning bounded fix-all with semantic checks and fresh reports. No rule/preset/alias changes or I/O. | 56 own planner fixtures, 225 independent interval-pair checks and 31 focused Swift tests. macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3: Debug and Release pass 534 tests each (521 in 53 suites plus 13 corpus tests), protecting all 652 CommonMark and 672 GFM IDs. Tools: 103 tests; ledger; six DocC archives; frozen API 1485 declarations, additive; guide example typechecks/executes; pinned reference --check unchanged at 884 cases and 64 configurations. Minimum Swift 6.2, Apple cross-builds, independent exact-revision client, benchmarks and full foreign parity not checked. |
 
 WP22 implements the [remaining heading and generated-content contract](README.md#remaining-heading-and-generated-content-rules).
 Native rule-ID coverage is 168/168 plus three legacy rules. WP22 incorporates the
@@ -59,9 +60,10 @@ Generated comparisons consume current parses, explicit body/input ranges and
 supplied output bytes, with byte-boundary checks, shared slugs and keyed dependency
 edges. Build receipts match complete input snapshot identities (byte count plus
 independently implemented SHA-512); this accepted WP23 foundation is brought
-forward without claiming that the fix planner exists. No auto rewrite, process
-execution, filesystem or network access is added. All-reference acceptance,
-fix planning, platform/performance gates and 1.1 release approval remain open.
+forward. WP22 added no auto rewrite, process execution, filesystem or network
+access; WP23 now uses the identity for explicit byte-value transformations.
+All-reference acceptance, platform/performance gates and 1.1 release approval
+remain open.
 
 Final WP22 validation on 7 December 2026 used the exact 215-file source-only
 archive (package manifest, Sources, Tests, lint ledger, LICENSE and NOTICE),
@@ -77,25 +79,62 @@ further host callbacks. No unresolved finding remains. SHA-512 fixtures were
 independently authored byte inputs, compared with Python 3.9.6 hashlib as a black
 box; no foreign implementation or test body was copied. The full-snapshot identity
 is the accepted byte-count/SHA-512 design from owner decision C, not a new hash
-profile or a claim that the WP23 fix planner is complete.
+profile. WP23 builds on that separately validated foundation.
 
-The scoped WP22 completion assessment distinguishes code, execution and publication:
+The current acceptance state distinguishes code, execution and publication:
 
 | Acceptance area | Current evidence and remaining work |
 | --- | --- |
-| Native rule inventory | WP22 contains 168/168 planned IDs plus three legacy rules; `main` at `613e202` has 158/168 until owner merge. This is native-profile coverage, not reference parity. |
-| Fix planning (WP23) | Advisory descriptors already exist; complete-source identity is now implemented. Multi-file conflict/staleness planning and bounded reparse/fix-all orchestration are still absent. |
+| Native rule inventory | WP22 merged in #66 (`58d0aae`); `main` contains 168/168 planned IDs plus three legacy rules. This is native-profile coverage, not reference parity. |
+| Fix planning (WP23) | Implemented on the current feature branch: deterministic multi-file plans, complete-source/byte/boundary checks and bounded single-document reparse/fix-all. Validation is recorded below; owner merge remains pending. |
 | References (WP24) | The existing 884-case/64-configuration markdownlint check remains current, with 37 executable aliases. Full frozen-catalogue/option acceptance remains open; unverified mappings stay blocked. |
-| Portability/performance (WP25) | Current macOS/Linux lanes are recorded with this packet. Minimum Swift 6.2, declared Apple target builds, an independent exact-revision client and measured all-rule costs are not established by these local tests. Older WP10 timings do not validate WP22; its full-document 5 MB timing gate is still open. |
+| Portability/performance (WP25) | Current macOS/Linux lanes are recorded with this packet. Minimum Swift 6.2, declared Apple target builds, an independent exact-revision client and measured all-rule costs are not established by these local tests. Older WP10 timings do not validate the current all-rule source; its full-document 5 MB timing gate is still open. |
 | Compatibility/docs | Protected 652 CommonMark/672 GFM IDs and the frozen 1.0 API remain intact; six DocC catalogs pass. Runtime manifest, licences and notices are unchanged; library Sources have no Foundation imports or new runtime dependencies. |
 | CI/release | Latest successful CI observed on 7 December is [run 47534124148](https://github.com/kerker00/GMSetzer/actions/runs/47534124148) at `6d26a13`, not this branch. Published runtime remains v1.0.0; WP26 identity, notes, merged-source CI, independent exact-version validation and owner tag/publication approval remain outstanding. |
-| Package Index | The [public listing](https://swiftpackageindex.com/kerker00/GMSetzer) exists for v1.0.0/main; the page observed on 7 December says last updated 25 November. It establishes no build/doc evidence for this unpublished WP22 source. No submission or listing change was made. |
+| Package Index | The [public listing](https://swiftpackageindex.com/kerker00/GMSetzer) exists for v1.0.0/main; the page observed on 7 December says last updated 25 November. It establishes no build/doc evidence for the current unpublished 1.1 source. No submission or listing change was made. |
 
-Next implementation is WP23, followed by WP24–WP25 acceptance and WP26 release
+After WP23 merge, continue with WP24–WP25 acceptance and WP26 release
 preparation. Full benchmarks/long differential campaigns require the owner's
 confirmation under the existing workflow; source-only preparation does not
 authorize a tag or publication. Linux aarch64, fresh anonymous-clone and
 consumer UI checks were not run in this scoped rule-completion assessment.
+
+WP23 implements the [batch planning and fix-all contract](README.md#batch-fix-planning-and-fix-all).
+Plans apply only after all targets validate. Complete transactions collide at
+replacement overlaps and insertion boundaries; no rule wins implicitly. Review
+permission and individual consents are independent. `SetzerAnalysis` retains no
+parser dependency. The `GMSetzer` facade validates its parser, refreshes candidate
+analysis, rejects unsafe semantic changes in safe-only rounds, and records
+conflict, cycle, limit, incomplete and no-applicable outcomes explicitly. Fixed
+source-bound contexts require a per-snapshot refresh callback. Accepted results
+never adopt a rejected candidate's source or report. Host revision checks,
+workspace reanalysis, undo and filesystem commits remain consumer-owned.
+
+Final WP23 validation on 7 December 2026: `swift test` and `swift test -c release`
+passed 534 tests each on macOS arm64 / Swift 6.4.2 and the existing Linux x86_64 /
+Swift 6.4.3 host. Both modes retain all 652 CommonMark and 672 GFM protected IDs.
+The 31 new Swift tests cover 56 own planner fixtures, 225 independent interval
+pairs, multi-target atomic validation, complete-source staleness, exact Unicode
+keys/scalar and CRLF boundaries, malformed-byte subparts, independent review and
+consent, idempotence/cycles, output growth, cancellation, refreshed contexts,
+rejected candidate ownership, parser failures and safe-round semantic changes.
+An instrumented parser confirms eleven parses for ten rounds with two fixes per
+round. The source-only transfer contained exactly 222 byte-verified files, with
+SHA-256 `ae2569f0550ab4d441ba617ff0cfc1520b90aa3b37cd8aca89d47248e66044f0`;
+PowerG5 reported the same digest. No Git data, credentials, installation or new
+execution environment was included.
+
+The 103 tool tests, ledger (427 entries / 168 rules), six warnings-as-errors DocC
+archives and frozen 1.0 API check (1485 additive source declarations) pass. The
+package-guide example typechecks with warnings as errors and executes. Pinned
+reference `--check` stays current at 884 cases / 64 configurations; it is not the
+full WP24 campaign. Review covered all thirteen changed implementation,
+fixture/test and documentation paths against `58d0aae`, with one corrected
+output-limit error path and a regression test; no unresolved finding remains.
+The verified source/test archive still matches the final local implementation.
+Minimum Swift 6.2, declared Apple cross-builds, independent exact-revision client,
+Linux aarch64, full differential acceptance and fresh all-rule timings remain
+WP24–WP25 work. No benchmark or release publication was performed.
 
 WP21 implements the [workspace and filename contract](README.md#workspace-and-filename-rules).
 Shared bounded indexes resolve paths/anchors and compare prose paragraphs or
@@ -1618,10 +1657,10 @@ These complete the signatures above. Each is a plain value; `open` marks a
 | `LintWorkspaceFinding` | `LintFinding` plus its `LintLocation` and related `LintLocation`s |
 | `LintDependencyEdge` | source key, target key, kind (`link`, `include`, `catalog`, `toc`), source range |
 | `LintLinkOutcome` | open: `reachable`, `clientError`, `serverError`, `transportError`, `notChecked` |
-| `LintFixTarget` | optional document key, `LintSnapshotIdentity`, ordered `SuggestedFix` list |
+| `LintFixTarget` | optional document key, `LintSnapshotIdentity`, ordered whole fixes/selections and flattened source-ordered edits |
 | `LintFixConflict` | the competing selections and the overlapping byte range |
-| `LintSkippedFix` | selection and reason: stale, consent missing, review required, conflict |
-| `LintFixAllResult` | final bytes, rounds used, remaining findings, stop reason (`converged`, `roundLimit`, `repeatedState`, `conflict`, `incomplete`) |
+| `LintSkippedFix` | selection, missing consents and reason: stale, consent/review required, conflict, duplicate, no-op, invalid selection or unsupported safety |
+| `LintFixAllResult` | accepted source/history, optional fresh report, issue and snapshot identity, unapplied plan, separate rejected report; stop (`converged`, `noApplicableFixes`, `roundLimit`, `repeatedState`, `conflict`, `incomplete`) |
 
 ##### Owner decisions on the proposal
 
@@ -1665,7 +1704,7 @@ families build on it. The remaining packet order is unchanged. After WP01
 reported 168 distinct native rules (see the
 [frozen reference ledger](#frozen-reference-ledger-planning-baseline)), the owner
 kept the complete scope in 1.1, including WP20 and WP22 (4 December 2026).
-These are planned packages, not completed work.
+This table records the agreed package sequence; the [current-state record](#current-state) identifies implemented and merged work.
 
 | WP | Packet | Scope | Done when |
 | --- | --- | --- | --- |
@@ -1807,7 +1846,7 @@ consumer view is in [host settings support](README.md#host-settings-support).
 | Validate input | Compiler issues with codes, localized messages and the selector/option they concern, so a UI can mark the field; issues carry `selector`, `rule` and `option`. | Exists (field reference WP09b) |
 | Persist and share | Write a host layer back as canonical `.gmsetzerlint.json`, so `read(write(layer))` reproduces it and CLI/CI use the same settings; comments of hand-written files are not preserved. markdownlint files are imported since WP09. `LintConfigurationWriter.write(_:extends:)` writes native layers only. | Exists (writer WP09b) |
 | Per-folder and per-file rules | Path overrides and inline directives. | Exists (WP07/WP08) |
-| Fix preferences | Offer safe fixes only, or also review-required ones (`fixes: safe`); consents such as `linkRewrite` are granted by the fix planner when fixes are applied. | Offer filter exists (WP09b); consents with the planner |
+| Fix preferences | Offer safe fixes only, or also review-required ones (`fixes: safe`); consents such as `linkRewrite` are granted by the fix planner when fixes are applied. | Offer filter exists (WP09b); independent review/consent grants exist in the WP23 planner |
 | Apply changes | A changed setting changes `identity`; the host reanalyses without reparsing, except when parser extensions change. | Exists |
 
 WP09b acceptance: tests show that the global off switch does no rule work; that
@@ -1845,9 +1884,10 @@ not new executed evidence:
 ```sh
 swift test --filter LintCatalogTests
 swift test --filter LintConfigurationTests
-swift test --filter LintRuleTests
+swift test --filter WhitespaceRuleTests
 swift test --filter WorkspaceLintTests
 swift test --filter LintFixPlannerTests
+swift test --filter LintFixAllTests
 swift test
 swift test -c release
 swift test --package-path Tools/SetzerTools
@@ -1855,11 +1895,10 @@ swift run --package-path Tools/SetzerTools setzer-tools build-docs
 swift run --package-path Tools/SetzerTools setzer-tools check-api --graph-dir .build/documentation/symbolgraph
 ```
 
-The named Lint test suites are planned and must be introduced by their packets;
-a zero-match filter is not evidence. Obtain existing required authorisation for
+The named suites now exist; a zero-match filter is not evidence. These command
+examples do not substitute for the per-packet execution records. Obtain existing required authorisation for
 long test/benchmark campaigns before execution. Use existing Linux hosts/CI;
-creating VMs/containers is not part of this plan. No benchmark or test ran while
-writing this plan.
+creating VMs/containers is not part of this plan. No new execution is implied by these command examples.
 
 For the recommended single-document preset, initial Release acceptance ceilings
 on the existing declared Mac benchmark host are **5 / 50 / 250 ms additional

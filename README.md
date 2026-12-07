@@ -61,7 +61,9 @@ requests or executes build commands.
   input snapshot identities to detect stale declared inputs.
 - **Findings and advisory fixes:** exact source locations, English/German
   messages and fix-safety metadata. Suggested edits retain original-byte
-  preconditions; review and consent requirements remain explicit.
+  preconditions; review and consent requirements remain explicit. Multi-file plans
+  detect conflicts and stale snapshots; opt-in fix-all rechecks each candidate
+  with at most ten accepted rounds.
 
 Thirty-seven markdownlint rule numbers are accepted aliases after executed
 comparisons with the pinned reference. Other foreign mappings retain their
@@ -80,15 +82,15 @@ let configuration = LintConfigurationCompiler.compile([
 let report = try LintAnalyzer.analyze(document, configuration: configuration)
 ```
 
-WP22 validation on macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3
-passes **503 tests in both Debug and Release**, including all protected CommonMark
+WP23 validation on macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3
+passes **534 tests in both Debug and Release**, including all protected CommonMark
 and GFM examples. DocC, the frozen 1.0 source API check and the repository tools
 also pass. These checks validate the development source; minimum-toolchain and final
 release validation remain open.
 
-Before 1.1 is ready, the remaining work is multi-file fix planning and bounded
-fix-all, full reference acceptance, platform/performance checks and release
-preparation. **The published release remains 1.0.0**, with three optional native
+Before 1.1 is ready, the remaining work is full reference acceptance,
+platform/performance checks and release preparation. **The published release
+remains 1.0.0**, with three optional native
 analysis rules. See the [implementation status and release gates](Docs/Development.md#current-state).
 
 The [package guide](Docs/README.md#analysis-and-suggested-fixes) documents
@@ -97,6 +99,7 @@ all rule families, options, exclusions and fix policies, including
 [structure/metrics](Docs/README.md#document-structure-and-metric-rules),
 [workspace/filenames](Docs/README.md#workspace-and-filename-rules),
 [headings/generated content](Docs/README.md#remaining-heading-and-generated-content-rules),
+[batch planning/fix-all](Docs/README.md#batch-fix-planning-and-fix-all),
 [markdownlint aliases](Docs/README.md#markdownlint-aliases) and
 [host settings](Docs/README.md#host-settings-support).
 

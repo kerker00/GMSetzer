@@ -1559,7 +1559,8 @@ Marker-style violations produce two findings, one at each original delimiter;
 each offers the same complete paired edit, retaining projected prefixes,
 BOM/Unicode and line endings. Every edit needs review except trimming excess
 spaces from an already parsed hard break. Low-level edits bind the exact edited
-bytes; complete-snapshot batch preconditions remain WP23.
+bytes; the [batch planner](#batch-fix-planning-and-fix-all) additionally checks the
+complete snapshot.
 
 `blockquote-indentation` and `blockquote-lazy-continuation` explicitly report
 `unsupported-syntax` / `incomplete-context` when the document contains quotes
@@ -2162,8 +2163,8 @@ let hostDocument = LintWorkspaceDocument(key: LintDocumentKey(path: "index.md")!
 ```
 
 `LintSnapshotIdentity` retains source byte count and a 64-byte SHA-512 digest,
-without retaining the source. It is also the accepted identity foundation for
-WP23 fix plans. The implementation uses standard-library integer operations,
+without retaining the source. The same identity binds WP23 fix plans. The
+implementation uses standard-library integer operations,
 independently written from [FIPS 180-4](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf);
 constants are derived from fractional prime roots. It is a snapshot fingerprint,
 with no NIST module-validation claim. Own byte fixtures exercise padding/block
@@ -2185,6 +2186,116 @@ capitalization caps 1,000,000 decoded bytes, and configurable lists retain the
 256-entry/16,384-byte allowance. Exceeding a rule limit is an unsupported skip
 with incomplete context; workspace preflight limits use `workspaceLimitReached`.
 These are bounded library passes, not hard time limits for trusted callbacks.
+
+### Batch fix planning and fix-all
+
+**Unreleased, WP23.** `SetzerAnalysis.LintFixPlanner` combines explicitly selected
+advisory fixes from supplied documents. It performs no parsing or I/O.
+`GMSetzer.MarkdownLint` owns parsing for single-document lint/fix-all runs; the
+analysis target keeps its syntax-only dependency. No rule IDs, presets or foreign
+aliases change in this packet.
+
+```swift
+import GMSetzer
+
+let configuration = LintConfigurationCompiler.compile([
+    .init(origin: "host", assignments: [
+        .init(selector: LintRuleID.trailingSpaces.rawValue,
+              setting: .init(enabled: true))
+    ])
+]).configuration
+let key = LintDocumentKey(path: "notes/a.md")!
+let bytes = Array("Text \n".utf8)
+var context = LintContext()
+context.key = key
+let report = try MarkdownLint.lint(bytes: bytes, context: context,
+                                  configuration: configuration)
+let selections = report.findings.filter { !$0.fixes.isEmpty }.map {
+    LintFixSelection(document: key, snapshot: LintSnapshotIdentity(report.source),
+                     finding: $0, fixIndex: 0)
+}
+let plan = LintFixPlanner.plan(selections)
+// Add selections and snapshots for other documents to the same plan.
+let snapshots: [LintDocumentKey?: [UInt8]] = [key: bytes]
+if plan.isApplicable {
+    let proposed = try plan.applying(to: snapshots)
+    print(String(decoding: proposed[key]!, as: UTF8.self))
+    // The host commits proposed through its normal editor/file transaction.
+}
+let result = try MarkdownLint.fixAll(bytes: bytes, context: context,
+    configuration: configuration, maximumRounds: 10)
+// result.report owns result.source; inspect stopReason and issue as well.
+```
+
+A selection chooses one `fixIndex`; alternatives are not separate edits to apply
+together. Each `SuggestedFix` is an indivisible transaction. The planner sorts
+by exact document key and source position, removes identical edit transactions,
+and reports every competing transaction pair with one collision witness. Two
+nonempty adjacent replacements may coexist. Insertions at the same offset or at
+replacement boundaries collide. Every part of a conflicted transaction is
+excluded; unrelated targets remain available for preview, but **any conflict
+blocks application of the entire plan**. Re-plan explicit choices to resolve it.
+`nil` is one anonymous document key, never several anonymous documents.
+
+`LintFixPolicy()` permits only known `safe` fixes requiring no additional consent.
+`allowReviewRequired` and the `consent` set are independent grants; allowing
+review does not grant `reflow`, `keyReorder`, `caseChange`, `linkRewrite` or
+`clockEdit`. Skips explain review, missing consent, conflict, duplicate, no-op,
+invalid selection, unsupported safety or mixed snapshot identities. Invalid or
+mixed-version selections make the whole plan incomplete. Policy exclusions,
+duplicates and no-ops alone do not. Unknown safety classifications are declined.
+
+`validate` checks **every target** before `applying` constructs any output: whole
+source byte count/SHA-512, scalar/malformed-subpart and CRLF boundaries, exact
+expected edit bytes, and total resulting target bytes. A change outside an edit
+is stale too. Extra snapshots are preserved and do not join the target byte
+budget. No snapshot dictionary is mutated. `isApplicable` describes planning;
+validation can still fail for missing/stale sources, bad boundaries or output
+growth. Complete-source identity cannot replace a host's final revision check
+and atomic editor/filesystem commit.
+
+Planning caps are 10,000 selections, 100,000 edits, 10,000 conflict pairs, 32 MiB
+of expected/replacement bytes, and 2,000,000 interval comparisons. Run-control
+source/document limits can lower the 256 MiB/10,000-document defaults; keys cap
+at 4096 UTF-8 bytes. `selectionCount`, `processedSelections`, `completeness` and
+`skipped` describe bounded work; an exhausted plan is never applicable. Run
+control also offers cooperative cancellation. These are bounded passes, not
+hard total-memory/time guarantees for trusted parser/rule/context callbacks.
+
+The facade validates parser configuration; the caller still supplies matching
+`context.dialect` and `context.extensions`. `lint` parses once; runtime parser
+diagnostics throw `MarkdownLintError`. `fixAll` first analyzes the original,
+selects the first policy-permitted alternative per finding, then re-parses and
+re-analyzes each candidate once, caching accepted results. At most ten source
+transformations are accepted (`maximumRounds` clamps to 0...10), with at most
+N+1 parses/analyses for N attempted candidates. There is no per-finding parse.
+
+Safe-only rounds compare tree structure and semantic payloads before acceptance:
+ASCII prose whitespace is collapsed, with block-edge prose whitespace ignored;
+code, raw HTML, link destinations/titles, source-spelled reference definitions
+and custom node source/payloads remain exact. This conservative guard can decline
+a labelled-safe fix in opaque content. It does not render HTML or prove arbitrary
+extension behavior. Rounds containing explicitly permitted review-required fixes
+may change meaning and do not use that equality guard. Parser diagnostics,
+malformed directives or incomplete candidate analysis prevent acceptance.
+
+A fixed context containing `pasteFragment` or nonempty `generatedRegions` cannot
+be reused after edits. Use the `contextForSnapshot:` overload to recompute ranges
+and other source-dependent facts for each input/candidate; return `nil` to
+decline. The logical document key must remain unchanged. Other changing host
+facts should also use this callback. No callback runs after the facade returns.
+
+Results retain accepted `source`, `history`, its fresh optional `report`, and an
+explicit stop: `converged`, `noApplicableFixes`, `roundLimit`, `repeatedState`,
+`conflict` or `incomplete`. Preflight can return no report. A rejected candidate
+never replaces accepted source/report: `issue.snapshot` binds its diagnostic
+ranges, and `rejectedReport` separately owns an incomplete candidate analysis.
+`lastPlan` always belongs to returned source and may reconstruct a declined
+candidate if validation permits. Cancellation, source/output limits, unavailable
+context, parser failures and semantic changes are explicit issues. Inspect
+findings even after a normal stop; only `converged` means no enabled findings
+remain. This single-document facade does not re-run workspace analysis; hosts
+must refresh dependent workspace reports after committing proposed changes.
 
 ### markdownlint aliases
 
