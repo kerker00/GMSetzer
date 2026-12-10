@@ -88,7 +88,8 @@ public enum LintConfigurationReader {
                 duplicates = parser.duplicates
             } else {
                 var parser = ConfigurationJSON(bytes: source.bytes, relaxed: source.format == .jsonc,
-                                               maximumDepth: limits.maximumDepth)
+                                               maximumDepth: limits.maximumDepth,
+                                               lastValueWins: source.profile == .markdownlint)
                 root = try parser.parse()
                 duplicates = parser.duplicates
             }
@@ -359,7 +360,8 @@ private struct Mapper {
 
 /// A small JSON/JSONC parser that keeps byte ranges. Strict JSON unless
 /// `relaxed`, which adds comments and trailing commas. A leading UTF-8 BOM is
-/// skipped. Later duplicate keys are dropped and recorded.
+/// skipped. Duplicate keys are recorded; the first value wins unless
+/// `lastValueWins` selects replacement at the original member position.
 struct ConfigurationJSON {
     indirect enum Value {
         case null, boolean(Bool), integer(Int), number(Double), string(String)
@@ -378,7 +380,7 @@ struct ConfigurationJSON {
             case .number(let value): .number(value)
             case .string(let value): .string(value)
             case .array(let nodes): .array(nodes.map(\.lintValue))
-            // Duplicates were dropped while parsing, so keys are unique.
+            // Duplicate keys were resolved while parsing, so keys are unique.
             case .object(let members): .object(LintObject(members.map { (key: $0.key, value: $0.node.lintValue) }) ?? .empty)
             }
         }
@@ -399,14 +401,16 @@ struct ConfigurationJSON {
     let bytes: [UInt8]
     let relaxed: Bool
     let maximumDepth: Int
+    let lastValueWins: Bool
     private var index = 0
     private var depth = 0
     private(set) var duplicates: [(key: String, range: SourceRange)] = []
 
-    init(bytes: [UInt8], relaxed: Bool, maximumDepth: Int) {
+    init(bytes: [UInt8], relaxed: Bool, maximumDepth: Int, lastValueWins: Bool = false) {
         self.bytes = bytes
         self.relaxed = relaxed
         self.maximumDepth = maximumDepth
+        self.lastValueWins = lastValueWins
     }
 
     mutating func parse() throws(Failure) -> Node {
@@ -476,7 +480,7 @@ struct ConfigurationJSON {
         index += 1
         var members: [Member] = []
         var elements: [Node] = []
-        var seen: Set<String> = []
+        var memberIndices: [String: Int] = [:]
         try skipTrivia()
         if current == close {
             index += 1
@@ -492,10 +496,13 @@ struct ConfigurationJSON {
                     index += 1
                     try skipTrivia()
                     let node = try value()
-                    if seen.insert(key).inserted {
-                        members.append(Member(key: key, keyRange: keyRange, node: node))
-                    } else {
+                    let member = Member(key: key, keyRange: keyRange, node: node)
+                    if let previous = memberIndices[key] {
                         duplicates.append((key, keyRange))
+                        if lastValueWins { members[previous] = member }
+                    } else {
+                        memberIndices[key] = members.count
+                        members.append(member)
                     }
                 } else {
                     elements.append(try value())

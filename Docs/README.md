@@ -2388,6 +2388,11 @@ severities:
   names and markdownlint tags apply in written order, ignoring case. A tag
   means markdownlint's membership (`whitespace` is MD009, MD010, MD012 and
   more), never the native tag of the same name.
+- Duplicate JSON/JSONC keys keep the last value at the key's original position,
+  including inside option objects. Replacement objects are not merged. Each
+  later key still produces a `duplicateKey` issue at its source range. Native
+  JSON/JSONC deliberately keeps the first value with the same issue; the YAML
+  subset also keeps the first value and reports duplicates.
 - A value is `true`, `false`, `null` (off), `"error"`, `"warning"` or an object
   of options with optional `enabled` and `severity`. Each value replaces the
   rule's whole setting, so a later `true` returns its options to their

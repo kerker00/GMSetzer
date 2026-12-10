@@ -96,10 +96,11 @@ The current acceptance state distinguishes code, execution and publication:
 
 WP23 and WP24 are merged; #68 (`7eb9ed6`) includes the owner-selected 53-rule
 compatibility profile and scoped reference acceptance. The owner selected a
-separate WP23b review-correction package next. Steps 1–3 (F2 unused-suppression
-skip reporting, F5 YAML separator whitespace and F7 folded-scalar rejection) are
-implemented locally on `fix/lint-review-corrections-wp23b`; the next step is F6's
-duplicate JSON key handling. WP25 platform/performance acceptance and WP26 release preparation
+separate WP23b review-correction package next. Steps 1–4 (F2 unused-suppression
+skip reporting, F5 YAML separator whitespace, F7 folded-scalar rejection and F6
+duplicate JSON key handling) are implemented locally on
+`fix/lint-review-corrections-wp23b`; the next step is F3's glob identity and
+scalar wildcards. WP25 platform/performance acceptance and WP26 release preparation
 follow; 1.1 is not release-accepted.
 Full benchmarks/long differential campaigns require the owner's
 confirmation under the existing workflow; source-only preparation does not
@@ -749,8 +750,8 @@ completion of the remaining steps is implied by a local correction.
 | 1 | F2 | Explain deferred unused-suppression checks with `incomplete-run`. | Implemented locally; focused validation below |
 | 2 | F5 | Accept tabs as YAML separator whitespace, retaining space-only indentation. | Implemented locally; focused validation below |
 | 3 | F7 | Reject unsupported more-indented folded configuration scalars. | Implemented locally; focused validation below |
-| 4 | F6 | Preserve native first-wins duplicate handling; use last-wins for markdownlint import, retaining the issue. | Next |
-| 5 | F3 | Byte-exact glob identity with scalar wildcards and explicit host spelling guidance; near-match hints deferred. | Planned |
+| 4 | F6 | Preserve native first-wins duplicate handling; use last-wins for markdownlint import, retaining the issue. | Implemented locally; focused validation below |
+| 5 | F3 | Byte-exact glob identity with scalar wildcards and explicit host spelling guidance; near-match hints deferred. | Next |
 | 6 | F4a | Add coded/localizable workspace issues and errors, preserving string access. | Planned |
 | 7 | F4b | Add localizable rule skip details. | Planned |
 | 8 | F9 | Verify and document reachable fix-all errors. | Planned |
@@ -791,6 +792,19 @@ passes 38 tests in two suites. Coverage includes both reader modes, mappings and
 sequences, LF/CRLF/CR, BOM byte offsets and the public import issue range; the
 rejection assertions fail on the preceding code. The public API is unchanged;
 combined-package full-suite and Linux checks remain pending.
+
+F6 selects the last duplicate JSON/JSONC value for markdownlint imports, at
+every object depth, while retaining the key's original member position. The
+replacement carries its own source range and replaces an object wholesale;
+duplicate-key issues still identify each later key. Native JSON/JSONC retains
+first-value precedence, and YAML behavior is unchanged. On macOS arm64 /
+Swift 6.4.2, `swift test --disable-sandbox --filter
+'(MarkdownlintImportTests|LintConfigurationTests|MetadataSchemaTests)'` passes
+55 tests in three suites. Regression coverage checks rule/default/extends
+replacement, nested options, member ordering, assignment and issue ranges,
+whole-object replacement and native first-wins behavior for both formats.
+The import replacement assertions fail on the preceding code. The public API
+is unchanged; combined-package full-suite and Linux checks remain pending.
 
 ### WP24 reference execution and compatibility profile (merged)
 

@@ -20,6 +20,51 @@ private func markdownlintNumber(_ id: LintRuleID) -> String? {
 }
 
 struct MarkdownlintImportTests {
+    @Test(arguments: [LintConfigurationFormat.json, .jsonc])
+    func duplicateJSONImportKeysUseLastValuesAtTheirOriginalPosition(_ format: LintConfigurationFormat) throws {
+        let source = #"{"default":true,"MD013":false,"MD009":true,"MD013":{"line_length":72,"line_length":96},"default":false,"extends":"old.json","extends":"new.json"}"#
+        let result = readMarkdownlint(source, format: format)
+        let layer = try #require(result.layer)
+        #expect(result.extends == ["new.json"])
+        #expect(layer.assignments.map(\.selector) == ["default", "MD013", "MD009"])
+        #expect(layer.assignments[0].setting.enabled == false)
+        #expect(layer.assignments[1].setting.options["line_length"] == .integer(96))
+        #expect(result.issues.map(\.code) == Array(repeating: .duplicateKey, count: 4))
+        for (issue, key) in zip(result.issues, ["line_length", "MD013", "default", "extends"]) {
+            let range = try #require(issue.range)
+            let spelling = "\"" + key + "\""
+            #expect(String(decoding: Array(source.utf8)[range.lowerBound..<range.upperBound], as: UTF8.self) == spelling)
+            let occurrence = try #require(source.range(of: spelling, options: .backwards))
+            #expect(range.lowerBound == source[..<occurrence.lowerBound].utf8.count)
+        }
+        let range = try #require(layer.assignments[1].range)
+        #expect(String(decoding: Array(source.utf8)[range.lowerBound..<range.upperBound], as: UTF8.self)
+            == #""MD013":{"line_length":72,"line_length":96}"#)
+        let compiled = LintConfigurationCompiler.compile([layer])
+        #expect(compiled.issues.isEmpty)
+        #expect(compiled.configuration.effectiveRules(for: nil).first { $0.id == .lineLength }?.options["line_length"] == .integer(96))
+    }
+
+    @Test(arguments: [LintConfigurationFormat.json, .jsonc])
+    func duplicateJSONImportObjectsAreReplacedRatherThanMerged(_ format: LintConfigurationFormat) throws {
+        let result = readMarkdownlint(#"{"default":false,"MD013":{"line_length":72,"tables":false},"MD013":{"line_length":96}}"#, format: format)
+        let layer = try #require(result.layer)
+        #expect(result.issues.map(\.code) == [.duplicateKey])
+        #expect(layer.assignments.count == 1)
+        #expect(layer.assignments[0].setting.options == LintObject([("line_length", .integer(96))]))
+    }
+
+    @Test(arguments: [LintConfigurationFormat.json, .jsonc])
+    func nativeDuplicateJSONKeysKeepFirstValues(_ format: LintConfigurationFormat) throws {
+        let source = #"{"preset":"none","rules":{"gmsetzer.lint.line-length":{"enabled":true,"enabled":false,"options":{"maximum":72,"maximum":96}}},"rules":{}}"#
+        let result = LintConfigurationReader.read(LintConfigurationSource(origin: "native", bytes: Array(source.utf8), format: format))
+        let layer = try #require(result.layer)
+        #expect(result.issues.map(\.code) == [.duplicateKey, .duplicateKey, .duplicateKey])
+        #expect(layer.assignments.count == 1)
+        #expect(layer.assignments[0].setting.enabled == true)
+        #expect(layer.assignments[0].setting.options["maximum"] == .integer(72))
+    }
+
     /// Whole markdownlint configurations, extends chains and inline comments
     /// give the same findings, ranges and severities as the pinned release for
     /// the mapped rules. A documented divergence must still differ, so its
