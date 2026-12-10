@@ -77,7 +77,7 @@ struct InlineStyleRuleTests {
         #expect(config.effectiveRules(for: nil).contains { $0.id == .strongMarker })
         #expect(catalog.resolve("markdownlint/MD035").status == .alias)
         for alias in ["MD027", "MD028", "MD037", "MD049", "MD050"] {
-            #expect(catalog.resolve("markdownlint/" + alias).status == .unvalidatedAlias)
+            #expect(catalog.resolve("markdownlint/" + alias).status == .alias)
         }
         for rule in RecommendedRule.inlineStyle {
             for option in rule.descriptor.options { #expect(option.kind.accepts(option.defaultValue)) }

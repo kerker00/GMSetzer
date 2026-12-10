@@ -78,7 +78,9 @@ extension RecommendedRule {
             let start = line.start == 0 && source.starts(with: [0xEF, 0xBB, 0xBF]) ? 3 : line.start
             guard let atx = HeadingATX(source, start: start, end: line.end) else { continue }
             let marker = SourceRange(start, atx.openEnd)
-            if protected.code.intersects(marker) || protected.html.intersects(marker) || protected.opaque.intersects(marker) { continue }
+            let code = setting.profile == .markdownlint
+                ? LintRanges(facts.nodes(.codeBlock).map { facts.document.nodes[$0].range }) : protected.code
+            if code.intersects(marker) || protected.html.intersects(marker) || protected.opaque.intersects(marker) { continue }
             let leftMissing = atx.openEnd < atx.end && !HeadingATX.space(source[atx.openEnd])
             if id == .atxHeadingMissingSpace {
                 guard leftMissing, !atx.endsInHash else { continue }
@@ -87,6 +89,7 @@ extension RecommendedRule {
                          fix: (SourceRange(atx.openEnd, atx.openEnd), [32], .reviewRequired))
             } else {
                 guard let close = atx.closeStart else { continue }
+                if setting.profile == .markdownlint && source[close - 1] == 92 { continue }
                 let rightMissing = !HeadingATX.space(source[close - 1])
                 guard leftMissing || rightMissing else { continue }
                 var replacement = Array(source[start..<atx.end])

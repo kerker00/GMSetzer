@@ -91,17 +91,17 @@ struct MarkdownlintImportTests {
     @Test func profileVocabularyResolvesOnlyMarkdownlintMeanings() throws {
         let catalog = LintRuleCatalog.builtIn
         #expect(catalog.resolve("Single-Trailing-Newline", profile: .markdownlint).rules == [.finalNewline])
-        #expect(catalog.resolve("MD043", profile: .markdownlint).status == .unvalidatedAlias)
-        #expect(catalog.resolve("required-headings", profile: .markdownlint).status == .unvalidatedAlias)
+        #expect(catalog.resolve("MD043", profile: .markdownlint).status == .alias)
+        #expect(catalog.resolve("required-headings", profile: .markdownlint).status == .alias)
         let empty = try LintRuleCatalog(rules: [])
         #expect(empty.resolve("MD043", profile: .markdownlint).status == .unavailable)
-        // Mapped natively but not accepted as an alias.
+        // The foreign selector chooses the separate compatibility profile.
         #expect(catalog.resolve("line-length", profile: .markdownlint)
-            == LintSelectorResolution(selector: "line-length", rules: [.lineLength], status: .unvalidatedAlias))
+            == LintSelectorResolution(selector: "line-length", rules: [.lineLength], status: .alias))
         // Only verified markdownlint members, excluding native-only checks.
-        #expect(catalog.resolve("whitespace", profile: .markdownlint).rules == [.trailingSpaces, .hardTabs, .multipleBlankLines, .spaceInCodeSpan, .linkTextWhitespace].sorted())
+        #expect(catalog.resolve("whitespace", profile: .markdownlint).rules == [.trailingSpaces, .hardTabs, .multipleBlankLines, .spaceInCodeSpan, .linkTextWhitespace, .spaceInEmphasis, .blockquoteIndentation, .blankLineInBlockquote, .listMarkerSpace].sorted())
         #expect(catalog.resolve("hr", profile: .markdownlint) == LintSelectorResolution(selector: "hr", rules: [.thematicBreakStyle], status: .tag))
-        #expect(catalog.resolve("DEFAULT", profile: .markdownlint).rules.count == AliasAcceptanceTests.mapped.count)
+        #expect(catalog.resolve("DEFAULT", profile: .markdownlint).rules.count == 53)
         #expect(catalog.resolve("custom-rule", profile: .markdownlint).status == .unknown)
         #expect(catalog.resolve("gmsetzer.lint.mojibake", profile: .markdownlint).status == .canonical)
         #expect(catalog.resolve("MD043").status == .ambiguous)
@@ -139,24 +139,24 @@ struct MarkdownlintImportTests {
             return Dictionary(uniqueKeysWithValues: rules.map { ($0.id, $0.severity) })
         }
         let implicit = try severities("{}")
-        #expect(implicit.count == AliasAcceptanceTests.mapped.count && implicit.values.allSatisfy { $0 == .error })
+        #expect(implicit.count == 53 && implicit.values.allSatisfy { $0 == .error })
         let mixed = try severities(#"{"default": "warning", "MD009": true, "links": true, "MD010": {"spaces_per_tab": 2}, "MD047": "warning"}"#)
         #expect(mixed[.trailingSpaces] == .error && mixed[.hardTabs] == .error && mixed[.emptyLink] == .error)
         #expect(mixed[.finalNewline] == .warning && mixed[.headingIncrement] == .warning)
         #expect(try severities(#"{"whitespace": "warning", "MD009": {"br_spaces": 1}}"#)[.trailingSpaces] == .error)
         // Native configuration keeps GMSetzer's default severity.
-        let native = LintConfigurationCompiler.compile([LintConfigurationLayer(origin: "n", preset: .markdownlint)])
+        let native = LintConfigurationCompiler.compile([LintConfigurationLayer(origin: "n", preset: .recommended)])
         #expect(native.configuration.effectiveRules(for: nil).allSatisfy { $0.severity == .warning })
     }
 
-    @Test func compilerReportsUnverifiedAndUnknownRules() throws {
+    @Test func compilerAcceptsProfileRulesAndReportsUnknownRules() throws {
         let read = readMarkdownlint(#"{"MD043": true, "required-headings": false, "MD999": true, "MD052": {"shortcut_syntax": true}}"#)
         let compiled = LintConfigurationCompiler.compile([try #require(read.layer)])
-        #expect(codes(compiled.issues) == ["unvalidated-alias", "unvalidated-alias", "unknown-rule"])
-        #expect(compiled.issues.first?.range.map { Array(read.layer!.assignments[0].selector.utf8).count <= $0.count } == true)
+        #expect(codes(compiled.issues) == ["unknown-rule"])
+        #expect(compiled.issues.first?.range != nil && compiled.issues.first?.selector == "MD999")
         let reference = try #require(compiled.configuration.effectiveRules(for: nil).first { $0.id == .undefinedReference })
         #expect(reference.options["shortcut_syntax"] == .boolean(true))
-        #expect(LintMessages.text(for: compiled.issues[0].message, languageTag: "de").contains("MD043"))
+        #expect(LintMessages.text(for: compiled.issues[0].message, languageTag: "de").contains("MD999"))
     }
 
     @Test func yamlFilesMeanTheSameAsJSON() throws {

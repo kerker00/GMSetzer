@@ -139,6 +139,9 @@ public struct LintOptionControl: RawRepresentable, Hashable, Sendable {
     public let rawValue: String
     public init(rawValue: String) { self.rawValue = rawValue }
 
+    /// The JSON null value, usually one alternative of an optional setting.
+    public static let null = LintOptionControl(rawValue: "null")
+
     /// A toggle; values are `.boolean`.
     public static let boolean = LintOptionControl(rawValue: "boolean")
     /// A whole number within `LintOptionKind.integerRange`; values are `.integer`.
@@ -164,7 +167,8 @@ public struct LintOptionControl: RawRepresentable, Hashable, Sendable {
 /// The shape of a typed rule option.
 public struct LintOptionKind: Hashable, Sendable {
     indirect enum Shape: Hashable, Sendable {
-        case boolean, string, stringList, regularExpression
+        case null, boolean, string, stringList, regularExpression
+        case matchingString(String)
         case integer(ClosedRange<Int>)
         case number(ClosedRange<Double>)
         case choice([String])
@@ -175,9 +179,18 @@ public struct LintOptionKind: Hashable, Sendable {
 
     let shape: Shape
 
+    /// The JSON null value.
+    public static let null = LintOptionKind(shape: .null)
+
     public static let boolean = LintOptionKind(shape: .boolean)
     public static let string = LintOptionKind(shape: .string)
     public static let stringList = LintOptionKind(shape: .stringList)
+    /// A string whose entire value matches this Swift regular expression.
+    public static func matchingString(_ pattern: String) -> LintOptionKind { .init(shape: .matchingString(pattern)) }
+    /// The whole-value constraint of a matching string, otherwise `nil`.
+    public var stringPattern: String? {
+        if case .matchingString(let pattern) = shape { pattern } else { nil }
+    }
     /// A valid Swift standard-library regex pattern. Empty patterns are allowed.
     public static let regularExpression = LintOptionKind(shape: .regularExpression)
     public static func integer(in range: ClosedRange<Int>) -> LintOptionKind { .init(shape: .integer(range)) }
@@ -191,8 +204,9 @@ public struct LintOptionKind: Hashable, Sendable {
     /// The control a settings screen renders for this option.
     public var control: LintOptionControl {
         switch shape {
+        case .null: .null
         case .boolean: .boolean
-        case .string: .string
+        case .string, .matchingString: .string
         case .stringList: .stringList
         case .regularExpression: .regularExpression
         case .integer: .integer
@@ -239,10 +253,13 @@ public struct LintOptionKind: Hashable, Sendable {
     /// missing fields keep their defaults.
     public func accepts(_ value: LintValue) -> Bool {
         switch (shape, value) {
+        case (.null, .null): return true
         case (.oneOf(let alternatives), _):
             return alternatives.contains { $0.accepts(value) }
         case (.boolean, .boolean), (.string, .string):
             return true
+        case (.matchingString(let pattern), .string(let text)):
+            return (try? Regex<AnyRegexOutput>(pattern).wholeMatch(in: text)) != nil
         case (.stringList, .array(let items)):
             return items.allSatisfy { if case .string = $0 { true } else { false } }
         case (.regularExpression, .string(let pattern)):

@@ -1,9 +1,11 @@
 import SetzerSyntax
 
-/// Import context for bare foreign selectors. Open set.
+/// Import vocabulary and effective rule behavior. Open set.
 ///
 /// A bare name such as `MD001` resolves only inside the matching profile,
-/// never globally by whichever catalogue happens to know it.
+/// never globally by whichever catalogue happens to know it. Canonical native
+/// selectors retain native behavior; markdownlint selectors choose its separately
+/// implemented compatibility profile.
 public struct LintImportProfile: RawRepresentable, Hashable, Sendable {
     public let rawValue: String
     public init(rawValue: String) { self.rawValue = rawValue }
@@ -31,7 +33,7 @@ public struct LintSelectorStatus: RawRepresentable, Hashable, Sendable {
     /// rules are informative and must not run under this selector.
     public static let unvalidatedAlias = LintSelectorStatus(rawValue: "unvalidated-alias")
     /// A rule of the import profile's catalogue without a native equivalent
-    /// yet, e.g. `MD013` in the markdownlint profile. Nothing runs.
+    /// in the selected catalogue. Nothing runs.
     public static let unavailable = LintSelectorStatus(rawValue: "unavailable")
 }
 
@@ -112,7 +114,9 @@ public struct LintRuleCatalog: Sendable {
                     throw LintCatalogError(rule: descriptor.id.rawValue, detail: "invalid templates for \(template.key)")
                 }
             }
-            for message in Self.describedMessages(descriptor) {
+            let profile = descriptor.references.contains { $0.profile == MarkdownlintProfile.name } ? MarkdownlintProfile.descriptor(descriptor) : nil
+            if let profile { try Self.validate(profile) }
+            for message in Self.describedMessages(descriptor) + (profile.map(Self.describedMessages) ?? []) {
                 guard let template = messages[message.key],
                       LintMessageTemplate.render(template.english, arguments: message.arguments) == message.defaultText else {
                     throw LintCatalogError(rule: descriptor.id.rawValue,
@@ -253,6 +257,8 @@ public struct LintRuleCatalog: Sendable {
 
     private static func validate(kind: LintOptionKind, fail: (String) -> LintCatalogError) throws {
         switch kind.shape {
+        case .matchingString(let pattern):
+            guard (try? Regex<AnyRegexOutput>(pattern)) != nil else { throw fail("invalid string constraint") }
         case .object(let fields): try validate(options: fields, fail: fail)
         case .list(let element): try validate(kind: element, fail: fail)
         case .oneOf(let alternatives):

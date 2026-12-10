@@ -42,7 +42,8 @@ public enum LintConfigurationCompiler {
         for layer in accepted {
             if let preset = layer.preset {
                 if let members = members(of: preset, catalog: catalog) {
-                    steps.append(.preset(preset, members: members.map { defaults(for: $0) },
+                    let profile: LintImportProfile = preset == .markdownlint ? .markdownlint : .native
+                    steps.append(.preset(preset, members: members.map { defaults(for: $0, profile: profile) },
                                          origin: LintSettingOrigin(layer: layer.origin, selector: "preset:" + preset.rawValue, range: nil)))
                 } else {
                     issues.append(.init(.unknownPreset, origin: layer.origin, range: nil, subject: preset.rawValue))
@@ -97,13 +98,14 @@ public enum LintConfigurationCompiler {
             }.map(\.id)
         default: return nil
         }
-        return ids.compactMap(catalog.descriptor(for:)).sorted { $0.id < $1.id }
+        return ids.compactMap { catalog.descriptor(for: $0, profile: preset == .markdownlint ? .markdownlint : .native) }
+            .sorted { $0.id < $1.id }
     }
 
-    private static func defaults(for descriptor: LintRuleDescriptor) -> LintConfiguration.RuleDefaults {
+    private static func defaults(for descriptor: LintRuleDescriptor, profile: LintImportProfile) -> LintConfiguration.RuleDefaults {
         .init(id: descriptor.id, severity: descriptor.defaultSeverity,
               options: descriptor.options.map { ($0.name, $0.defaultValue) },
-              needsExtensions: !descriptor.requiredExtensions.isEmpty)
+              needsExtensions: !descriptor.requiredExtensions.isEmpty, profile: profile)
     }
 
     private static func compile(_ assignment: LintRuleAssignment, patterns: [String]?, layer: LintConfigurationLayer,
@@ -125,8 +127,9 @@ public enum LintConfigurationCompiler {
         default: issue(.unknownRule, assignment.selector); return []
         }
         let origin = LintSettingOrigin(layer: layer.origin, selector: assignment.selector, range: assignment.range)
+        let profile = MarkdownlintProfile.behaviour(for: assignment.selector, importedAs: layer.profile)
         return resolution.rules.compactMap { id in
-            guard let descriptor = catalog.descriptor(for: id) else { return nil }
+            guard let descriptor = catalog.descriptor(for: id, profile: profile) else { return nil }
             var accepted: [(key: String, value: LintValue)] = []
             for (name, value) in assignment.setting.options {
                 guard let option = descriptor.options.first(where: { $0.name == name }) else {
@@ -143,13 +146,11 @@ public enum LintConfigurationCompiler {
             // setting: unnamed options return to their defaults, and without an
             // explicit severity markdownlint reports an error.
             var severity = assignment.setting.severity
-            if layer.profile == .markdownlint && assignment.setting.enabled == true {
+            if profile == .markdownlint && assignment.setting.enabled == true {
                 severity = severity ?? .error
-                accepted = descriptor.options.map { option in
-                    (option.name, accepted.first { $0.key == option.name }?.value ?? option.defaultValue)
-                }
             }
-            return .set(defaults(for: descriptor), enabled: assignment.setting.enabled,
+            guard assignment.setting.enabled != nil || severity != nil || !accepted.isEmpty else { return nil }
+            return .set(defaults(for: descriptor, profile: profile), enabled: assignment.setting.enabled,
                         severity: severity, options: LintObject(accepted) ?? .empty,
                         origin: origin, patterns: patterns)
         }

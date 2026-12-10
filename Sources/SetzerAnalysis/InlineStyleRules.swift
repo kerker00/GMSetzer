@@ -132,7 +132,12 @@ extension RecommendedRule {
             let expected: [UInt8]
             if kind == .strikethrough { expected = style == "single" ? [126] : style == "double" ? [126, 126] : first! }
             else {
-                let intraword = Self.wordBefore(source, range.lowerBound) || Self.wordAfter(source, range.upperBound)
+                let intraword: Bool
+                if setting.profile == .markdownlint {
+                    func asciiWord(_ byte: UInt8) -> Bool { (65...90).contains(byte) || (97...122).contains(byte) || (48...57).contains(byte) }
+                    intraword = (range.lowerBound > 0 && asciiWord(source[range.lowerBound - 1]))
+                        || (range.upperBound < source.count && asciiWord(source[range.upperBound]))
+                } else { intraword = Self.wordBefore(source, range.lowerBound) || Self.wordAfter(source, range.upperBound) }
                 expected = intraword ? Array(repeating: 42, count: width)
                     : style == "asterisk" ? Array(repeating: 42, count: width)
                     : style == "underscore" ? Array(repeating: 95, count: width) : first!

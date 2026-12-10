@@ -67,8 +67,15 @@ extension RecommendedRule {
             return result
         }
         let code = covered([.codeBlock]), headings = covered([.heading]), tables = covered([.table])
-        let exempt = covered([.referenceDefinition, NodeKind("frontmatter.block")])
-        let linkLines = strict ? [] : linkOnlyLines(facts)
+        var exempt = covered([.referenceDefinition, NodeKind("frontmatter.block")])
+        if setting.profile == .markdownlint {
+            let definition = try! Regex<AnyRegexOutput>(#"^\s*\[[^\]]+\]:"#)
+            for (index, line) in lines.enumerated() {
+                let text = facts.sourceText(line.range)
+                if text.contains(definition) { exempt.insert(index) }
+            }
+        }
+        let linkLines = strict ? [] : linkOnlyLines(facts, markdownlint: setting.profile == .markdownlint)
         for (index, line) in lines.enumerated() where !exempt.contains(index) && !linkLines.contains(index) {
             guard !sink.isCancelled() else { throw LintStop.cancelled }
             let maximum: Int
@@ -85,7 +92,8 @@ extension RecommendedRule {
             let start = line.start == 0 && source.starts(with: [0xEF, 0xBB, 0xBF]) ? min(3, line.end) : line.start
             // Lines no longer than the limit in bytes cannot exceed it in characters.
             guard line.end - start > maximum else { continue }
-            let starts = Self.characterStarts(source, SourceRange(start, line.end))
+            let starts = setting.profile == .markdownlint ? Self.utf16Starts(source, SourceRange(start, line.end))
+                : Self.characterStarts(source, SourceRange(start, line.end))
             guard starts.count > maximum else { continue }
             let whitespace = { (from: Int) in source[from..<line.end].contains { $0 == 32 || $0 == 9 } }
             // A space or tab at or after the limit-th character is a break the author could use.
@@ -115,12 +123,24 @@ extension RecommendedRule {
     /// emphasis, strong or strikethrough: no text, code or inline HTML outside
     /// a link or image on the line. Container markers and table pipes are not
     /// inline content.
-    private func linkOnlyLines(_ facts: RecommendedFacts) -> Set<Int> {
+    private func linkOnlyLines(_ facts: RecommendedFacts, markdownlint: Bool = false) -> Set<Int> {
         let document = facts.document, source = document.source
         // Inline and reference links and images; autolinks and literal URLs are
         // text with a destination, as markdownlint treats them.
-        let links = LintRanges((facts.nodes(.link) + facts.nodes(.image)).map { document.nodes[$0].range }
-            .filter { source[$0.lowerBound] == UInt8(ascii: "[") || source[$0.lowerBound] == UInt8(ascii: "!") })
+        var ranges: [SourceRange] = []
+        for index in facts.nodes(.link) + facts.nodes(.image) {
+            let range = document.nodes[index].range
+            guard source[range.lowerBound] == 91 || source[range.lowerBound] == 33 else { continue }
+            var owner = index
+            if markdownlint {
+                var parent = facts.parents[index]
+                while parent > 0 && [.emphasis, .strong].contains(document.nodes[parent].kind) {
+                    owner = parent; parent = facts.parents[parent]
+                }
+            }
+            ranges.append(document.nodes[owner].range)
+        }
+        let links = LintRanges(ranges)
         guard !links.values.isEmpty else { return [] }
         var candidates = Set<Int>()
         for range in links.values {
@@ -156,6 +176,19 @@ extension RecommendedRule {
             if lines[mid].start <= offset { low = mid + 1 } else { high = mid }
         }
         return max(0, low - 1)
+    }
+
+    /// One source offset per UTF-16 code unit. Both surrogate units map to
+    /// the complete source scalar, keeping diagnostic byte ranges valid.
+    static func utf16Starts(_ source: [UInt8], _ range: SourceRange) -> [Int] {
+        var starts: [Int] = [], at = range.lowerBound
+        while at < range.upperBound {
+            let (width, valid) = LintUTF8.sequence(source, at: at, end: range.upperBound)
+            starts.append(at)
+            if valid && width == 4 { starts.append(at) }
+            at += width
+        }
+        return starts
     }
 
     /// Byte offsets at which the visible characters of `range` start. Valid

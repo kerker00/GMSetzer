@@ -293,7 +293,7 @@ struct LintSettingsTests {
                             } else if target == .inherited {
                                 #expect(actual == base[id].map { [LintConfiguration.severityName($0.severity), LintValue.object($0.options).canonicalJSON] }, "\(label)")
                             } else {
-                                let descriptor = try #require(catalog.descriptor(for: id))
+                                let descriptor = try #require(catalog.descriptor(for: id, profile: after[id]?.profile ?? .native))
                                 let defaults = LintValue.object(LintObject(descriptor.options.map { (key: $0.name, value: $0.defaultValue) })!).canonicalJSON
                                 #expect(actual == old[id].map { _ in [LintConfiguration.severityName(descriptor.defaultSeverity), defaults] }, "\(label)")
                             }

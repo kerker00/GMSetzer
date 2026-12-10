@@ -8,7 +8,7 @@ struct LintQuoteFacts {
     let previous: [Int: Int]
     let inFootnote: Bool
 
-    init(_ facts: RecommendedFacts) {
+    init(_ facts: RecommendedFacts, markdownlint: Bool = false) {
         let source = facts.document.source, lines = facts.lines
         var changes = Array(repeating: 0, count: lines.count + 1), previous: [Int: Int] = [:], footnote = false
         for index in facts.indices {
@@ -29,10 +29,19 @@ struct LintQuoteFacts {
         var depths = Array(repeating: 0, count: lines.count), depth = 0
         for i in lines.indices { depth += changes[i]; depths[i] = depth }
         let listMarkers = Dictionary(facts.lists.groups.flatMap(\.items).map { ($0.marker.lowerBound, $0.marker.upperBound) }, uniquingKeysWith: { first, _ in first })
+        var starts: [Int: Int] = [:]
+        if markdownlint {
+            for quote in facts.nodes(.blockQuote) {
+                let offset = facts.document.nodes[quote].range.lowerBound
+                let line = Self.lineIndex(lines, offset)
+                starts[line] = min(starts[line] ?? offset, offset)
+            }
+        }
         var markers = Array(repeating: [SourceRange](), count: lines.count)
         for i in lines.indices where depths[i] > 0 {
             let line = lines[i]
             var at = line.start == 0 && source.starts(with: [0xEF, 0xBB, 0xBF]) ? 3 : line.start
+            if markdownlint, let start = starts[i], at < start { at = start }
             while at < line.end {
                 if HeadingATX.space(source[at]) { at += 1 }
                 else if source[at] == 62 {
@@ -59,7 +68,7 @@ struct LintQuoteFacts {
 extension RecommendedRule {
     func quoteStyle(_ facts: RecommendedFacts, _ setting: LintEffectiveRule, _ sink: inout LintSink) throws {
         let quotes = facts.quotes
-        if [.blockquoteIndentation, .blockquoteLazyContinuation].contains(id), quotes.inFootnote {
+        if setting.profile != .markdownlint, [.blockquoteIndentation, .blockquoteLazyContinuation].contains(id), quotes.inFootnote {
             throw LintUnsupportedSyntax(detail: "Quote prefix checks inside footnote definitions need projected container columns.")
         }
         switch id {
@@ -77,6 +86,7 @@ extension RecommendedRule {
             }
         case .blankLineInBlockquote:
             for quote in facts.nodes(.blockQuote) {
+                if setting.profile == .markdownlint && Self.hasAncestor(facts, quote, kinds: [.blockQuote]) { continue }
                 guard !sink.isCancelled() else { throw LintStop.cancelled }
                 guard let next = facts.document.nodes[quote].nextSibling, facts.document.nodes[next].kind == .blockQuote else { continue }
                 var line = Self.quoteLastLine(facts, quote).next
@@ -114,20 +124,22 @@ extension RecommendedRule {
             let end = facts.document.nodes[item.node].range.upperBound
             return end > item.line.next ? SourceRange(item.line.next, end) : nil
         })
-        for i in lines.indices where !facts.quotes.markers[i].isEmpty {
+        let quotes = setting.profile == .markdownlint ? LintQuoteFacts(facts, markdownlint: true) : facts.quotes
+        for i in lines.indices where !quotes.markers[i].isEmpty {
             guard !sink.isCancelled() else { throw LintStop.cancelled }
             let line = lines[i]
-            for marker in facts.quotes.markers[i] {
+            for marker in quotes.markers[i] {
                 var end = marker.upperBound
                 while end < line.end, HeadingATX.space(source[end]) { end += 1 }
-                guard end < line.end, end > marker.upperBound else { continue }
+                guard end > marker.upperBound, end < line.end || setting.profile == .markdownlint else { continue }
                 let gap = SourceRange(marker.upperBound, end)
                 if protected.code.intersects(gap) || protected.html.intersects(gap) { continue }
-                if source[end] != 62 {
+                if end < line.end && source[end] != 62 {
                     if continuations.intersects(line.range) { continue }
                     if !setting.options.flag("list_items"), openings.contains(line.start) { continue }
                 }
-                let width = Self.physicalColumn(source, line, end) - Self.physicalColumn(source, line, marker.upperBound)
+                let width = setting.profile == .markdownlint ? gap.count
+                    : Self.physicalColumn(source, line, end) - Self.physicalColumn(source, line, marker.upperBound)
                 guard width > 1 else { continue }
                 let excess = SourceRange(source[gap.lowerBound] == 9 ? gap.lowerBound : gap.lowerBound + 1, gap.upperBound)
                 try emit(excess, setting: setting, sink: &sink, fix: (gap, [32], .reviewRequired))

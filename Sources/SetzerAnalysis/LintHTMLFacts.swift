@@ -10,7 +10,7 @@ struct LintHTMLElement {
 /// Attribute facts from recognised HTML only; quotes, comments, CDATA, PI and
 /// raw-text elements protect tag-like text. No HTML is rendered or executed.
 enum LintHTMLFacts {
-    static func elements(_ facts: RecommendedFacts) -> [LintHTMLElement] {
+    static func elements(_ facts: RecommendedFacts, protectingRawText: Bool = true) -> [LintHTMLElement] {
         var result: [LintHTMLElement] = []
         var raw: String?
         let nodes = (facts.nodes(.htmlBlock) + facts.nodes(.htmlInline)).sorted {
@@ -83,7 +83,7 @@ enum LintHTMLFacts {
                 }
                 if finished && !closing {
                     result.append(LintHTMLElement(owner: node, name: name, attributes: attributes, range: projection.range(start, at)))
-                    if ["script", "style", "textarea", "title"].contains(name) { raw = name }
+                    if protectingRawText && ["script", "style", "textarea", "title"].contains(name) { raw = name }
                 }
             }
         }

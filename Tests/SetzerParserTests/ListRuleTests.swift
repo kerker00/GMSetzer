@@ -55,7 +55,7 @@ struct ListRuleTests {
         }
     }
 
-    @Test func nativeTabMeasurementsKeepAliasesBlocked() throws {
+    @Test func nativeTabMeasurementsRemainDistinct() throws {
         let report = try lintRecommended("- Harbor\n\t- Sound\n", rule: .unorderedListIndent)
         let finding = try #require(report.findings.first)
         #expect(finding.diagnostic.message.arguments["actual"] == .integer(4))
@@ -63,7 +63,7 @@ struct ListRuleTests {
         let gap = try lintRecommended("-\tHarbor\n", rule: .listMarkerSpace)
         #expect(gap.findings.first?.diagnostic.message.arguments["actual"] == .integer(3))
         for rule in ["MD005", "MD007", "MD030"] {
-            #expect(LintRuleCatalog.builtIn.resolve("markdownlint/" + rule).status == .unvalidatedAlias)
+            #expect(LintRuleCatalog.builtIn.resolve("markdownlint/" + rule).status == .alias)
         }
     }
 

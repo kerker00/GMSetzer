@@ -135,7 +135,13 @@ extension RecommendedRule {
         guard !facts.isBlank(line) else { return }
         let ending = facts.lines.first { $0.next > $0.end }.map { Array(source[$0.end..<$0.next]) } ?? [10]
         let end = SourceRange(source.count, source.count)
-        try emit(line.range, setting: setting, sink: &sink,
+        var range = line.range
+        if setting.profile == .markdownlint {
+            var start = source.count - 1
+            while start > line.start && source[start] & 0xC0 == 0x80 { start -= 1 }
+            range = SourceRange(start, source.count)
+        }
+        try emit(range, setting: setting, sink: &sink,
                  fix: (end, ending, facts.protectedRegions.opaque.contains(line.range) ? .reviewRequired : .safe))
     }
 

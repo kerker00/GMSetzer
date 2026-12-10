@@ -77,7 +77,7 @@ struct LintListFacts {
 
     /// Physical columns preserve tab expansion; explicit quote prefixes and
     /// their optional single separator are structural, not list indentation.
-    static func column(_ source: [UInt8], line: LintLine, to end: Int) -> Int {
+    static func column(_ source: [UInt8], line: LintLine, to end: Int, expandingTabs: Bool = true) -> Int {
         var at = line.start == 0 && source.starts(with: [0xEF, 0xBB, 0xBF]) ? 3 : line.start
         var column = 0, removed = 0, quoteContentStart = 0, listPrefix = false
         while at < end {
@@ -89,7 +89,7 @@ struct LintListFacts {
                 column += 1; at += 1
                 var separator = 0
                 if at < end, HeadingATX.space(source[at]) {
-                    column += source[at] == 9 ? 4 - column % 4 : 1; at += 1
+                    column += source[at] == 9 && expandingTabs ? 4 - column % 4 : 1; at += 1
                     separator = 1
                 }
                 // A tab supplies only one optional quote-separator column;
@@ -99,7 +99,7 @@ struct LintListFacts {
                 listPrefix = false
             } else {
                 if !HeadingATX.space(source[at]) { listPrefix = true }
-                column += source[at] == 9 ? 4 - column % 4 : 1; at += 1
+                column += source[at] == 9 && expandingTabs ? 4 - column % 4 : 1; at += 1
             }
         }
         return column - removed

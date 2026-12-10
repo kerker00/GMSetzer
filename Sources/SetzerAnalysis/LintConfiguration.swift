@@ -16,16 +16,21 @@ public struct LintEffectiveRule: Hashable, Sendable {
     public let severity: DiagnosticSeverity
     /// Every option of the rule in documented order, defaults filled in.
     public let options: LintObject
+    /// Behaviour selected by the native ID or the imported foreign selector.
+    /// The markdownlint profile retains its own defaults and source semantics.
+    public let profile: LintImportProfile
     public let origins: [LintSettingOrigin]
     /// Enabled only through a preset and needs parser extensions: when the
     /// document lacks them the rule does not apply and is not reported skipped.
     let whenExtensionsPresent: Bool
 
     init(id: LintRuleID, severity: DiagnosticSeverity, options: LintObject = .empty,
-         origins: [LintSettingOrigin] = [], whenExtensionsPresent: Bool = false) {
+         origins: [LintSettingOrigin] = [], whenExtensionsPresent: Bool = false,
+         profile: LintImportProfile = .native) {
         self.id = id
         self.severity = severity
         self.options = options
+        self.profile = profile
         self.origins = origins
         self.whenExtensionsPresent = whenExtensionsPresent
     }
@@ -43,9 +48,11 @@ public struct LintConfiguration: Hashable, Sendable {
         let severity: DiagnosticSeverity
         let options: [(name: String, value: LintValue)]
         let needsExtensions: Bool
+        var profile: LintImportProfile = .native
 
         static func == (lhs: RuleDefaults, rhs: RuleDefaults) -> Bool {
             lhs.id == rhs.id && lhs.severity == rhs.severity && lhs.needsExtensions == rhs.needsExtensions
+                && lhs.profile == rhs.profile
                 && lhs.options.elementsEqual(rhs.options) { $0.name == $1.name && $0.value == $1.value }
         }
 
@@ -53,6 +60,7 @@ public struct LintConfiguration: Hashable, Sendable {
             hasher.combine(id)
             hasher.combine(severity)
             hasher.combine(needsExtensions)
+            hasher.combine(profile)
             for option in options { hasher.combine(option.name); hasher.combine(option.value) }
         }
     }
@@ -85,8 +93,8 @@ public struct LintConfiguration: Hashable, Sendable {
     init(rules: [LintEffectiveRule]) {
         steps = rules.map { rule in
             .set(RuleDefaults(id: rule.id, severity: rule.severity,
-                              options: rule.options.map { ($0.key, $0.value) }, needsExtensions: false),
-                 enabled: true, severity: rule.severity, options: .empty,
+                              options: rule.options.map { ($0.key, $0.value) }, needsExtensions: false, profile: rule.profile),
+                 enabled: true, severity: rule.severity, options: rule.options,
                  origin: rule.origins.first ?? LintSettingOrigin(layer: "internal", selector: rule.id.rawValue, range: nil),
                  patterns: nil)
         }
@@ -105,7 +113,8 @@ public struct LintConfiguration: Hashable, Sendable {
                 case .preset(let preset, let members, _):
                     "preset=" + preset.rawValue + "[" + members.map(\.id.rawValue).joined(separator: ",") + "]"
                 case .set(let defaults, let enabled, let severity, let options, _, let patterns):
-                    "set=" + defaults.id.rawValue + ":" + (enabled.map { $0 ? "on" : "off" } ?? "-") + ":"
+                    "set=" + defaults.id.rawValue + (defaults.profile == .native ? "" : "@" + defaults.profile.rawValue)
+                        + ":" + (enabled.map { $0 ? "on" : "off" } ?? "-") + ":"
                         + (severity.map(Self.severityName) ?? "-") + ":" + LintValue.object(options).canonicalJSON
                         + ":" + (patterns.map { LintValue.array($0.map(LintValue.string)).canonicalJSON } ?? "*")
                 }
@@ -125,10 +134,13 @@ public struct LintConfiguration: Hashable, Sendable {
             var options: [(name: String, value: LintValue)]
             var origins: [LintSettingOrigin]
             var conditional: Bool
+            var profile: LintImportProfile
+            var explicitOptions: Set<String>
         }
         var states: [LintRuleID: State] = [:]
         func initial(_ defaults: RuleDefaults) -> State {
-            State(enabled: false, severity: defaults.severity, options: defaults.options, origins: [], conditional: false)
+            State(enabled: false, severity: defaults.severity, options: defaults.options, origins: [], conditional: false,
+                  profile: defaults.profile, explicitOptions: [])
         }
         for step in steps {
             switch step {
@@ -146,6 +158,12 @@ public struct LintConfiguration: Hashable, Sendable {
                     guard let key, patterns.contains(where: { Self.matches(pattern: $0, key: key.rawValue) }) else { continue }
                 }
                 var state = states[defaults.id] ?? initial(defaults)
+                if state.profile != defaults.profile || (defaults.profile == .markdownlint && enabled == true) {
+                    let wasEnabled = state.enabled, origins = state.origins
+                    state = initial(defaults)
+                    state.enabled = wasEnabled
+                    state.origins = origins
+                }
                 if let enabled {
                     state.enabled = enabled
                     if enabled { state.conditional = false }
@@ -153,20 +171,29 @@ public struct LintConfiguration: Hashable, Sendable {
                 if let severity { state.severity = severity }
                 for (name, value) in options {
                     if let index = state.options.firstIndex(where: { $0.name == name }) { state.options[index].value = value }
+                    state.explicitOptions.insert(name)
                 }
                 state.origins.append(origin)
                 states[defaults.id] = state
             }
         }
         return states.filter(\.value.enabled).map { id, state in
-            LintEffectiveRule(id: id, severity: state.severity,
-                              options: LintObject(state.options.map { (key: $0.name, value: $0.value) }) ?? .empty,
-                              origins: state.origins, whenExtensionsPresent: state.conditional)
+            var options = state.options
+            if state.profile == .markdownlint && id == .lineLength {
+                let line = options.first { $0.name == "line_length" }?.value ?? .integer(80)
+                for name in ["heading_line_length", "code_block_line_length"] where !state.explicitOptions.contains(name) {
+                    if let index = options.firstIndex(where: { $0.name == name }) { options[index].value = line }
+                }
+            }
+            return LintEffectiveRule(id: id, severity: state.severity,
+                              options: LintObject(options.map { (key: $0.name, value: $0.value) }) ?? .empty,
+                              origins: state.origins, whenExtensionsPresent: state.conditional, profile: state.profile)
         }.sorted { $0.id < $1.id }
     }
 
     private static func canonical(_ rule: LintEffectiveRule) -> String {
         rule.id.rawValue + ":" + severityName(rule.severity) + ":" + LintValue.object(rule.options).canonicalJSON
+            + (rule.profile == .native ? "" : ":profile=" + rule.profile.rawValue)
             + (rule.whenExtensionsPresent ? ":if-extensions" : "")
     }
 

@@ -47,7 +47,7 @@ struct CodeHTMLRuleTests {
         #expect(try lintRecommended(" ```markdown\n   ```js\n   x\n ```\n", rule: .nestedCodeFence).findings.count == 1)
     }
 
-    @Test func defaultLanguageIsExplicitAndSeparatelyBlocksOptionParity() throws {
+    @Test func defaultLanguageStaysNativeToItsProfile() throws {
         let source = "\u{FEFF}> ```\r\n> Ä😀\r\n> ```\r\n"
         #expect(try lintRecommended(source, rule: .fencedCodeLanguage).findings.first?.fixes.isEmpty == true)
         let options = LintObject([("default_language", .string("swift")), ("allowed_languages", .array([.string("swift")]))])!
@@ -56,8 +56,8 @@ struct CodeHTMLRuleTests {
         #expect(fix.safety == .reviewRequired)
         #expect(try fix.fix.applying(to: report.source) == Array(source.replacingOccurrences(of: "> ```\r\n", with: "> ```swift\r\n", options: [], range: source.startIndex..<source.index(source.startIndex, offsetBy: 8)).utf8))
         let reference = try #require(LintRuleCatalog.builtIn.descriptor(for: .fencedCodeLanguage)?.references.first)
-        #expect(reference.equivalence.optionParity == .differs && reference.equivalence.findingParity == .verified)
-        #expect(LintRuleCatalog.builtIn.resolve("markdownlint/MD040").status == .unvalidatedAlias)
+        #expect(reference.equivalence.optionParity == .verified && reference.equivalence.findingParity == .verified)
+        #expect(LintRuleCatalog.builtIn.resolve("markdownlint/MD040").status == .alias)
         for invalid in ["swift\n```", "swift flag", "`swift`"] {
             let invalidOptions = LintObject([("default_language", .string(invalid))])!
             #expect(try lintRecommended("```\ncode\n```\n", rule: .fencedCodeLanguage, options: invalidOptions).findings.first?.fixes.isEmpty == true)
@@ -73,7 +73,7 @@ struct CodeHTMLRuleTests {
         #expect(String(decoding: images.source[range.lowerBound..<range.upperBound], as: UTF8.self) == "<img src='real'>")
         let policy = try lintRecommended(source, rule: .inlineHTML)
         #expect(policy.findings.map { $0.diagnostic.message.arguments["element"] } == [.string("script"), .string("img")])
-        #expect(LintRuleCatalog.builtIn.resolve("markdownlint/MD033").status == .unvalidatedAlias)
+        #expect(LintRuleCatalog.builtIn.resolve("markdownlint/MD033").status == .alias)
     }
 
     @Test func extensionRequirementsAndForeignGrammarsAreExplicit() throws {

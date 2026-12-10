@@ -42,6 +42,12 @@ public struct LintRuleDifference: Hashable, Sendable {
     /// The rule is enabled in one configuration only.
     public var enabledChanged: Bool { (baseline == nil) != (current == nil) }
 
+    /// Both enable the rule with different behavior profiles.
+    public var profileChanged: Bool {
+        guard let baseline, let current else { return false }
+        return baseline.profile != current.profile
+    }
+
     /// Both enable the rule with different severities.
     public var severityChanged: Bool {
         guard let baseline, let current else { return false }
@@ -52,7 +58,8 @@ public struct LintRuleDifference: Hashable, Sendable {
     /// documented order.
     public var changedOptions: [String] {
         guard let baseline, let current else { return [] }
-        return current.options.keys.filter { baseline.options[$0] != current.options[$0] }
+        let names = current.options.keys + baseline.options.keys.filter { current.options[$0] == nil }
+        return names.filter { baseline.options[$0] != current.options[$0] }
     }
 }
 
@@ -68,7 +75,7 @@ extension LintConfiguration {
         for rule in effectiveRules(for: key) { after[rule.id] = rule }
         return Set(before.keys).union(after.keys).sorted().compactMap { id in
             let old = before[id], new = after[id]
-            if let old, let new, old.severity == new.severity, old.options == new.options { return nil }
+            if let old, let new, old.severity == new.severity, old.options == new.options, old.profile == new.profile { return nil }
             return LintRuleDifference(id: id, baseline: old, current: new)
         }
     }
@@ -133,6 +140,17 @@ extension LintConfigurationLayer {
                          defaults: Set<LintRuleID>?, catalog: LintRuleCatalog) -> [LintRuleAssignment] {
         var result: [LintRuleAssignment] = []
         var touched = Set<LintRuleID>()
+        var profiles: [LintRuleID: LintImportProfile] = [:]
+        for assignment in list {
+            for id in selected(assignment, catalog: catalog) {
+                let behaviour = MarkdownlintProfile.behaviour(for: assignment.selector, importedAs: profile)
+                let descriptor = catalog.descriptor(for: id, profile: behaviour)
+                if assignment.setting.enabled != nil || assignment.setting.severity != nil
+                    || assignment.setting.options.contains(where: { member in
+                        descriptor?.options.first { $0.name == member.key }?.kind.accepts(member.value) == true
+                    }) { profiles[id] = behaviour }
+            }
+        }
         for assignment in list {
             let rules = selected(assignment, catalog: catalog)
             guard !rules.isEmpty, rules.contains(where: reset.contains) else {
@@ -157,18 +175,19 @@ extension LintConfigurationLayer {
             for id in rules {
                 if reset.contains(id) {
                     guard keepsEnabled else { continue }
-                    result.append(LintRuleAssignment(selector: id.rawValue, setting: narrowed, range: assignment.range))
+                    result.append(LintRuleAssignment(selector: MarkdownlintProfile.selector(for: id, profile: profiles[id] ?? .native, catalog: catalog), setting: narrowed, range: assignment.range))
                 } else {
-                    result.append(LintRuleAssignment(selector: id.rawValue, setting: assignment.setting,
+                    result.append(LintRuleAssignment(selector: MarkdownlintProfile.selector(for: id, profile: MarkdownlintProfile.behaviour(for: assignment.selector, importedAs: profile), catalog: catalog), setting: assignment.setting,
                                                      range: assignment.range))
                 }
             }
         }
         if target == .ruleDefaults {
             for id in (defaults ?? touched).sorted() {
-                guard let descriptor = catalog.descriptor(for: id) else { continue }
+                let behaviour = profiles[id] ?? (preset == .markdownlint || profile == .markdownlint ? .markdownlint : .native)
+                guard let descriptor = catalog.descriptor(for: id, profile: behaviour) else { continue }
                 let options = LintObject(descriptor.options.map { (key: $0.name, value: $0.defaultValue) }) ?? .empty
-                result.append(LintRuleAssignment(selector: id.rawValue, setting:
+                result.append(LintRuleAssignment(selector: MarkdownlintProfile.selector(for: id, profile: behaviour, catalog: catalog), setting:
                     LintRuleSetting(severity: descriptor.defaultSeverity, options: options)))
             }
         }
@@ -201,13 +220,23 @@ extension LintConfigurationLayer {
                 continue
             }
             for id in rules {
+                let behaviour = MarkdownlintProfile.behaviour(for: assignment.selector, importedAs: profile)
+                let descriptor = catalog.descriptor(for: id, profile: behaviour)
+                // The compiler drops a wholly invalid option-only assignment.
+                // It must not choose a behavior profile during folding either.
+                if assignment.setting.enabled == nil && assignment.setting.severity == nil
+                    && !assignment.setting.options.contains(where: { member in
+                        descriptor?.options.first { $0.name == member.key }?.kind.accepts(member.value) == true
+                    }) { continue }
                 if let previous = folded[id] {
-                    folded[id] = LintRuleAssignment(selector: id.rawValue,
-                        setting: fold(previous.setting, assignment.setting, descriptor: catalog.descriptor(for: id)),
+                    let before = MarkdownlintProfile.behaviour(for: previous.selector, importedAs: profile)
+                    folded[id] = LintRuleAssignment(selector: MarkdownlintProfile.selector(for: id, profile: behaviour, catalog: catalog),
+                        setting: fold(previous.setting, assignment.setting, descriptor: descriptor,
+                                      behaviour: behaviour, changedProfile: before != behaviour),
                         range: assignment.range ?? previous.range)
                 } else {
                     slots.append(.rule(id))
-                    folded[id] = LintRuleAssignment(selector: id.rawValue, setting: assignment.setting,
+                    folded[id] = LintRuleAssignment(selector: MarkdownlintProfile.selector(for: id, profile: MarkdownlintProfile.behaviour(for: assignment.selector, importedAs: profile), catalog: catalog), setting: assignment.setting,
                                                     range: assignment.range)
                 }
             }
@@ -224,9 +253,12 @@ extension LintConfigurationLayer {
     /// Unknown or invalid options of `second` are dropped by the compiler,
     /// so they do not replace a valid earlier value.
     private func fold(_ first: LintRuleSetting, _ second: LintRuleSetting,
-                      descriptor: LintRuleDescriptor?) -> LintRuleSetting {
+                      descriptor: LintRuleDescriptor?, behaviour: LintImportProfile, changedProfile: Bool) -> LintRuleSetting {
         // In markdownlint's model an enabling value replaces the whole setting.
-        if profile == .markdownlint && second.enabled == true { return second }
+        if behaviour == .markdownlint && second.enabled == true { return second }
+        if changedProfile {
+            return LintRuleSetting(enabled: second.enabled ?? first.enabled, severity: second.severity ?? descriptor?.defaultSeverity, options: second.options)
+        }
         var options = Array(first.options)
         for member in second.options {
             guard descriptor?.options.first(where: { $0.name == member.key })?.kind.accepts(member.value) == true else {

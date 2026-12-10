@@ -165,14 +165,14 @@ struct AliasAcceptanceTests {
             #expect(state == "verified", "\(identifier)")
             accepted.append(id)
         }
-        // No other markdownlint mapping is accepted yet.
+        // WP24 supplies an explicit profile for the additional frozen rules.
         for descriptor in catalog.descriptors {
             for reference in descriptor.references where !Self.mapped.contains(reference.identifier) {
-                #expect(!reference.equivalence.isExecutableAlias, "\(reference.qualifiedName)")
+                #expect(reference.equivalence.isExecutableAlias && reference.profile == "markdownlint-0.42.2", "\(reference.qualifiedName)")
             }
         }
         let preset = LintConfigurationCompiler.compile([LintConfigurationLayer(origin: "host", preset: .markdownlint)])
-        #expect(preset.configuration.effectiveRules(for: nil).map(\.id) == accepted.sorted())
+        #expect(preset.configuration.effectiveRules(for: nil).count == 53)
         let bare = LintConfigurationCompiler.compile([LintConfigurationLayer(origin: "i", profile: .markdownlint, assignments: [
             LintRuleAssignment(selector: "md047", setting: LintRuleSetting(enabled: true)),
             LintRuleAssignment(selector: "reference-links-images", setting: LintRuleSetting(enabled: true))])])

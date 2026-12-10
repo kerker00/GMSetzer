@@ -87,13 +87,15 @@ The current acceptance state distinguishes code, execution and publication:
 | --- | --- |
 | Native rule inventory | WP22 merged in #66 (`58d0aae`); `main` contains 168/168 planned IDs plus three legacy rules. This is native-profile coverage, not reference parity. |
 | Fix planning (WP23) | Merged in #67 (`c6075a3`): deterministic multi-file plans, complete-source/byte/boundary checks and bounded single-document reparse/fix-all. Validation is recorded below; full 1.1 acceptance remains open. |
-| References (WP24) | The existing 884-case/64-configuration markdownlint check remains current, with 37 executable aliases. Full frozen-catalogue/option acceptance remains open; unverified mappings stay blocked. |
+| References (WP24) | In progress: all seven frozen programmes executed; separate 53-rule markdownlint profile with every option field and normalized ranges. Native-profile boundaries and oracle errors stay explicit. Final validation is pending. |
 | Portability/performance (WP25) | Current macOS/Linux lanes are recorded with this packet. Minimum Swift 6.2, declared Apple target builds, an independent exact-revision client and measured all-rule costs are not established by these local tests. Older WP10 timings do not validate the current all-rule source; its full-document 5 MB timing gate is still open. |
 | Compatibility/docs | Protected 652 CommonMark/672 GFM IDs and the frozen 1.0 API remain intact; six DocC catalogs pass. Runtime manifest, licences and notices are unchanged; library Sources have no Foundation imports or new runtime dependencies. |
 | CI/release | Latest successful CI observed on 7 December is [run 47534124148](https://github.com/kerker00/GMSetzer/actions/runs/47534124148) at `6d26a13`, not this branch. Published runtime remains v1.0.0; WP26 identity, notes, merged-source CI, independent exact-version validation and owner tag/publication approval remain outstanding. |
 | Package Index | The [public listing](https://swiftpackageindex.com/kerker00/GMSetzer) exists for v1.0.0/main; the page observed on 7 December says last updated 25 November. It establishes no build/doc evidence for the current unpublished 1.1 source. No submission or listing change was made. |
 
-WP23 is merged. Next are WP24–WP25 acceptance and WP26 release preparation.
+WP23 is merged. WP24 is in progress on `feature/lint-reference-acceptance-wp24`,
+including the owner-selected additional 53-rule markdownlint profile. WP25
+platform/performance acceptance and WP26 release preparation follow.
 Full benchmarks/long differential campaigns require the owner's
 confirmation under the existing workflow; source-only preparation does not
 authorize a tag or publication. Linux aarch64, fresh anonymous-clone and
@@ -216,7 +218,7 @@ planned native IDs. Six DocC archives build with warnings as errors; the frozen
 The documentation example separately passes `swiftc -typecheck`. The existing
 pinned markdownlint reference remains byte-current at 884 cases and 64
 configurations. MD043/MD044 now resolve as unverified mappings, rather than
-unavailable native rules, and remain blocked as executable aliases; no new
+unavailable native rules, and were blocked as executable aliases at WP20; WP24 later supplies a separate profile. No new
 foreign parity or preset member is claimed. Minimum Swift 6.2, Apple cross-builds,
 consumer UI, fresh benchmarks and foreign metric parity remain unvalidated.
 
@@ -309,7 +311,7 @@ The 183-case own corpus includes 90 black-box executions against markdownlint
 MD014, MD031, MD038, MD046 and MD048 join the accepted aliases (now 31).
 MD033 options match but findings differ. MD040 findings under upstream options
 match, while its extra native `default_language` option makes option parity
-differ; both aliases remain blocked. Every upstream option is exercised; no
+differ; both aliases were blocked at WP16. WP24 later separates their native and foreign profiles. Every upstream option is exercised; no
 upstream fix parity is claimed. The full receipt contains 718 cases across
 44 compared rules (693 without declared finding exceptions) and 64
 configurations. Tests also cover paired edits, stale edited bytes, source-order
@@ -462,8 +464,8 @@ The 173-case own corpus runs 85 cases against markdownlint 0.42.2: 78 match,
 seven deliberately differ. MD035 joins the executable aliases (now 26).
 MD027's empty-quote padding, MD028's nested separators, MD037's whitespace-only,
 multiline and code-crossing guesses, and MD049/MD050's ASCII word boundaries
-remain blocked because the native rules protect those cases or handle Unicode
-words. Option names/defaults/types/ranges match; every option is exercised.
+were blocked at WP15 because the native rules protect those cases or handle
+Unicode words. WP24 later implements the foreign policies in a separate profile. Option names/defaults/types/ranges match; every option is exercised.
 The full receipt contains 628 cases (605 without declared exceptions) and
 64 configurations. Upstream fix parity and other foreign mappings remain
 unverified. The native quote-tab case is not executed by the corpus runner:
@@ -511,8 +513,8 @@ The independently authored 187-case corpus includes 95 black-box executions
 against markdownlint 0.42.2. Eighty-nine match normalised findings; six record
 native four-column tab stops versus the reference's character counts, including
 one equal-location case whose measured indentation differs. MD004, MD029 and
-MD032 join the accepted aliases. MD005/MD007/MD030 remain blocked and are marked
-`differs` in the catalogue and ledger; option profiles match the schema and all
+MD032 joined the accepted aliases at WP14. MD005/MD007/MD030 were then
+recorded as `differs`; WP24 later adds their separate foreign profile; option profiles match the schema and all
 options are exercised. Other reference catalogues remain unverified. The full
 receipt now holds 543 single-rule cases (527 compared without exceptions) and
 64 configurations. Fix parity remains unverified for every list rule.
@@ -628,8 +630,9 @@ module, with provenance preserved. Unknown custom subtrees remain opaque;
 footnote definitions are traversed because their contents are Markdown.
 Unsupported metadata syntax is an explicit skipped rule with
 `incomplete-context`, never a clean pass. Native regex options use Swift regex
-syntax. `.markdownlint` includes only verified executable mappings (thirty-seven since
-WP18); selecting an unverified foreign alias is a configuration issue.
+syntax. `.markdownlint` selects verified executable mappings: 37 native aliases
+by WP18, replaced by the separate 53-rule WP24 profile. Selecting an unverified
+foreign alias remains a configuration issue.
 
 The independently authored JSON corpus contains 76 cases. The retained
 [reference-line comparison](Validation/L11/recommended-reference.json) executes
@@ -651,8 +654,9 @@ line, UTF-16 column and length, plus the option schema) and the
 [receipt](Validation/L11/alias-acceptance.json); `--check` verifies the
 committed file. `AliasAcceptanceTests` compares native findings with that file,
 checks option names/defaults/types/ranges against the schema, requires every
-option to be exercised and keeps catalogue, ledger and `.markdownlint` preset in
-agreement, so CI needs no Node. A fixture may declare a `divergence` with its
+option to be exercised and checks the historical 37 native aliases without Node. WP24 adds a separate
+53-rule compatibility-profile fixture and receipt; the earlier native evidence
+remains unchanged. A fixture may declare a `divergence` with its
 reason; only MD052's Unicode case-folding case does. MD047 and MD053 use a
 different range convention, which the test normalises (see Docs/README.md).
 The ledger accepts `verified` and `differs` (with a note) for mapped entries.
@@ -723,6 +727,50 @@ Next: follow the Index inclusion checks and submission steps. Owner confirmation
 for an external inclusion request remains explicit. Warning-free DocC does not claim every member has a source summary;
 minimum Apple OS runtime and consumer UI/device acceptance are not established
 by CI.
+
+### WP24 reference execution and compatibility profile (in progress)
+
+Owner decisions on 8–10 December 2026 authorize the seven pinned black-box runs
+and temporary Node/Rust/Go tooling under `/private/tmp`, with no system install,
+VM or container. On 10 December the owner selected an additional compatibility
+mode for all 53 markdownlint rules while preserving all 168 native IDs/defaults.
+
+`Tools/LintReference` is a development-only Swift package. The library remains
+Foundation-free and has no runtime dependencies. The probe reads our own bounded
+JSON fixtures and executes the supplied parser snapshot, context, analysis and
+workspace APIs. Original JS adapters execute the seven external programs in
+temporary checkouts. Source pins, clean tracked trees, source/harness hashes,
+dependency manifests and executable identities are recorded before acceptance.
+Timeouts, malformed input, missing host facts and reference exceptions remain
+explicit outcomes. HTTP checks use paired loopback receipt witnesses, not the
+network destinations of the original documents; original native inputs are
+checked separately.
+
+The initial seven-reference audit recorded 6,700 observations for all 427 entries
+and inventoried 683 published option fields. Native coverage is distinct from
+foreign parity. The six non-markdownlint catalogues use explicit native option
+profiles; their foreign configuration grammars/defaults are not imported.
+Host-input, unsupported-syntax, host-product and excluded entries retain their
+recorded boundaries. A name match between option fields proves no equivalence.
+
+The named `markdownlint-0.42.2` profile carries behavior through effective rules,
+layer replay, per-path overrides, stable identities, differences and resets.
+Canonical native selectors keep native behavior; foreign selectors and the
+`.markdownlint` preset select the separate profile. Profile descriptors expose
+foreign defaults and typed nullable/constrained headings. Native descriptors,
+recommended/consistent presets and the frozen 1.0 API stay unchanged.
+
+`Scripts/compare_markdownlint_profile.mjs` compares every frozen rule and every
+published option field: 1,336 observations currently match findings and normalized
+source ranges. Three explicit oracle exceptions are retained (MD027's invalid
+range; MD007/MD030 extreme-integer string allocation failures). Input schema
+boundaries and native-only options are recorded separately. BOM offsets are
+restored and split UTF-16 surrogates expand to whole source scalars. No fixes are
+claimed equivalent. Swift regression fixtures require no foreign runtime.
+
+Final review, fresh retained receipts, Debug/Release macOS/Linux runs, repository
+tools, DocC and the frozen API check are pending for this branch. WP25 minimum
+Swift/Apple/independent-client/performance gates and WP26 publication remain open.
 
 ## Requirements
 
@@ -2022,16 +2070,12 @@ Quarto, Slidev, Dataview fields, Obsidian inline tags), 2 `host-product`
 (mdsmith git hooks and build-recipe safety) and 1 `excluded` (the obsidian-linter
 paste page's "Limitations" section, which is not a rule). No entry is `alias`
 yet: an alias is assigned only after its mapping is validated. Every mapped
-entry starts as `unverified`; since WP18, thirty-seven markdownlint entries
-are `verified` (MD052 with a note on its documented deviation). MD018 and
-MD020 are `differs` and remain blocked as aliases; MD013 is also blocked.
-WP14 adds MD005, MD007 and MD030 as `differs` because of tab geometry.
-WP15 adds MD027, MD028, MD037, MD049 and MD050 as `differs` for the protected
-quote/text cases and Unicode intraword boundaries described above.
-WP16 adds MD033 as `differs` for raw-text protection and MD040 as `differs`
-for its extra native option; MD040 findings under upstream options are verified.
-WP17 adds MD011 as `differs`: a resolved shortcut reference before
-parenthesised text is a real link, not reversed syntax.
+entry starts as `unverified`. WP24 verifies all 53 markdownlint references
+against the explicitly named `markdownlint-0.42.2` profile. The ledger retains
+prior native-profile classifications separately as `nativeProfileEquivalence`;
+old differences are not rewritten as native equivalence. The six other tools'
+option/default profiles are explicit native-profile boundaries, with their raw
+executed observations retained independently from compatibility claims.
 
 Classification moved 24 entries to another packet so that one rule has one
 owner; each keeps its former packet as `plannedPacket`. Examples: all

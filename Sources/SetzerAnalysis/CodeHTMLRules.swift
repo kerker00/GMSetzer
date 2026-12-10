@@ -103,7 +103,7 @@ extension RecommendedRule {
         if let foreign = selected.intersection(Self.foreignGrammars).sorted().first {
             throw LintUnsupportedSyntax(detail: "Foreign grammar \(foreign) is outside the native code/HTML/extension rule profile.")
         }
-        if facts.code.foreignInfo { throw LintUnsupportedSyntax(detail: "Braced code-fence info is a foreign attribute/chunk grammar, not a native language word.") }
+        if setting.profile != .markdownlint && facts.code.foreignInfo { throw LintUnsupportedSyntax(detail: "Braced code-fence info is a foreign attribute/chunk grammar, not a native language word.") }
         switch id {
         case .codeBlockStyle, .codeFenceMarker, .fencedCodeLanguage, .unclosedCodeFence, .nestedCodeFence,
              .shellPromptWithoutOutput, .blankLinesAroundFences: try codeBlocks(facts, setting, &sink)
@@ -116,7 +116,7 @@ extension RecommendedRule {
     private func codeBlocks(_ facts: RecommendedFacts, _ setting: LintEffectiveRule, _ sink: inout LintSink) throws {
         let source = facts.document.source
         var firstStyle: String?, firstMarker: UInt8?
-        for block in facts.code.blocks {
+        for block in setting.profile == .markdownlint ? facts.markdownlintCode.blocks : facts.code.blocks {
             guard !sink.isCancelled() else { throw LintStop.cancelled }
             let actual = block.fenced ? "fenced" : "indented"
             if id == .codeBlockStyle {

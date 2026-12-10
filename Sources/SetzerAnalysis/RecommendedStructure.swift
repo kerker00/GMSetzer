@@ -76,9 +76,9 @@ extension RecommendedRule {
 
     func references(_ facts: RecommendedFacts, _ setting: LintEffectiveRule, _ sink: inout LintSink) throws {
         if id == .unusedDefinition && facts.nodes(.referenceDefinition).isEmpty { return }
-        let references = facts.references
+        let references = setting.profile == .markdownlint ? facts.markdownlintReferences : facts.references
         if id == .unusedDefinition {
-            let ignored = Set(setting.options.strings("ignored_definitions").map(InlineDecoding.label))
+            let ignored = Set(setting.options.strings("ignored_definitions").map { InlineDecoding.label($0, caseFolding: setting.profile != .markdownlint) })
             for definition in references.definitions {
                 if ignored.contains(definition.label) { continue }
                 if !definition.duplicate && references.used.contains(definition.label) { continue }
@@ -95,11 +95,12 @@ extension RecommendedRule {
                 let removal = root ? SourceRange(start, last.next) : node.range
                 var end = node.range.upperBound
                 while end > node.range.lowerBound, [UInt8(10), 13].contains(facts.document.source[end - 1]) { end -= 1 }
-                try emit(SourceRange(node.range.lowerBound, end), setting: setting, sink: &sink, arguments: ["label": .string(definition.spelling)],
+                let range = setting.profile == .markdownlint ? SourceRange(start, line.end) : SourceRange(node.range.lowerBound, end)
+                try emit(range, setting: setting, sink: &sink, arguments: ["label": .string(definition.spelling)],
                     fix: (removal, [], root && isolated ? .safe : .reviewRequired))
             }
         } else {
-            let ignored = Set(setting.options.strings("ignored_labels").map(InlineDecoding.label))
+            let ignored = Set(setting.options.strings("ignored_labels").map { InlineDecoding.label($0, caseFolding: setting.profile != .markdownlint) })
             for candidate in references.candidates {
                 guard !sink.isCancelled() else { throw LintStop.cancelled }
                 if id == .footnoteUndefined {

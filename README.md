@@ -65,10 +65,12 @@ requests or executes build commands.
   detect conflicts and stale snapshots; opt-in fix-all rechecks each candidate
   with at most ten accepted rounds.
 
-Thirty-seven markdownlint rule numbers are accepted aliases after executed
-comparisons with the pinned reference. Other foreign mappings retain their
-recorded unverified or differing status. Native rule-ID coverage does not imply
-full reference parity or release acceptance.
+All 53 frozen markdownlint rules have a separate compatibility profile,
+including their published options. Canonical GMSetzer IDs keep native defaults
+and source semantics. Executed comparison evidence records reference errors
+separately; fixes remain native advisory proposals. The six other reference
+catalogues provide feature coverage and explicit native-profile boundaries,
+without claiming complete foreign configuration or behavior parity.
 
 With a development revision containing the 1.1 API:
 

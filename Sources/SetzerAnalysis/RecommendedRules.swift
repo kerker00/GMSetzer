@@ -106,6 +106,7 @@ struct RecommendedRule: LintRule {
             }, requirements: requirements, requiredExtensions: Set(extensions), fixes: fixes,
             references: foreign.map { [LintForeignRuleReference(catalogue: "markdownlint", identifier: $0.0,
                 names: Self.markdownlintNames($0.0, $0.1), revision: "92992da11c2da77f8c4261378563098f3dc77f80",
+                profile: MarkdownlintProfile.name,
                 equivalence: Self.markdownlintEquivalence(identifier: $0.0, hasOptions: !options.isEmpty))] } ?? [])
     }
 
@@ -119,41 +120,11 @@ struct RecommendedRule: LintRule {
     /// findings with their ranges. Fix parity is not compared yet.
     static func markdownlintEquivalence(identifier: String, hasOptions: Bool) -> LintEquivalence {
         let options: LintParity = hasOptions ? .verified : .notApplicable
-        switch identifier {
-        case "MD040":
-            // The native default-language proposal is an additional option.
-            // Default finding parity is recorded separately from option parity.
-            return LintEquivalence(optionParity: .differs, findingParity: .verified, fixParity: .unverified)
-        case "MD033":
-            return LintEquivalence(optionParity: .verified, findingParity: .differs, fixParity: .unverified)
-        case "MD011":
-            // A resolved shortcut reference is a real link, so text in
-            // parentheses before it is not reversed syntax; see WP17's receipt.
-            return LintEquivalence(optionParity: .notApplicable, findingParity: .differs, fixParity: .unverified)
-        case "MD027", "MD028", "MD037", "MD049", "MD050":
-            // Native quote/text protection, nested quote separators and
-            // Unicode intraword emphasis deliberately differ; see WP15's receipt.
-            return LintEquivalence(optionParity: hasOptions ? .verified : .notApplicable,
-                                   findingParity: .differs, fixParity: .unverified)
-        case "MD005":
-            return LintEquivalence(optionParity: .notApplicable, findingParity: .differs, fixParity: .unverified)
-        case "MD007", "MD030":
-            // Native list geometry uses four-column tab stops, while the
-            // reference counts each tab as one character.
-            return LintEquivalence(optionParity: options, findingParity: .differs, fixParity: .unverified)
-        case "MD018", "MD020":
-            // The native checks protect multiline code spans; MD020 also
-            // respects even escape runs and complete Unicode scalar ranges.
-            return LintEquivalence(optionParity: .notApplicable, findingParity: .differs, fixParity: .unverified)
-        // MD052 is accepted with one documented deviation (owner decision,
-        // 4 December 2026): labels match by Unicode case folding as CommonMark
-        // requires, so `[x][STRASSE]` finds `[Straße]`; the reference lowercases only.
-        case "MD001", "MD003", "MD004", "MD009", "MD010", "MD012", "MD014", "MD019", "MD021", "MD022", "MD023", "MD024", "MD025", "MD026", "MD029", "MD031", "MD032",
-             "MD034", "MD035", "MD036", "MD038", "MD039", "MD041", "MD042", "MD045", "MD046", "MD047", "MD048", "MD051", "MD052", "MD053", "MD054", "MD055", "MD056", "MD058", "MD059", "MD060":
-            return LintEquivalence(optionParity: options, findingParity: .verified, fixParity: .unverified)
-        default:
-            return .unverified
-        }
+        guard MarkdownlintNames.rules.contains(where: { $0.identifier == identifier }) else { return .unverified }
+        // WP24 compares the named profile, not native defaults: all 53 rules,
+        // every published option, source ranges and explicit oracle failures.
+        // Fix parity remains a separate, unverified dimension.
+        return LintEquivalence(optionParity: options, findingParity: .verified, fixParity: .unverified)
     }
 
     var messages: [LintMessageTemplate] {
@@ -166,6 +137,7 @@ struct RecommendedRule: LintRule {
         + (id == .documentSchema ? LintDataMessages.templates : [])
         + (id == .frontmatterRequiredFields ? Self.frontmatterDefaultMessages : [])
         + (id == .forbiddenTerms ? Self.metricReplacementMessages : [])
+        + MarkdownlintProfile.messages(descriptor)
     }
 
     func message(_ suffix: String, _ text: String, _ arguments: [String: SyntaxValue] = [:]) -> DiagnosticMessage {
@@ -194,6 +166,15 @@ struct RecommendedRule: LintRule {
 
     func check(_ walk: LintWalk, setting: LintEffectiveRule, into sink: inout LintSink) throws {
         let facts = walk.recommended
+        if setting.profile == .markdownlint {
+            let grammar = Set(facts.context.extensions.map(Self.asciiLowercased)).union([Self.asciiLowercased(facts.context.dialect.identifier)])
+            if let foreign = grammar.intersection(Self.foreignGrammars).sorted().first {
+                throw LintUnsupportedSyntax(detail: "Foreign grammar \(foreign) is outside the markdownlint compatibility profile.")
+            }
+            if id == .requiredHeadings { try markdownlintHeadings(facts, setting, &sink); return }
+            if id == .properNames { try markdownlintNames(facts, setting, &sink); return }
+            if id == .spaceInEmphasis { try markdownlintEmphasisSpaces(facts, setting, &sink); return }
+        }
         switch id {
         case .headingIncrement: try headings(facts, setting, &sink, duplicates: false)
         case .duplicateHeading: try headings(facts, setting, &sink, duplicates: true)

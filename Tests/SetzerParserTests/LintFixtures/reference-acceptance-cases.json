@@ -1,0 +1,250 @@
+[
+  {
+    "name": "unused suppression without a candidate",
+    "rule": "unused-suppression",
+    "source": "<!-- gmsetzer-disable gmsetzer.lint.trailing-spaces -->\nplain\n",
+    "lines": [
+      1
+    ],
+    "alsoEnabled": [
+      "gmsetzer.lint.trailing-spaces"
+    ]
+  },
+  {
+    "name": "used suppression has no unused finding",
+    "rule": "unused-suppression",
+    "source": "<!-- gmsetzer-disable gmsetzer.lint.trailing-spaces -->\nplain \n",
+    "lines": [],
+    "alsoEnabled": [
+      "gmsetzer.lint.trailing-spaces"
+    ]
+  },
+  {
+    "name": "no suppression to report",
+    "rule": "unused-suppression",
+    "source": "plain\n",
+    "lines": [],
+    "alsoEnabled": [
+      "gmsetzer.lint.trailing-spaces"
+    ]
+  },
+  {
+    "name": "MD043 exact heading sequence",
+    "rule": "required-headings",
+    "reference": "MD043",
+    "source": "# Harbor\n\n## Map\n",
+    "options": {
+      "headings": [
+        "# Harbor",
+        "## Map"
+      ]
+    },
+    "lines": []
+  },
+  {
+    "name": "MD043 unexpected heading level",
+    "rule": "required-headings",
+    "reference": "MD043",
+    "source": "# Harbor\n\n### Map\n",
+    "options": {
+      "headings": [
+        "# Harbor",
+        "## Map"
+      ]
+    },
+    "lines": [
+      3
+    ]
+  },
+  {
+    "name": "MD043 missing final heading",
+    "rule": "required-headings",
+    "reference": "MD043",
+    "source": "# Harbor\n",
+    "options": {
+      "headings": [
+        "# Harbor",
+        "## Map"
+      ]
+    },
+    "lines": [
+      2
+    ]
+  },
+  {
+    "name": "MD043 exact case profile",
+    "rule": "required-headings",
+    "reference": "MD043",
+    "source": "# HARBOR\n",
+    "options": {
+      "headings": [
+        "# Harbor"
+      ],
+      "match_case": true
+    },
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "MD043 decoded visible heading profile",
+    "rule": "required-headings",
+    "reference": "MD043",
+    "source": "# **Harbor** &amp; Map\n",
+    "options": {
+      "headings": [
+        "# Harbor & Map"
+      ]
+    },
+    "lines": []
+  },
+  {
+    "name": "MD043 wildcard backtracking profile",
+    "rule": "required-headings",
+    "reference": "MD043",
+    "source": "# A\n\n## Map\n\n## X\n\n## Map\n",
+    "options": {
+      "headings": [
+        "# A",
+        "*",
+        "## Map"
+      ]
+    },
+    "lines": []
+  },
+  {
+    "name": "MD043 regex pattern requires another profile",
+    "rule": "required-headings",
+    "reference": "MD043",
+    "source": "# Harbor\n",
+    "options": {
+      "headings": [
+        "% [A-Z][a-z]+"
+      ]
+    },
+    "lines": [],
+    "completeness": "incomplete-context"
+  },
+  {
+    "name": "MD044 literal spelling mismatch",
+    "rule": "proper-names",
+    "reference": "MD044",
+    "source": "codeharbor CodeHarbor\n",
+    "options": {
+      "names": [
+        "CodeHarbor"
+      ]
+    },
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "MD044 whole-word boundaries",
+    "rule": "proper-names",
+    "reference": "MD044",
+    "source": "mycodeharbor codeharborer\n",
+    "options": {
+      "names": [
+        "CodeHarbor"
+      ]
+    },
+    "lines": []
+  },
+  {
+    "name": "MD044 explicit code profile",
+    "rule": "proper-names",
+    "reference": "MD044",
+    "source": "`codeharbor`\n\n```\ncodeharbor\n```\n",
+    "options": {
+      "names": [
+        "CodeHarbor"
+      ],
+      "code_blocks": true
+    },
+    "lines": [
+      1,
+      4
+    ]
+  },
+  {
+    "name": "MD044 native default protects code",
+    "rule": "proper-names",
+    "reference": "MD044",
+    "source": "`codeharbor`\n\n```\ncodeharbor\n```\n",
+    "options": {
+      "names": [
+        "CodeHarbor"
+      ]
+    },
+    "lines": []
+  },
+  {
+    "name": "MD044 explicit HTML profile",
+    "rule": "proper-names",
+    "reference": "MD044",
+    "source": "<div>codeharbor</div>\n",
+    "options": {
+      "names": [
+        "CodeHarbor"
+      ],
+      "html_elements": true
+    },
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "MD044 native default protects HTML",
+    "rule": "proper-names",
+    "reference": "MD044",
+    "source": "<div>codeharbor</div>\n",
+    "options": {
+      "names": [
+        "CodeHarbor"
+      ]
+    },
+    "lines": []
+  },
+  {
+    "name": "MD044 explicit HTML exclusion",
+    "rule": "proper-names",
+    "reference": "MD044",
+    "source": "<div>codeharbor</div>\n",
+    "options": {
+      "names": [
+        "CodeHarbor"
+      ],
+      "html_elements": false
+    },
+    "lines": []
+  },
+  {
+    "name": "MD044 semantic spelling across markup",
+    "rule": "proper-names",
+    "reference": "MD044",
+    "source": "code**harbor**\n",
+    "options": {
+      "names": [
+        "CodeHarbor"
+      ]
+    },
+    "lines": [
+      1
+    ]
+  },
+  {
+    "name": "MD044 supplied ambiguous spellings",
+    "rule": "proper-names",
+    "reference": "MD044",
+    "source": "codeharbor\n",
+    "options": {
+      "names": [
+        "CodeHarbor",
+        "Codeharbor"
+      ]
+    },
+    "lines": [],
+    "completeness": "incomplete-context"
+  }
+]

@@ -18,10 +18,21 @@ struct LintCodeFacts {
     let blocks: [LintCodeBlock]
     let foreignInfo: Bool
 
-    init(_ facts: RecommendedFacts) {
+    init(_ facts: RecommendedFacts, markdownlint: Bool = false) {
         let source = facts.document.source
         var blocks: [LintCodeBlock] = [], foreign = false
-        for index in facts.nodes(.codeBlock) {
+        let code = facts.nodes(.codeBlock), math = markdownlint ? facts.nodes(NodeKind("math.block")) : []
+        var ordered = code
+        if !math.isEmpty {
+            ordered = []; ordered.reserveCapacity(code.count + math.count)
+            var a = 0, b = 0
+            while a < code.count || b < math.count {
+                if b == math.count || (a < code.count && facts.document.nodes[code[a]].range.lowerBound < facts.document.nodes[math[b]].range.lowerBound) {
+                    ordered.append(code[a]); a += 1
+                } else { ordered.append(math[b]); b += 1 }
+            }
+        }
+        for index in ordered {
             let node = facts.document.nodes[index]
             let first = facts.line(containing: node.range.lowerBound)
             let last = facts.line(containing: max(node.range.lowerBound, node.range.upperBound - 1))
@@ -46,7 +57,9 @@ struct LintCodeFacts {
                 }
             }
             let info: String
-            if case .codeBlock(let value, _) = node.data { info = value ?? "" } else { info = "" }
+            if case .codeBlock(let value, _) = node.data { info = value ?? "" }
+            else if let opening { info = facts.sourceText(SourceRange(opening.upperBound, first.end)).split(whereSeparator: { $0 == " " || $0 == "\t" }).joined(separator: " ") }
+            else { continue }
             if opening != nil, info.hasPrefix("{"), info.hasSuffix("}") { foreign = true }
             let content = node.sourceSegments.map { range in
                 var end = range.upperBound
