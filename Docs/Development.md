@@ -746,6 +746,39 @@ step includes focused regression coverage and its affected contracts; the
 correction branch remains separate from merged WP24. No PR/publication or
 completion of the remaining steps is implied by a local correction.
 
+#### WP23b restart checkpoint
+
+Checkpoint saved on 10 December 2026 for a short next-session restart:
+
+- Repository: `GMSetzer`; keep `fix/lint-review-corrections-wp23b` checked out
+  in the owner's normal project directory. Last implementation commit:
+  `cda656b` (F9). Steps 1–8 are locally committed; the table below is current.
+  Inspect branch/status first and preserve any new owner changes.
+- **Next: step 9 / F8 only.** In
+  `Sources/SetzerAnalysis/LintFixPlanner.swift`, duplicate selections currently
+  consume edit count/bytes before deduplication. Separate unique edit accounting
+  from bounded selection/processing work. Retain cancellation, work bounds,
+  whole-fix transactions and deterministic ordering. Start with
+  `Tests/SetzerParserTests/LintFixPlannerTests.swift`; fixtures live in
+  `Tests/SetzerParserTests/LintFixtures/fix-plan-cases.json`.
+- **Then: step 10 / F1.** Add opt-in conflict deferral to fix-all while preserving
+  the default conflict stop and atomic plan application. Its runner is in
+  `Sources/GMSetzer/MarkdownLint.swift`; tests are `LintFixAllTests.swift`.
+- Work one compact step at a time: focused regression tests, affected handbook
+  updates and a local commit with Codex assistance trailers. On this Mac use
+  a writable module cache under `/private/tmp` and `swift test --disable-sandbox`.
+  The preceding steps' evidence is recorded below; re-reading the WP24 reference
+  receipts is unnecessary to start F8. F9 passed 34 focused tests, six DocC builds
+  and the 1530-declaration frozen-1.0 API check.
+- **Still pending:** combined-package full Debug/Release validation on macOS and
+  Linux, plus final DocC/API and affected acceptance checks after steps 9–10.
+  PowerG5 source transfer/tests have standing consent (see `CLAUDE.md` for scope).
+  Long runs follow the owner's approval rules. No WP23b push or PR was performed
+  in this session; obtain approval before those actions. WP25 platform/performance
+  acceptance and WP26 release preparation remain separate later work.
+
+#### Steps and validation
+
 | Step | Review item | Scope | State |
 | --- | --- | --- | --- |
 | 1 | F2 | Explain deferred unused-suppression checks with `incomplete-run`. | Implemented locally; focused validation below |
