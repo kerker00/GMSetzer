@@ -65,10 +65,12 @@ requests or executes build commands.
   detect conflicts and stale snapshots; opt-in fix-all rechecks each candidate
   with at most ten accepted rounds.
 
-Thirty-seven markdownlint rule numbers are accepted aliases after executed
-comparisons with the pinned reference. Other foreign mappings retain their
-recorded unverified or differing status. Native rule-ID coverage does not imply
-full reference parity or release acceptance.
+All 53 frozen markdownlint rules have a separate compatibility profile,
+including their published options. Canonical GMSetzer IDs keep native defaults
+and source semantics. Executed comparison evidence records reference errors
+separately; fixes remain native advisory proposals. The six other reference
+catalogues provide feature coverage and explicit native-profile boundaries,
+without claiming complete foreign configuration or behavior parity.
 
 With a development revision containing the 1.1 API:
 
@@ -82,14 +84,15 @@ let configuration = LintConfigurationCompiler.compile([
 let report = try LintAnalyzer.analyze(document, configuration: configuration)
 ```
 
-WP23 validation on macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3
-passes **534 tests in both Debug and Release**, including all protected CommonMark
-and GFM examples. DocC, the frozen 1.0 source API check and the repository tools
-also pass. These checks validate the development source; minimum-toolchain and final
-release validation remain open.
+WP24 validation on macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3
+passes **543 tests in both Debug and Release**, including all 652 protected
+CommonMark and 672 GFM examples. The repository tools pass 103 tests; the
+reference probe and protocol tests pass 8 each. Six DocC archives and the frozen
+1.0 API check pass. [Retained evidence](Docs/Validation/L11/reference-acceptance/validation.json)
+records all seven reference runs and the separate 53-rule compatibility profile.
 
-Before 1.1 is ready, the remaining work is full reference acceptance,
-platform/performance checks and release preparation. **The published release
+Before 1.1 is ready, the remaining work is minimum-toolchain/Apple/client
+and performance acceptance (WP25), followed by release preparation (WP26). **The published release
 remains 1.0.0**, with three optional native
 analysis rules. See the [implementation status and release gates](Docs/Development.md#current-state).
 

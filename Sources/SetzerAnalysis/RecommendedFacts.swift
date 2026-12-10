@@ -182,6 +182,18 @@ final class RecommendedFacts {
         let value = LintListFacts(self); listStorage = value; return value
     }
 
+    private var markdownlintReferenceStorage: LintReferenceFacts?
+    var markdownlintReferences: LintReferenceFacts {
+        if let markdownlintReferenceStorage { return markdownlintReferenceStorage }
+        let value = LintReferenceFacts(self, markdownlint: true); markdownlintReferenceStorage = value; return value
+    }
+
+    private var markdownlintCodeStorage: LintCodeFacts?
+    var markdownlintCode: LintCodeFacts {
+        if let markdownlintCodeStorage { return markdownlintCodeStorage }
+        let value = LintCodeFacts(self, markdownlint: true); markdownlintCodeStorage = value; return value
+    }
+
     var references: LintReferenceFacts {
         if let referenceStorage { return referenceStorage }
         let value = LintReferenceFacts(self); referenceStorage = value; return value

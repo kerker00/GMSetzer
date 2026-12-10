@@ -92,7 +92,7 @@ struct CompletionRuleTests {
         #expect(Set([abc, LintSnapshotIdentity(Array("abc".utf8))]).count == 1)
     }
 
-    @Test func all168PlannedRulesArePresentWithoutPresetOrAliasExpansion() throws {
+    @Test func all168PlannedRulesArePresentWith53ProfileRules() throws {
         let url = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Docs/Validation/L11/reference-ledger.json")
         let json = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
         let planned = Set(try #require(json["rules"] as? [[String: Any]]).compactMap { $0["id"] as? String })
@@ -101,7 +101,7 @@ struct CompletionRuleTests {
         #expect(planned.count == 168 && actual == planned)
         #expect(try config(.firstHeadingLevel).effectiveRules(for: nil).count == 1)
         let defaults = LintConfigurationCompiler.compile([.init(origin: "test", preset: .markdownlint)]).configuration
-        #expect(defaults.effectiveRules(for: nil).count == 37)
+        #expect(defaults.effectiveRules(for: nil).count == 53)
         #expect(CompletionRule.all.allSatisfy { $0.descriptor.fixes == .none && $0.descriptor.references.isEmpty })
     }
 

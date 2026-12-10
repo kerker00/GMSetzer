@@ -77,7 +77,7 @@ extension RecommendedRule {
             let allowed = Set(setting.options.strings("allowed_elements").map(Self.asciiLowercased))
             let tableAllowed = Set(setting.options.strings("table_allowed_elements").map(Self.asciiLowercased))
             let tables = LintRanges(facts.nodes(.table).map { facts.document.nodes[$0].range })
-            for element in facts.html {
+            for element in setting.profile == .markdownlint ? LintHTMLFacts.elements(facts, protectingRawText: false) : facts.html {
                 guard !sink.isCancelled() else { throw LintStop.cancelled }
                 if allowed.contains(element.name) || (tables.contains(element.range) && tableAllowed.contains(element.name)) { continue }
                 let first = facts.line(containing: element.range.lowerBound)

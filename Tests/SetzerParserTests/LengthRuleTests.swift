@@ -60,13 +60,13 @@ struct LengthRuleTests {
         #expect(try lint(Array(source.utf8), rule: .headingLength).findings.isEmpty)
     }
 
-    @Test func importedMarkdownlintLengthSettingsAreNotRunYet() throws {
-        // The mapping exists, but MD013 is not an accepted alias: native counting differs.
+    @Test func importedMarkdownlintLengthSettingsSelectTheirProfile() throws {
+        // Native counting remains distinct; imported MD013 selects UTF-16 semantics.
         let read = LintConfigurationReader.read(LintConfigurationSource(origin: ".markdownlint.json",
             bytes: Array(#"{"MD013": {"line_length": 120}}"#.utf8), profile: .markdownlint))
         let compiled = LintConfigurationCompiler.compile([try #require(read.layer)])
-        #expect(compiled.issues.map(\.code) == [.unvalidatedAlias])
-        #expect(!compiled.configuration.effectiveRules(for: nil).map(\.id).contains(.lineLength))
+        #expect(compiled.issues.isEmpty)
+        #expect(compiled.configuration.effectiveRules(for: nil).first { $0.id == .lineLength }?.profile == .markdownlint)
     }
 
     @Test func largeDocumentsStayLinear() throws {

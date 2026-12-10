@@ -22,7 +22,10 @@ extension RecommendedRule {
             ? #"\([^()\[\]\r\n]+\)\[[^\[\]\r\n]+\]"#
             : #"(?i)(?:https?://|www\.)[^\s<>\[\]\x22\x27]+|[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9](?:[a-z0-9.-]*\.[a-z]{2,})"#
         let regex = try Regex<AnyRegexOutput>(pattern)
-        for span in facts.visibleTextSpans {
+        let spans = setting.profile == .markdownlint && id == .reversedLink
+            ? LintSpans.merged(facts.visibleTextSpans + facts.linkSource.media.filter { $0.style == "shortcut" }.map { facts.document.nodes[$0.node].range })
+            : facts.visibleTextSpans
+        for span in spans {
             guard !sink.isCancelled() else { throw LintStop.cancelled }
             let text = facts.sourceText(span)
             var previous = text.startIndex, offset = 0
@@ -38,7 +41,7 @@ extension RecommendedRule {
                 guard backslashes % 2 == 0 else { continue }
                 if id == .reversedLink {
                     let whole = SourceRange(lower, upper)
-                    guard !parsed.intersects(whole), let middle = source[lower..<upper].firstIndex(of: 41),
+                    guard (setting.profile == .markdownlint || !parsed.intersects(whole)), let middle = source[lower..<upper].firstIndex(of: 41),
                           middle + 2 < upper, source[middle + 2] != 94 else { continue }
                     let target = source[(middle + 2)..<(upper - 1)]
                     let positions = [lower, middle, middle + 1, upper - 1], replacements: [UInt8] = [91, 93, 40, 41]

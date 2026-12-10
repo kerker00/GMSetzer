@@ -116,7 +116,7 @@ extension RecommendedRule {
         // Definition-prefix projections do not retain their per-line column
         // origin. Do not compare raw physical columns as if they were list
         // indentation, or treat a definition marker as surrounding prose.
-        if [.listIndentConsistency, .unorderedListIndent, .listContentIndent, .topLevelListIndent, .blankLinesAroundLists].contains(id),
+        if setting.profile != .markdownlint, [.listIndentConsistency, .unorderedListIndent, .listContentIndent, .topLevelListIndent, .blankLinesAroundLists].contains(id),
            facts.lists.groups.contains(where: \.inFootnote) {
             throw LintUnsupportedSyntax(detail: "List indentation and boundary checks inside footnote definitions need projected container columns.")
         }
@@ -136,11 +136,34 @@ extension RecommendedRule {
             guard let first = group.items.first else { continue }
             if id == .blankLinesAroundLists { try listBoundaries(facts, group, setting, &sink); continue }
             if id == .listItemSpacing { try itemSpacing(facts, group, setting, &sink); continue }
-            let left = first.column, right = first.column + first.marker.count
+            func column(_ item: LintListItem) -> Int {
+                guard setting.profile == .markdownlint else { return item.column }
+                let raw = LintListFacts.column(source, line: item.line, to: item.marker.lowerBound, expandingTabs: false)
+                guard id == .unorderedListIndent && group.inFootnote else { return raw }
+                var ancestor = facts.parents[item.node]
+                while ancestor > 0 {
+                    let node = facts.document.nodes[ancestor]
+                    if node.kind == NodeKind("footnotes.definition"),
+                       facts.line(containing: node.range.lowerBound).start != item.line.start {
+                        // The selected footnote grammar consumes four columns
+                        // on continuation lines. The foreign profile measures
+                        // the remaining indentation in source characters.
+                        var at = item.line.start, width = 0
+                        while at < item.marker.lowerBound, HeadingATX.space(source[at]), width < 4 {
+                            width += source[at] == 9 ? 4 - width % 4 : 1
+                            at += 1
+                        }
+                        return raw - (at - item.line.start)
+                    }
+                    ancestor = facts.parents[ancestor]
+                }
+                return raw
+            }
+            let left = column(first), right = column(first) + first.marker.count
             // Choose one alignment for the entire ordered list once its
             // markers first differ in width or indentation.
-            let alignmentItem = group.items.dropFirst().first { $0.column != left || $0.marker.count != first.marker.count }
-            let rightAligned = first.ordered && alignmentItem.map { $0.column != left && $0.column + $0.marker.count == right } == true
+            let alignmentItem = group.items.dropFirst().first { column($0) != left || $0.marker.count != first.marker.count }
+            let rightAligned = first.ordered && alignmentItem.map { column($0) != left && column($0) + $0.marker.count == right } == true
             let style = setting.options.text("style")
             // Infer from the second marker: a repeated one selects ones;
             // zero starts an ordered sequence unless zero style is explicit.
@@ -169,7 +192,7 @@ extension RecommendedRule {
                     }
                     if actual != expected { try markerChange(item.marker, [expected], setting, &sink) }
                 case .listIndentConsistency:
-                    if rightAligned ? item.column + item.marker.count != right : item.column != left {
+                    if rightAligned ? column(item) + item.marker.count != right : column(item) != left {
                         try emit(Self.indentFinding(source, item), setting: setting, sink: &sink)
                     }
                 case .unorderedListIndent where !item.ordered && group.allBulletAncestors:
@@ -177,9 +200,9 @@ extension RecommendedRule {
                     let (nested, overflow) = group.depth.multipliedReportingOverflow(by: setting.options.integer("indent"))
                     let (sum, added) = nested.addingReportingOverflow(initial)
                     let expected = overflow || added ? Int.max : sum
-                    if item.column != expected {
+                    if column(item) != expected {
                         try emit(Self.indentFinding(source, item), setting: setting, sink: &sink,
-                                 arguments: ["expected": .integer(expected), "actual": .integer(item.column)])
+                                 arguments: ["expected": .integer(expected), "actual": .integer(column(item))])
                     }
                 case .orderedListPrefix where item.ordered:
                     let expected = style == "zero" ? 0 : ones ? 1 : position + (first.number == 0 ? 0 : 1)
@@ -196,7 +219,8 @@ extension RecommendedRule {
                     if item.gap.upperBound < item.line.end {
                         let option = (item.ordered ? "ol" : "ul") + (group.multiline ? "_multi" : "_single")
                         let expected = setting.options.integer(option)
-                        let actual = LintListFacts.column(source, line: item.line, to: item.gap.upperBound) - item.column - item.marker.count
+                        let actual = setting.profile == .markdownlint ? item.gap.count
+                            : LintListFacts.column(source, line: item.line, to: item.gap.upperBound) - item.column - item.marker.count
                         if actual != expected {
                             try emit(SourceRange(item.marker.lowerBound, item.gap.upperBound), setting: setting, sink: &sink,
                                      arguments: ["expected": .integer(expected), "actual": .integer(actual)],

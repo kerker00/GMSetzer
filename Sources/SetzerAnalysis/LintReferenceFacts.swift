@@ -21,19 +21,20 @@ struct LintReferenceFacts {
     let candidates: [Candidate]
     let footnotes: Set<ReferenceLabel>
 
-    init(_ facts: RecommendedFacts) {
+    init(_ facts: RecommendedFacts, markdownlint: Bool = false) {
+        func label(_ text: String) -> ReferenceLabel { InlineDecoding.label(text, caseFolding: !markdownlint) }
         let document = facts.document
         var definitions: [Definition] = [], known = Set<ReferenceLabel>(), used = Set<ReferenceLabel>()
         var candidates: [Candidate] = [], footnotes = Set<ReferenceLabel>()
         for node in facts.nodes(.referenceDefinition) {
             guard case .referenceDefinition(let value) = document.nodes[node].data else { continue }
-            let key = InlineDecoding.label(value.rawLabel)
+            let key = label(value.rawLabel)
             definitions.append(Definition(node: node, label: key, spelling: value.rawLabel,
                                           duplicate: !known.insert(key).inserted))
         }
         for node in facts.nodes(NodeKind("footnotes.definition")) {
-            if case .custom(_, _, let attributes) = document.nodes[node].data, case .string(let label) = attributes["label"] {
-                footnotes.insert(InlineDecoding.label(label))
+            if case .custom(_, _, let attributes) = document.nodes[node].data, case .string(let spelling) = attributes["label"] {
+                footnotes.insert(label(spelling))
             }
         }
         let groups = facts.nodes(.paragraph) + facts.nodes(.heading) + facts.nodes(.tableCell)
@@ -54,8 +55,10 @@ struct LintReferenceFacts {
                 case .link, .image:
                     resolved[start] = max(resolved[start] ?? start, end)
                     if !known.isEmpty, value.range.count > 0, document.source[value.range.upperBound - 1] == 93,
-                       let label = Self.resolvedLabel(LintProjection(document, node: child).bytes) {
-                        used.insert(InlineDecoding.label(label))
+                       let spelling = Self.resolvedLabel(LintProjection(document, node: child).bytes) {
+                        let key = label(spelling)
+                        if markdownlint && !known.contains(key) { resolved[start] = nil }
+                        else { used.insert(key) }
                     }
                     // An outer inline link may contain a reference image.
                     // Protect the outer spelling while retaining the image's use.
@@ -87,7 +90,7 @@ struct LintReferenceFacts {
                     var explicit: (end: Int, text: String)?
                     if next < bytes.count, bytes[next] == 91 { explicit = Self.label(bytes, at: next) }
                     let spelling = explicit.map { $0.text.isEmpty ? raw : $0.text } ?? raw
-                    let key = InlineDecoding.label(isFootnote ? String(raw.dropFirst()) : spelling)
+                    let key = label(isFootnote ? String(raw.dropFirst()) : spelling)
                     let shortcut = explicit == nil
                     if explicit?.text.isEmpty == false || (bounded && raw.unicodeScalars.count <= 999),
                        !opening.nested || explicit?.text.isEmpty == false,

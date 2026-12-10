@@ -83,7 +83,11 @@ package enum InlineDecoding {
 
     /// Labels keep their source spelling: escapes/entities are not decoded.
     /// Unicode full folding and whitespace collapse are independent of locale.
-    package static func label(_ text: String) -> ReferenceLabel {
+    package static func label(_ text: String) -> ReferenceLabel { label(text, caseFolding: true) }
+
+    /// A lowercase-only key is used by the explicitly selected foreign profile.
+    package static func label(_ source: String, caseFolding: Bool) -> ReferenceLabel {
+        let text = caseFolding ? source : source.lowercased()
         if text.utf8.allSatisfy({ $0 < 128 }) {
             var bytes: [UInt8] = []
             bytes.reserveCapacity(text.utf8.count)
@@ -103,7 +107,7 @@ package enum InlineDecoding {
         for scalar in text.unicodeScalars {
             if [UInt32(9), 10, 13, 32].contains(scalar.value) { pendingSpace = !output.isEmpty; continue }
             if pendingSpace { output += " "; pendingSpace = false }
-            output += InlineTables.caseFold[scalar.value] ?? String(scalar)
+            output += caseFolding ? InlineTables.caseFold[scalar.value] ?? String(scalar) : String(scalar)
         }
         return ReferenceLabel(output)
     }

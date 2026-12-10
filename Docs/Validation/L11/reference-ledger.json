@@ -926,7 +926,10 @@
       "rules": [
         "gmsetzer.lint.heading-increment"
       ],
-      "equivalence": "verified"
+      "equivalence": "verified",
+      "nativeProfileEquivalence": "verified",
+      "profile": "markdownlint-0.42.2",
+      "evidence": "markdownlint-profile/profile-receipt.json"
     },
     {
       "reference": "markdownlint",
@@ -936,7 +939,10 @@
       "rules": [
         "gmsetzer.lint.heading-style"
       ],
-      "equivalence": "verified"
+      "equivalence": "verified",
+      "nativeProfileEquivalence": "verified",
+      "profile": "markdownlint-0.42.2",
+      "evidence": "markdownlint-profile/profile-receipt.json"
     },
     {
       "reference": "markdownlint",
@@ -947,7 +953,10 @@
         "gmsetzer.lint.unordered-list-marker"
       ],
       "equivalence": "verified",
-      "note": "WP14: own fixtures executed against markdownlint 0.42.2; option and finding parity verified. Fix parity not compared; see alias-acceptance.json."
+      "note": "WP14: own fixtures executed against markdownlint 0.42.2; option and finding parity verified. Fix parity not compared; see alias-acceptance.json.",
+      "nativeProfileEquivalence": "verified",
+      "profile": "markdownlint-0.42.2",
+      "evidence": "markdownlint-profile/profile-receipt.json"
     },
     {
       "reference": "markdownlint",
@@ -957,8 +966,11 @@
       "rules": [
         "gmsetzer.lint.list-indent-consistency"
       ],
-      "equivalence": "differs",
-      "note": "WP14: native indentation and gaps use four-column tab stops; markdownlint counts a tab as one character. Alias remains blocked; see alias-acceptance.json."
+      "equivalence": "verified",
+      "note": "WP14: native indentation and gaps use four-column tab stops; markdownlint counts a tab as one character. Alias remains blocked; see alias-acceptance.json.",
+      "nativeProfileEquivalence": "differs",
+      "profile": "markdownlint-0.42.2",
+      "evidence": "markdownlint-profile/profile-receipt.json"
     },
     {
       "reference": "markdownlint",
@@ -968,8 +980,11 @@
       "rules": [
         "gmsetzer.lint.unordered-list-indent"
       ],
-      "equivalence": "differs",
-      "note": "WP14: native indentation and gaps use four-column tab stops; markdownlint counts a tab as one character. Alias remains blocked; see alias-acceptance.json."
+      "equivalence": "verified",
+      "note": "WP14: native indentation and gaps use four-column tab stops; markdownlint counts a tab as one character. Alias remains blocked; see alias-acceptance.json.",
+      "nativeProfileEquivalence": "differs",
+      "profile": "markdownlint-0.42.2",
+      "evidence": "markdownlint-profile/profile-receipt.json"
     },
     {
       "reference": "markdownlint",
@@ -979,7 +994,10 @@
       "rules": [
         "gmsetzer.lint.trailing-spaces"
       ],
-      "equivalence": "verified"
+      "equivalence": "verified",
+      "nativeProfileEquivalence": "verified",
+      "profile": "markdownlint-0.42.2",
+      "evidence": "markdownlint-profile/profile-receipt.json"
     },
     {
       "reference": "markdownlint",
@@ -989,7 +1007,10 @@
       "rules": [
         "gmsetzer.lint.hard-tabs"
       ],
-      "equivalence": "verified"
+      "equivalence": "verified",
+      "nativeProfileEquivalence": "verified",
+      "profile": "markdownlint-0.42.2",
+      "evidence": "markdownlint-profile/profile-receipt.json"
     },
     {
       "reference": "markdownlint",
@@ -999,8 +1020,11 @@
       "rules": [
         "gmsetzer.lint.reversed-link"
       ],
-      "equivalence": "differs",
-      "note": "WP17: a resolved shortcut reference is a real link, so parenthesised text before it is not reversed syntax; markdownlint matches the bracket pattern textually. Alias remains blocked."
+      "equivalence": "verified",
+      "note": "WP17: a resolved shortcut reference is a real link, so parenthesised text before it is not reversed syntax; markdownlint matches the bracket pattern textually. Alias remains blocked.",
+      "nativeProfileEquivalence": "differs",
+      "profile": "markdownlint-0.42.2",
+      "evidence": "markdownlint-profile/profile-receipt.json"
     },
     {
       "reference": "markdownlint",
@@ -1010,7 +1034,10 @@
       "rules": [
         "gmsetzer.lint.multiple-blank-lines"
       ],
-      "equivalence": "verified"
+      "equivalence": "verified",
+      "nativeProfileEquivalence": "verified",
+      "profile": "markdownlint-0.42.2",
+      "evidence": "markdownlint-profile/profile-receipt.json"
     },
     {
       "reference": "markdownlint",
@@ -1020,7 +1047,11 @@
       "rules": [
         "gmsetzer.lint.line-length"
       ],
-      "equivalence": "unverified"
+      "equivalence": "verified",
+      "note": "WP24: executed witnesses differ for grapheme/UTF-16 length, wrapped links and footnote definitions; native heading/code limits use 0 for inheritance instead of the foreign declared 80 defaults. The alias remains blocked; see reference-acceptance evidence.",
+      "nativeProfileEquivalence": "differs",
+      "profile": "markdownlint-0.42.2",
+      "evidence": "markdownlint-profile/profile-receipt.json"
     },
     {
       "reference": "markdownlint",
@@ -1031,7 +1062,10 @@
         "gmsetzer.lint.shell-prompt-without-output"
       ],
       "equivalence": "verified",
-      "note": "WP16: independently authored defaults/options/findings compared against markdownlint 0.42.2; fix parity not compared. See alias-acceptance.json."
+      "note": "WP16: independently authored defaults/options/findings compared against markdownlint 0.42.2; fix parity not compared. See alias-acceptance.json.",
+      "nativeProfileEquivalence": "verified",
+      "profile": "markdownlint-0.42.2",
+      "evidence": "markdownlint-profile/profile-receipt.json"
     },
     {
       "reference": "markdownlint",
@@ -1041,8 +1075,11 @@
       "rules": [
         "gmsetzer.lint.atx-heading-missing-space"
       ],
-      "equivalence": "differs",
-      "note": "Compared in WP13a; alias remains blocked. Native checks protect multiline code spans. See Docs/Validation/L11/alias-acceptance.json."
+      "equivalence": "verified",
+      "note": "Compared in WP13a; alias remains blocked. Native checks protect multiline code spans. See Docs/Validation/L11/alias-acceptance.json.",
+      "nativeProfileEquivalence": "differs",
+      "profile": "markdownlint-0.42.2",
+      "evidence": "markdownlint-profile/profile-receipt.json"
     },
     {
       "reference": "markdownlint",
@@ -1052,7 +1089,10 @@
       "rules": [
         "gmsetzer.lint.atx-heading-multiple-spaces"
       ],
-      "equivalence": "verified"
+      "equivalence": "verified",
+      "nativeProfileEquivalence": "verified",
+      "profile": "markdownlint-0.42.2",
+      "evidence": "markdownlint-profile/profile-receipt.json"
     },
     {
       "reference": "markdownlint",
@@ -1062,8 +1102,11 @@
       "rules": [
         "gmsetzer.lint.closed-atx-heading-missing-space"
       ],
-      "equivalence": "differs",
-      "note": "Compared in WP13a; alias remains blocked. Native checks protect multiline code spans. MD020 also respects even backslash runs and complete Unicode scalar ranges. See Docs/Validation/L11/alias-acceptance.json."
+      "equivalence": "verified",
+      "note": "Compared in WP13a; alias remains blocked. Native checks protect multiline code spans. MD020 also respects even backslash runs and complete Unicode scalar ranges. See Docs/Validation/L11/alias-acceptance.json.",
+      "nativeProfileEquivalence": "differs",
+      "profile": "markdownlint-0.42.2",
+      "evidence": "markdownlint-profile/profile-receipt.json"
     },
     {
       "reference": "markdownlint",
@@ -1073,7 +1116,10 @@
       "rules": [
         "gmsetzer.lint.closed-atx-heading-multiple-spaces"
       ],
-      "equivalence": "verified"
+      "equivalence": "verified",
+      "nativeProfileEquivalence": "verified",
+      "profile": "markdownlint-0.42.2",
+      "evidence": "markdownlint-profile/profile-receipt.json"
     },
     {
       "reference": "markdownlint",
@@ -1083,7 +1129,10 @@
       "rules": [
         "gmsetzer.lint.blank-lines-around-headings"
       ],
-      "equivalence": "verified"
+      "equivalence": "verified",
+      "nativeProfileEquivalence": "verified",
+      "profile": "markdownlint-0.42.2",
+      "evidence": "markdownlint-profile/profile-receipt.json"
     },
     {
       "reference": "markdownlint",
@@ -1093,7 +1142,10 @@
       "rules": [
         "gmsetzer.lint.heading-indentation"
       ],
-      "equivalence": "verified"
+      "equivalence": "verified",
+      "nativeProfileEquivalence": "verified",
+      "profile": "markdownlint-0.42.2",
+      "evidence": "markdownlint-profile/profile-receipt.json"
     },
     {
       "reference": "markdownlint",
@@ -1103,7 +1155,10 @@
       "rules": [
         "gmsetzer.lint.duplicate-heading"
       ],
-      "equivalence": "verified"
+      "equivalence": "verified",
+      "nativeProfileEquivalence": "verified",
+      "profile": "markdownlint-0.42.2",
+      "evidence": "markdownlint-profile/profile-receipt.json"
     },
     {
       "reference": "markdownlint",
@@ -1113,7 +1168,10 @@
       "rules": [
         "gmsetzer.lint.single-top-level-heading"
       ],
-      "equivalence": "verified"
+      "equivalence": "verified",
+      "nativeProfileEquivalence": "verified",
+      "profile": "markdownlint-0.42.2",
+      "evidence": "markdownlint-profile/profile-receipt.json"
     },
     {
       "reference": "markdownlint",
@@ -1123,7 +1181,10 @@
       "rules": [
         "gmsetzer.lint.heading-trailing-punctuation"
       ],
-      "equivalence": "verified"
+      "equivalence": "verified",
+      "nativeProfileEquivalence": "verified",
+      "profile": "markdownlint-0.42.2",
+      "evidence": "markdownlint-profile/profile-receipt.json"
     },
     {
       "reference": "markdownlint",
@@ -1133,8 +1194,11 @@
       "rules": [
         "gmsetzer.lint.blockquote-indentation"
       ],
-      "equivalence": "differs",
-      "note": "WP15: native quote/text protections, nested quote separators or Unicode intraword emphasis differ from the pinned reference. Alias remains blocked; see alias-acceptance.json."
+      "equivalence": "verified",
+      "note": "WP15: native quote/text protections, nested quote separators or Unicode intraword emphasis differ from the pinned reference. Alias remains blocked; see alias-acceptance.json.",
+      "nativeProfileEquivalence": "differs",
+      "profile": "markdownlint-0.42.2",
+      "evidence": "markdownlint-profile/profile-receipt.json"
     },
     {
       "reference": "markdownlint",
@@ -1144,8 +1208,11 @@
       "rules": [
         "gmsetzer.lint.blank-line-in-blockquote"
       ],
-      "equivalence": "differs",
-      "note": "WP15: native quote/text protections, nested quote separators or Unicode intraword emphasis differ from the pinned reference. Alias remains blocked; see alias-acceptance.json."
+      "equivalence": "verified",
+      "note": "WP15: native quote/text protections, nested quote separators or Unicode intraword emphasis differ from the pinned reference. Alias remains blocked; see alias-acceptance.json.",
+      "nativeProfileEquivalence": "differs",
+      "profile": "markdownlint-0.42.2",
+      "evidence": "markdownlint-profile/profile-receipt.json"
     },
     {
       "reference": "markdownlint",
@@ -1156,7 +1223,10 @@
         "gmsetzer.lint.ordered-list-prefix"
       ],
       "equivalence": "verified",
-      "note": "WP14: own fixtures executed against markdownlint 0.42.2; option and finding parity verified. Fix parity not compared; see alias-acceptance.json."
+      "note": "WP14: own fixtures executed against markdownlint 0.42.2; option and finding parity verified. Fix parity not compared; see alias-acceptance.json.",
+      "nativeProfileEquivalence": "verified",
+      "profile": "markdownlint-0.42.2",
+      "evidence": "markdownlint-profile/profile-receipt.json"
     },
     {
       "reference": "markdownlint",
@@ -1166,8 +1236,11 @@
       "rules": [
         "gmsetzer.lint.list-marker-space"
       ],
-      "equivalence": "differs",
-      "note": "WP14: native indentation and gaps use four-column tab stops; markdownlint counts a tab as one character. Alias remains blocked; see alias-acceptance.json."
+      "equivalence": "verified",
+      "note": "WP14: native indentation and gaps use four-column tab stops; markdownlint counts a tab as one character. Alias remains blocked; see alias-acceptance.json.",
+      "nativeProfileEquivalence": "differs",
+      "profile": "markdownlint-0.42.2",
+      "evidence": "markdownlint-profile/profile-receipt.json"
     },
     {
       "reference": "markdownlint",
@@ -1178,7 +1251,10 @@
         "gmsetzer.lint.blank-lines-around-fences"
       ],
       "equivalence": "verified",
-      "note": "WP16: independently authored defaults/options/findings compared against markdownlint 0.42.2; fix parity not compared. See alias-acceptance.json."
+      "note": "WP16: independently authored defaults/options/findings compared against markdownlint 0.42.2; fix parity not compared. See alias-acceptance.json.",
+      "nativeProfileEquivalence": "verified",
+      "profile": "markdownlint-0.42.2",
+      "evidence": "markdownlint-profile/profile-receipt.json"
     },
     {
       "reference": "markdownlint",
@@ -1189,7 +1265,10 @@
         "gmsetzer.lint.blank-lines-around-lists"
       ],
       "equivalence": "verified",
-      "note": "WP14: own fixtures executed against markdownlint 0.42.2; option and finding parity verified. Fix parity not compared; see alias-acceptance.json."
+      "note": "WP14: own fixtures executed against markdownlint 0.42.2; option and finding parity verified. Fix parity not compared; see alias-acceptance.json.",
+      "nativeProfileEquivalence": "verified",
+      "profile": "markdownlint-0.42.2",
+      "evidence": "markdownlint-profile/profile-receipt.json"
     },
     {
       "reference": "markdownlint",
@@ -1199,8 +1278,11 @@
       "rules": [
         "gmsetzer.lint.inline-html"
       ],
-      "equivalence": "differs",
-      "note": "WP16: native HTML facts protect raw-text bodies, including across inline HTML nodes; markdownlint reports tag-shaped text there. Alias remains blocked."
+      "equivalence": "verified",
+      "note": "WP16: native HTML facts protect raw-text bodies, including across inline HTML nodes; markdownlint reports tag-shaped text there. Alias remains blocked.",
+      "nativeProfileEquivalence": "differs",
+      "profile": "markdownlint-0.42.2",
+      "evidence": "markdownlint-profile/profile-receipt.json"
     },
     {
       "reference": "markdownlint",
@@ -1211,7 +1293,10 @@
         "gmsetzer.lint.bare-url"
       ],
       "equivalence": "verified",
-      "note": "WP17: independently authored defaults/options/findings compared against markdownlint 0.42.2; fix parity not compared. See alias-acceptance.json."
+      "note": "WP17: independently authored defaults/options/findings compared against markdownlint 0.42.2; fix parity not compared. See alias-acceptance.json.",
+      "nativeProfileEquivalence": "verified",
+      "profile": "markdownlint-0.42.2",
+      "evidence": "markdownlint-profile/profile-receipt.json"
     },
     {
       "reference": "markdownlint",
@@ -1222,7 +1307,10 @@
         "gmsetzer.lint.thematic-break-style"
       ],
       "equivalence": "verified",
-      "note": "WP15: independently authored cases and every option compared against markdownlint 0.42.2; fixes not compared. See alias-acceptance.json."
+      "note": "WP15: independently authored cases and every option compared against markdownlint 0.42.2; fixes not compared. See alias-acceptance.json.",
+      "nativeProfileEquivalence": "verified",
+      "profile": "markdownlint-0.42.2",
+      "evidence": "markdownlint-profile/profile-receipt.json"
     },
     {
       "reference": "markdownlint",
@@ -1232,7 +1320,10 @@
       "rules": [
         "gmsetzer.lint.emphasis-as-heading"
       ],
-      "equivalence": "verified"
+      "equivalence": "verified",
+      "nativeProfileEquivalence": "verified",
+      "profile": "markdownlint-0.42.2",
+      "evidence": "markdownlint-profile/profile-receipt.json"
     },
     {
       "reference": "markdownlint",
@@ -1242,8 +1333,11 @@
       "rules": [
         "gmsetzer.lint.space-in-emphasis"
       ],
-      "equivalence": "differs",
-      "note": "WP15: native quote/text protections, nested quote separators or Unicode intraword emphasis differ from the pinned reference. Alias remains blocked; see alias-acceptance.json."
+      "equivalence": "verified",
+      "note": "WP15: native quote/text protections, nested quote separators or Unicode intraword emphasis differ from the pinned reference. Alias remains blocked; see alias-acceptance.json.",
+      "nativeProfileEquivalence": "differs",
+      "profile": "markdownlint-0.42.2",
+      "evidence": "markdownlint-profile/profile-receipt.json"
     },
     {
       "reference": "markdownlint",
@@ -1254,7 +1348,10 @@
         "gmsetzer.lint.space-in-code-span"
       ],
       "equivalence": "verified",
-      "note": "WP16: independently authored defaults/options/findings compared against markdownlint 0.42.2; fix parity not compared. See alias-acceptance.json."
+      "note": "WP16: independently authored defaults/options/findings compared against markdownlint 0.42.2; fix parity not compared. See alias-acceptance.json.",
+      "nativeProfileEquivalence": "verified",
+      "profile": "markdownlint-0.42.2",
+      "evidence": "markdownlint-profile/profile-receipt.json"
     },
     {
       "reference": "markdownlint",
@@ -1265,7 +1362,10 @@
         "gmsetzer.lint.link-text-whitespace"
       ],
       "equivalence": "verified",
-      "note": "WP17: independently authored defaults/options/findings compared against markdownlint 0.42.2; fix parity not compared. See alias-acceptance.json."
+      "note": "WP17: independently authored defaults/options/findings compared against markdownlint 0.42.2; fix parity not compared. See alias-acceptance.json.",
+      "nativeProfileEquivalence": "verified",
+      "profile": "markdownlint-0.42.2",
+      "evidence": "markdownlint-profile/profile-receipt.json"
     },
     {
       "reference": "markdownlint",
@@ -1275,8 +1375,11 @@
       "rules": [
         "gmsetzer.lint.fenced-code-language"
       ],
-      "equivalence": "differs",
-      "note": "WP16: default finding parity verified for upstream options; native default_language is an additional typed option, so option parity differs and the alias remains blocked. Fix parity not compared."
+      "equivalence": "verified",
+      "note": "WP16: default finding parity verified for upstream options; native default_language is an additional typed option, so option parity differs and the alias remains blocked. Fix parity not compared.",
+      "nativeProfileEquivalence": "differs",
+      "profile": "markdownlint-0.42.2",
+      "evidence": "markdownlint-profile/profile-receipt.json"
     },
     {
       "reference": "markdownlint",
@@ -1286,7 +1389,10 @@
       "rules": [
         "gmsetzer.lint.first-line-heading"
       ],
-      "equivalence": "verified"
+      "equivalence": "verified",
+      "nativeProfileEquivalence": "verified",
+      "profile": "markdownlint-0.42.2",
+      "evidence": "markdownlint-profile/profile-receipt.json"
     },
     {
       "reference": "markdownlint",
@@ -1296,7 +1402,10 @@
       "rules": [
         "gmsetzer.lint.empty-link"
       ],
-      "equivalence": "verified"
+      "equivalence": "verified",
+      "nativeProfileEquivalence": "verified",
+      "profile": "markdownlint-0.42.2",
+      "evidence": "markdownlint-profile/profile-receipt.json"
     },
     {
       "reference": "markdownlint",
@@ -1306,7 +1415,11 @@
       "rules": [
         "gmsetzer.lint.required-headings"
       ],
-      "equivalence": "unverified"
+      "equivalence": "verified",
+      "note": "WP24: native required headings compare decoded visible text and allow wildcard backtracking; the foreign rule compares another heading spelling/matching profile. Native patterns are bounded # Title, * and + rather than the foreign regex/loop language. The alias remains blocked.",
+      "nativeProfileEquivalence": "differs",
+      "profile": "markdownlint-0.42.2",
+      "evidence": "markdownlint-profile/profile-receipt.json"
     },
     {
       "reference": "markdownlint",
@@ -1316,7 +1429,11 @@
       "rules": [
         "gmsetzer.lint.proper-names"
       ],
-      "equivalence": "unverified"
+      "equivalence": "verified",
+      "note": "WP24: native names protect code/raw HTML by default and compare decoded prose across markup; foreign defaults include code/HTML and use another spelling scope. Native supplied lexicons and ambiguity checks are additional policies. The alias remains blocked.",
+      "nativeProfileEquivalence": "differs",
+      "profile": "markdownlint-0.42.2",
+      "evidence": "markdownlint-profile/profile-receipt.json"
     },
     {
       "reference": "markdownlint",
@@ -1326,7 +1443,10 @@
       "rules": [
         "gmsetzer.lint.image-alt-text"
       ],
-      "equivalence": "verified"
+      "equivalence": "verified",
+      "nativeProfileEquivalence": "verified",
+      "profile": "markdownlint-0.42.2",
+      "evidence": "markdownlint-profile/profile-receipt.json"
     },
     {
       "reference": "markdownlint",
@@ -1337,7 +1457,10 @@
         "gmsetzer.lint.code-block-style"
       ],
       "equivalence": "verified",
-      "note": "WP16: independently authored defaults/options/findings compared against markdownlint 0.42.2; fix parity not compared. See alias-acceptance.json."
+      "note": "WP16: independently authored defaults/options/findings compared against markdownlint 0.42.2; fix parity not compared. See alias-acceptance.json.",
+      "nativeProfileEquivalence": "verified",
+      "profile": "markdownlint-0.42.2",
+      "evidence": "markdownlint-profile/profile-receipt.json"
     },
     {
       "reference": "markdownlint",
@@ -1347,7 +1470,10 @@
       "rules": [
         "gmsetzer.lint.final-newline"
       ],
-      "equivalence": "verified"
+      "equivalence": "verified",
+      "nativeProfileEquivalence": "verified",
+      "profile": "markdownlint-0.42.2",
+      "evidence": "markdownlint-profile/profile-receipt.json"
     },
     {
       "reference": "markdownlint",
@@ -1358,7 +1484,10 @@
         "gmsetzer.lint.code-fence-marker"
       ],
       "equivalence": "verified",
-      "note": "WP16: independently authored defaults/options/findings compared against markdownlint 0.42.2; fix parity not compared. See alias-acceptance.json."
+      "note": "WP16: independently authored defaults/options/findings compared against markdownlint 0.42.2; fix parity not compared. See alias-acceptance.json.",
+      "nativeProfileEquivalence": "verified",
+      "profile": "markdownlint-0.42.2",
+      "evidence": "markdownlint-profile/profile-receipt.json"
     },
     {
       "reference": "markdownlint",
@@ -1368,8 +1497,11 @@
       "rules": [
         "gmsetzer.lint.emphasis-marker"
       ],
-      "equivalence": "differs",
-      "note": "WP15: native quote/text protections, nested quote separators or Unicode intraword emphasis differ from the pinned reference. Alias remains blocked; see alias-acceptance.json."
+      "equivalence": "verified",
+      "note": "WP15: native quote/text protections, nested quote separators or Unicode intraword emphasis differ from the pinned reference. Alias remains blocked; see alias-acceptance.json.",
+      "nativeProfileEquivalence": "differs",
+      "profile": "markdownlint-0.42.2",
+      "evidence": "markdownlint-profile/profile-receipt.json"
     },
     {
       "reference": "markdownlint",
@@ -1379,8 +1511,11 @@
       "rules": [
         "gmsetzer.lint.strong-marker"
       ],
-      "equivalence": "differs",
-      "note": "WP15: native quote/text protections, nested quote separators or Unicode intraword emphasis differ from the pinned reference. Alias remains blocked; see alias-acceptance.json."
+      "equivalence": "verified",
+      "note": "WP15: native quote/text protections, nested quote separators or Unicode intraword emphasis differ from the pinned reference. Alias remains blocked; see alias-acceptance.json.",
+      "nativeProfileEquivalence": "differs",
+      "profile": "markdownlint-0.42.2",
+      "evidence": "markdownlint-profile/profile-receipt.json"
     },
     {
       "reference": "markdownlint",
@@ -1390,7 +1525,10 @@
       "rules": [
         "gmsetzer.lint.link-fragments"
       ],
-      "equivalence": "verified"
+      "equivalence": "verified",
+      "nativeProfileEquivalence": "verified",
+      "profile": "markdownlint-0.42.2",
+      "evidence": "markdownlint-profile/profile-receipt.json"
     },
     {
       "reference": "markdownlint",
@@ -1401,7 +1539,10 @@
         "gmsetzer.lint.undefined-reference"
       ],
       "equivalence": "verified",
-      "note": "Accepted with one documented deviation (owner decision, 2026-12-04): CommonMark matches reference labels by Unicode case folding; the reference lowercases only. See Docs/Validation/L11/alias-acceptance.json."
+      "note": "Accepted with one documented deviation (owner decision, 2026-12-04): CommonMark matches reference labels by Unicode case folding; the reference lowercases only. See Docs/Validation/L11/alias-acceptance.json.",
+      "nativeProfileEquivalence": "verified",
+      "profile": "markdownlint-0.42.2",
+      "evidence": "markdownlint-profile/profile-receipt.json"
     },
     {
       "reference": "markdownlint",
@@ -1411,7 +1552,10 @@
       "rules": [
         "gmsetzer.lint.unused-definition"
       ],
-      "equivalence": "verified"
+      "equivalence": "verified",
+      "nativeProfileEquivalence": "verified",
+      "profile": "markdownlint-0.42.2",
+      "evidence": "markdownlint-profile/profile-receipt.json"
     },
     {
       "reference": "markdownlint",
@@ -1422,7 +1566,10 @@
         "gmsetzer.lint.link-image-style"
       ],
       "equivalence": "verified",
-      "note": "WP17: independently authored defaults/options/findings compared against markdownlint 0.42.2; fix parity not compared. See alias-acceptance.json."
+      "note": "WP17: independently authored defaults/options/findings compared against markdownlint 0.42.2; fix parity not compared. See alias-acceptance.json.",
+      "nativeProfileEquivalence": "verified",
+      "profile": "markdownlint-0.42.2",
+      "evidence": "markdownlint-profile/profile-receipt.json"
     },
     {
       "reference": "markdownlint",
@@ -1433,7 +1580,10 @@
         "gmsetzer.lint.table-pipe-style"
       ],
       "equivalence": "verified",
-      "note": "WP18: independently authored defaults/options/findings compared against markdownlint 0.42.2; fix parity not compared. See alias-acceptance.json."
+      "note": "WP18: independently authored defaults/options/findings compared against markdownlint 0.42.2; fix parity not compared. See alias-acceptance.json.",
+      "nativeProfileEquivalence": "verified",
+      "profile": "markdownlint-0.42.2",
+      "evidence": "markdownlint-profile/profile-receipt.json"
     },
     {
       "reference": "markdownlint",
@@ -1443,7 +1593,10 @@
       "rules": [
         "gmsetzer.lint.table-column-count"
       ],
-      "equivalence": "verified"
+      "equivalence": "verified",
+      "nativeProfileEquivalence": "verified",
+      "profile": "markdownlint-0.42.2",
+      "evidence": "markdownlint-profile/profile-receipt.json"
     },
     {
       "reference": "markdownlint",
@@ -1454,7 +1607,10 @@
         "gmsetzer.lint.blank-lines-around-tables"
       ],
       "equivalence": "verified",
-      "note": "WP18: independently authored defaults/options/findings compared against markdownlint 0.42.2; fix parity not compared. See alias-acceptance.json."
+      "note": "WP18: independently authored defaults/options/findings compared against markdownlint 0.42.2; fix parity not compared. See alias-acceptance.json.",
+      "nativeProfileEquivalence": "verified",
+      "profile": "markdownlint-0.42.2",
+      "evidence": "markdownlint-profile/profile-receipt.json"
     },
     {
       "reference": "markdownlint",
@@ -1464,7 +1620,10 @@
       "rules": [
         "gmsetzer.lint.descriptive-link-text"
       ],
-      "equivalence": "verified"
+      "equivalence": "verified",
+      "nativeProfileEquivalence": "verified",
+      "profile": "markdownlint-0.42.2",
+      "evidence": "markdownlint-profile/profile-receipt.json"
     },
     {
       "reference": "markdownlint",
@@ -1475,7 +1634,10 @@
         "gmsetzer.lint.table-column-style"
       ],
       "equivalence": "verified",
-      "note": "WP18: independently authored defaults/options/findings compared against markdownlint 0.42.2; fix parity not compared. See alias-acceptance.json."
+      "note": "WP18: independently authored defaults/options/findings compared against markdownlint 0.42.2; fix parity not compared. See alias-acceptance.json.",
+      "nativeProfileEquivalence": "verified",
+      "profile": "markdownlint-0.42.2",
+      "evidence": "markdownlint-profile/profile-receipt.json"
     },
     {
       "reference": "remark-lint",

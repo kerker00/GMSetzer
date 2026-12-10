@@ -218,12 +218,12 @@ struct MetricStructureTests {
         #expect(report.findings[0].fixes.isEmpty)
     }
 
-    @Test func presetsAndUnverifiedForeignMappingsRemainExplicit() throws {
+    @Test func presetsAndForeignProfilesRemainExplicit() throws {
         #expect(LintConfigurationCompiler.compile([.init(origin: "host", preset: .recommended)]).configuration.effectiveRules(for: nil).count == 12)
-        #expect(LintConfigurationCompiler.compile([.init(origin: "host", preset: .markdownlint)]).configuration.effectiveRules(for: nil).count == 37)
+        #expect(LintConfigurationCompiler.compile([.init(origin: "host", preset: .markdownlint)]).configuration.effectiveRules(for: nil).count == 53)
         for selector in ["markdownlint/MD043", "markdownlint/MD044"] {
-            #expect(LintRuleCatalog.builtIn.resolve(selector).status == .unvalidatedAlias)
-            #expect(LintConfigurationCompiler.compile([.init(origin: "host", assignments: [.init(selector: selector, setting: .init(enabled: true))])]).issues.first?.code == .unvalidatedAlias)
+            #expect(LintRuleCatalog.builtIn.resolve(selector).status == .alias)
+            #expect(LintConfigurationCompiler.compile([.init(origin: "host", assignments: [.init(selector: selector, setting: .init(enabled: true))])]).issues.isEmpty)
         }
         for rule in RecommendedRule.metricRules.map({ $0.descriptor.id }) {
             let report = try lintRecommended("Text", rule: rule, extensions: ["mdx"], tokenizer: .init(name: "counter", count: { _ in 0 }))

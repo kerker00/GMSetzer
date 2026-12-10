@@ -1,0 +1,792 @@
+{
+  "schemaVersion": 1,
+  "cases": [
+    {
+      "entry": "MD043",
+      "name": "heading language null",
+      "source": "# Harbor\n## 1\n### Fixes\n## 2\n### Fixes\n## End\n",
+      "options": {
+        "headings": null
+      }
+    },
+    {
+      "entry": "MD043",
+      "name": "heading language []",
+      "source": "# Harbor\n## 1\n### Fixes\n## 2\n### Fixes\n## End\n",
+      "options": {
+        "headings": []
+      }
+    },
+    {
+      "entry": "MD043",
+      "name": "heading language [\"# Harbor\"]",
+      "source": "# Harbor\n## 1\n### Fixes\n## 2\n### Fixes\n## End\n",
+      "options": {
+        "headings": [
+          "# Harbor"
+        ]
+      }
+    },
+    {
+      "entry": "MD043",
+      "name": "heading language [\"# Harbor\",\"?\",\"## Map\"]",
+      "source": "# Harbor\n## 1\n### Fixes\n## 2\n### Fixes\n## End\n",
+      "options": {
+        "headings": [
+          "# Harbor",
+          "?",
+          "## Map"
+        ]
+      }
+    },
+    {
+      "entry": "MD043",
+      "name": "heading language [\"# Harbor\",\"+\",\"## Map\"]",
+      "source": "# Harbor\n## 1\n### Fixes\n## 2\n### Fixes\n## End\n",
+      "options": {
+        "headings": [
+          "# Harbor",
+          "+",
+          "## Map"
+        ]
+      }
+    },
+    {
+      "entry": "MD043",
+      "name": "heading language [\"# Harbor\",\"*\",\"## Map\"]",
+      "source": "# Harbor\n## 1\n### Fixes\n## 2\n### Fixes\n## End\n",
+      "options": {
+        "headings": [
+          "# Harbor",
+          "*",
+          "## Map"
+        ]
+      }
+    },
+    {
+      "entry": "MD043",
+      "name": "heading language [\"% [A-Za-z]{4,}\",\"## Map\"]",
+      "source": "# Harbor\n## 1\n### Fixes\n## 2\n### Fixes\n## End\n",
+      "options": {
+        "headings": [
+          "% [A-Za-z]{4,}",
+          "## Map"
+        ]
+      }
+    },
+    {
+      "entry": "MD043",
+      "name": "heading language [\"% ^Harbor$\",\"## Map\"]",
+      "source": "# Harbor\n## 1\n### Fixes\n## 2\n### Fixes\n## End\n",
+      "options": {
+        "headings": [
+          "% ^Harbor$",
+          "## Map"
+        ]
+      }
+    },
+    {
+      "entry": "MD043",
+      "name": "heading language [\"^\",\"%% ^[0-9]+$\",\"### Fixes\",\"^\"]",
+      "source": "# Harbor\n## 1\n### Fixes\n## 2\n### Fixes\n## End\n",
+      "options": {
+        "headings": [
+          "^",
+          "%% ^[0-9]+$",
+          "### Fixes",
+          "^"
+        ]
+      }
+    },
+    {
+      "entry": "MD043",
+      "name": "heading language [\"# Harbor\",\"^\",\"%% ^[0-9]+$\",\"### Fixes\",\"^\",\"## End\"]",
+      "source": "# Harbor\n## 1\n### Fixes\n## 2\n### Fixes\n## End\n",
+      "options": {
+        "headings": [
+          "# Harbor",
+          "^",
+          "%% ^[0-9]+$",
+          "### Fixes",
+          "^",
+          "## End"
+        ]
+      }
+    },
+    {
+      "entry": "MD043",
+      "name": "single wildcard consumes one",
+      "source": "# Harbor\n## Any\n## Map\n",
+      "options": {
+        "headings": [
+          "# Harbor",
+          "?",
+          "## Map"
+        ]
+      }
+    },
+    {
+      "entry": "MD043",
+      "name": "plus consumes at least one",
+      "source": "# Harbor\n## Any\n## Other\n## Map\n",
+      "options": {
+        "headings": [
+          "# Harbor",
+          "+",
+          "## Map"
+        ]
+      }
+    },
+    {
+      "entry": "MD043",
+      "name": "regex level and explicit case",
+      "source": "# Harbor\n## map\n",
+      "options": {
+        "headings": [
+          "% ^Harbor$",
+          "%% ^Map$"
+        ],
+        "match_case": true
+      }
+    },
+    {
+      "entry": "MD043",
+      "name": "regex case insensitive",
+      "source": "# HARBOR\n## MAP\n",
+      "options": {
+        "headings": [
+          "% ^Harbor$",
+          "%% ^Map$"
+        ],
+        "match_case": false
+      }
+    },
+    {
+      "entry": "MD043",
+      "name": "two paired loops",
+      "source": "# Harbor\n## 1\n### Fixes\n## 2\n### Fixes\n## Next\n### A\n### A\n## End\n",
+      "options": {
+        "headings": [
+          "# Harbor",
+          "^",
+          "%% ^[0-9]+$",
+          "### Fixes",
+          "^",
+          "## Next",
+          "^^",
+          "### A",
+          "^^",
+          "## End"
+        ]
+      }
+    },
+    {
+      "entry": "MD043",
+      "name": "loop with one unspecified heading",
+      "source": "# Harbor\n## 1\n### Alpha\n## 2\n### Beta\n",
+      "options": {
+        "headings": [
+          "# Harbor",
+          "^",
+          "%% ^[0-9]+$",
+          "?",
+          "^"
+        ]
+      }
+    },
+    {
+      "entry": "MD043",
+      "name": "heading mismatch commits wildcard first match",
+      "source": "# Harbor\n## Map\n## Extra\n## Map\n",
+      "options": {
+        "headings": [
+          "# Harbor",
+          "*",
+          "## Map"
+        ]
+      }
+    },
+    {
+      "entry": "MD043",
+      "name": "multiline setext spelling",
+      "source": "Harbor\nSound\n===\n",
+      "options": {
+        "headings": [
+          "# Harbor\nSound"
+        ]
+      }
+    },
+    {
+      "entry": "MD043",
+      "name": "empty file missing heading",
+      "source": "",
+      "options": {
+        "headings": [
+          "# Harbor"
+        ]
+      }
+    },
+    {
+      "entry": "MD043",
+      "name": "empty file null heading",
+      "source": "",
+      "options": {
+        "headings": null
+      }
+    },
+    {
+      "entry": "MD044",
+      "name": "proper names {\"names\":[\"CodeHarbor\"]} codeharbor CodeHarbor codeharbor.com CodeHarbor.com codeharbor2 _codeharbor_\n",
+      "source": "codeharbor CodeHarbor codeharbor.com CodeHarbor.com codeharbor2 _codeharbor_\n",
+      "options": {
+        "names": [
+          "CodeHarbor"
+        ]
+      }
+    },
+    {
+      "entry": "MD044",
+      "name": "proper names {\"names\":[\"CodeHarbor\"]} code**harbor** codeharbor\n",
+      "source": "code**harbor** codeharbor\n",
+      "options": {
+        "names": [
+          "CodeHarbor"
+        ]
+      }
+    },
+    {
+      "entry": "MD044",
+      "name": "proper names {\"names\":[\"CodeHarbor\"]} `codeharbor`\n\n```codeharbor\ncodeharbor\n```\n",
+      "source": "`codeharbor`\n\n```codeharbor\ncodeharbor\n```\n",
+      "options": {
+        "names": [
+          "CodeHarbor"
+        ]
+      }
+    },
+    {
+      "entry": "MD044",
+      "name": "proper names {\"names\":[\"CodeHarbor\"]} <span title=\"codeharbor\">codeharbor</span>\n\n<script>codeharbor</script>\n",
+      "source": "<span title=\"codeharbor\">codeharbor</span>\n\n<script>codeharbor</script>\n",
+      "options": {
+        "names": [
+          "CodeHarbor"
+        ]
+      }
+    },
+    {
+      "entry": "MD044",
+      "name": "proper names {\"names\":[\"CodeHarbor\"]} [codeharbor](https://codeharbor.test) https://codeharbor.test\n",
+      "source": "[codeharbor](https://codeharbor.test) https://codeharbor.test\n",
+      "options": {
+        "names": [
+          "CodeHarbor"
+        ]
+      }
+    },
+    {
+      "entry": "MD044",
+      "name": "proper names {\"names\":[\"CodeHarbor\"]} Äcodeharbor界 ÄPFEL C++ c++ SWIFTUI harbor map\n",
+      "source": "Äcodeharbor界 ÄPFEL C++ c++ SWIFTUI harbor map\n",
+      "options": {
+        "names": [
+          "CodeHarbor"
+        ]
+      }
+    },
+    {
+      "entry": "MD044",
+      "name": "proper names {\"names\":[\"CodeHarbor\"],\"code_blocks\":false} codeharbor CodeHarbor codeharbor.com CodeHarbor.com codeharbor2 _codeharbor_\n",
+      "source": "codeharbor CodeHarbor codeharbor.com CodeHarbor.com codeharbor2 _codeharbor_\n",
+      "options": {
+        "names": [
+          "CodeHarbor"
+        ],
+        "code_blocks": false
+      }
+    },
+    {
+      "entry": "MD044",
+      "name": "proper names {\"names\":[\"CodeHarbor\"],\"code_blocks\":false} code**harbor** codeharbor\n",
+      "source": "code**harbor** codeharbor\n",
+      "options": {
+        "names": [
+          "CodeHarbor"
+        ],
+        "code_blocks": false
+      }
+    },
+    {
+      "entry": "MD044",
+      "name": "proper names {\"names\":[\"CodeHarbor\"],\"code_blocks\":false} `codeharbor`\n\n```codeharbor\ncodeharbor\n```\n",
+      "source": "`codeharbor`\n\n```codeharbor\ncodeharbor\n```\n",
+      "options": {
+        "names": [
+          "CodeHarbor"
+        ],
+        "code_blocks": false
+      }
+    },
+    {
+      "entry": "MD044",
+      "name": "proper names {\"names\":[\"CodeHarbor\"],\"code_blocks\":false} <span title=\"codeharbor\">codeharbor</span>\n\n<script>codeharbor</script>\n",
+      "source": "<span title=\"codeharbor\">codeharbor</span>\n\n<script>codeharbor</script>\n",
+      "options": {
+        "names": [
+          "CodeHarbor"
+        ],
+        "code_blocks": false
+      }
+    },
+    {
+      "entry": "MD044",
+      "name": "proper names {\"names\":[\"CodeHarbor\"],\"code_blocks\":false} [codeharbor](https://codeharbor.test) https://codeharbor.test\n",
+      "source": "[codeharbor](https://codeharbor.test) https://codeharbor.test\n",
+      "options": {
+        "names": [
+          "CodeHarbor"
+        ],
+        "code_blocks": false
+      }
+    },
+    {
+      "entry": "MD044",
+      "name": "proper names {\"names\":[\"CodeHarbor\"],\"code_blocks\":false} Äcodeharbor界 ÄPFEL C++ c++ SWIFTUI harbor map\n",
+      "source": "Äcodeharbor界 ÄPFEL C++ c++ SWIFTUI harbor map\n",
+      "options": {
+        "names": [
+          "CodeHarbor"
+        ],
+        "code_blocks": false
+      }
+    },
+    {
+      "entry": "MD044",
+      "name": "proper names {\"names\":[\"CodeHarbor\"],\"html_elements\":false} codeharbor CodeHarbor codeharbor.com CodeHarbor.com codeharbor2 _codeharbor_\n",
+      "source": "codeharbor CodeHarbor codeharbor.com CodeHarbor.com codeharbor2 _codeharbor_\n",
+      "options": {
+        "names": [
+          "CodeHarbor"
+        ],
+        "html_elements": false
+      }
+    },
+    {
+      "entry": "MD044",
+      "name": "proper names {\"names\":[\"CodeHarbor\"],\"html_elements\":false} code**harbor** codeharbor\n",
+      "source": "code**harbor** codeharbor\n",
+      "options": {
+        "names": [
+          "CodeHarbor"
+        ],
+        "html_elements": false
+      }
+    },
+    {
+      "entry": "MD044",
+      "name": "proper names {\"names\":[\"CodeHarbor\"],\"html_elements\":false} `codeharbor`\n\n```codeharbor\ncodeharbor\n```\n",
+      "source": "`codeharbor`\n\n```codeharbor\ncodeharbor\n```\n",
+      "options": {
+        "names": [
+          "CodeHarbor"
+        ],
+        "html_elements": false
+      }
+    },
+    {
+      "entry": "MD044",
+      "name": "proper names {\"names\":[\"CodeHarbor\"],\"html_elements\":false} <span title=\"codeharbor\">codeharbor</span>\n\n<script>codeharbor</script>\n",
+      "source": "<span title=\"codeharbor\">codeharbor</span>\n\n<script>codeharbor</script>\n",
+      "options": {
+        "names": [
+          "CodeHarbor"
+        ],
+        "html_elements": false
+      }
+    },
+    {
+      "entry": "MD044",
+      "name": "proper names {\"names\":[\"CodeHarbor\"],\"html_elements\":false} [codeharbor](https://codeharbor.test) https://codeharbor.test\n",
+      "source": "[codeharbor](https://codeharbor.test) https://codeharbor.test\n",
+      "options": {
+        "names": [
+          "CodeHarbor"
+        ],
+        "html_elements": false
+      }
+    },
+    {
+      "entry": "MD044",
+      "name": "proper names {\"names\":[\"CodeHarbor\"],\"html_elements\":false} Äcodeharbor界 ÄPFEL C++ c++ SWIFTUI harbor map\n",
+      "source": "Äcodeharbor界 ÄPFEL C++ c++ SWIFTUI harbor map\n",
+      "options": {
+        "names": [
+          "CodeHarbor"
+        ],
+        "html_elements": false
+      }
+    },
+    {
+      "entry": "MD044",
+      "name": "proper names {\"names\":[\"CodeHarbor\",\"codeharbor\"]} codeharbor CodeHarbor codeharbor.com CodeHarbor.com codeharbor2 _codeharbor_\n",
+      "source": "codeharbor CodeHarbor codeharbor.com CodeHarbor.com codeharbor2 _codeharbor_\n",
+      "options": {
+        "names": [
+          "CodeHarbor",
+          "codeharbor"
+        ]
+      }
+    },
+    {
+      "entry": "MD044",
+      "name": "proper names {\"names\":[\"CodeHarbor\",\"codeharbor\"]} code**harbor** codeharbor\n",
+      "source": "code**harbor** codeharbor\n",
+      "options": {
+        "names": [
+          "CodeHarbor",
+          "codeharbor"
+        ]
+      }
+    },
+    {
+      "entry": "MD044",
+      "name": "proper names {\"names\":[\"CodeHarbor\",\"codeharbor\"]} `codeharbor`\n\n```codeharbor\ncodeharbor\n```\n",
+      "source": "`codeharbor`\n\n```codeharbor\ncodeharbor\n```\n",
+      "options": {
+        "names": [
+          "CodeHarbor",
+          "codeharbor"
+        ]
+      }
+    },
+    {
+      "entry": "MD044",
+      "name": "proper names {\"names\":[\"CodeHarbor\",\"codeharbor\"]} <span title=\"codeharbor\">codeharbor</span>\n\n<script>codeharbor</script>\n",
+      "source": "<span title=\"codeharbor\">codeharbor</span>\n\n<script>codeharbor</script>\n",
+      "options": {
+        "names": [
+          "CodeHarbor",
+          "codeharbor"
+        ]
+      }
+    },
+    {
+      "entry": "MD044",
+      "name": "proper names {\"names\":[\"CodeHarbor\",\"codeharbor\"]} [codeharbor](https://codeharbor.test) https://codeharbor.test\n",
+      "source": "[codeharbor](https://codeharbor.test) https://codeharbor.test\n",
+      "options": {
+        "names": [
+          "CodeHarbor",
+          "codeharbor"
+        ]
+      }
+    },
+    {
+      "entry": "MD044",
+      "name": "proper names {\"names\":[\"CodeHarbor\",\"codeharbor\"]} Äcodeharbor界 ÄPFEL C++ c++ SWIFTUI harbor map\n",
+      "source": "Äcodeharbor界 ÄPFEL C++ c++ SWIFTUI harbor map\n",
+      "options": {
+        "names": [
+          "CodeHarbor",
+          "codeharbor"
+        ]
+      }
+    },
+    {
+      "entry": "MD044",
+      "name": "proper names {\"names\":[\"CodeHarbor\",\"codeharbor.com\"]} codeharbor CodeHarbor codeharbor.com CodeHarbor.com codeharbor2 _codeharbor_\n",
+      "source": "codeharbor CodeHarbor codeharbor.com CodeHarbor.com codeharbor2 _codeharbor_\n",
+      "options": {
+        "names": [
+          "CodeHarbor",
+          "codeharbor.com"
+        ]
+      }
+    },
+    {
+      "entry": "MD044",
+      "name": "proper names {\"names\":[\"CodeHarbor\",\"codeharbor.com\"]} code**harbor** codeharbor\n",
+      "source": "code**harbor** codeharbor\n",
+      "options": {
+        "names": [
+          "CodeHarbor",
+          "codeharbor.com"
+        ]
+      }
+    },
+    {
+      "entry": "MD044",
+      "name": "proper names {\"names\":[\"CodeHarbor\",\"codeharbor.com\"]} `codeharbor`\n\n```codeharbor\ncodeharbor\n```\n",
+      "source": "`codeharbor`\n\n```codeharbor\ncodeharbor\n```\n",
+      "options": {
+        "names": [
+          "CodeHarbor",
+          "codeharbor.com"
+        ]
+      }
+    },
+    {
+      "entry": "MD044",
+      "name": "proper names {\"names\":[\"CodeHarbor\",\"codeharbor.com\"]} <span title=\"codeharbor\">codeharbor</span>\n\n<script>codeharbor</script>\n",
+      "source": "<span title=\"codeharbor\">codeharbor</span>\n\n<script>codeharbor</script>\n",
+      "options": {
+        "names": [
+          "CodeHarbor",
+          "codeharbor.com"
+        ]
+      }
+    },
+    {
+      "entry": "MD044",
+      "name": "proper names {\"names\":[\"CodeHarbor\",\"codeharbor.com\"]} [codeharbor](https://codeharbor.test) https://codeharbor.test\n",
+      "source": "[codeharbor](https://codeharbor.test) https://codeharbor.test\n",
+      "options": {
+        "names": [
+          "CodeHarbor",
+          "codeharbor.com"
+        ]
+      }
+    },
+    {
+      "entry": "MD044",
+      "name": "proper names {\"names\":[\"CodeHarbor\",\"codeharbor.com\"]} Äcodeharbor界 ÄPFEL C++ c++ SWIFTUI harbor map\n",
+      "source": "Äcodeharbor界 ÄPFEL C++ c++ SWIFTUI harbor map\n",
+      "options": {
+        "names": [
+          "CodeHarbor",
+          "codeharbor.com"
+        ]
+      }
+    },
+    {
+      "entry": "MD044",
+      "name": "proper names {\"names\":[\"C++\",\"SwiftUI\"]} codeharbor CodeHarbor codeharbor.com CodeHarbor.com codeharbor2 _codeharbor_\n",
+      "source": "codeharbor CodeHarbor codeharbor.com CodeHarbor.com codeharbor2 _codeharbor_\n",
+      "options": {
+        "names": [
+          "C++",
+          "SwiftUI"
+        ]
+      }
+    },
+    {
+      "entry": "MD044",
+      "name": "proper names {\"names\":[\"C++\",\"SwiftUI\"]} code**harbor** codeharbor\n",
+      "source": "code**harbor** codeharbor\n",
+      "options": {
+        "names": [
+          "C++",
+          "SwiftUI"
+        ]
+      }
+    },
+    {
+      "entry": "MD044",
+      "name": "proper names {\"names\":[\"C++\",\"SwiftUI\"]} `codeharbor`\n\n```codeharbor\ncodeharbor\n```\n",
+      "source": "`codeharbor`\n\n```codeharbor\ncodeharbor\n```\n",
+      "options": {
+        "names": [
+          "C++",
+          "SwiftUI"
+        ]
+      }
+    },
+    {
+      "entry": "MD044",
+      "name": "proper names {\"names\":[\"C++\",\"SwiftUI\"]} <span title=\"codeharbor\">codeharbor</span>\n\n<script>codeharbor</script>\n",
+      "source": "<span title=\"codeharbor\">codeharbor</span>\n\n<script>codeharbor</script>\n",
+      "options": {
+        "names": [
+          "C++",
+          "SwiftUI"
+        ]
+      }
+    },
+    {
+      "entry": "MD044",
+      "name": "proper names {\"names\":[\"C++\",\"SwiftUI\"]} [codeharbor](https://codeharbor.test) https://codeharbor.test\n",
+      "source": "[codeharbor](https://codeharbor.test) https://codeharbor.test\n",
+      "options": {
+        "names": [
+          "C++",
+          "SwiftUI"
+        ]
+      }
+    },
+    {
+      "entry": "MD044",
+      "name": "proper names {\"names\":[\"C++\",\"SwiftUI\"]} Äcodeharbor界 ÄPFEL C++ c++ SWIFTUI harbor map\n",
+      "source": "Äcodeharbor界 ÄPFEL C++ c++ SWIFTUI harbor map\n",
+      "options": {
+        "names": [
+          "C++",
+          "SwiftUI"
+        ]
+      }
+    },
+    {
+      "entry": "MD044",
+      "name": "proper names {\"names\":[\"Äpfel\"]} codeharbor CodeHarbor codeharbor.com CodeHarbor.com codeharbor2 _codeharbor_\n",
+      "source": "codeharbor CodeHarbor codeharbor.com CodeHarbor.com codeharbor2 _codeharbor_\n",
+      "options": {
+        "names": [
+          "Äpfel"
+        ]
+      }
+    },
+    {
+      "entry": "MD044",
+      "name": "proper names {\"names\":[\"Äpfel\"]} code**harbor** codeharbor\n",
+      "source": "code**harbor** codeharbor\n",
+      "options": {
+        "names": [
+          "Äpfel"
+        ]
+      }
+    },
+    {
+      "entry": "MD044",
+      "name": "proper names {\"names\":[\"Äpfel\"]} `codeharbor`\n\n```codeharbor\ncodeharbor\n```\n",
+      "source": "`codeharbor`\n\n```codeharbor\ncodeharbor\n```\n",
+      "options": {
+        "names": [
+          "Äpfel"
+        ]
+      }
+    },
+    {
+      "entry": "MD044",
+      "name": "proper names {\"names\":[\"Äpfel\"]} <span title=\"codeharbor\">codeharbor</span>\n\n<script>codeharbor</script>\n",
+      "source": "<span title=\"codeharbor\">codeharbor</span>\n\n<script>codeharbor</script>\n",
+      "options": {
+        "names": [
+          "Äpfel"
+        ]
+      }
+    },
+    {
+      "entry": "MD044",
+      "name": "proper names {\"names\":[\"Äpfel\"]} [codeharbor](https://codeharbor.test) https://codeharbor.test\n",
+      "source": "[codeharbor](https://codeharbor.test) https://codeharbor.test\n",
+      "options": {
+        "names": [
+          "Äpfel"
+        ]
+      }
+    },
+    {
+      "entry": "MD044",
+      "name": "proper names {\"names\":[\"Äpfel\"]} Äcodeharbor界 ÄPFEL C++ c++ SWIFTUI harbor map\n",
+      "source": "Äcodeharbor界 ÄPFEL C++ c++ SWIFTUI harbor map\n",
+      "options": {
+        "names": [
+          "Äpfel"
+        ]
+      }
+    },
+    {
+      "entry": "MD044",
+      "name": "proper names {\"names\":[\"Harbor Map\"]} codeharbor CodeHarbor codeharbor.com CodeHarbor.com codeharbor2 _codeharbor_\n",
+      "source": "codeharbor CodeHarbor codeharbor.com CodeHarbor.com codeharbor2 _codeharbor_\n",
+      "options": {
+        "names": [
+          "Harbor Map"
+        ]
+      }
+    },
+    {
+      "entry": "MD044",
+      "name": "proper names {\"names\":[\"Harbor Map\"]} code**harbor** codeharbor\n",
+      "source": "code**harbor** codeharbor\n",
+      "options": {
+        "names": [
+          "Harbor Map"
+        ]
+      }
+    },
+    {
+      "entry": "MD044",
+      "name": "proper names {\"names\":[\"Harbor Map\"]} `codeharbor`\n\n```codeharbor\ncodeharbor\n```\n",
+      "source": "`codeharbor`\n\n```codeharbor\ncodeharbor\n```\n",
+      "options": {
+        "names": [
+          "Harbor Map"
+        ]
+      }
+    },
+    {
+      "entry": "MD044",
+      "name": "proper names {\"names\":[\"Harbor Map\"]} <span title=\"codeharbor\">codeharbor</span>\n\n<script>codeharbor</script>\n",
+      "source": "<span title=\"codeharbor\">codeharbor</span>\n\n<script>codeharbor</script>\n",
+      "options": {
+        "names": [
+          "Harbor Map"
+        ]
+      }
+    },
+    {
+      "entry": "MD044",
+      "name": "proper names {\"names\":[\"Harbor Map\"]} [codeharbor](https://codeharbor.test) https://codeharbor.test\n",
+      "source": "[codeharbor](https://codeharbor.test) https://codeharbor.test\n",
+      "options": {
+        "names": [
+          "Harbor Map"
+        ]
+      }
+    },
+    {
+      "entry": "MD044",
+      "name": "proper names {\"names\":[\"Harbor Map\"]} Äcodeharbor界 ÄPFEL C++ c++ SWIFTUI harbor map\n",
+      "source": "Äcodeharbor界 ÄPFEL C++ c++ SWIFTUI harbor map\n",
+      "options": {
+        "names": [
+          "Harbor Map"
+        ]
+      }
+    },
+    {
+      "entry": "MD013",
+      "name": "inherited or explicit UTF16 limits {\"line_length\":10}",
+      "source": "# Harbor sound bay\n\n```\nHarbor sound bay\n```\n\n😀😀😀😀😀😀 x\n\n*[Harbor](https://e.test) sound bay*\n",
+      "options": {
+        "line_length": 10
+      }
+    },
+    {
+      "entry": "MD013",
+      "name": "inherited or explicit UTF16 limits {\"line_length\":10,\"heading_line_length\":80}",
+      "source": "# Harbor sound bay\n\n```\nHarbor sound bay\n```\n\n😀😀😀😀😀😀 x\n\n*[Harbor](https://e.test) sound bay*\n",
+      "options": {
+        "line_length": 10,
+        "heading_line_length": 80
+      }
+    },
+    {
+      "entry": "MD013",
+      "name": "inherited or explicit UTF16 limits {\"line_length\":10,\"code_block_line_length\":80}",
+      "source": "# Harbor sound bay\n\n```\nHarbor sound bay\n```\n\n😀😀😀😀😀😀 x\n\n*[Harbor](https://e.test) sound bay*\n",
+      "options": {
+        "line_length": 10,
+        "code_block_line_length": 80
+      }
+    },
+    {
+      "entry": "MD013",
+      "name": "inherited or explicit UTF16 limits {\"line_length\":10,\"strict\":true}",
+      "source": "# Harbor sound bay\n\n```\nHarbor sound bay\n```\n\n😀😀😀😀😀😀 x\n\n*[Harbor](https://e.test) sound bay*\n",
+      "options": {
+        "line_length": 10,
+        "strict": true
+      }
+    },
+    {
+      "entry": "MD013",
+      "name": "inherited or explicit UTF16 limits {\"line_length\":10,\"stern\":true}",
+      "source": "# Harbor sound bay\n\n```\nHarbor sound bay\n```\n\n😀😀😀😀😀😀 x\n\n*[Harbor](https://e.test) sound bay*\n",
+      "options": {
+        "line_length": 10,
+        "stern": true
+      }
+    }
+  ]
+}

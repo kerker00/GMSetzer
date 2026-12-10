@@ -108,7 +108,7 @@ struct HeadingSpacingRuleTests {
         let legacy = try NativeAnalyzer.analyze(document, configuration: .init(rules: [.headingLevel, .duplicateHeading]))
         #expect(legacy.findings.count == 3 && NativeRule.allCases.count == 3)
         for reference in ["MD018", "MD020"] {
-            #expect(LintRuleCatalog.builtIn.resolve("markdownlint/" + reference).status == .unvalidatedAlias)
+            #expect(LintRuleCatalog.builtIn.resolve("markdownlint/" + reference).status == .alias)
         }
     }
 }
