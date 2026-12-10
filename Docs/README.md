@@ -2422,6 +2422,10 @@ before scalar/flow values after `-` separate tokens; they are not value content.
 Tabs inside quoted scalar content remain literal. Block indentation, including
 compact block collections after `-`, remains space-only. These distinctions follow
 [YAML 1.2.2 separation rules](https://yaml.org/spec/1.2.2/#62-separation-spaces).
+More-indented content in folded (`>`) scalars, including lines containing only
+excess spaces, is reported as `unsupportedConstruct` instead of silently folded.
+Ordinary folded scalars with default, strip (`-`) or keep (`+`) chomping remain
+supported, as do literal (`|`) scalars with more-indented content.
 Anchors, aliases, tags, merge keys, complex keys, several documents and scalars spanning lines are
 reported as `unsupportedConstruct` with their position; nothing executable is
 read.

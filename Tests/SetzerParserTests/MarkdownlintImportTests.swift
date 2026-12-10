@@ -263,6 +263,63 @@ struct MarkdownlintImportTests {
         #expect(fromYAML.configuration.effectiveRules(for: nil).map(\.id) == [.properNames])
     }
 
+    @Test(arguments: ["\n", "\r\n", "\r"])
+    func ordinaryFoldedYAMLStillSupportsChompingAndByteRanges(_ ending: String) throws {
+        for (indicator, expected) in [(">", "Harbor Bay\n"), (">-", "Harbor Bay"), (">+", "Harbor Bay\n\n")] {
+            let source = ["\u{FEFF}value: " + indicator, "  Harbor", "  Bay", "", "next: true", ""].joined(separator: ending)
+            for preserve in [false, true] {
+                var parser = ConfigurationYAML(bytes: Array(source.utf8), maximumDepth: 64, preserveMembers: preserve)
+                let root = try parser.parse()
+                #expect(root.lintValue == .object(LintObject([("value", .string(expected)), ("next", .boolean(true))])!))
+                guard case .object(let members) = root.value else { Issue.record("Expected mapping"); return }
+                let value = try #require(members.first { $0.key == "value" }?.node)
+                #expect(value.range.lowerBound == Array(source.utf8).firstIndex(of: UInt8(ascii: ">")))
+            }
+        }
+    }
+
+    @Test(arguments: ["\n", "\r\n", "\r"])
+    func moreIndentedFoldedYAMLIsExplicitlyUnsupportedInBothReaderModes(_ ending: String) {
+        for indicator in [">", ">-", ">+"] {
+            for middle in ["    Map", "    ", "    # literal content"] {
+                for header in ["\u{FEFF}value: " + indicator, "- " + indicator] {
+                    let source = [header, "  Harbor", middle, "  Bay", ""].joined(separator: ending)
+                    for preserve in [false, true] {
+                        var parser = ConfigurationYAML(bytes: Array(source.utf8), maximumDepth: 64, preserveMembers: preserve)
+                        do { _ = try parser.parse(); Issue.record("Accepted unsupported folded content: \(source.debugDescription)") }
+                        catch {
+                            #expect(error.code == .unsupportedConstruct)
+                            #expect(error.offset == Array(source.utf8).firstIndex(of: UInt8(ascii: ">")))
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    @Test func literalYAMLRetainsMoreIndentedContent() throws {
+        for preserve in [false, true] {
+            var mapping = ConfigurationYAML(bytes: Array("value: |-\n  Harbor\n    Map\n  Bay\n".utf8), maximumDepth: 64, preserveMembers: preserve)
+            #expect(try mapping.parse().lintValue == .object(LintObject([("value", .string("Harbor\n  Map\nBay"))])!))
+            var sequence = ConfigurationYAML(bytes: Array("- |-\n  Harbor\n    Map\n".utf8), maximumDepth: 64, preserveMembers: preserve)
+            #expect(try sequence.parse().lintValue == .array([.string("Harbor\n  Map")]))
+        }
+    }
+
+    @Test func markdownlintYAMLDeclinesUnsupportedFoldingInsteadOfChangingRegexes() throws {
+        let source = "default: false\nMD051:\n  ignored_pattern: >-\n    Harbor\n    Bay\n"
+        let supported = readMarkdownlint(source, format: .yamlSubset)
+        #expect(supported.issues.isEmpty)
+        let compiled = LintConfigurationCompiler.compile([try #require(supported.layer)])
+        #expect(compiled.issues.isEmpty)
+        #expect(compiled.configuration.effectiveRules(for: nil).first { $0.id == .linkFragments }?.options["ignored_pattern"] == .string("Harbor Bay"))
+        let unsupported = readMarkdownlint(source.replacingOccurrences(of: "    Bay", with: "      Bay"), format: .yamlSubset)
+        #expect(unsupported.layer == nil)
+        #expect(unsupported.issues.map(\.code) == [.unsupportedConstruct])
+        let offset = try #require(Array(source.utf8).firstIndex(of: UInt8(ascii: ">")))
+        #expect(unsupported.issues.first?.range == SourceRange(offset, offset + 1))
+    }
+
     @Test func yamlConstructsOutsideTheSubsetAreReported() {
         func failure(_ text: String) -> (String, Int)? {
             var parser = ConfigurationYAML(bytes: Array(text.utf8), maximumDepth: 3)

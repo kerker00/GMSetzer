@@ -460,8 +460,10 @@ struct ConfigurationYAML {
             if probe < bytes.count { probe += bytes[probe] == 0x0D && probe + 1 < bytes.count && bytes[probe + 1] == 0x0A ? 2 : 1 }
         }
         let indent = contentIndent ?? 0
-        if preserveMembers, folded, raw.contains(where: { $0.start + indent < $0.end && bytes[$0.start + indent] == 32 }) {
-            throw unsupported("more-indented folded metadata content", at: column)
+        if folded, raw.contains(where: { $0.start + indent < $0.end && bytes[$0.start + indent] == 32 }) {
+            throw unsupported(preserveMembers
+                ? "more-indented folded metadata content"
+                : "more-indented folded configuration content", at: column)
         }
         var parts: [String] = []
         for item in raw {

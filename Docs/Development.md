@@ -96,9 +96,10 @@ The current acceptance state distinguishes code, execution and publication:
 
 WP23 and WP24 are merged; #68 (`7eb9ed6`) includes the owner-selected 53-rule
 compatibility profile and scoped reference acceptance. The owner selected a
-separate WP23b review-correction package next. Steps 1–2 (F2 unused-suppression
-skip reporting and F5 YAML separator whitespace) are implemented locally on
-`fix/lint-review-corrections-wp23b`; the next step is F7's folded-scalar handling. WP25 platform/performance acceptance and WP26 release preparation
+separate WP23b review-correction package next. Steps 1–3 (F2 unused-suppression
+skip reporting, F5 YAML separator whitespace and F7 folded-scalar rejection) are
+implemented locally on `fix/lint-review-corrections-wp23b`; the next step is F6's
+duplicate JSON key handling. WP25 platform/performance acceptance and WP26 release preparation
 follow; 1.1 is not release-accepted.
 Full benchmarks/long differential campaigns require the owner's
 confirmation under the existing workflow; source-only preparation does not
@@ -747,8 +748,8 @@ completion of the remaining steps is implied by a local correction.
 | --- | --- | --- | --- |
 | 1 | F2 | Explain deferred unused-suppression checks with `incomplete-run`. | Implemented locally; focused validation below |
 | 2 | F5 | Accept tabs as YAML separator whitespace, retaining space-only indentation. | Implemented locally; focused validation below |
-| 3 | F7 | Reject unsupported more-indented folded configuration scalars. | Next |
-| 4 | F6 | Preserve native first-wins duplicate handling; use last-wins for markdownlint import, retaining the issue. | Planned |
+| 3 | F7 | Reject unsupported more-indented folded configuration scalars. | Implemented locally; focused validation below |
+| 4 | F6 | Preserve native first-wins duplicate handling; use last-wins for markdownlint import, retaining the issue. | Next |
 | 5 | F3 | Byte-exact glob identity with scalar wildcards and explicit host spelling guidance; near-match hints deferred. | Planned |
 | 6 | F4a | Add coded/localizable workspace issues and errors, preserving string access. | Planned |
 | 7 | F4b | Add localizable rule skip details. | Planned |
@@ -778,6 +779,18 @@ configuration/metadata parser is covered in both member-retention modes. On
 macOS arm64 / Swift 6.4.2, 34 focused import/metadata tests pass, including the
 published markdownlint configuration corpus and existing metadata fuzz coverage;
 the new assertions fail on the preceding code. The public API is unchanged.
+
+F7 rejects more-indented folded YAML content in configuration as well as
+metadata, including lines containing only excess spaces. These constructs
+require folding semantics outside the supported subset; rejecting them prevents
+silently changing imported values such as regular expressions. Ordinary folded
+scalars with default, strip and keep chomping, and literal scalars with deeper
+content remain supported. On macOS arm64 / Swift 6.4.2,
+`swift test --disable-sandbox --filter '(MarkdownlintImportTests|MetadataSchemaTests)'`
+passes 38 tests in two suites. Coverage includes both reader modes, mappings and
+sequences, LF/CRLF/CR, BOM byte offsets and the public import issue range; the
+rejection assertions fail on the preceding code. The public API is unchanged;
+combined-package full-suite and Linux checks remain pending.
 
 ### WP24 reference execution and compatibility profile (merged)
 
