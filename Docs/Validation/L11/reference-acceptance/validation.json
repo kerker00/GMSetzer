@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-10",
+  "status": "WP24 prepared for owner review",
+  "sourceCommit": "27f1277312fb909cf8d8bcf5ea2b0b47803b8a71",
+  "baseCommit": "48c2c1b185e1d942a7a4666738d1076ee5d11eb7",
+  "scope": "Seven frozen reference inventories and explicit native-profile boundaries; separate 53-rule markdownlint compatibility profile. This is not 1.1 release or full seven-tool behavior parity acceptance.",
+  "platforms": {
+    "macOS": {
+      "architecture": "arm64",
+      "swift": "6.4.2",
+      "xcode": "27.2 (27B52)",
+      "debug": {
+        "totalTests": 543,
+        "corpusTests": 13,
+        "swiftTests": 530,
+        "suites": 55,
+        "logSHA256": "7a5fef44bc889b0e51a5bb6ac944b87715608606628ebb7b66d1d0050b03ec62",
+        "result": "passed"
+      },
+      "release": {
+        "totalTests": 543,
+        "corpusTests": 13,
+        "swiftTests": 530,
+        "suites": 55,
+        "logSHA256": "c9c06b8bbf4e682de33a07b83556f095855d374fb12d6c452976daaa63ffebd8",
+        "result": "passed"
+      }
+    },
+    "Linux": {
+      "architecture": "x86_64",
+      "swift": "6.4.3",
+      "debug": {
+        "totalTests": 543,
+        "corpusTests": 13,
+        "swiftTests": 530,
+        "suites": 55,
+        "logSHA256": "5e821bb7ddff2fb2c70c32b6c8a3d04662f5ab06ac0d7350ec31752643a690ec",
+        "result": "passed"
+      },
+      "release": {
+        "totalTests": 543,
+        "corpusTests": 13,
+        "swiftTests": 530,
+        "suites": 55,
+        "logSHA256": "10792faf600b554d8dda300eef9cdaaf0cfe57dc322c2864f54339cc2a2ed6c8",
+        "result": "passed"
+      },
+      "sourceArchiveSHA256": "c7f61cffe219befc72f0da7499fa983968c00dd36febe6053d289422666ca49c",
+      "sourceTransferScope": [
+        "Package.swift",
+        "Sources",
+        "Tests",
+        "Docs/Validation/L11/reference-ledger.json",
+        "LICENSE",
+        "NOTICE"
+      ]
+    }
+  },
+  "checks": {
+    "protectedExamples": {
+      "commonmark": 652,
+      "gfm": 672
+    },
+    "repositoryToolTests": 103,
+    "referenceProbeTests": 8,
+    "nodeProtocolTests": 8,
+    "docCArchives": 6,
+    "docCWarningsAsErrors": true,
+    "frozenAPI": {
+      "preserved": true,
+      "sourceDeclarations": 1492,
+      "modules": 6
+    },
+    "nativeFixtureGate": {
+      "cases": 1974,
+      "problems": 0
+    },
+    "ledger": {
+      "entries": 427,
+      "nativeRuleIDs": 168
+    }
+  },
+  "references": {
+    "audit": "reference-audit.json",
+    "observations": 6700,
+    "optionFields": 683,
+    "explicitExceptions": 19,
+    "markdownlintProfile": "../markdownlint-profile/profile-receipt.json",
+    "profileRules": 53,
+    "profileCases": 1339,
+    "profileSuccessfulObservations": 1336,
+    "profileOracleErrors": 3,
+    "profileFindingDifferences": 0,
+    "profileNormalizedRangeDifferences": 0,
+    "profileSchemaDifferences": 0,
+    "profileUnexercisedOptionFields": []
+  },
+  "review": {
+    "sourceMatchesOwnerCommit": true,
+    "confirmedFindingsCorrected": [
+      "resource materialization preserves supplied documents",
+      "HTTP witnesses use known loopback links only",
+      "native expectations are mandatory",
+      "workspace dialect and normalized-key checks",
+      "tracked reference pins and executable fingerprints",
+      "invalid option-only assignments cannot switch profiles while folding/resetting",
+      "native code facts keep linear source order"
+    ],
+    "reviewedSurfaces": [
+      "configuration/default replay and identities",
+      "profile schemas and messages",
+      "native preservation and compatibility checks",
+      "source/UTF-16 boundaries",
+      "probe and workspace validation",
+      "worker lifetime/timeouts and provenance",
+      "regression fixtures and receipts"
+    ]
+  },
+  "releaseState": {
+    "publishedLatest": "v1.0.0",
+    "ownerCreatedBetaTag": "v1.1.0-beta.1",
+    "betaSourceCommit": "27f1277312fb909cf8d8bcf5ea2b0b47803b8a71",
+    "betaReleaseRun": 48570045703,
+    "betaReleaseResult": "failed at stable-tag format guard before builds/tests; no release published",
+    "PRAtReview": null
+  },
+  "pendingGates": [
+    "WP25 minimum Swift 6.2",
+    "WP25 Apple cross-builds and independent client",
+    "WP25 fresh all-rule timings including open 5 MB lane",
+    "WP26 release preparation and separate owner publication approval"
+  ],
+  "retainedData": "Own inputs/results and foreign black-box observations are retained. External catalogue bodies remain in their pinned temporary checkouts; source pins, catalogue hashes and extracted option metadata are retained instead of copying foreign documentation or implementation."
+}
