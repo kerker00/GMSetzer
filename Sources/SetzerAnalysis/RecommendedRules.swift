@@ -169,7 +169,7 @@ struct RecommendedRule: LintRule {
         if setting.profile == .markdownlint {
             let grammar = Set(facts.context.extensions.map(Self.asciiLowercased)).union([Self.asciiLowercased(facts.context.dialect.identifier)])
             if let foreign = grammar.intersection(Self.foreignGrammars).sorted().first {
-                throw LintUnsupportedSyntax(detail: "Foreign grammar \(foreign) is outside the markdownlint compatibility profile.")
+                throw LintUnsupportedSyntax(.foreignMarkdownlintGrammar, arguments: ["grammar": .string(foreign)])
             }
             if id == .requiredHeadings { try markdownlintHeadings(facts, setting, &sink); return }
             if id == .properNames { try markdownlintNames(facts, setting, &sink); return }

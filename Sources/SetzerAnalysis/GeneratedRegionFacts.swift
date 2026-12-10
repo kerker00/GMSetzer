@@ -7,7 +7,7 @@ struct GeneratedRegionFacts {
     let ranges: LintRanges
     init(_ facts: RecommendedFacts, isCancelled: @escaping @Sendable () -> Bool) throws {
         if let supplied = facts.context.generatedRegions {
-            guard supplied.count <= 1000 else { throw LintUnsupportedSyntax(detail: "Document generated regions exceed 1000 entries.") }
+            guard supplied.count <= 1000 else { throw LintUnsupportedSyntax(.generatedRegionLimit) }
             let sorted = supplied.sorted { ($0.range.lowerBound, $0.range.upperBound) < ($1.range.lowerBound, $1.range.upperBound) }
             let index = SourceIndex(facts.document.source)
             var previous: SourceRange?
@@ -18,7 +18,7 @@ struct GeneratedRegionFacts {
                     throw LintWorkspaceError(.overlappingGeneratedRegions)
                 }
                 previous = region.range
-                guard region.inputs.count <= 10_000, region.inputSnapshots.count <= 10_000 else { throw LintUnsupportedSyntax(detail: "Generated region inputs exceed 10000 entries.") }
+                guard region.inputs.count <= 10_000, region.inputSnapshots.count <= 10_000 else { throw LintUnsupportedSyntax(.generatedRegionInputLimit) }
             }
             regions = sorted
         } else {
@@ -30,12 +30,12 @@ struct GeneratedRegionFacts {
                    [.processingInstruction, .declaration, .cdata].contains(block.kind) { continue }
                 let value = facts.document.nodes[node]
                 let size = value.sourceSegments.isEmpty ? value.range.count : value.sourceSegments.reduce(0) { $0 + $1.count }
-                guard size <= 1_000_000 - scannedBytes else { throw LintUnsupportedSyntax(detail: "Generated marker HTML projection exceeds 1000000 bytes.") }
+                guard size <= 1_000_000 - scannedBytes else { throw LintUnsupportedSyntax(.generatedMarkerProjectionLimit) }
                 scannedBytes += size
                 let projection = LintProjection(facts.document, node: node)
                 try LintCommentScanner.scan(projection.bytes, isCancelled: isCancelled) { comment, closed in
                     comments += 1
-                    guard comments <= 10_000 else { throw LintUnsupportedSyntax(detail: "Generated marker comment limit reached.") }
+                    guard comments <= 10_000 else { throw LintUnsupportedSyntax(.generatedMarkerCommentLimit) }
                     guard closed else { return }
                     let text = projection.bytes[comment.lowerBound..<comment.upperBound]
                     let start = text.elementsEqual("<!-- gmsetzer:toc:start -->".utf8)
@@ -48,16 +48,16 @@ struct GeneratedRegionFacts {
                           source[beginning..<range.lowerBound].allSatisfy({ $0 == 32 || $0 == 9 }),
                           source[range.upperBound..<line.end].allSatisfy({ $0 == 32 || $0 == 9 }) else { return }
                     if start {
-                        guard opening == nil else { throw LintUnsupportedSyntax(detail: "Nested native TOC markers.") }
+                        guard opening == nil else { throw LintUnsupportedSyntax(.nestedTocMarkers) }
                         opening = line
                     } else {
-                        guard let first = opening else { throw LintUnsupportedSyntax(detail: "Native TOC closing marker has no opening marker.") }
-                        guard values.count < 1000 else { throw LintUnsupportedSyntax(detail: "Document generated regions exceed 1000 entries.") }
+                        guard let first = opening else { throw LintUnsupportedSyntax(.unopenedTocMarker) }
+                        guard values.count < 1000 else { throw LintUnsupportedSyntax(.generatedRegionLimit) }
                         values.append(.init(kind: .toc, range: SourceRange(first.next, line.start))); opening = nil
                     }
                 }
             }
-            guard opening == nil else { throw LintUnsupportedSyntax(detail: "Native TOC opening marker has no closing marker.") }
+            guard opening == nil else { throw LintUnsupportedSyntax(.unclosedTocMarker) }
             regions = values
         }
         ranges = LintRanges(regions.map(\.range))

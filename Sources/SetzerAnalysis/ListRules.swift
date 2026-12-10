@@ -118,7 +118,7 @@ extension RecommendedRule {
         // indentation, or treat a definition marker as surrounding prose.
         if setting.profile != .markdownlint, [.listIndentConsistency, .unorderedListIndent, .listContentIndent, .topLevelListIndent, .blankLinesAroundLists].contains(id),
            facts.lists.groups.contains(where: \.inFootnote) {
-            throw LintUnsupportedSyntax(detail: "List indentation and boundary checks inside footnote definitions need projected container columns.")
+            throw LintUnsupportedSyntax(.footnoteListProjection)
         }
         let source = facts.document.source
         var firstBullet: UInt8?, depthBullets: [Int: UInt8] = [:], firstDelimiter: UInt8?, firstCheck: UInt8?

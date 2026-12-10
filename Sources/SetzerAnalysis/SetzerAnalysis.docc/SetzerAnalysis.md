@@ -23,6 +23,9 @@ Workspace reports expose coded, localisable issues through
 ``WorkspaceLintReport/codedIssues``; ``LintWorkspaceError`` exposes its code and
 message. ``LintMessages`` supplies English/German text. Legacy report `issues`
 and error `detail` strings retain each message's exact English default text.
+``LintSkippedRule/message`` adds the same explicit language lookup for rule
+skips, retaining the legacy detail and preserving structured arguments through
+cached workspace failures. Typed metadata skips reuse their original messages.
 
 `NativeAnalysisMessages` supports explicit English/German lookup. Unknown
 language tags, keys or invalid arguments retain a message's default text.

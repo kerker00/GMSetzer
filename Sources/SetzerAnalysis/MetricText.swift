@@ -81,7 +81,7 @@ struct MetricText {
         let document = facts.document
         var units: [Unit] = [], pending = [node], remaining = 1_000_000
         func append(_ text: String, ranges: [SourceRange], fallback: SourceRange) throws {
-            guard text.utf8.count <= remaining else { throw LintUnsupportedSyntax(detail: "Metric projection exceeds its byte/scalar budget.") }
+            guard text.utf8.count <= remaining else { throw LintUnsupportedSyntax(.metricTextProjectionLimit) }
             remaining -= text.utf8.count
             let source = ranges.flatMap { Array(document.source[$0.lowerBound..<$0.upperBound]) }
             let exact = source.elementsEqual(text.utf8)
@@ -111,7 +111,7 @@ struct MetricText {
         if raw {
             let value = document.nodes[node]
             let ranges = value.sourceSegments.isEmpty ? [value.range] : value.sourceSegments
-            guard ranges.reduce(0, { $0 + $1.count }) <= remaining else { throw LintUnsupportedSyntax(detail: "Raw metric projection exceeds its byte budget.") }
+            guard ranges.reduce(0, { $0 + $1.count }) <= remaining else { throw LintUnsupportedSyntax(.metricRawProjectionLimit) }
             try append(String(decoding: ranges.flatMap { Array(document.source[$0.lowerBound..<$0.upperBound]) }, as: UTF8.self), ranges: ranges, fallback: value.range)
         } else {
             while let next = pending.popLast() {
@@ -139,7 +139,7 @@ struct MetricText {
         for index in units.indices.dropFirst() {
             guard units[index - 1].range.lowerBound <= units[index].range.lowerBound,
                   units[index - 1].range.upperBound <= units[index].range.upperBound else {
-                throw LintUnsupportedSyntax(detail: "Metric text needs source-ordered scalar provenance.")
+                throw LintUnsupportedSyntax(.missingMetricProvenance)
             }
         }
         return Self(units)

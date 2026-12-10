@@ -87,7 +87,7 @@ extension RecommendedRule {
     func linkDetails(_ facts: RecommendedFacts, _ setting: LintEffectiveRule, _ sink: inout LintSink) throws {
         guard Self.linkDetailIDs.contains(id) else { return }
         let declared = Set(facts.context.extensions.map(Self.asciiLowercased)).union([Self.asciiLowercased(facts.context.dialect.identifier)])
-        if !declared.isDisjoint(with: Self.foreignGrammars) { throw LintUnsupportedSyntax(detail: "Foreign grammar is outside the native link/reference source profile.") }
+        if !declared.isDisjoint(with: Self.foreignGrammars) { throw LintUnsupportedSyntax(.foreignLinkGrammar) }
         if id == .bareURL || id == .reversedLink { try literalLinks(facts, setting, &sink); return }
         if id == .headingAnchorCollision {
             var first: [[UInt8]: SourceRange] = [:]

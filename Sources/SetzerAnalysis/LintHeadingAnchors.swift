@@ -11,7 +11,7 @@ struct LintHeadingAnchors {
         var entries: [String] = [], headings: [Int: String] = [:]
         var slugs: Set<[UInt8]> = [], suffixes: [[UInt8]: Int] = [:], complete = true, bytes = 0
         func append(_ text: String) throws {
-            guard entries.count < 100_000, text.utf8.count <= 1_000_000 - bytes else { throw LintUnsupportedSyntax(detail: "Document anchor index exceeds 100000 entries or 1000000 bytes.") }
+            guard entries.count < 100_000, text.utf8.count <= 1_000_000 - bytes else { throw LintUnsupportedSyntax(.documentAnchorLimit) }
             try reserve(text.utf8.count)
             entries.append(text); bytes += text.utf8.count
         }

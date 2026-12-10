@@ -74,7 +74,18 @@ public struct LintSkipReason: RawRepresentable, Hashable, Sendable {
 public struct LintSkippedRule: Hashable, Sendable {
     public let rule: LintRuleID
     public let reason: LintSkipReason
+    /// Legacy detail; also retained verbatim as `message.defaultText`.
     public let detail: String
+    /// Localise with `LintMessages`. The default text is exactly `detail`;
+    /// reason identifiers and host-supplied values remain structured arguments.
+    public let message: DiagnosticMessage
+
+    init(rule: LintRuleID, reason: LintSkipReason, detail: String, message: DiagnosticMessage? = nil) {
+        self.rule = rule
+        self.reason = reason
+        self.detail = detail
+        self.message = message ?? LintMessages.skipMessage(reason: reason, detail: detail)
+    }
 }
 
 /// One finding with its rule identity and fix metadata.
@@ -186,7 +197,8 @@ public enum LintAnalyzer {
                     completeness = .findingLimitReached
                     break
                 } catch let problem as LintUnsupportedSyntax {
-                    skipped.append(LintSkippedRule(rule: setting.id, reason: .unsupportedSyntax, detail: problem.detail))
+                    skipped.append(LintSkippedRule(rule: setting.id, reason: .unsupportedSyntax,
+                                                   detail: problem.detail, message: problem.message))
                     completeness = .incompleteContext
                 }
             }

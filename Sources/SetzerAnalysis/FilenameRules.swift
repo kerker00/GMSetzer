@@ -16,7 +16,7 @@ extension ProjectRule {
             for directory in configured {
                 let root = directory.utf8.elementsEqual([46])
                 guard root || LintDocumentKey(path: directory)?.rawValue.utf8.elementsEqual(directory.utf8) == true else {
-                    throw LintUnsupportedSyntax(detail: "Expected a normalized relative directory or .")
+                    throw LintUnsupportedSyntax(.invalidRelativeDirectory)
                 }
                 let bytes = root ? [] : Array(directory.utf8)
                 if parent == bytes || (setting.options.flag("recursive") && (bytes.isEmpty || parent.starts(with: bytes + [47]))) { allowed = true }
@@ -26,13 +26,13 @@ extension ProjectRule {
             let allowed = setting.options.strings("extensions")
             try Self.validateList(allowed)
             guard !allowed.isEmpty, allowed.allSatisfy({ !$0.isEmpty && !$0.utf8.contains(46) && !$0.utf8.contains(47) }) else {
-                throw LintUnsupportedSyntax(detail: "Extensions must be nonempty suffixes without dots or slashes.")
+                throw LintUnsupportedSyntax(.invalidExtensionSuffix)
             }
             invalid = dot == nil || !allowed.contains { $0.utf8.elementsEqual(suffix.utf8) }
         case .fileNameArticles:
             let articles = setting.options.strings("articles")
             try Self.validateList(articles)
-            guard articles.allSatisfy({ !$0.isEmpty }) else { throw LintUnsupportedSyntax(detail: "Articles must be nonempty.") }
+            guard articles.allSatisfy({ !$0.isEmpty }) else { throw LintUnsupportedSyntax(.emptyArticles) }
             let bytes = Array(stem.lowercased().utf8)
             invalid = articles.contains { value in
                 let article = Array(value.lowercased().utf8)
@@ -60,7 +60,7 @@ extension ProjectRule {
     }
     static func validateList(_ values: [String]) throws {
         guard values.count <= 256, values.reduce(0, { $0 + $1.utf8.count }) <= 16_384 else {
-            throw LintUnsupportedSyntax(detail: "Project option list exceeds 256 entries or 16384 bytes.")
+            throw LintUnsupportedSyntax(.projectOptionListLimit)
         }
     }
 }

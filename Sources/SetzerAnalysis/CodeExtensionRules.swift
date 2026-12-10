@@ -10,7 +10,7 @@ extension RecommendedRule {
                 guard !sink.isCancelled() else { throw LintStop.cancelled }
                 guard case .custom(_, _, let attributes) = document.nodes[index].data,
                       case .string(let type) = attributes["type"] else {
-                    throw LintUnsupportedSyntax(detail: "Callout payload has no type string.")
+                    throw LintUnsupportedSyntax(.missingCalloutType)
                 }
                 if !allowed.contains(Self.asciiLowercased(type)) {
                     try emit(Self.firstLine(facts, of: index), setting: setting, sink: &sink, arguments: ["type": .string(type)])
@@ -21,7 +21,7 @@ extension RecommendedRule {
                 guard !sink.isCancelled() else { throw LintStop.cancelled }
                 let node = document.nodes[index]
                 guard case .custom(_, _, let attributes) = node.data, case .string(let format) = attributes["format"],
-                      ["display", "fenced"].contains(format) else { throw LintUnsupportedSyntax(detail: "Unknown display-math payload format.") }
+                      ["display", "fenced"].contains(format) else { throw LintUnsupportedSyntax(.unknownDisplayMathFormat) }
                 let first = facts.line(containing: node.range.lowerBound)
                 let last = facts.line(containing: max(node.range.lowerBound, node.range.upperBound - 1))
                 if id == .blankLinesAroundMath {

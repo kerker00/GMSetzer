@@ -80,7 +80,7 @@ extension RecommendedRule {
     func tablesFootnotes(_ facts: RecommendedFacts, _ setting: LintEffectiveRule, _ sink: inout LintSink) throws {
         guard Self.tableFootnoteIDs.contains(id) else { return }
         let declared = Set(facts.context.extensions.map(Self.asciiLowercased)).union([Self.asciiLowercased(facts.context.dialect.identifier)])
-        if !declared.isDisjoint(with: Self.foreignGrammars) { throw LintUnsupportedSyntax(detail: "Foreign grammar is outside the native table/footnote source profile.") }
+        if !declared.isDisjoint(with: Self.foreignGrammars) { throw LintUnsupportedSyntax(.foreignTableGrammar) }
         switch id {
         case .orphanedTableRows: try orphanedRows(facts, setting, &sink)
         case .emptyFootnoteDefinition, .footnoteAfterPunctuation, .footnoteDefinitionOrder, .footnoteLabelSequence, .footnoteUnused:

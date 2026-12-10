@@ -88,10 +88,10 @@ extension RecommendedRule {
     func frontmatter(_ facts: RecommendedFacts, _ setting: LintEffectiveRule, _ sink: inout LintSink) throws {
         guard Self.frontmatterIDs.contains(id) else { return }
         let declared = Set(facts.context.extensions.map(Self.asciiLowercased)).union([Self.asciiLowercased(facts.context.dialect.identifier)])
-        if !declared.isDisjoint(with: Self.foreignGrammars) { throw LintUnsupportedSyntax(detail: "Foreign grammar is outside the native metadata profile.") }
+        if !declared.isDisjoint(with: Self.foreignGrammars) { throw LintUnsupportedSyntax(.foreignMetadataGrammar) }
         let result = facts.metadata(isCancelled: sink.isCancelled)
         if result.issues.contains(where: { $0.code == .cancelled }) { throw LintStop.cancelled }
-        if let issue = result.issues.first { throw LintUnsupportedSyntax(detail: issue.message.defaultText) }
+        if let issue = result.issues.first { throw LintUnsupportedSyntax(message: issue.message) }
         let view = facts.metadataView(result.metadata)
         switch id {
         case .blankLineAfterFrontmatter, .frontmatterBlankLines: try metadataBlankLines(facts, view, setting, &sink)

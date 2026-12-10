@@ -96,11 +96,11 @@ The current acceptance state distinguishes code, execution and publication:
 
 WP23 and WP24 are merged; #68 (`7eb9ed6`) includes the owner-selected 53-rule
 compatibility profile and scoped reference acceptance. The owner selected a
-separate WP23b review-correction package next. Steps 1–6 are implemented locally
+separate WP23b review-correction package next. Steps 1–7 are implemented locally
 on `fix/lint-review-corrections-wp23b`: F2 suppression-audit skips, F5/F7 YAML,
-F6 duplicate JSON keys, F3 exact glob spelling/scalar wildcards and F4a
-coded/localizable workspace issues and errors. The next step is F4b's
-localizable rule skip details.
+F6 duplicate JSON keys, F3 exact glob spelling/scalar wildcards and F4a/F4b
+coded/localizable workspace issues, errors and rule skip details. The next step
+is F9's reachable fix-all errors and their contract.
 WP25 platform/performance acceptance and WP26 release preparation
 follow; 1.1 is not release-accepted.
 Full benchmarks/long differential campaigns require the owner's
@@ -754,8 +754,8 @@ completion of the remaining steps is implied by a local correction.
 | 4 | F6 | Preserve native first-wins duplicate handling; use last-wins for markdownlint import, retaining the issue. | Implemented locally; focused validation below |
 | 5 | F3 | Byte-exact glob identity with scalar wildcards and explicit host spelling guidance; near-match hints deferred. | Implemented locally; focused validation below |
 | 6 | F4a | Add coded/localizable workspace issues and errors, preserving string access. | Implemented locally; focused validation below |
-| 7 | F4b | Add localizable rule skip details. | Next |
-| 8 | F9 | Verify and document reachable fix-all errors. | Planned |
+| 7 | F4b | Add localizable rule skip details. | Implemented locally; focused validation below |
+| 8 | F9 | Verify and document reachable fix-all errors. | Next |
 | 9 | F8 | Separate duplicate edit accounting from bounded planning work. | Planned |
 | 10 | F1 | Opt-in conflict deferral in fix-all; preserve the default stop policy and atomic plans. | Planned |
 
@@ -853,6 +853,30 @@ Six warning-as-error DocC archives build; the frozen 1.0 API check passes at
 1529 source declarations (36 additions since F3). No analysis outcome, limit or
 host-validation policy changed. Full-suite and Linux checks remain reserved for
 the combined correction package.
+
+F4b adds a nonoptional `LintSkippedRule.message`, preserving `detail` verbatim
+as the message's default text. Six reason templates cover prerequisites,
+unknown rules and deferred suppression auditing; 126 explicitly keyed
+unsupported-input templates cover native and compatibility rule checks.
+Dynamic values remain structured arguments. Existing typed metadata issues keep
+their message rather than losing its key at the skip boundary. Workspace
+failure caches and deferred errors retain the complete message. No rule
+selection, finding, skip reason, work limit or completeness policy changes.
+
+On macOS arm64 / Swift 6.4.2,
+`swift test --disable-sandbox --filter '(LintSkipMessageTests|LintAnalyzerTests|WorkspaceLintTests|CompletionRuleTests|MetadataSchemaTests|LintMessagesTests|MetricStructureTests|MarkdownlintProfileTests)'`
+passes 104 tests in eight suites. Seven new tests cover all unsupported-message
+templates and reason paths, built-in prerequisite skips, German rendering,
+argument preservation, missing-argument/language fallback, representative local
+path errors, generated includes, cached workspace failures and typed metadata
+propagation. A source comparison against F4a verifies that 112 literal throw
+sites and the cached derived-limit text preserve their English spelling, and
+that all 126 message codes have source call sites. An argument audit checks all
+130 constructor sites against their template placeholders. A focused rerun of
+22 analyzer/skip/workspace-message tests passes after adding custom-key fallback
+assertions. Six DocC archives build with warnings as errors, and the frozen 1.0
+API check passes at 1530 source declarations (one additive message property).
+Full-suite and Linux checks remain reserved for the combined correction package.
 
 ### WP24 reference execution and compatibility profile (merged)
 

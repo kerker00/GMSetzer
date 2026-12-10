@@ -129,7 +129,7 @@ extension RecommendedRule {
     func metricRules(_ facts: RecommendedFacts, _ setting: LintEffectiveRule, _ sink: inout LintSink) throws {
         guard Self.metricIDs.contains(id) else { return }
         let declared = Set(facts.context.extensions.map(Self.asciiLowercased)).union([Self.asciiLowercased(facts.context.dialect.identifier)])
-        guard declared.isDisjoint(with: Self.foreignGrammars) else { throw LintUnsupportedSyntax(detail: "Foreign grammar is outside the native metric profile.") }
+        guard declared.isDisjoint(with: Self.foreignGrammars) else { throw LintUnsupportedSyntax(.foreignMetricGrammar) }
         if id == .requiredHeadings, setting.options.strings("headings").isEmpty { return }
         if id == .maxFileLength { try metricFileLength(facts, setting, &sink); return }
         if id == .tokenBudget { try metricTokenBudget(facts, setting, &sink); return }

@@ -2133,8 +2133,27 @@ let texts = report.codedIssues.map {
 // error.detail == error.message.defaultText for LintWorkspaceError
 ```
 
-Rule skip details remain separate; their localisable messages are the next
-review-correction step, not part of this workspace-message API.
+Rule skips remain in each document report's `skippedRules`. Every
+`LintSkippedRule.message` has a stable key and keeps the existing `detail`
+verbatim as `defaultText`. `LintMessages.text(for:languageTag:)` supplies
+English/German text without rerunning analysis. Prerequisite, unknown-rule and
+deferred suppression-audit messages use `gmsetzer.lint.skip.reason.*` keys;
+requirement, extension, scope and completeness identifiers remain arguments.
+Unsupported-input messages use `gmsetzer.lint.skip.unsupported.*` keys with
+structured path, grammar, lexicon or status arguments. Paths retain their exact
+Unicode spelling. Existing typed metadata messages keep their original keys and
+arguments instead of being wrapped as English text. Cached workspace failures
+retain the same message on subsequent checks. Unknown keys/languages or missing
+arguments fall back to `defaultText`. Skip reasons, completeness and findings
+are unchanged.
+
+```swift
+let skippedTexts = report.documents.flatMap { document in
+    document.report.skippedRules.map {
+        LintMessages.text(for: $0.message, languageTag: "de")
+    }
+}
+```
 
 Workspace controls clamp to 10,000 documents and 256 MiB supplied document source;
 preflight additionally caps 1,000,000 AST nodes, 4096-byte keys/fact destinations,

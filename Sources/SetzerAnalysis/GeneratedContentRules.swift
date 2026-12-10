@@ -6,7 +6,7 @@ extension CompletionRule {
     func generated(_ walk: LintWalk, _ setting: LintEffectiveRule, _ sink: inout LintSink) throws {
         let facts = walk.recommended
         if id == .tocSync, setting.options.integer("minimum_level") > setting.options.integer("maximum_level") {
-            throw LintUnsupportedSyntax(detail: "TOC minimum level exceeds maximum level.")
+            throw LintUnsupportedSyntax(.invalidTocLevels)
         }
         let declared = try facts.generatedRegions(isCancelled: sink.isCancelled)
         let kind: LintGeneratedRegionKind = id == .tocSync ? .toc : id == .catalogSync ? .catalog : id == .includeSync ? .include : .build
@@ -16,16 +16,16 @@ extension CompletionRule {
             return
         }
         let ending = Self.generatedLineEnding(facts.document.source)
-        var toc: [UInt8]?, workBytes = 0, entries = 0, incomplete: String?
+        var toc: [UInt8]?, workBytes = 0, entries = 0, incomplete: LintUnsupportedSyntax?
         for region in regions {
             if sink.isCancelled() { throw LintStop.cancelled }
             do {
-                guard region.range.count <= 1_000_000 else { throw LintUnsupportedSyntax(detail: "Generated body exceeds 1000000 source bytes.") }
+                guard region.range.count <= 1_000_000 else { throw LintUnsupportedSyntax(.generatedBodyLimit) }
                 let expected: [UInt8]
                 var related: [LintLocation] = []
                 if kind == .toc {
                     guard region.inputs.isEmpty, region.inputRange == nil, region.contentKey == nil, region.inputSnapshots.isEmpty else {
-                        throw LintUnsupportedSyntax(detail: "TOC regions have no external inputs or output receipt.")
+                        throw LintUnsupportedSyntax(.unexpectedTocInputs)
                     }
                     if let toc { expected = toc }
                     else {
@@ -37,58 +37,58 @@ extension CompletionRule {
                     }
                 } else {
                     guard let workspace = walk.workspace, let key = walk.context.key else { return }
-                    guard Set(region.inputs).count == region.inputs.count else { throw LintUnsupportedSyntax(detail: "Generated region repeats an input key.") }
+                    guard Set(region.inputs).count == region.inputs.count else { throw LintUnsupportedSyntax(.repeatedGeneratedInput) }
                     entries += region.inputs.count
-                    guard entries <= 100_000 else { throw LintUnsupportedSyntax(detail: "Generated rule exceeds 100000 input visits.") }
+                    guard entries <= 100_000 else { throw LintUnsupportedSyntax(.generatedInputVisitLimit) }
                     for input in region.inputs {
                         if sink.isCancelled() { throw LintStop.cancelled }
                         try workspace.edge(from: key, to: input, kind: kind == .catalog ? .catalog : kind == .include ? .include : .build, location: .source(region.range))
                     }
                     if kind == .catalog {
                         guard region.inputRange == nil, region.contentKey == nil, region.inputSnapshots.isEmpty else {
-                            throw LintUnsupportedSyntax(detail: "Catalog regions take document keys only.")
+                            throw LintUnsupportedSyntax(.invalidCatalogInputs)
                         }
                         var lines: [String] = [], bytes = 0
                         for input in region.inputs {
                             try workspace.poll()
-                            guard workspace.byKey[input] != nil else { throw LintUnsupportedSyntax(detail: "Catalog input parse was not supplied: " + input.rawValue) }
+                            guard workspace.byKey[input] != nil else { throw LintUnsupportedSyntax(.missingCatalogParse, arguments: ["document": .string(input.rawValue)]) }
                             let source = workspace.facts(input), excluded = try source.generatedRegions(isCancelled: sink.isCancelled).ranges
                             guard let heading = source.nodes(.heading).first(where: { source.parents[$0] == 0 && !excluded.intersects(source.document.nodes[$0].range) }) else {
-                                throw LintUnsupportedSyntax(detail: "Catalog input has no top-level title outside generated regions: " + input.rawValue)
+                                throw LintUnsupportedSyntax(.missingCatalogTitle, arguments: ["document": .string(input.rawValue)])
                             }
                             let title = try Self.generatedLabel(source.text(heading))
                             let line = "- [" + title + "](" + (try Self.relativeDestination(from: key, to: input)) + ")"
                             bytes += line.utf8.count + ending.count
-                            guard bytes <= 1_000_000 else { throw LintUnsupportedSyntax(detail: "Catalog output exceeds 1000000 bytes.") }
+                            guard bytes <= 1_000_000 else { throw LintUnsupportedSyntax(.catalogOutputLimit) }
                             lines.append(line); related.append(.init(document: input, location: .source(source.document.nodes[heading].range)))
                         }
                         expected = Self.generatedLines(lines, ending: ending)
                     } else if kind == .include {
                         guard region.inputs.count == 1, region.contentKey == nil, region.inputSnapshots.isEmpty else {
-                            throw LintUnsupportedSyntax(detail: "Include regions need exactly one current source input.")
+                            throw LintUnsupportedSyntax(.invalidIncludeInputs)
                         }
                         let input = region.inputs[0]
-                        guard let document = workspace.byKey[input]?.document else { throw LintUnsupportedSyntax(detail: "Include input parse was not supplied: " + input.rawValue) }
+                        guard let document = workspace.byKey[input]?.document else { throw LintUnsupportedSyntax(.missingIncludeParse, arguments: ["document": .string(input.rawValue)]) }
                         let range = region.inputRange ?? SourceRange(0, document.source.count)
                         try workspace.validateInputRange(range, key: input)
-                        guard range.count <= 1_000_000 else { throw LintUnsupportedSyntax(detail: "Included source slice exceeds 1000000 bytes.") }
+                        guard range.count <= 1_000_000 else { throw LintUnsupportedSyntax(.includeSliceLimit) }
                         guard range.count <= (16 << 20) - workBytes,
                               region.range.count <= (16 << 20) - workBytes - range.count else { throw GeneratedComparisonStop.limit }
                         expected = Array(document.source[range.lowerBound..<range.upperBound]); related = [.init(document: input, location: .source(range))]
                     } else {
                         guard region.inputRange == nil, let contentKey = region.contentKey,
                               Set(region.inputSnapshots.keys) == Set(region.inputs) else {
-                            throw LintUnsupportedSyntax(detail: "Build regions require output and exact identities for every declared input.")
+                            throw LintUnsupportedSyntax(.invalidBuildInputs)
                         }
                         for input in region.inputs {
                             try workspace.poll()
-                            guard workspace.byKey[input] != nil else { throw LintUnsupportedSyntax(detail: "Build input parse was not supplied: " + input.rawValue) }
+                            guard workspace.byKey[input] != nil else { throw LintUnsupportedSyntax(.missingBuildParse, arguments: ["document": .string(input.rawValue)]) }
                             let identity = workspace.identity(input)
                             try workspace.poll()
-                            guard identity == region.inputSnapshots[input] else { throw LintUnsupportedSyntax(detail: "Build receipt input is stale: " + input.rawValue) }
+                            guard identity == region.inputSnapshots[input] else { throw LintUnsupportedSyntax(.staleBuildInput, arguments: ["document": .string(input.rawValue)]) }
                         }
-                        guard let output = workspace.snapshot.generatedContent[contentKey] else { throw LintUnsupportedSyntax(detail: "Build output bytes were not supplied: " + contentKey.rawValue) }
-                        guard output.count <= 1_000_000 else { throw LintUnsupportedSyntax(detail: "Build output exceeds 1000000 bytes.") }
+                        guard let output = workspace.snapshot.generatedContent[contentKey] else { throw LintUnsupportedSyntax(.missingBuildOutput, arguments: ["document": .string(contentKey.rawValue)]) }
+                        guard output.count <= 1_000_000 else { throw LintUnsupportedSyntax(.buildOutputLimit) }
                         expected = output
                         related = region.inputs.map { .init(document: $0, location: .document) }
                     }
@@ -100,25 +100,25 @@ extension CompletionRule {
                     try emit(.source(region.range), kind.rawValue, setting: setting, related: related, sink: &sink)
                 }
             } catch GeneratedComparisonStop.limit {
-                throw LintUnsupportedSyntax(detail: "Generated comparison exceeds 16 MiB per rule and document.")
-            } catch let problem as LintUnsupportedSyntax { incomplete = problem.detail }
+                throw LintUnsupportedSyntax(.generatedComparisonLimit)
+            } catch let problem as LintUnsupportedSyntax { incomplete = problem }
         }
-        if let incomplete { throw LintUnsupportedSyntax(detail: incomplete) }
+        if let incomplete { throw incomplete }
     }
 
     private func tocBytes(_ facts: RecommendedFacts, _ declared: GeneratedRegionFacts, _ setting: LintEffectiveRule,
                           policy: LintSlugPolicy, ending: [UInt8], isCancelled: @escaping @Sendable () -> Bool) throws -> [UInt8] {
         let anchors = try LintHeadingAnchors(facts, policy: policy, excluding: declared.ranges, isCancelled: isCancelled)
-        guard anchors.complete else { throw LintUnsupportedSyntax(detail: "TOC slug policy declined a heading.") }
+        guard anchors.complete else { throw LintUnsupportedSyntax(.declinedTocSlug) }
         let minimum = setting.options.integer("minimum_level"), maximum = setting.options.integer("maximum_level")
         var lines: [String] = [], bytes = 0
         for index in facts.nodes(.heading) where !declared.ranges.intersects(facts.document.nodes[index].range) {
             if isCancelled() { throw LintStop.cancelled }
             guard case .heading(let level) = facts.document.nodes[index].data, level >= minimum && level <= maximum else { continue }
-            guard let slug = anchors.headings[index], !slug.isEmpty else { throw LintUnsupportedSyntax(detail: "TOC heading has no nonempty slug.") }
+            guard let slug = anchors.headings[index], !slug.isEmpty else { throw LintUnsupportedSyntax(.emptyTocSlug) }
             let line = String(repeating: "  ", count: level - minimum) + "- [" + (try Self.generatedLabel(facts.text(index))) + "](#" + Self.encodeDestination(slug) + ")"
             bytes += line.utf8.count + ending.count
-            guard lines.count < 100_000, bytes <= 1_000_000 else { throw LintUnsupportedSyntax(detail: "TOC output exceeds 100000 entries or 1000000 bytes.") }
+            guard lines.count < 100_000, bytes <= 1_000_000 else { throw LintUnsupportedSyntax(.tocOutputLimit) }
             lines.append(line)
         }
         return Self.generatedLines(lines, ending: ending)
@@ -135,9 +135,9 @@ extension CompletionRule {
         return Array(lines.map { Array($0.utf8) }.joined(separator: ending)) + ending
     }
     static func generatedLabel(_ title: String) throws -> String {
-        guard title.utf8.count <= 16_384 else { throw LintUnsupportedSyntax(detail: "Generated label exceeds 16384 bytes.") }
+        guard title.utf8.count <= 16_384 else { throw LintUnsupportedSyntax(.generatedLabelLimit) }
         let bytes = Array(title.utf8.split(whereSeparator: { [UInt8(32), 9, 10, 13].contains($0) }).joined(separator: [32]))
-        guard !bytes.isEmpty, !bytes.contains(where: { $0 < 32 || $0 == 127 }) else { throw LintUnsupportedSyntax(detail: "Generated label is empty or contains controls.") }
+        guard !bytes.isEmpty, !bytes.contains(where: { $0 < 32 || $0 == 127 }) else { throw LintUnsupportedSyntax(.invalidGeneratedLabel) }
         var output: [UInt8] = []
         for byte in bytes {
             if (33...47).contains(byte) || (58...64).contains(byte) || (91...96).contains(byte) || (123...126).contains(byte) { output.append(92) }
@@ -156,7 +156,7 @@ extension CompletionRule {
     }
     static func relativeDestination(from source: LintDocumentKey, to target: LintDocumentKey) throws -> String {
         guard !source.rawValue.utf8.contains(where: { $0 < 32 || $0 == 127 }), !target.rawValue.utf8.contains(where: { $0 < 32 || $0 == 127 }) else {
-            throw LintUnsupportedSyntax(detail: "Generated paths cannot contain controls.")
+            throw LintUnsupportedSyntax(.generatedPathControls)
         }
         let parent = source.rawValue.utf8.split(separator: 47).dropLast().map(Array.init), parts = target.rawValue.utf8.split(separator: 47).map(Array.init)
         var common = 0

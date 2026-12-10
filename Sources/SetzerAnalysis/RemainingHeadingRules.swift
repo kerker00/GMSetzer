@@ -9,7 +9,7 @@ extension CompletionRule {
                 let filename = Array(facts.context.key!.fileName.utf8), dot = filename.lastIndex(of: 46)
                 let stem = String(decoding: dot.map { filename[..<$0] } ?? filename[...], as: UTF8.self)
                 let expected = Self.titleWords(stem, separators: setting.options.flag("separators"), sensitive: setting.options.flag("match_case"))
-                guard !expected.isEmpty else { throw LintUnsupportedSyntax(detail: "Filename heading needs a nonempty filename stem.") }
+                guard !expected.isEmpty else { throw LintUnsupportedSyntax(.emptyFilenameStem) }
                 if let first, case .heading(let level) = facts.document.nodes[first].data,
                    level == setting.options.integer("level"),
                    Self.titleWords(facts.text(first), separators: false, sensitive: setting.options.flag("match_case")) == expected { return }
@@ -35,7 +35,7 @@ extension CompletionRule {
             let allowed = setting.options.strings("allowed")
             try ProjectRule.validateList(allowed)
             let names = ["emphasis", "strong", "strikethrough", "code", "link", "image", "html"]
-            guard allowed.allSatisfy(names.contains) else { throw LintUnsupportedSyntax(detail: "Unknown inline heading formatting kind.") }
+            guard allowed.allSatisfy(names.contains) else { throw LintUnsupportedSyntax(.unknownInlineHeadingFormat) }
             for heading in facts.nodes(.heading) {
                 var pending = Array(facts.document.children(of: heading).reversed())
                 while let index = pending.popLast() {
@@ -55,7 +55,7 @@ extension CompletionRule {
                 let node = facts.document.nodes[paragraph]
                 let size = node.sourceSegments.isEmpty ? node.range.count : node.sourceSegments.reduce(0) { $0 + $1.count }
                 count += 1
-                guard count <= 100_000, size <= 1_000_000 - bytes else { throw LintUnsupportedSyntax(detail: "Heading-like paragraph projection limit reached.") }
+                guard count <= 100_000, size <= 1_000_000 - bytes else { throw LintUnsupportedSyntax(.headingParagraphProjectionLimit) }
                 bytes += size
                 let projection = LintProjection(facts.document, node: paragraph), source = projection.bytes
                 var at = source.starts(with: [0xEF, 0xBB, 0xBF]) ? 3 : 0, spaces = 0
@@ -82,7 +82,7 @@ extension CompletionRule {
         for index in facts.nodes(.heading) {
             if sink.isCancelled() { throw LintStop.cancelled }
             let text = facts.text(index); bytes += text.utf8.count
-            guard bytes <= 1_000_000 else { throw LintUnsupportedSyntax(detail: "Heading capitalization exceeds 1000000 decoded bytes.") }
+            guard bytes <= 1_000_000 else { throw LintUnsupportedSyntax(.headingCapitalizationLimit) }
             let scalars = Array(text.unicodeScalars)
             var at = 0, seen = false, invalid = false
             while at < scalars.count {
