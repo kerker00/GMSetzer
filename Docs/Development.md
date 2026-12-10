@@ -52,7 +52,7 @@ Since 4 December 2026 CI runs only for release tags and on manual dispatch
 | WP21 workspace analysis | #65 / `613e202` | Twelve native workspace/filename rules; supplied parses, resources, HTTP receipts and navigation; exact keys, selectable base slugs, cross-file locations and dependency edges. No I/O, fixes, preset or alias changes. | 143 independently authored rule cases and nineteen focused workspace/API tests. macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3: Debug and Release pass 487 tests each (474 in 50 suites plus 13 corpus tests); all 652 CommonMark and 672 GFM IDs protected. Tools: 103 tests; ledger; six DocC archives; frozen API 1340 declarations, additive; documentation example typechecks; pinned reference --check unchanged at 884 cases and 64 configurations. Minimum Swift 6.2, Apple cross-builds, consumer UI, new benchmarks and foreign workspace/filename parity not checked. |
 | WP22 remaining rules | #66 / `58d0aae` | Four generated-content profiles (TOC, catalog, exact includes and supplied build receipts), six outstanding heading profiles, explicit generated regions and full-snapshot identity foundation brought forward from WP23. All 168 planned native IDs exist; presets/aliases unchanged; no new edits or I/O. | 125 own rule cases, 267 own byte/digest cases and sixteen typed API/control/regression tests. macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3: Debug and Release pass 503 tests each (490 in 51 suites plus 13 corpus tests); all 652 CommonMark and 672 GFM IDs protected. Tools: 103 tests; ledger; six DocC archives; frozen API 1371 declarations, additive; documentation example typechecks; pinned reference --check unchanged at 884 cases and 64 configurations. Minimum Swift 6.2, Apple cross-builds, independent exact-revision client, fresh all-rule timings and full foreign parity not checked. |
 | WP23 fix planner | #67 / `c6075a3` | Parser-independent multi-document transaction planning, explicit policy/consent skips, whole-source validation, and parse-owning bounded fix-all with semantic checks and fresh reports. No rule/preset/alias changes or I/O. | 56 own planner fixtures, 225 independent interval-pair checks and 31 focused Swift tests. macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3: Debug and Release pass 534 tests each (521 in 53 suites plus 13 corpus tests), protecting all 652 CommonMark and 672 GFM IDs. Tools: 103 tests; ledger; six DocC archives; frozen API 1485 declarations, additive; guide example typechecks/executes; pinned reference --check unchanged at 884 cases and 64 configurations. Minimum Swift 6.2, Apple cross-builds, independent exact-revision client, benchmarks and full foreign parity not checked. |
-| WP24 reference acceptance | Branch source `27f1277`, prepared for owner review | Seven frozen catalogues audited; explicit native-profile boundaries and separate compatibility mode for all 53 markdownlint rules. Source is on the feature branch, not main. | macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3: 543 tests each in Debug and Release (530 in 55 suites plus 13 corpus tests), protecting 652 CommonMark and 672 GFM IDs. Tools 103; probe 8; Node protocol 8; six DocC archives; frozen API 1492 declarations, additive. 6,700 observations / 427 entries / 683 option fields; the markdownlint profile has 1,336 matching observations, every published option field and no normalized-range/schema differences, with three explicit oracle errors. [Receipt](Validation/L11/reference-acceptance/validation.json). WP25 and WP26 gates remain open. |
+| WP24 reference acceptance | #68 / `7eb9ed6` | Seven frozen catalogues audited; explicit native-profile boundaries and separate compatibility mode for all 53 markdownlint rules. Merged; validation binds source `27f1277`. | macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3: 543 tests each in Debug and Release (530 in 55 suites plus 13 corpus tests), protecting 652 CommonMark and 672 GFM IDs. Tools 103; probe 8; Node protocol 8; six DocC archives; frozen API 1492 declarations, additive. 6,700 observations / 427 entries / 683 option fields; the markdownlint profile has 1,336 matching observations, every published option field and no normalized-range/schema differences, with three explicit oracle errors. [Receipt](Validation/L11/reference-acceptance/validation.json). WP25 and WP26 gates remain open. |
 
 WP22 implements the [remaining heading and generated-content contract](README.md#remaining-heading-and-generated-content-rules).
 Native rule-ID coverage is 168/168 plus three legacy rules. WP22 incorporates the
@@ -88,16 +88,17 @@ The current acceptance state distinguishes code, execution and publication:
 | --- | --- |
 | Native rule inventory | WP22 merged in #66 (`58d0aae`); `main` contains 168/168 planned IDs plus three legacy rules. This is native-profile coverage, not reference parity. |
 | Fix planning (WP23) | Merged in #67 (`c6075a3`): deterministic multi-file plans, complete-source/byte/boundary checks and bounded single-document reparse/fix-all. Validation is recorded below; full 1.1 acceptance remains open. |
-| References (WP24) | Prepared for owner review at `27f1277`: all seven frozen programmes executed; all 53 markdownlint rules/options have a separate tested profile. Explicit native-profile boundaries and oracle errors remain in the retained receipts. |
+| References (WP24) | Merged in #68 (`7eb9ed6`), validated source `27f1277`: all seven frozen programmes executed; all 53 markdownlint rules/options have a separate tested profile. Explicit native-profile boundaries and oracle errors remain in the retained receipts. |
 | Portability/performance (WP25) | Current macOS/Linux lanes are recorded with this packet. Minimum Swift 6.2, declared Apple target builds, an independent exact-revision client and measured all-rule costs are not established by these local tests. Older WP10 timings do not validate the current all-rule source; its full-document 5 MB timing gate is still open. |
 | Compatibility/docs | Protected 652 CommonMark/672 GFM IDs and the frozen 1.0 API remain intact; six DocC catalogs pass. Runtime manifest, licences and notices are unchanged; library Sources have no Foundation imports or new runtime dependencies. |
 | CI/release | Latest successful CI observed on 7 December is [run 47534124148](https://github.com/kerker00/GMSetzer/actions/runs/47534124148) at `6d26a13`, not this branch. Published runtime remains v1.0.0; WP26 identity, notes, merged-source CI, independent exact-version validation and owner tag/publication approval remain outstanding. |
 | Package Index | The [public listing](https://swiftpackageindex.com/kerker00/GMSetzer) exists for v1.0.0/main; the page observed on 7 December says last updated 25 November. It establishes no build/doc evidence for the current unpublished 1.1 source. No submission or listing change was made. |
 
-WP23 is merged. WP24 implementation and scoped validation are prepared for
-review on `feature/lint-reference-acceptance-wp24` (`27f1277`), including the
-owner-selected 53-rule compatibility profile. WP25 platform/performance
-acceptance and WP26 release preparation follow; 1.1 is not release-accepted.
+WP23 and WP24 are merged; #68 (`7eb9ed6`) includes the owner-selected 53-rule
+compatibility profile and scoped reference acceptance. The owner selected a
+separate WP23b review-correction package next, starting with F2's unused-suppression
+skip reporting. WP25 platform/performance acceptance and WP26 release preparation
+follow; 1.1 is not release-accepted.
 Full benchmarks/long differential campaigns require the owner's
 confirmation under the existing workflow; source-only preparation does not
 authorize a tag or publication. Linux aarch64, fresh anonymous-clone and
@@ -730,7 +731,7 @@ for an external inclusion request remains explicit. Warning-free DocC does not c
 minimum Apple OS runtime and consumer UI/device acceptance are not established
 by CI.
 
-### WP24 reference execution and compatibility profile (prepared for review)
+### WP24 reference execution and compatibility profile (merged)
 
 Owner decisions on 8–10 December 2026 authorize the seven pinned black-box runs
 and temporary Node/Rust/Go tooling under `/private/tmp`, with no system install,
@@ -770,8 +771,10 @@ boundaries and native-only options are recorded separately. BOM offsets are
 restored and split UTF-16 surrogates expand to whole source scalars. No fixes are
 claimed equivalent. Swift regression fixtures require no foreign runtime.
 
+PR #68 merged this implementation and its retained evidence as `7eb9ed6`.
 The final [validation record](Validation/L11/reference-acceptance/validation.json)
-binds the executed source to owner commit `27f1277`. macOS arm64 / Swift 6.4.2
+binds the executed source to owner commit `27f1277`; the merge does not replace
+that historical source identity. macOS arm64 / Swift 6.4.2
 and Linux x86_64 / Swift 6.4.3 each pass 543 tests in Debug and Release: 530 Swift
 tests in 55 suites plus 13 corpus tests, with all protected IDs preserved. The
 source-only Linux archive contained only `Package.swift`, `Sources`, `Tests`,
