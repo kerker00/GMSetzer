@@ -2387,6 +2387,29 @@ findings even after a normal stop; only `converged` means no enabled findings
 remain. This single-document facade does not re-run workspace analysis; hosts
 must refresh dependent workspace reports after committing proposed changes.
 
+All three `MarkdownLint.fixAll` overloads propagate validation errors:
+
+| Error type | Trigger |
+| --- | --- |
+| `ConfigurationError` | Invalid parser configuration, checked before the run. |
+| `DiagnosticError` | Malformed rule findings or fixes. A wrong expected-byte count throws `invalidEdit` during fix construction; an out-of-snapshot edit throws `invalidEdit` during analysis; mismatched expected bytes throw `staleEdit` during analysis. |
+| `LintWorkspaceError` | Invalid host-supplied generated regions or source ranges reached during analysis. |
+| `LintFixPlanError` | Plan-application validation failures other than `outputLimitReached`. A faulty rule edit splitting a Unicode scalar, malformed UTF-8 subpart or CRLF can throw `invalidBoundary`. |
+
+`outputLimitReached` returns an incomplete result with a `sourceLimit` issue.
+Conflicting or incomplete plans stop before application. Fix-all binds its plan
+to the source it just analyzed: missing/stale snapshots are not expected in this
+pipeline, and stale edit bytes are checked before planning. Direct callers of
+`LintFixPlan.applying` must still handle its complete validation error set.
+The boundary tests use deliberately faulty internal rules; they do not establish
+a boundary defect in a built-in rule.
+
+A thrown error returns no `LintFixAllResult` or accepted-round history. The
+caller-supplied bytes remain untouched; all proposed transformations are values,
+and the facade performs no editor/file writes. `MarkdownLintError` belongs to
+the single-pass `lint` facade's runtime parser/cancellation/source-limit errors;
+fix-all represents those conditions in its result issues.
+
 ### markdownlint aliases
 
 **Unreleased, WP24.** `.markdownlint` enables all 53 active rules frozen at

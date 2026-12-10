@@ -96,11 +96,11 @@ The current acceptance state distinguishes code, execution and publication:
 
 WP23 and WP24 are merged; #68 (`7eb9ed6`) includes the owner-selected 53-rule
 compatibility profile and scoped reference acceptance. The owner selected a
-separate WP23b review-correction package next. Steps 1–7 are implemented locally
+separate WP23b review-correction package next. Steps 1–8 are implemented locally
 on `fix/lint-review-corrections-wp23b`: F2 suppression-audit skips, F5/F7 YAML,
 F6 duplicate JSON keys, F3 exact glob spelling/scalar wildcards and F4a/F4b
-coded/localizable workspace issues, errors and rule skip details. The next step
-is F9's reachable fix-all errors and their contract.
+coded/localizable workspace issues, errors and rule skip details, plus F9's
+verified fix-all error contract. The next step is F8's duplicate-edit accounting.
 WP25 platform/performance acceptance and WP26 release preparation
 follow; 1.1 is not release-accepted.
 Full benchmarks/long differential campaigns require the owner's
@@ -755,8 +755,8 @@ completion of the remaining steps is implied by a local correction.
 | 5 | F3 | Byte-exact glob identity with scalar wildcards and explicit host spelling guidance; near-match hints deferred. | Implemented locally; focused validation below |
 | 6 | F4a | Add coded/localizable workspace issues and errors, preserving string access. | Implemented locally; focused validation below |
 | 7 | F4b | Add localizable rule skip details. | Implemented locally; focused validation below |
-| 8 | F9 | Verify and document reachable fix-all errors. | Next |
-| 9 | F8 | Separate duplicate edit accounting from bounded planning work. | Planned |
+| 8 | F9 | Verify and document reachable fix-all errors. | Implemented locally; focused validation below |
+| 9 | F8 | Separate duplicate edit accounting from bounded planning work. | Next |
 | 10 | F1 | Opt-in conflict deferral in fix-all; preserve the default stop policy and atomic plans. | Planned |
 
 F2 records `.incompleteRun` for an enabled, runnable `unused-suppression` rule
@@ -877,6 +877,30 @@ that all 126 message codes have source call sites. An argument audit checks all
 assertions. Six DocC archives build with warnings as errors, and the frozen 1.0
 API check passes at 1530 source declarations (one additive message property).
 Full-suite and Linux checks remain reserved for the combined correction package.
+
+F9 documents the existing thrown-error contract on all three public fix-all
+overloads, the module overview and the handbook. Parser configuration errors,
+diagnostic invariants, host-range errors and plan validation errors propagate;
+output growth still maps to an incomplete `sourceLimit` result. No new catch or
+result policy is introduced. In particular, stale expected bytes fail in
+`LintSink.emit`/`SuggestedFix.validate` as `DiagnosticError.staleEdit`, before
+the planner. The review's example of a plan-level stale-edit error is not
+reachable through that normal path. Source-boundary validation remains later,
+so a deliberately faulty rule can reach `LintFixPlanError.invalidBoundary`.
+The common runner accepts an internal test catalogue; public overloads continue
+to use the built-in catalogue, and candidate reanalysis uses the same catalogue.
+
+On macOS arm64 / Swift 6.4.2,
+`swift test --disable-sandbox --filter '(LintFixAllTests|LintFixPlannerTests)'`
+passes 34 tests in two suites. Three new parameterized/host-validation tests
+cover six cases: invalid edit shape, stale bytes, outside-source edits, split
+Unicode/CRLF boundaries and invalid generated regions. Context-call counts
+confirm faulty edits fail before candidate processing. Existing tests retain
+invalid-parser rejection, output-growth results and atomic plan application.
+These injected faults do not establish a defect in a built-in rule. Six DocC
+archives build with warnings as errors; the frozen 1.0 API check passes at
+1530 source declarations, with no public API addition or removal. Full-suite
+and Linux checks remain reserved for the combined correction package.
 
 ### WP24 reference execution and compatibility profile (merged)
 

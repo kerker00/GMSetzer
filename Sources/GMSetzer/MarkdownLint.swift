@@ -70,12 +70,25 @@ public enum MarkdownLint {
         guard document.diagnostics.isEmpty else { throw MarkdownLintError(issue: .init(code: .parseDiagnostics, snapshot: LintSnapshotIdentity(bytes), parseDiagnostics: document.diagnostics)) }
         return try LintAnalyzer.analyze(document, context: context, configuration: configuration, control: control)
     }
+    /// Applies permitted fixes in bounded rounds; unsuccessful candidates are
+    /// not accepted. Parser diagnostics and source/output limits return issues.
+    ///
+    /// - Throws: `ConfigurationError` for an invalid parser configuration;
+    ///   `DiagnosticError` for malformed rule findings/fixes (including stale
+    ///   expected bytes); `LintWorkspaceError` for invalid host ranges checked
+    ///   during analysis; or `LintFixPlanError` for plan validation failures
+    ///   other than `outputLimitReached`, which returns a `sourceLimit` issue.
     public static func fixAll(bytes: [UInt8], parser: MarkdownParser = MarkdownParser(),
                               context: LintContext = .init(), configuration: LintConfiguration,
                               policy: LintFixPolicy = .init(), maximumRounds: Int = 10) throws -> LintFixAllResult {
         try fixAll(bytes: bytes, parser: parser, context: context, configuration: configuration,
                    policy: policy, maximumRounds: maximumRounds, control: .init())
     }
+    /// Bounded fix-all with explicit cancellation and work controls.
+    ///
+    /// - Throws: `ConfigurationError`, `DiagnosticError`, `LintWorkspaceError`
+    ///   or `LintFixPlanError` from parser configuration, rule/host validation or
+    ///   plan application. `outputLimitReached` returns a `sourceLimit` issue.
     public static func fixAll(bytes: [UInt8], parser: MarkdownParser = MarkdownParser(),
                               context: LintContext = .init(), configuration: LintConfiguration,
                               policy: LintFixPolicy = .init(), maximumRounds: Int = 10,
@@ -85,6 +98,10 @@ public enum MarkdownLint {
     }
     /// Refreshes source-bound ranges/facts for every candidate. nil declines an
     /// input; logical document identity must stay unchanged across the run.
+    ///
+    /// - Throws: `ConfigurationError`, `DiagnosticError`, `LintWorkspaceError`
+    ///   or `LintFixPlanError` from parser configuration, rule/host validation or
+    ///   plan application. `outputLimitReached` returns a `sourceLimit` issue.
     public static func fixAll(bytes: [UInt8], parser: MarkdownParser = MarkdownParser(),
                               contextForSnapshot: @Sendable ([UInt8]) -> LintContext?,
                               configuration: LintConfiguration, policy: LintFixPolicy = .init(),
@@ -92,9 +109,12 @@ public enum MarkdownLint {
         try run(bytes, parser: parser, context: contextForSnapshot, refreshesContext: true,
                 configuration: configuration, policy: policy, maximumRounds: maximumRounds, control: control)
     }
-    private static func run(_ bytes: [UInt8], parser: MarkdownParser, context: @Sendable ([UInt8]) -> LintContext?,
+    // The internal catalogue parameter lets tests inject malformed rule fixes
+    // through the same pipeline; public entry points use the built-in catalogue.
+    static func run(_ bytes: [UInt8], parser: MarkdownParser, context: @Sendable ([UInt8]) -> LintContext?,
                             refreshesContext: Bool, configuration: LintConfiguration, policy: LintFixPolicy,
-                            maximumRounds: Int, control: LintRunControl) throws -> LintFixAllResult {
+                            maximumRounds: Int, control: LintRunControl,
+                            catalog: LintRuleCatalog = .builtIn) throws -> LintFixAllResult {
         let parser = try parser.validated(), limit = max(0, min(control.maximumWorkspaceBytes, LintFixPlanner.maximumSourceBytes))
         let maximum = max(0, min(maximumRounds, 10))
         var source = bytes, history: [LintFixRound] = [], report: LintReport?, document: Document?, selectedContext: LintContext?
@@ -116,7 +136,7 @@ public enum MarkdownLint {
             let currentContext = selectedContext!
             if document == nil { document = parser.parse(bytes: source) }
             guard !control.isCancelled() else { return result(.incomplete, .cancelled) }
-            if report == nil { report = try LintAnalyzer.analyze(document!, context: currentContext, configuration: configuration, control: control) }
+            if report == nil { report = try LintAnalyzer.analyze(document!, context: currentContext, configuration: configuration, catalog: catalog, control: control) }
             let identity = LintSnapshotIdentity(source)
             if !document!.diagnostics.isEmpty { return result(.incomplete, .parseDiagnostics, snapshot: identity, diagnostics: document!.diagnostics) }
             guard report!.completeness == .complete, report!.directiveIssues.isEmpty else { return result(.incomplete, .analysisIncomplete, snapshot: identity) }
@@ -155,7 +175,7 @@ public enum MarkdownLint {
             guard nextDocument.diagnostics.isEmpty else { return result(.incomplete, .parseDiagnostics, snapshot: nextIdentity, diagnostics: nextDocument.diagnostics) }
             let safeOnly = plan!.targets.flatMap(\.selections).allSatisfy { $0.finding.fixes[$0.fixIndex].safety == .safe }
             if safeOnly && !LintFixSemantics.equal(document!, nextDocument) { return result(.incomplete, .semanticChange, snapshot: nextIdentity) }
-            let nextReport = try LintAnalyzer.analyze(nextDocument, context: nextContext, configuration: configuration, control: control)
+            let nextReport = try LintAnalyzer.analyze(nextDocument, context: nextContext, configuration: configuration, catalog: catalog, control: control)
             guard nextReport.completeness == .complete, nextReport.directiveIssues.isEmpty else { return result(.incomplete, .analysisIncomplete, snapshot: nextIdentity, rejected: nextReport) }
             guard !control.isCancelled() else { return result(.incomplete, .cancelled) }
             history.append(.init(before: identity, after: nextIdentity, fixesApplied: plan!.targets.reduce(0) { $0 + $1.fixes.count }))
