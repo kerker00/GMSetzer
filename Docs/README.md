@@ -2417,8 +2417,12 @@ resolved.
 
 The YAML subset covers one document with block and flow mappings and
 sequences, plain and quoted one-line scalars, `|`/`>` block scalars and
-comments, typed by the YAML 1.2 core schema. Anchors, aliases, tags, merge
-keys, complex keys, several documents and scalars spanning lines are
+comments, typed by the YAML 1.2 core schema. Spaces and tabs after `:` or
+before scalar/flow values after `-` separate tokens; they are not value content.
+Tabs inside quoted scalar content remain literal. Block indentation, including
+compact block collections after `-`, remains space-only. These distinctions follow
+[YAML 1.2.2 separation rules](https://yaml.org/spec/1.2.2/#62-separation-spaces).
+Anchors, aliases, tags, merge keys, complex keys, several documents and scalars spanning lines are
 reported as `unsupportedConstruct` with their position; nothing executable is
 read.
 

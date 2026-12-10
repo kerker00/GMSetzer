@@ -28,6 +28,20 @@ struct MetadataSchemaTests {
         #expect(data.root.member(named: "body")?.node.value == .string("line one\nline two"))
     }
 
+    @Test func typedYAMLSeparatorTabsPreserveQuotedContentAndOriginalRanges() throws {
+        let source = "---\r\nenabled:\tfalse\r\nnames:\r\n  -\t'Harbor\tBay'\r\n---\r\n"
+        let result = read(source)
+        #expect(result.issues.isEmpty)
+        let root = try #require(result.metadata?.root)
+        #expect(root.member(named: "enabled")?.node.value == .boolean(false))
+        let list = try #require(root.member(named: "names")?.node)
+        guard case .array(let items) = list.value else { Issue.record("Expected names array"); return }
+        let item = try #require(items.first)
+        #expect(item.value == .string("Harbor\tBay"))
+        #expect(item.style == .singleQuoted)
+        #expect(Array(source.utf8)[item.range.lowerBound..<item.range.upperBound].elementsEqual("'Harbor\tBay'".utf8))
+    }
+
     @Test func typedTOMLSupportsDottedKeysSectionsAndCommentedArrays() throws {
         let result = read("+++\ntitle = 'Harbor'\na.b = -2\n[meta]\ntags = [\n \"one\", # first\n 'two',\n]\nvalue = 1.5\n+++\n")
         #expect(result.issues.isEmpty)

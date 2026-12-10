@@ -96,9 +96,9 @@ The current acceptance state distinguishes code, execution and publication:
 
 WP23 and WP24 are merged; #68 (`7eb9ed6`) includes the owner-selected 53-rule
 compatibility profile and scoped reference acceptance. The owner selected a
-separate WP23b review-correction package next. Step 1 (F2 unused-suppression
-skip reporting) is implemented locally on `fix/lint-review-corrections-wp23b`;
-the next step is F5's YAML separator whitespace. WP25 platform/performance acceptance and WP26 release preparation
+separate WP23b review-correction package next. Steps 1–2 (F2 unused-suppression
+skip reporting and F5 YAML separator whitespace) are implemented locally on
+`fix/lint-review-corrections-wp23b`; the next step is F7's folded-scalar handling. WP25 platform/performance acceptance and WP26 release preparation
 follow; 1.1 is not release-accepted.
 Full benchmarks/long differential campaigns require the owner's
 confirmation under the existing workflow; source-only preparation does not
@@ -746,8 +746,8 @@ completion of the remaining steps is implied by a local correction.
 | Step | Review item | Scope | State |
 | --- | --- | --- | --- |
 | 1 | F2 | Explain deferred unused-suppression checks with `incomplete-run`. | Implemented locally; focused validation below |
-| 2 | F5 | Accept tabs as YAML separator whitespace, retaining space-only indentation. | Next |
-| 3 | F7 | Reject unsupported more-indented folded configuration scalars. | Planned |
+| 2 | F5 | Accept tabs as YAML separator whitespace, retaining space-only indentation. | Implemented locally; focused validation below |
+| 3 | F7 | Reject unsupported more-indented folded configuration scalars. | Next |
 | 4 | F6 | Preserve native first-wins duplicate handling; use last-wins for markdownlint import, retaining the issue. | Planned |
 | 5 | F3 | Byte-exact glob identity with scalar wildcards and explicit host spelling guidance; near-match hints deferred. | Planned |
 | 6 | F4a | Add coded/localizable workspace issues and errors, preserving string access. | Planned |
@@ -768,6 +768,16 @@ archives build with warnings as errors, and the frozen 1.0 API check passes at
 1493 source declarations (one additive skip-reason constant). The correction's
 full-suite, Linux and remaining acceptance checks are reserved for the combined
 WP23b package; the older WP24 receipts remain evidence for their recorded source.
+
+F5 accepts space/tab separation after mapping colons and before scalar/flow
+sequence values, preserving scalar types, quoted tabs and original byte ranges.
+Tabs do not become leading or compact block-collection indentation. Scalar
+indentation follows the enclosing sequence rather than separator width, so
+multiple separator tabs do not invalidate a following block scalar. The shared
+configuration/metadata parser is covered in both member-retention modes. On
+macOS arm64 / Swift 6.4.2, 34 focused import/metadata tests pass, including the
+published markdownlint configuration corpus and existing metadata fuzz coverage;
+the new assertions fail on the preceding code. The public API is unchanged.
 
 ### WP24 reference execution and compatibility profile (merged)
 

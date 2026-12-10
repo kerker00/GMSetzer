@@ -138,7 +138,7 @@ struct ConfigurationYAML {
         while true {
             let line = lines[row]
             var item = position + 1
-            while item < line.end, bytes[item] == 0x20 { item += 1 }
+            while item < line.end, bytes[item] == 0x20 || bytes[item] == 0x09 { item += 1 }
             if isBlank(from: item, to: line.end) {
                 // The item's value starts on a later, deeper line, or is null.
                 row += 1
@@ -148,7 +148,18 @@ struct ConfigurationYAML {
                     elements.append(Node(value: .null, range: SourceRange(position, position + 1)))
                 }
             } else {
-                elements.append(try block(indent: item - line.start, column: item))
+                let tab = bytes[(position + 1)..<item].firstIndex(of: 0x09)
+                // Tabs may separate scalar/flow values, but cannot supply
+                // indentation for a compact block collection.
+                if isSequenceItem(at: item, line: line) {
+                    if let tab { throw syntax("tab in indentation", at: tab) }
+                    elements.append(try sequence(indent: item - line.start, column: item))
+                } else if try keyEnd(at: item, line: line) != nil {
+                    if let tab { throw syntax("tab in indentation", at: tab) }
+                    elements.append(try mapping(indent: item - line.start, column: item))
+                } else {
+                    elements.append(try inlineValue(at: item, line: line, parentIndent: indent))
+                }
             }
             end = elements.last!.range.upperBound
             guard row < lines.count, lines[row].indent == indent, isSequenceItem(at: lines[row].content, line: lines[row]) else { break }
@@ -172,7 +183,7 @@ struct ConfigurationYAML {
                 throw syntax("expected “key: value”", at: position)
             }
             var value = colon + 1
-            while value < line.end, bytes[value] == 0x20 { value += 1 }
+            while value < line.end, bytes[value] == 0x20 || bytes[value] == 0x09 { value += 1 }
             let node: Node
             if isBlank(from: value, to: line.end) {
                 row += 1

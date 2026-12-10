@@ -211,6 +211,58 @@ struct MarkdownlintImportTests {
             ("e", .string("f"))])!))
     }
 
+    @Test(arguments: ["\t", " \t", "\t \t"])
+    func yamlMappingSeparatorTabsKeepTypesAndRanges(_ separator: String) throws {
+        let source = "\u{FEFF}enabled:\(separator)false\t# disabled\r\nquoted:\(separator)'Harbor\tBay'\t# content\r\nempty:\(separator)# empty\r\n"
+        for preserve in [false, true] {
+            var parser = ConfigurationYAML(bytes: Array(source.utf8), maximumDepth: 64, preserveMembers: preserve)
+            let root = try parser.parse()
+            #expect(root.lintValue == .object(LintObject([("enabled", .boolean(false)), ("quoted", .string("Harbor\tBay")), ("empty", .null)])!))
+            guard case .object(let members) = root.value else { Issue.record("Expected mapping"); return }
+            let enabled = try #require(members.first { $0.key == "enabled" }?.node)
+            let quoted = try #require(members.first { $0.key == "quoted" }?.node)
+            let bytes = Array(source.utf8)
+            #expect(bytes[enabled.range.lowerBound..<enabled.range.upperBound].elementsEqual("false".utf8))
+            #expect(bytes[quoted.range.lowerBound..<quoted.range.upperBound].elementsEqual("'Harbor\tBay'".utf8))
+        }
+    }
+
+    @Test(arguments: ["\t", " \t", "\t \t"])
+    func yamlSequenceSeparatorTabsKeepScalarAndFlowValues(_ separator: String) throws {
+        let source = "-\(separator)Harbor\n-\(separator)'Bay\tMap'\t# content\n-\(separator)false\n-\(separator)-2\n-\(separator)[Café, Bay]\n-\(separator){flag:\ttrue}\n-\(separator)|-\n  body\n"
+        for preserve in [false, true] {
+            var parser = ConfigurationYAML(bytes: Array(source.utf8), maximumDepth: 64, preserveMembers: preserve)
+            #expect(try parser.parse().lintValue == .array([.string("Harbor"), .string("Bay\tMap"), .boolean(false), .integer(-2),
+                .array([.string("Café"), .string("Bay")]), .object(LintObject([("flag", .boolean(true))])!), .string("body")]))
+        }
+    }
+
+    @Test func yamlTabsCannotSupplyLeadingOrCompactBlockIndentation() {
+        for source in ["\tMD013: false\n", "  \tMD013: false\n", "MD044:\n\tnames: []\n",
+                       "-\tflag: true\n  other: false\n", "- \t- Harbor\n", "-\t'flag': true\n"] {
+            for preserve in [false, true] {
+                var parser = ConfigurationYAML(bytes: Array(source.utf8), maximumDepth: 64, preserveMembers: preserve)
+                do { _ = try parser.parse(); Issue.record("Accepted tab indentation: \(source.debugDescription)") }
+                catch {
+                    #expect(error.code == .invalidSyntax)
+                    #expect(error.subject == "tab in indentation")
+                }
+            }
+        }
+    }
+
+    @Test func markdownlintYAMLTabSeparatorsMatchJSONSettings() throws {
+        let source = "default:\tfalse\nMD013:\tfalse\t# disabled\nMD044:\n  names:\n    -\tHarbor\n    - \t'Bay\tMap'\t# content\n"
+        let yaml = readMarkdownlint(source, format: .yamlSubset)
+        let json = readMarkdownlint(#"{"default": false, "MD013": false, "MD044": {"names": ["Harbor", "Bay\tMap"]}}"#)
+        #expect(yaml.issues.isEmpty)
+        let fromYAML = LintConfigurationCompiler.compile([try #require(yaml.layer)])
+        let fromJSON = LintConfigurationCompiler.compile([try #require(json.layer)])
+        #expect(fromYAML.issues.isEmpty && fromJSON.issues.isEmpty)
+        #expect(fromYAML.configuration.identity == fromJSON.configuration.identity)
+        #expect(fromYAML.configuration.effectiveRules(for: nil).map(\.id) == [.properNames])
+    }
+
     @Test func yamlConstructsOutsideTheSubsetAreReported() {
         func failure(_ text: String) -> (String, Int)? {
             var parser = ConfigurationYAML(bytes: Array(text.utf8), maximumDepth: 3)
