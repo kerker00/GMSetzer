@@ -96,8 +96,9 @@ The current acceptance state distinguishes code, execution and publication:
 
 WP23 and WP24 are merged; #68 (`7eb9ed6`) includes the owner-selected 53-rule
 compatibility profile and scoped reference acceptance. The owner selected a
-separate WP23b review-correction package next, starting with F2's unused-suppression
-skip reporting. WP25 platform/performance acceptance and WP26 release preparation
+separate WP23b review-correction package next. Step 1 (F2 unused-suppression
+skip reporting) is implemented locally on `fix/lint-review-corrections-wp23b`;
+the next step is F5's YAML separator whitespace. WP25 platform/performance acceptance and WP26 release preparation
 follow; 1.1 is not release-accepted.
 Full benchmarks/long differential campaigns require the owner's
 confirmation under the existing workflow; source-only preparation does not
@@ -606,8 +607,12 @@ cancellation likewise never produces a clean report. Suppressed candidates do
 not consume the finding budget. The new opt-in
 `gmsetzer.lint.unused-suppression` rule runs after ordinary rules and only on a
 complete run; it never counts its own findings as useful suppression and offers
-no removal fix. Overlapping effective suppressions can each be used by the same
-finding. No rumdl alias/parity is claimed before reference acceptance. Policy
+no removal fix. Since the WP23b F2 correction, deferral because an ordinary-rule
+run or directive preparation is incomplete is recorded as `incomplete-run`, with
+`LintCompleteness.rawValue` in `detail`. Early finding/directive limits and
+cancellation are covered as well as missing/unsupported context; disabled rules
+and rules already skipped for a prerequisite get no extra entry. Overlapping
+effective suppressions can each be used by the same finding. No rumdl alias/parity is claimed before reference acceptance. Policy
 `.disabled` and off mode do not interpret comments. Policy `.markdownlint`
 currently accepts native comments and reports foreign commands as unsupported;
 foreign disable/capture/restore/configure semantics remain WP09.
@@ -730,6 +735,39 @@ Next: follow the Index inclusion checks and submission steps. Owner confirmation
 for an external inclusion request remains explicit. Warning-free DocC does not claim every member has a source summary;
 minimum Apple OS runtime and consumer UI/device acceptance are not established
 by CI.
+
+### WP23b review corrections (in progress)
+
+The owner accepted the following compact sequence on 10 December 2026. Each
+step includes focused regression coverage and its affected contracts; the
+correction branch remains separate from merged WP24. No PR/publication or
+completion of the remaining steps is implied by a local correction.
+
+| Step | Review item | Scope | State |
+| --- | --- | --- | --- |
+| 1 | F2 | Explain deferred unused-suppression checks with `incomplete-run`. | Implemented locally; focused validation below |
+| 2 | F5 | Accept tabs as YAML separator whitespace, retaining space-only indentation. | Next |
+| 3 | F7 | Reject unsupported more-indented folded configuration scalars. | Planned |
+| 4 | F6 | Preserve native first-wins duplicate handling; use last-wins for markdownlint import, retaining the issue. | Planned |
+| 5 | F3 | Byte-exact glob identity with scalar wildcards and explicit host spelling guidance; near-match hints deferred. | Planned |
+| 6 | F4a | Add coded/localizable workspace issues and errors, preserving string access. | Planned |
+| 7 | F4b | Add localizable rule skip details. | Planned |
+| 8 | F9 | Verify and document reachable fix-all errors. | Planned |
+| 9 | F8 | Separate duplicate edit accounting from bounded planning work. | Planned |
+| 10 | F1 | Opt-in conflict deferral in fix-all; preserve the default stop policy and atomic plans. | Planned |
+
+F2 records `.incompleteRun` for an enabled, runnable `unused-suppression` rule
+when ordinary analysis or directive preparation prevents it from starting.
+`detail` retains `LintCompleteness.rawValue`. Complete runs, disabled rules and
+existing prerequisite skips keep their behavior; the new metadata does not
+change findings or the run's completeness. Tests cover unsupported syntax,
+missing inputs, finding/directive limits, cancellation, complete/disabled paths
+and duplicate-skip prevention. The assertions fail against the previous code.
+On macOS arm64 / Swift 6.4.2, 31 focused tests in two suites pass; six DocC
+archives build with warnings as errors, and the frozen 1.0 API check passes at
+1493 source declarations (one additive skip-reason constant). The correction's
+full-suite, Linux and remaining acceptance checks are reserved for the combined
+WP23b package; the older WP24 receipts remain evidence for their recorded source.
 
 ### WP24 reference execution and compatibility profile (merged)
 
@@ -1606,7 +1644,7 @@ public struct LintReport: Sendable {
     public let configurationIdentity: String
     public let findings: [LintFinding]              // byte location, rule ID, discriminator
     public let completeness: LintCompleteness
-    public let skippedRules: [LintSkippedRule]      // missing requirement or extension, with reason
+    public let skippedRules: [LintSkippedRule]      // enabled-rule skips, including an incomplete ordinary run
     public var diagnosticReport: DiagnosticReport { get } // existing 1.0 view and ordering
 }
 ```
@@ -1732,7 +1770,7 @@ These complete the signatures above. Each is a plain value; `open` marks a
 | `LintConfigurationIssueCode` | open: `invalidSyntax`, `unknownKey`, `unknownRule`, `unknownOption`, `unknownPreset`, `invalidValue`, `duplicateKey`, `ambiguousSelector`, `unvalidatedAlias`, `cycle`, `missingOrigin`, `layerOrder`, `unsupportedConstruct`, `limitExceeded` |
 | `LintTimestamp` | validated ISO 8601 date or date-time text supplied by the host; compared lexically after normalisation, never via the system clock |
 | `LintForeignRegion` | source range, grammar name (`mdx`, `quarto`, ...), validated facts as `LintObject` |
-| `LintSkippedRule` | rule ID and reason: missing requirement, missing extension, unsupported dialect |
+| `LintSkippedRule` | Rule ID, detail and open `LintSkipReason`: missing requirement, missing extension, workspace scope, unknown rule, unsupported syntax or `incompleteRun` (`incomplete-run`). For deferred suppression auditing, detail is `LintCompleteness.rawValue`. |
 | `LintDocumentReport` | document key and its `LintReport` |
 | `LintWorkspaceFinding` | `LintFinding` plus its `LintLocation` and related `LintLocation`s |
 | `LintDependencyEdge` | source key, target key, kind (`link`, `include`, `catalog`, `toc`), source range |

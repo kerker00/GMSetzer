@@ -2545,6 +2545,12 @@ Only the next physical line is excluded.
   removal fix. It reports disable comments that suppressed no finding from an
   enabled rule. It runs only after a complete ordinary-rule run, does not count
   its own findings as usage, and lets overlapping applicable scopes share usage.
+  If ordinary analysis or directive preparation is incomplete before this rule
+  starts, `skippedRules` records `.incompleteRun` (`incomplete-run`); its `detail`
+  is the run's `LintCompleteness.rawValue`. This includes missing/unsupported
+  context, finding limits, cancellation and directive limits. A disabled rule
+  gets no entry, and an existing prerequisite skip is not duplicated. Ordinary
+  findings and the run's completeness are preserved.
   It is not in the native presets and claims no foreign parity yet.
 - `.disabled` ignores all comments. Off mode produces no directive issues.
   `.markdownlint` permits native directives and markdownlint's comments (WP09,
