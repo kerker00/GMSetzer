@@ -2027,6 +2027,24 @@ navigation locations outside their source snapshot or inside a scalar, malformed
 UTF-8 subpart or CRLF. Identical repeated facts are permitted. These are host
 input errors (`LintWorkspaceError` or diagnostic validation errors).
 
+Path-override globs use the same exact literal spelling: an NFC literal does
+not match an NFD key, and ASCII case stays distinct. ASCII `/` always separates
+segments, including beside combining marks. Within a segment, `*` spans zero or
+more Unicode scalars and `?` consumes exactly one scalar; a whole `**` segment
+spans zero or more path segments. Thus `?.md` matches `é.md` (U+00E9), while
+`??.md` matches `é.md` (U+0065 U+0301). Neither wildcard crosses `/`.
+Compiled configuration equality and hashing retain these pattern distinctions.
+Compare or store the UTF-8 bytes of a serialized `identity` to preserve exact
+Unicode spelling; Swift `String` equality uses canonical equivalence.
+
+Hosts must align the spelling of document keys, resource facts and decoded link
+paths. This includes case-insensitive and Unicode-normalisation-insensitive
+volumes: normalising inventory keys alone does not normalise paths parsed from
+source. When the host cannot align those spellings, it should supply explicit
+`.unknown` facts at the exact queried targets, or use a partial inventory,
+instead of relying on closed-inventory absence. GMSetzer does not search for
+similar spellings or infer file-system equivalence.
+
 `isComplete: true` declares a closed resource inventory: an absent key is
 missing. With `false`, absent keys are unknown and the aggregate report is
 incomplete. Explicit `unknown`, `inaccessible`, `excluded` or future resource

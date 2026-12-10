@@ -4,6 +4,13 @@ public import SetzerSyntax
 ///
 /// It identifies a document inside one analysis or workspace snapshot. It is
 /// not a persistent file identity; the library never opens the path.
+/// Equality, hashing and ordering use exact UTF-8 bytes, including case and
+/// Unicode spelling; path-override literals use the same identity. Hosts must
+/// align keys, resource facts and decoded link paths. Normalising keys alone
+/// does not normalise destinations in source. If a volume accepts another
+/// spelling that the host cannot align, supply an unknown resource fact for
+/// that exact target or a partial workspace inventory instead of treating its
+/// absence as proof that the file is missing.
 public struct LintDocumentKey: Hashable, Comparable, Sendable, CustomStringConvertible {
     public let rawValue: String
 

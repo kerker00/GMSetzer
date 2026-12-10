@@ -81,9 +81,10 @@ public struct LintRuleAssignment: Hashable, Sendable {
 
 /// Assignments that apply only to documents whose key matches a pattern.
 ///
-/// Patterns are relative and use `/`. `*` matches within one path segment,
-/// `?` one character of a segment and a whole `**` segment any number of
-/// segments. Everything else is literal and case-sensitive.
+/// Patterns are relative, with exact UTF-8 literal spelling including case.
+/// ASCII `/` separates segments. Within a segment `*` spans zero or more
+/// Unicode scalars and `?` consumes one; a whole `**` segment spans zero or
+/// more path segments. Everything else is literal.
 public struct LintPathOverride: Hashable, Sendable {
     public var patterns: [String]
     public var assignments: [LintRuleAssignment]

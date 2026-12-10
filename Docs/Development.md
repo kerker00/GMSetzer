@@ -96,11 +96,12 @@ The current acceptance state distinguishes code, execution and publication:
 
 WP23 and WP24 are merged; #68 (`7eb9ed6`) includes the owner-selected 53-rule
 compatibility profile and scoped reference acceptance. The owner selected a
-separate WP23b review-correction package next. Steps 1–4 (F2 unused-suppression
+separate WP23b review-correction package next. Steps 1–5 (F2 unused-suppression
 skip reporting, F5 YAML separator whitespace, F7 folded-scalar rejection and F6
-duplicate JSON key handling) are implemented locally on
-`fix/lint-review-corrections-wp23b`; the next step is F3's glob identity and
-scalar wildcards. WP25 platform/performance acceptance and WP26 release preparation
+duplicate JSON key handling, and F3 exact glob spelling/scalar wildcards) are
+implemented locally on `fix/lint-review-corrections-wp23b`; the next step is
+F4a's coded/localizable workspace issues and errors.
+WP25 platform/performance acceptance and WP26 release preparation
 follow; 1.1 is not release-accepted.
 Full benchmarks/long differential campaigns require the owner's
 confirmation under the existing workflow; source-only preparation does not
@@ -751,8 +752,8 @@ completion of the remaining steps is implied by a local correction.
 | 2 | F5 | Accept tabs as YAML separator whitespace, retaining space-only indentation. | Implemented locally; focused validation below |
 | 3 | F7 | Reject unsupported more-indented folded configuration scalars. | Implemented locally; focused validation below |
 | 4 | F6 | Preserve native first-wins duplicate handling; use last-wins for markdownlint import, retaining the issue. | Implemented locally; focused validation below |
-| 5 | F3 | Byte-exact glob identity with scalar wildcards and explicit host spelling guidance; near-match hints deferred. | Next |
-| 6 | F4a | Add coded/localizable workspace issues and errors, preserving string access. | Planned |
+| 5 | F3 | Byte-exact glob identity with scalar wildcards and explicit host spelling guidance; near-match hints deferred. | Implemented locally; focused validation below |
+| 6 | F4a | Add coded/localizable workspace issues and errors, preserving string access. | Next |
 | 7 | F4b | Add localizable rule skip details. | Planned |
 | 8 | F9 | Verify and document reachable fix-all errors. | Planned |
 | 9 | F8 | Separate duplicate edit accounting from bounded planning work. | Planned |
@@ -805,6 +806,29 @@ replacement, nested options, member ordering, assignment and issue ranges,
 whole-object replacement and native first-wins behavior for both formats.
 The import replacement assertions fail on the preceding code. The public API
 is unchanged; combined-package full-suite and Linux checks remain pending.
+
+F3 aligns path-override literals with exact document-key UTF-8 identity and
+makes `?` consume one Unicode scalar, with `*` spanning scalars inside one
+segment. ASCII separators and wildcard syntax remain recognizable beside
+combining marks. Compiled pattern equality/hashing preserves different Unicode
+spellings so configurations with different matching behavior remain distinct;
+serialized identity comparisons must use UTF-8 bytes. Host guidance in the
+handbook and public source comments explains consistent key/resource/link
+spelling, and explicit unknown facts or partial inventories when a host cannot
+establish that consistency. Near-match hints remain deferred.
+
+On macOS arm64 / Swift 6.4.2, 52 focused tests in four suites pass with
+`swift test --disable-sandbox --filter
+'(LintConfigurationTests|WorkspaceLintTests|LintSettingsTests|MarkdownlintProfileTests)'`.
+Tests cover NFC/NFD and case distinctions, combining marks, emoji, scalar
+wildcards, ASCII path boundaries, compiled configuration identity and the
+closed-inventory/unknown-fact host contract. New matcher and configuration-set
+assertions fail before their corresponding fixes. The broader settings run also
+exposed an older assertion equating prerequisite availability with every runtime
+skip; it now explicitly checks F2's deferred suppression-audit behavior.
+Six DocC archives build with warnings as errors; the frozen 1.0 API check passes
+at 1493 source declarations. Full-suite and Linux checks remain reserved for
+the combined correction package.
 
 ### WP24 reference execution and compatibility profile (merged)
 

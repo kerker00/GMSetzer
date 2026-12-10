@@ -81,6 +81,12 @@ public struct LintNavigationEntry: Hashable, Sendable {
 /// `isComplete` declares a closed resource inventory. In partial snapshots an
 /// absent key is unknown. Explicit unknown/excluded/inaccessible facts override
 /// closed-inventory absence, including descendants of such directory facts.
+/// Keys, resource facts and decoded link paths must use consistent case and
+/// Unicode spelling; lookup is exact UTF-8 even on case-insensitive or
+/// normalisation-insensitive volumes. Normalising inventory keys alone does
+/// not change destinations in source. If the host cannot align those spellings,
+/// supply unknown facts at the exact queried targets or a partial inventory
+/// rather than claiming that closed-inventory absence proves a missing file.
 public struct LintWorkspaceSnapshot: Sendable {
     public let documents: [LintWorkspaceDocument]
     public let resources: [LintResourceFact]
