@@ -33,7 +33,7 @@ final class WorkspaceFacts {
     func validateInputRange(_ range: SourceRange, key: LintDocumentKey) throws {
         let index = generatedPositions[key] ?? SourceIndex(byKey[key]!.document.source)
         generatedPositions[key] = index
-        guard index.utf16Range(for: range) != nil else { throw LintWorkspaceError(detail: "Include input range is outside its snapshot or splits source boundaries.") }
+        guard index.utf16Range(for: range) != nil else { throw LintWorkspaceError(.invalidIncludeInputRange) }
     }
     private var paragraphFailure: String?
     private var budgetFailure: String?
@@ -55,9 +55,9 @@ final class WorkspaceFacts {
         var indexed: [LintDocumentKey: LintWorkspaceDocument] = [:]
         for var input in documents {
             if control.isCancelled() { throw LintStop.cancelled }
-            guard indexed[input.key] == nil else { throw LintWorkspaceError(detail: "Duplicate document key: " + input.key.rawValue) }
+            guard indexed[input.key] == nil else { throw LintWorkspaceError(.duplicateDocumentKey, document: input.key.rawValue) }
             guard input.context.key == nil || input.context.key == input.key else {
-                throw LintWorkspaceError(detail: "Document context key disagrees with snapshot key: " + input.key.rawValue)
+                throw LintWorkspaceError(.contextKeyMismatch, document: input.key.rawValue)
             }
             input.context.key = input.key; indexed[input.key] = input
         }
@@ -65,9 +65,9 @@ final class WorkspaceFacts {
         var resourceIndex: [LintDocumentKey: LintResourceFact] = [:]
         for resource in snapshot.resources {
             if control.isCancelled() { throw LintStop.cancelled }
-            if let old = resourceIndex[resource.key], old != resource { throw LintWorkspaceError(detail: "Conflicting resource facts: " + resource.key.rawValue) }
+            if let old = resourceIndex[resource.key], old != resource { throw LintWorkspaceError(.conflictingResourceFacts, document: resource.key.rawValue) }
             if indexed[resource.key] != nil && (resource.status != .present || resource.isDirectory) {
-                throw LintWorkspaceError(detail: "Resource fact contradicts a supplied document: " + resource.key.rawValue)
+                throw LintWorkspaceError(.resourceDocumentConflict, document: resource.key.rawValue)
             }
             resourceIndex[resource.key] = resource
         }
@@ -76,7 +76,7 @@ final class WorkspaceFacts {
         for receipt in snapshot.linkReceipts {
             if control.isCancelled() { throw LintStop.cancelled }
             let key = Array(receipt.destination.utf8)
-            if let old = receiptIndex[key], old != receipt { throw LintWorkspaceError(detail: "Conflicting link receipts.") }
+            if let old = receiptIndex[key], old != receipt { throw LintWorkspaceError(.conflictingLinkReceipts) }
             receiptIndex[key] = receipt
         }
         receipts = receiptIndex
@@ -84,14 +84,14 @@ final class WorkspaceFacts {
         var sourceIndices: [LintDocumentKey: SourceIndex] = [:]
         for entry in snapshot.navigation ?? [] {
             if control.isCancelled() { throw LintStop.cancelled }
-            guard let input = indexed[entry.source.document] else { throw LintWorkspaceError(detail: "Navigation source is not a supplied document.") }
+            guard let input = indexed[entry.source.document] else { throw LintWorkspaceError(.missingNavigationSource) }
             let probe = try DocumentDiagnostic(provider: LintAnalyzer.provider, code: LintRuleID.siteNavigationTargets.rawValue,
                 category: .style, severity: .warning, message: .init("workspace.location", defaultText: "Location"), location: entry.source.location)
             try probe.validate(in: input.document.source)
             let index = sourceIndices[input.key] ?? SourceIndex(input.document.source)
             sourceIndices[input.key] = index
             if case .source(let range) = entry.source.location, index.utf16Range(for: range) == nil {
-                throw LintWorkspaceError(detail: "Navigation range splits a scalar, malformed subpart or CRLF.")
+                throw LintWorkspaceError(.invalidNavigationRange)
             }
             nav[entry.source.document, default: []].append(entry)
         }

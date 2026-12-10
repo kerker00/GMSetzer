@@ -7,39 +7,39 @@ public enum LintWorkspaceAnalyzer {
     public static func analyze(_ snapshot: LintWorkspaceSnapshot, configuration: LintConfiguration,
                                catalog: LintRuleCatalog = .builtIn,
                                control: LintRunControl = .init()) throws -> WorkspaceLintReport {
-        func stopped(_ status: LintCompleteness, _ detail: String) -> WorkspaceLintReport {
-            .init(documents: [], crossDocumentFindings: [], dependencies: [], completeness: status, issues: [detail])
+        func stopped(_ status: LintCompleteness, _ code: LintWorkspaceIssueCode) -> WorkspaceLintReport {
+            .init(documents: [], crossDocumentFindings: [], dependencies: [], completeness: status, codedIssues: [.init(code)])
         }
-        if control.isCancelled() { return stopped(.cancelled, "Cancelled before workspace indexing.") }
+        if control.isCancelled() { return stopped(.cancelled, .cancelledBeforeIndexing) }
         let documentLimit = max(0, min(control.maximumDocuments, LintRunControl.defaultMaximumDocuments))
         let byteLimit = max(0, min(control.maximumWorkspaceBytes, LintRunControl.defaultMaximumWorkspaceBytes))
-        guard snapshot.documents.count <= documentLimit else { return stopped(.workspaceLimitReached, "Workspace document limit reached.") }
+        guard snapshot.documents.count <= documentLimit else { return stopped(.workspaceLimitReached, .documentLimitReached) }
         guard snapshot.resources.count <= 100_000, snapshot.linkReceipts.count <= 100_000,
-              (snapshot.navigation?.count ?? 0) <= 100_000, snapshot.generatedContent.count <= 100_000 else { return stopped(.workspaceLimitReached, "Workspace fact limit reached.") }
+              (snapshot.navigation?.count ?? 0) <= 100_000, snapshot.generatedContent.count <= 100_000 else { return stopped(.workspaceLimitReached, .factLimitReached) }
         var bytes = 0, nodes = 0, factBytes = 0, regions = 0, inputs = 0
         for input in snapshot.documents {
-            if control.isCancelled() { return stopped(.cancelled, "Cancelled during workspace preflight.") }
+            if control.isCancelled() { return stopped(.cancelled, .cancelledDuringPreflight) }
             guard input.document.source.count <= byteLimit - bytes,
                   input.document.nodes.count <= 1_000_000 - nodes,
-                  input.key.rawValue.utf8.count <= 4096 else { return stopped(.workspaceLimitReached, "Workspace source, node or key limit reached.") }
+                  input.key.rawValue.utf8.count <= 4096 else { return stopped(.workspaceLimitReached, .sourceLimitReached) }
             bytes += input.document.source.count; nodes += input.document.nodes.count
         }
         for (key, content) in snapshot.generatedContent {
-            if control.isCancelled() { return stopped(.cancelled, "Cancelled during generated-content preflight.") }
-            guard content.count <= byteLimit - bytes, key.rawValue.utf8.count <= 4096 else { return stopped(.workspaceLimitReached, "Workspace generated-content byte/key limit reached.") }
+            if control.isCancelled() { return stopped(.cancelled, .cancelledDuringGeneratedContentPreflight) }
+            guard content.count <= byteLimit - bytes, key.rawValue.utf8.count <= 4096 else { return stopped(.workspaceLimitReached, .generatedContentLimitReached) }
             bytes += content.count
         }
         for input in snapshot.documents {
             for region in input.context.generatedRegions ?? [] {
-                if control.isCancelled() { return stopped(.cancelled, "Cancelled during generated-region preflight.") }
+                if control.isCancelled() { return stopped(.cancelled, .cancelledDuringGeneratedRegionPreflight) }
                 regions += 1
-                guard regions <= 100_000, region.inputs.count <= 100_000 - inputs, region.inputSnapshots.count <= 10_000 else { return stopped(.workspaceLimitReached, "Workspace generated-region input limit reached.") }
+                guard regions <= 100_000, region.inputs.count <= 100_000 - inputs, region.inputSnapshots.count <= 10_000 else { return stopped(.workspaceLimitReached, .generatedRegionInputLimitReached) }
                 inputs += region.inputs.count
-                guard region.inputSnapshots.count <= 100_000 - inputs else { return stopped(.workspaceLimitReached, "Workspace generated-region input limit reached.") }
+                guard region.inputSnapshots.count <= 100_000 - inputs else { return stopped(.workspaceLimitReached, .generatedRegionInputLimitReached) }
                 inputs += region.inputSnapshots.count
                 for key in region.inputs + Array(region.inputSnapshots.keys) + (region.contentKey.map { [$0] } ?? []) {
                     let count = key.rawValue.utf8.count
-                    guard count <= 4096, count <= (16 << 20) - factBytes else { return stopped(.workspaceLimitReached, "Workspace generated-input key limit reached.") }
+                    guard count <= 4096, count <= (16 << 20) - factBytes else { return stopped(.workspaceLimitReached, .generatedInputKeyLimitReached) }
                     factBytes += count
                 }
             }
@@ -47,13 +47,13 @@ public enum LintWorkspaceAnalyzer {
         for count in snapshot.resources.map({ $0.key.rawValue.utf8.count })
             + snapshot.linkReceipts.map({ $0.destination.utf8.count })
             + (snapshot.navigation ?? []).map({ $0.destination.utf8.count }) {
-            if control.isCancelled() { return stopped(.cancelled, "Cancelled during workspace fact preflight.") }
-            guard count <= 4096, count <= (16 << 20) - factBytes else { return stopped(.workspaceLimitReached, "Workspace fact spelling limit reached.") }
+            if control.isCancelled() { return stopped(.cancelled, .cancelledDuringFactPreflight) }
+            guard count <= 4096, count <= (16 << 20) - factBytes else { return stopped(.workspaceLimitReached, .factSpellingLimitReached) }
             factBytes += count
         }
         let workspace: WorkspaceFacts
         do { workspace = try WorkspaceFacts(snapshot, control: control) }
-        catch LintStop.cancelled { return stopped(.cancelled, "Cancelled during workspace indexing.") }
+        catch LintStop.cancelled { return stopped(.cancelled, .cancelledDuringIndexing) }
         var reports: [LintDocumentReport] = [], cross: [LintWorkspaceFinding] = []
         var completeness: LintCompleteness = snapshot.isComplete ? .complete : .incompleteContext
         for input in workspace.documents {
@@ -66,7 +66,7 @@ public enum LintWorkspaceAnalyzer {
             if Self.rank(result.report.completeness) > Self.rank(completeness) { completeness = result.report.completeness }
         }
         return .init(documents: reports, crossDocumentFindings: cross, dependencies: workspace.dependencies,
-            completeness: completeness, issues: snapshot.isComplete ? [] : ["The supplied workspace inventory is partial."])
+            completeness: completeness, codedIssues: snapshot.isComplete ? [] : [.init(.partialInventory)])
     }
     private static func rank(_ status: LintCompleteness) -> Int {
         switch status {

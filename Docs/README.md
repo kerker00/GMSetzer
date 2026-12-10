@@ -2106,7 +2106,35 @@ Unicode spellings at the same source location. Related cross-file locations are 
 mislabelled same-document diagnostic ranges. Dependencies sort by source key,
 source range, kind and target key. Cancellation/limits retain partial results;
 aggregate completeness preserves the strongest document stop reason. A partial
-inventory is also identified in `issues`.
+inventory is also identified in `codedIssues` and the legacy `issues` strings.
+
+`WorkspaceLintReport.codedIssues` contains `LintWorkspaceIssue` values with a
+stable `LintWorkspaceIssueCode` and a `DiagnosticMessage`. All preflight/indexing
+cancellation messages, snapshot-wide limits and the partial-inventory message
+use keys under `gmsetzer.lint.workspace.issue.`. `LintWorkspaceError` exposes a
+stable `LintWorkspaceErrorCode` and `message` under
+`gmsetzer.lint.workspace.error.` for duplicate/mismatched document keys,
+conflicting resources/receipts, missing navigation sources and invalid
+navigation/include/generated-region ranges or overlaps. Invalid diagnostic
+locations can still throw the existing diagnostic validation errors.
+
+Pass each `message` to `LintMessages.text(for:languageTag:)` for English/German
+text without rerunning analysis. Document arguments retain the exact supplied
+key. Codes and message keys are language-independent; branch on codes rather
+than matching displayed text. Unknown languages/keys or missing template
+arguments retain `defaultText`. The legacy `issues` and error `detail` accesses
+preserve their English strings exactly, as projections of the new messages:
+
+```swift
+let texts = report.codedIssues.map {
+    LintMessages.text(for: $0.message, languageTag: "de")
+}
+// report.issues == report.codedIssues.map(\.message.defaultText)
+// error.detail == error.message.defaultText for LintWorkspaceError
+```
+
+Rule skip details remain separate; their localisable messages are the next
+review-correction step, not part of this workspace-message API.
 
 Workspace controls clamp to 10,000 documents and 256 MiB supplied document source;
 preflight additionally caps 1,000,000 AST nodes, 4096-byte keys/fact destinations,

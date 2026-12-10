@@ -13,9 +13,9 @@ struct GeneratedRegionFacts {
             var previous: SourceRange?
             for region in sorted {
                 if isCancelled() { throw LintStop.cancelled }
-                guard index.utf16Range(for: region.range) != nil else { throw LintWorkspaceError(detail: "Generated region splits source boundaries or is outside its snapshot.") }
+                guard index.utf16Range(for: region.range) != nil else { throw LintWorkspaceError(.invalidGeneratedRegionRange) }
                 if let previous, previous.upperBound > region.range.lowerBound || (previous.isEmpty && previous.lowerBound == region.range.lowerBound) {
-                    throw LintWorkspaceError(detail: "Generated regions overlap or repeat an insertion point.")
+                    throw LintWorkspaceError(.overlappingGeneratedRegions)
                 }
                 previous = region.range
                 guard region.inputs.count <= 10_000, region.inputSnapshots.count <= 10_000 else { throw LintUnsupportedSyntax(detail: "Generated region inputs exceed 10000 entries.") }

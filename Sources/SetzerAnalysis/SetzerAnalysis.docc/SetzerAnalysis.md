@@ -19,6 +19,11 @@ Callers choose rule subsets and source-scoped suppressions. Findings and
 suggested fixes retain byte locations and original-byte preconditions, without
 UI, file I/O, implicit parsing or source mutation.
 
+Workspace reports expose coded, localisable issues through
+``WorkspaceLintReport/codedIssues``; ``LintWorkspaceError`` exposes its code and
+message. ``LintMessages`` supplies English/German text. Legacy report `issues`
+and error `detail` strings retain each message's exact English default text.
+
 `NativeAnalysisMessages` supports explicit English/German lookup. Unknown
 language tags, keys or invalid arguments retain a message's default text.
 Applications can use the stable key/argument catalogue for other translations.
@@ -30,6 +35,10 @@ Applications can use the stable key/argument catalogue for other translations.
 - ``LintWorkspaceSnapshot``
 - ``LintWorkspaceDocument``
 - ``WorkspaceLintReport``
+- ``LintWorkspaceIssue``
+- ``LintWorkspaceIssueCode``
+- ``LintWorkspaceError``
+- ``LintWorkspaceErrorCode``
 - ``LintWorkspaceFinding``
 - ``LintResourceFact``
 - ``LintLinkReceipt``

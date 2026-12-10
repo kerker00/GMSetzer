@@ -60,6 +60,7 @@ struct LintMessageTemplate: Hashable, Sendable {
 
 /// Optional English/German text for GMSetzer Lint findings, fix titles, rule
 /// names, explanations and option explanations.
+/// Workspace report issues and host-input errors use the same language lookup.
 ///
 /// The caller chooses the language; analysis never reads a process locale and
 /// changing the language never reruns analysis. Unknown languages or keys and
@@ -77,7 +78,8 @@ public enum LintMessages {
 
     static func text(for message: DiagnosticMessage, languageTag: String, catalog: LintRuleCatalog) -> String {
         guard let template = catalog.messages[message.key] ?? configurationTemplatesByKey[message.key]
-                ?? directiveTemplatesByKey[message.key] ?? LintDataMessages.byKey[message.key] else {
+                ?? directiveTemplatesByKey[message.key] ?? LintDataMessages.byKey[message.key]
+                ?? workspaceTemplatesByKey[message.key] else {
             return NativeAnalysisMessages.text(for: message, languageTag: languageTag)
         }
         let primary = languageTag.split(separator: "-", maxSplits: 1, omittingEmptySubsequences: false)
