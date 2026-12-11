@@ -1,0 +1,112 @@
+import GMSetzer
+import SetzerSyntax
+import SetzerParser
+import SetzerExtensions
+import SetzerHTML
+import SetzerAnalysis
+
+// Independent, public-API-only consumer. Preconditions remain active in Release.
+let parser = SetzerParser.MarkdownParser(collectSyntaxDetails: true)
+let document = parser.parse("# Client 😀\n\n[Guide](guide.md)\n")
+precondition(document.source == Array("# Client 😀\n\n[Guide](guide.md)\n".utf8))
+precondition(document.tokens?.isEmpty == false)
+precondition(SetzerSyntax.DocumentIndex(document).outline().count == 1)
+precondition(SetzerSyntax.SourceIndex(document).utf16Count == "# Client 😀\n\n[Guide](guide.md)\n".utf16.count)
+let html = SetzerHTML.HTMLRenderer().render(document)
+precondition(html.contains("<h1>Client 😀</h1>"))
+let convenience = try GMSetzer.MarkdownHTML.render("# Client\n")
+precondition(convenience == "<h1>Client</h1>\n")
+print("PASS parser, source coordinates, tokens, HTML and umbrella facade")
+
+let metadataProfile = Profile(name: "consumer-metadata", extensions: [ExtensionConfiguration("frontmatter")])
+let metadataParser = try MarkdownParser(profile: metadataProfile,
+    extensions: [SetzerExtensions.FrontMatter.implementation]).validated()
+let metadataDocument = metadataParser.parse("---\ntitle: Client\n---\n\n# Client\n")
+let metadata = LintMetadataReader.read(metadataDocument)
+precondition(metadata.isPresent && metadata.issues.isEmpty)
+precondition(metadata.metadata?.root.member(named: "title")?.node.value == .string("Client"))
+print("PASS optional extension and typed metadata")
+
+let catalog = SetzerAnalysis.LintRuleCatalog.builtIn
+precondition(catalog.descriptors.count == 171)
+precondition(catalog.descriptors.filter { !$0.id.isLegacy }.count == 168)
+let layer = LintConfigurationLayer(origin: "independent-consumer", assignments: [
+    .init(selector: LintRuleID.trailingSpaces.rawValue, setting: .init(enabled: true))
+])
+let compiled = LintConfigurationCompiler.compile([layer])
+precondition(compiled.issues.isEmpty)
+let configuration = compiled.configuration
+let key = LintDocumentKey(path: "client.md")!
+var context = LintContext()
+context.key = key
+let source = Array("Client   \n".utf8)
+let report = try LintAnalyzer.analyze(parser.parse(bytes: source), context: context,
+    configuration: configuration)
+precondition(report.completeness == .complete && report.findings.count == 1)
+precondition(report.findings[0].rule == .trailingSpaces && !report.findings[0].fixes.isEmpty)
+let german = LintMessages.text(for: report.findings[0].diagnostic.message, languageTag: "de")
+precondition(!german.isEmpty)
+print("PASS 168 native rules plus three legacy rules, native analysis and localization")
+
+let written = LintConfigurationWriter.write(layer)
+let nativeRead = LintConfigurationReader.read(.init(origin: "roundtrip", bytes: written.bytes!))
+precondition(nativeRead.issues.isEmpty && nativeRead.layer != nil)
+let reread = LintConfigurationCompiler.compile([nativeRead.layer!])
+precondition(reread.issues.isEmpty && reread.configuration.identity == configuration.identity)
+let foreignRead = LintConfigurationReader.read(.init(origin: ".markdownlint.json",
+    bytes: Array("{\"default\":false,\"MD010\":true}".utf8), profile: .markdownlint))
+precondition(foreignRead.issues.isEmpty && foreignRead.layer != nil)
+let foreign = LintConfigurationCompiler.compile([foreignRead.layer!])
+precondition(foreign.issues.isEmpty)
+let effective = foreign.configuration.effectiveRules(for: nil)
+precondition(effective.count == 1 && effective[0].profile == .markdownlint)
+let foreignReport = try MarkdownLint.lint(bytes: Array("A\tB\n".utf8), configuration: foreign.configuration)
+precondition(foreignReport.completeness == .complete && foreignReport.findings.count == 1)
+let foreignPreset = LintConfigurationCompiler.compile([.init(origin: "foreign", preset: .markdownlint)])
+precondition(foreignPreset.issues.isEmpty)
+precondition(foreignPreset.configuration.effectiveRules(for: nil).count == 53)
+print("PASS native configuration serialization, markdownlint import and 53-rule profile")
+
+let selection = LintFixSelection(document: key, snapshot: LintSnapshotIdentity(source),
+    finding: report.findings[0], fixIndex: 0)
+let plan = LintFixPlanner.plan([selection])
+precondition(plan.isApplicable)
+let fixed = try plan.applying(to: [key: source])
+precondition(fixed[key] == Array("Client\n".utf8))
+do {
+    _ = try plan.applying(to: [key: Array("Changed\n".utf8)])
+    preconditionFailure("Stale source was accepted")
+} catch let error as LintFixPlanError {
+    precondition(error.code == .staleSnapshot)
+}
+print("PASS explicit fix plan and stale-snapshot rejection")
+
+let result = try GMSetzer.MarkdownLint.fixAll(bytes: source, context: context,
+    configuration: configuration)
+precondition(result.source == Array("Client\n".utf8))
+precondition(result.stopReason == .converged && result.rounds == 1 && result.issue == nil)
+precondition(result.report?.source == result.source && result.findings.isEmpty)
+let deferred = try MarkdownLint.fixAll(bytes: source, context: context,
+    configuration: configuration, conflictPolicy: .deferConflicting)
+precondition(deferred.source == result.source && deferred.stopReason == .converged)
+precondition(deferred.history[0].deferredFixes == 0)
+print("PASS default and explicit conflict-policy fix-all entry points")
+
+let workspaceConfig = LintConfigurationCompiler.compile([.init(origin: "workspace", assignments: [
+    .init(selector: LintRuleID.crossFileLinks.rawValue, setting: .init(enabled: true))
+])])
+precondition(workspaceConfig.issues.isEmpty)
+let index = LintWorkspaceDocument(key: LintDocumentKey(path: "index.md")!,
+    document: parser.parse("[Destination](docs/destination.md#destination)\n"))
+let destination = LintWorkspaceDocument(key: LintDocumentKey(path: "docs/destination.md")!,
+    document: parser.parse("# Destination\n"))
+let workspace = try LintWorkspaceAnalyzer.analyze(.init(documents: [index, destination],
+    isComplete: true), configuration: workspaceConfig.configuration)
+precondition(workspace.completeness == .complete && workspace.crossDocumentFindings.isEmpty)
+precondition(workspace.documents.count == 2 && !workspace.dependencies.isEmpty)
+let missing = try LintWorkspaceAnalyzer.analyze(.init(documents: [index], isComplete: true),
+    configuration: workspaceConfig.configuration)
+precondition(missing.crossDocumentFindings.count == 1)
+print("PASS workspace dependency and missing-target analysis")
+
+print("GMSetzer independent HTTPS consumer passed: 7 public API groups; runtime version \(GMSetzerVersion.current)")

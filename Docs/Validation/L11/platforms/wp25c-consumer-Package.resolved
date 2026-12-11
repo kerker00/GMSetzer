@@ -1,0 +1,14 @@
+{
+  "originHash" : "31b9c2b573cced37e0299c5549bbdc2a07d70de5f1ee021278e5ba3de1499e98",
+  "pins" : [
+    {
+      "identity" : "gmsetzer",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/kerker00/GMSetzer.git",
+      "state" : {
+        "revision" : "5d142ff225e7461a2dba0d69657bdbb12571388e"
+      }
+    }
+  ],
+  "version" : 3
+}

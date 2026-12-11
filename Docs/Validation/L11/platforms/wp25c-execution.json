@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "kind": "wp25c-independent-https-consumer",
+  "date": "2026-12-11",
+  "status": "passed",
+  "branch": "build/lint-independent-client-wp25c",
+  "branch_base_commit": "416a62c11a51c6daa70f818ad3e0f1ccb27b1aae",
+  "public_revision": "5d142ff225e7461a2dba0d69657bdbb12571388e",
+  "public_revision_scope": "WP25b PR #71 merge; exact revision, not a 1.1 release tag.",
+  "tested_git_objects": {
+    "Sources": "e582fa4f8c09a9ccad0779af6356e0ba3ce01d73",
+    "Tests": "c77bee4a9143e9fde4bb4469d99712a6e31b9140",
+    "Package.swift": "a530cef56a92403f2aac4728f9985390efebaf59",
+    "Tools/SetzerTools": "225dc33b58e1ec36df2d25dc22cc62977540bd8e",
+    "Docs/API": "b9ffe59361e91274ff66198f26738ce4c9d76156",
+    ".github/workflows/ci.yml": "d09857ea5c53db5933c0ea4b0a3e9f05175e4d86",
+    "Docs/Validation/L11/reference-ledger.json": "90552c692d3462c91aaa4576803ece738a9f99b0",
+    "LICENSE": "b2e53bfaf110d1fdf41bbc2fe24f3731fddc0396",
+    "NOTICE": "783c377bbc286aff8349e73af3e3026cfd70cdee"
+  },
+  "source_identical_to_wp25a_and_wp25b": true,
+  "environment": {
+    "swift": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.2.0",
+    "xcode": "Xcode 27.2\nBuild version 27B52",
+    "platform": "macOS arm64",
+    "client_deployment_minimum": "macOS 15",
+    "client_tools_version": "6.2",
+    "language_features": [
+      "ExistentialAny",
+      "InternalImportsByDefault"
+    ]
+  },
+  "isolation": {
+    "client": "New standalone package under /private/tmp, outside the owner workspace. No sibling-checkout paths, testable imports or package edits.",
+    "resolution": "Fresh SwiftPM build/cache/config/security/module paths. Only one remote dependency; revision requirement and Package.resolved match. SwiftPM dependency cache disabled.",
+    "authentication": "Child GIT_* settings reset before controlled isolation; system/global Git configuration ignored; credential helpers empty; prompts/askpass disabled; inherited GitHub tokens removed; SwiftPM netrc/keychain disabled. HOME not changed.",
+    "checkout_chain": {
+      "resolved_url": "https://github.com/kerker00/GMSetzer.git",
+      "pin": {
+        "identity": "gmsetzer",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/kerker00/GMSetzer.git",
+        "state": {
+          "revision": "5d142ff225e7461a2dba0d69657bdbb12571388e"
+        }
+      },
+      "download_repository_origin": "https://github.com/kerker00/GMSetzer.git",
+      "checkout_origin": "<CLIENT_ROOT>/build/repositories/GMSetzer-c8b088b9",
+      "checkout_head": "5d142ff225e7461a2dba0d69657bdbb12571388e",
+      "tracked_checkout_clean": true
+    },
+    "build_reuse": "Debug and Release share only this new task directory. The first client-authoring compile failed before the optional writer bytes were unwrapped; the corrected Debug run reused that task-local download/build. No owner checkout/shared cache supplied dependency source."
+  },
+  "retained_consumer_files": {
+    "wp25c-consumer-Package.swift": {
+      "sha256": "31b9c2b573cced37e0299c5549bbdc2a07d70de5f1ee021278e5ba3de1499e98"
+    },
+    "wp25c-consumer-Package.resolved": {
+      "sha256": "0d1ab960aad0cf2e214a8525e631208a35d50520ebef1c569cbe81cedfdbfecc"
+    },
+    "wp25c-consumer.swift": {
+      "sha256": "4529b0f64af510e7d009d27846cebaa1d94548a3c640b41e3a0cf4c0a29179aa"
+    }
+  },
+  "products": [
+    "GMSetzer",
+    "SetzerSyntax",
+    "SetzerParser",
+    "SetzerExtensions",
+    "SetzerHTML",
+    "SetzerAnalysis"
+  ],
+  "checks": [
+    "PASS parser, source coordinates, tokens, HTML and umbrella facade",
+    "PASS optional extension and typed metadata",
+    "PASS 168 native rules plus three legacy rules, native analysis and localization",
+    "PASS native configuration serialization, markdownlint import and 53-rule profile",
+    "PASS explicit fix plan and stale-snapshot rejection",
+    "PASS default and explicit conflict-policy fix-all entry points",
+    "PASS workspace dependency and missing-target analysis"
+  ],
+  "runs": [
+    {
+      "configuration": "debug",
+      "command": [
+        "swift",
+        "run",
+        "--package-path",
+        "<CLIENT_ROOT>/consumer",
+        "--disable-sandbox",
+        "--disable-netrc",
+        "--disable-keychain",
+        "--disable-dependency-cache",
+        "--jobs",
+        "4",
+        "--cache-path",
+        "<CLIENT_ROOT>/cache",
+        "--config-path",
+        "<CLIENT_ROOT>/config",
+        "--security-path",
+        "<CLIENT_ROOT>/security",
+        "--scratch-path",
+        "<CLIENT_ROOT>/build",
+        "-debug-info-format",
+        "none",
+        "--configuration",
+        "debug",
+        "Consumer"
+      ],
+      "started_at": "2026-12-11T14:20:42.407132+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 6.025,
+      "completed_at": "2026-12-11T14:20:48.431873+00:00",
+      "log": {
+        "path": "wp25c-debug.log.gz",
+        "sha256": "8ecaa4005f4f622809f36f08bcbeaf98f7c97363d79e60573fe80f2dba489b04",
+        "redacted_sha256": "229538aa9b3c6f48dc2b09d8efae77cd4f4ff10e9995351a6e55deecbf83c1d6"
+      }
+    },
+    {
+      "configuration": "release",
+      "command": [
+        "swift",
+        "run",
+        "--package-path",
+        "<CLIENT_ROOT>/consumer",
+        "--disable-sandbox",
+        "--disable-netrc",
+        "--disable-keychain",
+        "--disable-dependency-cache",
+        "--jobs",
+        "4",
+        "--cache-path",
+        "<CLIENT_ROOT>/cache",
+        "--config-path",
+        "<CLIENT_ROOT>/config",
+        "--security-path",
+        "<CLIENT_ROOT>/security",
+        "--scratch-path",
+        "<CLIENT_ROOT>/build",
+        "-debug-info-format",
+        "none",
+        "--configuration",
+        "release",
+        "Consumer"
+      ],
+      "started_at": "2026-12-11T14:20:48.432311+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 67.257,
+      "completed_at": "2026-12-11T14:21:55.689560+00:00",
+      "log": {
+        "path": "wp25c-release.log.gz",
+        "sha256": "d191126be112f688c848cc560bb1bff6cfcf796e22d7971ea1144edaa232618a",
+        "redacted_sha256": "91821bbd36704a151978d63f587bb23f34e9744ca05397e14a6d0f2e74bf70c2"
+      }
+    }
+  ],
+  "probe_authoring_correction": {
+    "scope": "Temporary client only; no library change.",
+    "error": "LintConfigurationWriteResult.bytes is optional; the initial consumer passed it without unwrapping. Corrected the consumer to unwrap the expected successful writer result.",
+    "initial_exit_code": 1,
+    "log": {
+      "path": "wp25c-probe-authoring-error.log.gz",
+      "sha256": "a3282a8bcb0eca9273e6db286994ae744a92b93ff3b7efa5e2d4a3efa56b678e",
+      "redacted_sha256": "32fa137fddc30418a6544b5208fb51059df9c88b19a3410ddbf4de463089fce1"
+    },
+    "note": "The initial log also retains the fresh HTTPS fetch/resolution. Not a library test failure or acceptance pass."
+  },
+  "runtime_version_observed": "1.0.0 (unchanged version constant; 1.1 is unreleased)",
+  "validation_scope": "Seven independently authored public API smoke groups in each Debug/Release configuration; not all-rule/spec/reference parity or minimum-OS runtime coverage. Preconditions remain active in optimized builds.",
+  "reused_evidence": [
+    "wp25a-execution.json",
+    "wp25b-execution.json"
+  ],
+  "not_established": [
+    "Minimum Swift independent-consumer execution (this client uses Swift 6.4.2)",
+    "Independent consumer on Linux or Apple device/simulator runtime",
+    "Execution on minimum OS or consumer UI behavior",
+    "WP25d fresh recommended/all-rule/workspace/fix performance and full 5 MB gate",
+    "New seven-reference execution",
+    "1.1 tag/release/publication"
+  ],
+  "log_redaction": [
+    "Task client/build root replaced with <CLIENT_ROOT>",
+    "Owner checkout/home and temporary paths redacted"
+  ],
+  "next_step": "Owner-approved WP25c push/PR; after owner merge, WP25d performance preparation and separately authorized full measurements."
+}
