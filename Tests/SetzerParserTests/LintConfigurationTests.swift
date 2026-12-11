@@ -223,18 +223,30 @@ struct LintConfigurationTests {
         let decomposed = try #require(LintDocumentKey(path: "U\u{308}ber/map.md"))
         #expect(composed != decomposed)
         var configurations: [LintConfiguration] = []
+        var overrides: [LintPathOverride] = []
+        var layers: [LintConfigurationLayer] = []
         for (pattern, matching, other) in [("Über/*.md", composed, decomposed), ("U\u{308}ber/*.md", decomposed, composed)] {
-            let result = LintConfigurationCompiler.compile([.init(origin: "host", pathOverrides: [
-                .init(patterns: [pattern], assignments: [
-                    .init(selector: "gmsetzer.lint.final-newline", setting: .init(enabled: true))
-                ])
-            ])])
+            let override = LintPathOverride(patterns: [pattern], assignments: [
+                .init(selector: "gmsetzer.lint.final-newline", setting: .init(enabled: true))
+            ])
+            let layer = LintConfigurationLayer(origin: "host", pathOverrides: [override])
+            overrides.append(override); layers.append(layer)
+            let result = LintConfigurationCompiler.compile([layer])
             #expect(result.issues.isEmpty)
             #expect(result.configuration.effectiveRules(for: matching).map(\.id) == [.finalNewline])
             #expect(result.configuration.effectiveRules(for: other).isEmpty)
             configurations.append(result.configuration)
         }
         #expect(Set(configurations).count == 2)
+        #expect(Set(overrides).count == 2 && Set(layers).count == 2)
+        var copy = try #require(overrides.first)
+        #expect(Set([copy, overrides[0]]).count == 1)
+        copy.range = SourceRange(1, 2)
+        #expect(copy != overrides[0])
+        copy = overrides[0]; copy.assignments = []
+        #expect(copy != overrides[0])
+        copy = overrides[0]; copy.patterns.append("*.txt")
+        #expect(copy != overrides[0])
         #expect(!configurations[0].identity.utf8.elementsEqual(configurations[1].identity.utf8))
     }
 

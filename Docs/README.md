@@ -2033,7 +2033,8 @@ segments, including beside combining marks. Within a segment, `*` spans zero or
 more Unicode scalars and `?` consumes exactly one scalar; a whole `**` segment
 spans zero or more path segments. Thus `?.md` matches `é.md` (U+00E9), while
 `??.md` matches `é.md` (U+0065 U+0301). Neither wildcard crosses `/`.
-Compiled configuration equality and hashing retain these pattern distinctions.
+Override, containing layer and compiled configuration equality/hashing retain
+these pattern distinctions, so input-model caches also keep NFC/NFD distinct.
 Compare or store the UTF-8 bytes of a serialized `identity` to preserve exact
 Unicode spelling; Swift `String` equality uses canonical equivalence.
 

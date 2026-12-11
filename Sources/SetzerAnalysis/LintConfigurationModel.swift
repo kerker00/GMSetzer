@@ -85,6 +85,8 @@ public struct LintRuleAssignment: Hashable, Sendable {
 /// ASCII `/` separates segments. Within a segment `*` spans zero or more
 /// Unicode scalars and `?` consumes one; a whole `**` segment spans zero or
 /// more path segments. Everything else is literal.
+/// Equality and hashing retain exact pattern bytes as well as assignments,
+/// source range and pattern order, including when nested in a layer.
 public struct LintPathOverride: Hashable, Sendable {
     public var patterns: [String]
     public var assignments: [LintRuleAssignment]
@@ -94,6 +96,18 @@ public struct LintPathOverride: Hashable, Sendable {
         self.patterns = patterns
         self.assignments = assignments
         self.range = range
+    }
+
+    public static func == (lhs: Self, rhs: Self) -> Bool {
+        lhs.patterns.elementsEqual(rhs.patterns, by: { $0.utf8.elementsEqual($1.utf8) })
+            && lhs.assignments == rhs.assignments && lhs.range == rhs.range
+    }
+
+    public func hash(into hasher: inout Hasher) {
+        hasher.combine(patterns.count)
+        for pattern in patterns { hasher.combine(Array(pattern.utf8)) }
+        hasher.combine(assignments)
+        hasher.combine(range)
     }
 }
 

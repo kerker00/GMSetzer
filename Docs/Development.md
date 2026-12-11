@@ -981,6 +981,18 @@ signature audit also confirms preservation of all three pre-existing fix-all
 signatures. Full-suite and Linux checks remain open for combined WP23b
 acceptance; implementing all ten corrections does not close that gate.
 
+During combined WP23b acceptance, a further F3 identity gap was reproduced:
+`LintPathOverride` still synthesised equality/hash through Swift `String`, so
+NFC/NFD overrides and containing layers collapsed in a `Set` despite differing
+compiled behavior. Explicit override equality/hash now retain pattern UTF-8
+bytes, pattern order, assignments and ranges. The expanded existing F3 test fails
+on `d1d3ca8` and covers both input-model sets and compiled configurations.
+The first full macOS Debug/Release and Linux Debug passes on `d1d3ca8` predate
+this correction; combined acceptance is rerun against the corrected source.
+The focused configuration/settings/workspace run passes 45 tests in three
+suites, six DocC archives build with warnings as errors, and the frozen 1.0
+API check passes at 1540 source declarations.
+
 ### WP24 reference execution and compatibility profile (merged)
 
 Owner decisions on 8–10 December 2026 authorize the seven pinned black-box runs
