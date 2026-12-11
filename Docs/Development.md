@@ -105,7 +105,9 @@ opt-in conflict deferral. Combined-package acceptance passed on 11 December at
 `75fde6a` on current macOS arm64 and Linux x86_64 toolchains; the additional
 input-model identity gap found during acceptance is fixed in that source.
 [Execution evidence](Validation/L11/review-corrections/acceptance.json) includes
-redacted logs and source-integrity checks. The branch is not pushed or merged.
+redacted logs and source-integrity checks. The branch is pushed in
+[PR #69](https://github.com/kerker00/GMSetzer/pull/69), open for owner review;
+it is not merged.
 WP25 platform/performance acceptance and WP26 release preparation
 follow; 1.1 is not release-accepted.
 Full benchmarks/long differential campaigns require the owner's
@@ -750,7 +752,8 @@ The owner accepted the following compact sequence on 10 December 2026. Each
 step includes focused regression coverage and its affected contracts; the
 correction branch remains separate from merged WP24. All ten steps and their
 combined current-toolchain acceptance are complete locally, including the F3
-input-model follow-up. No PR, merge or publication is implied. Per-step evidence
+input-model follow-up. [PR #69](https://github.com/kerker00/GMSetzer/pull/69)
+is open; no merge or release publication has been performed. Per-step evidence
 below describes its original checkpoint; the combined result supersedes those
 checkpoints' pending full-suite/Linux notes.
 
@@ -764,9 +767,9 @@ Checkpoint updated on 11 December 2026 for a short next-session restart:
   descendants retain that source evidence. Use `git log -3 --oneline` for current
   commit identifiers. The table below is current.
   Inspect branch/status first and preserve any new owner changes.
-- **Next: owner-authorized push and PR.** WP23b acceptance passed on current Mac
-  and PowerG5 toolchains. Obtain missing push/PR approval before those actions;
-  do not ask again if the owner has already requested them. The owner merges.
+- **Next: owner review/merge of PR #69.** Push and PR creation were authorized
+  and completed. Keep this branch checked out until the owner confirms the
+  merge; then follow the verified branch-cleanup workflow. The owner merges.
 - Keep validation/documentation scoped to the actual source and use local
   commits with Codex assistance trailers. On this Mac use
   a writable module cache under `/private/tmp` and `swift test --disable-sandbox`.
@@ -775,11 +778,11 @@ Checkpoint updated on 11 December 2026 for a short next-session restart:
   records 592 tests in each of four full Debug/Release runs, tools 103, probe 8,
   Node 8, six DocC archives and API 1540. Do not repeat unchanged-source runs just
   for documentation-only updates.
-- **Still pending:** push/PR/owner merge, WP25 platform/performance acceptance
+- **Still pending:** owner merge, WP25 platform/performance acceptance
   and WP26 release preparation. These are separate from passed WP23b acceptance.
   PowerG5 source transfer/tests have standing consent (see `CLAUDE.md` for scope).
-  Long runs follow the owner's approval rules. No WP23b push or PR was performed
-  in this session; no tag, release, CI dispatch or listing change was made.
+  Long runs follow the owner's approval rules. No tag, release, CI dispatch or
+  listing change was made.
 
 #### Steps and validation
 
@@ -1027,7 +1030,9 @@ runtime coverage, an independent exact-version HTTPS client, new seven-program
 reference execution and full benchmarks/5 MB timing were not run here. WP24's
 older reference receipts keep their original source scope. CI was inspected,
 not dispatched; its latest successful run still covers `6d26a13`. WP25 and WP26
-remain open, and push/PR/publication require their existing owner approvals.
+remain open. PR #69 was subsequently opened with owner approval; the receipt's
+publication metadata records the earlier acceptance snapshot. Owner merge and
+release publication retain their separate approval boundaries.
 
 ### WP24 reference execution and compatibility profile (merged)
 
