@@ -253,14 +253,18 @@ public enum BenchmarkRunners {
         public static func measurementFiles(_ root: String) -> [String] {
             Files.sortedPaths(Files.sources(root, below: "Sources") + Files.sources(root, below: "Tools/Benchmarks/LintBenchmarks")
                               + Files.sources(root, below: "Tools/Sources/BenchmarkCorpus")
-                              + ["Package.swift", "Tools/Package.swift", "Tools/Package.resolved"] + toolSources)
+                              + ["Package.swift", "Tools/Package.swift", "Tools/Package.resolved", inputContractPath,
+                                 "Tools/SetzerTools/Sources/SetzerToolsCore/LintBenchmarkInventory.swift"] + toolSources)
         }
 
-        /// Lists the nine cases and, with `measure`, runs each once.
+        /// Lists/validates twelve cases and, with `measure`, samples each separately.
         public static func run(tool: String, binary: String, output requested: String, measure: Bool) throws {
             let executables = try requireExecutables(tool, binary)
             let (tool, binary) = (executables[0], executables[1])
             let root = try Repository.root()
+            if measure, !(try gitLines(root, "status", "--porcelain")).isEmpty {
+                throw ToolError("Commit the measurement source and keep the tree clean before running lint timings")
+            }
             let output = Paths.absolute(requested)
             guard !Files.exists(output) else { throw ToolError("\(output) already exists") }
             var system: JSON = ["os": .string(Host.platform), "architecture": .string(Host.machine), "logicalCPUs": JSON(Host.logicalCPUs),
@@ -280,7 +284,7 @@ public enum BenchmarkRunners {
                 "system": system,
                 "sampling": ["warmupIterations": 1, "maximumIterations": 10000, "maximumDurationSeconds": 5,
                              "units": "microseconds", "timeoutSecondsPerProcess": 60],
-                "scope": "Pure analysis, GFM, frozen mixed-v1, pre-parsed immutable documents. Fresh direct-driver process per case. Setup includes configuration, parse and report preflight. Malloc metrics are gross requests/bytes, not live heap. A finding-limit result is partial and cannot satisfy the full-document acceptance gate.",
+                "scope": "Pure analysis, GFM, nine mixed-v1 controls and three frozen lint-full-gfm-v1 recommended cases, pre-parsed immutable documents. Internal fact/index construction and per-iteration completeness checks count inside analysis. Fresh direct-driver process per case. Setup includes configuration, parse and report preflight. Malloc metrics are gross requests/bytes, not live heap. A finding-limit result is partial and cannot satisfy the full-document acceptance gate.",
                 "cases": [], "status": "listing",
             ]
             try Files.createDirectory(output)
@@ -296,6 +300,8 @@ public enum BenchmarkRunners {
                 if outcome.timedOut { throw ToolError("Timed out: \(stem); retained output is not a timing sample") }
                 if outcome.code != 0 { throw ToolError("Exit \(outcome.code): \(stem); inspect retained output") }
             }
+            let contract = try JSON.parse(Files.text(Paths.join(root, inputContractPath)))
+            receipt["inputContract"] = contract
             try save()
             defer {
                 receipt["finishedUTC"] = .string(Host.utcNow())
@@ -305,7 +311,11 @@ public enum BenchmarkRunners {
             do {
                 try execute([tool, "--command", "list"] + common, "list")
                 let names = Text.lines(try Files.text(Paths.join(output, "list.stdout"))).filter { $0.hasPrefix("GMSetzer ") }
-                guard names.count == 9, Set(names).count == 9 else { throw ToolError("Expected nine distinct cases, found \(names.count)") }
+                let inventoryPath = Paths.join(output, "inventory.json")
+                try validateInventory(JSON.parse(Files.text(inventoryPath)), listedNames: names, contract: contract)
+                let inventoryDigest = try Files.digest(inventoryPath)
+                receipt["inventorySHA256"] = .string(inventoryDigest)
+                receipt["validatedInputInventory"] = try JSON.parse(Files.text(inventoryPath))
                 receipt["listedCases"] = .array(names.map(JSON.string))
                 for (offset, name) in (measure ? names : []).enumerated() {
                     let number = offset + 1
@@ -316,6 +326,10 @@ public enum BenchmarkRunners {
                     try save()
                     let stem = "case-" + (number < 10 ? "0" : "") + String(number)
                     try execute([tool, "--command", "run"] + common + ["--filter", exactFilter(name)], stem)
+                    try validateInventory(JSON.parse(Files.text(inventoryPath)), listedNames: names, contract: contract)
+                    guard try Files.digest(inventoryPath) == inventoryDigest else {
+                        throw ToolError("Lint preflight changed between processes; retained output is not an accepted sample")
+                    }
                     let stdout = Paths.join(output, stem + ".stdout")
                     var entry = cases[cases.count - 1]
                     for (key, value) in try resultMetrics(Files.text(stdout), expected: name).object!.members { entry[key] = value }
@@ -325,7 +339,7 @@ public enum BenchmarkRunners {
                     cases[cases.count - 1] = entry
                     receipt["cases"] = .array(cases)
                     try save()
-                    print("Completed \(number)/9: \(name.components(separatedBy: " (")[0])")
+                    print("Completed \(number)/\(names.count): \(name.components(separatedBy: " (")[0])")
                 }
                 try Files.verifyDigests(root, receipt["sourceSHA256"], message: "Measurement source changed during execution")
                 guard try Files.digest(tool) == receipt["binarySHA256"]?["tool"]?.string,
