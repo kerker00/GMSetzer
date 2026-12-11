@@ -115,7 +115,8 @@ is also built and its input validation passes; it merged through PR #74 as
 `8b2683c`.
 The [native-default profile preflight](Docs/Validation/L11/performance/wp25d3a-preparation.json)
 also classifies all 168 small-input setup cases and combined inputs: 100 KB and
-1 MB complete, 5 MB explicitly partial; this preparation awaits merge.
+1 MB complete, 5 MB explicitly partial; this preparation merged through PR #75
+as `6bfc4ca`.
 Timing measurements and the acceptance verdict remain pending. **The published release
 remains 1.0.0**, with three optional native
 analysis rules. See the [implementation status and release gates](Docs/Development.md#current-state).
