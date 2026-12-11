@@ -101,8 +101,12 @@ all six modules on device/simulator and supported architecture variants; this
 step merged through PR #71 as `5d142ff` and does not establish minimum-OS
 runtime behavior.
 
-Before 1.1 is ready, the remaining work is independent-client and performance
-acceptance (WP25c–d), followed by release preparation (WP26). **The published release
+An [independent HTTPS SwiftPM client](Docs/Validation/L11/platforms/wp25c-execution.json)
+also passes seven public API smoke groups in Debug and Release at exact public
+revision `5d142ff`, importing all six products. This WP25c evidence awaits merge.
+
+Before 1.1 is ready, measured performance acceptance (WP25d) and release
+preparation (WP26) remain. **The published release
 remains 1.0.0**, with three optional native
 analysis rules. See the [implementation status and release gates](Docs/Development.md#current-state).
 

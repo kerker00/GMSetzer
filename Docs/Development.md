@@ -120,8 +120,13 @@ WP25b Apple target builds passed locally on `build/lint-apple-targets-wp25b` at
 and exact object architecture/platform/deployment-floor checks. The
 [receipt](Validation/L11/platforms/wp25b-execution.json) retains logs and hashes;
 PR #71 merged this evidence as `5d142ff`; its branch was verified merged and
-removed locally/remotely. WP25c–d client/performance acceptance and WP26
-release preparation remain open; 1.1 is not release-accepted.
+removed locally/remotely. WP25c also passes locally on
+`build/lint-independent-client-wp25c`: a standalone anonymous HTTPS SwiftPM
+consumer pins public revision `5d142ff` and passes seven public API smoke groups
+in Debug and Release. The [receipt](Validation/L11/platforms/wp25c-execution.json)
+retains the manifest, pin, probe and logs. Its push/PR and merge remain pending;
+WP25d measured performance and WP26 release preparation remain open. 1.1 is not
+release-accepted.
 Full benchmarks/long differential campaigns require the owner's
 confirmation under the existing workflow; source-only preparation does not
 authorize a tag or publication. Linux aarch64, fresh anonymous-clone and
@@ -781,21 +786,24 @@ Checkpoint updated on 11 December 2026 for a short next-session restart:
   Swift 6.2.3 / Linux Swift 6.2.0, 592 tests per Debug/Release run, tools 103,
   six DocC archives and API 1540.
 - **WP25b passed and merged.** PR #71 merged as `5d142ff`; its branch was
-  verified merged and removed locally/remotely. Continue WP25c on a new branch
-  in the owner's normal directory, preserving owner changes. Tested source `2a1ef33` has the same source/Tests/manifest/
-  tools/workflow/API objects as WP25a. The
+  removed locally/remotely after containment checks. The
   [receipt](Validation/L11/platforms/wp25b-execution.json) records seven Release
-  variants (macOS arm64/x86_64; iOS arm64 and simulator arm64/x86_64; visionOS
-  arm64 and simulator arm64), six modules each, Xcode 27.2 / Swift 6.4.2 / SDKs
-  27.2. All 42 module objects have verified architecture, platform and minimum OS
-  (macOS 15, iOS 18, visionOS 2); 42 binary Swift modules are hashed. No runtime,
-  device, simulator startup or minimum-Swift cross-build proof is inferred.
-- **Next: WP25c independent anonymous HTTPS consumer.** Use an exact
-  public revision outside this workspace with all six products and lint APIs,
-  without sibling paths or credentials. Builds are allowed; long tests/campaigns
-  retain their separate approval boundary.
-- Then WP25d measured performance/full 5 MB gate and WP26 release preparation.
-  Full benchmarks/long campaigns require separate approval. No tag, release or listing change was made.
+  variants and 42 module-object architecture/platform/deployment-floor checks.
+- **WP25c passed locally; push/PR pending owner approval.** Keep
+  `build/lint-independent-client-wp25c` active in the owner's normal directory
+  until its confirmed merge. The [receipt](Validation/L11/platforms/wp25c-execution.json)
+  records an independent anonymous HTTPS client at public revision `5d142ff`:
+  all six products, seven public API groups in Debug/Release, Swift 6.4.2.
+  Manifest, resolved pin, probe and redacted logs are retained beside the receipt.
+  The initial temporary probe missed an optional writer result; only that
+  consumer was corrected. Library source/Tests/manifest/tools/workflow/API inputs
+  still match WP25a/WP25b. No publication or minimum-OS claim follows.
+- **Next after merge: WP25d performance preparation.** Freeze document inputs,
+  scope and source; distinguish complete recommended/all-rule analysis, workspace
+  and fixes, and close the full 5 MB gate without finding-limited shortcuts or
+  wider ceilings. Prepare commands and estimates first; full benchmarks/long
+  campaigns require separate approval before execution. Then WP26 release
+  preparation; tags/releases/publication need explicit approval.
 - Use Codex assistance trailers. Local restricted checks use a writable module
   cache under `/private/tmp` and `swift test --disable-sandbox`. Do not repeat
   unchanged-source runs for documentation-only updates. The existing PowerG5
@@ -1132,7 +1140,7 @@ Keep the remaining work compact and source-scoped:
 | --- | --- | --- |
 | WP25a | Minimum Swift: full Debug/Release library/spec tests and tool tests on the existing macOS/Linux CI matrix; DocC/API with its actual toolchain recorded. | Passed at `305e856`, CI `48781174188`; PR #70 merged as `dc199f5` |
 | WP25b | Build the declared Apple targets with available SDKs and deployment floors. Keep build proof separate from minimum-OS runtime/UI proof. | Seven Release variants passed at `2a1ef33`; PR #71 merged as `5d142ff` |
-| WP25c | Build an independent consumer from anonymous HTTPS at an exact public revision, outside this workspace and without sibling-checkout dependencies. | Pending |
+| WP25c | Build an independent consumer from anonymous HTTPS at an exact public revision, outside this workspace and without sibling-checkout dependencies. | Passed locally at public revision `5d142ff`, seven API groups in Debug/Release; push/PR pending |
 | WP25d | Freeze full-document inputs and runtime identity; measure recommended/all-rule, workspace and fix costs in their declared scopes. Close the full 5 MB gate without treating a finding-limited pass as complete or widening the ceilings. | Preparation and separately authorized measured runs pending |
 
 **WP25a qualification, 11 December 2026.** On
@@ -1222,6 +1230,48 @@ This completes the scoped target-build checks on the WP25b branch;
 deployment target does not establish execution on the minimum OS, consumer UI,
 minimum-Swift Apple cross-builds, an independent HTTPS client or measured lint
 costs. WP25c, WP25d and WP26 remain open.
+
+**WP25c independent HTTPS consumer, 11 December 2026.** A new standalone SwiftPM
+package outside this workspace pins the public PR #71 merge
+`5d142ff225e7461a2dba0d69657bdbb12571388e` by revision over
+`https://github.com/kerker00/GMSetzer.git`. With Xcode 27.2 / Swift 6.4.2 on
+macOS arm64, both Debug and Release build and execute seven independently
+authored public API smoke groups:
+
+1. Parser, original source, Unicode coordinates, syntax tokens, HTML and umbrella facade.
+2. Optional front matter and typed metadata through the extension product.
+3. Catalogue presence (168 native IDs plus three legacy rules), native findings and localization.
+4. Native configuration serialization/readback, markdownlint import and 53-rule profile selection.
+5. Explicit advisory fix planning/application and stale-snapshot rejection.
+6. Default and explicit conflict-policy fix-all entry points, fresh report/source and convergence.
+7. Workspace dependency resolution and missing-target findings.
+
+The manifest declares all six public products and the probe imports each one;
+there are no sibling-checkout dependencies or `@testable` imports. The sole
+`remoteSourceControl` pin, downloaded checkout HEAD and source Git objects match
+the exact public revision. SwiftPM's task-local bare download repository points
+to the HTTPS URL; its working checkout origin correctly points to that task-local
+repository. Source, Tests, manifest, tools, workflow, ledger, licence and frozen
+API Git objects match WP25a/WP25b.
+
+Fresh task-local SwiftPM scratch/cache/config/security/module paths are used,
+with the shared dependency cache disabled. System/global Git configuration,
+credential helpers, prompts and askpass are disabled; inherited GitHub tokens
+are removed from the child environment, and SwiftPM netrc/keychain lookups are
+disabled. `HOME` is unchanged. The initial temporary client did not unwrap the
+writer's optional bytes and failed compilation; this was corrected in the
+client alone. Its log retains the fresh fetch, and corrected Debug/Release
+share only this task directory. No library correction was needed.
+
+The [receipt](Validation/L11/platforms/wp25c-execution.json) retains exact commands,
+client manifest, `Package.resolved`, probe, source identities and hashed redacted
+logs including that authoring error. Preconditions remain active in Release.
+The runtime version constant still reports 1.0.0; this is validation of an
+unreleased development revision, not a 1.1 tag/release. These smoke groups do not
+claim all-rule/spec/reference coverage, a minimum-Swift consumer run, Linux or
+Apple device/simulator execution, minimum-OS/UI behavior or measured lint costs.
+WP25c is locally complete on its branch; push/PR and owner merge remain pending.
+WP25d and WP26 remain open.
 
 ## Requirements
 
