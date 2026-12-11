@@ -124,7 +124,7 @@ removed locally/remotely. WP25c also passes locally on
 `build/lint-independent-client-wp25c`: a standalone anonymous HTTPS SwiftPM
 consumer pins public revision `5d142ff` and passes seven public API smoke groups
 in Debug and Release. The [receipt](Validation/L11/platforms/wp25c-execution.json)
-retains the manifest, pin, probe and logs. Its push/PR and merge remain pending;
+retains the manifest, pin, probe and logs. PR #72 is open and awaits owner merge;
 WP25d measured performance and WP26 release preparation remain open. 1.1 is not
 release-accepted.
 Full benchmarks/long differential campaigns require the owner's
@@ -789,7 +789,7 @@ Checkpoint updated on 11 December 2026 for a short next-session restart:
   removed locally/remotely after containment checks. The
   [receipt](Validation/L11/platforms/wp25b-execution.json) records seven Release
   variants and 42 module-object architecture/platform/deployment-floor checks.
-- **WP25c passed locally; push/PR pending owner approval.** Keep
+- **WP25c passed; PR #72 awaits owner merge.** Keep
   `build/lint-independent-client-wp25c` active in the owner's normal directory
   until its confirmed merge. The [receipt](Validation/L11/platforms/wp25c-execution.json)
   records an independent anonymous HTTPS client at public revision `5d142ff`:
@@ -1140,7 +1140,7 @@ Keep the remaining work compact and source-scoped:
 | --- | --- | --- |
 | WP25a | Minimum Swift: full Debug/Release library/spec tests and tool tests on the existing macOS/Linux CI matrix; DocC/API with its actual toolchain recorded. | Passed at `305e856`, CI `48781174188`; PR #70 merged as `dc199f5` |
 | WP25b | Build the declared Apple targets with available SDKs and deployment floors. Keep build proof separate from minimum-OS runtime/UI proof. | Seven Release variants passed at `2a1ef33`; PR #71 merged as `5d142ff` |
-| WP25c | Build an independent consumer from anonymous HTTPS at an exact public revision, outside this workspace and without sibling-checkout dependencies. | Passed locally at public revision `5d142ff`, seven API groups in Debug/Release; push/PR pending |
+| WP25c | Build an independent consumer from anonymous HTTPS at an exact public revision, outside this workspace and without sibling-checkout dependencies. | Passed locally at public revision `5d142ff`, seven API groups in Debug/Release; PR #72 awaits owner merge |
 | WP25d | Freeze full-document inputs and runtime identity; measure recommended/all-rule, workspace and fix costs in their declared scopes. Close the full 5 MB gate without treating a finding-limited pass as complete or widening the ceilings. | Preparation and separately authorized measured runs pending |
 
 **WP25a qualification, 11 December 2026.** On
@@ -1270,7 +1270,8 @@ The runtime version constant still reports 1.0.0; this is validation of an
 unreleased development revision, not a 1.1 tag/release. These smoke groups do not
 claim all-rule/spec/reference coverage, a minimum-Swift consumer run, Linux or
 Apple device/simulator execution, minimum-OS/UI behavior or measured lint costs.
-WP25c is locally complete on its branch; push/PR and owner merge remain pending.
+WP25c is complete on its branch;
+[PR #72](https://github.com/kerker00/GMSetzer/pull/72) awaits owner merge.
 WP25d and WP26 remain open.
 
 ## Requirements
