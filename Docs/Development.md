@@ -96,8 +96,9 @@ The current acceptance state distinguishes code, execution and publication:
 
 WP23 and WP24 are merged; #68 (`7eb9ed6`) includes the owner-selected 53-rule
 compatibility profile and scoped reference acceptance. The owner selected a
-separate WP23b review-correction package next. Steps 1–10 are implemented locally
-on `fix/lint-review-corrections-wp23b`: F2 suppression-audit skips, F5/F7 YAML,
+separate WP23b review-correction package, merged in
+[PR #69](https://github.com/kerker00/GMSetzer/pull/69) as `2404684` on 11 December.
+Steps 1–10 are now on `main`: F2 suppression-audit skips, F5/F7 YAML,
 F6 duplicate JSON keys, F3 exact glob spelling/scalar wildcards and F4a/F4b
 coded/localizable workspace issues, errors and rule skip details, plus F9's
 verified fix-all error contract, F8's separate unique-edit/work budgets and F1's
@@ -105,9 +106,9 @@ opt-in conflict deferral. Combined-package acceptance passed on 11 December at
 `75fde6a` on current macOS arm64 and Linux x86_64 toolchains; the additional
 input-model identity gap found during acceptance is fixed in that source.
 [Execution evidence](Validation/L11/review-corrections/acceptance.json) includes
-redacted logs and source-integrity checks. The branch is pushed in
-[PR #69](https://github.com/kerker00/GMSetzer/pull/69), open for owner review;
-it is not merged.
+redacted logs and source-integrity checks. The merged implementation matches
+that tested source; its completed correction branch was removed locally and
+remotely after containment checks.
 WP25 platform/performance acceptance and WP26 release preparation
 follow; 1.1 is not release-accepted.
 Full benchmarks/long differential campaigns require the owner's
@@ -746,14 +747,14 @@ for an external inclusion request remains explicit. Warning-free DocC does not c
 minimum Apple OS runtime and consumer UI/device acceptance are not established
 by CI.
 
-### WP23b review corrections (implemented and locally validated)
+### WP23b review corrections (merged)
 
 The owner accepted the following compact sequence on 10 December 2026. Each
 step includes focused regression coverage and its affected contracts; the
-correction branch remains separate from merged WP24. All ten steps and their
-combined current-toolchain acceptance are complete locally, including the F3
-input-model follow-up. [PR #69](https://github.com/kerker00/GMSetzer/pull/69)
-is open; no merge or release publication has been performed. Per-step evidence
+correction package follows merged WP24. All ten steps and their combined
+current-toolchain acceptance are complete, including the F3 input-model
+follow-up. [PR #69](https://github.com/kerker00/GMSetzer/pull/69) merged as
+`2404684`; release publication remains open. Per-step evidence
 below describes its original checkpoint; the combined result supersedes those
 checkpoints' pending full-suite/Linux notes.
 
@@ -761,15 +762,18 @@ checkpoints' pending full-suite/Linux notes.
 
 Checkpoint updated on 11 December 2026 for a short next-session restart:
 
-- Repository: `GMSetzer`; keep `fix/lint-review-corrections-wp23b` checked out
-  in the owner's normal project directory. Tested implementation commit:
-  `75fde6a` (all ten steps plus the F3 input-model follow-up). Documentation-only
-  descendants retain that source evidence. Use `git log -3 --oneline` for current
-  commit identifiers. The table below is current.
-  Inspect branch/status first and preserve any new owner changes.
-- **Next: owner review/merge of PR #69.** Push and PR creation were authorized
-  and completed. Keep this branch checked out until the owner confirms the
-  merge; then follow the verified branch-cleanup workflow. The owner merges.
+- Repository: `GMSetzer`. PR #69 merged as `2404684`; the completed WP23b branch
+  was verified merged and removed locally/remotely. Tested implementation:
+  `75fde6a`; runtime/test/manifest/API files match the merge. Preserve that
+  immutable receipt instead of relabelling it as a new run.
+- **Next: WP25a, minimum-Swift qualification.** Work on
+  `ci/lint-minimum-swift-wp25a` in the owner's normal project directory. Keep
+  the new task branch checked out until its owner-confirmed merge. Inspect
+  branch/status first and preserve any new owner changes.
+- Locally only Xcode 27.2 / Swift 6.4.2 is installed. The existing CI selects
+  Xcode 26.2 and Linux Swift 6.2.0, but its Release lane currently only builds.
+  Prepare full `swift test -c release` execution before treating that lane as
+  minimum-Swift Release runtime evidence. Actual CI execution remains required.
 - Keep validation/documentation scoped to the actual source and use local
   commits with Codex assistance trailers. On this Mac use
   a writable module cache under `/private/tmp` and `swift test --disable-sandbox`.
@@ -778,7 +782,7 @@ Checkpoint updated on 11 December 2026 for a short next-session restart:
   records 592 tests in each of four full Debug/Release runs, tools 103, probe 8,
   Node 8, six DocC archives and API 1540. Do not repeat unchanged-source runs just
   for documentation-only updates.
-- **Still pending:** owner merge, WP25 platform/performance acceptance
+- **Still pending:** WP25 platform/performance acceptance
   and WP26 release preparation. These are separate from passed WP23b acceptance.
   PowerG5 source transfer/tests have standing consent (see `CLAUDE.md` for scope).
   Long runs follow the owner's approval rules. No tag, release, CI dispatch or
@@ -1030,9 +1034,9 @@ runtime coverage, an independent exact-version HTTPS client, new seven-program
 reference execution and full benchmarks/5 MB timing were not run here. WP24's
 older reference receipts keep their original source scope. CI was inspected,
 not dispatched; its latest successful run still covers `6d26a13`. WP25 and WP26
-remain open. PR #69 was subsequently opened with owner approval; the receipt's
-publication metadata records the earlier acceptance snapshot. Owner merge and
-release publication retain their separate approval boundaries.
+remain open. PR #69 subsequently merged as `2404684`; its branch was cleaned up.
+The receipt's publication metadata records the earlier acceptance snapshot.
+Release publication retains its separate approval boundary.
 
 ### WP24 reference execution and compatibility profile (merged)
 
