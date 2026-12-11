@@ -779,7 +779,7 @@ Checkpoint updated on 11 December 2026 for a short next-session restart:
   `305e856`; [receipt](Validation/L11/platforms/wp25a-execution.json): macOS
   Swift 6.2.3 / Linux Swift 6.2.0, 592 tests per Debug/Release run, tools 103,
   six DocC archives and API 1540.
-- **WP25b passed locally; push/PR pending owner approval.** Keep
+- **WP25b passed; PR #71 awaits owner merge.** Keep
   `build/lint-apple-targets-wp25b` active in the owner's normal directory until
   its confirmed merge. Tested source `2a1ef33` has the same source/Tests/manifest/
   tools/workflow/API objects as WP25a. The
@@ -1130,7 +1130,7 @@ Keep the remaining work compact and source-scoped:
 | Step | Scope | State |
 | --- | --- | --- |
 | WP25a | Minimum Swift: full Debug/Release library/spec tests and tool tests on the existing macOS/Linux CI matrix; DocC/API with its actual toolchain recorded. | Passed at `305e856`, CI `48781174188`; PR #70 merged as `dc199f5` |
-| WP25b | Build the declared Apple targets with available SDKs and deployment floors. Keep build proof separate from minimum-OS runtime/UI proof. | Seven Release variants passed locally at `2a1ef33`; push/PR pending |
+| WP25b | Build the declared Apple targets with available SDKs and deployment floors. Keep build proof separate from minimum-OS runtime/UI proof. | Seven Release variants passed at `2a1ef33`; PR #71 awaits owner merge |
 | WP25c | Build an independent consumer from anonymous HTTPS at an exact public revision, outside this workspace and without sibling-checkout dependencies. | Pending |
 | WP25d | Freeze full-document inputs and runtime identity; measure recommended/all-rule, workspace and fix costs in their declared scopes. Close the full 5 MB gate without treating a finding-limited pass as complete or widening the ceilings. | Preparation and separately authorized measured runs pending |
 
@@ -1216,8 +1216,8 @@ match WP25a, so unchanged full tests/DocC/API were not repeated. The verbose
 logs include the existing unused public-import warning and SwiftPM's deprecated
 `--skip-update` option warning; neither fails a build.
 
-This completes the scoped target-build checks on the local WP25b branch;
-push/PR and owner merge remain pending. Building with a current SDK and an older
+This completes the scoped target-build checks on the WP25b branch;
+[PR #71](https://github.com/kerker00/GMSetzer/pull/71) is open and awaits owner merge. Building with a current SDK and an older
 deployment target does not establish execution on the minimum OS, consumer UI,
 minimum-Swift Apple cross-builds, an independent HTTPS client or measured lint
 costs. WP25c, WP25d and WP26 remain open.
