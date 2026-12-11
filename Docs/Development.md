@@ -115,8 +115,12 @@ DocC/API. Two Swift 6.2 compiler timeouts required expression decomposition;
 [execution evidence](Validation/L11/platforms/wp25a-execution.json) identifies
 the corrected source and all three successful jobs. PR #70 merged as `dc199f5`;
 its branch was verified merged and removed locally/remotely.
-WP25b–d platform/client/performance acceptance and WP26 release preparation remain open;
-1.1 is not release-accepted.
+WP25b Apple target builds passed locally on `build/lint-apple-targets-wp25b` at
+`2a1ef33`: seven Release variants with Xcode 27.2 / Swift 6.4.2, all six modules,
+and exact object architecture/platform/deployment-floor checks. The
+[receipt](Validation/L11/platforms/wp25b-execution.json) retains logs and hashes;
+this evidence is not yet merged. WP25c–d client/performance acceptance and WP26
+release preparation remain open; 1.1 is not release-accepted.
 Full benchmarks/long differential campaigns require the owner's
 confirmation under the existing workflow; source-only preparation does not
 authorize a tag or publication. Linux aarch64, fresh anonymous-clone and
@@ -770,23 +774,27 @@ Checkpoint updated on 11 December 2026 for a short next-session restart:
 
 - Repository: `GMSetzer`. PR #69 merged as `2404684`; its branch was cleaned up.
   The WP23b receipt at `75fde6a` remains immutable historical evidence.
-- **WP25a passed and merged.** PR #70 merged as `dc199f5`; its completed branch
-  was verified merged and removed locally/remotely. Continue WP25b on a new
-  branch in the owner's normal directory and preserve owner changes. CI run
-  `48781174188` tests `305e856`; later evidence-only commits retain its
-  source/workflow objects.
-- The [WP25a receipt](Validation/L11/platforms/wp25a-execution.json) records
-  macOS arm64 / Xcode 26.2 / Swift 6.2.3 and Linux x86_64 / Swift 6.2.0:
-  592 tests in 60 suites in each Debug/Release run, 103 tool tests per OS,
-  six DocC archives and API 1540. Two long expressions were split after the
-  first Linux compiler run failed. No API/default/rule changes were introduced.
-- **Next: WP25b Apple target builds.** Local inventory has Xcode
-  27.2 / Swift 6.4.2 and macOS, iOS/device/simulator and
-  visionOS/device/simulator SDKs at 27.2. Build the declared deployment floors
-  without claiming minimum-OS runtime/UI evidence or installing an environment.
-- Then WP25c independent anonymous HTTPS exact-revision consumer, WP25d measured
-  performance/full 5 MB gate, and WP26 release preparation. Full benchmarks/long
-  campaigns require separate approval. No tag, release or listing change was made.
+- **WP25a passed and merged.** PR #70 merged as `dc199f5`; its branch was
+  removed locally/remotely after containment checks. CI `48781174188` tests
+  `305e856`; [receipt](Validation/L11/platforms/wp25a-execution.json): macOS
+  Swift 6.2.3 / Linux Swift 6.2.0, 592 tests per Debug/Release run, tools 103,
+  six DocC archives and API 1540.
+- **WP25b passed; PR #71 awaits owner merge.** Keep
+  `build/lint-apple-targets-wp25b` active in the owner's normal directory until
+  its confirmed merge. Tested source `2a1ef33` has the same source/Tests/manifest/
+  tools/workflow/API objects as WP25a. The
+  [receipt](Validation/L11/platforms/wp25b-execution.json) records seven Release
+  variants (macOS arm64/x86_64; iOS arm64 and simulator arm64/x86_64; visionOS
+  arm64 and simulator arm64), six modules each, Xcode 27.2 / Swift 6.4.2 / SDKs
+  27.2. All 42 module objects have verified architecture, platform and minimum OS
+  (macOS 15, iOS 18, visionOS 2); 42 binary Swift modules are hashed. No runtime,
+  device, simulator startup or minimum-Swift cross-build proof is inferred.
+- **Next after merge: WP25c independent anonymous HTTPS consumer.** Use an exact
+  public revision outside this workspace with all six products and lint APIs,
+  without sibling paths or credentials. Builds are allowed; long tests/campaigns
+  retain their separate approval boundary.
+- Then WP25d measured performance/full 5 MB gate and WP26 release preparation.
+  Full benchmarks/long campaigns require separate approval. No tag, release or listing change was made.
 - Use Codex assistance trailers. Local restricted checks use a writable module
   cache under `/private/tmp` and `swift test --disable-sandbox`. Do not repeat
   unchanged-source runs for documentation-only updates. The existing PowerG5
@@ -1122,7 +1130,7 @@ Keep the remaining work compact and source-scoped:
 | Step | Scope | State |
 | --- | --- | --- |
 | WP25a | Minimum Swift: full Debug/Release library/spec tests and tool tests on the existing macOS/Linux CI matrix; DocC/API with its actual toolchain recorded. | Passed at `305e856`, CI `48781174188`; PR #70 merged as `dc199f5` |
-| WP25b | Build the declared Apple targets with available SDKs and deployment floors. Keep build proof separate from minimum-OS runtime/UI proof. | SDK inventory only; builds pending |
+| WP25b | Build the declared Apple targets with available SDKs and deployment floors. Keep build proof separate from minimum-OS runtime/UI proof. | Seven Release variants passed at `2a1ef33`; PR #71 awaits owner merge |
 | WP25c | Build an independent consumer from anonymous HTTPS at an exact public revision, outside this workspace and without sibling-checkout dependencies. | Pending |
 | WP25d | Freeze full-document inputs and runtime identity; measure recommended/all-rule, workspace and fix costs in their declared scopes. Close the full 5 MB gate without treating a finding-limited pass as complete or widening the ceilings. | Preparation and separately authorized measured runs pending |
 
@@ -1177,6 +1185,42 @@ WP25a merged through PR #70 as `dc199f5`; the tested source/workflow objects
 match the merge. It remains unpublished. WP25b–d and WP26
 remain open; no current 1.1 Apple target/minimum-OS, independent-client, fresh
 reference or performance result is inferred from this run.
+
+**WP25b Apple target builds, 11 December 2026.** Seven fresh Release builds at
+`2a1ef33` pass with the existing Xcode 27.2 (27B52), Swift 6.4.2 and SDKs 27.2:
+
+| Target | Architectures | Verified object platform | Verified deployment minimum |
+| --- | --- | --- | --- |
+| macOS | arm64, x86_64 | MACOS | 15.0 |
+| iOS device | arm64 | IOS | 18.0 |
+| iOS simulator | arm64, x86_64 | IOSSIMULATOR | 18.0 |
+| visionOS device | arm64 | VISIONOS | 2.0 |
+| visionOS simulator | arm64 | VISIONOSSIMULATOR | 2.0 |
+
+Each lane uses `swift build --configuration release --target GMSetzer` with
+explicit `--triple` and `--sdk`, building all six library modules through the
+umbrella target's dependencies. Fresh per-lane scratch, cache, configuration,
+security and module-cache directories remain under `/private/tmp`; SwiftPM
+netrc/keychain lookups are disabled. Two independent lanes ran concurrently;
+build wall times are not runtime performance measurements. No dependency,
+toolchain, SDK or runtime was installed, and no signing, device/simulator launch,
+tag or release occurred.
+
+The [execution receipt](Validation/L11/platforms/wp25b-execution.json) retains
+exact commands, source objects, seven compressed redacted logs and hashes for
+42 module objects and 42 binary Swift modules. `xcrun vtool -show-build` and
+`xcrun lipo -archs` verify all six objects per lane against the expected device/
+simulator platform, architecture, minimum OS and SDK. All tested source, Tests,
+manifest, repository-tool, workflow, ledger, licence and frozen-API Git objects
+match WP25a, so unchanged full tests/DocC/API were not repeated. The verbose
+logs include the existing unused public-import warning and SwiftPM's deprecated
+`--skip-update` option warning; neither fails a build.
+
+This completes the scoped target-build checks on the WP25b branch;
+[PR #71](https://github.com/kerker00/GMSetzer/pull/71) is open and awaits owner merge. Building with a current SDK and an older
+deployment target does not establish execution on the minimum OS, consumer UI,
+minimum-Swift Apple cross-builds, an independent HTTPS client or measured lint
+costs. WP25c, WP25d and WP26 remain open.
 
 ## Requirements
 
