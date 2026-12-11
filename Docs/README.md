@@ -2371,6 +2371,30 @@ re-analyzes each candidate once, caching accepted results. At most ten source
 transformations are accepted (`maximumRounds` clamps to 0...10), with at most
 N+1 parses/analyses for N attempted candidates. There is no per-finding parse.
 
+The three existing overloads use the default stop-on-conflict policy. Two
+additional overloads, with fixed context or `contextForSnapshot:`, require an
+explicit `conflictPolicy`. `.stop` and unknown future values retain the default.
+With `.deferConflicting`, a complete round plan containing conflicts defers every
+whole transaction involved in any conflict, including all its otherwise
+independent edits. It re-plans only the nonconflicting target selections and
+applies that fresh plan through normal atomic validation. It never picks a
+conflict winner or applies part of an inapplicable plan. At most two planning
+passes run per analyzed source snapshot; all normal budgets still apply.
+
+```swift
+let result = try MarkdownLint.fixAll(bytes: bytes, context: context,
+    configuration: configuration, conflictPolicy: .deferConflicting)
+```
+
+An empty nonconflicting remainder stops with `.conflict`. After an accepted
+round, the fresh analysis generates selections for the new snapshot, so deferred
+findings can become fixable or disappear. `LintFixRound.deferredFixes` counts
+whole conflicting transactions in that round's `before` snapshot, rather than
+conflict pairs or a cumulative total of findings. Review/consent policy,
+cancellation, source/context checks, round/repeated-state limits and candidate
+validation remain in force. Only fixes in the replanned remainder determine
+whether the safe-only semantic guard applies.
+
 Safe-only rounds compare tree structure and semantic payloads before acceptance:
 ASCII prose whitespace is collapsed, with block-edge prose whitespace ignored;
 code, raw HTML, link destinations/titles, source-spelled reference definitions
@@ -2392,13 +2416,15 @@ explicit stop: `converged`, `noApplicableFixes`, `roundLimit`, `repeatedState`,
 never replaces accepted source/report: `issue.snapshot` binds its diagnostic
 ranges, and `rejectedReport` separately owns an incomplete candidate analysis.
 `lastPlan` always belongs to returned source and may reconstruct a declined
-candidate if validation permits. Cancellation, source/output limits, unavailable
+candidate if validation permits. During deferral it can be the replanned
+nonconflicting remainder; a `.conflict` stop retains the original conflicting
+plan for the returned snapshot. Cancellation, source/output limits, unavailable
 context, parser failures and semantic changes are explicit issues. Inspect
 findings even after a normal stop; only `converged` means no enabled findings
 remain. This single-document facade does not re-run workspace analysis; hosts
 must refresh dependent workspace reports after committing proposed changes.
 
-All three `MarkdownLint.fixAll` overloads propagate validation errors:
+All `MarkdownLint.fixAll` overloads propagate validation errors:
 
 | Error type | Trigger |
 | --- | --- |

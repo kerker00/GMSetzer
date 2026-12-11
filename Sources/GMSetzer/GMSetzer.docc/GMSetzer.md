@@ -26,6 +26,11 @@ returns explicit stop/issues for limits, cancellation and parser diagnostics;
 parser configuration, diagnostic, host-range and plan validation errors can
 throw. Its overloads document these error types. Thrown errors return no result;
 the facade never mutates caller-owned bytes or writes files.
+Existing overloads stop on conflicts. The explicit
+``LintFixAllConflictPolicy/deferConflicting`` option re-plans only whole
+nonconflicting transactions and reconsiders deferred findings after acceptance.
+``LintFixRound/deferredFixes`` counts the transactions deferred for that round's
+input snapshot; direct plan application remains atomic.
 
 ## Topics
 
@@ -47,6 +52,7 @@ the facade never mutates caller-owned bytes or writes files.
 - ``MarkdownLint``
 - ``MarkdownLintError``
 - ``LintFixAllResult``
+- ``LintFixAllConflictPolicy``
 - ``LintFixAllStopReason``
 - ``LintFixAllIssue``
 - ``LintFixAllIssueCode``

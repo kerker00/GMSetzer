@@ -63,7 +63,8 @@ requests or executes build commands.
   messages and fix-safety metadata. Suggested edits retain original-byte
   preconditions; review and consent requirements remain explicit. Multi-file plans
   detect conflicts and stale snapshots; opt-in fix-all rechecks each candidate
-  with at most ten accepted rounds.
+  with at most ten accepted rounds. Conflicts stop a round by default; explicit
+  conflict deferral re-plans only whole nonconflicting fixes.
 
 All 53 frozen markdownlint rules have a separate compatibility profile,
 including their published options. Canonical GMSetzer IDs keep native defaults

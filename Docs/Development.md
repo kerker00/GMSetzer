@@ -96,12 +96,12 @@ The current acceptance state distinguishes code, execution and publication:
 
 WP23 and WP24 are merged; #68 (`7eb9ed6`) includes the owner-selected 53-rule
 compatibility profile and scoped reference acceptance. The owner selected a
-separate WP23b review-correction package next. Steps 1–9 are implemented locally
+separate WP23b review-correction package next. Steps 1–10 are implemented locally
 on `fix/lint-review-corrections-wp23b`: F2 suppression-audit skips, F5/F7 YAML,
 F6 duplicate JSON keys, F3 exact glob spelling/scalar wildcards and F4a/F4b
 coded/localizable workspace issues, errors and rule skip details, plus F9's
-verified fix-all error contract and F8's separate unique-edit/work budgets.
-The next step is F1's opt-in conflict deferral.
+verified fix-all error contract, F8's separate unique-edit/work budgets and F1's
+opt-in conflict deferral. Combined-package acceptance remains pending.
 WP25 platform/performance acceptance and WP26 release preparation
 follow; 1.1 is not release-accepted.
 Full benchmarks/long differential campaigns require the owner's
@@ -752,19 +752,21 @@ completion of the remaining steps is implied by a local correction.
 Checkpoint updated on 11 December 2026 for a short next-session restart:
 
 - Repository: `GMSetzer`; keep `fix/lint-review-corrections-wp23b` checked out
-  in the owner's normal project directory. Latest completed correction: F8.
-  Steps 1–9 are locally committed; use `git log -3 --oneline` for current commit
+  in the owner's normal project directory. Latest completed correction: F1.
+  Steps 1–10 are locally committed; use `git log -3 --oneline` for current commit
   identifiers. The table below is current.
   Inspect branch/status first and preserve any new owner changes.
-- **Next: step 10 / F1 only.** Add opt-in conflict deferral to fix-all while preserving
-  the default conflict stop and atomic plan application. Its runner is in
-  `Sources/GMSetzer/MarkdownLint.swift`; tests are `LintFixAllTests.swift`.
-- Work one compact step at a time: focused regression tests, affected handbook
-  updates and a local commit with Codex assistance trailers. On this Mac use
+- **Next: combined WP23b acceptance.** All ten corrections are implemented;
+  the package is not accepted or published yet. Verify the branch/status,
+  inspect the correction diff and follow the repository's validation workflow.
+  Obtain any still-required long-run approval before starting long checks.
+- Keep validation/documentation scoped to the actual source and use local
+  commits with Codex assistance trailers. On this Mac use
   a writable module cache under `/private/tmp` and `swift test --disable-sandbox`.
   The preceding steps' evidence is recorded below; re-reading the WP24 reference
-  receipts is unnecessary to start F1. F8 passed 40 focused planner/fix-all tests;
-  its precise budgets and remaining evidence are recorded below.
+  receipts is unnecessary for initial orientation. F1 passed 51 focused
+  deferral/fix-all/planner tests; the recorded evidence below identifies what
+  still needs combined-package validation.
 - **Still pending:** combined-package full Debug/Release validation on macOS and
   Linux, plus final DocC/API and affected acceptance checks after steps 9–10.
   PowerG5 source transfer/tests have standing consent (see `CLAUDE.md` for scope).
@@ -785,7 +787,7 @@ Checkpoint updated on 11 December 2026 for a short next-session restart:
 | 7 | F4b | Add localizable rule skip details. | Implemented locally; focused validation below |
 | 8 | F9 | Verify and document reachable fix-all errors. | Implemented locally; focused validation below |
 | 9 | F8 | Separate duplicate edit accounting from bounded planning work. | Implemented locally; focused validation below |
-| 10 | F1 | Opt-in conflict deferral in fix-all; preserve the default stop policy and atomic plans. | Next |
+| 10 | F1 | Opt-in conflict deferral in fix-all; preserve the default stop policy and atomic plans. | Implemented locally; focused validation below |
 
 F2 records `.incompleteRun` for an enabled, runnable `unused-suppression` rule
 when ordinary analysis or directive preparation prevents it from starting.
@@ -952,6 +954,32 @@ fixture and fix-all suites pass. Six DocC archives build with warnings as
 errors; the frozen 1.0 API check passes at 1530 source declarations with no
 public API changes. Full-suite and Linux checks remain reserved for the combined
 correction package after F1.
+
+F1 adds `LintFixAllConflictPolicy` and two overloads requiring an explicit
+`conflictPolicy`, preserving all three existing public signatures and their
+default conflict stop. Unknown policy values also stop. With
+`.deferConflicting`, only a complete initial plan with a nonempty nonconflicting
+remainder is re-planned. Every conflicting transaction is excluded wholesale;
+the new plan still passes normal completeness, conflict and atomic application
+checks. Accepted rounds record the number of deferred transactions in
+`LintFixRound.deferredFixes`; terminal conflicts retain the fresh conflicting
+plan. Candidate attempts retain the actual replanned remainder in `lastPlan`.
+The next accepted snapshot is reanalyzed normally. No planner policy or
+direct-plan application semantics change.
+
+On macOS arm64 / Swift 6.4.2,
+`swift test --disable-sandbox --filter '(LintFixDeferralTests|LintFixAllTests|LintFixPlannerTests)'`
+passes 51 tests in three suites. Eleven new tests cover both public context
+variants, default/explicit/unknown stop behavior, conflict-only stops, later
+convergence after deferral, conflict chains with indivisible multi-edit fixes,
+review/consent requirements, safe-only semantics of the remainder, round and
+repeated-state bounds, cancellation, plan/output limits and source-bound context
+refresh. With the new API but before the deferral branch, the new suite fails
+with 32 assertion issues. Six DocC archives build with warnings as errors; the
+frozen 1.0 API check passes at 1538 source declarations (eight additions). A
+signature audit also confirms preservation of all three pre-existing fix-all
+signatures. Full-suite and Linux checks remain open for combined WP23b
+acceptance; implementing all ten corrections does not close that gate.
 
 ### WP24 reference execution and compatibility profile (merged)
 
