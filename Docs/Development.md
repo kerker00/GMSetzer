@@ -143,8 +143,8 @@ setup cases complete, and combined 100 KB/1 MB reports complete. The combined
 5 MB report is explicitly partial; a separate footnote control retains the
 known unsupported paragraph projection. The
 [receipt](Validation/L11/performance/wp25d3a-preparation.json) records three
-passing tests and Release preflight, without timings. Push/PR and merge remain
-pending; full-size native coverage, workspace/fix scopes, measured acceptance
+passing tests and Release preflight, without timings. PR #75 is open and awaits
+owner merge; full-size native coverage, workspace/fix scopes, measured acceptance
 and WP26 remain open. 1.1 is not release-accepted.
 Full benchmarks/long differential campaigns require the owner's
 confirmation under the existing workflow; source-only preparation does not
@@ -818,7 +818,7 @@ Checkpoint updated on 11 December 2026 for a short next-session restart:
 - **WP25d2 passed and merged.** PR #74 merged as `8b2683c`; its branch was
   removed locally/remotely after containment checks. The twelve-case recommended/
   control driver and its input contract remain unchanged.
-- **WP25d3a prepared locally; push/PR pending owner approval.** Keep
+- **WP25d3a prepared; PR #75 awaits owner merge.** Keep
   `bench/lint-native-profile-wp25d3a` active in the owner's normal directory until
   confirmed merge. New `NativeLintWorkload` and `NativeLintQualificationProbe`
   select all 168 native IDs at catalogue defaults, with explicit host facts.
@@ -1492,8 +1492,9 @@ native performance acceptance or timing-case integration. Before a full 5 MB
 native timing verdict, a reviewed eligible scope must address the observed
 finding/projection/schema/block limits while preserving the explicit controls
 and existing allowances. Large-workspace and fix cases remain separate next
-changes. Actual timing needs the later explicit approval. WP25d3a push/PR/merge,
-remaining WP25d and WP26 remain open.
+changes. Actual timing needs the later explicit approval.
+[PR #75](https://github.com/kerker00/GMSetzer/pull/75) awaits owner merge;
+remaining WP25d and WP26 gates stay open.
 
 ## Requirements
 
