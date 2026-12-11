@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "kind": "wp25d1-input-completeness-preparation",
+  "date": "2026-12-11",
+  "status": "preflight-passed-no-timings",
+  "branch": "bench/lint-inputs-wp25d1",
+  "base_commit": "5925a55e8a74365635b1dce0e820e47ba097792e",
+  "runtime_git_objects": {
+    "Sources": "e582fa4f8c09a9ccad0779af6356e0ba3ce01d73",
+    "Tests": "c77bee4a9143e9fde4bb4469d99712a6e31b9140",
+    "Package.swift": "a530cef56a92403f2aac4728f9985390efebaf59",
+    "Tools/SetzerTools": "225dc33b58e1ec36df2d25dc22cc62977540bd8e",
+    "Docs/API": "b9ffe59361e91274ff66198f26738ce4c9d76156",
+    ".github/workflows/ci.yml": "d09857ea5c53db5933c0ea4b0a3e9f05175e4d86",
+    "Docs/Validation/L11/reference-ledger.json": "90552c692d3462c91aaa4576803ece738a9f99b0",
+    "LICENSE": "b2e53bfaf110d1fdf41bbc2fe24f3731fddc0396",
+    "NOTICE": "783c377bbc286aff8349e73af3e3026cfd70cdee"
+  },
+  "tooling_sha256": {
+    "Tools/Package.swift": "77d5336f832afc1c0377a5b3c4dac0b785fa75c14b9278ea3acaee00fac8b2b0",
+    "Tools/Package.resolved": "b04f6826b9801a9655860ce82f86725f8fc6204915ca0771b7028f76cfcf6002",
+    "Tools/Sources/BenchmarkCorpus/Corpus.swift": "3c3423dac5442d14257c0ea364bad0faf87dbbc83439ff1cf9fdb77452f4a101",
+    "Tools/Sources/BenchmarkCorpus/LintWorkload.swift": "d0a579ef9c4aa247a51f51b06ec053f0f172a73ef8e62c674017e7bbdc51bd04",
+    "Tools/Sources/LintQualificationProbe/main.swift": "9831d5b00df4079f8be43276f7d1e5969ea246c8e407ce7c24156eda0070e452",
+    "Tools/Tests/BenchmarkCorpusTests/LintWorkloadTests.swift": "5775b438650919c4fadaa785ed54cd3cd9ee6143fe4a914a4cd5b982f3f37404"
+  },
+  "probe_binary_sha256": "65d8876174fd7618bf80a28e5eb01c5da0c5510be4a7e4832d782a4d148b687f",
+  "environment": {
+    "swift": "swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.2.0",
+    "xcode": "Xcode 27.2\nBuild version 27B52",
+    "macos": "27.2.1",
+    "cpu": "Apple M2"
+  },
+  "preflight": {
+    "conditionalRulesAbsent": [
+      "footnote-undefined",
+      "frontmatter-duplicate-key"
+    ],
+    "declaredExtensions": [
+      "gfm.autolink",
+      "gfm.collapseNestedStrong",
+      "gfm.strikethrough",
+      "gfm.table",
+      "gfm.tagfilter",
+      "gfm.tasklist"
+    ],
+    "inputs": [
+      {
+        "actualBytes": 100395,
+        "completeness": "complete",
+        "configurationIdentity": "lint-v1|gmsetzer.lint.descriptive-link-text:warning:{\"prohibited_texts\":[\"click here\",\"here\",\"link\",\"more\"]},gmsetzer.lint.duplicate-heading:warning:{\"siblings_only\":false},gmsetzer.lint.empty-link:warning:{},gmsetzer.lint.footnote-undefined:warning:{}:if-extensions,gmsetzer.lint.frontmatter-duplicate-key:warning:{}:if-extensions,gmsetzer.lint.heading-increment:warning:{\"front_matter_title\":\"^\\\\s*title\\\\s*[:=]\"},gmsetzer.lint.image-alt-text:warning:{},gmsetzer.lint.link-fragments:warning:{\"ignore_case\":false,\"ignored_pattern\":\"\"},gmsetzer.lint.table-column-count:warning:{},gmsetzer.lint.trailing-spaces:warning:{\"br_spaces\":2,\"code_blocks\":false,\"list_item_empty_lines\":false,\"strict\":false},gmsetzer.lint.undefined-reference:warning:{\"ignored_labels\":[\"x\"],\"shortcut_syntax\":false},gmsetzer.lint.unused-definition:warning:{\"ignored_definitions\":[\"//\"]}",
+        "corpus": "lint-full-gfm-v1",
+        "enabledRuleCount": 12,
+        "findings": 1,
+        "findingsByRule": {
+          "gmsetzer.lint.trailing-spaces": 1
+        },
+        "inputFile": "lint-full-gfm-v1-100000.md",
+        "nominalBytes": 100000,
+        "skippedRules": [],
+        "sha256": "9cf1bbe254ce7ba9d0637600bb34b1be5d91f9a276d093be87499056ecdb0ef0"
+      },
+      {
+        "actualBytes": 1000081,
+        "completeness": "complete",
+        "configurationIdentity": "lint-v1|gmsetzer.lint.descriptive-link-text:warning:{\"prohibited_texts\":[\"click here\",\"here\",\"link\",\"more\"]},gmsetzer.lint.duplicate-heading:warning:{\"siblings_only\":false},gmsetzer.lint.empty-link:warning:{},gmsetzer.lint.footnote-undefined:warning:{}:if-extensions,gmsetzer.lint.frontmatter-duplicate-key:warning:{}:if-extensions,gmsetzer.lint.heading-increment:warning:{\"front_matter_title\":\"^\\\\s*title\\\\s*[:=]\"},gmsetzer.lint.image-alt-text:warning:{},gmsetzer.lint.link-fragments:warning:{\"ignore_case\":false,\"ignored_pattern\":\"\"},gmsetzer.lint.table-column-count:warning:{},gmsetzer.lint.trailing-spaces:warning:{\"br_spaces\":2,\"code_blocks\":false,\"list_item_empty_lines\":false,\"strict\":false},gmsetzer.lint.undefined-reference:warning:{\"ignored_labels\":[\"x\"],\"shortcut_syntax\":false},gmsetzer.lint.unused-definition:warning:{\"ignored_definitions\":[\"//\"]}",
+        "corpus": "lint-full-gfm-v1",
+        "enabledRuleCount": 12,
+        "findings": 18,
+        "findingsByRule": {
+          "gmsetzer.lint.trailing-spaces": 18
+        },
+        "inputFile": "lint-full-gfm-v1-1000000.md",
+        "nominalBytes": 1000000,
+        "skippedRules": [],
+        "sha256": "d875c6a7d153bb69c85fe0c0e2f6a47bc65f016a8e76fa55a905ffbcce5b1ff0"
+      },
+      {
+        "actualBytes": 5000249,
+        "completeness": "complete",
+        "configurationIdentity": "lint-v1|gmsetzer.lint.descriptive-link-text:warning:{\"prohibited_texts\":[\"click here\",\"here\",\"link\",\"more\"]},gmsetzer.lint.duplicate-heading:warning:{\"siblings_only\":false},gmsetzer.lint.empty-link:warning:{},gmsetzer.lint.footnote-undefined:warning:{}:if-extensions,gmsetzer.lint.frontmatter-duplicate-key:warning:{}:if-extensions,gmsetzer.lint.heading-increment:warning:{\"front_matter_title\":\"^\\\\s*title\\\\s*[:=]\"},gmsetzer.lint.image-alt-text:warning:{},gmsetzer.lint.link-fragments:warning:{\"ignore_case\":false,\"ignored_pattern\":\"\"},gmsetzer.lint.table-column-count:warning:{},gmsetzer.lint.trailing-spaces:warning:{\"br_spaces\":2,\"code_blocks\":false,\"list_item_empty_lines\":false,\"strict\":false},gmsetzer.lint.undefined-reference:warning:{\"ignored_labels\":[\"x\"],\"shortcut_syntax\":false},gmsetzer.lint.unused-definition:warning:{\"ignored_definitions\":[\"//\"]}",
+        "corpus": "lint-full-gfm-v1",
+        "enabledRuleCount": 12,
+        "findings": 91,
+        "findingsByRule": {
+          "gmsetzer.lint.trailing-spaces": 91
+        },
+        "inputFile": "lint-full-gfm-v1-5000000.md",
+        "nominalBytes": 5000000,
+        "skippedRules": [],
+        "sha256": "12c5dfe2a8a81fac185d98b1f07eaab1b4266bfa8772b2e6dd8793fb8185e2e1"
+      },
+      {
+        "actualBytes": 5000500,
+        "completeness": "finding-limit-reached",
+        "configurationIdentity": "lint-v1|gmsetzer.lint.descriptive-link-text:warning:{\"prohibited_texts\":[\"click here\",\"here\",\"link\",\"more\"]},gmsetzer.lint.duplicate-heading:warning:{\"siblings_only\":false},gmsetzer.lint.empty-link:warning:{},gmsetzer.lint.footnote-undefined:warning:{}:if-extensions,gmsetzer.lint.frontmatter-duplicate-key:warning:{}:if-extensions,gmsetzer.lint.heading-increment:warning:{\"front_matter_title\":\"^\\\\s*title\\\\s*[:=]\"},gmsetzer.lint.image-alt-text:warning:{},gmsetzer.lint.link-fragments:warning:{\"ignore_case\":false,\"ignored_pattern\":\"\"},gmsetzer.lint.table-column-count:warning:{},gmsetzer.lint.trailing-spaces:warning:{\"br_spaces\":2,\"code_blocks\":false,\"list_item_empty_lines\":false,\"strict\":false},gmsetzer.lint.undefined-reference:warning:{\"ignored_labels\":[\"x\"],\"shortcut_syntax\":false},gmsetzer.lint.unused-definition:warning:{\"ignored_definitions\":[\"//\"]}",
+        "corpus": "mixed-v1",
+        "enabledRuleCount": 12,
+        "findings": 10000,
+        "findingsByRule": {
+          "gmsetzer.lint.descriptive-link-text": 9125,
+          "gmsetzer.lint.duplicate-heading": 875
+        },
+        "inputFile": "mixed-v1-5000000.md",
+        "nominalBytes": 5000000,
+        "skippedRules": [],
+        "sha256": "a0d8756c29241e1ef698525ee235fcf02c8d9779644b0687e800f62f6d20af5a"
+      }
+    ],
+    "maximumFindings": 10000,
+    "preflightOnly": true,
+    "profile": "gfm",
+    "schemaVersion": 1,
+    "timingSamples": 0
+  },
+  "checks": {
+    "focused_tests": {
+      "command": "swift test --disable-sandbox --package-path Tools --filter LintWorkloadTests",
+      "tests": 2,
+      "suites": 1,
+      "nominal_input_cases": [
+        100000,
+        1000000,
+        5000000
+      ],
+      "exit_code": 0,
+      "log": {
+        "path": "wp25d1-tests.log.gz",
+        "sha256": "e854963b97a68f9b3892555075295d3c993b81d2651cd5340baed1490d3643a1",
+        "redacted_sha256": "07df2ce071f7a0c8c7ab3b6f05be4dee1b5553cb6c0219efb9103e43aeebaedc"
+      }
+    },
+    "release_preflight": {
+      "command": [
+        "swift",
+        "run",
+        "--package-path",
+        "Tools",
+        "--configuration",
+        "release",
+        "--disable-sandbox",
+        "--jobs",
+        "4",
+        "LintQualificationProbe",
+        "--output",
+        "<PREFLIGHT_ROOT>/inputs"
+      ],
+      "exit_code": 0,
+      "log": {
+        "path": "wp25d1-preflight.log.gz",
+        "sha256": "04346f33b63eff8c8c9c466c9c2cb32bc8be3864ed001eae13f7c689df0501db",
+        "redacted_sha256": "20f6efe0b28792d6db0b8355806b54f1c605d1c3c04b236b9ae0c0a1d2b1383c"
+      }
+    },
+    "initial_tool_compile": {
+      "exit_code": 1,
+      "cause": "Preflight helper needed MainActor isolation when accessing top-level context/entries; corrected before passing tests and Release preflight.",
+      "log": {
+        "path": "wp25d1-initial-compile.log.gz",
+        "sha256": "653cb3431332aca01882a3360ac1212038e3307cc7b7c18e99f328c8f1bf2f5a",
+        "redacted_sha256": "1eea2f96808df0fc8379ffbd13fbad0b698e066920929d2bf396d3c2fc961951"
+      }
+    }
+  },
+  "input_scope": "lint-full-gfm-v1 is a separate proposed complete recommended/GFM workload with unique headings, descriptive links and one trailing-space finding every 128 sections. It does not replace mixed-v1, increase finding allowances, establish all-rule coverage or close the historical partial 5 MB timing gate. Conditional footnote/frontmatter members remain absent.",
+  "measurement_status": {
+    "benchmark_runs": 0,
+    "timing_samples": 0,
+    "latency_gate_verdict": "not assessed",
+    "full_5mb_timing_gate": "open",
+    "workspace_timings": "not implemented/run",
+    "all_native_rule_timings": "not implemented/run",
+    "fix_timings": "not implemented/run"
+  },
+  "next_steps": [
+    {
+      "step": "WP25d2",
+      "scope": "Commit/list a timing harness for the exact frozen recommended/GFM inputs while retaining nine mixed-v1 control cases. Verify completeness, hashes and nonempty samples. Count internal analysis facts/indexes inside the clock.",
+      "state": "pending"
+    },
+    {
+      "step": "WP25d3",
+      "scope": "Add configured/context-complete native-all, workspace (1000/10000 supplied documents, graph construction and peak RSS) and fix-plan/fix-all scopes. Freeze separate fixtures. Disclose every unsupported/skipped rule; do not call partial cases full coverage.",
+      "state": "pending"
+    },
+    {
+      "step": "WP25d4",
+      "scope": "Obtain owner approval for the concrete complete matrix, measure without competing own workloads, retain raw metrics and failures, optimize if needed and remeasure unchanged frozen inputs at the exact corrected source.",
+      "state": "pending-owner-approval-before-execution"
+    }
+  ],
+  "preserved_goals": {
+    "recommended_additional_analysis_ms": [
+      5,
+      50,
+      250
+    ],
+    "nominal_bytes": [
+      100000,
+      1000000,
+      5000000
+    ],
+    "declared_host": "Existing M2 Mac; execution host/workload identity must be recorded.",
+    "all_services_ms": [
+      10,
+      200,
+      1000
+    ],
+    "scope_rule": "New corpus needs explicit reviewed scope adoption before a gate verdict. Never relabel historical mixed-v1 evidence. Pure analysis excludes parsing/host I/O and includes internal analysis facts/indexes. Composed service timing is a separate scope."
+  },
+  "not_run": [
+    "BenchmarkTool measured series",
+    "latency/allocation/RSS acceptance measurements",
+    "new minimum-Swift/Linux tool checks",
+    "full library/DocC/API reruns (library inputs unchanged)",
+    "tags/releases/publication"
+  ],
+  "notes": [
+    "Generated inputs remain under /private/tmp; exact sizes/SHA-256 and deterministic generator are retained here.",
+    "Focused-test/build wall times in logs are development verification, not benchmark samples.",
+    "Old nine-case LintBenchmarks/direct driver is unchanged and cannot yet measure this new fixture."
+  ]
+}

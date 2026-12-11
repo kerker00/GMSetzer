@@ -125,8 +125,14 @@ removed locally/remotely. WP25c also passes locally on
 consumer pins public revision `5d142ff` and passes seven public API smoke groups
 in Debug and Release. The [receipt](Validation/L11/platforms/wp25c-execution.json)
 retains the manifest, pin, probe and logs. PR #72 merged as `bec65bd`; its branch was verified merged and removed locally/remotely;
-WP25d measured performance and WP26 release preparation remain open. 1.1 is not
-release-accepted.
+WP25d1 input preparation now passes locally on `bench/lint-inputs-wp25d1`:
+a separately named GFM fixture completes recommended analysis at all three
+sizes, while the historical 5 MB `mixed-v1` control still reaches the finding
+limit. The [preparation receipt](Validation/L11/performance/wp25d1-preparation.json)
+freezes hashes, actual sizes and completeness; it contains no timing samples.
+Push/PR and merge remain pending. WP25d measurement drivers, all-rule/workspace/
+fix scopes, authorized timings and WP26 release preparation remain open.
+1.1 is not release-accepted.
 Full benchmarks/long differential campaigns require the owner's
 confirmation under the existing workflow; source-only preparation does not
 authorize a tag or publication. Linux aarch64, fresh anonymous-clone and
@@ -790,20 +796,25 @@ Checkpoint updated on 11 December 2026 for a short next-session restart:
   [receipt](Validation/L11/platforms/wp25b-execution.json) records seven Release
   variants and 42 module-object architecture/platform/deployment-floor checks.
 - **WP25c passed and merged.** PR #72 merged as `bec65bd`; its branch was
-  verified merged and removed locally/remotely. Continue WP25d on a new branch
-  in the owner's normal directory, preserving owner changes. The [receipt](Validation/L11/platforms/wp25c-execution.json)
-  records an independent anonymous HTTPS client at public revision `5d142ff`:
-  all six products, seven public API groups in Debug/Release, Swift 6.4.2.
-  Manifest, resolved pin, probe and redacted logs are retained beside the receipt.
-  The initial temporary probe missed an optional writer result; only that
-  consumer was corrected. Library source/Tests/manifest/tools/workflow/API inputs
-  still match WP25a/WP25b. No publication or minimum-OS claim follows.
-- **Next: WP25d performance preparation.** Freeze document inputs,
-  scope and source; distinguish complete recommended/all-rule analysis, workspace
-  and fixes, and close the full 5 MB gate without finding-limited shortcuts or
-  wider ceilings. Prepare commands and estimates first; full benchmarks/long
-  campaigns require separate approval before execution. Then WP26 release
-  preparation; tags/releases/publication need explicit approval.
+  removed locally/remotely after containment checks. The independent-client
+  [receipt](Validation/L11/platforms/wp25c-execution.json) remains exact-source
+  evidence, not a 1.1 release publication.
+- **WP25d1 passed locally; push/PR pending owner approval.** Keep
+  `bench/lint-inputs-wp25d1` active in the owner's normal directory until its
+  confirmed merge. New tooling only: `LintWorkload`, `LintQualificationProbe`
+  and focused tests. Root library/Tests/manifest/API and tool lockfile are
+  unchanged. Two tests (including three parameter cases) pass; Release
+  preflight verifies 100395 / 1000081 / 5000249 bytes with 1 / 18 / 91 findings,
+  all complete. Mixed-v1 stays unchanged and partial at 5 MB / 10000 findings.
+  [Receipt](Validation/L11/performance/wp25d1-preparation.json) retains source,
+  binary/input hashes and redacted logs. Zero benchmark samples; no gate passed.
+- **Next after merge: WP25d2 recommended measurement driver.** Keep all old
+  nine-case controls; add the exact new inputs with completeness/hash/sample
+  guards. Build/list only before approval. Then extend native-all, workspace
+  and fix scopes in separate small changes (WP25d3), followed by an explicitly
+  authorized measured matrix (WP25d4). New corpus scope must be reviewed before
+  using it for an acceptance verdict; never relabel the old partial series or
+  widen the 5/50/250 ms and composed-service goals. WP26 follows separately.
 - Use Codex assistance trailers. Local restricted checks use a writable module
   cache under `/private/tmp` and `swift test --disable-sandbox`. Do not repeat
   unchanged-source runs for documentation-only updates. The existing PowerG5
@@ -1141,7 +1152,7 @@ Keep the remaining work compact and source-scoped:
 | WP25a | Minimum Swift: full Debug/Release library/spec tests and tool tests on the existing macOS/Linux CI matrix; DocC/API with its actual toolchain recorded. | Passed at `305e856`, CI `48781174188`; PR #70 merged as `dc199f5` |
 | WP25b | Build the declared Apple targets with available SDKs and deployment floors. Keep build proof separate from minimum-OS runtime/UI proof. | Seven Release variants passed at `2a1ef33`; PR #71 merged as `5d142ff` |
 | WP25c | Build an independent consumer from anonymous HTTPS at an exact public revision, outside this workspace and without sibling-checkout dependencies. | Passed locally at public revision `5d142ff`, seven API groups in Debug/Release; PR #72 merged as `bec65bd` |
-| WP25d | Freeze full-document inputs and runtime identity; measure recommended/all-rule, workspace and fix costs in their declared scopes. Close the full 5 MB gate without treating a finding-limited pass as complete or widening the ceilings. | Preparation and separately authorized measured runs pending |
+| WP25d | Freeze full-document inputs and runtime identity; measure recommended/all-rule, workspace and fix costs in their declared scopes. Close the full 5 MB gate without treating a finding-limited pass as complete or widening the ceilings. | WP25d1 input/preflight preparation passed locally; drivers, remaining scopes and authorized measurements pending |
 
 **WP25a qualification, 11 December 2026.** On
 `ci/lint-minimum-swift-wp25a`, `.github/workflows/ci.yml` replaces the optimized
@@ -1273,6 +1284,64 @@ Apple device/simulator execution, minimum-OS/UI behavior or measured lint costs.
 WP25c is complete on its branch;
 [PR #72](https://github.com/kerker00/GMSetzer/pull/72) merged as `bec65bd`.
 WP25d and WP26 remain open.
+
+**WP25d1 input/completeness preparation, 11 December 2026.** The new
+`BenchmarkCorpus.LintWorkload` generates `lint-full-gfm-v1`, a separate candidate
+for complete recommended/GFM analysis. Unique headings and descriptive link
+labels avoid the repeated diagnostic overload of `mixed-v1`; every 128th section
+has one trailing-space finding with an advisory fix. Prose with emphasis, code,
+links, lists, quotes, fenced code, tables and multibyte text is retained. The
+old corpus, nine timing cases, finding cap and acceptance ceilings are unchanged.
+Neither this new fixture nor its preflight is a relabelled old measurement.
+
+| Input | Actual UTF-8 bytes | Findings | Recommended completeness |
+| --- | ---: | ---: | --- |
+| lint-full-gfm-v1, nominal 100 KB | 100395 | 1 | Complete |
+| lint-full-gfm-v1, nominal 1 MB | 1000081 | 18 | Complete |
+| lint-full-gfm-v1, nominal 5 MB | 5000249 | 91 | Complete |
+| mixed-v1, nominal 5 MB control | 5000500 | 10000 | Finding limit reached; partial |
+
+`LintQualificationProbe` exports exact input bytes and a configuration/report
+inventory to a fresh directory, with no clock, warmup or sampling loop:
+
+```sh
+swift run --package-path Tools --configuration release LintQualificationProbe --output /private/tmp/new-lint-preflight
+swift test --package-path Tools --filter LintWorkloadTests
+```
+
+Restricted local builds use `--disable-sandbox` and writable module caches as
+above. The new probe is a development executable with the existing local
+BenchmarkCorpus/GMSetzer dependencies; no library dependency is added. Its
+manifest declares all twelve recommended rules but the GFM-only source/context
+has no footnotes or front matter, so those two conditional members do not run.
+No unsupported-rule skip is hidden; inventory includes skips and configuration
+identity. Full-rule coverage is not claimed. The two focused tests, including
+three nominal-size parameter cases, check deterministic bytes, frozen sizes/
+finding counts, unique headings, complete reports and advisory fixes. They also
+protect the old corpus sizes. Both tests and the Release preflight pass on the
+existing M2 / macOS 27.2.1 / Xcode 27.2 / Swift 6.4.2. A first tool compile found
+missing MainActor isolation on the helper; it was corrected before both passes.
+
+The [preparation receipt](Validation/L11/performance/wp25d1-preparation.json)
+retains exact source/binary/input hashes, commands and compressed redacted logs.
+Generated input files stay under `/private/tmp` and can be reproduced by the
+frozen generator. Library sources, root Tests/manifest, accepted tools/API inputs
+and `Tools/Package.resolved` are unchanged; full library/DocC/API runs were not
+repeated. Minimum-Swift/Linux checks of the new development executable are not
+claimed. Test/build durations in logs are not latency evidence.
+
+| Next compact step | Required result before timing acceptance |
+| --- | --- |
+| WP25d2 | Commit/list a direct measurement driver for the new recommended inputs, preserving the nine old controls. Enforce exact hashes, complete full-input reports and real samples; count internal fact/index construction inside analysis. |
+| WP25d3 | Add native-all, workspace (1000/10000 supplied documents, graph construction and peak RSS) and fix-plan/fix-all scopes in separate changes, each with frozen inputs and explicit context/coverage. Partial or unsupported runs cannot establish full coverage. |
+| WP25d4 | Obtain approval for the concrete measured matrix; run without competing own workloads, preserve failures/raw metrics and exact source identities, optimize if needed and repeat unchanged frozen inputs. |
+
+The new corpus needs explicit reviewed scope adoption before an acceptance
+verdict. The recommended additional-analysis goals stay 5/50/250 ms; parse and
+host I/O remain separate, while any facts/indexes constructed by the analyzer
+count inside its time. Composed all-service timing has its own unchanged
+10/200/1000 ms goal. No full 5 MB timing gate is closed here. WP25d1 is locally
+complete pending push/PR and owner merge; remaining WP25d and WP26 gates stay open.
 
 ## Requirements
 
@@ -2468,7 +2537,8 @@ are 100,284 / 1,000,100 / 5,000,500 UTF-8 bytes. The corpus contains no front
 matter or footnotes, so those two conditional members do not run. The repeated
 headings/link text cause `.recommended` to reach its 10,000-finding cap at
 5 MB; this is explicitly partial and cannot satisfy the full-document gate.
-`.markdownlint` remains pending validated mappings. List with
+The old nine-case harness has no markdownlint/all-rule timing mode; later
+compatibility acceptance does not add one automatically. List with
 `swift package --package-path Tools benchmark list --target LintBenchmarks`;
 measured runs follow the [performance measurement](#performance-measurements)
 rules and need owner authorisation. Owner decision, 4 December 2026: the first
