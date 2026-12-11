@@ -94,8 +94,14 @@ identifies the tested commit, merged through PR #70 as `dc199f5`. The separate
 [WP24 evidence](Docs/Validation/L11/reference-acceptance/validation.json) retains
 all seven reference runs at their recorded source and the 53-rule compatibility profile.
 
-Before 1.1 is ready, the remaining work is Apple-target/client and performance
-acceptance (WP25b–d), followed by release preparation (WP26). **The published release
+Seven Apple-target Release builds also pass locally with Xcode 27.2 / Swift
+6.4.2 at the declared macOS 15, iOS 18 and visionOS 2 deployment floors.
+[Apple build evidence](Docs/Validation/L11/platforms/wp25b-execution.json) covers
+all six modules on device/simulator and supported architecture variants; this
+step awaits merge and does not establish minimum-OS runtime behavior.
+
+Before 1.1 is ready, the remaining work is independent-client and performance
+acceptance (WP25c–d), followed by release preparation (WP26). **The published release
 remains 1.0.0**, with three optional native
 analysis rules. See the [implementation status and release gates](Docs/Development.md#current-state).
 
