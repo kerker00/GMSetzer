@@ -829,7 +829,7 @@ Checkpoint updated on 11 December 2026 for a short next-session restart:
 - **WP25d3a preparation merged.** PR #75 merged as `6bfc4ca`; its branch was
   removed locally/remotely after containment checks. The old native-default
   prose-heavy 5 MB/footnote controls and their byte hashes remain unchanged.
-- **WP25d3b prepared locally; push/PR pending owner approval.** Keep
+- **WP25d3b pushed; [PR #76](https://github.com/kerker00/GMSetzer/pull/76) awaits owner merge.** Implementation commit: `da56074`. Keep
   `bench/lint-native-code-wp25d3b` active in the owner's normal directory until
   confirmed merge. Separate `native-code-heavy-v1`: a fixed 16711-byte mixed
   prefix plus mostly opaque code, with all 168 native defaults and the same
@@ -1579,7 +1579,7 @@ adds only a local benchmark target; no library dependency is added. Unchanged
 full library/DocC/API runs were not repeated; new minimum-Swift/Linux tool
 validation remains open.
 
-WP25d3b is locally prepared pending push/PR and owner merge. The code-heavy
+WP25d3b is pushed in [PR #76](https://github.com/kerker00/GMSetzer/pull/76), pending owner merge. The code-heavy
 candidate requires explicit reviewed scope adoption before an acceptance
 verdict. No recommended or composed-service allowance is widened, no native
 prose-heavy 5 MB or footnote limitation is resolved, and no timing gate is
