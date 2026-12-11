@@ -136,7 +136,7 @@ WP25d2 now builds/lists locally on `bench/lint-driver-wp25d2`: nine historical
 controls plus three frozen complete recommended/GFM cases, with input hashes,
 completeness and sample guards. The [receipt](Validation/L11/performance/wp25d2-preparation.json)
 records 109 passing tool tests and direct-driver `listed-only` validation, with
-zero measured cases. Push/PR and merge remain pending; 1.1 is not release-accepted.
+zero measured cases. PR #74 is open and awaits owner merge; 1.1 is not release-accepted.
 Full benchmarks/long differential campaigns require the owner's
 confirmation under the existing workflow; source-only preparation does not
 authorize a tag or publication. Linux aarch64, fresh anonymous-clone and
@@ -806,7 +806,7 @@ Checkpoint updated on 11 December 2026 for a short next-session restart:
 - **WP25d1 passed and merged.** PR #73 merged as `dcfbef6`; its branch was
   removed locally/remotely after containment checks. The frozen generator,
   original controls, 10000 finding cap and 5/50/250 ms goals are unchanged.
-- **WP25d2 passed locally; push/PR pending owner approval.** Keep
+- **WP25d2 passed; PR #74 awaits owner merge.** Keep
   `bench/lint-driver-wp25d2` active in the owner's normal directory until its
   confirmed merge. The [receipt](Validation/L11/performance/wp25d2-preparation.json)
   records 109 tests in 19 suites, a Release twelve-case listing and successful
@@ -1412,7 +1412,8 @@ cannot close a full-input gate. No recommended or composed-service ceiling is
 widened. Native-all, workspace and fix scopes (WP25d3), authorized measurements
 (WP25d4), new minimum-Swift/Linux tool checks and WP26 remain open. Root library,
 root Tests/manifest/API, Tools manifest/lockfile and frozen generator/control
-bytes are unchanged. WP25d2 is locally complete pending push/PR and owner merge.
+bytes are unchanged. WP25d2 is complete on its branch;
+[PR #74](https://github.com/kerker00/GMSetzer/pull/74) awaits owner merge.
 
 ## Requirements
 
