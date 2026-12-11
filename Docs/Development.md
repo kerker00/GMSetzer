@@ -113,7 +113,8 @@ WP25a passed on `ci/lint-minimum-swift-wp25a` at `305e856`: minimum-Swift CI
 executes full Debug/Release tests on macOS and Linux, repository tools and
 DocC/API. Two Swift 6.2 compiler timeouts required expression decomposition;
 [execution evidence](Validation/L11/platforms/wp25a-execution.json) identifies
-the corrected source and all three successful jobs. PR #70 awaits owner merge.
+the corrected source and all three successful jobs. PR #70 merged as `dc199f5`;
+its branch was verified merged and removed locally/remotely.
 WP25b–d platform/client/performance acceptance and WP26 release preparation remain open;
 1.1 is not release-accepted.
 Full benchmarks/long differential campaigns require the owner's
@@ -769,16 +770,17 @@ Checkpoint updated on 11 December 2026 for a short next-session restart:
 
 - Repository: `GMSetzer`. PR #69 merged as `2404684`; its branch was cleaned up.
   The WP23b receipt at `75fde6a` remains immutable historical evidence.
-- **WP25a passed; PR #70 awaits owner merge.** Keep
-  `ci/lint-minimum-swift-wp25a` checked out in the owner's normal directory until
-  that merge is confirmed. Preserve any owner changes. CI run `48781174188`
-  tests `305e856`; later evidence-only commits retain its source/workflow objects.
+- **WP25a passed and merged.** PR #70 merged as `dc199f5`; its completed branch
+  was verified merged and removed locally/remotely. Continue WP25b on a new
+  branch in the owner's normal directory and preserve owner changes. CI run
+  `48781174188` tests `305e856`; later evidence-only commits retain its
+  source/workflow objects.
 - The [WP25a receipt](Validation/L11/platforms/wp25a-execution.json) records
   macOS arm64 / Xcode 26.2 / Swift 6.2.3 and Linux x86_64 / Swift 6.2.0:
   592 tests in 60 suites in each Debug/Release run, 103 tool tests per OS,
   six DocC archives and API 1540. Two long expressions were split after the
   first Linux compiler run failed. No API/default/rule changes were introduced.
-- **Next after merge: WP25b Apple target builds.** Local inventory has Xcode
+- **Next: WP25b Apple target builds.** Local inventory has Xcode
   27.2 / Swift 6.4.2 and macOS, iOS/device/simulator and
   visionOS/device/simulator SDKs at 27.2. Build the declared deployment floors
   without claiming minimum-OS runtime/UI evidence or installing an environment.
@@ -1119,7 +1121,7 @@ Keep the remaining work compact and source-scoped:
 
 | Step | Scope | State |
 | --- | --- | --- |
-| WP25a | Minimum Swift: full Debug/Release library/spec tests and tool tests on the existing macOS/Linux CI matrix; DocC/API with its actual toolchain recorded. | Passed at `305e856`, CI `48781174188`; PR #70 awaits owner merge |
+| WP25a | Minimum Swift: full Debug/Release library/spec tests and tool tests on the existing macOS/Linux CI matrix; DocC/API with its actual toolchain recorded. | Passed at `305e856`, CI `48781174188`; PR #70 merged as `dc199f5` |
 | WP25b | Build the declared Apple targets with available SDKs and deployment floors. Keep build proof separate from minimum-OS runtime/UI proof. | SDK inventory only; builds pending |
 | WP25c | Build an independent consumer from anonymous HTTPS at an exact public revision, outside this workspace and without sibling-checkout dependencies. | Pending |
 | WP25d | Freeze full-document inputs and runtime identity; measure recommended/all-rule, workspace and fix costs in their declared scopes. Close the full 5 MB gate without treating a finding-limited pass as complete or widening the ceilings. | Preparation and separately authorized measured runs pending |
@@ -1171,7 +1173,8 @@ Compiler output includes an unused `public import SetzerSyntax` warning in
 `LintSkipMessages.swift`; documentation conversion passes its warning-as-error
 check. Runner action-runtime/capacity annotations are retained as observations,
 not failed checks. Evidence-only follow-ups do not rerun unchanged tested inputs.
-WP25a is executed on its branch, not yet merged or published. WP25b–d and WP26
+WP25a merged through PR #70 as `dc199f5`; the tested source/workflow objects
+match the merge. It remains unpublished. WP25b–d and WP26
 remain open; no current 1.1 Apple target/minimum-OS, independent-client, fresh
 reference or performance result is inferred from this run.
 

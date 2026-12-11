@@ -90,7 +90,7 @@ on macOS arm64 / Swift 6.2.3 and Linux x86_64 / Swift 6.2.0, including all 652
 protected CommonMark and 672 GFM examples. Repository tools pass 103 tests on
 each OS; six DocC archives and the frozen 1.0 API check pass.
 [Minimum-toolchain evidence](Docs/Validation/L11/platforms/wp25a-execution.json)
-identifies the tested branch commit; PR #70 awaits merge. The separate
+identifies the tested commit, merged through PR #70 as `dc199f5`. The separate
 [WP24 evidence](Docs/Validation/L11/reference-acceptance/validation.json) retains
 all seven reference runs at their recorded source and the 53-rule compatibility profile.
 
