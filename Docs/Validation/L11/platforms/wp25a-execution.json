@@ -1,0 +1,412 @@
+{
+  "schema_version": 1,
+  "kind": "wp25a-minimum-swift-execution",
+  "date": "2026-12-11",
+  "status": "passed",
+  "branch": "ci/lint-minimum-swift-wp25a",
+  "tested_commit": "305e8564d4b057743498597a69a1fcdab4790b09",
+  "base_commit": "c588940c353adaff33c274bdf79a799753f90cd2",
+  "pull_request": "https://github.com/kerker00/GMSetzer/pull/70",
+  "workflow": {
+    "path": ".github/workflows/ci.yml",
+    "sha256": "d341fce38f1ebb76b06faf3f4e9016f788ef519c8cb15b29f5e392365dfa9840",
+    "run_id": 48781174188,
+    "url": "https://github.com/kerker00/GMSetzer/actions/runs/48781174188",
+    "event": "workflow_dispatch",
+    "conclusion": "success",
+    "created_at": "2026-12-11T12:18:50Z",
+    "updated_at": "2026-12-11T12:27:18Z",
+    "jobs": [
+      {
+        "completedAt": "2026-12-11T12:20:34Z",
+        "conclusion": "success",
+        "databaseId": 149969708126,
+        "name": "DocC / Swift 6.2",
+        "startedAt": "2026-12-11T12:19:04Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-12-11T12:19:06Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-12-11T12:19:05Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T12:19:09Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "number": 2,
+            "startedAt": "2026-12-11T12:19:06Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T12:19:09Z",
+            "conclusion": "success",
+            "name": "Select Xcode 26.2",
+            "number": 3,
+            "startedAt": "2026-12-11T12:19:09Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T12:19:15Z",
+            "conclusion": "success",
+            "name": "Report documentation toolchain",
+            "number": 4,
+            "startedAt": "2026-12-11T12:19:09Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T12:20:26Z",
+            "conclusion": "success",
+            "name": "Build all public documentation with warnings as errors",
+            "number": 5,
+            "startedAt": "2026-12-11T12:19:15Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T12:20:30Z",
+            "conclusion": "success",
+            "name": "Check the public source API against the reviewed candidate",
+            "number": 6,
+            "startedAt": "2026-12-11T12:20:26Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T12:20:31Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "number": 12,
+            "startedAt": "2026-12-11T12:20:30Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T12:20:32Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 13,
+            "startedAt": "2026-12-11T12:20:31Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/kerker00/GMSetzer/actions/runs/48781174188/job/149969708126"
+      },
+      {
+        "completedAt": "2026-12-11T12:27:18Z",
+        "conclusion": "success",
+        "databaseId": 149969708634,
+        "name": "Swift 6.2 / macos-26",
+        "startedAt": "2026-12-11T12:19:05Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-12-11T12:19:08Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-12-11T12:19:06Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T12:19:11Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "number": 2,
+            "startedAt": "2026-12-11T12:19:08Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T12:19:11Z",
+            "conclusion": "success",
+            "name": "Select Xcode 26.2",
+            "number": 3,
+            "startedAt": "2026-12-11T12:19:11Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T12:19:11Z",
+            "conclusion": "skipped",
+            "name": "Install Swift 6.2",
+            "number": 4,
+            "startedAt": "2026-12-11T12:19:11Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T12:19:16Z",
+            "conclusion": "success",
+            "name": "Report toolchain",
+            "number": 5,
+            "startedAt": "2026-12-11T12:19:11Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T12:21:36Z",
+            "conclusion": "success",
+            "name": "Test library and protected specification corpora",
+            "number": 6,
+            "startedAt": "2026-12-11T12:19:16Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T12:26:36Z",
+            "conclusion": "success",
+            "name": "Test optimized library and protected specification corpora",
+            "number": 7,
+            "startedAt": "2026-12-11T12:21:36Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T12:27:10Z",
+            "conclusion": "success",
+            "name": "Test repository tools",
+            "number": 8,
+            "startedAt": "2026-12-11T12:26:36Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T12:27:11Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "number": 16,
+            "startedAt": "2026-12-11T12:27:10Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T12:27:16Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 17,
+            "startedAt": "2026-12-11T12:27:11Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/kerker00/GMSetzer/actions/runs/48781174188/job/149969708634"
+      },
+      {
+        "completedAt": "2026-12-11T12:24:49Z",
+        "conclusion": "success",
+        "databaseId": 149969708639,
+        "name": "Swift 6.2 / ubuntu-24.04",
+        "startedAt": "2026-12-11T12:18:55Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-12-11T12:18:58Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-12-11T12:18:56Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T12:19:03Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "number": 2,
+            "startedAt": "2026-12-11T12:18:58Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T12:19:03Z",
+            "conclusion": "skipped",
+            "name": "Select Xcode 26.2",
+            "number": 3,
+            "startedAt": "2026-12-11T12:19:03Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T12:19:46Z",
+            "conclusion": "success",
+            "name": "Install Swift 6.2",
+            "number": 4,
+            "startedAt": "2026-12-11T12:19:03Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T12:19:47Z",
+            "conclusion": "success",
+            "name": "Report toolchain",
+            "number": 5,
+            "startedAt": "2026-12-11T12:19:46Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T12:21:02Z",
+            "conclusion": "success",
+            "name": "Test library and protected specification corpora",
+            "number": 6,
+            "startedAt": "2026-12-11T12:19:47Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T12:24:29Z",
+            "conclusion": "success",
+            "name": "Test optimized library and protected specification corpora",
+            "number": 7,
+            "startedAt": "2026-12-11T12:21:02Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T12:24:46Z",
+            "conclusion": "success",
+            "name": "Test repository tools",
+            "number": 8,
+            "startedAt": "2026-12-11T12:24:29Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T12:24:47Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "number": 16,
+            "startedAt": "2026-12-11T12:24:46Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T12:24:47Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 17,
+            "startedAt": "2026-12-11T12:24:47Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/kerker00/GMSetzer/actions/runs/48781174188/job/149969708639"
+      }
+    ]
+  },
+  "tested_git_objects": {
+    "Sources": "e582fa4f8c09a9ccad0779af6356e0ba3ce01d73",
+    "Tests": "c77bee4a9143e9fde4bb4469d99712a6e31b9140",
+    "Package.swift": "a530cef56a92403f2aac4728f9985390efebaf59",
+    "Tools/SetzerTools": "225dc33b58e1ec36df2d25dc22cc62977540bd8e",
+    "Docs/API": "b9ffe59361e91274ff66198f26738ce4c9d76156",
+    ".github/workflows/ci.yml": "d09857ea5c53db5933c0ea4b0a3e9f05175e4d86",
+    "Docs/Validation/L11/reference-ledger.json": "90552c692d3462c91aaa4576803ece738a9f99b0",
+    "LICENSE": "b2e53bfaf110d1fdf41bbc2fe24f3731fddc0396",
+    "NOTICE": "783c377bbc286aff8349e73af3e3026cfd70cdee"
+  },
+  "compiler_correction": {
+    "failed_commit": "b3f44dc5de058f60f6952ac14db2021939123121",
+    "first_run_url": "https://github.com/kerker00/GMSetzer/actions/runs/48780572711",
+    "outcome": "Linux Swift 6.2 type-checker timeouts at RecommendedRules.swift:131 and FrontmatterFields.swift:154; queued Mac jobs cancelled.",
+    "repair": "Split message collection and new-frontmatter byte concatenation into typed sequential operations, preserving order and bytes.",
+    "compiler_regression_check": "Full corrected-source Debug/Release CI matrix.",
+    "focused_local_check": {
+      "swift": "6.4.2",
+      "command": "swift test --disable-sandbox --filter 'LintCatalogTests|MetadataSchemaTests|RecommendedRuleTests'",
+      "tests": 46,
+      "suites": 3,
+      "exit_code": 0
+    },
+    "log": {
+      "path": "wp25a-first-failure.log.gz",
+      "sha256": "fcae994ec0a8b189bf203a98d2983f102d3b6c98fb7872bfde2be4ee1b159e83",
+      "excerpt_sha256": "7a15fbb892e49eba719ea6d0efa18cf75aaad3a55ebc20070ec907ee2bfc30a8"
+    }
+  },
+  "test_lanes": [
+    {
+      "os": "macOS 26.7.3 arm64",
+      "swift": "Apple Swift 6.2.3 (swiftlang-6.2.3.3.21 clang-1700.6.3.2)",
+      "target": "arm64-apple-macosx26.0",
+      "configurations": [
+        {
+          "configuration": "Debug",
+          "command": "swift test",
+          "tests": 592,
+          "suites": 60,
+          "exit_code": 0
+        },
+        {
+          "configuration": "Release",
+          "command": "swift test -c release",
+          "tests": 592,
+          "suites": 60,
+          "exit_code": 0
+        }
+      ],
+      "repository_tools": {
+        "command": "swift test --package-path Tools/SetzerTools",
+        "tests": 103,
+        "suites": 18,
+        "exit_code": 0
+      },
+      "log": {
+        "path": "wp25a-macos.log.gz",
+        "sha256": "c09249575ecf525bddb439e7d71d630ba1774a9b22af3cc73b575f7f16303341",
+        "excerpt_sha256": "c6865a87a4d48b0f82f1056752772bbc290944be9ccef5cdea3d924601653013"
+      }
+    },
+    {
+      "os": "Ubuntu 24.04.5 x86_64",
+      "swift": "Swift 6.2 (swift-6.2-RELEASE)",
+      "target": "x86_64-unknown-linux-gnu",
+      "configurations": [
+        {
+          "configuration": "Debug",
+          "command": "swift test",
+          "tests": 592,
+          "suites": 60,
+          "exit_code": 0
+        },
+        {
+          "configuration": "Release",
+          "command": "swift test -c release",
+          "tests": 592,
+          "suites": 60,
+          "exit_code": 0
+        }
+      ],
+      "repository_tools": {
+        "command": "swift test --package-path Tools/SetzerTools",
+        "tests": 103,
+        "suites": 18,
+        "exit_code": 0
+      },
+      "log": {
+        "path": "wp25a-linux.log.gz",
+        "sha256": "cd3300e3456c99e1a33a4741d8f50f520dfad583bf4e3e7280caa304d158bf15",
+        "excerpt_sha256": "6f31d10c1b5af5ba214dc3079ee97d92de19c14163de7834feef08bc8b3e09e4"
+      }
+    }
+  ],
+  "documentation": {
+    "os": "macOS 26.7.3 arm64",
+    "xcode": "26.2 (17C52)",
+    "swift": "Apple Swift 6.2.3 (swiftlang-6.2.3.3.21 clang-1700.6.3.2)",
+    "docc_archives": 6,
+    "docc_warnings_as_errors": true,
+    "api_source_declarations": 1540,
+    "api_modules": 6,
+    "frozen_1_0_api_preserved": true,
+    "log": {
+      "path": "wp25a-documentation.log.gz",
+      "sha256": "020856c102f150db903b7ae3ec66843a3296408e22ac4a052dbc9bdb5333f42c",
+      "excerpt_sha256": "bfee4da1ebde8fe9b8df4e7eac0323ff8924ae647fd88a7c7810e45dfe27974c"
+    }
+  },
+  "protected_specification_ids": {
+    "commonmark": 652,
+    "gfm": 672,
+    "baseline_unchanged_from_base": true
+  },
+  "source_scope": "Only RecommendedRules.swift and FrontmatterFields.swift change library source relative to the merged WP23b base. Manifest, Tests, repository tools, ledger, licence files and frozen API files are unchanged. Follow-up evidence/documentation commits must retain tested Git objects.",
+  "observations": [
+    "Swift 6.2 reports all 592 library/spec tests together in 60 suites; the prior Swift 6.4 receipt reported 579+13 separately.",
+    "Compiler emits an unused public import warning for SetzerSyntax in LintSkipMessages.swift; DocC conversion itself passes with warnings as errors.",
+    "Runner annotations report forced Node 24 for pinned actions targeting Node 20 and possible macOS arm64 capacity delays; all jobs pass."
+  ],
+  "not_established": [
+    "Apple iOS/visionOS target cross-builds (WP25b)",
+    "minimum-OS runtime or consumer UI behavior",
+    "fresh anonymous HTTPS exact-revision consumer (WP25c)",
+    "fresh all-rule/workspace/fix performance and full 5 MB gate (WP25d)",
+    "Linux aarch64 on current 1.1 source",
+    "new seven-reference execution on this source",
+    "tags/releases/publication"
+  ],
+  "log_retention": "Command execution excerpts from swift --version through the last test/API step; checkout/setup and post-job authentication cleanup omitted. ANSI removed; checkout, runner home and temporary paths redacted. Compressed bytes and uncompressed redacted excerpts are SHA-256 identified.",
+  "preparation_receipt": "wp25a-preparation.json"
+}

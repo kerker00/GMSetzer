@@ -151,7 +151,16 @@ extension RecommendedRule {
             replacement = prefix + NativeMetadataView.quoted(path[0]) + [58, 32] + bytes + eol
         } else {
             insertion = view.fields[0].node.range.lowerBound
-            replacement = Array("---".utf8) + eol + NativeMetadataView.quoted(path[0]) + [58, 32] + bytes + eol + Array("---".utf8) + eol + eol
+            var content = Array("---".utf8)
+            content += eol
+            content += NativeMetadataView.quoted(path[0])
+            content += [58, 32]
+            content += bytes
+            content += eol
+            content += Array("---".utf8)
+            content += eol
+            content += eol
+            replacement = content
         }
         guard replacement.count <= 4096 else { return nil }
         return (SourceRange(insertion, insertion), replacement, .reviewRequired)
