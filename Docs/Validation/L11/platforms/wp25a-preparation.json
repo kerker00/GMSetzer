@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "kind": "wp25a-minimum-swift-preparation",
+  "date": "2026-12-11",
+  "status": "prepared-not-executed",
+  "branch": "ci/lint-minimum-swift-wp25a",
+  "base_commit": "c588940c353adaff33c274bdf79a799753f90cd2",
+  "runtime_implementation": "75fde6a1af3337fddeb0e78990deb03aa5d214d2",
+  "workflow": {
+    "path": ".github/workflows/ci.yml",
+    "sha256": "d341fce38f1ebb76b06faf3f4e9016f788ef519c8cb15b29f5e392365dfa9840",
+    "change": "Run full Release library/spec tests on both existing OS lanes and report the DocC Swift/Xcode toolchain explicitly.",
+    "matrix": [
+      "macos-26",
+      "ubuntu-24.04"
+    ],
+    "macos_toolchain_selection": "Xcode 26.2",
+    "linux_toolchain_selection": "Swift 6.2.0",
+    "test_commands": [
+      "swift test",
+      "swift test -c release",
+      "swift test --package-path Tools/SetzerTools"
+    ],
+    "triggers": [
+      "workflow_dispatch",
+      "workflow_call"
+    ],
+    "permissions": {
+      "contents": "read"
+    },
+    "execution": "not run",
+    "documentation_toolchain_commands": [
+      "swift --version",
+      "xcodebuild -version"
+    ]
+  },
+  "local_inventory": {
+    "usable_xcode": "27.2",
+    "swift": "6.4.2",
+    "minimum_6_2_found": false,
+    "swiftly_release_toolchains": [],
+    "swiftly_snapshot_toolchains": [],
+    "system_toolchain": "xcode",
+    "user_swift_latest_entry": "no Swift executable",
+    "sdks": [
+      "macosx27.2",
+      "iphoneos27.2",
+      "iphonesimulator27.2",
+      "xros27.2",
+      "xrsimulator27.2"
+    ],
+    "cross_builds_executed": false,
+    "checked_toolchain_sources": [
+      "Xcode applications",
+      "system and user Developer/Toolchains",
+      "swiftly installed release/snapshot lists"
+    ]
+  },
+  "local_checks": {
+    "workflow_yaml": "parsed with Ruby 2.6.10 / Psych",
+    "matrix_and_commands": "checked",
+    "manual_reusable_triggers": "unchanged",
+    "read_only_permissions": "unchanged",
+    "action_commits": "still pinned",
+    "repository_tools": {
+      "command": "swift test --disable-sandbox --package-path Tools/SetzerTools",
+      "exit_code": 0,
+      "tests": 103,
+      "suites": 18
+    }
+  },
+  "not_run": [
+    "CI dispatch for this workflow",
+    "minimum Swift 6.2 test execution",
+    "Apple cross-builds",
+    "independent HTTPS consumer",
+    "benchmarks"
+  ],
+  "next_action": "Owner-authorized push/PR, then dispatch the existing CI workflow for this exact branch head and retain executed toolchain versions and test results."
+}

@@ -109,8 +109,10 @@ input-model identity gap found during acceptance is fixed in that source.
 redacted logs and source-integrity checks. The merged implementation matches
 that tested source; its completed correction branch was removed locally and
 remotely after containment checks.
-WP25 platform/performance acceptance and WP26 release preparation
-follow; 1.1 is not release-accepted.
+WP25a is prepared locally on `ci/lint-minimum-swift-wp25a`: the minimum-Swift CI
+is strengthened to execute Release tests, but has not run that definition yet.
+WP25 platform/performance acceptance and WP26 release preparation remain open;
+1.1 is not release-accepted.
 Full benchmarks/long differential campaigns require the owner's
 confirmation under the existing workflow; source-only preparation does not
 authorize a tag or publication. Linux aarch64, fresh anonymous-clone and
@@ -771,9 +773,11 @@ Checkpoint updated on 11 December 2026 for a short next-session restart:
   the new task branch checked out until its owner-confirmed merge. Inspect
   branch/status first and preserve any new owner changes.
 - Locally only Xcode 27.2 / Swift 6.4.2 is installed. The existing CI selects
-  Xcode 26.2 and Linux Swift 6.2.0, but its Release lane currently only builds.
-  Prepare full `swift test -c release` execution before treating that lane as
-  minimum-Swift Release runtime evidence. Actual CI execution remains required.
+  Xcode 26.2 and Linux Swift 6.2.0. The published definition only built Release;
+  WP25a now prepares full `swift test -c release` execution on both OS lanes and
+  explicit Swift/Xcode reporting for DocC. YAML/config checks and 103 tool tests
+  pass. Actual minimum-Swift CI execution remains required after push/approval;
+  it is not replaced by the current-toolchain WP23b receipt.
 - Keep validation/documentation scoped to the actual source and use local
   commits with Codex assistance trailers. On this Mac use
   a writable module cache under `/private/tmp` and `swift test --disable-sandbox`.
@@ -1111,6 +1115,41 @@ minimum-Swift CI run remains the older catalogue/fix run of 5 December; it does
 not validate WP24. WP25 minimum Swift/Apple/independent-client/performance gates
 and WP26 publication remain open.
 
+### WP25 staged qualification (in progress)
+
+Keep the remaining work compact and source-scoped:
+
+| Step | Scope | State |
+| --- | --- | --- |
+| WP25a | Minimum Swift: full Debug/Release library/spec tests and tool tests on the existing macOS/Linux CI matrix; DocC/API with its actual toolchain recorded. | Workflow prepared locally; push/PR and execution pending |
+| WP25b | Build the declared Apple targets with available SDKs and deployment floors. Keep build proof separate from minimum-OS runtime/UI proof. | SDK inventory only; builds pending |
+| WP25c | Build an independent consumer from anonymous HTTPS at an exact public revision, outside this workspace and without sibling-checkout dependencies. | Pending |
+| WP25d | Freeze full-document inputs and runtime identity; measure recommended/all-rule, workspace and fix costs in their declared scopes. Close the full 5 MB gate without treating a finding-limited pass as complete or widening the ceilings. | Preparation and separately authorized measured runs pending |
+
+**WP25a preparation, 11 December 2026.** On
+`ci/lint-minimum-swift-wp25a`, `.github/workflows/ci.yml` replaces the optimized
+library-only build with `swift test -c release` for both existing OS lanes. Debug
+and repository-tool tests remain, and the documentation job reports Swift and
+Xcode versions before DocC/API checks. Manual/reusable triggers, read-only
+permissions, pinned actions, OS matrix and timeouts are unchanged. No library,
+manifest, protected baseline or frozen API source changes accompany this step.
+
+The [preparation receipt](Validation/L11/platforms/wp25a-preparation.json)
+records the workflow hash, scope and local inventory. Only usable Xcode 27.2 /
+Swift 6.4.2 was found in the checked local toolchain locations; swiftly lists no
+installed release/snapshot toolchains, and the user `swift-latest` entry has no
+Swift executable. Xcode lists macOS, iOS/device/simulator and
+visionOS/device/simulator SDKs at 27.2. These are inventory observations, not
+cross-build or minimum-version runtime results. No toolchain or SDK was installed.
+
+Local validation: Ruby 2.6.10/Psych parses the workflow; checks confirm both test
+configurations, the retained tool/DocC/API jobs, unchanged triggers/permissions
+and pinned action commits. `swift test --disable-sandbox --package-path
+Tools/SetzerTools` passes 103 tests in 18 suites on the existing Mac. The changed
+CI definition has not been dispatched; actual toolchain versions, full test
+counts and exact-source CI receipts must be retained after execution. New-branch
+push and PR creation still follow the owner's approval rule.
+
 ## Requirements
 
 - Preserve CommonMark 0.31.2 and the pinned GFM corpus with explicit profiles.
@@ -1259,15 +1298,18 @@ restricted environments. Do not replace public tree validation with an
 unchecked benchmark-only path. Full benchmarks and long test campaigns follow
 existing owner authorisation.
 
-`.github/workflows/ci.yml` runs minimum Swift 6.2 library/specification tests,
-optimized builds and the repository-tool tests on macOS and Linux, plus warning-as-error
-DocC/API checks. Since 4 December 2026 (owner decision) it no longer runs on pull
+`.github/workflows/ci.yml` defines minimum Swift 6.2 library/specification and
+repository-tool checks on macOS and Linux, plus warning-as-error DocC/API checks.
+WP25a prepares full Release test execution in place of the earlier optimized
+build-only step; that stronger definition still needs execution evidence.
+Since 4 December 2026 (owner decision) it no longer runs on pull
 requests or pushes to `main`: the tag-triggered release workflow calls it, and it
 can be started manually with `gh workflow run ci.yml --ref <branch>`. Pull
 requests therefore rely on local validation, and the CI badge shows the last
 manual run on `main`. Local Debug/Release validation and independent consumers have
-separate receipts. Current M8 cross-builds cover arm64 iOS 18 and visionOS 2;
-these and host tests do not establish minimum-OS execution or consumer UI behavior.
+separate receipts. Historical M8 cross-builds cover arm64 iOS 18 and visionOS 2
+at their recorded source; they do not establish current 1.1 target builds,
+minimum-OS execution or consumer UI behavior.
 
 Test source/token positions across LF/CRLF/CR, BOM, tabs, escapes/entities,
 Unicode, invalid UTF-8/NUL, empty ranges and nested projections. Exercise
