@@ -96,11 +96,12 @@ The current acceptance state distinguishes code, execution and publication:
 
 WP23 and WP24 are merged; #68 (`7eb9ed6`) includes the owner-selected 53-rule
 compatibility profile and scoped reference acceptance. The owner selected a
-separate WP23b review-correction package next. Steps 1–8 are implemented locally
+separate WP23b review-correction package next. Steps 1–9 are implemented locally
 on `fix/lint-review-corrections-wp23b`: F2 suppression-audit skips, F5/F7 YAML,
 F6 duplicate JSON keys, F3 exact glob spelling/scalar wildcards and F4a/F4b
 coded/localizable workspace issues, errors and rule skip details, plus F9's
-verified fix-all error contract. The next step is F8's duplicate-edit accounting.
+verified fix-all error contract and F8's separate unique-edit/work budgets.
+The next step is F1's opt-in conflict deferral.
 WP25 platform/performance acceptance and WP26 release preparation
 follow; 1.1 is not release-accepted.
 Full benchmarks/long differential campaigns require the owner's
@@ -748,28 +749,22 @@ completion of the remaining steps is implied by a local correction.
 
 #### WP23b restart checkpoint
 
-Checkpoint saved on 10 December 2026 for a short next-session restart:
+Checkpoint updated on 11 December 2026 for a short next-session restart:
 
 - Repository: `GMSetzer`; keep `fix/lint-review-corrections-wp23b` checked out
-  in the owner's normal project directory. Last implementation commit:
-  `cda656b` (F9). Steps 1–8 are locally committed; the table below is current.
+  in the owner's normal project directory. Latest completed correction: F8.
+  Steps 1–9 are locally committed; use `git log -3 --oneline` for current commit
+  identifiers. The table below is current.
   Inspect branch/status first and preserve any new owner changes.
-- **Next: step 9 / F8 only.** In
-  `Sources/SetzerAnalysis/LintFixPlanner.swift`, duplicate selections currently
-  consume edit count/bytes before deduplication. Separate unique edit accounting
-  from bounded selection/processing work. Retain cancellation, work bounds,
-  whole-fix transactions and deterministic ordering. Start with
-  `Tests/SetzerParserTests/LintFixPlannerTests.swift`; fixtures live in
-  `Tests/SetzerParserTests/LintFixtures/fix-plan-cases.json`.
-- **Then: step 10 / F1.** Add opt-in conflict deferral to fix-all while preserving
+- **Next: step 10 / F1 only.** Add opt-in conflict deferral to fix-all while preserving
   the default conflict stop and atomic plan application. Its runner is in
   `Sources/GMSetzer/MarkdownLint.swift`; tests are `LintFixAllTests.swift`.
 - Work one compact step at a time: focused regression tests, affected handbook
   updates and a local commit with Codex assistance trailers. On this Mac use
   a writable module cache under `/private/tmp` and `swift test --disable-sandbox`.
   The preceding steps' evidence is recorded below; re-reading the WP24 reference
-  receipts is unnecessary to start F8. F9 passed 34 focused tests, six DocC builds
-  and the 1530-declaration frozen-1.0 API check.
+  receipts is unnecessary to start F1. F8 passed 40 focused planner/fix-all tests;
+  its precise budgets and remaining evidence are recorded below.
 - **Still pending:** combined-package full Debug/Release validation on macOS and
   Linux, plus final DocC/API and affected acceptance checks after steps 9–10.
   PowerG5 source transfer/tests have standing consent (see `CLAUDE.md` for scope).
@@ -789,8 +784,8 @@ Checkpoint saved on 10 December 2026 for a short next-session restart:
 | 6 | F4a | Add coded/localizable workspace issues and errors, preserving string access. | Implemented locally; focused validation below |
 | 7 | F4b | Add localizable rule skip details. | Implemented locally; focused validation below |
 | 8 | F9 | Verify and document reachable fix-all errors. | Implemented locally; focused validation below |
-| 9 | F8 | Separate duplicate edit accounting from bounded planning work. | Next |
-| 10 | F1 | Opt-in conflict deferral in fix-all; preserve the default stop policy and atomic plans. | Planned |
+| 9 | F8 | Separate duplicate edit accounting from bounded planning work. | Implemented locally; focused validation below |
+| 10 | F1 | Opt-in conflict deferral in fix-all; preserve the default stop policy and atomic plans. | Next |
 
 F2 records `.incompleteRun` for an enabled, runnable `unused-suppression` rule
 when ordinary analysis or directive preparation prevents it from starting.
@@ -934,6 +929,29 @@ These injected faults do not establish a defect in a built-in rule. Six DocC
 archives build with warnings as errors; the frozen 1.0 API check passes at
 1530 source declarations, with no public API addition or removal. Full-suite
 and Linux checks remain reserved for the combined correction package.
+
+F8 moves duplicate classification ahead of unique edit/byte accounting, after
+the existing policy, range and no-op checks. The 100,000-edit/32 MiB allowances
+now count unique eligible transactions once per document, including transactions
+later excluded by conflicts. A separate preflight bounds all selected edit
+inputs at twice those allowances (200,000 edits/64 MiB), including duplicates,
+no-ops and policy exclusions with valid fix indices. This preflight precedes
+sorting because the comparator can inspect payloads. It polls cancellation and
+stops with no processed selections or targets when exhausted; limits still
+produce an inapplicable plan. Selection, source, document and collision limits
+are unchanged.
+
+On macOS arm64 / Swift 6.4.2,
+`swift test --disable-sandbox --filter '(LintFixPlannerTests|LintFixAllTests)'`
+passes 40 tests in two suites. Six new tests cover duplicate transactions just
+above the former count/byte threshold, unchanged unique limits, separate work
+caps, policy/duplicate reason precedence, cooperative preflight cancellation
+and application of the deduplicated plan. The duplicate/work/cancellation
+assertions fail against the previous source (11 issues); the existing planner
+fixture and fix-all suites pass. Six DocC archives build with warnings as
+errors; the frozen 1.0 API check passes at 1530 source declarations with no
+public API changes. Full-suite and Linux checks remain reserved for the combined
+correction package after F1.
 
 ### WP24 reference execution and compatibility profile (merged)
 

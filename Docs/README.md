@@ -2344,8 +2344,19 @@ validation can still fail for missing/stale sources, bad boundaries or output
 growth. Complete-source identity cannot replace a host's final revision check
 and atomic editor/filesystem commit.
 
-Planning caps are 10,000 selections, 100,000 edits, 10,000 conflict pairs, 32 MiB
-of expected/replacement bytes, and 2,000,000 interval comparisons. Run-control
+Planning caps are 10,000 selections, 100,000 edits and 32 MiB of
+expected/replacement bytes in unique eligible transactions, 10,000 conflict
+pairs, and 2,000,000 interval comparisons. Identical transactions in one document
+consume the unique edit/byte allowances once; policy checks still precede
+duplicate classification. Transactions later excluded by conflicts still count
+against those allowances.
+
+A separate work preflight caps the selected edit inputs at 200,000 edits and
+64 MiB of expected/replacement bytes before sorting or duplicate hashing.
+It includes duplicate, no-op and policy-excluded transactions with a valid fix
+index. Exceeding either work cap returns `fixLimitReached` before selection
+processing, with `processedSelections == 0` and no targets. Cancellation is
+polled during that preflight. Run-control
 source/document limits can lower the 256 MiB/10,000-document defaults; keys cap
 at 4096 UTF-8 bytes. `selectionCount`, `processedSelections`, `completeness` and
 `skipped` describe bounded work; an exhausted plan is never applicable. Run
