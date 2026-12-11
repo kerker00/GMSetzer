@@ -119,7 +119,8 @@ also classifies all 168 small-input setup cases and combined inputs: 100 KB and
 as `6bfc4ca`.
 A separate [code-heavy native candidate](Docs/Validation/L11/performance/wp25d3b-preparation.json)
 now completes analysis through 5 MB with all 168 native defaults and has its
-own validated three-case measurement driver. It awaits merge/scope review;
+own validated three-case measurement driver. PR #76 merged as `1e40457`;
+reviewed adoption of this narrow scope remains pending;
 the text-heavy and footnote limits remain.
 Timing measurements and the acceptance verdict remain pending. **The published release
 remains 1.0.0**, with three optional native

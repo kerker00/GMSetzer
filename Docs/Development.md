@@ -91,7 +91,7 @@ The current acceptance state distinguishes code, execution and publication:
 | References (WP24) | Merged in #68 (`7eb9ed6`), validated source `27f1277`: all seven frozen programmes executed; all 53 markdownlint rules/options have a separate tested profile. Explicit native-profile boundaries and oracle errors remain in the retained receipts. |
 | Portability/performance (WP25) | Current macOS/Linux lanes are recorded with this packet. Minimum Swift 6.2, declared Apple target builds, an independent exact-revision client and measured all-rule costs are not established by these local tests. Older WP10 timings do not validate the current all-rule source; its full-document 5 MB timing gate is still open. |
 | Compatibility/docs | Protected 652 CommonMark/672 GFM IDs and the frozen 1.0 API remain intact; six DocC catalogs pass. Runtime manifest, licences and notices are unchanged; library Sources have no Foundation imports or new runtime dependencies. |
-| CI/release | Latest successful CI observed on 11 December is [run 47534124148](https://github.com/kerker00/GMSetzer/actions/runs/47534124148) at `6d26a13`, not this branch. Published runtime remains v1.0.0; WP26 identity, notes, merged-source CI, independent exact-version validation and owner tag/publication approval remain outstanding. |
+| CI/release | Latest successful CI verified on 11 December is [run 48781174188](https://github.com/kerker00/GMSetzer/actions/runs/48781174188) at `305e856`, not the final release source. Published runtime remains v1.0.0; WP26 identity, notes, merged-source CI, independent exact-version validation and owner tag/publication approval remain outstanding. |
 | Package Index | The [public listing](https://swiftpackageindex.com/kerker00/GMSetzer) exists for v1.0.0/main; the page observed on 11 December says last updated 25 November. It establishes no build/doc evidence for the current unpublished 1.1 source. No submission or listing change was made. |
 
 WP23 and WP24 are merged; #68 (`7eb9ed6`) includes the owner-selected 53-rule
@@ -145,13 +145,13 @@ known unsupported paragraph projection. The
 [receipt](Validation/L11/performance/wp25d3a-preparation.json) records three
 passing tests and Release preflight, without timings. PR #75 merged as
 `6bfc4ca`; its branch was verified merged and removed locally/remotely; full-size native coverage, workspace/fix scopes, measured acceptance
-and WP26 remain open. WP25d3b now prepares a separately named code-heavy
-native candidate and its three-case Release timing executable on
-`bench/lint-native-code-wp25d3b`. Reports complete through 5 MB with all 168
+and WP26 remain open. WP25d3b merged a separately named code-heavy
+native candidate and its three-case Release timing executable through
+PR #76 as `1e40457`. Its branch was verified merged and removed locally/remotely. Reports complete through 5 MB with all 168
 native defaults; the old prose-heavy/footnote controls remain partial. Both
 new and existing direct-driver scopes validate in list-only mode. The
 [receipt](Validation/L11/performance/wp25d3b-preparation.json) records four corpus
-tests and 111 tool tests, without timings. Push/PR/merge and scope review remain
+tests and 111 tool tests, without timings. Scope review remains
 pending; this is not a prose-heavy or exhaustive-feature acceptance verdict.
 1.1 is not release-accepted.
 Full benchmarks/long differential campaigns require the owner's
@@ -829,9 +829,10 @@ Checkpoint updated on 11 December 2026 for a short next-session restart:
 - **WP25d3a preparation merged.** PR #75 merged as `6bfc4ca`; its branch was
   removed locally/remotely after containment checks. The old native-default
   prose-heavy 5 MB/footnote controls and their byte hashes remain unchanged.
-- **WP25d3b pushed; [PR #76](https://github.com/kerker00/GMSetzer/pull/76) awaits owner merge.** Implementation commit: `da56074`. Keep
-  `bench/lint-native-code-wp25d3b` active in the owner's normal directory until
-  confirmed merge. Separate `native-code-heavy-v1`: a fixed 16711-byte mixed
+- **WP25d3b merged.** [PR #76](https://github.com/kerker00/GMSetzer/pull/76)
+  merged as `1e40457`; implementation commit: `da56074`. The normal checkout is
+  back on `main`. After renewed owner approval, the fully merged branch was
+  removed locally/remotely following repeated containment and open-PR checks. Separate `native-code-heavy-v1`: a fixed 16711-byte mixed
   prefix plus mostly opaque code, with all 168 native defaults and the same
   host facts. Complete at 100048/1000036/5000032 bytes, 174 findings each.
   This is low-node-density code coverage, not a repair/replacement of the
@@ -1186,7 +1187,7 @@ Keep the remaining work compact and source-scoped:
 | WP25a | Minimum Swift: full Debug/Release library/spec tests and tool tests on the existing macOS/Linux CI matrix; DocC/API with its actual toolchain recorded. | Passed at `305e856`, CI `48781174188`; PR #70 merged as `dc199f5` |
 | WP25b | Build the declared Apple targets with available SDKs and deployment floors. Keep build proof separate from minimum-OS runtime/UI proof. | Seven Release variants passed at `2a1ef33`; PR #71 merged as `5d142ff` |
 | WP25c | Build an independent consumer from anonymous HTTPS at an exact public revision, outside this workspace and without sibling-checkout dependencies. | Passed locally at public revision `5d142ff`, seven API groups in Debug/Release; PR #72 merged as `bec65bd` |
-| WP25d | Freeze full-document inputs and runtime identity; measure recommended/all-rule, workspace and fix costs in their declared scopes. Close the full 5 MB gate without treating a finding-limited pass as complete or widening the ceilings. | WP25d1/d2/d3a merged; separate code-heavy native candidate/driver validated locally; old text control partial, remaining scopes/timings pending |
+| WP25d | Freeze full-document inputs and runtime identity; measure recommended/all-rule, workspace and fix costs in their declared scopes. Close the full 5 MB gate without treating a finding-limited pass as complete or widening the ceilings. | WP25d1/d2/d3a/d3b merged; separate code-heavy native candidate/driver built and listed; old text control partial, remaining scopes/timings pending |
 
 **WP25a qualification, 11 December 2026.** On
 `ci/lint-minimum-swift-wp25a`, `.github/workflows/ci.yml` replaces the optimized
@@ -1579,7 +1580,7 @@ adds only a local benchmark target; no library dependency is added. Unchanged
 full library/DocC/API runs were not repeated; new minimum-Swift/Linux tool
 validation remains open.
 
-WP25d3b is pushed in [PR #76](https://github.com/kerker00/GMSetzer/pull/76), pending owner merge. The code-heavy
+WP25d3b merged in [PR #76](https://github.com/kerker00/GMSetzer/pull/76) as `1e40457`. The code-heavy
 candidate requires explicit reviewed scope adoption before an acceptance
 verdict. No recommended or composed-service allowance is widened, no native
 prose-heavy 5 MB or footnote limitation is resolved, and no timing gate is
