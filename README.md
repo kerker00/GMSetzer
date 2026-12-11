@@ -110,7 +110,9 @@ Before 1.1 is ready, measured performance acceptance (WP25d) and release
 preparation (WP26) remain.
 [Performance input preparation](Docs/Validation/L11/performance/wp25d1-preparation.json)
 now verifies complete recommended/GFM analysis through 5 MB on a separately
-named fixture. Timing measurements and the acceptance verdict remain pending. **The published release
+named fixture. The [twelve-case measurement driver](Docs/Validation/L11/performance/wp25d2-preparation.json)
+is also built and its input validation passes locally; this step awaits merge.
+Timing measurements and the acceptance verdict remain pending. **The published release
 remains 1.0.0**, with three optional native
 analysis rules. See the [implementation status and release gates](Docs/Development.md#current-state).
 

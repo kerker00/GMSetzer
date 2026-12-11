@@ -132,7 +132,11 @@ limit. The [preparation receipt](Validation/L11/performance/wp25d1-preparation.j
 freezes hashes, actual sizes and completeness; it contains no timing samples.
 PR #73 merged as `dcfbef6`; its branch was verified merged and removed locally/remotely. WP25d measurement drivers, all-rule/workspace/
 fix scopes, authorized timings and WP26 release preparation remain open.
-1.1 is not release-accepted.
+WP25d2 now builds/lists locally on `bench/lint-driver-wp25d2`: nine historical
+controls plus three frozen complete recommended/GFM cases, with input hashes,
+completeness and sample guards. The [receipt](Validation/L11/performance/wp25d2-preparation.json)
+records 109 passing tool tests and direct-driver `listed-only` validation, with
+zero measured cases. Push/PR and merge remain pending; 1.1 is not release-accepted.
 Full benchmarks/long differential campaigns require the owner's
 confirmation under the existing workflow; source-only preparation does not
 authorize a tag or publication. Linux aarch64, fresh anonymous-clone and
@@ -800,21 +804,25 @@ Checkpoint updated on 11 December 2026 for a short next-session restart:
   [receipt](Validation/L11/platforms/wp25c-execution.json) remains exact-source
   evidence, not a 1.1 release publication.
 - **WP25d1 passed and merged.** PR #73 merged as `dcfbef6`; its branch was
-  verified merged and removed locally/remotely. Continue WP25d2 on a new branch
-  in the owner's normal directory, preserving owner changes. New tooling only: `LintWorkload`, `LintQualificationProbe`
-  and focused tests. Root library/Tests/manifest/API and tool lockfile are
-  unchanged. Two tests (including three parameter cases) pass; Release
-  preflight verifies 100395 / 1000081 / 5000249 bytes with 1 / 18 / 91 findings,
-  all complete. Mixed-v1 stays unchanged and partial at 5 MB / 10000 findings.
-  [Receipt](Validation/L11/performance/wp25d1-preparation.json) retains source,
-  binary/input hashes and redacted logs. Zero benchmark samples; no gate passed.
-- **Next: WP25d2 recommended measurement driver.** Keep all old
-  nine-case controls; add the exact new inputs with completeness/hash/sample
-  guards. Build/list only before approval. Then extend native-all, workspace
-  and fix scopes in separate small changes (WP25d3), followed by an explicitly
-  authorized measured matrix (WP25d4). New corpus scope must be reviewed before
-  using it for an acceptance verdict; never relabel the old partial series or
-  widen the 5/50/250 ms and composed-service goals. WP26 follows separately.
+  removed locally/remotely after containment checks. The frozen generator,
+  original controls, 10000 finding cap and 5/50/250 ms goals are unchanged.
+- **WP25d2 passed locally; push/PR pending owner approval.** Keep
+  `bench/lint-driver-wp25d2` active in the owner's normal directory until its
+  confirmed merge. The [receipt](Validation/L11/performance/wp25d2-preparation.json)
+  records 109 tests in 19 suites, a Release twelve-case listing and successful
+  direct-driver `listed-only` validation. Contract/source/binary hashes and
+  failures are retained; zero measured cases/samples and no latency verdict.
+  The legacy API control legitimately exceeds 10000 findings; the new driver
+  initially rejected that and now has a regression for the separate scopes.
+  Root Sources/Tests/manifest/API, Tools manifest/lockfile and frozen corpus
+  generator are unchanged. No full library/DocC/API rerun was needed.
+- **Next after merge: WP25d3 scope additions.** Start with native-all analysis
+  and explicit settings/host facts, then separate workspace (1000/10000 supplied
+  documents, graph construction and peak RSS) and fix-plan/fix-all changes.
+  Each needs frozen inputs and explicit complete/partial coverage. Then obtain
+  approval for the concrete measured matrix (WP25d4), commit/build the clean
+  exact source and run without competing own workloads. Do not silently adopt
+  a new corpus scope or widen timing goals. WP26 follows separately.
 - Use Codex assistance trailers. Local restricted checks use a writable module
   cache under `/private/tmp` and `swift test --disable-sandbox`. Do not repeat
   unchanged-source runs for documentation-only updates. The existing PowerG5
@@ -1152,7 +1160,7 @@ Keep the remaining work compact and source-scoped:
 | WP25a | Minimum Swift: full Debug/Release library/spec tests and tool tests on the existing macOS/Linux CI matrix; DocC/API with its actual toolchain recorded. | Passed at `305e856`, CI `48781174188`; PR #70 merged as `dc199f5` |
 | WP25b | Build the declared Apple targets with available SDKs and deployment floors. Keep build proof separate from minimum-OS runtime/UI proof. | Seven Release variants passed at `2a1ef33`; PR #71 merged as `5d142ff` |
 | WP25c | Build an independent consumer from anonymous HTTPS at an exact public revision, outside this workspace and without sibling-checkout dependencies. | Passed locally at public revision `5d142ff`, seven API groups in Debug/Release; PR #72 merged as `bec65bd` |
-| WP25d | Freeze full-document inputs and runtime identity; measure recommended/all-rule, workspace and fix costs in their declared scopes. Close the full 5 MB gate without treating a finding-limited pass as complete or widening the ceilings. | WP25d1 input/preflight preparation passed locally; drivers, remaining scopes and authorized measurements pending |
+| WP25d | Freeze full-document inputs and runtime identity; measure recommended/all-rule, workspace and fix costs in their declared scopes. Close the full 5 MB gate without treating a finding-limited pass as complete or widening the ceilings. | WP25d1 merged; WP25d2 twelve-case driver built/listed locally; remaining scopes and authorized measurements pending |
 
 **WP25a qualification, 11 December 2026.** On
 `ci/lint-minimum-swift-wp25a`, `.github/workflows/ci.yml` replaces the optimized
@@ -1343,6 +1351,68 @@ count inside its time. Composed all-service timing has its own unchanged
 10/200/1000 ms goal. No full 5 MB timing gate is closed here. WP25d1 is locally
 complete; [PR #73](https://github.com/kerker00/GMSetzer/pull/73) merged as `dcfbef6`.
 Remaining WP25d and WP26 gates stay open.
+
+**WP25d2 recommended measurement driver, 11 December 2026.** The Release
+`LintBenchmarks` executable registers twelve cases: the nine existing mixed-v1
+controls (off/native-legacy/recommended at each size) and three separately named
+`recommended full GFM` cases over the unchanged `lint-full-gfm-v1` bytes. The
+new input contract retains independent SHA-256/SHA-512 fingerprints, exact byte
+counts and full-GFM configuration/finding/completeness expectations from WP25d1.
+Setup records actual skips/directive issues and hashes before timing. The three
+full-GFM cases also reject incomplete/skipped/directive-error reports or changed
+finding counts inside each timed iteration; that validation cost counts inside
+analysis. Shared facts/indexes constructed by the analyzer also count inside;
+parsing, input hashing, configuration and preflight remain setup.
+
+The direct `setzer-tools lint-benchmarks` driver requires all twelve exact case
+names and validates the inventory against the committed contract. It rejects
+stale/mismatched hashes, bytes, full-GFM configurations/findings, duplicate or
+missing cases, and partial full-GFM reports. Each future measurement process
+must reproduce the initial inventory digest; source and executable digests are
+rechecked at completion. Existing metric validation rejects failed/ambiguous
+exports or empty wall/allocation sample counts. A zero displayed median with
+real samples remains valid. Measured mode requires a committed clean tree.
+The contract and new validator are included in measurement-source digests.
+
+The existing native-legacy control uses the 1.0 `NativeAnalyzer`, whose findings
+are not subject to `LintRunControl`'s 10000 cap. An initial direct listing exposed
+an incorrect generic upper bound in the new validator. It was narrowed to the
+current LintAnalyzer cases, with a regression accepting a large legacy control
+while rejecting an over-limit recommended report. No library allowance changed.
+A separate new test initially expected zero as `0` rather than the formatter's
+`0.00`; its assertion now compares numeric value, with no production formatting
+change. Both diagnostic attempts are retained.
+
+Validation on the existing M2 / macOS 27.2.1 / Xcode 27.2 / Swift 6.4.2: all
+109 maintenance-tool tests in 19 suites pass; the real Release benchmark
+build/list succeeds with twelve cases. The Release direct driver successfully
+lists and validates all twelve again, with `sourceAndBinaryHashesUnchanged:
+true`, status `listed-only` and an empty measured-cases array. The
+[preparation receipt](Validation/L11/performance/wp25d2-preparation.json) retains
+exact commands, hashes, inventory, compressed logs and the failed listing.
+This was a dirty development snapshot with identified source hashes; the
+follow-up commit preserves those files. No actual BenchmarkTool `run` command
+or timing series was executed. Test/build durations and synthetic parser-test
+metrics do not establish latency results.
+
+Build/list the target first; discover its release directory with
+`swift build --package-path Tools --configuration release --show-bin-path`
+rather than assuming a particular SwiftPM build layout. Then list/validate only:
+
+```sh
+swift run --package-path Tools/SetzerTools --configuration release setzer-tools lint-benchmarks --tool /absolute/release/bin/BenchmarkTool --binary /absolute/release/bin/LintBenchmarks --output /private/tmp/new-lint-list
+```
+
+Only after explicit approval of the concrete timing matrix, add `--run` on a
+clean committed source. Each of the twelve future cases retains the existing
+one warmup / at most 10000 iterations / five-second sampling configuration and
+fresh direct-driver process. Full-GFM remains a reviewed candidate scope, with
+conditional footnote/frontmatter members absent; the old partial 5 MB result
+cannot close a full-input gate. No recommended or composed-service ceiling is
+widened. Native-all, workspace and fix scopes (WP25d3), authorized measurements
+(WP25d4), new minimum-Swift/Linux tool checks and WP26 remain open. Root library,
+root Tests/manifest/API, Tools manifest/lockfile and frozen generator/control
+bytes are unchanged. WP25d2 is locally complete pending push/PR and owner merge.
 
 ## Requirements
 
@@ -2538,7 +2608,8 @@ are 100,284 / 1,000,100 / 5,000,500 UTF-8 bytes. The corpus contains no front
 matter or footnotes, so those two conditional members do not run. The repeated
 headings/link text cause `.recommended` to reach its 10,000-finding cap at
 5 MB; this is explicitly partial and cannot satisfy the full-document gate.
-The old nine-case harness has no markdownlint/all-rule timing mode; later
+WP25d2 retains these nine mixed-v1 controls and adds three frozen complete
+recommended/GFM candidates. There is still no markdownlint/all-rule timing mode;
 compatibility acceptance does not add one automatically. List with
 `swift package --package-path Tools benchmark list --target LintBenchmarks`;
 measured runs follow the [performance measurement](#performance-measurements)
@@ -2547,8 +2618,8 @@ measured baseline runs with WP10, when the `.recommended` preset exists; an
 `.off`-only run would show little.
 After building/listing, `swift run -c release --package-path Tools/SetzerTools
 setzer-tools lint-benchmarks --tool Tools/.build/release/BenchmarkTool --binary
-Tools/.build/release/LintBenchmarks --output /path/to/new-results --run` executes the authorized nine cases through
-the direct driver. It records source/binary/allocator hashes, environment,
+Tools/.build/release/LintBenchmarks --output /path/to/new-results --run` executes the authorized twelve cases through
+the direct driver (nine controls plus three complete GFM candidates). It records source/binary/allocator hashes, environment,
 configuration identities, actual sizes, preflight completeness and raw output.
 Warmup is one iteration, with at most 10,000 iterations / five seconds per case.
 
