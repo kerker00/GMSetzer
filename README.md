@@ -117,6 +117,10 @@ The [native-default profile preflight](Docs/Validation/L11/performance/wp25d3a-p
 also classifies all 168 small-input setup cases and combined inputs: 100 KB and
 1 MB complete, 5 MB explicitly partial; this preparation merged through PR #75
 as `6bfc4ca`.
+A separate [code-heavy native candidate](Docs/Validation/L11/performance/wp25d3b-preparation.json)
+now completes analysis through 5 MB with all 168 native defaults and has its
+own validated three-case measurement driver. It awaits merge/scope review;
+the text-heavy and footnote limits remain.
 Timing measurements and the acceptance verdict remain pending. **The published release
 remains 1.0.0**, with three optional native
 analysis rules. See the [implementation status and release gates](Docs/Development.md#current-state).

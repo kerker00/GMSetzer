@@ -1,0 +1,410 @@
+{
+  "schema_version": 1,
+  "kind": "wp25d3b-native-code-heavy-candidate-and-driver",
+  "date": "2026-12-11",
+  "status": "complete-scoped-cases-built-listed-no-timings",
+  "branch": "bench/lint-native-code-wp25d3b",
+  "base_commit": "6734e4ebcfebae482a7829b18fe6f7bec4858d66",
+  "source_sha256": {
+    "Tools/Package.swift": "3611c2085e1e4ce8397bcf143344dad4bb056497867e3d1c73288b9fb0b80598",
+    "Tools/Package.resolved": "b04f6826b9801a9655860ce82f86725f8fc6204915ca0771b7028f76cfcf6002",
+    "Tools/Sources/BenchmarkCorpus/NativeCodeLintWorkload.swift": "b3b2c274286b327cb1b2a6cb87bb1705219f618bb1e41a222b03415bce7bfc9f",
+    "Tools/Sources/NativeLintQualificationProbe/main.swift": "5346bbc846f202a946e7af0916f53cdd778f4e31ac08b9677593fff20d3dab7f",
+    "Tools/Sources/NativeLintQualificationProbe/CodeHeavyQualification.swift": "e0a8c2d9e7246b739a5ac1873426fd59bed8340dc8502db063bce5c8e0c1fcb7",
+    "Tools/Benchmarks/NativeLintBenchmarks/NativeLintBenchmarks.swift": "f702a5b62250e4549b165afdc6161c52b7185ee1e1b3b36ec94600c6f59026af",
+    "Tools/Tests/BenchmarkCorpusTests/NativeCodeLintWorkloadTests.swift": "860550dd16294e8424c237e4dc2079064a3343278fef58ab559c4ef860184160",
+    "Tools/SetzerTools/Sources/SetzerToolsCore/BenchmarkRunners.swift": "4463eac0c933bb4645563d497a03b4a396ac62fd8700a021a030556e8974c023",
+    "Tools/SetzerTools/Sources/SetzerToolsCore/LintBenchmarkInventory.swift": "f1bfd653c80fe60a8fecef5f60806afbf28d88aa5d3a1d3a58392229b59637ee",
+    "Tools/SetzerTools/Sources/SetzerToolsCLI/main.swift": "fd0644fade4bef3d93e57b58f783cbabf8e51c401e0dd830aa307b642293df97",
+    "Tools/SetzerTools/Tests/SetzerToolsTests/NativeCodeRunnerTests.swift": "dfa2d3c642f7b7fa425f871cb4e30ac3b3e34dd69f32263a899438bfed3c6941",
+    "Docs/Validation/L11/performance/wp25d3b-input-contract.json": "480a296562383cfa2670e0ce1814e1c364c3342773cee2e8a5d0bc02513f6364"
+  },
+  "environment": {
+    "os": "Darwin-27.2.0-arm64",
+    "architecture": "arm64",
+    "logicalCPUs": 8,
+    "loadBefore": [
+      3.017578125,
+      3.6279296875,
+      4.13427734375
+    ],
+    "swift": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.2.0",
+    "cpu": "Apple M2",
+    "memoryBytes": 17179869184,
+    "xcode": "Xcode 27.2\nBuild version 27B52"
+  },
+  "inputs": [
+    {
+      "inputFile": "native-code-heavy-v1-100000.md",
+      "bytes": 100048,
+      "sha256": "46e21c57df1a53decb21121294af1f933d7c84b7f4cab85e8eae0addb714433d",
+      "mixedPrefixBytes": 16711,
+      "codePayloadBytes": 83324,
+      "codeLines": 1126
+    },
+    {
+      "inputFile": "native-code-heavy-v1-1000000.md",
+      "bytes": 1000036,
+      "sha256": "68363223ae985dc965956cc296309ddabd5a3c9a4af7a6ef1ffcd98b00e97039",
+      "mixedPrefixBytes": 16711,
+      "codePayloadBytes": 983312,
+      "codeLines": 13288
+    },
+    {
+      "inputFile": "native-code-heavy-v1-5000000.md",
+      "bytes": 5000032,
+      "sha256": "25be431298ecf1208bf8d2a2d90262aa3200826469c679b1ca6405b88a45fc68",
+      "mixedPrefixBytes": 16711,
+      "codePayloadBytes": 4983308,
+      "codeLines": 67342
+    }
+  ],
+  "tests": {
+    "corpus": {
+      "tests": 4,
+      "suites": 2,
+      "size_cases_per_profile": 3,
+      "exit_code": 0,
+      "log": {
+        "path": "wp25d3b-corpus-tests.log.gz",
+        "sha256": "e7db963ebd041c7591c81116d1d1f5cfb3e207d148f4bcb5604d879ce6d50288",
+        "redacted_sha256": "0546b445889155bcbe42c3b807bdc585840b0be5b47aa902bdd8c95d4bf3c3bf"
+      }
+    },
+    "maintenance_tools": {
+      "tests": 111,
+      "suites": 20,
+      "exit_code": 0,
+      "log": {
+        "path": "wp25d3b-tools-tests.log.gz",
+        "sha256": "e79937f77498307a20453ef7cd8b92c9a1d7c2876eb3a1ea570e6bbbf3d33510",
+        "redacted_sha256": "4168a95c1aec07c141645615239a5f49471cb0cd49a034f0b82c94a73d64e72b"
+      }
+    }
+  },
+  "commands": [
+    {
+      "name": "code-preflight-final",
+      "command": [
+        "swift",
+        "run",
+        "--package-path",
+        "Tools",
+        "--configuration",
+        "release",
+        "--disable-sandbox",
+        "--jobs",
+        "4",
+        "NativeLintQualificationProbe",
+        "--code-heavy",
+        "--output",
+        "<PREPARATION_ROOT>/code-final"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "default-control",
+      "command": [
+        "<CHECKOUT>/Tools/.build/out/Products/Release/NativeLintQualificationProbe",
+        "--output",
+        "<PREPARATION_ROOT>/default-control"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "native-direct-list",
+      "command": [
+        "<CHECKOUT>/Tools/SetzerTools/.build/out/Products/Release/setzer-tools",
+        "lint-benchmarks",
+        "--native-code-heavy",
+        "--tool",
+        "<CHECKOUT>/Tools/.build/out/Products/Release/BenchmarkTool",
+        "--binary",
+        "<CHECKOUT>/Tools/.build/out/Products/Release/NativeLintBenchmarks",
+        "--output",
+        "<PREPARATION_ROOT>/native-direct-list"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "recommended-direct-list",
+      "command": [
+        "<CHECKOUT>/Tools/SetzerTools/.build/out/Products/Release/setzer-tools",
+        "lint-benchmarks",
+        "--tool",
+        "<CHECKOUT>/Tools/.build/out/Products/Release/BenchmarkTool",
+        "--binary",
+        "<CHECKOUT>/Tools/.build/out/Products/Release/LintBenchmarks",
+        "--output",
+        "<PREPARATION_ROOT>/recommended-direct-list"
+      ],
+      "exit_code": 0
+    },
+    {
+      "scope": "native",
+      "command": [
+        "swift",
+        "package",
+        "--package-path",
+        "Tools",
+        "--disable-sandbox",
+        "benchmark",
+        "list",
+        "--target",
+        "NativeLintBenchmarks"
+      ],
+      "exit_code": 0
+    },
+    {
+      "scope": "recommended",
+      "command": [
+        "swift",
+        "package",
+        "--package-path",
+        "Tools",
+        "--disable-sandbox",
+        "benchmark",
+        "list",
+        "--target",
+        "LintBenchmarks"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "native_inventory": [
+    {
+      "bytes": "100048",
+      "codedIssues": "0",
+      "codeLines": "1126",
+      "codePayloadBytes": "83324",
+      "completeness": "complete",
+      "configuration": "lint-v1|gmsetzer.lint.allowed-directories:warning:{\"directories\":[],\"recursive\":true},gmsetzer.lint.ambiguous-emphasis:warning:{},gmsetzer.lint.atx-heading-missing-space:warning:{},gmsetzer.lint.atx-heading-multiple-spaces:warning:{},gmsetzer.lint.bare-url:warning:{},gmsetzer.lint.blank-line-after-frontmatter:warning:{},gmsetzer.lint.blank-line-in-blockquote:warning:{},gmsetzer.lint.blank-lines-around-blockquotes:warning:{},gmsetzer.lint.blank-lines-around-fences:warning:{\"list_items\":true},gmsetzer.lint.blank-lines-around-headings:warning:{\"include_front_matter\":false,\"lines_above\":1,\"lines_below\":1},gmsetzer.lint.blank-lines-around-lists:warning:{},gmsetzer.lint.blank-lines-around-math:warning:{},gmsetzer.lint.blank-lines-around-paragraphs:warning:{\"list_items\":false},gmsetzer.lint.blank-lines-around-tables:warning:{},gmsetzer.lint.blank-lines-around-thematic-breaks:warning:{},gmsetzer.lint.blockquote-indentation:warning:{\"list_items\":true},gmsetzer.lint.blockquote-lazy-continuation:warning:{},gmsetzer.lint.build-section-sync:warning:{},gmsetzer.lint.callout-type:warning:{\"allowed_types\":[\"note\",\"abstract\",\"summary\",\"tldr\",\"info\",\"todo\",\"tip\",\"hint\",\"important\",\"success\",\"check\",\"done\",\"question\",\"help\",\"faq\",\"warning\",\"caution\",\"attention\",\"failure\",\"fail\",\"missing\",\"danger\",\"error\",\"bug\",\"example\",\"quote\",\"cite\"]},gmsetzer.lint.catalog-sync:warning:{},gmsetzer.lint.character-spacing:warning:{\"no_space_before\":\",.;:!?)]\u2019\u201d\",\"no_space_after\":\"([\u2018\u201c\",\"fullwidth\":true,\"dashes\":false},gmsetzer.lint.checkbox-character:warning:{\"style\":\"consistent\"},gmsetzer.lint.checkbox-content-indent:warning:{\"spaces\":1},gmsetzer.lint.cjk-latin-spacing:warning:{},gmsetzer.lint.closed-atx-heading-missing-space:warning:{},gmsetzer.lint.closed-atx-heading-multiple-spaces:warning:{},gmsetzer.lint.code-block-style:warning:{\"style\":\"consistent\"},gmsetzer.lint.code-fence-marker:warning:{\"style\":\"consistent\"},gmsetzer.lint.cross-file-duplicate-content:warning:{\"minimum_bytes\":80},gmsetzer.lint.cross-file-links:warning:{},gmsetzer.lint.cross-file-unique-frontmatter:warning:{\"fields\":[\"id\"]},gmsetzer.lint.definition-case:warning:{},gmsetzer.lint.definition-sort:warning:{},gmsetzer.lint.definition-spacing:warning:{},gmsetzer.lint.descriptive-link-text:warning:{\"prohibited_texts\":[\"click here\",\"here\",\"link\",\"more\"]},gmsetzer.lint.document-schema:warning:{},gmsetzer.lint.duplicate-defined-url:warning:{},gmsetzer.lint.duplicate-definition:warning:{},gmsetzer.lint.duplicate-heading:warning:{\"siblings_only\":false},gmsetzer.lint.duplicate-list-markers:warning:{},gmsetzer.lint.ellipsis-character:warning:{},gmsetzer.lint.emphasis-as-heading:warning:{\"punctuation\":\".,;:!?\u3002\uff0c\uff1b\uff1a\uff01\uff1f\"},gmsetzer.lint.emphasis-marker:warning:{\"style\":\"consistent\"},gmsetzer.lint.empty-footnote-definition:warning:{},gmsetzer.lint.empty-link:warning:{},gmsetzer.lint.empty-list-item:warning:{},gmsetzer.lint.empty-section:warning:{\"include_subsections\":true},gmsetzer.lint.excessive-emphasis:warning:{\"maximum_percentage\":50,\"minimum_characters\":20},gmsetzer.lint.external-link-status:warning:{},gmsetzer.lint.fenced-code-language:warning:{\"allowed_languages\":[],\"language_only\":false,\"default_language\":\"\"},gmsetzer.lint.file-extension:warning:{\"extensions\":[\"md\"]},gmsetzer.lint.file-name-articles:warning:{\"articles\":[\"a\",\"an\",\"the\"]},gmsetzer.lint.file-name-characters:warning:{\"unicode\":false},gmsetzer.lint.file-name-consecutive-dashes:warning:{},gmsetzer.lint.file-name-heading:warning:{\"level\":1,\"separators\":true,\"match_case\":false},gmsetzer.lint.file-name-mixed-case:warning:{\"style\":\"lowercase\"},gmsetzer.lint.file-name-outer-dashes:warning:{},gmsetzer.lint.final-definition:warning:{},gmsetzer.lint.final-newline:warning:{},gmsetzer.lint.first-heading-level:warning:{\"level\":1,\"required\":false},gmsetzer.lint.first-line-heading:warning:{\"allow_preamble\":false,\"front_matter_title\":\"^\\\\s*title\\\\s*[:=]\",\"level\":1},gmsetzer.lint.flavor-compatibility:warning:{\"target\":\"commonmark\",\"allowed_extensions\":[]},gmsetzer.lint.footnote-after-punctuation:warning:{},gmsetzer.lint.footnote-definition-order:warning:{},gmsetzer.lint.footnote-label-sequence:warning:{},gmsetzer.lint.footnote-undefined:warning:{},gmsetzer.lint.footnote-unused:warning:{},gmsetzer.lint.forbidden-paragraph-starts:warning:{\"prefixes\":[],\"match_case\":false,\"whole_words\":true},gmsetzer.lint.forbidden-terms:warning:{\"terms\":[],\"lexicon\":\"\",\"match_case\":false,\"whole_words\":true,\"replacements\":[]},gmsetzer.lint.frontmatter-array-order:warning:{\"keys\":[],\"order\":\"ascending\",\"case_sensitive\":false},gmsetzer.lint.frontmatter-array-style:warning:{\"keys\":[],\"style\":\"consistent\"},gmsetzer.lint.frontmatter-blank-lines:warning:{\"maximum\":0},gmsetzer.lint.frontmatter-duplicate-array-value:warning:{\"keys\":[]},gmsetzer.lint.frontmatter-duplicate-key:warning:{},gmsetzer.lint.frontmatter-key-order:warning:{\"keys\":[],\"order\":[],\"case_sensitive\":true},gmsetzer.lint.frontmatter-required-fields:warning:{\"fields\":[\"title\"],\"allow_empty\":false,\"defaults\":[]},gmsetzer.lint.frontmatter-tag-format:warning:{\"keys\":[\"tags\"],\"style\":\"no_hash\"},gmsetzer.lint.frontmatter-timestamp:warning:{\"key\":\"updated\"},gmsetzer.lint.frontmatter-title:warning:{\"key\":\"title\"},gmsetzer.lint.frontmatter-title-alias:warning:{\"key\":\"aliases\",\"case_sensitive\":true},gmsetzer.lint.frontmatter-value-escaping:warning:{\"keys\":[],\"style\":\"consistent\"},gmsetzer.lint.hard-break-spaces:warning:{\"spaces\":2},gmsetzer.lint.hard-tabs:warning:{\"code_blocks\":true,\"ignore_code_languages\":[],\"spaces_per_tab\":1},gmsetzer.lint.heading-after-thematic-break:warning:{},gmsetzer.lint.heading-anchor-collision:warning:{},gmsetzer.lint.heading-capitalization:warning:{\"style\":\"sentence\",\"exceptions\":[]},gmsetzer.lint.heading-formatting:warning:{\"allowed\":[]},gmsetzer.lint.heading-increment:warning:{\"front_matter_title\":\"^\\\\s*title\\\\s*[:=]\"},gmsetzer.lint.heading-indentation:warning:{},gmsetzer.lint.heading-length:warning:{\"maximum\":60},gmsetzer.lint.heading-like-paragraph:warning:{},gmsetzer.lint.heading-style:warning:{\"style\":\"consistent\"},gmsetzer.lint.heading-trailing-punctuation:warning:{\"punctuation\":\".,;:!\u3002\uff0c\uff1b\uff1a\uff01\"},gmsetzer.lint.hidden-table-cell:warning:{},gmsetzer.lint.hyphenated-line-break:warning:{},gmsetzer.lint.image-alt-text:warning:{},gmsetzer.lint.include-sync:warning:{},gmsetzer.lint.indentation-character:warning:{\"style\":\"consistent\",\"code_blocks\":false},gmsetzer.lint.inline-html:warning:{\"allowed_elements\":[],\"table_allowed_elements\":[]},gmsetzer.lint.invalid-utf8:warning:{},gmsetzer.lint.invisible-characters:warning:{\"strict\":false,\"allowed\":[]},gmsetzer.lint.line-continuation-break:warning:{\"style\":\"spaces\"},gmsetzer.lint.line-ending-style:warning:{\"style\":\"consistent\"},gmsetzer.lint.line-length:warning:{\"line_length\":80,\"heading_line_length\":0,\"code_block_line_length\":0,\"code_blocks\":true,\"tables\":true,\"headings\":true,\"strict\":false,\"stern\":false},gmsetzer.lint.link-confusables:warning:{\"characters\":[\"\u2024\",\"\u3002\",\"\uff0e\",\"\uff0f\",\"\uff1a\",\"\uff20\",\"\u2215\",\"\u2044\",\"\u200b\",\"\u200c\",\"\u200d\",\"\u202a\",\"\u202b\",\"\u202c\",\"\u202d\",\"\u202e\",\"\u2066\",\"\u2067\",\"\u2068\",\"\u2069\",\"\u0430\",\"\u0435\",\"\u043e\",\"\u0440\",\"\u0441\",\"\u0445\",\"\u0443\"]},gmsetzer.lint.link-destination-whitespace:warning:{},gmsetzer.lint.link-fragments:warning:{\"ignore_case\":false,\"ignored_pattern\":\"\"},gmsetzer.lint.link-image-style:warning:{\"autolink\":true,\"collapsed\":true,\"full\":true,\"inline\":true,\"shortcut\":true,\"url_inline\":true},gmsetzer.lint.link-text-whitespace:warning:{},gmsetzer.lint.link-title-style:warning:{\"style\":\"consistent\"},gmsetzer.lint.list-content-indent:warning:{\"allow_lazy\":true},gmsetzer.lint.list-indent-consistency:warning:{},gmsetzer.lint.list-item-spacing:warning:{\"style\":\"consistent\"},gmsetzer.lint.list-marker-space:warning:{\"ul_single\":1,\"ol_single\":1,\"ul_multi\":1,\"ol_multi\":1},gmsetzer.lint.markdown-in-html:warning:{},gmsetzer.lint.math-block-delimiter-lines:warning:{},gmsetzer.lint.max-file-length:warning:{\"maximum\":1000},gmsetzer.lint.max-section-length:warning:{\"maximum_lines\":200,\"maximum_words\":2000,\"include_subsections\":true},gmsetzer.lint.merge-conflict-markers:warning:{},gmsetzer.lint.mojibake:warning:{\"ignored\":[],\"code_blocks\":false},gmsetzer.lint.multiple-blank-lines:warning:{\"maximum\":1},gmsetzer.lint.multiple-consecutive-spaces:warning:{},gmsetzer.lint.nested-code-fence:warning:{},gmsetzer.lint.non-markdown-bullet:warning:{},gmsetzer.lint.ordered-list-delimiter:warning:{\"style\":\"consistent\"},gmsetzer.lint.ordered-list-prefix:warning:{\"style\":\"one_or_ordered\"},gmsetzer.lint.orphaned-table-rows:warning:{},gmsetzer.lint.paragraph-conciseness:warning:{\"minimum\":50,\"minimum_words\":10,\"stop_words\":[\"a\",\"an\",\"the\",\"and\",\"or\",\"but\",\"of\",\"to\",\"in\",\"on\",\"for\",\"with\",\"is\",\"are\",\"was\",\"were\",\"be\",\"been\",\"it\",\"this\",\"that\",\"as\",\"at\",\"by\"]},gmsetzer.lint.paragraph-indentation:warning:{},gmsetzer.lint.paragraph-readability:warning:{\"minimum\":60,\"minimum_words\":10,\"language\":\"en\"},gmsetzer.lint.paragraph-structure:warning:{\"maximum_words\":150,\"maximum_sentences\":6},gmsetzer.lint.proper-names:warning:{\"names\":[],\"lexicon\":\"\",\"code_blocks\":false,\"html_elements\":false},gmsetzer.lint.quote-and-dash-style:warning:{\"style\":\"ascii\"},gmsetzer.lint.reference-like-url:warning:{},gmsetzer.lint.required-headings:warning:{\"headings\":[],\"match_case\":false},gmsetzer.lint.reversed-link:warning:{},gmsetzer.lint.section-required-content:warning:{\"headings\":[],\"required\":[],\"patterns\":[],\"match_case\":false,\"include_subsections\":true},gmsetzer.lint.shell-prompt-without-output:warning:{},gmsetzer.lint.shortcut-reference:warning:{},gmsetzer.lint.single-top-level-heading:warning:{\"front_matter_title\":\"^\\\\s*title\\\\s*[:=]\",\"level\":1},gmsetzer.lint.site-navigation-targets:warning:{},gmsetzer.lint.space-in-code-span:warning:{},gmsetzer.lint.space-in-emphasis:warning:{},gmsetzer.lint.strikethrough-marker:warning:{\"style\":\"consistent\"},gmsetzer.lint.strong-marker:warning:{\"style\":\"consistent\"},gmsetzer.lint.table-column-count:warning:{},gmsetzer.lint.table-column-style:warning:{\"style\":\"any\",\"aligned_delimiter\":false},gmsetzer.lint.table-header-formatting:warning:{},gmsetzer.lint.table-indentation:warning:{},gmsetzer.lint.table-pipe-style:warning:{\"style\":\"consistent\"},gmsetzer.lint.table-readability:warning:{\"maximum_columns\":8,\"maximum_rows\":30,\"maximum_cell_length\":80},gmsetzer.lint.table-sort:warning:{\"column\":1,\"order\":\"ascending\"},gmsetzer.lint.term-occurrence:warning:{\"terms\":[],\"lexicon\":\"\",\"match_case\":false,\"whole_words\":true,\"minimum\":0,\"maximum\":1,\"scope\":\"document\"},gmsetzer.lint.thematic-break-style:warning:{\"style\":\"consistent\"},gmsetzer.lint.toc-directive-literal:warning:{\"directives\":[\"[TOC]\",\"[[TOC]]\",\"[[_TOC_]]\",\"{:toc}\"]},gmsetzer.lint.toc-sync:warning:{\"minimum_level\":2,\"maximum_level\":6,\"required\":false},gmsetzer.lint.token-budget:warning:{\"maximum\":8192,\"mode\":\"tokenizer\",\"bytes_per_token\":4},gmsetzer.lint.top-level-list-indent:warning:{},gmsetzer.lint.trailing-spaces:warning:{\"br_spaces\":2,\"code_blocks\":false,\"list_item_empty_lines\":false,\"strict\":false},gmsetzer.lint.unclosed-code-fence:warning:{},gmsetzer.lint.unclosed-html-comment:warning:{},gmsetzer.lint.undefined-reference:warning:{\"ignored_labels\":[\"x\"],\"shortcut_syntax\":false},gmsetzer.lint.unneeded-full-reference:warning:{},gmsetzer.lint.unordered-list-indent:warning:{\"indent\":2,\"start_indented\":false,\"start_indent\":2},gmsetzer.lint.unordered-list-marker:warning:{\"style\":\"consistent\"},gmsetzer.lint.unused-definition:warning:{\"ignored_definitions\":[\"//\"]},gmsetzer.lint.unused-suppression:warning:{},gmsetzer.lint.word-repetition:warning:{\"maximum\":3,\"minimum_length\":3,\"ignore\":[]}",
+      "corpus": "native-code-heavy-v1",
+      "crossDocumentFindings": "0",
+      "directiveIssues": "0",
+      "enabledRuleCount": "168",
+      "findings": "174",
+      "inputSHA512": "f25a2cbdf6441906db68d1160cac683670a7dfab1a4245f8a0eccb7727f73528cc262b65a7fd1469b4587e057f33e92c0c8633f5475e9fad271ee3b8267bbd8f",
+      "mixedPrefixBytes": "16711",
+      "mode": "native-all-code-heavy",
+      "name": "GMSetzer Lint native-all code-heavy 100 KB",
+      "profile": "native-all-ascii-v1",
+      "size": "100 KB",
+      "skippedRules": "0",
+      "workspaceDocuments": "1"
+    },
+    {
+      "bytes": "1000036",
+      "codedIssues": "0",
+      "codeLines": "13288",
+      "codePayloadBytes": "983312",
+      "completeness": "complete",
+      "configuration": "lint-v1|gmsetzer.lint.allowed-directories:warning:{\"directories\":[],\"recursive\":true},gmsetzer.lint.ambiguous-emphasis:warning:{},gmsetzer.lint.atx-heading-missing-space:warning:{},gmsetzer.lint.atx-heading-multiple-spaces:warning:{},gmsetzer.lint.bare-url:warning:{},gmsetzer.lint.blank-line-after-frontmatter:warning:{},gmsetzer.lint.blank-line-in-blockquote:warning:{},gmsetzer.lint.blank-lines-around-blockquotes:warning:{},gmsetzer.lint.blank-lines-around-fences:warning:{\"list_items\":true},gmsetzer.lint.blank-lines-around-headings:warning:{\"include_front_matter\":false,\"lines_above\":1,\"lines_below\":1},gmsetzer.lint.blank-lines-around-lists:warning:{},gmsetzer.lint.blank-lines-around-math:warning:{},gmsetzer.lint.blank-lines-around-paragraphs:warning:{\"list_items\":false},gmsetzer.lint.blank-lines-around-tables:warning:{},gmsetzer.lint.blank-lines-around-thematic-breaks:warning:{},gmsetzer.lint.blockquote-indentation:warning:{\"list_items\":true},gmsetzer.lint.blockquote-lazy-continuation:warning:{},gmsetzer.lint.build-section-sync:warning:{},gmsetzer.lint.callout-type:warning:{\"allowed_types\":[\"note\",\"abstract\",\"summary\",\"tldr\",\"info\",\"todo\",\"tip\",\"hint\",\"important\",\"success\",\"check\",\"done\",\"question\",\"help\",\"faq\",\"warning\",\"caution\",\"attention\",\"failure\",\"fail\",\"missing\",\"danger\",\"error\",\"bug\",\"example\",\"quote\",\"cite\"]},gmsetzer.lint.catalog-sync:warning:{},gmsetzer.lint.character-spacing:warning:{\"no_space_before\":\",.;:!?)]\u2019\u201d\",\"no_space_after\":\"([\u2018\u201c\",\"fullwidth\":true,\"dashes\":false},gmsetzer.lint.checkbox-character:warning:{\"style\":\"consistent\"},gmsetzer.lint.checkbox-content-indent:warning:{\"spaces\":1},gmsetzer.lint.cjk-latin-spacing:warning:{},gmsetzer.lint.closed-atx-heading-missing-space:warning:{},gmsetzer.lint.closed-atx-heading-multiple-spaces:warning:{},gmsetzer.lint.code-block-style:warning:{\"style\":\"consistent\"},gmsetzer.lint.code-fence-marker:warning:{\"style\":\"consistent\"},gmsetzer.lint.cross-file-duplicate-content:warning:{\"minimum_bytes\":80},gmsetzer.lint.cross-file-links:warning:{},gmsetzer.lint.cross-file-unique-frontmatter:warning:{\"fields\":[\"id\"]},gmsetzer.lint.definition-case:warning:{},gmsetzer.lint.definition-sort:warning:{},gmsetzer.lint.definition-spacing:warning:{},gmsetzer.lint.descriptive-link-text:warning:{\"prohibited_texts\":[\"click here\",\"here\",\"link\",\"more\"]},gmsetzer.lint.document-schema:warning:{},gmsetzer.lint.duplicate-defined-url:warning:{},gmsetzer.lint.duplicate-definition:warning:{},gmsetzer.lint.duplicate-heading:warning:{\"siblings_only\":false},gmsetzer.lint.duplicate-list-markers:warning:{},gmsetzer.lint.ellipsis-character:warning:{},gmsetzer.lint.emphasis-as-heading:warning:{\"punctuation\":\".,;:!?\u3002\uff0c\uff1b\uff1a\uff01\uff1f\"},gmsetzer.lint.emphasis-marker:warning:{\"style\":\"consistent\"},gmsetzer.lint.empty-footnote-definition:warning:{},gmsetzer.lint.empty-link:warning:{},gmsetzer.lint.empty-list-item:warning:{},gmsetzer.lint.empty-section:warning:{\"include_subsections\":true},gmsetzer.lint.excessive-emphasis:warning:{\"maximum_percentage\":50,\"minimum_characters\":20},gmsetzer.lint.external-link-status:warning:{},gmsetzer.lint.fenced-code-language:warning:{\"allowed_languages\":[],\"language_only\":false,\"default_language\":\"\"},gmsetzer.lint.file-extension:warning:{\"extensions\":[\"md\"]},gmsetzer.lint.file-name-articles:warning:{\"articles\":[\"a\",\"an\",\"the\"]},gmsetzer.lint.file-name-characters:warning:{\"unicode\":false},gmsetzer.lint.file-name-consecutive-dashes:warning:{},gmsetzer.lint.file-name-heading:warning:{\"level\":1,\"separators\":true,\"match_case\":false},gmsetzer.lint.file-name-mixed-case:warning:{\"style\":\"lowercase\"},gmsetzer.lint.file-name-outer-dashes:warning:{},gmsetzer.lint.final-definition:warning:{},gmsetzer.lint.final-newline:warning:{},gmsetzer.lint.first-heading-level:warning:{\"level\":1,\"required\":false},gmsetzer.lint.first-line-heading:warning:{\"allow_preamble\":false,\"front_matter_title\":\"^\\\\s*title\\\\s*[:=]\",\"level\":1},gmsetzer.lint.flavor-compatibility:warning:{\"target\":\"commonmark\",\"allowed_extensions\":[]},gmsetzer.lint.footnote-after-punctuation:warning:{},gmsetzer.lint.footnote-definition-order:warning:{},gmsetzer.lint.footnote-label-sequence:warning:{},gmsetzer.lint.footnote-undefined:warning:{},gmsetzer.lint.footnote-unused:warning:{},gmsetzer.lint.forbidden-paragraph-starts:warning:{\"prefixes\":[],\"match_case\":false,\"whole_words\":true},gmsetzer.lint.forbidden-terms:warning:{\"terms\":[],\"lexicon\":\"\",\"match_case\":false,\"whole_words\":true,\"replacements\":[]},gmsetzer.lint.frontmatter-array-order:warning:{\"keys\":[],\"order\":\"ascending\",\"case_sensitive\":false},gmsetzer.lint.frontmatter-array-style:warning:{\"keys\":[],\"style\":\"consistent\"},gmsetzer.lint.frontmatter-blank-lines:warning:{\"maximum\":0},gmsetzer.lint.frontmatter-duplicate-array-value:warning:{\"keys\":[]},gmsetzer.lint.frontmatter-duplicate-key:warning:{},gmsetzer.lint.frontmatter-key-order:warning:{\"keys\":[],\"order\":[],\"case_sensitive\":true},gmsetzer.lint.frontmatter-required-fields:warning:{\"fields\":[\"title\"],\"allow_empty\":false,\"defaults\":[]},gmsetzer.lint.frontmatter-tag-format:warning:{\"keys\":[\"tags\"],\"style\":\"no_hash\"},gmsetzer.lint.frontmatter-timestamp:warning:{\"key\":\"updated\"},gmsetzer.lint.frontmatter-title:warning:{\"key\":\"title\"},gmsetzer.lint.frontmatter-title-alias:warning:{\"key\":\"aliases\",\"case_sensitive\":true},gmsetzer.lint.frontmatter-value-escaping:warning:{\"keys\":[],\"style\":\"consistent\"},gmsetzer.lint.hard-break-spaces:warning:{\"spaces\":2},gmsetzer.lint.hard-tabs:warning:{\"code_blocks\":true,\"ignore_code_languages\":[],\"spaces_per_tab\":1},gmsetzer.lint.heading-after-thematic-break:warning:{},gmsetzer.lint.heading-anchor-collision:warning:{},gmsetzer.lint.heading-capitalization:warning:{\"style\":\"sentence\",\"exceptions\":[]},gmsetzer.lint.heading-formatting:warning:{\"allowed\":[]},gmsetzer.lint.heading-increment:warning:{\"front_matter_title\":\"^\\\\s*title\\\\s*[:=]\"},gmsetzer.lint.heading-indentation:warning:{},gmsetzer.lint.heading-length:warning:{\"maximum\":60},gmsetzer.lint.heading-like-paragraph:warning:{},gmsetzer.lint.heading-style:warning:{\"style\":\"consistent\"},gmsetzer.lint.heading-trailing-punctuation:warning:{\"punctuation\":\".,;:!\u3002\uff0c\uff1b\uff1a\uff01\"},gmsetzer.lint.hidden-table-cell:warning:{},gmsetzer.lint.hyphenated-line-break:warning:{},gmsetzer.lint.image-alt-text:warning:{},gmsetzer.lint.include-sync:warning:{},gmsetzer.lint.indentation-character:warning:{\"style\":\"consistent\",\"code_blocks\":false},gmsetzer.lint.inline-html:warning:{\"allowed_elements\":[],\"table_allowed_elements\":[]},gmsetzer.lint.invalid-utf8:warning:{},gmsetzer.lint.invisible-characters:warning:{\"strict\":false,\"allowed\":[]},gmsetzer.lint.line-continuation-break:warning:{\"style\":\"spaces\"},gmsetzer.lint.line-ending-style:warning:{\"style\":\"consistent\"},gmsetzer.lint.line-length:warning:{\"line_length\":80,\"heading_line_length\":0,\"code_block_line_length\":0,\"code_blocks\":true,\"tables\":true,\"headings\":true,\"strict\":false,\"stern\":false},gmsetzer.lint.link-confusables:warning:{\"characters\":[\"\u2024\",\"\u3002\",\"\uff0e\",\"\uff0f\",\"\uff1a\",\"\uff20\",\"\u2215\",\"\u2044\",\"\u200b\",\"\u200c\",\"\u200d\",\"\u202a\",\"\u202b\",\"\u202c\",\"\u202d\",\"\u202e\",\"\u2066\",\"\u2067\",\"\u2068\",\"\u2069\",\"\u0430\",\"\u0435\",\"\u043e\",\"\u0440\",\"\u0441\",\"\u0445\",\"\u0443\"]},gmsetzer.lint.link-destination-whitespace:warning:{},gmsetzer.lint.link-fragments:warning:{\"ignore_case\":false,\"ignored_pattern\":\"\"},gmsetzer.lint.link-image-style:warning:{\"autolink\":true,\"collapsed\":true,\"full\":true,\"inline\":true,\"shortcut\":true,\"url_inline\":true},gmsetzer.lint.link-text-whitespace:warning:{},gmsetzer.lint.link-title-style:warning:{\"style\":\"consistent\"},gmsetzer.lint.list-content-indent:warning:{\"allow_lazy\":true},gmsetzer.lint.list-indent-consistency:warning:{},gmsetzer.lint.list-item-spacing:warning:{\"style\":\"consistent\"},gmsetzer.lint.list-marker-space:warning:{\"ul_single\":1,\"ol_single\":1,\"ul_multi\":1,\"ol_multi\":1},gmsetzer.lint.markdown-in-html:warning:{},gmsetzer.lint.math-block-delimiter-lines:warning:{},gmsetzer.lint.max-file-length:warning:{\"maximum\":1000},gmsetzer.lint.max-section-length:warning:{\"maximum_lines\":200,\"maximum_words\":2000,\"include_subsections\":true},gmsetzer.lint.merge-conflict-markers:warning:{},gmsetzer.lint.mojibake:warning:{\"ignored\":[],\"code_blocks\":false},gmsetzer.lint.multiple-blank-lines:warning:{\"maximum\":1},gmsetzer.lint.multiple-consecutive-spaces:warning:{},gmsetzer.lint.nested-code-fence:warning:{},gmsetzer.lint.non-markdown-bullet:warning:{},gmsetzer.lint.ordered-list-delimiter:warning:{\"style\":\"consistent\"},gmsetzer.lint.ordered-list-prefix:warning:{\"style\":\"one_or_ordered\"},gmsetzer.lint.orphaned-table-rows:warning:{},gmsetzer.lint.paragraph-conciseness:warning:{\"minimum\":50,\"minimum_words\":10,\"stop_words\":[\"a\",\"an\",\"the\",\"and\",\"or\",\"but\",\"of\",\"to\",\"in\",\"on\",\"for\",\"with\",\"is\",\"are\",\"was\",\"were\",\"be\",\"been\",\"it\",\"this\",\"that\",\"as\",\"at\",\"by\"]},gmsetzer.lint.paragraph-indentation:warning:{},gmsetzer.lint.paragraph-readability:warning:{\"minimum\":60,\"minimum_words\":10,\"language\":\"en\"},gmsetzer.lint.paragraph-structure:warning:{\"maximum_words\":150,\"maximum_sentences\":6},gmsetzer.lint.proper-names:warning:{\"names\":[],\"lexicon\":\"\",\"code_blocks\":false,\"html_elements\":false},gmsetzer.lint.quote-and-dash-style:warning:{\"style\":\"ascii\"},gmsetzer.lint.reference-like-url:warning:{},gmsetzer.lint.required-headings:warning:{\"headings\":[],\"match_case\":false},gmsetzer.lint.reversed-link:warning:{},gmsetzer.lint.section-required-content:warning:{\"headings\":[],\"required\":[],\"patterns\":[],\"match_case\":false,\"include_subsections\":true},gmsetzer.lint.shell-prompt-without-output:warning:{},gmsetzer.lint.shortcut-reference:warning:{},gmsetzer.lint.single-top-level-heading:warning:{\"front_matter_title\":\"^\\\\s*title\\\\s*[:=]\",\"level\":1},gmsetzer.lint.site-navigation-targets:warning:{},gmsetzer.lint.space-in-code-span:warning:{},gmsetzer.lint.space-in-emphasis:warning:{},gmsetzer.lint.strikethrough-marker:warning:{\"style\":\"consistent\"},gmsetzer.lint.strong-marker:warning:{\"style\":\"consistent\"},gmsetzer.lint.table-column-count:warning:{},gmsetzer.lint.table-column-style:warning:{\"style\":\"any\",\"aligned_delimiter\":false},gmsetzer.lint.table-header-formatting:warning:{},gmsetzer.lint.table-indentation:warning:{},gmsetzer.lint.table-pipe-style:warning:{\"style\":\"consistent\"},gmsetzer.lint.table-readability:warning:{\"maximum_columns\":8,\"maximum_rows\":30,\"maximum_cell_length\":80},gmsetzer.lint.table-sort:warning:{\"column\":1,\"order\":\"ascending\"},gmsetzer.lint.term-occurrence:warning:{\"terms\":[],\"lexicon\":\"\",\"match_case\":false,\"whole_words\":true,\"minimum\":0,\"maximum\":1,\"scope\":\"document\"},gmsetzer.lint.thematic-break-style:warning:{\"style\":\"consistent\"},gmsetzer.lint.toc-directive-literal:warning:{\"directives\":[\"[TOC]\",\"[[TOC]]\",\"[[_TOC_]]\",\"{:toc}\"]},gmsetzer.lint.toc-sync:warning:{\"minimum_level\":2,\"maximum_level\":6,\"required\":false},gmsetzer.lint.token-budget:warning:{\"maximum\":8192,\"mode\":\"tokenizer\",\"bytes_per_token\":4},gmsetzer.lint.top-level-list-indent:warning:{},gmsetzer.lint.trailing-spaces:warning:{\"br_spaces\":2,\"code_blocks\":false,\"list_item_empty_lines\":false,\"strict\":false},gmsetzer.lint.unclosed-code-fence:warning:{},gmsetzer.lint.unclosed-html-comment:warning:{},gmsetzer.lint.undefined-reference:warning:{\"ignored_labels\":[\"x\"],\"shortcut_syntax\":false},gmsetzer.lint.unneeded-full-reference:warning:{},gmsetzer.lint.unordered-list-indent:warning:{\"indent\":2,\"start_indented\":false,\"start_indent\":2},gmsetzer.lint.unordered-list-marker:warning:{\"style\":\"consistent\"},gmsetzer.lint.unused-definition:warning:{\"ignored_definitions\":[\"//\"]},gmsetzer.lint.unused-suppression:warning:{},gmsetzer.lint.word-repetition:warning:{\"maximum\":3,\"minimum_length\":3,\"ignore\":[]}",
+      "corpus": "native-code-heavy-v1",
+      "crossDocumentFindings": "0",
+      "directiveIssues": "0",
+      "enabledRuleCount": "168",
+      "findings": "174",
+      "inputSHA512": "ae6ebdbb57dab3f6d7e259f045e7da3b5ba328c54a9f508036b61a444bb10e6d4bdda4f93ce740d47eca644eab7c304e653d0eb35569d131ceb3155edbfff413",
+      "mixedPrefixBytes": "16711",
+      "mode": "native-all-code-heavy",
+      "name": "GMSetzer Lint native-all code-heavy 1 MB",
+      "profile": "native-all-ascii-v1",
+      "size": "1 MB",
+      "skippedRules": "0",
+      "workspaceDocuments": "1"
+    },
+    {
+      "bytes": "5000032",
+      "codedIssues": "0",
+      "codeLines": "67342",
+      "codePayloadBytes": "4983308",
+      "completeness": "complete",
+      "configuration": "lint-v1|gmsetzer.lint.allowed-directories:warning:{\"directories\":[],\"recursive\":true},gmsetzer.lint.ambiguous-emphasis:warning:{},gmsetzer.lint.atx-heading-missing-space:warning:{},gmsetzer.lint.atx-heading-multiple-spaces:warning:{},gmsetzer.lint.bare-url:warning:{},gmsetzer.lint.blank-line-after-frontmatter:warning:{},gmsetzer.lint.blank-line-in-blockquote:warning:{},gmsetzer.lint.blank-lines-around-blockquotes:warning:{},gmsetzer.lint.blank-lines-around-fences:warning:{\"list_items\":true},gmsetzer.lint.blank-lines-around-headings:warning:{\"include_front_matter\":false,\"lines_above\":1,\"lines_below\":1},gmsetzer.lint.blank-lines-around-lists:warning:{},gmsetzer.lint.blank-lines-around-math:warning:{},gmsetzer.lint.blank-lines-around-paragraphs:warning:{\"list_items\":false},gmsetzer.lint.blank-lines-around-tables:warning:{},gmsetzer.lint.blank-lines-around-thematic-breaks:warning:{},gmsetzer.lint.blockquote-indentation:warning:{\"list_items\":true},gmsetzer.lint.blockquote-lazy-continuation:warning:{},gmsetzer.lint.build-section-sync:warning:{},gmsetzer.lint.callout-type:warning:{\"allowed_types\":[\"note\",\"abstract\",\"summary\",\"tldr\",\"info\",\"todo\",\"tip\",\"hint\",\"important\",\"success\",\"check\",\"done\",\"question\",\"help\",\"faq\",\"warning\",\"caution\",\"attention\",\"failure\",\"fail\",\"missing\",\"danger\",\"error\",\"bug\",\"example\",\"quote\",\"cite\"]},gmsetzer.lint.catalog-sync:warning:{},gmsetzer.lint.character-spacing:warning:{\"no_space_before\":\",.;:!?)]\u2019\u201d\",\"no_space_after\":\"([\u2018\u201c\",\"fullwidth\":true,\"dashes\":false},gmsetzer.lint.checkbox-character:warning:{\"style\":\"consistent\"},gmsetzer.lint.checkbox-content-indent:warning:{\"spaces\":1},gmsetzer.lint.cjk-latin-spacing:warning:{},gmsetzer.lint.closed-atx-heading-missing-space:warning:{},gmsetzer.lint.closed-atx-heading-multiple-spaces:warning:{},gmsetzer.lint.code-block-style:warning:{\"style\":\"consistent\"},gmsetzer.lint.code-fence-marker:warning:{\"style\":\"consistent\"},gmsetzer.lint.cross-file-duplicate-content:warning:{\"minimum_bytes\":80},gmsetzer.lint.cross-file-links:warning:{},gmsetzer.lint.cross-file-unique-frontmatter:warning:{\"fields\":[\"id\"]},gmsetzer.lint.definition-case:warning:{},gmsetzer.lint.definition-sort:warning:{},gmsetzer.lint.definition-spacing:warning:{},gmsetzer.lint.descriptive-link-text:warning:{\"prohibited_texts\":[\"click here\",\"here\",\"link\",\"more\"]},gmsetzer.lint.document-schema:warning:{},gmsetzer.lint.duplicate-defined-url:warning:{},gmsetzer.lint.duplicate-definition:warning:{},gmsetzer.lint.duplicate-heading:warning:{\"siblings_only\":false},gmsetzer.lint.duplicate-list-markers:warning:{},gmsetzer.lint.ellipsis-character:warning:{},gmsetzer.lint.emphasis-as-heading:warning:{\"punctuation\":\".,;:!?\u3002\uff0c\uff1b\uff1a\uff01\uff1f\"},gmsetzer.lint.emphasis-marker:warning:{\"style\":\"consistent\"},gmsetzer.lint.empty-footnote-definition:warning:{},gmsetzer.lint.empty-link:warning:{},gmsetzer.lint.empty-list-item:warning:{},gmsetzer.lint.empty-section:warning:{\"include_subsections\":true},gmsetzer.lint.excessive-emphasis:warning:{\"maximum_percentage\":50,\"minimum_characters\":20},gmsetzer.lint.external-link-status:warning:{},gmsetzer.lint.fenced-code-language:warning:{\"allowed_languages\":[],\"language_only\":false,\"default_language\":\"\"},gmsetzer.lint.file-extension:warning:{\"extensions\":[\"md\"]},gmsetzer.lint.file-name-articles:warning:{\"articles\":[\"a\",\"an\",\"the\"]},gmsetzer.lint.file-name-characters:warning:{\"unicode\":false},gmsetzer.lint.file-name-consecutive-dashes:warning:{},gmsetzer.lint.file-name-heading:warning:{\"level\":1,\"separators\":true,\"match_case\":false},gmsetzer.lint.file-name-mixed-case:warning:{\"style\":\"lowercase\"},gmsetzer.lint.file-name-outer-dashes:warning:{},gmsetzer.lint.final-definition:warning:{},gmsetzer.lint.final-newline:warning:{},gmsetzer.lint.first-heading-level:warning:{\"level\":1,\"required\":false},gmsetzer.lint.first-line-heading:warning:{\"allow_preamble\":false,\"front_matter_title\":\"^\\\\s*title\\\\s*[:=]\",\"level\":1},gmsetzer.lint.flavor-compatibility:warning:{\"target\":\"commonmark\",\"allowed_extensions\":[]},gmsetzer.lint.footnote-after-punctuation:warning:{},gmsetzer.lint.footnote-definition-order:warning:{},gmsetzer.lint.footnote-label-sequence:warning:{},gmsetzer.lint.footnote-undefined:warning:{},gmsetzer.lint.footnote-unused:warning:{},gmsetzer.lint.forbidden-paragraph-starts:warning:{\"prefixes\":[],\"match_case\":false,\"whole_words\":true},gmsetzer.lint.forbidden-terms:warning:{\"terms\":[],\"lexicon\":\"\",\"match_case\":false,\"whole_words\":true,\"replacements\":[]},gmsetzer.lint.frontmatter-array-order:warning:{\"keys\":[],\"order\":\"ascending\",\"case_sensitive\":false},gmsetzer.lint.frontmatter-array-style:warning:{\"keys\":[],\"style\":\"consistent\"},gmsetzer.lint.frontmatter-blank-lines:warning:{\"maximum\":0},gmsetzer.lint.frontmatter-duplicate-array-value:warning:{\"keys\":[]},gmsetzer.lint.frontmatter-duplicate-key:warning:{},gmsetzer.lint.frontmatter-key-order:warning:{\"keys\":[],\"order\":[],\"case_sensitive\":true},gmsetzer.lint.frontmatter-required-fields:warning:{\"fields\":[\"title\"],\"allow_empty\":false,\"defaults\":[]},gmsetzer.lint.frontmatter-tag-format:warning:{\"keys\":[\"tags\"],\"style\":\"no_hash\"},gmsetzer.lint.frontmatter-timestamp:warning:{\"key\":\"updated\"},gmsetzer.lint.frontmatter-title:warning:{\"key\":\"title\"},gmsetzer.lint.frontmatter-title-alias:warning:{\"key\":\"aliases\",\"case_sensitive\":true},gmsetzer.lint.frontmatter-value-escaping:warning:{\"keys\":[],\"style\":\"consistent\"},gmsetzer.lint.hard-break-spaces:warning:{\"spaces\":2},gmsetzer.lint.hard-tabs:warning:{\"code_blocks\":true,\"ignore_code_languages\":[],\"spaces_per_tab\":1},gmsetzer.lint.heading-after-thematic-break:warning:{},gmsetzer.lint.heading-anchor-collision:warning:{},gmsetzer.lint.heading-capitalization:warning:{\"style\":\"sentence\",\"exceptions\":[]},gmsetzer.lint.heading-formatting:warning:{\"allowed\":[]},gmsetzer.lint.heading-increment:warning:{\"front_matter_title\":\"^\\\\s*title\\\\s*[:=]\"},gmsetzer.lint.heading-indentation:warning:{},gmsetzer.lint.heading-length:warning:{\"maximum\":60},gmsetzer.lint.heading-like-paragraph:warning:{},gmsetzer.lint.heading-style:warning:{\"style\":\"consistent\"},gmsetzer.lint.heading-trailing-punctuation:warning:{\"punctuation\":\".,;:!\u3002\uff0c\uff1b\uff1a\uff01\"},gmsetzer.lint.hidden-table-cell:warning:{},gmsetzer.lint.hyphenated-line-break:warning:{},gmsetzer.lint.image-alt-text:warning:{},gmsetzer.lint.include-sync:warning:{},gmsetzer.lint.indentation-character:warning:{\"style\":\"consistent\",\"code_blocks\":false},gmsetzer.lint.inline-html:warning:{\"allowed_elements\":[],\"table_allowed_elements\":[]},gmsetzer.lint.invalid-utf8:warning:{},gmsetzer.lint.invisible-characters:warning:{\"strict\":false,\"allowed\":[]},gmsetzer.lint.line-continuation-break:warning:{\"style\":\"spaces\"},gmsetzer.lint.line-ending-style:warning:{\"style\":\"consistent\"},gmsetzer.lint.line-length:warning:{\"line_length\":80,\"heading_line_length\":0,\"code_block_line_length\":0,\"code_blocks\":true,\"tables\":true,\"headings\":true,\"strict\":false,\"stern\":false},gmsetzer.lint.link-confusables:warning:{\"characters\":[\"\u2024\",\"\u3002\",\"\uff0e\",\"\uff0f\",\"\uff1a\",\"\uff20\",\"\u2215\",\"\u2044\",\"\u200b\",\"\u200c\",\"\u200d\",\"\u202a\",\"\u202b\",\"\u202c\",\"\u202d\",\"\u202e\",\"\u2066\",\"\u2067\",\"\u2068\",\"\u2069\",\"\u0430\",\"\u0435\",\"\u043e\",\"\u0440\",\"\u0441\",\"\u0445\",\"\u0443\"]},gmsetzer.lint.link-destination-whitespace:warning:{},gmsetzer.lint.link-fragments:warning:{\"ignore_case\":false,\"ignored_pattern\":\"\"},gmsetzer.lint.link-image-style:warning:{\"autolink\":true,\"collapsed\":true,\"full\":true,\"inline\":true,\"shortcut\":true,\"url_inline\":true},gmsetzer.lint.link-text-whitespace:warning:{},gmsetzer.lint.link-title-style:warning:{\"style\":\"consistent\"},gmsetzer.lint.list-content-indent:warning:{\"allow_lazy\":true},gmsetzer.lint.list-indent-consistency:warning:{},gmsetzer.lint.list-item-spacing:warning:{\"style\":\"consistent\"},gmsetzer.lint.list-marker-space:warning:{\"ul_single\":1,\"ol_single\":1,\"ul_multi\":1,\"ol_multi\":1},gmsetzer.lint.markdown-in-html:warning:{},gmsetzer.lint.math-block-delimiter-lines:warning:{},gmsetzer.lint.max-file-length:warning:{\"maximum\":1000},gmsetzer.lint.max-section-length:warning:{\"maximum_lines\":200,\"maximum_words\":2000,\"include_subsections\":true},gmsetzer.lint.merge-conflict-markers:warning:{},gmsetzer.lint.mojibake:warning:{\"ignored\":[],\"code_blocks\":false},gmsetzer.lint.multiple-blank-lines:warning:{\"maximum\":1},gmsetzer.lint.multiple-consecutive-spaces:warning:{},gmsetzer.lint.nested-code-fence:warning:{},gmsetzer.lint.non-markdown-bullet:warning:{},gmsetzer.lint.ordered-list-delimiter:warning:{\"style\":\"consistent\"},gmsetzer.lint.ordered-list-prefix:warning:{\"style\":\"one_or_ordered\"},gmsetzer.lint.orphaned-table-rows:warning:{},gmsetzer.lint.paragraph-conciseness:warning:{\"minimum\":50,\"minimum_words\":10,\"stop_words\":[\"a\",\"an\",\"the\",\"and\",\"or\",\"but\",\"of\",\"to\",\"in\",\"on\",\"for\",\"with\",\"is\",\"are\",\"was\",\"were\",\"be\",\"been\",\"it\",\"this\",\"that\",\"as\",\"at\",\"by\"]},gmsetzer.lint.paragraph-indentation:warning:{},gmsetzer.lint.paragraph-readability:warning:{\"minimum\":60,\"minimum_words\":10,\"language\":\"en\"},gmsetzer.lint.paragraph-structure:warning:{\"maximum_words\":150,\"maximum_sentences\":6},gmsetzer.lint.proper-names:warning:{\"names\":[],\"lexicon\":\"\",\"code_blocks\":false,\"html_elements\":false},gmsetzer.lint.quote-and-dash-style:warning:{\"style\":\"ascii\"},gmsetzer.lint.reference-like-url:warning:{},gmsetzer.lint.required-headings:warning:{\"headings\":[],\"match_case\":false},gmsetzer.lint.reversed-link:warning:{},gmsetzer.lint.section-required-content:warning:{\"headings\":[],\"required\":[],\"patterns\":[],\"match_case\":false,\"include_subsections\":true},gmsetzer.lint.shell-prompt-without-output:warning:{},gmsetzer.lint.shortcut-reference:warning:{},gmsetzer.lint.single-top-level-heading:warning:{\"front_matter_title\":\"^\\\\s*title\\\\s*[:=]\",\"level\":1},gmsetzer.lint.site-navigation-targets:warning:{},gmsetzer.lint.space-in-code-span:warning:{},gmsetzer.lint.space-in-emphasis:warning:{},gmsetzer.lint.strikethrough-marker:warning:{\"style\":\"consistent\"},gmsetzer.lint.strong-marker:warning:{\"style\":\"consistent\"},gmsetzer.lint.table-column-count:warning:{},gmsetzer.lint.table-column-style:warning:{\"style\":\"any\",\"aligned_delimiter\":false},gmsetzer.lint.table-header-formatting:warning:{},gmsetzer.lint.table-indentation:warning:{},gmsetzer.lint.table-pipe-style:warning:{\"style\":\"consistent\"},gmsetzer.lint.table-readability:warning:{\"maximum_columns\":8,\"maximum_rows\":30,\"maximum_cell_length\":80},gmsetzer.lint.table-sort:warning:{\"column\":1,\"order\":\"ascending\"},gmsetzer.lint.term-occurrence:warning:{\"terms\":[],\"lexicon\":\"\",\"match_case\":false,\"whole_words\":true,\"minimum\":0,\"maximum\":1,\"scope\":\"document\"},gmsetzer.lint.thematic-break-style:warning:{\"style\":\"consistent\"},gmsetzer.lint.toc-directive-literal:warning:{\"directives\":[\"[TOC]\",\"[[TOC]]\",\"[[_TOC_]]\",\"{:toc}\"]},gmsetzer.lint.toc-sync:warning:{\"minimum_level\":2,\"maximum_level\":6,\"required\":false},gmsetzer.lint.token-budget:warning:{\"maximum\":8192,\"mode\":\"tokenizer\",\"bytes_per_token\":4},gmsetzer.lint.top-level-list-indent:warning:{},gmsetzer.lint.trailing-spaces:warning:{\"br_spaces\":2,\"code_blocks\":false,\"list_item_empty_lines\":false,\"strict\":false},gmsetzer.lint.unclosed-code-fence:warning:{},gmsetzer.lint.unclosed-html-comment:warning:{},gmsetzer.lint.undefined-reference:warning:{\"ignored_labels\":[\"x\"],\"shortcut_syntax\":false},gmsetzer.lint.unneeded-full-reference:warning:{},gmsetzer.lint.unordered-list-indent:warning:{\"indent\":2,\"start_indented\":false,\"start_indent\":2},gmsetzer.lint.unordered-list-marker:warning:{\"style\":\"consistent\"},gmsetzer.lint.unused-definition:warning:{\"ignored_definitions\":[\"//\"]},gmsetzer.lint.unused-suppression:warning:{},gmsetzer.lint.word-repetition:warning:{\"maximum\":3,\"minimum_length\":3,\"ignore\":[]}",
+      "corpus": "native-code-heavy-v1",
+      "crossDocumentFindings": "0",
+      "directiveIssues": "0",
+      "enabledRuleCount": "168",
+      "findings": "174",
+      "inputSHA512": "fcd2da8c8158ca6a9af23e7c59ae90997a01084882136777d99b5848fb75023a08a6b0069520baa6a2d1d0929746c333fdc9007c5d340b335a49875a95d9955a",
+      "mixedPrefixBytes": "16711",
+      "mode": "native-all-code-heavy",
+      "name": "GMSetzer Lint native-all code-heavy 5 MB",
+      "profile": "native-all-ascii-v1",
+      "size": "5 MB",
+      "skippedRules": "0",
+      "workspaceDocuments": "1"
+    }
+  ],
+  "default_control_summary": {
+    "individual_small_rule_cases": 168,
+    "combined": [
+      [
+        100324,
+        995,
+        "complete"
+      ],
+      [
+        1000130,
+        9739,
+        "complete"
+      ],
+      [
+        5000167,
+        10000,
+        "finding-limit-reached"
+      ]
+    ],
+    "footnote_control": {
+      "completeness": "incomplete-context",
+      "findings": 23,
+      "inputFile": "footnote-control.md",
+      "skippedRules": [
+        {
+          "detail": "Paragraph indentation in footnotes needs projected container columns.",
+          "reason": "unsupported-syntax",
+          "rule": "gmsetzer.lint.paragraph-indentation"
+        },
+        {
+          "detail": "incomplete-context",
+          "reason": "incomplete-run",
+          "rule": "gmsetzer.lint.unused-suppression"
+        }
+      ]
+    },
+    "input_hashes_equal_wp25d3a": true,
+    "raw": {
+      "path": "wp25d3b-default-control.json.gz",
+      "sha256": "ff894917777acd99d92cf75a9a8e33b179e9016acd26062fc1b9925e10cf892f",
+      "redacted_sha256": "7673b564a38b2137fc107992b0c22a4b65371e511aff69382310f7bdacf6af32"
+    }
+  },
+  "listed_scopes": {
+    "native": {
+      "listed_cases": 3,
+      "measured_cases": 0,
+      "status": "listed-only",
+      "source_and_binary_hashes_unchanged": true,
+      "binary_sha256": {
+        "tool": "6429f21d4bae5ede5fff5b51f3bef9b3bf2006d18f33473b45c235b5ceed64db",
+        "benchmark": "33252a90971b0cef40f543150f5b04458c07a4afaa9f01ac55e3be0357432611"
+      },
+      "allocator_sha256": {
+        "libMallocInterposerSwift.dylib": "18f18e38356d2456764c776cb05453ffe7d307c4e5ffd5dd08e85ede8e13ec16"
+      },
+      "receipt": {
+        "path": "wp25d3b-native-listed-receipt.json.gz",
+        "sha256": "ef13e6231a843b7f7711d88ff7426e54f95cde7864e66d82901e9302736d11e4",
+        "redacted_sha256": "52f334460bd6630e6efdd8a6a072ce3b8d11795ed3a2b57b87cece77e8936bab"
+      }
+    },
+    "recommended": {
+      "listed_cases": 12,
+      "measured_cases": 0,
+      "status": "listed-only",
+      "source_and_binary_hashes_unchanged": true,
+      "binary_sha256": {
+        "tool": "6429f21d4bae5ede5fff5b51f3bef9b3bf2006d18f33473b45c235b5ceed64db",
+        "benchmark": "d8dd4cf13a0f5340112230f25a3d38fa950a9f373018f8540ac3b37c8fc714a2"
+      },
+      "allocator_sha256": {
+        "libMallocInterposerSwift.dylib": "18f18e38356d2456764c776cb05453ffe7d307c4e5ffd5dd08e85ede8e13ec16"
+      },
+      "receipt": {
+        "path": "wp25d3b-recommended-listed-receipt.json.gz",
+        "sha256": "ad9f6557ecbead4ce7329234bbc95490fd938dcae27d2cd774526464d2300aa1",
+        "redacted_sha256": "5c0bce3d8df3fa002c686e93cb0ec830f788b652521b8c65a0af01329c532966"
+      }
+    }
+  },
+  "logs": {
+    "corpus-tests": {
+      "path": "wp25d3b-corpus-tests.log.gz",
+      "sha256": "e7db963ebd041c7591c81116d1d1f5cfb3e207d148f4bcb5604d879ce6d50288",
+      "redacted_sha256": "0546b445889155bcbe42c3b807bdc585840b0be5b47aa902bdd8c95d4bf3c3bf"
+    },
+    "tools-tests": {
+      "path": "wp25d3b-tools-tests.log.gz",
+      "sha256": "e79937f77498307a20453ef7cd8b92c9a1d7c2876eb3a1ea570e6bbbf3d33510",
+      "redacted_sha256": "4168a95c1aec07c141645615239a5f49471cb0cd49a034f0b82c94a73d64e72b"
+    },
+    "driver-build": {
+      "path": "wp25d3b-driver-build.log.gz",
+      "sha256": "e07d7d1f31956c025065854f6e29610fedde9666c0bf8faeb12189b50b69da9b",
+      "redacted_sha256": "3687746334d6513cdb512d89316d6855d57b11c95051fbc19c8ab6f7bbf11589"
+    },
+    "code-preflight": {
+      "path": "wp25d3b-code-preflight.log.gz",
+      "sha256": "414589536757a648d5db10684a905fbad1b28e66874066027d3c03f500f8746c",
+      "redacted_sha256": "2a283f3cf44ad845236038e2a97ac3ad1577786ce8831e646b37e5f8f7ad67d2"
+    },
+    "default-control": {
+      "path": "wp25d3b-default-control.json.gz",
+      "sha256": "ff894917777acd99d92cf75a9a8e33b179e9016acd26062fc1b9925e10cf892f",
+      "redacted_sha256": "7673b564a38b2137fc107992b0c22a4b65371e511aff69382310f7bdacf6af32"
+    },
+    "native-build-list": {
+      "path": "wp25d3b-native-build-list.log.gz",
+      "sha256": "39de3a759926036174b4e23d02969a9797cdb2a527cec454914905e235bfef6b",
+      "redacted_sha256": "09d140a467d024f1fdec26b63e3173a23edfdd2d3c9f602dea449ed6b62c447d"
+    },
+    "native-listed-receipt": {
+      "path": "wp25d3b-native-listed-receipt.json.gz",
+      "sha256": "ef13e6231a843b7f7711d88ff7426e54f95cde7864e66d82901e9302736d11e4",
+      "redacted_sha256": "52f334460bd6630e6efdd8a6a072ce3b8d11795ed3a2b57b87cece77e8936bab"
+    },
+    "native-listed-stdout": {
+      "path": "wp25d3b-native-listed-stdout.log.gz",
+      "sha256": "9758014a4aa8a586c4fc3a7dbcabc7ea9fff6491cd36eaaecf57e87bb64e226e",
+      "redacted_sha256": "5e7e9f8f0060e2f4edbaf5ea226a0ccf98441f2adf5798dd658cd37fb8b9044b"
+    },
+    "recommended-build-list": {
+      "path": "wp25d3b-recommended-build-list.log.gz",
+      "sha256": "2e45e839f6b271d452af6ba77e409d730fde6f533f0fd2608c223fb04c29df42",
+      "redacted_sha256": "235cb894889a0b5b01db4937d2ee1d71023bbaee1664b66e55ae1c8af9500393"
+    },
+    "recommended-listed-receipt": {
+      "path": "wp25d3b-recommended-listed-receipt.json.gz",
+      "sha256": "ad9f6557ecbead4ce7329234bbc95490fd938dcae27d2cd774526464d2300aa1",
+      "redacted_sha256": "5c0bce3d8df3fa002c686e93cb0ec830f788b652521b8c65a0af01329c532966"
+    },
+    "recommended-listed-stdout": {
+      "path": "wp25d3b-recommended-listed-stdout.log.gz",
+      "sha256": "fe6ffdf89414fe35f14a76e167b79eca31505b6a56e4b8eebf6bc24db2c39be2",
+      "redacted_sha256": "4daef5824f6cf1758b3f6ba29b3129be25710a293dbccf81ce91eac703cd990f"
+    }
+  },
+  "scope": "New code-heavy-v1 candidate only: the fixed mixed prefix plus opaque fenced-code payload, all 168 native defaults and the unchanged WP25d3a explicit host context. This demonstrates complete analysis for this supported content distribution; it does not repair or replace the prose-heavy 5 MB or footnote limitations.",
+  "scope_caveats": [
+    "Low node/prose density and mostly code: not exhaustive syntax/option or native worst-case coverage.",
+    "Single supplied-document workspace, empty generated/navigation facts, minimal object schema, synthetic UTF-8/4 callback and HTTP receipt retain their declared WP25d3a scope.",
+    "Source generation, parser/syntax details, schema/context preparation and input fingerprints are setup. Workspace facts/indexes, rules, callbacks and per-iteration eligibility checks count inside native analysis.",
+    "No rule was disabled, option override added or processing/finding allowance raised.",
+    "New candidate needs reviewed scope adoption before any acceptance verdict; no direct composed-service gate is inferred from analysis-only timing."
+  ],
+  "measurement_status": {
+    "benchmark_run_commands": 0,
+    "timing_samples": 0,
+    "latency_verdict": "not assessed",
+    "prose_heavy_native_5mb_gate": "open-partial-control-retained",
+    "footnote_projection": "still unsupported control"
+  },
+  "unchanged": [
+    "Root Sources/Tests/manifest/API, ledger and licence files",
+    "Existing native-all ASCII/footnote generator and all previously frozen input bytes",
+    "Previous twelve benchmark case definitions and recommended input contract",
+    "Tools lockfile"
+  ],
+  "next_steps": [
+    "Review the separately named code-heavy native candidate and its narrow coverage before using it for acceptance.",
+    "Prepare large-workspace and fix scopes in separate changes; retain explicit disposition of prose-heavy/footnote limits.",
+    "Obtain explicit approval for measured runs on clean committed source; no new timings/publication performed."
+  ],
+  "not_run": [
+    "Real BenchmarkTool run/sampling commands",
+    "Large-workspace/fix performance series",
+    "New minimum-Swift/Linux tool checks",
+    "Unchanged full library/DocC/API runs",
+    "Tags/releases/publication"
+  ]
+}
