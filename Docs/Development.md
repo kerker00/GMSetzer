@@ -844,7 +844,8 @@ Checkpoint updated on 11 December 2026 for a short next-session restart:
   Status is `listed-only`, zero measured cases/samples. Hash contracts, source/
   binary identities and original-control hashes are retained. The candidate
   needs reviewed scope adoption before timing acceptance.
-- **Next after merge:** prepare large-workspace and fix scopes separately,
+- **Next:** follow [Remaining path to 1.1.0](#remaining-path-to-110), starting
+  with WP25d3c workspace inputs/preflight, then fix scopes separately,
   retaining explicit disposition of the old text/footnote limits. Integrate the
   reviewed matrix and obtain explicit timing approval (WP25d4). Root library/
   Tests/manifest/API, old corpus bytes, old timing definitions/contract and
@@ -1188,6 +1189,38 @@ Keep the remaining work compact and source-scoped:
 | WP25b | Build the declared Apple targets with available SDKs and deployment floors. Keep build proof separate from minimum-OS runtime/UI proof. | Seven Release variants passed at `2a1ef33`; PR #71 merged as `5d142ff` |
 | WP25c | Build an independent consumer from anonymous HTTPS at an exact public revision, outside this workspace and without sibling-checkout dependencies. | Passed locally at public revision `5d142ff`, seven API groups in Debug/Release; PR #72 merged as `bec65bd` |
 | WP25d | Freeze full-document inputs and runtime identity; measure recommended/all-rule, workspace and fix costs in their declared scopes. Close the full 5 MB gate without treating a finding-limited pass as complete or widening the ceilings. | WP25d1/d2/d3a/d3b merged; separate code-heavy native candidate/driver built and listed; old text control partial, remaining scopes/timings pending |
+
+#### Remaining path to 1.1.0
+
+Plan prepared on 11 December 2026 after PR #76 merged as `1e40457`.
+The 168 native rules and separate 53-rule markdownlint compatibility profile
+are implemented. This plan closes remaining qualification and publication work;
+it does not reopen completed rule packets or infer release acceptance from merges.
+All steps below are planned, not new execution evidence.
+
+Work in this order, with one bounded change per preparation packet. Keep its
+branch active in the normal checkout until the owner merges it. Each packet
+records its source identity, actual checks, remaining limits and next action in
+this handbook; retain machine-readable evidence under `Docs/Validation/L11/`.
+
+| Order / packet | Concrete work | Completion criterion |
+| --- | --- | --- |
+| 1 — WP25d3c workspace inputs | Independently generate and freeze deterministic 1,000/10,000-document workspaces with declared sizes, links/fragments, metadata, generated-region facts and complete supplied context. Separate caller loading from graph/fact construction and analysis. Add preflight/list-only driver validation and define peak-RSS collection. | Input hashes, configuration, graph size, expected findings, completeness and memory/time boundaries are frozen; no skipped or partial run is accepted as complete. No timing verdict yet. |
+| 2 — WP25d3d fix inputs | Freeze advisory fix-plan and fix-all workloads separately. Include multi-file plans, conflicts/stale inputs and bounded convergence. Define setup, parsing/reparsing, planning, application and repeated-analysis costs explicitly. | Deterministic plan/output hashes, expected applied/skipped edits and round/termination results pass meaningful correctness checks; separate measurement cases build/list without sampling. |
+| 3 — WP25d3e coverage decision | Review the entire proposed matrix: recommended, native defaults, markdownlint compatibility, workspace, fixes and composed services. Review the narrow code-heavy candidate separately. Resolve the prose-heavy finding-limit and footnote-projection gaps: implement required corrections in separate small PRs, or obtain an explicit owner decision on precisely documented release boundaries compatible with the mandatory gates. | Every mandatory gate has an eligible case or an explicitly approved boundary; any unmet mandatory requirement still blocks release. All rules enabled is not exhaustive option/syntax coverage. Existing partial controls remain retained. Do not silently relax findings/work budgets, performance ceilings or substitute the code-heavy case for prose coverage. |
+| 4 — WP25d4a measurement readiness | Assemble the exact case list and budgets, repeat counts, host/toolchain, time/memory metrics and failure criteria. Build/list the final committed drivers; validate new Tools code with minimum Swift 6.2 and Linux using existing authorized CI/hosts. Obtain additional transfer consent if Tools must be sent to PowerG5. | Clean committed source, frozen contracts and passing eligible preflights; measurement matrix and concrete campaign receive explicit owner approval. Prior source-transfer consent does not cover Tools. |
+| 5 — WP25d4b measured acceptance | Run the approved matrix without competing own workloads. Preserve source/binary/input hashes, environment, raw samples, completeness, memory and failures. Check recommended additional-analysis goals of 5/50/250 ms and the separate composed-service goals of 10/200/1000 ms at nominal 100 KB/1 MB/5 MB. Record native/workspace/fix budgets explicitly before measurement. | Evidence-backed pass/fail per applicable gate. A partial result, list-only receipt or rounded zero is not a pass. If a target fails, isolate an optimization PR and rerun affected frozen cases; never rewrite inputs or ceilings to manufacture a pass. |
+| 6 — WP26a release preparation | Once WP25 is accepted, prepare final `1.1.0` runtime identity, `Docs/Releases/1.1.0.md`, consumer examples, limitations, notices and documentation/API checks. Reconcile all L11-G01–G08 gates with exact evidence. | Owner-reviewed preparation PR is merged; no unexplained mandatory gate remains open. Published version is still 1.0.0 until publication. |
+| 7 — WP26b final-source qualification | Manually run CI against the exact merged release source: Debug/Release, minimum Swift/macOS/Linux, protected specification IDs, tool tests, six DocC archives and additive API checks. Reconcile earlier Apple-build and independent-client evidence against any subsequent runtime changes; repeat affected checks. | All required jobs pass for the release source. Older receipts retain their original scope; a changed runtime requires renewed relevant evidence. Owner approves the exact commit/version before tagging. |
+| 8 — WP26c tag and draft verification | Create the separately authorized immutable annotated `v1.1.0` tag. Check the release workflow and draft, an anonymous public-HTTPS exact-version SwiftPM client, both automatic source archives, notes, flags and absence of uploaded binaries. | Tagged checks and exact-version consumer pass; draft and source archives correspond to the approved commit. Preserve existing tags, including the owner's beta tag. A public tag already makes the version resolvable. |
+| 9 — WP26d publication | Obtain explicit publication approval, publish the verified draft and record its immutable identity and evidence. Check existing Swift Package Index state; request separate approval only if an external submission is needed. | Public 1.1.0 release and accurate README/handbook links. Record Index results as verified or pending; do not infer them from local builds. |
+
+**Immediate next action:** start WP25d3c with workspace generation and preflight
+only. No measured campaign, installation, new execution environment, tag or
+publication is authorized merely by this plan. No calendar estimate is assigned:
+coverage corrections and performance failures determine the remaining effort.
+The separate parser-throughput branch and consuming-editor UI work stay outside
+this release path.
 
 **WP25a qualification, 11 December 2026.** On
 `ci/lint-minimum-swift-wp25a`, `.github/workflows/ci.yml` replaces the optimized
