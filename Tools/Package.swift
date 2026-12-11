@@ -20,6 +20,10 @@ let package = Package(
         .package(url: "https://github.com/swiftlang/swift-cmark.git", from: "0.9.0"),
     ],
     targets: [
+        // Input/completeness preflight only; performs no timing measurements.
+        .executableTarget(name: "LintQualificationProbe", dependencies: [
+            "BenchmarkCorpus", .product(name: "GMSetzer", package: "GMSetzer"),
+        ]),
         // Optional cross-language comparison driver; third-party source builds
         // are kept outside SwiftPM and outside the library dependency graph.
         .executableTarget(name: "ParserComparisonProbe", dependencies: [
