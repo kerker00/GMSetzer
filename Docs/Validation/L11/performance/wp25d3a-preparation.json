@@ -1,0 +1,273 @@
+{
+  "schema_version": 1,
+  "kind": "wp25d3a-native-default-profile-preparation",
+  "date": "2026-12-11",
+  "status": "preflight-classified-no-timings",
+  "branch": "bench/lint-native-profile-wp25d3a",
+  "base_commit": "bb21bd037a678c804519fbc5f39f03839915d1ad",
+  "source_sha256": {
+    "Tools/Package.swift": "8f22cc4bf8001185540a8166166a4e7819b6365d10864299026117aadc913554",
+    "Tools/Package.resolved": "b04f6826b9801a9655860ce82f86725f8fc6204915ca0771b7028f76cfcf6002",
+    "Tools/Sources/BenchmarkCorpus/NativeLintWorkload.swift": "2042789928b8f363ecc47c86d33f90342458681ee96c8ea7f4033265843d179c",
+    "Tools/Sources/NativeLintQualificationProbe/main.swift": "14b6cf4cf525a9810e0dc4c715c8117f32830286b7690a663ef75ba325e9c0e8",
+    "Tools/Tests/BenchmarkCorpusTests/NativeLintWorkloadTests.swift": "ebd5a5a7d0de9824ccb412d44002487efeefcb5a3ff637aa53382be65e1fd0bb"
+  },
+  "runtime_git_objects": {
+    "Sources": "e582fa4f8c09a9ccad0779af6356e0ba3ce01d73",
+    "Tests": "c77bee4a9143e9fde4bb4469d99712a6e31b9140",
+    "Package.swift": "a530cef56a92403f2aac4728f9985390efebaf59",
+    "Docs/API": "b9ffe59361e91274ff66198f26738ce4c9d76156",
+    "LICENSE": "b2e53bfaf110d1fdf41bbc2fe24f3731fddc0396",
+    "NOTICE": "783c377bbc286aff8349e73af3e3026cfd70cdee",
+    "Docs/Validation/L11/reference-ledger.json": "90552c692d3462c91aaa4576803ece738a9f99b0"
+  },
+  "binary_sha256": "087adc890e594068d7ab5301965d850b8e149b4e2cd09aae656aac6fcca30c25",
+  "environment": {
+    "swift": "swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.2.0",
+    "xcode": "Xcode 27.2\nBuild version 27B52",
+    "macos": "27.2.1",
+    "cpu": "Apple M2"
+  },
+  "tests": {
+    "tests": 3,
+    "suites": 1,
+    "combined_size_parameter_cases": 3,
+    "command": "swift test --disable-sandbox --package-path Tools --filter NativeLintWorkloadTests",
+    "exit_code": 0,
+    "log": {
+      "path": "wp25d3a-tests.log.gz",
+      "sha256": "325f60e5c428b21e7ec9f0203eab92fb09ba8e7cd9e1ed75d110d59c7c3366cb",
+      "redacted_sha256": "7bf25588d57b3c662e81268709e903af1a2c5167ea5425798d0762adbb22b841"
+    }
+  },
+  "release_preflight": {
+    "command": [
+      "swift",
+      "run",
+      "--package-path",
+      "Tools",
+      "--configuration",
+      "release",
+      "--disable-sandbox",
+      "--jobs",
+      "4",
+      "NativeLintQualificationProbe",
+      "--output",
+      "<PREFLIGHT_ROOT>/inputs-accepted"
+    ],
+    "exit_code": 0,
+    "log": {
+      "path": "wp25d3a-preflight.log.gz",
+      "sha256": "455a3b9f52703b8956bb21d400565941136447ed8533de16c64b7621254905f4",
+      "redacted_sha256": "ab426810fbcbdf78deb9036ebcbc52e3483f633d16d3fe474fc20a1b8201129c"
+    },
+    "inventory": {
+      "path": "wp25d3a-inventory.json.gz",
+      "sha256": "ff894917777acd99d92cf75a9a8e33b179e9016acd26062fc1b9925e10cf892f",
+      "redacted_sha256": "7673b564a38b2137fc107992b0c22a4b65371e511aff69382310f7bdacf6af32"
+    }
+  },
+  "inputs": [
+    {
+      "file": "native-all-ascii-v1-100000.md",
+      "bytes": 100324,
+      "sha256": "80fc6b407ab9a9f58540df2c35250b30eaad710746482e29a32ddd45393ea770",
+      "sha512": "30d4aeebd3d7f2854260ddeaa9d11dcf9dc665a573f777d853a9a2f6980967f8d83296228e9dfb38dccab45999035fcf4dc542c9684f12a0cd4aef88b3f5c739"
+    },
+    {
+      "file": "native-all-ascii-v1-1000000.md",
+      "bytes": 1000130,
+      "sha256": "e9646960f99497d51d953cbf834dabc632789bbfef8856511bf964f6c3445b27",
+      "sha512": "7967c1e85a96ef212fd7f045c98c878ec6d496045fd5cfa69ded9f4527e3cd6cba3ad6acd479d946a7a331afa2ccf2a9e18d2f51d8d6264393d21bf5a2e118a3"
+    },
+    {
+      "file": "native-all-ascii-v1-5000000.md",
+      "bytes": 5000167,
+      "sha256": "1fea84c176402e1795b9849207bd9fa157c41ae27d4a31626ff9e5206ca3b500",
+      "sha512": "347f9a2cca3e5b12e9b416b66edf5b66cb2b3fdbf0965a14659edf48410b545f394fbbea99f5fe317972959783f5b90d97bde673c3960fd87508c4fbc102daaa"
+    },
+    {
+      "file": "footnote-control.md",
+      "bytes": 1388,
+      "sha256": "6b7d33a17beafbcddef0adc39be7fa93105a29b0f72d0d40a3fdfe90dab17273",
+      "sha512": "4e407ec6a828b8de4f081125d7098db554788d6b9b73a6da7599eae026cb5d90ecbe212b22307a6c67e87bef473bd980933f2d45de89caff04bf5cd4626fd410"
+    },
+    {
+      "file": "audit.md",
+      "bytes": 1345,
+      "sha256": "7544537b22672334612fbce86c8617bd5101ae5a030de84ce69cd0a5008b1956",
+      "sha512": "d8c5a7dc567938e0c2a7e38922545de1c4d404d6eca5357c8e420ff5d8c2e6e9ec83ab82c049be2c4245679a1b043dc5b9315bbd9bdb33d7912ca4e086a49db1"
+    }
+  ],
+  "audit": {
+    "native_rules_selected": 168,
+    "legacy_rules_excluded": 3,
+    "individual_rule_cases_complete": 168,
+    "audit_source_bytes": 1345,
+    "scope": "One small ASCII input, one supplied document, catalogue default options; setup/completeness coverage only, not exhaustive feature/option correctness or all-rule worst-case cost."
+  },
+  "combined_reports": [
+    {
+      "actualBytes": 100324,
+      "completeness": "complete",
+      "findings": 995,
+      "findingsByRule": {
+        "gmsetzer.lint.flavor-compatibility": 248,
+        "gmsetzer.lint.frontmatter-key-order": 1,
+        "gmsetzer.lint.frontmatter-title-alias": 1,
+        "gmsetzer.lint.frontmatter-value-escaping": 1,
+        "gmsetzer.lint.line-continuation-break": 738,
+        "gmsetzer.lint.max-file-length": 1,
+        "gmsetzer.lint.max-section-length": 2,
+        "gmsetzer.lint.multiple-blank-lines": 1,
+        "gmsetzer.lint.single-top-level-heading": 1,
+        "gmsetzer.lint.token-budget": 1
+      },
+      "inputFile": "native-all-ascii-v1-100000.md",
+      "nominalBytes": 100000,
+      "skippedRules": []
+    },
+    {
+      "actualBytes": 1000130,
+      "completeness": "complete",
+      "findings": 9739,
+      "findingsByRule": {
+        "gmsetzer.lint.flavor-compatibility": 2434,
+        "gmsetzer.lint.frontmatter-key-order": 1,
+        "gmsetzer.lint.frontmatter-title-alias": 1,
+        "gmsetzer.lint.frontmatter-value-escaping": 1,
+        "gmsetzer.lint.line-continuation-break": 7296,
+        "gmsetzer.lint.max-file-length": 1,
+        "gmsetzer.lint.max-section-length": 2,
+        "gmsetzer.lint.multiple-blank-lines": 1,
+        "gmsetzer.lint.single-top-level-heading": 1,
+        "gmsetzer.lint.token-budget": 1
+      },
+      "inputFile": "native-all-ascii-v1-1000000.md",
+      "nominalBytes": 1000000,
+      "skippedRules": []
+    },
+    {
+      "actualBytes": 5000167,
+      "completeness": "finding-limit-reached",
+      "findings": 10000,
+      "findingsByRule": {
+        "gmsetzer.lint.flavor-compatibility": 10000
+      },
+      "inputFile": "native-all-ascii-v1-5000000.md",
+      "nominalBytes": 5000000,
+      "skippedRules": [
+        {
+          "detail": "Workspace paragraph projection exceeds 1000000 bytes.",
+          "reason": "unsupported-syntax",
+          "rule": "gmsetzer.lint.cross-file-duplicate-content"
+        },
+        {
+          "detail": "Native schema validation stopped: limit-exceeded",
+          "reason": "unsupported-syntax",
+          "rule": "gmsetzer.lint.document-schema"
+        },
+        {
+          "detail": "Metric block allowance reached.",
+          "reason": "unsupported-syntax",
+          "rule": "gmsetzer.lint.empty-section"
+        },
+        {
+          "detail": "finding-limit-reached",
+          "reason": "incomplete-run",
+          "rule": "gmsetzer.lint.unused-suppression"
+        }
+      ]
+    }
+  ],
+  "footnote_control": {
+    "completeness": "incomplete-context",
+    "findings": 23,
+    "inputFile": "footnote-control.md",
+    "skippedRules": [
+      {
+        "detail": "Paragraph indentation in footnotes needs projected container columns.",
+        "reason": "unsupported-syntax",
+        "rule": "gmsetzer.lint.paragraph-indentation"
+      },
+      {
+        "detail": "incomplete-context",
+        "reason": "incomplete-run",
+        "rule": "gmsetzer.lint.unused-suppression"
+      }
+    ]
+  },
+  "explicit_context": {
+    "closedWorkspaceDocuments": 1,
+    "declaredExtensions": [
+      "alerts",
+      "callouts",
+      "footnotes",
+      "frontmatter",
+      "gfm.autolink",
+      "gfm.collapseNestedStrong",
+      "gfm.strikethrough",
+      "gfm.table",
+      "gfm.tagfilter",
+      "gfm.tasklist",
+      "math"
+    ],
+    "generatedRegions": [],
+    "httpReceipts": [
+      {
+        "destination": "https://example.com/manual",
+        "outcome": "reachable",
+        "scope": "synthetic supplied fact; no network request",
+        "statusCode": 200
+      }
+    ],
+    "key": "lint-qualification.md",
+    "navigation": [],
+    "pasteFragment": "whole source [0, sourceByteCount)",
+    "schema": {
+      "type": "object"
+    },
+    "timestamp": "2026-12-11T00:00:00Z",
+    "title": "Lint Qualification",
+    "tokenizer": "benchmark-utf8-div4-v1"
+  },
+  "collect_syntax_details": true,
+  "caveats": [
+    "Primary input has no footnotes; the registered footnote extension alone does not establish footnote-content coverage. The separate footnote control retains the known unsupported paragraph projection and incomplete suppression audit.",
+    "The UTF-8/4 callback is a named synthetic O(1) benchmark counter, not a production tokenizer or model. The schema only checks object type.",
+    "One closed workspace, empty navigation/generated regions and a supplied synthetic reachable-200 receipt provide prerequisites, not large-workspace, generated-content or network/freshness coverage.",
+    "All catalogue options remain their native defaults. Dense line-continuation/flavor findings are retained; no rule, finding cap or processing allowance was disabled/increased.",
+    "5 MB is partial: finding cap plus paragraph-projection/schema/block allowances prevent a full native-all acceptance claim. This needs an explicit follow-up before full-size native timing acceptance."
+  ],
+  "initial_exposure": {
+    "description": "The first small combined test included footnotes and exposed the existing paragraph-indentation unsupported projection. It is now a named retained control rather than silently dropping the limitation.",
+    "log": {
+      "path": "wp25d3a-initial-footnote-exposure.log.gz",
+      "sha256": "faad6b5a97ba401f7dfb8b1fd71bb0478a6243f4ee6b889182af41e6a4e01ad0",
+      "redacted_sha256": "c6346547592a10dabee5124221887191371cc10eac88e9289b35b3035224ddd6"
+    }
+  },
+  "measurement_status": {
+    "benchmark_runs": 0,
+    "timing_samples": 0,
+    "native_all_5mb_gate": "open-not-eligible-on-this-input",
+    "latency_verdict": "not assessed"
+  },
+  "unchanged": [
+    "Root library/Tests/manifest/API, ledger and licence inputs",
+    "Tools lockfile and previous recommended corpus generators",
+    "WP25d2 twelve-case timing harness, input contract and direct driver"
+  ],
+  "next_steps": [
+    "Review a fully eligible large native workload/scope without erasing this default-profile partial control or widening limits.",
+    "Add separate large-workspace and fix-plan/fix-all scopes.",
+    "Integrate reviewed native/workspace/fix cases with the measurement driver, then obtain explicit approval before actual measured runs (WP25d4)."
+  ],
+  "not_run": [
+    "Native timing-case registration or real samples",
+    "Large-workspace/fix performance series",
+    "New minimum-Swift/Linux tool checks",
+    "Unchanged full library/DocC/API runs",
+    "Tags/releases/publication"
+  ]
+}
