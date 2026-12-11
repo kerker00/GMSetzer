@@ -20,6 +20,51 @@ private func markdownlintNumber(_ id: LintRuleID) -> String? {
 }
 
 struct MarkdownlintImportTests {
+    @Test(arguments: [LintConfigurationFormat.json, .jsonc])
+    func duplicateJSONImportKeysUseLastValuesAtTheirOriginalPosition(_ format: LintConfigurationFormat) throws {
+        let source = #"{"default":true,"MD013":false,"MD009":true,"MD013":{"line_length":72,"line_length":96},"default":false,"extends":"old.json","extends":"new.json"}"#
+        let result = readMarkdownlint(source, format: format)
+        let layer = try #require(result.layer)
+        #expect(result.extends == ["new.json"])
+        #expect(layer.assignments.map(\.selector) == ["default", "MD013", "MD009"])
+        #expect(layer.assignments[0].setting.enabled == false)
+        #expect(layer.assignments[1].setting.options["line_length"] == .integer(96))
+        #expect(result.issues.map(\.code) == Array(repeating: .duplicateKey, count: 4))
+        for (issue, key) in zip(result.issues, ["line_length", "MD013", "default", "extends"]) {
+            let range = try #require(issue.range)
+            let spelling = "\"" + key + "\""
+            #expect(String(decoding: Array(source.utf8)[range.lowerBound..<range.upperBound], as: UTF8.self) == spelling)
+            let occurrence = try #require(source.range(of: spelling, options: .backwards))
+            #expect(range.lowerBound == source[..<occurrence.lowerBound].utf8.count)
+        }
+        let range = try #require(layer.assignments[1].range)
+        #expect(String(decoding: Array(source.utf8)[range.lowerBound..<range.upperBound], as: UTF8.self)
+            == #""MD013":{"line_length":72,"line_length":96}"#)
+        let compiled = LintConfigurationCompiler.compile([layer])
+        #expect(compiled.issues.isEmpty)
+        #expect(compiled.configuration.effectiveRules(for: nil).first { $0.id == .lineLength }?.options["line_length"] == .integer(96))
+    }
+
+    @Test(arguments: [LintConfigurationFormat.json, .jsonc])
+    func duplicateJSONImportObjectsAreReplacedRatherThanMerged(_ format: LintConfigurationFormat) throws {
+        let result = readMarkdownlint(#"{"default":false,"MD013":{"line_length":72,"tables":false},"MD013":{"line_length":96}}"#, format: format)
+        let layer = try #require(result.layer)
+        #expect(result.issues.map(\.code) == [.duplicateKey])
+        #expect(layer.assignments.count == 1)
+        #expect(layer.assignments[0].setting.options == LintObject([("line_length", .integer(96))]))
+    }
+
+    @Test(arguments: [LintConfigurationFormat.json, .jsonc])
+    func nativeDuplicateJSONKeysKeepFirstValues(_ format: LintConfigurationFormat) throws {
+        let source = #"{"preset":"none","rules":{"gmsetzer.lint.line-length":{"enabled":true,"enabled":false,"options":{"maximum":72,"maximum":96}}},"rules":{}}"#
+        let result = LintConfigurationReader.read(LintConfigurationSource(origin: "native", bytes: Array(source.utf8), format: format))
+        let layer = try #require(result.layer)
+        #expect(result.issues.map(\.code) == [.duplicateKey, .duplicateKey, .duplicateKey])
+        #expect(layer.assignments.count == 1)
+        #expect(layer.assignments[0].setting.enabled == true)
+        #expect(layer.assignments[0].setting.options["maximum"] == .integer(72))
+    }
+
     /// Whole markdownlint configurations, extends chains and inline comments
     /// give the same findings, ranges and severities as the pinned release for
     /// the mapped rules. A documented divergence must still differ, so its
@@ -209,6 +254,115 @@ struct MarkdownlintImportTests {
         #expect(try parse("{a: {b: [1, {c: d}]},\n e: f}") == .object(LintObject([
             ("a", .object(LintObject([("b", .array([.integer(1), .object(LintObject([("c", .string("d"))])!)]))])!)),
             ("e", .string("f"))])!))
+    }
+
+    @Test(arguments: ["\t", " \t", "\t \t"])
+    func yamlMappingSeparatorTabsKeepTypesAndRanges(_ separator: String) throws {
+        let source = "\u{FEFF}enabled:\(separator)false\t# disabled\r\nquoted:\(separator)'Harbor\tBay'\t# content\r\nempty:\(separator)# empty\r\n"
+        for preserve in [false, true] {
+            var parser = ConfigurationYAML(bytes: Array(source.utf8), maximumDepth: 64, preserveMembers: preserve)
+            let root = try parser.parse()
+            #expect(root.lintValue == .object(LintObject([("enabled", .boolean(false)), ("quoted", .string("Harbor\tBay")), ("empty", .null)])!))
+            guard case .object(let members) = root.value else { Issue.record("Expected mapping"); return }
+            let enabled = try #require(members.first { $0.key == "enabled" }?.node)
+            let quoted = try #require(members.first { $0.key == "quoted" }?.node)
+            let bytes = Array(source.utf8)
+            #expect(bytes[enabled.range.lowerBound..<enabled.range.upperBound].elementsEqual("false".utf8))
+            #expect(bytes[quoted.range.lowerBound..<quoted.range.upperBound].elementsEqual("'Harbor\tBay'".utf8))
+        }
+    }
+
+    @Test(arguments: ["\t", " \t", "\t \t"])
+    func yamlSequenceSeparatorTabsKeepScalarAndFlowValues(_ separator: String) throws {
+        let source = "-\(separator)Harbor\n-\(separator)'Bay\tMap'\t# content\n-\(separator)false\n-\(separator)-2\n-\(separator)[Café, Bay]\n-\(separator){flag:\ttrue}\n-\(separator)|-\n  body\n"
+        for preserve in [false, true] {
+            var parser = ConfigurationYAML(bytes: Array(source.utf8), maximumDepth: 64, preserveMembers: preserve)
+            #expect(try parser.parse().lintValue == .array([.string("Harbor"), .string("Bay\tMap"), .boolean(false), .integer(-2),
+                .array([.string("Café"), .string("Bay")]), .object(LintObject([("flag", .boolean(true))])!), .string("body")]))
+        }
+    }
+
+    @Test func yamlTabsCannotSupplyLeadingOrCompactBlockIndentation() {
+        for source in ["\tMD013: false\n", "  \tMD013: false\n", "MD044:\n\tnames: []\n",
+                       "-\tflag: true\n  other: false\n", "- \t- Harbor\n", "-\t'flag': true\n"] {
+            for preserve in [false, true] {
+                var parser = ConfigurationYAML(bytes: Array(source.utf8), maximumDepth: 64, preserveMembers: preserve)
+                do { _ = try parser.parse(); Issue.record("Accepted tab indentation: \(source.debugDescription)") }
+                catch {
+                    #expect(error.code == .invalidSyntax)
+                    #expect(error.subject == "tab in indentation")
+                }
+            }
+        }
+    }
+
+    @Test func markdownlintYAMLTabSeparatorsMatchJSONSettings() throws {
+        let source = "default:\tfalse\nMD013:\tfalse\t# disabled\nMD044:\n  names:\n    -\tHarbor\n    - \t'Bay\tMap'\t# content\n"
+        let yaml = readMarkdownlint(source, format: .yamlSubset)
+        let json = readMarkdownlint(#"{"default": false, "MD013": false, "MD044": {"names": ["Harbor", "Bay\tMap"]}}"#)
+        #expect(yaml.issues.isEmpty)
+        let fromYAML = LintConfigurationCompiler.compile([try #require(yaml.layer)])
+        let fromJSON = LintConfigurationCompiler.compile([try #require(json.layer)])
+        #expect(fromYAML.issues.isEmpty && fromJSON.issues.isEmpty)
+        #expect(fromYAML.configuration.identity == fromJSON.configuration.identity)
+        #expect(fromYAML.configuration.effectiveRules(for: nil).map(\.id) == [.properNames])
+    }
+
+    @Test(arguments: ["\n", "\r\n", "\r"])
+    func ordinaryFoldedYAMLStillSupportsChompingAndByteRanges(_ ending: String) throws {
+        for (indicator, expected) in [(">", "Harbor Bay\n"), (">-", "Harbor Bay"), (">+", "Harbor Bay\n\n")] {
+            let source = ["\u{FEFF}value: " + indicator, "  Harbor", "  Bay", "", "next: true", ""].joined(separator: ending)
+            for preserve in [false, true] {
+                var parser = ConfigurationYAML(bytes: Array(source.utf8), maximumDepth: 64, preserveMembers: preserve)
+                let root = try parser.parse()
+                #expect(root.lintValue == .object(LintObject([("value", .string(expected)), ("next", .boolean(true))])!))
+                guard case .object(let members) = root.value else { Issue.record("Expected mapping"); return }
+                let value = try #require(members.first { $0.key == "value" }?.node)
+                #expect(value.range.lowerBound == Array(source.utf8).firstIndex(of: UInt8(ascii: ">")))
+            }
+        }
+    }
+
+    @Test(arguments: ["\n", "\r\n", "\r"])
+    func moreIndentedFoldedYAMLIsExplicitlyUnsupportedInBothReaderModes(_ ending: String) {
+        for indicator in [">", ">-", ">+"] {
+            for middle in ["    Map", "    ", "    # literal content"] {
+                for header in ["\u{FEFF}value: " + indicator, "- " + indicator] {
+                    let source = [header, "  Harbor", middle, "  Bay", ""].joined(separator: ending)
+                    for preserve in [false, true] {
+                        var parser = ConfigurationYAML(bytes: Array(source.utf8), maximumDepth: 64, preserveMembers: preserve)
+                        do { _ = try parser.parse(); Issue.record("Accepted unsupported folded content: \(source.debugDescription)") }
+                        catch {
+                            #expect(error.code == .unsupportedConstruct)
+                            #expect(error.offset == Array(source.utf8).firstIndex(of: UInt8(ascii: ">")))
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    @Test func literalYAMLRetainsMoreIndentedContent() throws {
+        for preserve in [false, true] {
+            var mapping = ConfigurationYAML(bytes: Array("value: |-\n  Harbor\n    Map\n  Bay\n".utf8), maximumDepth: 64, preserveMembers: preserve)
+            #expect(try mapping.parse().lintValue == .object(LintObject([("value", .string("Harbor\n  Map\nBay"))])!))
+            var sequence = ConfigurationYAML(bytes: Array("- |-\n  Harbor\n    Map\n".utf8), maximumDepth: 64, preserveMembers: preserve)
+            #expect(try sequence.parse().lintValue == .array([.string("Harbor\n  Map")]))
+        }
+    }
+
+    @Test func markdownlintYAMLDeclinesUnsupportedFoldingInsteadOfChangingRegexes() throws {
+        let source = "default: false\nMD051:\n  ignored_pattern: >-\n    Harbor\n    Bay\n"
+        let supported = readMarkdownlint(source, format: .yamlSubset)
+        #expect(supported.issues.isEmpty)
+        let compiled = LintConfigurationCompiler.compile([try #require(supported.layer)])
+        #expect(compiled.issues.isEmpty)
+        #expect(compiled.configuration.effectiveRules(for: nil).first { $0.id == .linkFragments }?.options["ignored_pattern"] == .string("Harbor Bay"))
+        let unsupported = readMarkdownlint(source.replacingOccurrences(of: "    Bay", with: "      Bay"), format: .yamlSubset)
+        #expect(unsupported.layer == nil)
+        #expect(unsupported.issues.map(\.code) == [.unsupportedConstruct])
+        let offset = try #require(Array(source.utf8).firstIndex(of: UInt8(ascii: ">")))
+        #expect(unsupported.issues.first?.range == SourceRange(offset, offset + 1))
     }
 
     @Test func yamlConstructsOutsideTheSubsetAreReported() {

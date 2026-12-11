@@ -95,7 +95,7 @@ extension RecommendedRule {
             for reference in references {
                 let range = facts.document.nodes[reference].range
                 guard !range.isEmpty else {
-                    throw LintUnsupportedSyntax(detail: "Footnote punctuation checks require nonempty reference source ranges.")
+                    throw LintUnsupportedSyntax(.emptyFootnoteReferenceRange)
                 }
                 starts[range.upperBound] = range.lowerBound
             }

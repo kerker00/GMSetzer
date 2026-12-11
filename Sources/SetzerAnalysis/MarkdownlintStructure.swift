@@ -23,12 +23,12 @@ extension RecommendedRule {
                 let bytes = Array(pattern.utf8), marker = bytes.first ?? 0
                 let level = bytes.prefix(while: { $0 == marker }).count
                 guard [UInt8(35), 37].contains(marker), (1...6).contains(level), level < bytes.count,
-                      HeadingATX.space(bytes[level]) else { throw LintUnsupportedSyntax(detail: "Invalid markdownlint heading pattern.") }
+                      HeadingATX.space(bytes[level]) else { throw LintUnsupportedSyntax(.invalidMarkdownlintHeadingPattern) }
                 let text = String(decoding: bytes.dropFirst(level), as: UTF8.self).trimmingASCIIWhitespace
                 if marker == 35 { tokens.append(.exact(level, sensitive ? text : text.lowercased())) }
                 else {
                     guard let regex = try? Regex<AnyRegexOutput>(text).matchingSemantics(.unicodeScalar) else {
-                        throw LintUnsupportedSyntax(detail: "Unsupported markdownlint heading regular expression.")
+                        throw LintUnsupportedSyntax(.unsupportedMarkdownlintHeadingRegex)
                     }
                     tokens.append(.regex(level, sensitive ? regex : regex.ignoresCase()))
                 }
@@ -66,7 +66,7 @@ extension RecommendedRule {
                 else { open[name] = index }
             }
         }
-        guard open.isEmpty else { throw LintUnsupportedSyntax(detail: "Heading loop markers must be paired.") }
+        guard open.isEmpty else { throw LintUnsupportedSyntax(.unpairedHeadingLoop) }
         var p = 0, a = 0, loops = 0
         while p < tokens.count {
             guard !sink.isCancelled() else { throw LintStop.cancelled }

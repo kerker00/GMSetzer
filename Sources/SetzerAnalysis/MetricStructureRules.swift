@@ -19,9 +19,9 @@ extension RecommendedRule {
             count = source.count / divisor + (source.count % divisor == 0 ? 0 : 1)
             name = "estimate:utf8-bytes/" + String(divisor)
         } else {
-            guard let tokenizer = facts.context.tokenizer, !tokenizer.name.isEmpty else { throw LintUnsupportedSyntax(detail: "Token budget requires a named host tokenizer.") }
+            guard let tokenizer = facts.context.tokenizer, !tokenizer.name.isEmpty else { throw LintUnsupportedSyntax(.missingNamedTokenizer) }
             count = tokenizer.count(source[...]); name = tokenizer.name
-            guard count >= 0 else { throw LintUnsupportedSyntax(detail: "The host tokenizer returned a negative count.") }
+            guard count >= 0 else { throw LintUnsupportedSyntax(.negativeTokenizerCount) }
         }
         guard !sink.isCancelled() else { throw LintStop.cancelled }
         let maximum = setting.options.integer("maximum")
@@ -58,12 +58,12 @@ extension RecommendedRule {
         if id == .requiredHeadings {
             let patterns = setting.options.strings("headings"), sensitive = setting.options.flag("match_case")
             guard !patterns.isEmpty else { return }
-            guard patterns.count <= 256, patterns.reduce(0, { $0 + min($1.utf8.count, 16_385) }) <= 16_384 else { throw LintUnsupportedSyntax(detail: "Required heading pattern allowance reached.") }
+            guard patterns.count <= 256, patterns.reduce(0, { $0 + min($1.utf8.count, 16_385) }) <= 16_384 else { throw LintUnsupportedSyntax(.requiredHeadingPatternLimit) }
             var expected: [(Int, [UInt32])?] = []
             for pattern in patterns {
                 if pattern == "*" || pattern == "+" { expected.append(nil); continue }
                 let bytes = Array(pattern.utf8), hashes = bytes.prefix(while: { $0 == 35 }).count
-                guard (1...6).contains(hashes), hashes < bytes.count, bytes[hashes] == 32 else { throw LintUnsupportedSyntax(detail: "Required headings use # Title syntax, * or +.") }
+                guard (1...6).contains(hashes), hashes < bytes.count, bytes[hashes] == 32 else { throw LintUnsupportedSyntax(.invalidRequiredHeadingSyntax) }
                 expected.append((hashes, MetricMatcher.scalars(String(decoding: bytes.dropFirst(hashes + 1), as: UTF8.self), sensitive: sensitive)))
             }
             let actual = metrics.sections.map { ($0.level, MetricMatcher.scalars($0.title, sensitive: sensitive)) }
@@ -197,7 +197,7 @@ extension RecommendedRule {
                 var ancestor = facts.parents[paragraph]
                 while ancestor > 0 {
                     try budget.step()
-                    if document.nodes[ancestor].kind == NodeKind("footnotes.definition") { throw LintUnsupportedSyntax(detail: "Paragraph indentation in footnotes needs projected container columns.") }
+                    if document.nodes[ancestor].kind == NodeKind("footnotes.definition") { throw LintUnsupportedSyntax(.footnoteParagraphProjection) }
                     ancestor = facts.parents[ancestor]
                 }
             }
@@ -216,12 +216,12 @@ extension RecommendedRule {
                     while at < line.end, (48...57).contains(source[at]), at - start < 9 { at += 1 }
                     let numeric = at > start
                     guard at < line.end, (numeric ? [UInt8(41), 46] : [UInt8(42), 43, 45]).contains(source[at]) else {
-                        throw LintUnsupportedSyntax(detail: "Paragraph indentation needs an original list marker spelling.")
+                        throw LintUnsupportedSyntax(.missingListMarkerSpelling)
                     }
                     at += 1
                     let afterMarker = at
                     guard at == line.end || HeadingATX.space(source[at]) else {
-                        throw LintUnsupportedSyntax(detail: "Paragraph indentation needs a list marker separator.")
+                        throw LintUnsupportedSyntax(.missingListMarkerSeparator)
                     }
                     while at < line.end, HeadingATX.space(source[at]) { try budget.step(); at += 1 }
                     try budget.step(at - line.start)

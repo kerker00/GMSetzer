@@ -91,13 +91,24 @@ The current acceptance state distinguishes code, execution and publication:
 | References (WP24) | Merged in #68 (`7eb9ed6`), validated source `27f1277`: all seven frozen programmes executed; all 53 markdownlint rules/options have a separate tested profile. Explicit native-profile boundaries and oracle errors remain in the retained receipts. |
 | Portability/performance (WP25) | Current macOS/Linux lanes are recorded with this packet. Minimum Swift 6.2, declared Apple target builds, an independent exact-revision client and measured all-rule costs are not established by these local tests. Older WP10 timings do not validate the current all-rule source; its full-document 5 MB timing gate is still open. |
 | Compatibility/docs | Protected 652 CommonMark/672 GFM IDs and the frozen 1.0 API remain intact; six DocC catalogs pass. Runtime manifest, licences and notices are unchanged; library Sources have no Foundation imports or new runtime dependencies. |
-| CI/release | Latest successful CI observed on 7 December is [run 47534124148](https://github.com/kerker00/GMSetzer/actions/runs/47534124148) at `6d26a13`, not this branch. Published runtime remains v1.0.0; WP26 identity, notes, merged-source CI, independent exact-version validation and owner tag/publication approval remain outstanding. |
-| Package Index | The [public listing](https://swiftpackageindex.com/kerker00/GMSetzer) exists for v1.0.0/main; the page observed on 7 December says last updated 25 November. It establishes no build/doc evidence for the current unpublished 1.1 source. No submission or listing change was made. |
+| CI/release | Latest successful CI observed on 11 December is [run 47534124148](https://github.com/kerker00/GMSetzer/actions/runs/47534124148) at `6d26a13`, not this branch. Published runtime remains v1.0.0; WP26 identity, notes, merged-source CI, independent exact-version validation and owner tag/publication approval remain outstanding. |
+| Package Index | The [public listing](https://swiftpackageindex.com/kerker00/GMSetzer) exists for v1.0.0/main; the page observed on 11 December says last updated 25 November. It establishes no build/doc evidence for the current unpublished 1.1 source. No submission or listing change was made. |
 
 WP23 and WP24 are merged; #68 (`7eb9ed6`) includes the owner-selected 53-rule
 compatibility profile and scoped reference acceptance. The owner selected a
-separate WP23b review-correction package next, starting with F2's unused-suppression
-skip reporting. WP25 platform/performance acceptance and WP26 release preparation
+separate WP23b review-correction package next. Steps 1–10 are implemented locally
+on `fix/lint-review-corrections-wp23b`: F2 suppression-audit skips, F5/F7 YAML,
+F6 duplicate JSON keys, F3 exact glob spelling/scalar wildcards and F4a/F4b
+coded/localizable workspace issues, errors and rule skip details, plus F9's
+verified fix-all error contract, F8's separate unique-edit/work budgets and F1's
+opt-in conflict deferral. Combined-package acceptance passed on 11 December at
+`75fde6a` on current macOS arm64 and Linux x86_64 toolchains; the additional
+input-model identity gap found during acceptance is fixed in that source.
+[Execution evidence](Validation/L11/review-corrections/acceptance.json) includes
+redacted logs and source-integrity checks. The branch is pushed in
+[PR #69](https://github.com/kerker00/GMSetzer/pull/69), open for owner review;
+it is not merged.
+WP25 platform/performance acceptance and WP26 release preparation
 follow; 1.1 is not release-accepted.
 Full benchmarks/long differential campaigns require the owner's
 confirmation under the existing workflow; source-only preparation does not
@@ -606,8 +617,12 @@ cancellation likewise never produces a clean report. Suppressed candidates do
 not consume the finding budget. The new opt-in
 `gmsetzer.lint.unused-suppression` rule runs after ordinary rules and only on a
 complete run; it never counts its own findings as useful suppression and offers
-no removal fix. Overlapping effective suppressions can each be used by the same
-finding. No rumdl alias/parity is claimed before reference acceptance. Policy
+no removal fix. Since the WP23b F2 correction, deferral because an ordinary-rule
+run or directive preparation is incomplete is recorded as `incomplete-run`, with
+`LintCompleteness.rawValue` in `detail`. Early finding/directive limits and
+cancellation are covered as well as missing/unsupported context; disabled rules
+and rules already skipped for a prerequisite get no extra entry. Overlapping
+effective suppressions can each be used by the same finding. No rumdl alias/parity is claimed before reference acceptance. Policy
 `.disabled` and off mode do not interpret comments. Policy `.markdownlint`
 currently accepts native comments and reports foreign commands as unsupported;
 foreign disable/capture/restore/configure semantics remain WP09.
@@ -730,6 +745,294 @@ Next: follow the Index inclusion checks and submission steps. Owner confirmation
 for an external inclusion request remains explicit. Warning-free DocC does not claim every member has a source summary;
 minimum Apple OS runtime and consumer UI/device acceptance are not established
 by CI.
+
+### WP23b review corrections (implemented and locally validated)
+
+The owner accepted the following compact sequence on 10 December 2026. Each
+step includes focused regression coverage and its affected contracts; the
+correction branch remains separate from merged WP24. All ten steps and their
+combined current-toolchain acceptance are complete locally, including the F3
+input-model follow-up. [PR #69](https://github.com/kerker00/GMSetzer/pull/69)
+is open; no merge or release publication has been performed. Per-step evidence
+below describes its original checkpoint; the combined result supersedes those
+checkpoints' pending full-suite/Linux notes.
+
+#### WP23b restart checkpoint
+
+Checkpoint updated on 11 December 2026 for a short next-session restart:
+
+- Repository: `GMSetzer`; keep `fix/lint-review-corrections-wp23b` checked out
+  in the owner's normal project directory. Tested implementation commit:
+  `75fde6a` (all ten steps plus the F3 input-model follow-up). Documentation-only
+  descendants retain that source evidence. Use `git log -3 --oneline` for current
+  commit identifiers. The table below is current.
+  Inspect branch/status first and preserve any new owner changes.
+- **Next: owner review/merge of PR #69.** Push and PR creation were authorized
+  and completed. Keep this branch checked out until the owner confirms the
+  merge; then follow the verified branch-cleanup workflow. The owner merges.
+- Keep validation/documentation scoped to the actual source and use local
+  commits with Codex assistance trailers. On this Mac use
+  a writable module cache under `/private/tmp` and `swift test --disable-sandbox`.
+  The preceding steps' evidence is recorded below; re-reading the WP24 reference
+  receipts is unnecessary for initial orientation. The combined receipt below
+  records 592 tests in each of four full Debug/Release runs, tools 103, probe 8,
+  Node 8, six DocC archives and API 1540. Do not repeat unchanged-source runs just
+  for documentation-only updates.
+- **Still pending:** owner merge, WP25 platform/performance acceptance
+  and WP26 release preparation. These are separate from passed WP23b acceptance.
+  PowerG5 source transfer/tests have standing consent (see `CLAUDE.md` for scope).
+  Long runs follow the owner's approval rules. No tag, release, CI dispatch or
+  listing change was made.
+
+#### Steps and validation
+
+| Step | Review item | Scope | State |
+| --- | --- | --- | --- |
+| 1 | F2 | Explain deferred unused-suppression checks with `incomplete-run`. | Implemented locally; focused validation below |
+| 2 | F5 | Accept tabs as YAML separator whitespace, retaining space-only indentation. | Implemented locally; focused validation below |
+| 3 | F7 | Reject unsupported more-indented folded configuration scalars. | Implemented locally; focused validation below |
+| 4 | F6 | Preserve native first-wins duplicate handling; use last-wins for markdownlint import, retaining the issue. | Implemented locally; focused validation below |
+| 5 | F3 | Byte-exact glob identity with scalar wildcards and explicit host spelling guidance; near-match hints deferred. | Implemented locally; focused validation below |
+| 6 | F4a | Add coded/localizable workspace issues and errors, preserving string access. | Implemented locally; focused validation below |
+| 7 | F4b | Add localizable rule skip details. | Implemented locally; focused validation below |
+| 8 | F9 | Verify and document reachable fix-all errors. | Implemented locally; focused validation below |
+| 9 | F8 | Separate duplicate edit accounting from bounded planning work. | Implemented locally; focused validation below |
+| 10 | F1 | Opt-in conflict deferral in fix-all; preserve the default stop policy and atomic plans. | Implemented locally; focused validation below |
+
+F2 records `.incompleteRun` for an enabled, runnable `unused-suppression` rule
+when ordinary analysis or directive preparation prevents it from starting.
+`detail` retains `LintCompleteness.rawValue`. Complete runs, disabled rules and
+existing prerequisite skips keep their behavior; the new metadata does not
+change findings or the run's completeness. Tests cover unsupported syntax,
+missing inputs, finding/directive limits, cancellation, complete/disabled paths
+and duplicate-skip prevention. The assertions fail against the previous code.
+On macOS arm64 / Swift 6.4.2, 31 focused tests in two suites pass; six DocC
+archives build with warnings as errors, and the frozen 1.0 API check passes at
+1493 source declarations (one additive skip-reason constant). The correction's
+full-suite, Linux and remaining acceptance checks are reserved for the combined
+WP23b package; the older WP24 receipts remain evidence for their recorded source.
+
+F5 accepts space/tab separation after mapping colons and before scalar/flow
+sequence values, preserving scalar types, quoted tabs and original byte ranges.
+Tabs do not become leading or compact block-collection indentation. Scalar
+indentation follows the enclosing sequence rather than separator width, so
+multiple separator tabs do not invalidate a following block scalar. The shared
+configuration/metadata parser is covered in both member-retention modes. On
+macOS arm64 / Swift 6.4.2, 34 focused import/metadata tests pass, including the
+published markdownlint configuration corpus and existing metadata fuzz coverage;
+the new assertions fail on the preceding code. The public API is unchanged.
+
+F7 rejects more-indented folded YAML content in configuration as well as
+metadata, including lines containing only excess spaces. These constructs
+require folding semantics outside the supported subset; rejecting them prevents
+silently changing imported values such as regular expressions. Ordinary folded
+scalars with default, strip and keep chomping, and literal scalars with deeper
+content remain supported. On macOS arm64 / Swift 6.4.2,
+`swift test --disable-sandbox --filter '(MarkdownlintImportTests|MetadataSchemaTests)'`
+passes 38 tests in two suites. Coverage includes both reader modes, mappings and
+sequences, LF/CRLF/CR, BOM byte offsets and the public import issue range; the
+rejection assertions fail on the preceding code. The public API is unchanged;
+combined-package full-suite and Linux checks remain pending.
+
+F6 selects the last duplicate JSON/JSONC value for markdownlint imports, at
+every object depth, while retaining the key's original member position. The
+replacement carries its own source range and replaces an object wholesale;
+duplicate-key issues still identify each later key. Native JSON/JSONC retains
+first-value precedence, and YAML behavior is unchanged. On macOS arm64 /
+Swift 6.4.2, `swift test --disable-sandbox --filter
+'(MarkdownlintImportTests|LintConfigurationTests|MetadataSchemaTests)'` passes
+55 tests in three suites. Regression coverage checks rule/default/extends
+replacement, nested options, member ordering, assignment and issue ranges,
+whole-object replacement and native first-wins behavior for both formats.
+The import replacement assertions fail on the preceding code. The public API
+is unchanged; combined-package full-suite and Linux checks remain pending.
+
+F3 aligns path-override literals with exact document-key UTF-8 identity and
+makes `?` consume one Unicode scalar, with `*` spanning scalars inside one
+segment. ASCII separators and wildcard syntax remain recognizable beside
+combining marks. Compiled pattern equality/hashing preserves different Unicode
+spellings so configurations with different matching behavior remain distinct;
+serialized identity comparisons must use UTF-8 bytes. Host guidance in the
+handbook and public source comments explains consistent key/resource/link
+spelling, and explicit unknown facts or partial inventories when a host cannot
+establish that consistency. Near-match hints remain deferred.
+
+On macOS arm64 / Swift 6.4.2, 52 focused tests in four suites pass with
+`swift test --disable-sandbox --filter
+'(LintConfigurationTests|WorkspaceLintTests|LintSettingsTests|MarkdownlintProfileTests)'`.
+Tests cover NFC/NFD and case distinctions, combining marks, emoji, scalar
+wildcards, ASCII path boundaries, compiled configuration identity and the
+closed-inventory/unknown-fact host contract. New matcher and configuration-set
+assertions fail before their corresponding fixes. The broader settings run also
+exposed an older assertion equating prerequisite availability with every runtime
+skip; it now explicitly checks F2's deferred suppression-audit behavior.
+Six DocC archives build with warnings as errors; the frozen 1.0 API check passes
+at 1493 source declarations. Full-suite and Linux checks remain reserved for
+the combined correction package.
+
+F4a adds `LintWorkspaceIssueCode`, `LintWorkspaceIssue` and
+`WorkspaceLintReport.codedIssues`, plus `LintWorkspaceErrorCode` and the error's
+`code`/`message`. All 14 existing workspace report explanations and ten host-input
+errors now carry stable keys and English/German templates through `LintMessages`.
+The legacy report `issues` and error `detail` accesses project the exact English
+default text. Document-key arguments retain supplied Unicode spelling. This
+includes include-input and generated-region validation errors reached during
+analysis; existing diagnostic validation errors keep their own error type.
+Rule skip details remain scheduled for F4b.
+
+On macOS arm64 / Swift 6.4.2,
+`swift test --disable-sandbox --filter '(WorkspaceMessageTests|WorkspaceLintTests|LintMessagesTests|CompletionRuleTests)'`
+passes 45 tests in four suites. Five new tests trigger all 24 message cases,
+including staged cancellation, limits, partial inventory, ambiguous host facts,
+navigation boundaries, includes and generated regions. They check stable codes,
+legacy English text, German rendering, placeholder consistency and fallback for
+unknown languages/keys or missing arguments. Those tests require the newly added
+APIs; they do not compile on the preceding source. A focused rerun of the five
+message tests also passes after strengthening the cancellation-text assertions.
+Six warning-as-error DocC archives build; the frozen 1.0 API check passes at
+1529 source declarations (36 additions since F3). No analysis outcome, limit or
+host-validation policy changed. Full-suite and Linux checks remain reserved for
+the combined correction package.
+
+F4b adds a nonoptional `LintSkippedRule.message`, preserving `detail` verbatim
+as the message's default text. Six reason templates cover prerequisites,
+unknown rules and deferred suppression auditing; 126 explicitly keyed
+unsupported-input templates cover native and compatibility rule checks.
+Dynamic values remain structured arguments. Existing typed metadata issues keep
+their message rather than losing its key at the skip boundary. Workspace
+failure caches and deferred errors retain the complete message. No rule
+selection, finding, skip reason, work limit or completeness policy changes.
+
+On macOS arm64 / Swift 6.4.2,
+`swift test --disable-sandbox --filter '(LintSkipMessageTests|LintAnalyzerTests|WorkspaceLintTests|CompletionRuleTests|MetadataSchemaTests|LintMessagesTests|MetricStructureTests|MarkdownlintProfileTests)'`
+passes 104 tests in eight suites. Seven new tests cover all unsupported-message
+templates and reason paths, built-in prerequisite skips, German rendering,
+argument preservation, missing-argument/language fallback, representative local
+path errors, generated includes, cached workspace failures and typed metadata
+propagation. A source comparison against F4a verifies that 112 literal throw
+sites and the cached derived-limit text preserve their English spelling, and
+that all 126 message codes have source call sites. An argument audit checks all
+130 constructor sites against their template placeholders. A focused rerun of
+22 analyzer/skip/workspace-message tests passes after adding custom-key fallback
+assertions. Six DocC archives build with warnings as errors, and the frozen 1.0
+API check passes at 1530 source declarations (one additive message property).
+Full-suite and Linux checks remain reserved for the combined correction package.
+
+F9 documents the existing thrown-error contract on all three public fix-all
+overloads, the module overview and the handbook. Parser configuration errors,
+diagnostic invariants, host-range errors and plan validation errors propagate;
+output growth still maps to an incomplete `sourceLimit` result. No new catch or
+result policy is introduced. In particular, stale expected bytes fail in
+`LintSink.emit`/`SuggestedFix.validate` as `DiagnosticError.staleEdit`, before
+the planner. The review's example of a plan-level stale-edit error is not
+reachable through that normal path. Source-boundary validation remains later,
+so a deliberately faulty rule can reach `LintFixPlanError.invalidBoundary`.
+The common runner accepts an internal test catalogue; public overloads continue
+to use the built-in catalogue, and candidate reanalysis uses the same catalogue.
+
+On macOS arm64 / Swift 6.4.2,
+`swift test --disable-sandbox --filter '(LintFixAllTests|LintFixPlannerTests)'`
+passes 34 tests in two suites. Three new parameterized/host-validation tests
+cover six cases: invalid edit shape, stale bytes, outside-source edits, split
+Unicode/CRLF boundaries and invalid generated regions. Context-call counts
+confirm faulty edits fail before candidate processing. Existing tests retain
+invalid-parser rejection, output-growth results and atomic plan application.
+These injected faults do not establish a defect in a built-in rule. Six DocC
+archives build with warnings as errors; the frozen 1.0 API check passes at
+1530 source declarations, with no public API addition or removal. Full-suite
+and Linux checks remain reserved for the combined correction package.
+
+F8 moves duplicate classification ahead of unique edit/byte accounting, after
+the existing policy, range and no-op checks. The 100,000-edit/32 MiB allowances
+now count unique eligible transactions once per document, including transactions
+later excluded by conflicts. A separate preflight bounds all selected edit
+inputs at twice those allowances (200,000 edits/64 MiB), including duplicates,
+no-ops and policy exclusions with valid fix indices. This preflight precedes
+sorting because the comparator can inspect payloads. It polls cancellation and
+stops with no processed selections or targets when exhausted; limits still
+produce an inapplicable plan. Selection, source, document and collision limits
+are unchanged.
+
+On macOS arm64 / Swift 6.4.2,
+`swift test --disable-sandbox --filter '(LintFixPlannerTests|LintFixAllTests)'`
+passes 40 tests in two suites. Six new tests cover duplicate transactions just
+above the former count/byte threshold, unchanged unique limits, separate work
+caps, policy/duplicate reason precedence, cooperative preflight cancellation
+and application of the deduplicated plan. The duplicate/work/cancellation
+assertions fail against the previous source (11 issues); the existing planner
+fixture and fix-all suites pass. Six DocC archives build with warnings as
+errors; the frozen 1.0 API check passes at 1530 source declarations with no
+public API changes. Full-suite and Linux checks remain reserved for the combined
+correction package after F1.
+
+F1 adds `LintFixAllConflictPolicy` and two overloads requiring an explicit
+`conflictPolicy`, preserving all three existing public signatures and their
+default conflict stop. Unknown policy values also stop. With
+`.deferConflicting`, only a complete initial plan with a nonempty nonconflicting
+remainder is re-planned. Every conflicting transaction is excluded wholesale;
+the new plan still passes normal completeness, conflict and atomic application
+checks. Accepted rounds record the number of deferred transactions in
+`LintFixRound.deferredFixes`; terminal conflicts retain the fresh conflicting
+plan. Candidate attempts retain the actual replanned remainder in `lastPlan`.
+The next accepted snapshot is reanalyzed normally. No planner policy or
+direct-plan application semantics change.
+
+On macOS arm64 / Swift 6.4.2,
+`swift test --disable-sandbox --filter '(LintFixDeferralTests|LintFixAllTests|LintFixPlannerTests)'`
+passes 51 tests in three suites. Eleven new tests cover both public context
+variants, default/explicit/unknown stop behavior, conflict-only stops, later
+convergence after deferral, conflict chains with indivisible multi-edit fixes,
+review/consent requirements, safe-only semantics of the remainder, round and
+repeated-state bounds, cancellation, plan/output limits and source-bound context
+refresh. With the new API but before the deferral branch, the new suite fails
+with 32 assertion issues. Six DocC archives build with warnings as errors; the
+frozen 1.0 API check passes at 1538 source declarations (eight additions). A
+signature audit also confirms preservation of all three pre-existing fix-all
+signatures. Full-suite and Linux checks remain open for combined WP23b
+acceptance; implementing all ten corrections does not close that gate.
+
+During combined WP23b acceptance, a further F3 identity gap was reproduced:
+`LintPathOverride` still synthesised equality/hash through Swift `String`, so
+NFC/NFD overrides and containing layers collapsed in a `Set` despite differing
+compiled behavior. Explicit override equality/hash now retain pattern UTF-8
+bytes, pattern order, assignments and ranges. The expanded existing F3 test fails
+on `d1d3ca8` and covers both input-model sets and compiled configurations.
+The first full macOS Debug/Release and Linux Debug passes on `d1d3ca8` predate
+this correction; combined acceptance is rerun against the corrected source.
+The focused configuration/settings/workspace run passes 45 tests in three
+suites, six DocC archives build with warnings as errors, and the frozen 1.0
+API check passes at 1540 source declarations.
+
+#### Combined WP23b acceptance — 11 December 2026
+
+**Passed for source `75fde6a` on the following toolchains.** The
+[machine-readable receipt](Validation/L11/review-corrections/acceptance.json)
+retains commands, hashes, source identity and redacted compressed logs.
+
+| Platform / check | Executed result |
+| --- | --- |
+| macOS 27.2.1 arm64, Apple Swift 6.4.2 / Xcode 27.2 | Full Debug and Release: 592 tests each (579 in 58 suites plus 13 spec tests in two suites) |
+| CachyOS x86_64, Swift 6.4.3, existing PowerG5 host | Full Debug and Release: the same 592 tests each; all 234 transferred files match the authorized source archive before and after Release |
+| Repository tools / probe / Node protocol | 103 SetzerTools tests, eight LintReference probe tests and eight Node tests pass; Node 26.13.1 |
+| Reference ledger | 427 entries / 168 native planned IDs remain consistent |
+| Documentation / source API | Six warning-as-error DocC archives; frozen 1.0 API guard passes at 1540 source declarations |
+| Protected contracts | 652 CommonMark and 672 GFM protected IDs pass; baseline, root manifest, licence/notice and frozen API files are unchanged from `a6b7275`; no external root dependencies or library Foundation imports |
+
+The final four full runs were repeated after the F3 input-model correction;
+earlier passes at `d1d3ca8` are not substituted for this source. Linux received
+only the approved manifest, Sources, Tests, ledger and licence files, without
+Git directories/history or credentials, in a fresh task directory. Existing remote work and
+the owner's normal checked-out correction branch were preserved.
+
+This closes WP23b's current macOS/Linux correction acceptance, not the full 1.1
+release gate. Minimum Swift 6.2, Linux aarch64, Apple cross-builds/minimum-OS
+runtime coverage, an independent exact-version HTTPS client, new seven-program
+reference execution and full benchmarks/5 MB timing were not run here. WP24's
+older reference receipts keep their original source scope. CI was inspected,
+not dispatched; its latest successful run still covers `6d26a13`. WP25 and WP26
+remain open. PR #69 was subsequently opened with owner approval; the receipt's
+publication metadata records the earlier acceptance snapshot. Owner merge and
+release publication retain their separate approval boundaries.
 
 ### WP24 reference execution and compatibility profile (merged)
 
@@ -1606,7 +1909,7 @@ public struct LintReport: Sendable {
     public let configurationIdentity: String
     public let findings: [LintFinding]              // byte location, rule ID, discriminator
     public let completeness: LintCompleteness
-    public let skippedRules: [LintSkippedRule]      // missing requirement or extension, with reason
+    public let skippedRules: [LintSkippedRule]      // enabled-rule skips, including an incomplete ordinary run
     public var diagnosticReport: DiagnosticReport { get } // existing 1.0 view and ordering
 }
 ```
@@ -1732,7 +2035,7 @@ These complete the signatures above. Each is a plain value; `open` marks a
 | `LintConfigurationIssueCode` | open: `invalidSyntax`, `unknownKey`, `unknownRule`, `unknownOption`, `unknownPreset`, `invalidValue`, `duplicateKey`, `ambiguousSelector`, `unvalidatedAlias`, `cycle`, `missingOrigin`, `layerOrder`, `unsupportedConstruct`, `limitExceeded` |
 | `LintTimestamp` | validated ISO 8601 date or date-time text supplied by the host; compared lexically after normalisation, never via the system clock |
 | `LintForeignRegion` | source range, grammar name (`mdx`, `quarto`, ...), validated facts as `LintObject` |
-| `LintSkippedRule` | rule ID and reason: missing requirement, missing extension, unsupported dialect |
+| `LintSkippedRule` | Rule ID, detail and open `LintSkipReason`: missing requirement, missing extension, workspace scope, unknown rule, unsupported syntax or `incompleteRun` (`incomplete-run`). For deferred suppression auditing, detail is `LintCompleteness.rawValue`. |
 | `LintDocumentReport` | document key and its `LintReport` |
 | `LintWorkspaceFinding` | `LintFinding` plus its `LintLocation` and related `LintLocation`s |
 | `LintDependencyEdge` | source key, target key, kind (`link`, `include`, `catalog`, `toc`), source range |

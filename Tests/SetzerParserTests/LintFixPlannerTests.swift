@@ -1,6 +1,7 @@
 import Foundation
 import GMSetzer
 import Testing
+import Synchronization
 @testable import SetzerAnalysis
 
 private struct FixPlanFixture: Decodable {
@@ -136,6 +137,90 @@ struct LintFixPlannerTests {
         let plan = LintFixPlanner.plan([choice], control: control)
         do { try plan.validate([nil: source]); Issue.record("Expected output limit") }
         catch let error as LintFixPlanError { #expect(error.code == .outputLimitReached) }
+    }
+
+    @Test func duplicateTransactionsDoNotConsumeUniqueEditCount() throws {
+        let count = LintFixPlanner.maximumEdits / 2 + 1
+        let source = Array(String(repeating: "a ", count: count).utf8)
+        let edits = (0..<count).map { edit(source, $0 * 2, $0 * 2 + 1, "b") }
+        let choice = try selection(source, edits)
+        let plan = LintFixPlanner.plan([choice, choice])
+        #expect(plan.completeness == .complete && plan.processedSelections == 2)
+        #expect(plan.skipped.map(\.reason) == [.duplicate])
+        #expect(plan.targets.count == 1 && plan.targets.first?.edits.count == count)
+        #expect(try plan.applying(to: [nil: source])[nil] == Array(String(repeating: "b ", count: count).utf8))
+    }
+
+    @Test func duplicateTransactionsDoNotConsumeUniqueEditBytes() throws {
+        let source: [UInt8] = [97]
+        let replacement = Array(repeating: UInt8(98), count: LintFixPlanner.maximumEditBytes / 2)
+        let choice = try selection(source, [.init(range: .init(0, 1), expected: source, replacement: replacement)])
+        let plan = LintFixPlanner.plan([choice, choice])
+        #expect(plan.completeness == .complete && plan.processedSelections == 2)
+        #expect(plan.skipped.map(\.reason) == [.duplicate])
+        #expect(plan.targets.count == 1 && plan.targets.first?.fixes.count == 1)
+        #expect(try plan.applying(to: [nil: source])[nil] == replacement)
+    }
+
+    @Test(arguments: ["edits", "bytes"])
+    func repeatedTransactionsStillHaveABoundedPreflight(_ kind: String) throws {
+        let source: [UInt8]
+        let edits: [SuggestedEdit]
+        if kind == "edits" {
+            let count = LintFixPlanner.maximumEdits / 2 + 1
+            source = Array(String(repeating: "a ", count: count).utf8)
+            edits = (0..<count).map { edit(source, $0 * 2, $0 * 2 + 1, "b") }
+        } else {
+            source = [97]
+            edits = [.init(range: .init(0, 1), expected: source,
+                replacement: Array(repeating: 98, count: LintFixPlanner.maximumEditBytes / 2))]
+        }
+        let choice = try selection(source, edits)
+        let plan = LintFixPlanner.plan(Array(repeating: choice, count: 4))
+        #expect(plan.completeness == .fixLimitReached && plan.processedSelections == 0)
+        #expect(plan.selectionCount == 4 && plan.targets.isEmpty && plan.skipped.isEmpty)
+        #expect(!plan.isApplicable)
+    }
+
+    @Test(arguments: ["edits", "bytes"])
+    func uniqueTransactionsStillRespectTheOriginalLimits(_ kind: String) throws {
+        let source: [UInt8]
+        let edits: [SuggestedEdit]
+        if kind == "edits" {
+            let count = LintFixPlanner.maximumEdits + 1
+            source = Array(String(repeating: "a ", count: count).utf8)
+            edits = (0..<count).map { edit(source, $0 * 2, $0 * 2 + 1, "b") }
+        } else {
+            source = [97]
+            edits = [.init(range: .init(0, 1), expected: source,
+                replacement: Array(repeating: 98, count: LintFixPlanner.maximumEditBytes))]
+        }
+        let plan = LintFixPlanner.plan([try selection(source, edits)])
+        #expect(plan.completeness == .fixLimitReached && plan.processedSelections == 1)
+        #expect(plan.targets.isEmpty && !plan.isApplicable)
+    }
+
+    @Test func policyChecksStillPrecedeDuplicateClassification() throws {
+        let source: [UInt8] = [97], edits = [edit([97], 0, 1, "b")]
+        let permitted = try selection(source, edits, rule: "a")
+        let review = try selection(source, edits, rule: "b", safety: .reviewRequired)
+        let consent = try selection(source, edits, rule: "c", consent: [.reflow])
+        let plan = LintFixPlanner.plan([review, permitted, consent, permitted])
+        #expect(plan.completeness == .complete && plan.processedSelections == 4)
+        #expect(plan.skipped.map(\.reason) == [.duplicate, .reviewRequired, .consentRequired])
+        #expect(plan.targets.first?.fixes.count == 1)
+    }
+
+    @Test func cancellationDuringEditPreflightReturnsNoProcessedSelections() throws {
+        let source = Array("abcdef".utf8)
+        let choice = try selection(source, [edit(source, 0, 1, "A"), edit(source, 2, 3, "C"), edit(source, 4, 5, "E")])
+        let calls = Mutex(0)
+        var control = LintRunControl()
+        control.isCancelled = { calls.withLock { $0 += 1; return $0 >= 4 } }
+        let plan = LintFixPlanner.plan([choice], control: control)
+        #expect(plan.completeness == .cancelled && plan.processedSelections == 0)
+        #expect(plan.targets.isEmpty && plan.skipped.isEmpty)
+        #expect(calls.withLock { $0 } == 4)
     }
     @Test func rejectedVersionGroupsInvalidateTheWholeMultiDocumentPlan() throws {
         let source = Array("abc".utf8), a = LintDocumentKey(path: "a")!, b = LintDocumentKey(path: "b")!

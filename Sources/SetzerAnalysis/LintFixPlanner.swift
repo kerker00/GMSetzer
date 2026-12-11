@@ -8,12 +8,17 @@ public enum LintFixPlanner {
     public static let maximumEditBytes = 32 << 20
     public static let maximumSourceBytes = 256 << 20
     private static let maximumComparisons = 2_000_000
+    private static let maximumInspectedEdits = 2 * maximumEdits
+    private static let maximumInspectedEditBytes = 2 * maximumEditBytes
 
     public static func plan(_ selections: [LintFixSelection], policy: LintFixPolicy = .init()) -> LintFixPlan {
         plan(selections, policy: policy, control: .init())
     }
     /// Adds cancellation and the run's workspace byte/document limits. Findings
     /// and directive limits remain analyzer settings, not selection limits.
+    /// Unique transactions consume the edit/byte allowances. A separate
+    /// preflight caps inspected selected edits at twice those allowances,
+    /// including duplicates and policy-excluded fixes, before sorting.
     public static func plan(_ selections: [LintFixSelection], policy: LintFixPolicy = .init(), control: LintRunControl) -> LintFixPlan {
         let byteLimit = max(0, min(control.maximumWorkspaceBytes, maximumSourceBytes))
         var skipped: [LintSkippedFix] = [], conflicts: [LintFixConflict] = [], candidates: [Candidate] = []
@@ -24,6 +29,23 @@ public enum LintFixPlanner {
         }
         guard !control.isCancelled() else { completeness = .cancelled; return result() }
         guard selections.count <= maximumSelections else { completeness = .fixLimitReached; return result() }
+        // Sorting and duplicate hashing can inspect edit payloads. Bound their
+        // total input before either pass, independently of retained edits.
+        var inspectedEdits = 0, inspectedBytes = 0
+        for selection in selections {
+            guard !control.isCancelled() else { completeness = .cancelled; return result() }
+            guard selection.finding.fixes.indices.contains(selection.fixIndex) else { continue }
+            let edits = selection.finding.fixes[selection.fixIndex].fix.edits
+            guard edits.count <= maximumInspectedEdits - inspectedEdits else { completeness = .fixLimitReached; return result() }
+            inspectedEdits += edits.count
+            for edit in edits {
+                guard !control.isCancelled() else { completeness = .cancelled; return result() }
+                guard edit.expected.count <= maximumInspectedEditBytes - inspectedBytes else { completeness = .fixLimitReached; return result() }
+                inspectedBytes += edit.expected.count
+                guard edit.replacement.count <= maximumInspectedEditBytes - inspectedBytes else { completeness = .fixLimitReached; return result() }
+                inspectedBytes += edit.replacement.count
+            }
+        }
         let ordered = selections.enumerated().sorted {
             if less($0.element, $1.element) { return true }
             if less($1.element, $0.element) { return false }
@@ -62,6 +84,7 @@ public enum LintFixPlanner {
                     if !missing.isEmpty { reason = .consentRequired }
                     else if edits.contains(where: { $0.range.upperBound > selection.snapshot.byteCount }) { reason = .invalidSelection }
                     else if edits.allSatisfy({ $0.expected == $0.replacement }) { reason = .noChange }
+                    else if duplicates[selection.document, default: []].contains(edits) { reason = .duplicate }
                     else {
                         guard edits.count <= maximumEdits - editCount else { completeness = .fixLimitReached; return result() }
                         for edit in edits {
@@ -71,11 +94,8 @@ public enum LintFixPlanner {
                             editBytes += edit.replacement.count
                         }
                         editCount += edits.count
-                        if duplicates[selection.document, default: []].contains(edits) { reason = .duplicate }
-                        else {
-                            duplicates[selection.document, default: []].insert(edits)
-                            candidates.append(.init(selection: selection, fix: descriptor.fix))
-                        }
+                        duplicates[selection.document, default: []].insert(edits)
+                        candidates.append(.init(selection: selection, fix: descriptor.fix))
                     }
                 }
             }

@@ -2027,6 +2027,25 @@ navigation locations outside their source snapshot or inside a scalar, malformed
 UTF-8 subpart or CRLF. Identical repeated facts are permitted. These are host
 input errors (`LintWorkspaceError` or diagnostic validation errors).
 
+Path-override globs use the same exact literal spelling: an NFC literal does
+not match an NFD key, and ASCII case stays distinct. ASCII `/` always separates
+segments, including beside combining marks. Within a segment, `*` spans zero or
+more Unicode scalars and `?` consumes exactly one scalar; a whole `**` segment
+spans zero or more path segments. Thus `?.md` matches `é.md` (U+00E9), while
+`??.md` matches `é.md` (U+0065 U+0301). Neither wildcard crosses `/`.
+Override, containing layer and compiled configuration equality/hashing retain
+these pattern distinctions, so input-model caches also keep NFC/NFD distinct.
+Compare or store the UTF-8 bytes of a serialized `identity` to preserve exact
+Unicode spelling; Swift `String` equality uses canonical equivalence.
+
+Hosts must align the spelling of document keys, resource facts and decoded link
+paths. This includes case-insensitive and Unicode-normalisation-insensitive
+volumes: normalising inventory keys alone does not normalise paths parsed from
+source. When the host cannot align those spellings, it should supply explicit
+`.unknown` facts at the exact queried targets, or use a partial inventory,
+instead of relying on closed-inventory absence. GMSetzer does not search for
+similar spellings or infer file-system equivalence.
+
 `isComplete: true` declares a closed resource inventory: an absent key is
 missing. With `false`, absent keys are unknown and the aggregate report is
 incomplete. Explicit `unknown`, `inaccessible`, `excluded` or future resource
@@ -2088,7 +2107,54 @@ Unicode spellings at the same source location. Related cross-file locations are 
 mislabelled same-document diagnostic ranges. Dependencies sort by source key,
 source range, kind and target key. Cancellation/limits retain partial results;
 aggregate completeness preserves the strongest document stop reason. A partial
-inventory is also identified in `issues`.
+inventory is also identified in `codedIssues` and the legacy `issues` strings.
+
+`WorkspaceLintReport.codedIssues` contains `LintWorkspaceIssue` values with a
+stable `LintWorkspaceIssueCode` and a `DiagnosticMessage`. All preflight/indexing
+cancellation messages, snapshot-wide limits and the partial-inventory message
+use keys under `gmsetzer.lint.workspace.issue.`. `LintWorkspaceError` exposes a
+stable `LintWorkspaceErrorCode` and `message` under
+`gmsetzer.lint.workspace.error.` for duplicate/mismatched document keys,
+conflicting resources/receipts, missing navigation sources and invalid
+navigation/include/generated-region ranges or overlaps. Invalid diagnostic
+locations can still throw the existing diagnostic validation errors.
+
+Pass each `message` to `LintMessages.text(for:languageTag:)` for English/German
+text without rerunning analysis. Document arguments retain the exact supplied
+key. Codes and message keys are language-independent; branch on codes rather
+than matching displayed text. Unknown languages/keys or missing template
+arguments retain `defaultText`. The legacy `issues` and error `detail` accesses
+preserve their English strings exactly, as projections of the new messages:
+
+```swift
+let texts = report.codedIssues.map {
+    LintMessages.text(for: $0.message, languageTag: "de")
+}
+// report.issues == report.codedIssues.map(\.message.defaultText)
+// error.detail == error.message.defaultText for LintWorkspaceError
+```
+
+Rule skips remain in each document report's `skippedRules`. Every
+`LintSkippedRule.message` has a stable key and keeps the existing `detail`
+verbatim as `defaultText`. `LintMessages.text(for:languageTag:)` supplies
+English/German text without rerunning analysis. Prerequisite, unknown-rule and
+deferred suppression-audit messages use `gmsetzer.lint.skip.reason.*` keys;
+requirement, extension, scope and completeness identifiers remain arguments.
+Unsupported-input messages use `gmsetzer.lint.skip.unsupported.*` keys with
+structured path, grammar, lexicon or status arguments. Paths retain their exact
+Unicode spelling. Existing typed metadata messages keep their original keys and
+arguments instead of being wrapped as English text. Cached workspace failures
+retain the same message on subsequent checks. Unknown keys/languages or missing
+arguments fall back to `defaultText`. Skip reasons, completeness and findings
+are unchanged.
+
+```swift
+let skippedTexts = report.documents.flatMap { document in
+    document.report.skippedRules.map {
+        LintMessages.text(for: $0.message, languageTag: "de")
+    }
+}
+```
 
 Workspace controls clamp to 10,000 documents and 256 MiB supplied document source;
 preflight additionally caps 1,000,000 AST nodes, 4096-byte keys/fact destinations,
@@ -2279,8 +2345,19 @@ validation can still fail for missing/stale sources, bad boundaries or output
 growth. Complete-source identity cannot replace a host's final revision check
 and atomic editor/filesystem commit.
 
-Planning caps are 10,000 selections, 100,000 edits, 10,000 conflict pairs, 32 MiB
-of expected/replacement bytes, and 2,000,000 interval comparisons. Run-control
+Planning caps are 10,000 selections, 100,000 edits and 32 MiB of
+expected/replacement bytes in unique eligible transactions, 10,000 conflict
+pairs, and 2,000,000 interval comparisons. Identical transactions in one document
+consume the unique edit/byte allowances once; policy checks still precede
+duplicate classification. Transactions later excluded by conflicts still count
+against those allowances.
+
+A separate work preflight caps the selected edit inputs at 200,000 edits and
+64 MiB of expected/replacement bytes before sorting or duplicate hashing.
+It includes duplicate, no-op and policy-excluded transactions with a valid fix
+index. Exceeding either work cap returns `fixLimitReached` before selection
+processing, with `processedSelections == 0` and no targets. Cancellation is
+polled during that preflight. Run-control
 source/document limits can lower the 256 MiB/10,000-document defaults; keys cap
 at 4096 UTF-8 bytes. `selectionCount`, `processedSelections`, `completeness` and
 `skipped` describe bounded work; an exhausted plan is never applicable. Run
@@ -2294,6 +2371,30 @@ selects the first policy-permitted alternative per finding, then re-parses and
 re-analyzes each candidate once, caching accepted results. At most ten source
 transformations are accepted (`maximumRounds` clamps to 0...10), with at most
 N+1 parses/analyses for N attempted candidates. There is no per-finding parse.
+
+The three existing overloads use the default stop-on-conflict policy. Two
+additional overloads, with fixed context or `contextForSnapshot:`, require an
+explicit `conflictPolicy`. `.stop` and unknown future values retain the default.
+With `.deferConflicting`, a complete round plan containing conflicts defers every
+whole transaction involved in any conflict, including all its otherwise
+independent edits. It re-plans only the nonconflicting target selections and
+applies that fresh plan through normal atomic validation. It never picks a
+conflict winner or applies part of an inapplicable plan. At most two planning
+passes run per analyzed source snapshot; all normal budgets still apply.
+
+```swift
+let result = try MarkdownLint.fixAll(bytes: bytes, context: context,
+    configuration: configuration, conflictPolicy: .deferConflicting)
+```
+
+An empty nonconflicting remainder stops with `.conflict`. After an accepted
+round, the fresh analysis generates selections for the new snapshot, so deferred
+findings can become fixable or disappear. `LintFixRound.deferredFixes` counts
+whole conflicting transactions in that round's `before` snapshot, rather than
+conflict pairs or a cumulative total of findings. Review/consent policy,
+cancellation, source/context checks, round/repeated-state limits and candidate
+validation remain in force. Only fixes in the replanned remainder determine
+whether the safe-only semantic guard applies.
 
 Safe-only rounds compare tree structure and semantic payloads before acceptance:
 ASCII prose whitespace is collapsed, with block-edge prose whitespace ignored;
@@ -2316,11 +2417,42 @@ explicit stop: `converged`, `noApplicableFixes`, `roundLimit`, `repeatedState`,
 never replaces accepted source/report: `issue.snapshot` binds its diagnostic
 ranges, and `rejectedReport` separately owns an incomplete candidate analysis.
 `lastPlan` always belongs to returned source and may reconstruct a declined
-candidate if validation permits. Cancellation, source/output limits, unavailable
+candidate if validation permits. During deferral it can be the replanned
+nonconflicting remainder; a `.conflict` stop retains the original conflicting
+plan for the returned snapshot. Cancellation, source/output limits, unavailable
 context, parser failures and semantic changes are explicit issues. Inspect
 findings even after a normal stop; only `converged` means no enabled findings
 remain. This single-document facade does not re-run workspace analysis; hosts
 must refresh dependent workspace reports after committing proposed changes.
+
+All `MarkdownLint.fixAll` overloads propagate validation errors:
+
+| Error type | Trigger |
+| --- | --- |
+| `ConfigurationError` | Invalid parser configuration, checked before the run. |
+| `DiagnosticError` | Malformed rule findings or fixes. A wrong expected-byte count throws `invalidEdit` during fix construction; an out-of-snapshot edit throws `invalidEdit` during analysis; mismatched expected bytes throw `staleEdit` during analysis. |
+| `LintWorkspaceError` | Invalid host-supplied generated regions or source ranges reached during analysis. |
+| `LintFixPlanError` | Plan-application validation failures other than `outputLimitReached`. A faulty rule edit splitting a Unicode scalar, malformed UTF-8 subpart or CRLF can throw `invalidBoundary`. |
+
+`outputLimitReached` returns an incomplete result with a `sourceLimit` issue.
+Conflicting or incomplete plans stop before application. Fix-all binds its plan
+to the source it just analyzed: missing/stale snapshots are not expected in this
+pipeline, and stale edit bytes are checked before planning. Direct callers of
+`LintFixPlan.applying` must still handle its complete validation error set.
+The boundary tests use deliberately faulty internal rules; they do not establish
+a boundary defect in a built-in rule.
+
+A thrown error returns no `LintFixAllResult` or accepted-round history. The
+caller-supplied bytes remain untouched; all proposed transformations are values,
+and the facade performs no editor/file writes. `MarkdownLintError` belongs to
+the single-pass `lint` facade's runtime parser/cancellation/source-limit errors;
+fix-all represents those conditions in its result issues.
+
+The [WP23b acceptance receipt](Validation/L11/review-corrections/acceptance.json)
+records full Debug/Release runs at `75fde6a`: 592 tests each on macOS arm64 /
+Swift 6.4.2 and Linux x86_64 / Swift 6.4.3, plus DocC/API and repository-tool
+checks. This is correction-package evidence; WP25 platform/performance and
+WP26 release gates remain separate.
 
 ### markdownlint aliases
 
@@ -2388,6 +2520,11 @@ severities:
   names and markdownlint tags apply in written order, ignoring case. A tag
   means markdownlint's membership (`whitespace` is MD009, MD010, MD012 and
   more), never the native tag of the same name.
+- Duplicate JSON/JSONC keys keep the last value at the key's original position,
+  including inside option objects. Replacement objects are not merged. Each
+  later key still produces a `duplicateKey` issue at its source range. Native
+  JSON/JSONC deliberately keeps the first value with the same issue; the YAML
+  subset also keeps the first value and reports duplicates.
 - A value is `true`, `false`, `null` (off), `"error"`, `"warning"` or an object
   of options with optional `enabled` and `severity`. Each value replaces the
   rule's whole setting, so a later `true` returns its options to their
@@ -2417,8 +2554,16 @@ resolved.
 
 The YAML subset covers one document with block and flow mappings and
 sequences, plain and quoted one-line scalars, `|`/`>` block scalars and
-comments, typed by the YAML 1.2 core schema. Anchors, aliases, tags, merge
-keys, complex keys, several documents and scalars spanning lines are
+comments, typed by the YAML 1.2 core schema. Spaces and tabs after `:` or
+before scalar/flow values after `-` separate tokens; they are not value content.
+Tabs inside quoted scalar content remain literal. Block indentation, including
+compact block collections after `-`, remains space-only. These distinctions follow
+[YAML 1.2.2 separation rules](https://yaml.org/spec/1.2.2/#62-separation-spaces).
+More-indented content in folded (`>`) scalars, including lines containing only
+excess spaces, is reported as `unsupportedConstruct` instead of silently folded.
+Ordinary folded scalars with default, strip (`-`) or keep (`+`) chomping remain
+supported, as do literal (`|`) scalars with more-indented content.
+Anchors, aliases, tags, merge keys, complex keys, several documents and scalars spanning lines are
 reported as `unsupportedConstruct` with their position; nothing executable is
 read.
 
@@ -2545,6 +2690,12 @@ Only the next physical line is excluded.
   removal fix. It reports disable comments that suppressed no finding from an
   enabled rule. It runs only after a complete ordinary-rule run, does not count
   its own findings as usage, and lets overlapping applicable scopes share usage.
+  If ordinary analysis or directive preparation is incomplete before this rule
+  starts, `skippedRules` records `.incompleteRun` (`incomplete-run`); its `detail`
+  is the run's `LintCompleteness.rawValue`. This includes missing/unsupported
+  context, finding limits, cancellation and directive limits. A disabled rule
+  gets no entry, and an existing prerequisite skip is not duplicated. Ordinary
+  findings and the run's completeness are preserved.
   It is not in the native presets and claims no foreign parity yet.
 - `.disabled` ignores all comments. Off mode produces no directive issues.
   `.markdownlint` permits native directives and markdownlint's comments (WP09,

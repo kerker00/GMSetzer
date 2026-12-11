@@ -65,13 +65,22 @@ public struct LintConfiguration: Hashable, Sendable {
         }
     }
 
+    /// Keep compiled patterns distinct even when Swift String equality would
+    /// consider their Unicode spellings canonically equivalent.
+    struct PathPattern: Hashable, Sendable {
+        let text: String
+        init(_ text: String) { self.text = text }
+        static func == (lhs: Self, rhs: Self) -> Bool { lhs.text.utf8.elementsEqual(rhs.text.utf8) }
+        func hash(into hasher: inout Hasher) { hasher.combine(Array(text.utf8)) }
+    }
+
     /// One validated change, in application order.
     enum Step: Hashable, Sendable {
         /// Disable everything, then enable `members`.
         case preset(LintPreset, members: [RuleDefaults], origin: LintSettingOrigin)
         /// Change one rule; `patterns` restricts it to matching document keys.
         case set(RuleDefaults, enabled: Bool?, severity: DiagnosticSeverity?, options: LintObject,
-                 origin: LintSettingOrigin, patterns: [String]?)
+                 origin: LintSettingOrigin, patterns: [PathPattern]?)
     }
 
     let steps: [Step]
@@ -105,6 +114,7 @@ public struct LintConfiguration: Hashable, Sendable {
     /// Canonical, process-hash independent identity of the behaviour. Origins
     /// only explain and are excluded. Without path overrides it lists the
     /// effective rules; otherwise the ordered steps follow.
+    /// Compare/store its UTF-8 bytes to retain exact Unicode spelling.
     public var identity: String {
         var text = "lint-v1|" + effectiveRules(for: nil).map(Self.canonical).joined(separator: ",")
         if steps.contains(where: { if case .set(_, _, _, _, _, let patterns) = $0 { patterns != nil } else { false } }) {
@@ -116,7 +126,7 @@ public struct LintConfiguration: Hashable, Sendable {
                     "set=" + defaults.id.rawValue + (defaults.profile == .native ? "" : "@" + defaults.profile.rawValue)
                         + ":" + (enabled.map { $0 ? "on" : "off" } ?? "-") + ":"
                         + (severity.map(Self.severityName) ?? "-") + ":" + LintValue.object(options).canonicalJSON
-                        + ":" + (patterns.map { LintValue.array($0.map(LintValue.string)).canonicalJSON } ?? "*")
+                        + ":" + (patterns.map { LintValue.array($0.map { .string($0.text) }).canonicalJSON } ?? "*")
                 }
             }.joined(separator: ";")
         }
@@ -155,7 +165,7 @@ public struct LintConfiguration: Hashable, Sendable {
                 }
             case .set(let defaults, let enabled, let severity, let options, let origin, let patterns):
                 if let patterns {
-                    guard let key, patterns.contains(where: { Self.matches(pattern: $0, key: key.rawValue) }) else { continue }
+                    guard let key, patterns.contains(where: { Self.matches(pattern: $0.text, key: key.rawValue) }) else { continue }
                 }
                 var state = states[defaults.id] ?? initial(defaults)
                 if state.profile != defaults.profile || (defaults.profile == .markdownlint && enabled == true) {
@@ -207,16 +217,19 @@ public struct LintConfiguration: Hashable, Sendable {
 
     /// Whether `pattern` is a valid relative glob in the documented subset.
     static func isValidPattern(_ pattern: String) -> Bool {
-        guard !pattern.isEmpty, !pattern.hasPrefix("/"), !pattern.contains("\\") else { return false }
-        return pattern.split(separator: "/", omittingEmptySubsequences: false).allSatisfy { segment in
-            !segment.isEmpty && segment != "." && segment != ".." && (segment == "**" || !segment.contains("**"))
+        let bytes = Array(pattern.utf8)
+        guard !bytes.isEmpty, bytes.first != 47, !bytes.contains(92) else { return false }
+        return bytes.split(separator: 47, omittingEmptySubsequences: false).allSatisfy { segment in
+            !segment.isEmpty && !segment.elementsEqual([46]) && !segment.elementsEqual([46, 46])
+                && (segment.elementsEqual([42, 42]) || !zip(segment, segment.dropFirst()).contains { $0.0 == 42 && $0.1 == 42 })
         }
     }
 
-    /// Segment-wise glob match; `**` spans zero or more whole segments.
+    /// Exact scalar spelling is equivalent to exact UTF-8 for valid Strings.
+    /// ASCII `/` separates segments; `**` spans zero or more whole segments.
     static func matches(pattern: String, key: String) -> Bool {
-        let parts = pattern.split(separator: "/").map(Array.init)
-        let segments = key.split(separator: "/").map(Array.init)
+        let parts = pattern.unicodeScalars.split(separator: "/").map(Array.init)
+        let segments = key.unicodeScalars.split(separator: "/").map(Array.init)
         var memo: [Int: Bool] = [:]
         func match(_ p: Int, _ s: Int) -> Bool {
             let slot = p * (segments.count + 1) + s
@@ -224,7 +237,7 @@ public struct LintConfiguration: Hashable, Sendable {
             let result: Bool
             if p == parts.count {
                 result = s == segments.count
-            } else if parts[p] == Array("**") {
+            } else if parts[p] == Array("**".unicodeScalars) {
                 result = match(p + 1, s) || (s < segments.count && match(p, s + 1))
             } else {
                 result = s < segments.count && segmentMatches(parts[p], segments[s]) && match(p + 1, s + 1)
@@ -235,7 +248,7 @@ public struct LintConfiguration: Hashable, Sendable {
         return match(0, 0)
     }
 
-    private static func segmentMatches(_ pattern: [Character], _ text: [Character]) -> Bool {
+    private static func segmentMatches(_ pattern: [Unicode.Scalar], _ text: [Unicode.Scalar]) -> Bool {
         var p = 0, t = 0, star = -1, resume = 0
         while t < text.count {
             if p < pattern.count, pattern[p] == "?" || pattern[p] == text[t] {

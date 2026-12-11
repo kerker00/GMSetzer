@@ -17,7 +17,7 @@ enum LintMetadataKeys {
         guard case .custom(_, .block, let attributes) = node.data,
               case .string(let format) = attributes["format"], ["yaml", "toml"].contains(format),
               node.sourceSegments.count == 1, let content = node.sourceSegments.first else {
-            throw LintUnsupportedSyntax(detail: "invalid front-matter payload")
+            throw LintUnsupportedSyntax(.invalidFrontmatterPayload)
         }
         let source = facts.document.source
         var seen: [Key: SourceRange] = [:], result: [Duplicate] = []
@@ -32,11 +32,11 @@ enum LintMetadataKeys {
                 if indent > scalarIndent { continue }
             }
             scalarIndent = nil
-            guard source[start] != 9 else { throw LintUnsupportedSyntax(detail: "tab-indented YAML key") }
+            guard source[start] != 9 else { throw LintUnsupportedSyntax(.tabIndentedYamlKey) }
             let raw = Array(source[start..<line.end])
             if format == "toml", raw.first == 91 {
                 guard raw.count >= 2, raw[1] != 91, let end = raw.firstIndex(of: 93) else {
-                    throw LintUnsupportedSyntax(detail: "TOML array table or malformed header")
+                    throw LintUnsupportedSyntax(.invalidTomlHeader)
                 }
                 section = try keyParts(Array(raw[1..<end]), dotted: true)
                 continue
@@ -55,15 +55,15 @@ enum LintMetadataKeys {
                 }
                 offset += 1
             }
-            guard let delimiter else { throw LintUnsupportedSyntax(detail: "front-matter line outside the mapping subset") }
+            guard let delimiter else { throw LintUnsupportedSyntax(.unsupportedFrontmatterLine) }
             let parts = try keyParts(Array(raw[..<delimiter]), dotted: format == "toml")
             var value = raw[(delimiter + 1)...].drop(while: { $0 == 32 || $0 == 9 })
             if value.first == 38 || value.first == 42 || value.first == 33 || hasFlowMap(value) {
-                throw LintUnsupportedSyntax(detail: "front-matter flow map, alias, anchor or tag")
+                throw LintUnsupportedSyntax(.unsupportedFrontmatterConstruct)
             }
             if format == "yaml", value.first == 124 || value.first == 62 { scalarIndent = indent }
             if format == "toml", value.starts(with: [34, 34, 34]) || value.starts(with: [39, 39, 39]) {
-                throw LintUnsupportedSyntax(detail: "TOML multiline string")
+                throw LintUnsupportedSyntax(.tomlMultilineString)
             }
             while let last = parents.last, last.indent >= indent { parents.removeLast() }
             let path = (format == "toml" ? section : parents.last?.path ?? []) + parts
@@ -113,31 +113,31 @@ enum LintMetadataKeys {
                         } else { closed = true; break }
                     } else if byte == 92 && quote == 34 {
                         guard at < bytes.count, bytes[at] == 92 || bytes[at] == 34 else {
-                            throw LintUnsupportedSyntax(detail: "escaped metadata key outside the portable subset")
+                            throw LintUnsupportedSyntax(.escapedMetadataKey)
                         }
                         value.append(bytes[at]); at += 1
                     } else { value.append(byte) }
                 }
-                guard closed else { throw LintUnsupportedSyntax(detail: "unclosed quoted metadata key") }
+                guard closed else { throw LintUnsupportedSyntax(.unclosedMetadataKey) }
             } else {
                 while at < bytes.count, bytes[at] != 32, bytes[at] != 9, !dotted || bytes[at] != 46 {
                     let byte = bytes[at]
                     guard byte != 91 && byte != 93 && byte != 123 && byte != 125 && byte != 38 && byte != 42 && byte != 33 else {
-                        throw LintUnsupportedSyntax(detail: "complex metadata key")
+                        throw LintUnsupportedSyntax(.complexMetadataKey)
                     }
                     value.append(byte); at += 1
                 }
             }
-            guard !value.isEmpty else { throw LintUnsupportedSyntax(detail: "empty metadata key") }
+            guard !value.isEmpty else { throw LintUnsupportedSyntax(.emptyMetadataKey) }
             result.append(String(decoding: value, as: UTF8.self))
             while at < bytes.count, bytes[at] == 32 || bytes[at] == 9 { at += 1 }
             if at < bytes.count {
-                guard dotted && bytes[at] == 46 else { throw LintUnsupportedSyntax(detail: "metadata key delimiter") }
+                guard dotted && bytes[at] == 46 else { throw LintUnsupportedSyntax(.metadataKeyDelimiter) }
                 at += 1
-                guard at < bytes.count else { throw LintUnsupportedSyntax(detail: "empty dotted metadata key") }
+                guard at < bytes.count else { throw LintUnsupportedSyntax(.emptyDottedMetadataKey) }
             }
         }
-        guard !result.isEmpty else { throw LintUnsupportedSyntax(detail: "empty metadata key") }
+        guard !result.isEmpty else { throw LintUnsupportedSyntax(.emptyMetadataKey) }
         return result
     }
 }

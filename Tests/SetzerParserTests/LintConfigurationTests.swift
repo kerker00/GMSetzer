@@ -196,6 +196,60 @@ struct LintConfigurationTests {
         }
     }
 
+    @Test func pathGlobsKeepExactUnicodeSpellingAndConsumeScalars() {
+        let cases: [(String, String, Bool)] = [
+            ("Über/*.md", "U\u{308}ber/a.md", false), ("U\u{308}ber/*.md", "Über/a.md", false),
+            ("Über/*.md", "Über/a.md", true), ("U\u{308}ber/*.md", "U\u{308}ber/a.md", true),
+            ("Über/*.md", "über/a.md", false), ("?.md", "é.md", true), ("?.md", "e\u{301}.md", false),
+            ("??.md", "e\u{301}.md", true), ("?.md", "🧭.md", true), ("?.md", "🇩🇪.md", false),
+            ("??.md", "🇩🇪.md", true), ("e*.md", "é.md", false), ("e*.md", "e\u{301}.md", true),
+            ("?\u{301}.md", "e\u{301}.md", true), ("*\u{301}.md", "e\u{301}.md", true),
+            ("*\u{301}.md", "é.md", false), ("docs/*", "docs/\u{301}map.md", true),
+            ("docs/?map.md", "docs/\u{301}map.md", true), ("**/map.md", "docs/\u{301}/map.md", true),
+            ("a/*", "a/b/\u{301}c", false), ("a/?", "a/\u{301}", true),
+        ]
+        for (pattern, path, expected) in cases {
+            #expect(LintConfiguration.isValidPattern(pattern))
+            #expect(LintConfiguration.matches(pattern: pattern, key: path) == expected,
+                    "\(pattern.debugDescription) / \(path.debugDescription)")
+        }
+        for invalid in ["/\u{301}a", "a//\u{301}b", "./\u{301}a", "../\u{301}a", "a**\u{301}"] {
+            #expect(!LintConfiguration.isValidPattern(invalid), "\(invalid.debugDescription)")
+        }
+    }
+
+    @Test func pathOverridesUseTheSameUnicodeIdentityAsDocumentKeys() throws {
+        let composed = try #require(LintDocumentKey(path: "Über/map.md"))
+        let decomposed = try #require(LintDocumentKey(path: "U\u{308}ber/map.md"))
+        #expect(composed != decomposed)
+        var configurations: [LintConfiguration] = []
+        var overrides: [LintPathOverride] = []
+        var layers: [LintConfigurationLayer] = []
+        for (pattern, matching, other) in [("Über/*.md", composed, decomposed), ("U\u{308}ber/*.md", decomposed, composed)] {
+            let override = LintPathOverride(patterns: [pattern], assignments: [
+                .init(selector: "gmsetzer.lint.final-newline", setting: .init(enabled: true))
+            ])
+            let layer = LintConfigurationLayer(origin: "host", pathOverrides: [override])
+            overrides.append(override); layers.append(layer)
+            let result = LintConfigurationCompiler.compile([layer])
+            #expect(result.issues.isEmpty)
+            #expect(result.configuration.effectiveRules(for: matching).map(\.id) == [.finalNewline])
+            #expect(result.configuration.effectiveRules(for: other).isEmpty)
+            configurations.append(result.configuration)
+        }
+        #expect(Set(configurations).count == 2)
+        #expect(Set(overrides).count == 2 && Set(layers).count == 2)
+        var copy = try #require(overrides.first)
+        #expect(Set([copy, overrides[0]]).count == 1)
+        copy.range = SourceRange(1, 2)
+        #expect(copy != overrides[0])
+        copy = overrides[0]; copy.assignments = []
+        #expect(copy != overrides[0])
+        copy = overrides[0]; copy.patterns.append("*.txt")
+        #expect(copy != overrides[0])
+        #expect(!configurations[0].identity.utf8.elementsEqual(configurations[1].identity.utf8))
+    }
+
     @Test func extendsGraphReportsMissingOriginsOrderAndCycles() {
         let layers = ["base", "team", "project"].map { LintConfigurationLayer(origin: $0) }
         let fine = LintConfigurationCompiler.compile(layers, graph: ["project": ["team"], "team": ["base"]], catalog: catalog)

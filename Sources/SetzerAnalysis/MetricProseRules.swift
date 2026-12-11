@@ -26,7 +26,7 @@ extension RecommendedRule {
                         arguments: ["score": .string(Self.metricScore(score)), "minimum": .integer(minimum)]) }
                 case .paragraphReadability:
                     guard count >= setting.options.integer("minimum_words") else { continue }
-                    guard let syllables = text.englishSyllables else { throw LintUnsupportedSyntax(detail: "English Flesch syllable estimates support ASCII alphabetic words only.") }
+                    guard let syllables = text.englishSyllables else { throw LintUnsupportedSyntax(.unsupportedFleschWord) }
                     let score = 206.835 - 1.015 * Double(count) / Double(max(1, text.sentences)) - 84.6 * Double(syllables) / Double(count)
                     let minimum = setting.options.integer("minimum")
                     if score < Double(minimum) { try emit(block.range, setting: setting, sink: &sink,
@@ -51,7 +51,7 @@ extension RecommendedRule {
         default: break
         }
         if id == .termOccurrence, setting.options.integer("minimum") > setting.options.integer("maximum") {
-            throw LintUnsupportedSyntax(detail: "Occurrence minimum exceeds maximum.")
+            throw LintUnsupportedSyntax(.invalidOccurrenceBounds)
         }
         let sensitive = id == .properNames ? false : setting.options.flag("match_case")
         var patterns = id == .properNames ? setting.options.strings("names")
@@ -63,13 +63,13 @@ extension RecommendedRule {
         try MetricMatcher.checkSize(patterns)
         var replacements: [[UInt32]: String] = [:]
         if id == .forbiddenTerms, case .array(let pairs) = setting.options["replacements"] {
-            guard pairs.count <= 256 else { throw LintUnsupportedSyntax(detail: "Replacement-pair allowance reached.") }
+            guard pairs.count <= 256 else { throw LintUnsupportedSyntax(.replacementPairLimit) }
             var identities = Set(patterns.map { MetricMatcher.scalars($0, sensitive: sensitive) })
             for value in pairs {
                 guard case .object(let pair) = value, case .string(let term) = pair["term"], case .string(let replacement) = pair["replacement"] else { continue }
                 try MetricMatcher.checkSize([term])
                 let key = MetricMatcher.scalars(term, sensitive: sensitive)
-                guard !key.isEmpty, replacements[key] == nil else { throw LintUnsupportedSyntax(detail: "Replacement terms must be nonempty and unambiguous.") }
+                guard !key.isEmpty, replacements[key] == nil else { throw LintUnsupportedSyntax(.ambiguousReplacementTerms) }
                 replacements[key] = replacement
                 if identities.insert(key).inserted { patterns.append(term); try MetricMatcher.checkSize(patterns) }
             }
@@ -119,7 +119,7 @@ extension RecommendedRule {
     private func metricOccurrences(_ facts: RecommendedFacts, _ metrics: MetricFacts, _ matcher: MetricMatcher,
                                    _ setting: LintEffectiveRule, _ sink: inout LintSink, _ budget: inout MetricBudget) throws {
         let minimum = setting.options.integer("minimum"), maximum = setting.options.integer("maximum")
-        guard minimum <= maximum else { throw LintUnsupportedSyntax(detail: "Occurrence minimum exceeds maximum.") }
+        guard minimum <= maximum else { throw LintUnsupportedSyntax(.invalidOccurrenceBounds) }
         var occurrences = Array(repeating: [(Int, SourceRange)](), count: matcher.patterns.count)
         for (index, block) in metrics.blocks.enumerated() {
             for match in try matcher.matches(block.text, wholeWords: setting.options.flag("whole_words"), budget: &budget) {

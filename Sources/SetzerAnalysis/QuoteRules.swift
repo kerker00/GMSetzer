@@ -69,7 +69,7 @@ extension RecommendedRule {
     func quoteStyle(_ facts: RecommendedFacts, _ setting: LintEffectiveRule, _ sink: inout LintSink) throws {
         let quotes = facts.quotes
         if setting.profile != .markdownlint, [.blockquoteIndentation, .blockquoteLazyContinuation].contains(id), quotes.inFootnote {
-            throw LintUnsupportedSyntax(detail: "Quote prefix checks inside footnote definitions need projected container columns.")
+            throw LintUnsupportedSyntax(.footnoteQuoteProjection)
         }
         switch id {
         case .blockquoteIndentation: try quoteIndentation(facts, setting, &sink)

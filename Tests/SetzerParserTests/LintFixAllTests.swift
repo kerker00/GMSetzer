@@ -4,7 +4,91 @@ import Synchronization
 @testable import SetzerAnalysis
 @testable import GMSetzer
 
+/// Deliberately violates edit invariants to exercise the shared facade runner.
+private struct InvalidFacadeFixRule: LintRule {
+    let edits: [SuggestedEdit]
+    let descriptor = LintRuleDescriptor(id: LintRuleID("gmsetzer.lint.invalid-facade-fix")!,
+        displayName: .init("test.invalid-fix.name", defaultText: "Invalid fix"),
+        explanation: .init("test.invalid-fix.explanation", defaultText: "Test invalid fixes"), category: .structure)
+    var messages: [LintMessageTemplate] {
+        testMessages(for: descriptor) + [
+            .init("test.invalid-fix.finding", english: "Finding", german: "Befund"),
+            .init("test.invalid-fix.fix", english: "Fix", german: "Korrektur"),
+        ]
+    }
+    func check(_ walk: LintWalk, setting: LintEffectiveRule, into sink: inout LintSink) throws {
+        let fix = try SuggestedFix(message: .init("test.invalid-fix.fix", defaultText: "Fix"), edits: edits)
+        let diagnostic = try DocumentDiagnostic(provider: LintAnalyzer.provider, code: descriptor.id.rawValue,
+            category: .style, severity: .warning, message: .init("test.invalid-fix.finding", defaultText: "Finding"),
+            location: .document, fixes: [fix])
+        try sink.emit(.init(rule: descriptor.id, diagnostic: diagnostic,
+                            fixes: [.init(fix: fix, safety: .safe)]))
+    }
+}
+
 struct LintFixAllTests {
+    private func invalidFix(_ source: [UInt8], edit: SuggestedEdit,
+                            onContext: @escaping @Sendable () -> Void) throws -> LintFixAllResult {
+        let rule = InvalidFacadeFixRule(edits: [edit])
+        let catalog = try LintRuleCatalog(rules: [rule])
+        let configuration = LintConfiguration(rules: [.init(id: rule.descriptor.id, severity: .warning)])
+        return try MarkdownLint.run(source, parser: MarkdownParser(), context: { _ in
+            onContext()
+            return LintContext()
+        }, refreshesContext: true, configuration: configuration, policy: .init(), maximumRounds: 10,
+           control: .init(), catalog: catalog)
+    }
+
+    @Test(arguments: ["shape", "stale", "outside"])
+    func invalidRuleEditsThrowDiagnosticErrorsBeforePlanning(_ kind: String) throws {
+        let edit: SuggestedEdit
+        let expected: DiagnosticError
+        switch kind {
+        case "shape":
+            edit = .init(range: SourceRange(0, 1), expected: [97, 98], replacement: [99])
+            expected = .invalidEdit
+        case "stale":
+            edit = .init(range: SourceRange(0, 1), expected: [98], replacement: [99])
+            expected = .staleEdit
+        default:
+            edit = .init(range: SourceRange(0, 2), expected: [97, 98], replacement: [99])
+            expected = .invalidEdit
+        }
+        let calls = Mutex(0)
+        #expect(throws: expected) {
+            _ = try invalidFix([97], edit: edit, onContext: { calls.withLock { $0 += 1 } })
+        }
+        #expect(calls.withLock { $0 } == 1)
+    }
+
+    @Test(arguments: ["utf8", "crlf"])
+    func splitBoundaryEditsThrowPlanErrorsBeforeCandidateParsing(_ kind: String) throws {
+        let source: [UInt8] = kind == "utf8" ? Array("é".utf8) : [13, 10]
+        let range = kind == "utf8" ? SourceRange(1, 2) : SourceRange(0, 1)
+        let calls = Mutex(0)
+        do {
+            _ = try invalidFix(source, edit: .init(range: range,
+                expected: Array(source[range.lowerBound..<range.upperBound]), replacement: [97]),
+                onContext: { calls.withLock { $0 += 1 } })
+            Issue.record("Accepted an edit splitting a source boundary")
+        } catch let error as LintFixPlanError {
+            #expect(error.code == .invalidBoundary)
+            #expect(error.document == nil && error.range == range)
+        }
+        #expect(calls.withLock { $0 } == 1)
+    }
+
+    @Test func invalidHostGeneratedRangesThrowWorkspaceErrors() throws {
+        var context = LintContext()
+        context.generatedRegions = [.init(kind: .toc, range: SourceRange(1, 2))]
+        do {
+            _ = try MarkdownLint.fixAll(bytes: Array("é".utf8), context: context, configuration: config(.tocSync))
+            Issue.record("Accepted an invalid host-generated range")
+        } catch let error as LintWorkspaceError {
+            #expect(error.code == .invalidGeneratedRegionRange)
+        }
+    }
+
     private func config(_ id: LintRuleID, _ pairs: [(String, LintValue)] = []) throws -> LintConfiguration {
         let result = LintConfigurationCompiler.compile([.init(origin: "fix-all-tests", assignments: [
             .init(selector: id.rawValue, setting: .init(enabled: true, options: LintObject(pairs)!))])])

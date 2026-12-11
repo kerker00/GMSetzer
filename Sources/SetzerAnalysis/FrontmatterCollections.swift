@@ -9,7 +9,7 @@ extension RecommendedRule {
             func key(_ name: String) -> [UInt8] { Array((sensitive ? name : name.lowercased()).utf8) }
             var priority: [[UInt8]: Int] = [:]
             for (index, name) in setting.options.strings("order").enumerated() {
-                guard priority[key(name)] == nil else { throw LintUnsupportedSyntax(detail: "Duplicate metadata key-order priority.") }
+                guard priority[key(name)] == nil else { throw LintUnsupportedSyntax(.duplicateMetadataPriority) }
                 priority[key(name)] = index
             }
             for index in indices {
@@ -31,13 +31,13 @@ extension RecommendedRule {
             for index in arrays {
                 if case .array(let array) = view.fields[index].node.value,
                    array.contains(where: { if case .array = $0.value { true } else if case .object = $0.value { true } else { false } }) {
-                    throw LintUnsupportedSyntax(detail: "Array order requires scalar elements; select fields explicitly for mixed data.")
+                    throw LintUnsupportedSyntax(.nonScalarArrayOrder)
                 }
             }
         }
         let style = setting.options.text("style")
         if id == .frontmatterArrayStyle, style == "block", view.metadata?.format == "toml", !arrays.isEmpty {
-            throw LintUnsupportedSyntax(detail: "TOML has no block-array style.")
+            throw LintUnsupportedSyntax(.tomlBlockArray)
         }
         var firstStyle: LintMetadataStyle?
         for index in arrays {
@@ -153,7 +153,7 @@ extension RecommendedRule {
         members.append(.init(name: "headings", range: all, node: .init(.array(headings), range: all)))
         let result = schema.validate(.init(.object(members), range: all), isCancelled: sink.isCancelled)
         if result.stopReason == .cancelled { throw LintStop.cancelled }
-        guard result.isComplete else { throw LintUnsupportedSyntax(detail: "Native schema validation stopped: " + (result.stopReason?.rawValue ?? "incomplete")) }
+        guard result.isComplete else { throw LintUnsupportedSyntax(.schemaValidationStopped, arguments: ["status": .string(result.stopReason?.rawValue ?? "incomplete")]) }
         for issue in result.issues { try emit(issue.range ?? all, setting: setting, sink: &sink, findingMessage: issue.message) }
     }
 }

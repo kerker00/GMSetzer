@@ -93,6 +93,20 @@ struct WorkspaceLintTests {
         #expect(report.completeness == .incompleteContext)
     }
 
+    @Test func inexactHostPathSpellingsNeedExplicitUnknownFacts() throws {
+        for (destination, supplied) in [("Über.md", "U\u{308}ber.md"), ("readme.md", "README.md")] {
+            let documents = [input("index.md", "[guide](\(destination))\n"), input(supplied, "# Guide\n")]
+            let configuration = try config(.crossFileLinks)
+            let closed = try LintWorkspaceAnalyzer.analyze(.init(documents: documents, isComplete: true), configuration: configuration)
+            #expect(closed.crossDocumentFindings.count == 1)
+            #expect(closed.completeness == .complete)
+            let unknown = try LintWorkspaceAnalyzer.analyze(.init(documents: documents,
+                resources: [.init(key: key(destination), status: .unknown)], isComplete: true), configuration: configuration)
+            #expect(unknown.crossDocumentFindings.isEmpty)
+            #expect(unknown.completeness == .incompleteContext)
+        }
+    }
+
     @Test func ambiguousHostSnapshotsAreRejectedBeforeAnalysis() throws {
         let a = input("a.md", "x\n"), configuration = try config(.crossFileLinks)
         #expect(throws: LintWorkspaceError.self) { try LintWorkspaceAnalyzer.analyze(.init(documents: [a, a], isComplete: true), configuration: configuration) }

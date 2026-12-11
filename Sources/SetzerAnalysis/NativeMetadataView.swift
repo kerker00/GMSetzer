@@ -56,7 +56,7 @@ struct NativeMetadataView {
             var value: [UInt8] = [], at = 0
             while at < bytes.count {
                 if bytes[at] == 126 {
-                    guard at + 1 < bytes.count, bytes[at + 1] == 48 || bytes[at + 1] == 49 else { throw LintUnsupportedSyntax(detail: "Invalid metadata JSON Pointer selector.") }
+                    guard at + 1 < bytes.count, bytes[at + 1] == 48 || bytes[at + 1] == 49 else { throw LintUnsupportedSyntax(.invalidMetadataPointer) }
                     value.append(bytes[at + 1] == 48 ? 126 : 47); at += 2
                 } else { value.append(bytes[at]); at += 1 }
             }

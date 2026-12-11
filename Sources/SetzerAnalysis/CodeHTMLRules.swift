@@ -101,9 +101,9 @@ extension RecommendedRule {
         guard Self.codeHTMLIDs.contains(id) else { return }
         let selected = Set(facts.context.extensions.map(Self.asciiLowercased)).union([Self.asciiLowercased(facts.context.dialect.identifier)])
         if let foreign = selected.intersection(Self.foreignGrammars).sorted().first {
-            throw LintUnsupportedSyntax(detail: "Foreign grammar \(foreign) is outside the native code/HTML/extension rule profile.")
+            throw LintUnsupportedSyntax(.foreignCodeGrammar, arguments: ["grammar": .string(foreign)])
         }
-        if setting.profile != .markdownlint && facts.code.foreignInfo { throw LintUnsupportedSyntax(detail: "Braced code-fence info is a foreign attribute/chunk grammar, not a native language word.") }
+        if setting.profile != .markdownlint && facts.code.foreignInfo { throw LintUnsupportedSyntax(.bracedFenceInfo) }
         switch id {
         case .codeBlockStyle, .codeFenceMarker, .fencedCodeLanguage, .unclosedCodeFence, .nestedCodeFence,
              .shellPromptWithoutOutput, .blankLinesAroundFences: try codeBlocks(facts, setting, &sink)

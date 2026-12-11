@@ -65,12 +65,27 @@ public struct LintSkipReason: RawRepresentable, Hashable, Sendable {
     public static let unknownRule = LintSkipReason(rawValue: "unknown-rule")
     /// The rule encountered a declared, unsupported source grammar.
     public static let unsupportedSyntax = LintSkipReason(rawValue: "unsupported-syntax")
+    /// Suppression auditing could not start because ordinary analysis or
+    /// directive preparation was incomplete. `detail` is the run's
+    /// `LintCompleteness.rawValue`.
+    public static let incompleteRun = LintSkipReason(rawValue: "incomplete-run")
 }
 
 public struct LintSkippedRule: Hashable, Sendable {
     public let rule: LintRuleID
     public let reason: LintSkipReason
+    /// Legacy detail; also retained verbatim as `message.defaultText`.
     public let detail: String
+    /// Localise with `LintMessages`. The default text is exactly `detail`;
+    /// reason identifiers and host-supplied values remain structured arguments.
+    public let message: DiagnosticMessage
+
+    init(rule: LintRuleID, reason: LintSkipReason, detail: String, message: DiagnosticMessage? = nil) {
+        self.rule = rule
+        self.reason = reason
+        self.detail = detail
+        self.message = message ?? LintMessages.skipMessage(reason: reason, detail: detail)
+    }
 }
 
 /// One finding with its rule identity and fix metadata.
@@ -165,11 +180,13 @@ public enum LintAnalyzer {
             // Unused suppressions can be judged only after all ordinary rules.
             let ordered = runnable.filter { $0.setting.id != .unusedSuppression }
                 + runnable.filter { $0.setting.id == .unusedSuppression }
+            var unusedSuppressionStarted = false
             for (rule, setting) in ordered {
                 guard completeness != .cancelled && completeness != .directiveLimitReached else { break }
                 if setting.id == .unusedSuppression && completeness != .complete { continue }
                 do {
                     guard !control.isCancelled() else { throw LintStop.cancelled }
+                    if setting.id == .unusedSuppression { unusedSuppressionStarted = true }
                     let before = sink.findings.count
                     defer { assertTranslated(sink.findings[before...], rule: rule, catalog: catalog) }
                     try rule.check(walk, setting: setting, into: &sink)
@@ -180,9 +197,17 @@ public enum LintAnalyzer {
                     completeness = .findingLimitReached
                     break
                 } catch let problem as LintUnsupportedSyntax {
-                    skipped.append(LintSkippedRule(rule: setting.id, reason: .unsupportedSyntax, detail: problem.detail))
+                    skipped.append(LintSkippedRule(rule: setting.id, reason: .unsupportedSyntax,
+                                                   detail: problem.detail, message: problem.message))
                     completeness = .incompleteContext
                 }
+            }
+            // Early stops can bypass the final rule entirely. Report its
+            // deferral once, without replacing an earlier prerequisite skip.
+            if !unusedSuppressionStarted && completeness != .complete,
+               runnable.contains(where: { $0.setting.id == .unusedSuppression }) {
+                skipped.append(LintSkippedRule(rule: .unusedSuppression, reason: .incompleteRun,
+                                               detail: completeness.rawValue))
             }
         }
 

@@ -9,12 +9,12 @@ extension RecommendedRule {
                     guard case .object(let pair) = value, case .string(let name) = pair["field"], case .string(let text) = pair["value"] else { continue }
                     let path = try NativeMetadataView.path(name)
                     let identity = path.map { Array($0.utf8) }
-                    guard !path.isEmpty, defaults[identity] == nil else { throw LintUnsupportedSyntax(detail: "Duplicate or root metadata default.") }
+                    guard !path.isEmpty, defaults[identity] == nil else { throw LintUnsupportedSyntax(.duplicateMetadataDefault) }
                     defaults[identity] = text
                 }
             }
             let paths = try setting.options.strings("fields").map { ($0, try NativeMetadataView.path($0)) }
-            guard paths.allSatisfy({ !$0.1.isEmpty }) else { throw LintUnsupportedSyntax(detail: "A required field cannot be the metadata root.") }
+            guard paths.allSatisfy({ !$0.1.isEmpty }) else { throw LintUnsupportedSyntax(.requiredMetadataRoot) }
             for (name, path) in paths {
                 let index = view.lookup(path)
                 if let index, setting.options.flag("allow_empty") || !Self.emptyMetadata(view.fields[index].node.value) { continue }
@@ -26,9 +26,9 @@ extension RecommendedRule {
         }
         if id == .frontmatterTitle || id == .frontmatterTimestamp || id == .frontmatterTitleAlias {
             let name = setting.options.text("key"), path = try NativeMetadataView.path(name)
-            guard !path.isEmpty else { throw LintUnsupportedSyntax(detail: "A title/timestamp field cannot be the metadata root.") }
+            guard !path.isEmpty else { throw LintUnsupportedSyntax(.titleTimestampMetadataRoot) }
             let expected = id == .frontmatterTimestamp ? facts.context.expectedTimestamp : facts.context.expectedTitle
-            guard let expected, !expected.isEmpty else { throw LintUnsupportedSyntax(detail: "A nonempty host title/timestamp is required.") }
+            guard let expected, !expected.isEmpty else { throw LintUnsupportedSyntax(.missingHostTitleTimestamp) }
             let index = view.lookup(path), field = index.map { view.fields[$0] }
             let range = field?.node.range ?? view.fields[0].node.range
             var consent: Set<LintFixConsent> = id == .frontmatterTimestamp ? [.clockEdit] : []
@@ -40,8 +40,8 @@ extension RecommendedRule {
                     case .string(let text): old = [text]
                     case .array(let array):
                         old = array.compactMap { if case .string(let text) = $0.value { text } else { nil } }
-                        guard old.count == array.count else { throw LintUnsupportedSyntax(detail: "Aliases must be strings.") }
-                    default: throw LintUnsupportedSyntax(detail: "Aliases must be a string or string array.")
+                        guard old.count == array.count else { throw LintUnsupportedSyntax(.nonStringAliases) }
+                    default: throw LintUnsupportedSyntax(.invalidAliasType)
                     }
                 } else { old = [] }
                 let sensitive = setting.options.flag("case_sensitive")
@@ -72,9 +72,9 @@ extension RecommendedRule {
                 switch view.fields[index].node.value {
                 case .string: scalars.append(index)
                 case .array(let array):
-                    guard array.allSatisfy({ if case .string = $0.value { true } else { false } }) else { throw LintUnsupportedSyntax(detail: "Tags must be strings.") }
+                    guard array.allSatisfy({ if case .string = $0.value { true } else { false } }) else { throw LintUnsupportedSyntax(.nonStringTags) }
                     scalars.append(contentsOf: array.indices.compactMap { view.lookup(view.fields[index].path + [String($0)]) })
-                default: throw LintUnsupportedSyntax(detail: "Tags must be a string or string array.")
+                default: throw LintUnsupportedSyntax(.invalidTagType)
                 }
             }
             for index in Set(scalars).sorted() {

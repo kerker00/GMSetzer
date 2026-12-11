@@ -6,20 +6,23 @@ import Testing
 private struct EmittingRule: LintRule {
     let descriptor: LintRuleDescriptor
     let locations: [(DiagnosticLocation, String)]
+    let unsupportedSyntax: Bool
     var messages: [LintMessageTemplate] {
         testMessages(for: descriptor) + [LintMessageTemplate(descriptor.id.rawValue, english: "finding", german: "Befund")]
     }
 
     init(_ name: String, scope: LintRuleScope = .document, requirements: Set<LintContextRequirement> = [],
-         extensions: Set<String> = [], locations: [(DiagnosticLocation, String)] = []) {
+         extensions: Set<String> = [], locations: [(DiagnosticLocation, String)] = [], unsupportedSyntax: Bool = false) {
         descriptor = LintRuleDescriptor(id: LintRuleID("gmsetzer.lint." + name)!,
             displayName: DiagnosticMessage("gmsetzer.lint.\(name).name", defaultText: name),
             explanation: DiagnosticMessage("gmsetzer.lint.\(name).explanation", defaultText: name),
             category: .structure, scope: scope, requirements: requirements, requiredExtensions: extensions)
         self.locations = locations
+        self.unsupportedSyntax = unsupportedSyntax
     }
 
     func check(_ walk: LintWalk, setting: LintEffectiveRule, into sink: inout LintSink) throws {
+        if unsupportedSyntax { throw LintUnsupportedSyntax(message: .init("test.grammar", defaultText: "test grammar")) }
         for (location, discriminator) in locations {
             let diagnostic = try DocumentDiagnostic(provider: LintAnalyzer.provider, code: descriptor.id.rawValue,
                 category: .style, severity: setting.severity,
@@ -138,6 +141,45 @@ struct LintAnalyzerTests {
         let supplied = try LintAnalyzer.analyze(document, context: context, configuration: configuration, catalog: catalog)
         #expect(supplied.findings.count == 3)
         #expect(supplied.skippedRules.map(\.reason) == [.missingRequirement, .unknownRule, .workspaceScope])
+    }
+
+    @Test(arguments: [false, true])
+    func unusedSuppressionSkipExplainsAnIncompleteOrdinaryRun(_ unsupported: Bool) throws {
+        let rule = EmittingRule("failing", unsupportedSyntax: unsupported)
+        let catalog = try LintRuleCatalog(rules: [rule, UnusedSuppressionRule()])
+        let document = MarkdownParser().parse("<!-- gmsetzer-disable gmsetzer.lint.failing -->\ntext\n")
+        let report = try LintAnalyzer.analyze(document, configuration: enable(["failing", "unused-suppression"]), catalog: catalog)
+        if unsupported {
+            #expect(report.completeness == .incompleteContext)
+            #expect(report.findings.isEmpty)
+            #expect(report.skippedRules.map(\.rule) == [rule.descriptor.id, .unusedSuppression])
+            #expect(report.skippedRules.map { $0.reason.rawValue } == ["unsupported-syntax", "incomplete-run"])
+            #expect(report.skippedRules.first?.message.key == "test.grammar")
+            let message = try #require(report.skippedRules.first?.message)
+            #expect(message.defaultText == "test grammar")
+            #expect(LintMessages.text(for: message, languageTag: "de") == "test grammar")
+            #expect(report.skippedRules.last?.detail == LintCompleteness.incompleteContext.rawValue)
+        } else {
+            #expect(report.completeness == .complete)
+            #expect(report.findings.map(\.rule) == [.unusedSuppression])
+            #expect(report.skippedRules.isEmpty)
+        }
+        let withoutUnused = try LintAnalyzer.analyze(document, configuration: enable(["failing"]), catalog: catalog)
+        #expect(!withoutUnused.skippedRules.contains { $0.rule == .unusedSuppression })
+    }
+
+    @Test func preflightSkipsAlsoExplainWhyUnusedSuppressionDidNotRun() throws {
+        let rule = EmittingRule("needs-key", requirements: [.documentKey])
+        let catalog = try LintRuleCatalog(rules: [rule, UnusedSuppressionRule()])
+        let document = MarkdownParser().parse("text\n")
+        let report = try LintAnalyzer.analyze(document, configuration: enable(["needs-key", "unused-suppression"]), catalog: catalog)
+        #expect(report.completeness == .incompleteContext)
+        #expect(report.skippedRules.map(\.rule) == [rule.descriptor.id, .unusedSuppression])
+        #expect(report.skippedRules.last?.reason.rawValue == "incomplete-run")
+        #expect(report.skippedRules.last?.detail == LintCompleteness.incompleteContext.rawValue)
+        let absentCatalog = try LintRuleCatalog(rules: [rule])
+        let absent = try LintAnalyzer.analyze(document, configuration: enable(["needs-key", "unused-suppression"]), catalog: absentCatalog)
+        #expect(absent.skippedRules.filter { $0.rule == .unusedSuppression }.map(\.reason) == [.unknownRule])
     }
 
     @Test func sharedWalkListsNodesInPreorderAndKeepsCustomContentOpaque() throws {

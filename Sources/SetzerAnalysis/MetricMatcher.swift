@@ -15,7 +15,7 @@ struct MetricMatcher {
     }
     static func checkSize(_ patterns: [String]) throws {
         guard patterns.count <= 256, patterns.reduce(0, { $0 + min($1.utf8.count, 16_385) }) <= 16_384 else {
-            throw LintUnsupportedSyntax(detail: "At most 256 metric patterns and 16384 combined UTF-8 bytes are supported.")
+            throw LintUnsupportedSyntax(.metricPatternLimit)
         }
     }
     init(_ patterns: [String], sensitive: Bool) throws {
@@ -23,7 +23,7 @@ struct MetricMatcher {
         var states = [State()], lengths: [Int] = [], seen = Set<[UInt32]>()
         for (index, text) in patterns.enumerated() {
             let values = Self.scalars(text, sensitive: sensitive)
-            guard !values.isEmpty, !values.contains(0), seen.insert(values).inserted else { throw LintUnsupportedSyntax(detail: "Metric patterns must be nonempty, free of NUL and unique under the configured case policy.") }
+            guard !values.isEmpty, !values.contains(0), seen.insert(values).inserted else { throw LintUnsupportedSyntax(.invalidMetricPatterns) }
             lengths.append(values.count)
             var at = 0
             for scalar in values {
@@ -69,7 +69,7 @@ struct MetricMatcher {
                     if start > 0, text.wordPosition(start - 1), text.wordPosition(start) { continue }
                     if end < text.units.count, text.wordPosition(end - 1), text.wordPosition(end) { continue }
                 }
-                guard budget.matchesRemaining > 0 else { throw LintUnsupportedSyntax(detail: "Metric match allowance reached.") }
+                guard budget.matchesRemaining > 0 else { throw LintUnsupportedSyntax(.metricMatchLimit) }
                 budget.matchesRemaining -= 1
                 result.append(.init(pattern: pattern, start: start, end: end))
             }
@@ -84,14 +84,14 @@ struct MetricBudget {
     var matchesRemaining = 100_000
     mutating func step(_ count: Int = 1) throws {
         if isCancelled() { throw LintStop.cancelled }
-        guard count <= remaining else { throw LintUnsupportedSyntax(detail: "Metric work allowance reached.") }
+        guard count <= remaining else { throw LintUnsupportedSyntax(.metricWorkLimit) }
         remaining -= count
     }
     /// Whole-block glob: * spans scalars and ? consumes exactly one scalar.
     /// No character classes, escaping, regex or cross-block concatenation.
     mutating func glob(_ pattern: String, _ text: String, sensitive: Bool) throws -> Bool {
         guard pattern.utf8.count <= 256, !pattern.utf8.contains(where: { [UInt8(0), 91, 93, 92].contains($0) }) else {
-            throw LintUnsupportedSyntax(detail: "Metric globs support only literals, * and ?; at most 256 bytes.")
+            throw LintUnsupportedSyntax(.unsupportedMetricGlob)
         }
         let p = MetricMatcher.scalars(pattern, sensitive: sensitive), t = MetricMatcher.scalars(text, sensitive: sensitive)
         var a = 0, b = 0, star: Int?, resume = 0

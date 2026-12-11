@@ -81,6 +81,12 @@ public struct LintNavigationEntry: Hashable, Sendable {
 /// `isComplete` declares a closed resource inventory. In partial snapshots an
 /// absent key is unknown. Explicit unknown/excluded/inaccessible facts override
 /// closed-inventory absence, including descendants of such directory facts.
+/// Keys, resource facts and decoded link paths must use consistent case and
+/// Unicode spelling; lookup is exact UTF-8 even on case-insensitive or
+/// normalisation-insensitive volumes. Normalising inventory keys alone does
+/// not change destinations in source. If the host cannot align those spellings,
+/// supply unknown facts at the exact queried targets or a partial inventory
+/// rather than claiming that closed-inventory absence proves a missing file.
 public struct LintWorkspaceSnapshot: Sendable {
     public let documents: [LintWorkspaceDocument]
     public let resources: [LintResourceFact]
@@ -129,11 +135,25 @@ public struct WorkspaceLintReport: Sendable {
     public let crossDocumentFindings: [LintWorkspaceFinding]
     public let dependencies: [LintDependencyEdge]
     public let completeness: LintCompleteness
-    /// Snapshot-wide limits; rule-specific missing inputs are in document skips.
-    public let issues: [String]
+    /// Snapshot-wide explanations with stable codes and localisable messages.
+    /// Rule-specific missing inputs remain in document skips.
+    public let codedIssues: [LintWorkspaceIssue]
+    /// Legacy English strings, equal to `codedIssues.map(\.message.defaultText)`.
+    public var issues: [String] { codedIssues.map(\.message.defaultText) }
 }
 
-/// Invalid host snapshots are rejected before any rules run.
+/// Invalid host input. Snapshot indexing rejects ambiguous facts; generated
+/// content rules also reject invalid host-supplied source ranges during analysis.
 public struct LintWorkspaceError: Error, Hashable, Sendable {
-    public let detail: String
+    public let code: LintWorkspaceErrorCode
+    /// Localise with `LintMessages`; document arguments retain host spelling.
+    public let message: DiagnosticMessage
+    /// Legacy English string, equal to `message.defaultText`.
+    public var detail: String { message.defaultText }
+
+    init(_ code: LintWorkspaceErrorCode, document: String? = nil) {
+        self.code = code
+        message = LintMessages.workspaceMessage("gmsetzer.lint.workspace.error." + code.rawValue,
+            arguments: document.map { ["document": .string($0)] } ?? [:])
+    }
 }

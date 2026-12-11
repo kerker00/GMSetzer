@@ -344,13 +344,21 @@ struct LintSettingsTests {
         context.extensions = ["footnotes"]
         #expect(catalog.availability(of: footnotes, in: context).isAvailable)
         #expect(catalog.availability(of: id("not-a-rule"), in: context).reason == .unknownRule)
-        // Every built-in rule reports what an analysis of an empty document skips.
+        // Prerequisite availability agrees with skips; suppression auditing
+        // additionally depends on ordinary analysis completing at runtime.
         let configuration = LintConfigurationCompiler.compile([LintConfigurationLayer(origin: "host",
             assignments: catalog.descriptors.map { LintRuleAssignment(selector: $0.id.rawValue, setting: LintRuleSetting(enabled: true)) })]).configuration
         let report = try LintAnalyzer.analyze(MarkdownParser().parse(""), configuration: configuration)
         let skipped = Dictionary(uniqueKeysWithValues: report.skippedRules.map { ($0.rule, $0) })
         for descriptor in catalog.descriptors {
             let availability = catalog.availability(of: descriptor.id, in: LintContext())
+            if descriptor.id == .unusedSuppression {
+                #expect(availability.isAvailable)
+                #expect(report.completeness == .incompleteContext)
+                #expect(skipped[descriptor.id]?.reason == .incompleteRun)
+                #expect(skipped[descriptor.id]?.detail == report.completeness.rawValue)
+                continue
+            }
             #expect(availability.reason == skipped[descriptor.id]?.reason, "\(descriptor.id.rawValue)")
             #expect(availability.detail == (skipped[descriptor.id]?.detail ?? ""), "\(descriptor.id.rawValue)")
         }

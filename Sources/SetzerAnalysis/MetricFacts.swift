@@ -24,17 +24,17 @@ struct MetricFacts {
             let a = document.nodes[$0].range.lowerBound, b = document.nodes[$1].range.lowerBound
             return a == b ? $0 < $1 : a < b
         }
-        guard roots.count <= 100_000 else { throw LintUnsupportedSyntax(detail: "Metric block allowance reached.") }
+        guard roots.count <= 100_000 else { throw LintUnsupportedSyntax(.metricBlockLimit) }
         var blocks: [Block] = [], bytes = 0, words = [0]
         for root in roots {
             if isCancelled() { throw LintStop.cancelled }
             let node = document.nodes[root]
             // Before allocating a projection, bound its contributing source.
             let size = node.sourceSegments.reduce(0, { $0 + $1.count })
-            guard size <= 1_000_000 - bytes else { throw LintUnsupportedSyntax(detail: "Combined metric projection allowance reached.") }
+            guard size <= 1_000_000 - bytes else { throw LintUnsupportedSyntax(.metricProjectionLimit) }
             let text = try MetricText.build(facts, node: root, isCancelled: isCancelled)
             bytes += max(size, text.text.utf8.count)
-            guard bytes <= 1_000_000 else { throw LintUnsupportedSyntax(detail: "Combined metric projection allowance reached.") }
+            guard bytes <= 1_000_000 else { throw LintUnsupportedSyntax(.metricProjectionLimit) }
             blocks.append(.init(node: root, range: node.range, kind: node.kind, text: text))
             words.append(words.last! + (node.kind == .heading ? 0 : text.words.count))
         }
@@ -67,7 +67,7 @@ struct MetricFacts {
             default: contributes = false
             }
             if contributes {
-                guard starts.count < 100_000 else { throw LintUnsupportedSyntax(detail: "Metric body-block allowance reached.") }
+                guard starts.count < 100_000 else { throw LintUnsupportedSyntax(.metricBodyBlockLimit) }
                 starts.append(node.range.lowerBound)
             }
         }
@@ -101,7 +101,7 @@ struct MetricFacts {
 extension RecommendedFacts {
     func metricLexicon(_ name: String) throws -> [String] {
         guard !name.isEmpty else { return [] }
-        guard let values = context.lexicons[name] else { throw LintUnsupportedSyntax(detail: "Missing named metric lexicon: " + name) }
+        guard let values = context.lexicons[name] else { throw LintUnsupportedSyntax(.missingMetricLexicon, arguments: ["name": .string(name)]) }
         return values
     }
 }

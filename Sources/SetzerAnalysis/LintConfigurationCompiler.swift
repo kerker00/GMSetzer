@@ -152,7 +152,7 @@ public enum LintConfigurationCompiler {
             guard assignment.setting.enabled != nil || severity != nil || !accepted.isEmpty else { return nil }
             return .set(defaults(for: descriptor, profile: profile), enabled: assignment.setting.enabled,
                         severity: severity, options: LintObject(accepted) ?? .empty,
-                        origin: origin, patterns: patterns)
+                        origin: origin, patterns: patterns?.map(LintConfiguration.PathPattern.init))
         }
     }
 

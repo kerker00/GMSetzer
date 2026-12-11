@@ -188,11 +188,21 @@ struct LintDirectiveTests {
         #expect(findingLines(report) == [1, 5])
     }
 
-    @Test func incompleteRunsDoNotClaimSuppressionsAreUnused() throws {
-        var control = LintRunControl(); control.maximumFindings = 0
+    @Test(arguments: ["finding-limit", "cancelled", "directive-limit"])
+    func incompleteRunsDoNotClaimSuppressionsAreUnused(_ stop: String) throws {
+        var control = LintRunControl()
+        let expected: LintCompleteness
+        switch stop {
+        case "finding-limit": control.maximumFindings = 0; expected = .findingLimitReached
+        case "cancelled": control.isCancelled = { true }; expected = .cancelled
+        default: control.maximumDirectives = 0; expected = .directiveLimitReached
+        }
         let report = try directiveReport("<!-- gmsetzer-disable headings -->\ntext \t\n", rules: [trailing, .unusedSuppression], control: control)
-        #expect(report.completeness == .findingLimitReached)
+        #expect(report.completeness == expected)
         #expect(report.findings.isEmpty)
+        #expect(report.skippedRules.map(\.rule) == [.unusedSuppression])
+        #expect(report.skippedRules.first?.reason.rawValue == "incomplete-run")
+        #expect(report.skippedRules.first?.detail == expected.rawValue)
     }
 
     @Test(arguments: [",", "whitespace,", ",whitespace", "whitespace, ,headings"])

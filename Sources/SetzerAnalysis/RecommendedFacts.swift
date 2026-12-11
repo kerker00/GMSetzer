@@ -2,7 +2,16 @@ import SetzerSyntax
 
 /// A rule can decline an input grammar without declaring the document clean.
 struct LintUnsupportedSyntax: Error {
-    let detail: String
+    let message: DiagnosticMessage
+    var detail: String { message.defaultText }
+
+    init(_ code: LintUnsupportedCode, arguments: [String: SyntaxValue] = [:]) {
+        let template = code.template
+        message = DiagnosticMessage(template.key, arguments: arguments,
+            defaultText: LintMessageTemplate.render(template.english, arguments: arguments) ?? template.english)
+    }
+
+    init(message: DiagnosticMessage) { self.message = message }
 }
 
 /// One projected AST content view with exact original-byte mapping.

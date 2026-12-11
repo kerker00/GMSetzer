@@ -11,7 +11,7 @@ struct WorkspaceDestination {
     init(_ destination: String, from source: LintDocumentKey) throws {
         let bytes = Array(destination.utf8)
         guard bytes.count <= 4096, !bytes.contains(where: { $0 < 32 || $0 == 127 || $0 == 92 }) else {
-            throw LintUnsupportedSyntax(detail: "Unsupported link spelling or destination over 4096 bytes.")
+            throw LintUnsupportedSyntax(.unsupportedLinkSpelling)
         }
         let hash = bytes.firstIndex(of: 35) ?? bytes.count
         let beforeFragment = bytes[..<hash]
@@ -30,12 +30,12 @@ struct WorkspaceDestination {
             let decoded = Array(try Self.decode(Array(part), path: true).utf8)
             if decoded == [46] { continue }
             if decoded == [46, 46] {
-                guard !segments.isEmpty else { throw LintUnsupportedSyntax(detail: "Relative link escapes the workspace root.") }
+                guard !segments.isEmpty else { throw LintUnsupportedSyntax(.linkEscapesRoot) }
                 segments.removeLast()
             } else { segments.append(decoded) }
         }
         guard let key = LintDocumentKey(path: String(decoding: Array(segments.joined(separator: [47])), as: UTF8.self)) else {
-            throw LintUnsupportedSyntax(detail: "Link does not identify a nonempty workspace key.")
+            throw LintUnsupportedSyntax(.emptyWorkspaceLinkKey)
         }
         target = key
     }
@@ -52,18 +52,18 @@ struct WorkspaceDestination {
         while at < source.count {
             if source[at] == 37 {
                 guard at + 2 < source.count, let a = digit(source[at + 1]), let b = digit(source[at + 2]) else {
-                    throw LintUnsupportedSyntax(detail: "Malformed percent encoding in a local destination.")
+                    throw LintUnsupportedSyntax(.malformedLocalPercentEncoding)
                 }
                 let byte = a * 16 + b
                 guard !path || (byte != 47 && byte != 92) else {
-                    throw LintUnsupportedSyntax(detail: "Encoded path separators are unsupported.")
+                    throw LintUnsupportedSyntax(.encodedPathSeparator)
                 }
                 result.append(byte); at += 3
             } else { result.append(source[at]); at += 1 }
         }
         let text = String(decoding: result, as: UTF8.self)
         guard text.utf8.elementsEqual(result), !result.contains(where: { $0 < 32 || $0 == 127 || (path && $0 == 92) }) else {
-            throw LintUnsupportedSyntax(detail: "Invalid UTF-8 or control character in a local destination.")
+            throw LintUnsupportedSyntax(.invalidLocalDestination)
         }
         return text
     }

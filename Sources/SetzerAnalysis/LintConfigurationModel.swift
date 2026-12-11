@@ -81,9 +81,12 @@ public struct LintRuleAssignment: Hashable, Sendable {
 
 /// Assignments that apply only to documents whose key matches a pattern.
 ///
-/// Patterns are relative and use `/`. `*` matches within one path segment,
-/// `?` one character of a segment and a whole `**` segment any number of
-/// segments. Everything else is literal and case-sensitive.
+/// Patterns are relative, with exact UTF-8 literal spelling including case.
+/// ASCII `/` separates segments. Within a segment `*` spans zero or more
+/// Unicode scalars and `?` consumes one; a whole `**` segment spans zero or
+/// more path segments. Everything else is literal.
+/// Equality and hashing retain exact pattern bytes as well as assignments,
+/// source range and pattern order, including when nested in a layer.
 public struct LintPathOverride: Hashable, Sendable {
     public var patterns: [String]
     public var assignments: [LintRuleAssignment]
@@ -93,6 +96,18 @@ public struct LintPathOverride: Hashable, Sendable {
         self.patterns = patterns
         self.assignments = assignments
         self.range = range
+    }
+
+    public static func == (lhs: Self, rhs: Self) -> Bool {
+        lhs.patterns.elementsEqual(rhs.patterns, by: { $0.utf8.elementsEqual($1.utf8) })
+            && lhs.assignments == rhs.assignments && lhs.range == rhs.range
+    }
+
+    public func hash(into hasher: inout Hasher) {
+        hasher.combine(patterns.count)
+        for pattern in patterns { hasher.combine(Array(pattern.utf8)) }
+        hasher.combine(assignments)
+        hasher.combine(range)
     }
 }
 

@@ -20,9 +20,9 @@ final class WorkspaceFacts {
     private var edgeSet: Set<LintDependencyEdge> = []
     private var edgeOrder: [LintDependencyEdge] = []
     private var linkCount = 0
-    private var anchorFailures: [LintDocumentKey: String] = [:]
-    private var metadataFailures: [LintDocumentKey: String] = [:]
-    private var uniqueFailures: [[[UInt8]]: String] = [:]
+    private var anchorFailures: [LintDocumentKey: LintUnsupportedSyntax] = [:]
+    private var metadataFailures: [LintDocumentKey: LintUnsupportedSyntax] = [:]
+    private var uniqueFailures: [[[UInt8]]: LintUnsupportedSyntax] = [:]
     private var identityCache: [LintDocumentKey: LintSnapshotIdentity] = [:]
     private var generatedPositions: [LintDocumentKey: SourceIndex] = [:]
     func identity(_ key: LintDocumentKey) -> LintSnapshotIdentity {
@@ -33,18 +33,18 @@ final class WorkspaceFacts {
     func validateInputRange(_ range: SourceRange, key: LintDocumentKey) throws {
         let index = generatedPositions[key] ?? SourceIndex(byKey[key]!.document.source)
         generatedPositions[key] = index
-        guard index.utf16Range(for: range) != nil else { throw LintWorkspaceError(detail: "Include input range is outside its snapshot or splits source boundaries.") }
+        guard index.utf16Range(for: range) != nil else { throw LintWorkspaceError(.invalidIncludeInputRange) }
     }
-    private var paragraphFailure: String?
-    private var budgetFailure: String?
+    private var paragraphFailure: LintUnsupportedSyntax?
+    private var budgetFailure: LintUnsupportedSyntax?
     private var derivedCount = 0
     private var derivedBytes = 0
     private func reserve(_ bytes: Int) throws {
         try poll()
-        if let budgetFailure { throw LintUnsupportedSyntax(detail: budgetFailure) }
+        if let budgetFailure { throw budgetFailure }
         guard derivedCount < 100_000, bytes <= (16 << 20) - derivedBytes else {
-            budgetFailure = "Workspace derived indexes exceed 100000 entries or 16 MiB."
-            throw LintUnsupportedSyntax(detail: budgetFailure!)
+            budgetFailure = LintUnsupportedSyntax(.workspaceDerivedLimit)
+            throw budgetFailure!
         }
         derivedCount += 1; derivedBytes += bytes
     }
@@ -55,9 +55,9 @@ final class WorkspaceFacts {
         var indexed: [LintDocumentKey: LintWorkspaceDocument] = [:]
         for var input in documents {
             if control.isCancelled() { throw LintStop.cancelled }
-            guard indexed[input.key] == nil else { throw LintWorkspaceError(detail: "Duplicate document key: " + input.key.rawValue) }
+            guard indexed[input.key] == nil else { throw LintWorkspaceError(.duplicateDocumentKey, document: input.key.rawValue) }
             guard input.context.key == nil || input.context.key == input.key else {
-                throw LintWorkspaceError(detail: "Document context key disagrees with snapshot key: " + input.key.rawValue)
+                throw LintWorkspaceError(.contextKeyMismatch, document: input.key.rawValue)
             }
             input.context.key = input.key; indexed[input.key] = input
         }
@@ -65,9 +65,9 @@ final class WorkspaceFacts {
         var resourceIndex: [LintDocumentKey: LintResourceFact] = [:]
         for resource in snapshot.resources {
             if control.isCancelled() { throw LintStop.cancelled }
-            if let old = resourceIndex[resource.key], old != resource { throw LintWorkspaceError(detail: "Conflicting resource facts: " + resource.key.rawValue) }
+            if let old = resourceIndex[resource.key], old != resource { throw LintWorkspaceError(.conflictingResourceFacts, document: resource.key.rawValue) }
             if indexed[resource.key] != nil && (resource.status != .present || resource.isDirectory) {
-                throw LintWorkspaceError(detail: "Resource fact contradicts a supplied document: " + resource.key.rawValue)
+                throw LintWorkspaceError(.resourceDocumentConflict, document: resource.key.rawValue)
             }
             resourceIndex[resource.key] = resource
         }
@@ -76,7 +76,7 @@ final class WorkspaceFacts {
         for receipt in snapshot.linkReceipts {
             if control.isCancelled() { throw LintStop.cancelled }
             let key = Array(receipt.destination.utf8)
-            if let old = receiptIndex[key], old != receipt { throw LintWorkspaceError(detail: "Conflicting link receipts.") }
+            if let old = receiptIndex[key], old != receipt { throw LintWorkspaceError(.conflictingLinkReceipts) }
             receiptIndex[key] = receipt
         }
         receipts = receiptIndex
@@ -84,14 +84,14 @@ final class WorkspaceFacts {
         var sourceIndices: [LintDocumentKey: SourceIndex] = [:]
         for entry in snapshot.navigation ?? [] {
             if control.isCancelled() { throw LintStop.cancelled }
-            guard let input = indexed[entry.source.document] else { throw LintWorkspaceError(detail: "Navigation source is not a supplied document.") }
+            guard let input = indexed[entry.source.document] else { throw LintWorkspaceError(.missingNavigationSource) }
             let probe = try DocumentDiagnostic(provider: LintAnalyzer.provider, code: LintRuleID.siteNavigationTargets.rawValue,
                 category: .style, severity: .warning, message: .init("workspace.location", defaultText: "Location"), location: entry.source.location)
             try probe.validate(in: input.document.source)
             let index = sourceIndices[input.key] ?? SourceIndex(input.document.source)
             sourceIndices[input.key] = index
             if case .source(let range) = entry.source.location, index.utf16Range(for: range) == nil {
-                throw LintWorkspaceError(detail: "Navigation range splits a scalar, malformed subpart or CRLF.")
+                throw LintWorkspaceError(.invalidNavigationRange)
             }
             nav[entry.source.document, default: []].append(entry)
         }
@@ -116,16 +116,16 @@ final class WorkspaceFacts {
             default: continue
             }
             linkCount += 1
-            guard linkCount <= 100_000 else { throw LintUnsupportedSyntax(detail: "Workspace link index exceeds 100000 entries.") }
+            guard linkCount <= 100_000 else { throw LintUnsupportedSyntax(.workspaceLinkLimit) }
             try reserve(destination.utf8.count)
             links.append((destination, node.range))
         }
         linkCache[key] = links; return links
     }
     func anchors(_ key: LintDocumentKey) throws -> (values: Set<[UInt8]>, complete: Bool) {
-        if let detail = anchorFailures[key] { throw LintUnsupportedSyntax(detail: detail) }
+        if let detail = anchorFailures[key] { throw detail }
         do { return try computeAnchors(key) }
-        catch let problem as LintUnsupportedSyntax { anchorFailures[key] = problem.detail; throw problem }
+        catch let problem as LintUnsupportedSyntax { anchorFailures[key] = problem; throw problem }
     }
     private func computeAnchors(_ key: LintDocumentKey) throws -> (values: Set<[UInt8]>, complete: Bool) {
         if let value = anchorCache[key] { return value }
@@ -149,7 +149,7 @@ final class WorkspaceFacts {
         let range: SourceRange? = if case .source(let range) = location { range } else { nil }
         let edge = LintDependencyEdge(source: source, target: target, kind: kind, sourceRange: range)
         guard !edgeSet.contains(edge) else { return }
-        guard edgeSet.count < 100_000 else { throw LintUnsupportedSyntax(detail: "Workspace dependency index exceeds 100000 edges.") }
+        guard edgeSet.count < 100_000 else { throw LintUnsupportedSyntax(.workspaceDependencyLimit) }
         try reserve(0)
         edgeSet.insert(edge); edgeOrder.append(edge)
     }
@@ -165,30 +165,30 @@ final class WorkspaceFacts {
     }
 
     func metadata(_ key: LintDocumentKey) throws -> NativeMetadataView {
-        if let detail = metadataFailures[key] { throw LintUnsupportedSyntax(detail: detail) }
+        if let detail = metadataFailures[key] { throw detail }
         do { return try computeMetadata(key) }
-        catch let problem as LintUnsupportedSyntax { metadataFailures[key] = problem.detail; throw problem }
+        catch let problem as LintUnsupportedSyntax { metadataFailures[key] = problem; throw problem }
     }
     private func computeMetadata(_ key: LintDocumentKey) throws -> NativeMetadataView {
         if let value = metadataCache[key] { return value }
-        guard byKey[key]!.context.extensions.contains("frontmatter") else { throw LintUnsupportedSyntax(detail: "A workspace metadata target lacks frontmatter context: " + key.rawValue) }
+        guard byKey[key]!.context.extensions.contains("frontmatter") else { throw LintUnsupportedSyntax(.missingWorkspaceFrontmatter, arguments: ["document": .string(key.rawValue)]) }
         try poll()
         let document = byKey[key]!.document
         let result = LintMetadataReader.read(document, isCancelled: control.isCancelled)
         if result.issues.contains(where: { $0.code == .cancelled }) { throw LintStop.cancelled }
-        guard result.issues.isEmpty else { throw LintUnsupportedSyntax(detail: "Unsupported workspace metadata: " + key.rawValue) }
+        guard result.issues.isEmpty else { throw LintUnsupportedSyntax(.unsupportedWorkspaceMetadata, arguments: ["document": .string(key.rawValue)]) }
         let value = NativeMetadataView(result.metadata, insertion: 0)
         metadataCache[key] = value; return value
     }
     func uniqueValues(_ path: [String]) throws -> [[UInt8]: [LintLocation]] {
         let key = path.map { Array($0.utf8) }
-        if let detail = uniqueFailures[key] { throw LintUnsupportedSyntax(detail: detail) }
+        if let detail = uniqueFailures[key] { throw detail }
         if let value = uniqueCache[key] { return value }
         guard uniqueCache.count + uniqueFailures.count < 256 else {
-            throw LintUnsupportedSyntax(detail: "Workspace metadata selector index exceeds 256 fields.")
+            throw LintUnsupportedSyntax(.workspaceSelectorLimit)
         }
         do { return try computeUniqueValues(path) }
-        catch let problem as LintUnsupportedSyntax { uniqueFailures[key] = problem.detail; throw problem }
+        catch let problem as LintUnsupportedSyntax { uniqueFailures[key] = problem; throw problem }
     }
     private func computeUniqueValues(_ path: [String]) throws -> [[UInt8]: [LintLocation]] {
         let key = path.map { Array($0.utf8) }
@@ -200,16 +200,16 @@ final class WorkspaceFacts {
             guard let index = view.lookup(path) else { continue }
             let field = view.fields[index].node, value = MetadataSemantics.fingerprint(field.value)
             bytes += value.count
-            guard bytes <= 1_000_000 else { throw LintUnsupportedSyntax(detail: "Workspace metadata equality index exceeds 1000000 bytes per field.") }
+            guard bytes <= 1_000_000 else { throw LintUnsupportedSyntax(.workspaceEqualityLimit) }
             try reserve(value.count)
             values[value, default: []].append(.init(document: input.key, location: .source(field.range)))
         }
         uniqueCache[key] = values; return values
     }
     func duplicateParagraphs() throws -> [[UInt8]: [LintLocation]] {
-        if let detail = paragraphFailure { throw LintUnsupportedSyntax(detail: detail) }
+        if let detail = paragraphFailure { throw detail }
         do { return try computeDuplicateParagraphs() }
-        catch let problem as LintUnsupportedSyntax { paragraphFailure = problem.detail; throw problem }
+        catch let problem as LintUnsupportedSyntax { paragraphFailure = problem; throw problem }
     }
     private func computeDuplicateParagraphs() throws -> [[UInt8]: [LintLocation]] {
         if let duplicateCache { return duplicateCache }
@@ -221,10 +221,10 @@ final class WorkspaceFacts {
             for index in view.nodes(.paragraph) {
                 try poll()
                 count += 1
-                guard count <= 100_000 else { throw LintUnsupportedSyntax(detail: "Workspace paragraph index exceeds 100000 paragraphs.") }
+                guard count <= 100_000 else { throw LintUnsupportedSyntax(.workspaceParagraphLimit) }
                 let text = try MetricText.build(view, node: index, isCancelled: control.isCancelled).text
                 bytes += text.utf8.count
-                guard bytes <= 1_000_000 else { throw LintUnsupportedSyntax(detail: "Workspace paragraph projection exceeds 1000000 bytes.") }
+                guard bytes <= 1_000_000 else { throw LintUnsupportedSyntax(.workspaceParagraphProjectionLimit) }
                 if text.utf8.contains(0) { continue } // opaque inline barriers exclude the paragraph
                 let value = Array(text.utf8.split(whereSeparator: { [UInt8(32), 9, 10, 13].contains($0) }).joined(separator: [32]))
                 if value.isEmpty { continue }
