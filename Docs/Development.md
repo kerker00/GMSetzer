@@ -109,9 +109,12 @@ input-model identity gap found during acceptance is fixed in that source.
 redacted logs and source-integrity checks. The merged implementation matches
 that tested source; its completed correction branch was removed locally and
 remotely after containment checks.
-WP25a is prepared locally on `ci/lint-minimum-swift-wp25a`: the minimum-Swift CI
-is strengthened to execute Release tests, but has not run that definition yet.
-WP25 platform/performance acceptance and WP26 release preparation remain open;
+WP25a passed on `ci/lint-minimum-swift-wp25a` at `305e856`: minimum-Swift CI
+executes full Debug/Release tests on macOS and Linux, repository tools and
+DocC/API. Two Swift 6.2 compiler timeouts required expression decomposition;
+[execution evidence](Validation/L11/platforms/wp25a-execution.json) identifies
+the corrected source and all three successful jobs. PR #70 awaits owner merge.
+WP25b–d platform/client/performance acceptance and WP26 release preparation remain open;
 1.1 is not release-accepted.
 Full benchmarks/long differential campaigns require the owner's
 confirmation under the existing workflow; source-only preparation does not
@@ -760,37 +763,32 @@ follow-up. [PR #69](https://github.com/kerker00/GMSetzer/pull/69) merged as
 below describes its original checkpoint; the combined result supersedes those
 checkpoints' pending full-suite/Linux notes.
 
-#### WP23b restart checkpoint
+#### WP25 restart checkpoint
 
 Checkpoint updated on 11 December 2026 for a short next-session restart:
 
-- Repository: `GMSetzer`. PR #69 merged as `2404684`; the completed WP23b branch
-  was verified merged and removed locally/remotely. Tested implementation:
-  `75fde6a`; runtime/test/manifest/API files match the merge. Preserve that
-  immutable receipt instead of relabelling it as a new run.
-- **Next: WP25a, minimum-Swift qualification.** Work on
-  `ci/lint-minimum-swift-wp25a` in the owner's normal project directory. Keep
-  the new task branch checked out until its owner-confirmed merge. Inspect
-  branch/status first and preserve any new owner changes.
-- Locally only Xcode 27.2 / Swift 6.4.2 is installed. The existing CI selects
-  Xcode 26.2 and Linux Swift 6.2.0. The published definition only built Release;
-  WP25a now prepares full `swift test -c release` execution on both OS lanes and
-  explicit Swift/Xcode reporting for DocC. YAML/config checks and 103 tool tests
-  pass. Actual minimum-Swift CI execution remains required after push/approval;
-  it is not replaced by the current-toolchain WP23b receipt.
-- Keep validation/documentation scoped to the actual source and use local
-  commits with Codex assistance trailers. On this Mac use
-  a writable module cache under `/private/tmp` and `swift test --disable-sandbox`.
-  The preceding steps' evidence is recorded below; re-reading the WP24 reference
-  receipts is unnecessary for initial orientation. The combined receipt below
-  records 592 tests in each of four full Debug/Release runs, tools 103, probe 8,
-  Node 8, six DocC archives and API 1540. Do not repeat unchanged-source runs just
-  for documentation-only updates.
-- **Still pending:** WP25 platform/performance acceptance
-  and WP26 release preparation. These are separate from passed WP23b acceptance.
-  PowerG5 source transfer/tests have standing consent (see `CLAUDE.md` for scope).
-  Long runs follow the owner's approval rules. No tag, release, CI dispatch or
-  listing change was made.
+- Repository: `GMSetzer`. PR #69 merged as `2404684`; its branch was cleaned up.
+  The WP23b receipt at `75fde6a` remains immutable historical evidence.
+- **WP25a passed; PR #70 awaits owner merge.** Keep
+  `ci/lint-minimum-swift-wp25a` checked out in the owner's normal directory until
+  that merge is confirmed. Preserve any owner changes. CI run `48781174188`
+  tests `305e856`; later evidence-only commits retain its source/workflow objects.
+- The [WP25a receipt](Validation/L11/platforms/wp25a-execution.json) records
+  macOS arm64 / Xcode 26.2 / Swift 6.2.3 and Linux x86_64 / Swift 6.2.0:
+  592 tests in 60 suites in each Debug/Release run, 103 tool tests per OS,
+  six DocC archives and API 1540. Two long expressions were split after the
+  first Linux compiler run failed. No API/default/rule changes were introduced.
+- **Next after merge: WP25b Apple target builds.** Local inventory has Xcode
+  27.2 / Swift 6.4.2 and macOS, iOS/device/simulator and
+  visionOS/device/simulator SDKs at 27.2. Build the declared deployment floors
+  without claiming minimum-OS runtime/UI evidence or installing an environment.
+- Then WP25c independent anonymous HTTPS exact-revision consumer, WP25d measured
+  performance/full 5 MB gate, and WP26 release preparation. Full benchmarks/long
+  campaigns require separate approval. No tag, release or listing change was made.
+- Use Codex assistance trailers. Local restricted checks use a writable module
+  cache under `/private/tmp` and `swift test --disable-sandbox`. Do not repeat
+  unchanged-source runs for documentation-only updates. The existing PowerG5
+  transfer/test consent remains scoped by `CLAUDE.md`.
 
 #### Steps and validation
 
@@ -1110,10 +1108,10 @@ The owner also created `v1.1.0-beta.1` at `27f1277` for consumer integration.
 stopped at the stable `vX.Y.Z` tag-format guard before builds/tests; it provides
 no validation evidence and published no release. The workflow also requires
 main ancestry and matching package version. These release guards and the tag
-were left unchanged. Published latest remains 1.0.0. The newest successful
-minimum-Swift CI run remains the older catalogue/fix run of 5 December; it does
-not validate WP24. WP25 minimum Swift/Apple/independent-client/performance gates
-and WP26 publication remain open.
+were left unchanged. Published latest remains 1.0.0. The newer WP25a
+minimum-Swift run below validates the corrected implementation
+at `305e856`; the older WP24 reference receipts retain their original scope.
+WP25b–d Apple/independent-client/performance gates and WP26 publication remain open.
 
 ### WP25 staged qualification (in progress)
 
@@ -1121,12 +1119,12 @@ Keep the remaining work compact and source-scoped:
 
 | Step | Scope | State |
 | --- | --- | --- |
-| WP25a | Minimum Swift: full Debug/Release library/spec tests and tool tests on the existing macOS/Linux CI matrix; DocC/API with its actual toolchain recorded. | Workflow prepared locally; push/PR and execution pending |
+| WP25a | Minimum Swift: full Debug/Release library/spec tests and tool tests on the existing macOS/Linux CI matrix; DocC/API with its actual toolchain recorded. | Passed at `305e856`, CI `48781174188`; PR #70 awaits owner merge |
 | WP25b | Build the declared Apple targets with available SDKs and deployment floors. Keep build proof separate from minimum-OS runtime/UI proof. | SDK inventory only; builds pending |
 | WP25c | Build an independent consumer from anonymous HTTPS at an exact public revision, outside this workspace and without sibling-checkout dependencies. | Pending |
 | WP25d | Freeze full-document inputs and runtime identity; measure recommended/all-rule, workspace and fix costs in their declared scopes. Close the full 5 MB gate without treating a finding-limited pass as complete or widening the ceilings. | Preparation and separately authorized measured runs pending |
 
-**WP25a preparation, 11 December 2026.** On
+**WP25a qualification, 11 December 2026.** On
 `ci/lint-minimum-swift-wp25a`, `.github/workflows/ci.yml` replaces the optimized
 library-only build with `swift test -c release` for both existing OS lanes. Debug
 and repository-tool tests remain, and the documentation job reports Swift and
@@ -1145,16 +1143,37 @@ cross-build or minimum-version runtime results. No toolchain or SDK was installe
 Local validation: Ruby 2.6.10/Psych parses the workflow; checks confirm both test
 configurations, the retained tool/DocC/API jobs, unchanged triggers/permissions
 and pinned action commits. `swift test --disable-sandbox --package-path
-Tools/SetzerTools` passes 103 tests in 18 suites on the existing Mac. The changed
+Tools/SetzerTools` passes 103 tests in 18 suites on the existing Mac. The
 first CI dispatch at `b3f44dc` exposed two Swift 6.2 type-checker timeouts in
 `RecommendedRules.messages` and the new-frontmatter byte expression. The
 correction splits both concatenations into typed sequential operations, retaining
-message order and exact output bytes. The complete CI matrix is the compiler
-regression check; actual toolchain versions, full test counts and exact-source
-receipts remain required from the corrected run.
+message order and exact output bytes. The 46 focused catalog/rule/metadata tests
+pass locally; the complete corrected CI matrix is the compiler regression check.
 [PR #70](https://github.com/kerker00/GMSetzer/pull/70) and CI dispatch have the
 owner's explicit approval. The first run was cancelled after the Linux failure
 while both Mac jobs were still queued; it is not acceptance evidence.
+
+The corrected [CI run 48781174188](https://github.com/kerker00/GMSetzer/actions/runs/48781174188)
+passed all three jobs at `305e8564d4b057743498597a69a1fcdab4790b09`:
+
+| Lane | Actual toolchain | Executed result |
+| --- | --- | --- |
+| macOS 26.7.3 arm64 | Xcode 26.2 (17C52), Apple Swift 6.2.3 | Debug and Release: 592 tests in 60 suites each; tools: 103 tests in 18 suites |
+| Ubuntu 24.04.5 x86_64 | Swift 6.2.0 (`swift-6.2-RELEASE`) | Debug and Release: 592 tests in 60 suites each; tools: 103 tests in 18 suites |
+| DocC/API, macOS arm64 | Xcode 26.2, Apple Swift 6.2.3 | Six DocC archives with documentation warnings as errors; frozen 1.0 API check: 1540 source declarations in six modules |
+
+All 652 CommonMark and 672 GFM IDs remain protected. Swift 6.2 reports all
+592 tests together; the prior Swift 6.4 receipt reported 579+13 separately.
+The [execution receipt](Validation/L11/platforms/wp25a-execution.json) retains
+exact source/workflow Git objects, job steps, hashes and redacted execution logs,
+including the first failure. The preparation receipt remains a historical snapshot.
+Compiler output includes an unused `public import SetzerSyntax` warning in
+`LintSkipMessages.swift`; documentation conversion passes its warning-as-error
+check. Runner action-runtime/capacity annotations are retained as observations,
+not failed checks. Evidence-only follow-ups do not rerun unchanged tested inputs.
+WP25a is executed on its branch, not yet merged or published. WP25b–d and WP26
+remain open; no current 1.1 Apple target/minimum-OS, independent-client, fresh
+reference or performance result is inferred from this run.
 
 ## Requirements
 
@@ -1306,8 +1325,9 @@ existing owner authorisation.
 
 `.github/workflows/ci.yml` defines minimum Swift 6.2 library/specification and
 repository-tool checks on macOS and Linux, plus warning-as-error DocC/API checks.
-WP25a prepares full Release test execution in place of the earlier optimized
-build-only step; that stronger definition still needs execution evidence.
+WP25a executes full Release tests in place of the earlier optimized build-only
+step; the corrected-source [receipt](Validation/L11/platforms/wp25a-execution.json)
+records successful minimum-compiler execution on both OS lanes.
 Since 4 December 2026 (owner decision) it no longer runs on pull
 requests or pushes to `main`: the tag-triggered release workflow calls it, and it
 can be started manually with `gh workflow run ci.yml --ref <branch>`. Pull

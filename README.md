@@ -85,15 +85,17 @@ let configuration = LintConfigurationCompiler.compile([
 let report = try LintAnalyzer.analyze(document, configuration: configuration)
 ```
 
-WP24 validation on macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3
-passes **543 tests in both Debug and Release**, including all 652 protected
-CommonMark and 672 GFM examples. The repository tools pass 103 tests; the
-reference probe and protocol tests pass 8 each. Six DocC archives and the frozen
-1.0 API check pass. [Retained evidence](Docs/Validation/L11/reference-acceptance/validation.json)
-records all seven reference runs and the separate 53-rule compatibility profile.
+The corrected 1.1 implementation passes **592 tests in both Debug and Release**
+on macOS arm64 / Swift 6.2.3 and Linux x86_64 / Swift 6.2.0, including all 652
+protected CommonMark and 672 GFM examples. Repository tools pass 103 tests on
+each OS; six DocC archives and the frozen 1.0 API check pass.
+[Minimum-toolchain evidence](Docs/Validation/L11/platforms/wp25a-execution.json)
+identifies the tested branch commit; PR #70 awaits merge. The separate
+[WP24 evidence](Docs/Validation/L11/reference-acceptance/validation.json) retains
+all seven reference runs at their recorded source and the 53-rule compatibility profile.
 
-Before 1.1 is ready, the remaining work is minimum-toolchain/Apple/client
-and performance acceptance (WP25), followed by release preparation (WP26). **The published release
+Before 1.1 is ready, the remaining work is Apple-target/client and performance
+acceptance (WP25b–d), followed by release preparation (WP26). **The published release
 remains 1.0.0**, with three optional native
 analysis rules. See the [implementation status and release gates](Docs/Development.md#current-state).
 
