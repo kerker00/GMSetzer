@@ -119,7 +119,8 @@ WP25b Apple target builds passed locally on `build/lint-apple-targets-wp25b` at
 `2a1ef33`: seven Release variants with Xcode 27.2 / Swift 6.4.2, all six modules,
 and exact object architecture/platform/deployment-floor checks. The
 [receipt](Validation/L11/platforms/wp25b-execution.json) retains logs and hashes;
-this evidence is not yet merged. WP25c–d client/performance acceptance and WP26
+PR #71 merged this evidence as `5d142ff`; its branch was verified merged and
+removed locally/remotely. WP25c–d client/performance acceptance and WP26
 release preparation remain open; 1.1 is not release-accepted.
 Full benchmarks/long differential campaigns require the owner's
 confirmation under the existing workflow; source-only preparation does not
@@ -779,9 +780,9 @@ Checkpoint updated on 11 December 2026 for a short next-session restart:
   `305e856`; [receipt](Validation/L11/platforms/wp25a-execution.json): macOS
   Swift 6.2.3 / Linux Swift 6.2.0, 592 tests per Debug/Release run, tools 103,
   six DocC archives and API 1540.
-- **WP25b passed; PR #71 awaits owner merge.** Keep
-  `build/lint-apple-targets-wp25b` active in the owner's normal directory until
-  its confirmed merge. Tested source `2a1ef33` has the same source/Tests/manifest/
+- **WP25b passed and merged.** PR #71 merged as `5d142ff`; its branch was
+  verified merged and removed locally/remotely. Continue WP25c on a new branch
+  in the owner's normal directory, preserving owner changes. Tested source `2a1ef33` has the same source/Tests/manifest/
   tools/workflow/API objects as WP25a. The
   [receipt](Validation/L11/platforms/wp25b-execution.json) records seven Release
   variants (macOS arm64/x86_64; iOS arm64 and simulator arm64/x86_64; visionOS
@@ -789,7 +790,7 @@ Checkpoint updated on 11 December 2026 for a short next-session restart:
   27.2. All 42 module objects have verified architecture, platform and minimum OS
   (macOS 15, iOS 18, visionOS 2); 42 binary Swift modules are hashed. No runtime,
   device, simulator startup or minimum-Swift cross-build proof is inferred.
-- **Next after merge: WP25c independent anonymous HTTPS consumer.** Use an exact
+- **Next: WP25c independent anonymous HTTPS consumer.** Use an exact
   public revision outside this workspace with all six products and lint APIs,
   without sibling paths or credentials. Builds are allowed; long tests/campaigns
   retain their separate approval boundary.
@@ -1130,7 +1131,7 @@ Keep the remaining work compact and source-scoped:
 | Step | Scope | State |
 | --- | --- | --- |
 | WP25a | Minimum Swift: full Debug/Release library/spec tests and tool tests on the existing macOS/Linux CI matrix; DocC/API with its actual toolchain recorded. | Passed at `305e856`, CI `48781174188`; PR #70 merged as `dc199f5` |
-| WP25b | Build the declared Apple targets with available SDKs and deployment floors. Keep build proof separate from minimum-OS runtime/UI proof. | Seven Release variants passed at `2a1ef33`; PR #71 awaits owner merge |
+| WP25b | Build the declared Apple targets with available SDKs and deployment floors. Keep build proof separate from minimum-OS runtime/UI proof. | Seven Release variants passed at `2a1ef33`; PR #71 merged as `5d142ff` |
 | WP25c | Build an independent consumer from anonymous HTTPS at an exact public revision, outside this workspace and without sibling-checkout dependencies. | Pending |
 | WP25d | Freeze full-document inputs and runtime identity; measure recommended/all-rule, workspace and fix costs in their declared scopes. Close the full 5 MB gate without treating a finding-limited pass as complete or widening the ceilings. | Preparation and separately authorized measured runs pending |
 
@@ -1217,7 +1218,7 @@ logs include the existing unused public-import warning and SwiftPM's deprecated
 `--skip-update` option warning; neither fails a build.
 
 This completes the scoped target-build checks on the WP25b branch;
-[PR #71](https://github.com/kerker00/GMSetzer/pull/71) is open and awaits owner merge. Building with a current SDK and an older
+[PR #71](https://github.com/kerker00/GMSetzer/pull/71) merged as `5d142ff`. Building with a current SDK and an older
 deployment target does not establish execution on the minimum OS, consumer UI,
 minimum-Swift Apple cross-builds, an independent HTTPS client or measured lint
 costs. WP25c, WP25d and WP26 remain open.

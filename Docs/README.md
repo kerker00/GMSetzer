@@ -69,7 +69,7 @@ supported. Actual runtime/minimum-compiler evidence has its own recorded scope.
 The current 1.1 source also has [Apple target build evidence](Validation/L11/platforms/wp25b-execution.json)
 for all six modules: macOS arm64/x86_64, iOS arm64 and simulator arm64/x86_64,
 and visionOS arm64 and simulator arm64, using SDKs 27.2 with the declared
-minimum deployment versions. WP25b is locally validated pending merge; these
+minimum deployment versions. WP25b merged through PR #71 as `5d142ff`; these
 cross-builds do not establish minimum-OS runtime or consumer UI behavior.
 
 The frozen source API inventory is [API/1.0.0.json](API/1.0.0.json). Its module
