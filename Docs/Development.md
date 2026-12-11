@@ -91,8 +91,8 @@ The current acceptance state distinguishes code, execution and publication:
 | References (WP24) | Merged in #68 (`7eb9ed6`), validated source `27f1277`: all seven frozen programmes executed; all 53 markdownlint rules/options have a separate tested profile. Explicit native-profile boundaries and oracle errors remain in the retained receipts. |
 | Portability/performance (WP25) | Current macOS/Linux lanes are recorded with this packet. Minimum Swift 6.2, declared Apple target builds, an independent exact-revision client and measured all-rule costs are not established by these local tests. Older WP10 timings do not validate the current all-rule source; its full-document 5 MB timing gate is still open. |
 | Compatibility/docs | Protected 652 CommonMark/672 GFM IDs and the frozen 1.0 API remain intact; six DocC catalogs pass. Runtime manifest, licences and notices are unchanged; library Sources have no Foundation imports or new runtime dependencies. |
-| CI/release | Latest successful CI observed on 7 December is [run 47534124148](https://github.com/kerker00/GMSetzer/actions/runs/47534124148) at `6d26a13`, not this branch. Published runtime remains v1.0.0; WP26 identity, notes, merged-source CI, independent exact-version validation and owner tag/publication approval remain outstanding. |
-| Package Index | The [public listing](https://swiftpackageindex.com/kerker00/GMSetzer) exists for v1.0.0/main; the page observed on 7 December says last updated 25 November. It establishes no build/doc evidence for the current unpublished 1.1 source. No submission or listing change was made. |
+| CI/release | Latest successful CI observed on 11 December is [run 47534124148](https://github.com/kerker00/GMSetzer/actions/runs/47534124148) at `6d26a13`, not this branch. Published runtime remains v1.0.0; WP26 identity, notes, merged-source CI, independent exact-version validation and owner tag/publication approval remain outstanding. |
+| Package Index | The [public listing](https://swiftpackageindex.com/kerker00/GMSetzer) exists for v1.0.0/main; the page observed on 11 December says last updated 25 November. It establishes no build/doc evidence for the current unpublished 1.1 source. No submission or listing change was made. |
 
 WP23 and WP24 are merged; #68 (`7eb9ed6`) includes the owner-selected 53-rule
 compatibility profile and scoped reference acceptance. The owner selected a
@@ -101,7 +101,11 @@ on `fix/lint-review-corrections-wp23b`: F2 suppression-audit skips, F5/F7 YAML,
 F6 duplicate JSON keys, F3 exact glob spelling/scalar wildcards and F4a/F4b
 coded/localizable workspace issues, errors and rule skip details, plus F9's
 verified fix-all error contract, F8's separate unique-edit/work budgets and F1's
-opt-in conflict deferral. Combined-package acceptance remains pending.
+opt-in conflict deferral. Combined-package acceptance passed on 11 December at
+`75fde6a` on current macOS arm64 and Linux x86_64 toolchains; the additional
+input-model identity gap found during acceptance is fixed in that source.
+[Execution evidence](Validation/L11/review-corrections/acceptance.json) includes
+redacted logs and source-integrity checks. The branch is not pushed or merged.
 WP25 platform/performance acceptance and WP26 release preparation
 follow; 1.1 is not release-accepted.
 Full benchmarks/long differential campaigns require the owner's
@@ -740,39 +744,42 @@ for an external inclusion request remains explicit. Warning-free DocC does not c
 minimum Apple OS runtime and consumer UI/device acceptance are not established
 by CI.
 
-### WP23b review corrections (in progress)
+### WP23b review corrections (implemented and locally validated)
 
 The owner accepted the following compact sequence on 10 December 2026. Each
 step includes focused regression coverage and its affected contracts; the
-correction branch remains separate from merged WP24. No PR/publication or
-completion of the remaining steps is implied by a local correction.
+correction branch remains separate from merged WP24. All ten steps and their
+combined current-toolchain acceptance are complete locally, including the F3
+input-model follow-up. No PR, merge or publication is implied. Per-step evidence
+below describes its original checkpoint; the combined result supersedes those
+checkpoints' pending full-suite/Linux notes.
 
 #### WP23b restart checkpoint
 
 Checkpoint updated on 11 December 2026 for a short next-session restart:
 
 - Repository: `GMSetzer`; keep `fix/lint-review-corrections-wp23b` checked out
-  in the owner's normal project directory. Latest completed correction: F1.
-  Steps 1–10 are locally committed; use `git log -3 --oneline` for current commit
-  identifiers. The table below is current.
+  in the owner's normal project directory. Tested implementation commit:
+  `75fde6a` (all ten steps plus the F3 input-model follow-up). Documentation-only
+  descendants retain that source evidence. Use `git log -3 --oneline` for current
+  commit identifiers. The table below is current.
   Inspect branch/status first and preserve any new owner changes.
-- **Next: combined WP23b acceptance.** All ten corrections are implemented;
-  the package is not accepted or published yet. Verify the branch/status,
-  inspect the correction diff and follow the repository's validation workflow.
-  Obtain any still-required long-run approval before starting long checks.
+- **Next: owner-authorized push and PR.** WP23b acceptance passed on current Mac
+  and PowerG5 toolchains. Obtain missing push/PR approval before those actions;
+  do not ask again if the owner has already requested them. The owner merges.
 - Keep validation/documentation scoped to the actual source and use local
   commits with Codex assistance trailers. On this Mac use
   a writable module cache under `/private/tmp` and `swift test --disable-sandbox`.
   The preceding steps' evidence is recorded below; re-reading the WP24 reference
-  receipts is unnecessary for initial orientation. F1 passed 51 focused
-  deferral/fix-all/planner tests; the recorded evidence below identifies what
-  still needs combined-package validation.
-- **Still pending:** combined-package full Debug/Release validation on macOS and
-  Linux, plus final DocC/API and affected acceptance checks after steps 9–10.
+  receipts is unnecessary for initial orientation. The combined receipt below
+  records 592 tests in each of four full Debug/Release runs, tools 103, probe 8,
+  Node 8, six DocC archives and API 1540. Do not repeat unchanged-source runs just
+  for documentation-only updates.
+- **Still pending:** push/PR/owner merge, WP25 platform/performance acceptance
+  and WP26 release preparation. These are separate from passed WP23b acceptance.
   PowerG5 source transfer/tests have standing consent (see `CLAUDE.md` for scope).
   Long runs follow the owner's approval rules. No WP23b push or PR was performed
-  in this session; obtain approval before those actions. WP25 platform/performance
-  acceptance and WP26 release preparation remain separate later work.
+  in this session; no tag, release, CI dispatch or listing change was made.
 
 #### Steps and validation
 
@@ -992,6 +999,35 @@ this correction; combined acceptance is rerun against the corrected source.
 The focused configuration/settings/workspace run passes 45 tests in three
 suites, six DocC archives build with warnings as errors, and the frozen 1.0
 API check passes at 1540 source declarations.
+
+#### Combined WP23b acceptance — 11 December 2026
+
+**Passed for source `75fde6a` on the following toolchains.** The
+[machine-readable receipt](Validation/L11/review-corrections/acceptance.json)
+retains commands, hashes, source identity and redacted compressed logs.
+
+| Platform / check | Executed result |
+| --- | --- |
+| macOS 27.2.1 arm64, Apple Swift 6.4.2 / Xcode 27.2 | Full Debug and Release: 592 tests each (579 in 58 suites plus 13 spec tests in two suites) |
+| CachyOS x86_64, Swift 6.4.3, existing PowerG5 host | Full Debug and Release: the same 592 tests each; all 234 transferred files match the authorized source archive before and after Release |
+| Repository tools / probe / Node protocol | 103 SetzerTools tests, eight LintReference probe tests and eight Node tests pass; Node 26.13.1 |
+| Reference ledger | 427 entries / 168 native planned IDs remain consistent |
+| Documentation / source API | Six warning-as-error DocC archives; frozen 1.0 API guard passes at 1540 source declarations |
+| Protected contracts | 652 CommonMark and 672 GFM protected IDs pass; baseline, root manifest, licence/notice and frozen API files are unchanged from `a6b7275`; no external root dependencies or library Foundation imports |
+
+The final four full runs were repeated after the F3 input-model correction;
+earlier passes at `d1d3ca8` are not substituted for this source. Linux received
+only the approved manifest, Sources, Tests, ledger and licence files, without
+Git directories/history or credentials, in a fresh task directory. Existing remote work and
+the owner's normal checked-out correction branch were preserved.
+
+This closes WP23b's current macOS/Linux correction acceptance, not the full 1.1
+release gate. Minimum Swift 6.2, Linux aarch64, Apple cross-builds/minimum-OS
+runtime coverage, an independent exact-version HTTPS client, new seven-program
+reference execution and full benchmarks/5 MB timing were not run here. WP24's
+older reference receipts keep their original source scope. CI was inspected,
+not dispatched; its latest successful run still covers `6d26a13`. WP25 and WP26
+remain open, and push/PR/publication require their existing owner approvals.
 
 ### WP24 reference execution and compatibility profile (merged)
 

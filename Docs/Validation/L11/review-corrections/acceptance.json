@@ -1,0 +1,291 @@
+{
+  "schema_version": 1,
+  "kind": "wp23b-review-correction-acceptance",
+  "date": "2026-12-11",
+  "result": "passed",
+  "scope": "WP23b on current macOS arm64 and Linux x86_64 toolchains; not WP25/WP26 release acceptance",
+  "source": {
+    "commit": "75fde6a1af3337fddeb0e78990deb03aa5d214d2",
+    "branch": "fix/lint-review-corrections-wp23b",
+    "base": "a6b7275b67ddc3036f02509666c07a10d793465f",
+    "working_tree_clean_before_evidence": true
+  },
+  "platforms": {
+    "macos": {
+      "os": "macOS 27.2.1 (26B131)",
+      "architecture": "arm64",
+      "swift": "6.4.2 (swiftlang-6.4.2.1.9)",
+      "xcode": "27.2 (27B52)"
+    },
+    "linux": {
+      "os": "CachyOS",
+      "kernel": "7.3.6-3-cachyos",
+      "architecture": "x86_64",
+      "swift": "6.4.3 (swift-6.4.3-RELEASE)",
+      "host_alias": "PowerG5"
+    },
+    "node": "26.13.1"
+  },
+  "linux_handoff": {
+    "archive_sha256": "53e43c42a37cf343bf4ffa89b1a675a8b964ea87d5766f9611eacf3f82c84945",
+    "manifest_sha256": "3f75d2a7860c968ef4567b26e8bdbf58c2eed63224e3991e7a17a0a825cf3011",
+    "file_count": 234,
+    "allowed_paths": [
+      "Package.swift",
+      "Sources",
+      "Tests",
+      "Docs/Validation/L11/reference-ledger.json",
+      "LICENSE",
+      "NOTICE"
+    ],
+    "git_directory_transferred": false,
+    "integrity": {
+      "before_release": {
+        "checked_files": 234,
+        "manifest_sha256": "3f75d2a7860c968ef4567b26e8bdbf58c2eed63224e3991e7a17a0a825cf3011",
+        "all_match": true
+      },
+      "after_release": {
+        "checked_files": 234,
+        "manifest_sha256": "3f75d2a7860c968ef4567b26e8bdbf58c2eed63224e3991e7a17a0a825cf3011",
+        "all_match": true
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "macos-debug",
+      "command": "swift test --disable-sandbox",
+      "exit_code": 0,
+      "result": "passed",
+      "test_runs": [
+        {
+          "tests": 13,
+          "suites": 2
+        },
+        {
+          "tests": 579,
+          "suites": 58
+        }
+      ],
+      "total_tests": 592,
+      "log": {
+        "path": "macos-debug.log.gz",
+        "sha256": "8c75f750a4c8a97f5f5a0567222c7809667c4e1ed238ee6b263fb9beccd67894",
+        "raw_sha256": "c462408a08889722f0fc6398baaa8176e652f38062ef6e7f2f6bd49168353c40"
+      }
+    },
+    {
+      "id": "macos-release",
+      "command": "swift test --disable-sandbox -c release",
+      "exit_code": 0,
+      "result": "passed",
+      "test_runs": [
+        {
+          "tests": 13,
+          "suites": 2
+        },
+        {
+          "tests": 579,
+          "suites": 58
+        }
+      ],
+      "total_tests": 592,
+      "log": {
+        "path": "macos-release.log.gz",
+        "sha256": "2e4fce02b58c5984a5e165fcab220f701c01b714e6e5fcc1ba153b9d7e973362",
+        "raw_sha256": "967853b8c6c0e2753ce475d68843fd4a80b3d6447e244cb3b1e4d59ad76aad09"
+      }
+    },
+    {
+      "id": "linux-debug",
+      "command": "swift test",
+      "exit_code": 0,
+      "result": "passed",
+      "test_runs": [
+        {
+          "tests": 13,
+          "suites": 2
+        },
+        {
+          "tests": 579,
+          "suites": 58
+        }
+      ],
+      "total_tests": 592,
+      "log": {
+        "path": "linux-debug.log.gz",
+        "sha256": "34f0549c139f4f5edd899adec458b6f157c1d93521d7ef130a031611825c7c95",
+        "raw_sha256": "769211af95d80be6ffad24e36b924a19769df169be71c86ee58bbf125d238a5c"
+      }
+    },
+    {
+      "id": "linux-release",
+      "command": "swift test -c release",
+      "exit_code": 0,
+      "result": "passed",
+      "test_runs": [
+        {
+          "tests": 13,
+          "suites": 2
+        },
+        {
+          "tests": 579,
+          "suites": 58
+        }
+      ],
+      "total_tests": 592,
+      "log": {
+        "path": "linux-release.log.gz",
+        "sha256": "e16f2d5ee6346a007607eb5f0bfe0fff76bbc1d41e12863a48bce04e05b38db0",
+        "raw_sha256": "3182f42cc8c7f655a48a7370588188338b537e42ca0ef98d6c8af0b719c5ee6c"
+      }
+    },
+    {
+      "id": "tools",
+      "command": "swift test --disable-sandbox --package-path Tools/SetzerTools",
+      "exit_code": 0,
+      "result": "passed",
+      "test_runs": [
+        {
+          "tests": 103,
+          "suites": 18
+        }
+      ],
+      "total_tests": 103,
+      "log": {
+        "path": "tools.log.gz",
+        "sha256": "0b28ae4427b112b5349325755fb9896974c82cc87db38fd4aa8a172bc76aeacd",
+        "raw_sha256": "7e1e261327e4f80ae7271dc6ea5756958122feb461d317bfa1ff4089e2a5ed23"
+      }
+    },
+    {
+      "id": "probe",
+      "command": "swift test --disable-sandbox --package-path Tools/LintReference",
+      "exit_code": 0,
+      "result": "passed",
+      "test_runs": [
+        {
+          "tests": 8,
+          "suites": 1
+        }
+      ],
+      "total_tests": 8,
+      "log": {
+        "path": "probe.log.gz",
+        "sha256": "456363936d8aec1314b2f473c3fffb500cafae52e1a06fe47bc22693a1a2b65b",
+        "raw_sha256": "ce2b35f6b23f0e0a7792e0bc4c562e583e14f5ae7f5fd5c37d19a6632f05a863"
+      }
+    },
+    {
+      "id": "node",
+      "command": "node --test Scripts/lint-reference/tests/protocol.test.mjs",
+      "exit_code": 0,
+      "result": "passed",
+      "summary": "ℹ fail 0",
+      "log": {
+        "path": "node.log.gz",
+        "sha256": "b761e6b6645d53a5875188cf8dc512069670d15eb29a25c1ffffd8b51abc973a",
+        "raw_sha256": "7ae84682ac52e5cf0873c288f7c5faa36e1604445f5bf578edda2fc0136cad2c"
+      },
+      "total_tests": 8
+    },
+    {
+      "id": "ledger",
+      "command": "swift run --disable-sandbox --package-path Tools/SetzerTools setzer-tools lint-ledger --summary",
+      "exit_code": 0,
+      "result": "passed",
+      "summary": "427 reference entries map to 168 planned native rules.",
+      "log": {
+        "path": "ledger.log.gz",
+        "sha256": "1dfe668fdc0273e2b2bcc7c009a1d56449b54d9fec54eaf28ba81990f887c06b",
+        "raw_sha256": "6ecb27e267865bfd6b46d0572cad84dc9c92834567b071cd65717b0d60b5b1e3"
+      }
+    },
+    {
+      "id": "docs",
+      "command": "swift run --disable-sandbox --package-path Tools/SetzerTools setzer-tools build-docs",
+      "exit_code": 0,
+      "result": "passed",
+      "summary": "Built six DocC archives with warnings treated as errors.",
+      "log": {
+        "path": "docs.log.gz",
+        "sha256": "6a15468db441b18f661bdba785427bbdc37ef6cabc618a79c7d52c203e77e122",
+        "raw_sha256": "59108083821f83991dab14cfd0a7aa7b11cc4cd940e80fb7755ec3d2f2668ab9"
+      },
+      "archives": 6
+    },
+    {
+      "id": "api",
+      "command": "swift run --disable-sandbox --package-path Tools/SetzerTools setzer-tools check-api --graph-dir .build/documentation/symbolgraph",
+      "exit_code": 0,
+      "result": "passed",
+      "summary": "Public API check: 1540 source declarations across six modules.",
+      "log": {
+        "path": "api.log.gz",
+        "sha256": "f0cb898de89821a9e6ae820f0beb63eecaf7e11c2a4c22b6ad21c0ba28649f2e",
+        "raw_sha256": "05de008247455003900a947707e1ebc725862fa7dc14056715fde8cc2226f775"
+      },
+      "source_declarations": 1540
+    }
+  ],
+  "protected_spec_examples": {
+    "commonmark": 652,
+    "gfm": 672
+  },
+  "source_contract_checks": {
+    "external_runtime_dependencies": 0,
+    "library_foundation_imports": 0,
+    "unchanged_from_base": {
+      "Package.swift": "487c8be674bb24fcb6cccfc8535140bc0cfcb5c17525f6c8d91b07da6a51599c",
+      "LICENSE": "6968d583d45d388a182d458f869eb8a630c798246dbd872e06ffeee266e9aa48",
+      "NOTICE": "1d0c307c82fafa7cde50a79db804c6f5a11740de61e557f96c5f1dfc854d3000",
+      "Tests/SetzerSpecTests/Resources/baseline.json": "ec6a5d8b4ba0171df8783845fc31487c686ed85410ee6e6ee028251dcd7bb4e4",
+      "Docs/API/1.0.0.json": "664311db3610e200557ef2f83ff95b92519982a7f01ffb755108164ba11d82d6",
+      "Docs/API/1.0-candidate.json": "55df1e12291be884e055511486e1daf22712a69fa455d5ac71b69f6148e64305"
+    }
+  },
+  "acceptance_correction": {
+    "id": "F3-input-model-identity",
+    "status": "fixed",
+    "commit": "75fde6a1af3337fddeb0e78990deb03aa5d214d2",
+    "description": "Overrides and containing layers retain exact pattern bytes when compared or hashed; the earlier F3 fix covered matching and compiled configurations only.",
+    "regression_log": {
+      "path": "override-identity-red.log.gz",
+      "sha256": "d51af37df136fc85a2fbbf7f9d95a821780260e7feff4d07fb36518102b35c5f",
+      "raw_sha256": "9609f23a986995bee6484b507926204c3ffc4997d873711e6a8c7a680d227880"
+    },
+    "pre_fix_source": "d1d3ca8056ab22abec8e87852595a8159bc4aa09"
+  },
+  "publication": {
+    "latest_published_release_observed": "v1.0.0",
+    "wp23b_push_performed": false,
+    "wp23b_pr_opened": false,
+    "latest_successful_ci_observed": {
+      "run": 47534124148,
+      "commit": "6d26a131327161d47b9a3fb108a826cb6de45f08",
+      "covers_tested_source": false
+    },
+    "swift_package_index": {
+      "url": "https://swiftpackageindex.com/kerker00/GMSetzer",
+      "displayed_release": "v1.0.0",
+      "displayed_update_date": "2026-11-25",
+      "covers_tested_source": false
+    }
+  },
+  "not_run": [
+    "minimum Swift 6.2",
+    "Linux aarch64",
+    "Apple cross-builds and minimum-OS runtime checks",
+    "fresh anonymous HTTPS exact-version consumer",
+    "new seven-reference executions",
+    "full benchmarks and 5 MB timing gate",
+    "CI workflow dispatch",
+    "tags/releases/publication"
+  ],
+  "log_redaction": [
+    "checkout and home paths replaced",
+    "temporary paths replaced",
+    "connection details not retained"
+  ]
+}

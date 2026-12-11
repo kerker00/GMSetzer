@@ -2448,6 +2448,12 @@ and the facade performs no editor/file writes. `MarkdownLintError` belongs to
 the single-pass `lint` facade's runtime parser/cancellation/source-limit errors;
 fix-all represents those conditions in its result issues.
 
+The [WP23b acceptance receipt](Validation/L11/review-corrections/acceptance.json)
+records full Debug/Release runs at `75fde6a`: 592 tests each on macOS arm64 /
+Swift 6.4.2 and Linux x86_64 / Swift 6.4.3, plus DocC/API and repository-tool
+checks. This is correction-package evidence; WP25 platform/performance and
+WP26 release gates remain separate.
+
 ### markdownlint aliases
 
 **Unreleased, WP24.** `.markdownlint` enables all 53 active rules frozen at
