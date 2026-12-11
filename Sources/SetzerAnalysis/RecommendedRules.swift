@@ -128,16 +128,17 @@ struct RecommendedRule: LintRule {
     }
 
     var messages: [LintMessageTemplate] {
-        [("name", name), ("explanation", explanation), ("finding", finding),
+        let standard: [(String, (String, String))] = [("name", name), ("explanation", explanation), ("finding", finding),
          ("fix", ("Apply the proposed source correction.", "Vorgeschlagene Quelltextkorrektur anwenden.")),
          ("review", ("This edit can change meaning or structure and needs review.", "Diese Änderung kann Bedeutung oder Struktur ändern und muss geprüft werden."))]
-            .map { LintMessageTemplate(id.rawValue + "." + $0.0, english: $0.1.0, german: $0.1.1) }
-        + options.map { LintMessageTemplate(id.rawValue + ".option." + $0.0, english: $0.3, german: $0.4) }
-        + (id == .blankLinesAroundHeadings ? Self.headingBlankLineMessages : [])
-        + (id == .documentSchema ? LintDataMessages.templates : [])
-        + (id == .frontmatterRequiredFields ? Self.frontmatterDefaultMessages : [])
-        + (id == .forbiddenTerms ? Self.metricReplacementMessages : [])
-        + MarkdownlintProfile.messages(descriptor)
+        var result = standard.map { LintMessageTemplate(id.rawValue + "." + $0.0, english: $0.1.0, german: $0.1.1) }
+        result += options.map { LintMessageTemplate(id.rawValue + ".option." + $0.0, english: $0.3, german: $0.4) }
+        if id == .blankLinesAroundHeadings { result += Self.headingBlankLineMessages }
+        if id == .documentSchema { result += LintDataMessages.templates }
+        if id == .frontmatterRequiredFields { result += Self.frontmatterDefaultMessages }
+        if id == .forbiddenTerms { result += Self.metricReplacementMessages }
+        result += MarkdownlintProfile.messages(descriptor)
+        return result
     }
 
     func message(_ suffix: String, _ text: String, _ arguments: [String: SyntaxValue] = [:]) -> DiagnosticMessage {

@@ -1131,8 +1131,8 @@ Keep the remaining work compact and source-scoped:
 library-only build with `swift test -c release` for both existing OS lanes. Debug
 and repository-tool tests remain, and the documentation job reports Swift and
 Xcode versions before DocC/API checks. Manual/reusable triggers, read-only
-permissions, pinned actions, OS matrix and timeouts are unchanged. No library,
-manifest, protected baseline or frozen API source changes accompany this step.
+permissions, pinned actions, OS matrix and timeouts are unchanged. The manifest,
+protected baseline and frozen API files remain unchanged.
 
 The [preparation receipt](Validation/L11/platforms/wp25a-preparation.json)
 records the workflow hash, scope and local inventory. Only usable Xcode 27.2 /
@@ -1146,9 +1146,15 @@ Local validation: Ruby 2.6.10/Psych parses the workflow; checks confirm both tes
 configurations, the retained tool/DocC/API jobs, unchanged triggers/permissions
 and pinned action commits. `swift test --disable-sandbox --package-path
 Tools/SetzerTools` passes 103 tests in 18 suites on the existing Mac. The changed
-CI definition has not been dispatched; actual toolchain versions, full test
-counts and exact-source CI receipts must be retained after execution. New-branch
-push and PR creation still follow the owner's approval rule.
+first CI dispatch at `b3f44dc` exposed two Swift 6.2 type-checker timeouts in
+`RecommendedRules.messages` and the new-frontmatter byte expression. The
+correction splits both concatenations into typed sequential operations, retaining
+message order and exact output bytes. The complete CI matrix is the compiler
+regression check; actual toolchain versions, full test counts and exact-source
+receipts remain required from the corrected run.
+[PR #70](https://github.com/kerker00/GMSetzer/pull/70) and CI dispatch have the
+owner's explicit approval. The first run was cancelled after the Linux failure
+while both Mac jobs were still queued; it is not acceptance evidence.
 
 ## Requirements
 
