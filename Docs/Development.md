@@ -130,7 +130,7 @@ a separately named GFM fixture completes recommended analysis at all three
 sizes, while the historical 5 MB `mixed-v1` control still reaches the finding
 limit. The [preparation receipt](Validation/L11/performance/wp25d1-preparation.json)
 freezes hashes, actual sizes and completeness; it contains no timing samples.
-Push/PR and merge remain pending. WP25d measurement drivers, all-rule/workspace/
+PR #73 is open and awaits owner merge. WP25d measurement drivers, all-rule/workspace/
 fix scopes, authorized timings and WP26 release preparation remain open.
 1.1 is not release-accepted.
 Full benchmarks/long differential campaigns require the owner's
@@ -799,7 +799,7 @@ Checkpoint updated on 11 December 2026 for a short next-session restart:
   removed locally/remotely after containment checks. The independent-client
   [receipt](Validation/L11/platforms/wp25c-execution.json) remains exact-source
   evidence, not a 1.1 release publication.
-- **WP25d1 passed locally; push/PR pending owner approval.** Keep
+- **WP25d1 passed; PR #73 awaits owner merge.** Keep
   `bench/lint-inputs-wp25d1` active in the owner's normal directory until its
   confirmed merge. New tooling only: `LintWorkload`, `LintQualificationProbe`
   and focused tests. Root library/Tests/manifest/API and tool lockfile are
@@ -1341,7 +1341,8 @@ verdict. The recommended additional-analysis goals stay 5/50/250 ms; parse and
 host I/O remain separate, while any facts/indexes constructed by the analyzer
 count inside its time. Composed all-service timing has its own unchanged
 10/200/1000 ms goal. No full 5 MB timing gate is closed here. WP25d1 is locally
-complete pending push/PR and owner merge; remaining WP25d and WP26 gates stay open.
+complete; [PR #73](https://github.com/kerker00/GMSetzer/pull/73) awaits owner merge.
+Remaining WP25d and WP26 gates stay open.
 
 ## Requirements
 
