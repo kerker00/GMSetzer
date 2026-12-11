@@ -130,7 +130,7 @@ a separately named GFM fixture completes recommended analysis at all three
 sizes, while the historical 5 MB `mixed-v1` control still reaches the finding
 limit. The [preparation receipt](Validation/L11/performance/wp25d1-preparation.json)
 freezes hashes, actual sizes and completeness; it contains no timing samples.
-PR #73 is open and awaits owner merge. WP25d measurement drivers, all-rule/workspace/
+PR #73 merged as `dcfbef6`; its branch was verified merged and removed locally/remotely. WP25d measurement drivers, all-rule/workspace/
 fix scopes, authorized timings and WP26 release preparation remain open.
 1.1 is not release-accepted.
 Full benchmarks/long differential campaigns require the owner's
@@ -799,16 +799,16 @@ Checkpoint updated on 11 December 2026 for a short next-session restart:
   removed locally/remotely after containment checks. The independent-client
   [receipt](Validation/L11/platforms/wp25c-execution.json) remains exact-source
   evidence, not a 1.1 release publication.
-- **WP25d1 passed; PR #73 awaits owner merge.** Keep
-  `bench/lint-inputs-wp25d1` active in the owner's normal directory until its
-  confirmed merge. New tooling only: `LintWorkload`, `LintQualificationProbe`
+- **WP25d1 passed and merged.** PR #73 merged as `dcfbef6`; its branch was
+  verified merged and removed locally/remotely. Continue WP25d2 on a new branch
+  in the owner's normal directory, preserving owner changes. New tooling only: `LintWorkload`, `LintQualificationProbe`
   and focused tests. Root library/Tests/manifest/API and tool lockfile are
   unchanged. Two tests (including three parameter cases) pass; Release
   preflight verifies 100395 / 1000081 / 5000249 bytes with 1 / 18 / 91 findings,
   all complete. Mixed-v1 stays unchanged and partial at 5 MB / 10000 findings.
   [Receipt](Validation/L11/performance/wp25d1-preparation.json) retains source,
   binary/input hashes and redacted logs. Zero benchmark samples; no gate passed.
-- **Next after merge: WP25d2 recommended measurement driver.** Keep all old
+- **Next: WP25d2 recommended measurement driver.** Keep all old
   nine-case controls; add the exact new inputs with completeness/hash/sample
   guards. Build/list only before approval. Then extend native-all, workspace
   and fix scopes in separate small changes (WP25d3), followed by an explicitly
@@ -1341,7 +1341,7 @@ verdict. The recommended additional-analysis goals stay 5/50/250 ms; parse and
 host I/O remain separate, while any facts/indexes constructed by the analyzer
 count inside its time. Composed all-service timing has its own unchanged
 10/200/1000 ms goal. No full 5 MB timing gate is closed here. WP25d1 is locally
-complete; [PR #73](https://github.com/kerker00/GMSetzer/pull/73) awaits owner merge.
+complete; [PR #73](https://github.com/kerker00/GMSetzer/pull/73) merged as `dcfbef6`.
 Remaining WP25d and WP26 gates stay open.
 
 ## Requirements
