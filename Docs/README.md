@@ -74,7 +74,7 @@ cross-builds do not establish minimum-OS runtime or consumer UI behavior.
 A separate [independent consumer receipt](Validation/L11/platforms/wp25c-execution.json)
 records all six products resolved anonymously over HTTPS at public revision
 `5d142ff` and seven public API smoke groups passing in Debug/Release on macOS
-with Swift 6.4.2. WP25c is locally complete pending merge; the revision is an
+with Swift 6.4.2. WP25c merged through PR #72 as `bec65bd`; the revision is an
 unreleased development source, not a 1.1 release tag.
 
 The frozen source API inventory is [API/1.0.0.json](API/1.0.0.json). Its module

@@ -103,7 +103,8 @@ runtime behavior.
 
 An [independent HTTPS SwiftPM client](Docs/Validation/L11/platforms/wp25c-execution.json)
 also passes seven public API smoke groups in Debug and Release at exact public
-revision `5d142ff`, importing all six products. This WP25c evidence awaits merge.
+revision `5d142ff`, importing all six products. This WP25c evidence
+merged through PR #72 as `bec65bd`.
 
 Before 1.1 is ready, measured performance acceptance (WP25d) and release
 preparation (WP26) remain. **The published release
