@@ -145,7 +145,15 @@ known unsupported paragraph projection. The
 [receipt](Validation/L11/performance/wp25d3a-preparation.json) records three
 passing tests and Release preflight, without timings. PR #75 merged as
 `6bfc4ca`; its branch was verified merged and removed locally/remotely; full-size native coverage, workspace/fix scopes, measured acceptance
-and WP26 remain open. 1.1 is not release-accepted.
+and WP26 remain open. WP25d3b now prepares a separately named code-heavy
+native candidate and its three-case Release timing executable on
+`bench/lint-native-code-wp25d3b`. Reports complete through 5 MB with all 168
+native defaults; the old prose-heavy/footnote controls remain partial. Both
+new and existing direct-driver scopes validate in list-only mode. The
+[receipt](Validation/L11/performance/wp25d3b-preparation.json) records four corpus
+tests and 111 tool tests, without timings. Push/PR/merge and scope review remain
+pending; this is not a prose-heavy or exhaustive-feature acceptance verdict.
+1.1 is not release-accepted.
 Full benchmarks/long differential campaigns require the owner's
 confirmation under the existing workflow; source-only preparation does not
 authorize a tag or publication. Linux aarch64, fresh anonymous-clone and
@@ -819,25 +827,28 @@ Checkpoint updated on 11 December 2026 for a short next-session restart:
   removed locally/remotely after containment checks. The twelve-case recommended/
   control driver and its input contract remain unchanged.
 - **WP25d3a preparation merged.** PR #75 merged as `6bfc4ca`; its branch was
-  verified merged and removed locally/remotely. Continue on a new task branch
-  in the owner's normal directory, preserving owner changes. New `NativeLintWorkload` and `NativeLintQualificationProbe`
-  select all 168 native IDs at catalogue defaults, with explicit host facts.
-  [Receipt](Validation/L11/performance/wp25d3a-preparation.json): 168 individually
-  complete small-input cases; combined 100324 bytes/995 findings and 1000130
-  bytes/9739 findings complete; 5000167 bytes/10000 findings partial. Three
-  focused tests pass, including three size cases. Zero timing samples.
-- The 5 MB native case reaches the finding cap and exposes paragraph-projection,
-  schema and block allowances. The separate footnote control retains unsupported
-  paragraph indentation and deferred suppression audit. Neither is full-coverage
-  acceptance. The primary ASCII input has no footnotes; registered extensions
-  and 168 enabled IDs alone do not prove every syntax/option path.
-- **Next:** review/prepare an eligible large-native scope without
-  hiding these partial controls, disabling rules or silently widening bounds.
-  Then add separate large-workspace and fix scopes, integrate reviewed cases
-  with the driver, and obtain explicit approval before timing (WP25d4). Root
-  Sources/Tests/manifest/API, old corpus/driver and Tools lockfile are unchanged;
-  only the development manifest adds a local probe target. New tool minimum-
-  Swift/Linux checks and WP26 remain open.
+  removed locally/remotely after containment checks. The old native-default
+  prose-heavy 5 MB/footnote controls and their byte hashes remain unchanged.
+- **WP25d3b pushed; [PR #76](https://github.com/kerker00/GMSetzer/pull/76) awaits owner merge.** Implementation commit: `da56074`. Keep
+  `bench/lint-native-code-wp25d3b` active in the owner's normal directory until
+  confirmed merge. Separate `native-code-heavy-v1`: a fixed 16711-byte mixed
+  prefix plus mostly opaque code, with all 168 native defaults and the same
+  host facts. Complete at 100048/1000036/5000032 bytes, 174 findings each.
+  This is low-node-density code coverage, not a repair/replacement of the
+  prose-heavy/footnote limits or a universal full-native 5 MB verdict.
+- The [receipt](Validation/L11/performance/wp25d3b-preparation.json) records four
+  corpus tests in two suites (including old partial controls), 111 maintenance
+  tests in 20 suites, real Release builds/listings and direct-driver validation:
+  three new cases with `--native-code-heavy`, original twelve cases without it.
+  Status is `listed-only`, zero measured cases/samples. Hash contracts, source/
+  binary identities and original-control hashes are retained. The candidate
+  needs reviewed scope adoption before timing acceptance.
+- **Next after merge:** prepare large-workspace and fix scopes separately,
+  retaining explicit disposition of the old text/footnote limits. Integrate the
+  reviewed matrix and obtain explicit timing approval (WP25d4). Root library/
+  Tests/manifest/API, old corpus bytes, old timing definitions/contract and
+  Tools lockfile are unchanged. New minimum-Swift/Linux tool checks, full
+  prose-heavy native coverage and WP26 remain open.
 - Use Codex assistance trailers. Local restricted checks use a writable module
   cache under `/private/tmp` and `swift test --disable-sandbox`. Do not repeat
   unchanged-source runs for documentation-only updates. The existing PowerG5
@@ -1175,7 +1186,7 @@ Keep the remaining work compact and source-scoped:
 | WP25a | Minimum Swift: full Debug/Release library/spec tests and tool tests on the existing macOS/Linux CI matrix; DocC/API with its actual toolchain recorded. | Passed at `305e856`, CI `48781174188`; PR #70 merged as `dc199f5` |
 | WP25b | Build the declared Apple targets with available SDKs and deployment floors. Keep build proof separate from minimum-OS runtime/UI proof. | Seven Release variants passed at `2a1ef33`; PR #71 merged as `5d142ff` |
 | WP25c | Build an independent consumer from anonymous HTTPS at an exact public revision, outside this workspace and without sibling-checkout dependencies. | Passed locally at public revision `5d142ff`, seven API groups in Debug/Release; PR #72 merged as `bec65bd` |
-| WP25d | Freeze full-document inputs and runtime identity; measure recommended/all-rule, workspace and fix costs in their declared scopes. Close the full 5 MB gate without treating a finding-limited pass as complete or widening the ceilings. | WP25d1/d2 merged; WP25d3a native profile classified locally (5 MB partial); remaining eligibility/scopes and authorized measurements pending |
+| WP25d | Freeze full-document inputs and runtime identity; measure recommended/all-rule, workspace and fix costs in their declared scopes. Close the full 5 MB gate without treating a finding-limited pass as complete or widening the ceilings. | WP25d1/d2/d3a merged; separate code-heavy native candidate/driver validated locally; old text control partial, remaining scopes/timings pending |
 
 **WP25a qualification, 11 December 2026.** On
 `ci/lint-minimum-swift-wp25a`, `.github/workflows/ci.yml` replaces the optimized
@@ -1495,6 +1506,85 @@ and existing allowances. Large-workspace and fix cases remain separate next
 changes. Actual timing needs the later explicit approval.
 [PR #75](https://github.com/kerker00/GMSetzer/pull/75) merged as `6bfc4ca`;
 remaining WP25d and WP26 gates stay open.
+
+**WP25d3b separately scoped native code-heavy candidate, 11 December 2026.**
+`NativeCodeLintWorkload` generates `native-code-heavy-v1`: the unchanged native
+profile's first complete 16711-byte mixed prefix followed by an opaque Swift
+code fence. Its repeated 73-character `print` lines are Markdown content and
+are never executed. Fences and final line endings remain complete. This freezes
+a distinct low-node/prose-density candidate, rather than altering the existing
+prose-heavy input or processing allowances:
+
+| Nominal size | Actual bytes | Opaque code payload bytes | Findings | Completeness |
+| --- | ---: | ---: | ---: | --- |
+| 100 KB | 100048 | 83324 | 174 | Complete, no skipped rules |
+| 1 MB | 1000036 | 983312 | 174 | Complete, no skipped rules |
+| 5 MB | 5000032 | 4983308 | 174 | Complete, no skipped rules |
+
+All 168 native IDs remain enabled at catalogue defaults, with exactly WP25d3a's
+parser implementations, syntax details, key/title/timestamp, whole-source paste
+range, minimal object schema, synthetic UTF-8/4 callback and single closed
+workspace/receipt facts. No options are overridden or rules disabled. Mostly
+opaque code naturally leaves some syntax/option/default paths without work;
+this is not exhaustive feature coverage or all-native worst-case cost. The
+same runtime still reports the original 5000167-byte prose-heavy input partial
+at 10000 findings, with projection/schema/block allowance skips, and the separate
+footnote control incomplete. Final preflight reproduces their exact prior
+input hashes. Neither control is replaced, relabelled or counted as full coverage.
+
+`NativeLintBenchmarks` registers the three code-heavy cases separately from
+`LintBenchmarks`' twelve cases. Parse, schema/context preparation and input
+fingerprints are setup. One-document workspace fact/index construction, rule
+execution, the synthetic callback and per-iteration eligibility checks count
+inside native analysis. Each iteration requires a complete one-document report,
+unchanged finding/cross-document counts and no skipped rules, directive or coded
+workspace issues. It is an analysis scope, not the composed all-services gate.
+
+The direct driver selects this scope only with `--native-code-heavy`, loading
+its independent frozen SHA-256/SHA-512/byte/distribution/configuration contract.
+It checks 168 selected IDs, one supplied document, complete reports and exact
+finding/context metadata. A native/recommended mode mismatch is rejected;
+default invocation retains the original twelve-case contract. Both paths retain
+clean-committed-source requirements for `--run`, nonempty/valid sample guards,
+per-process inventory identity and source/binary hash checks. CLI, validator,
+selected benchmark source, input contract and shared corpus source are included
+in measurement digests.
+
+Validation on the existing M2 / macOS 27.2.1 / Xcode 27.2 / Swift 6.4.2:
+four focused corpus tests in two suites pass (three size cases for each profile),
+including opaque-code range/byte checks and the old complete/partial/footnote
+controls. All 111 maintenance-tool tests in 20 suites pass, including native/
+recommended separation and changed hashes, code distribution, 168-rule count,
+workspace/document/finding/configuration fields and completeness. Real Release
+build/list succeeds for both targets; both Release direct-driver invocations
+return `listed-only`, with 3/12 cases respectively, empty measured-case arrays
+and unchanged source/binary digests. No real BenchmarkTool `run` command or
+sampling series was executed. Logs' development-test/build durations and
+synthetic parser-test metrics do not establish latency.
+
+```sh
+swift run --package-path Tools --configuration release NativeLintQualificationProbe --code-heavy --output /private/tmp/new-native-code-preflight
+swift package --package-path Tools benchmark list --target NativeLintBenchmarks
+swift run --package-path Tools/SetzerTools --configuration release setzer-tools lint-benchmarks --native-code-heavy --tool /absolute/release/bin/BenchmarkTool --binary /absolute/release/bin/NativeLintBenchmarks --output /private/tmp/new-native-code-list
+```
+
+The [receipt](Validation/L11/performance/wp25d3b-preparation.json) retains exact
+commands, input/source/binary/allocator hashes, scope distribution, controls,
+raw listing receipts and compressed logs. Generated input bytes stay under
+`/private/tmp`. The shared metadata encoder is used by probe and benchmark;
+Python independently verifies input SHA-256/SHA-512. Root Sources/Tests/manifest/
+API, ledger/licences, previous generators/input bytes, previous twelve benchmark
+definitions/contract and Tools lockfile are unchanged. The development manifest
+adds only a local benchmark target; no library dependency is added. Unchanged
+full library/DocC/API runs were not repeated; new minimum-Swift/Linux tool
+validation remains open.
+
+WP25d3b is pushed in [PR #76](https://github.com/kerker00/GMSetzer/pull/76), pending owner merge. The code-heavy
+candidate requires explicit reviewed scope adoption before an acceptance
+verdict. No recommended or composed-service allowance is widened, no native
+prose-heavy 5 MB or footnote limitation is resolved, and no timing gate is
+closed here. Separate large-workspace/fix scopes, explicit measured-run approval
+(WP25d4) and WP26 remain open.
 
 ## Requirements
 

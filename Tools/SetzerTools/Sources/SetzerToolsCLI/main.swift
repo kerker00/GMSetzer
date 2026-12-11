@@ -32,7 +32,7 @@ let usage = """
       hardening-benchmarks --tool <exe> --binary <exe> --output <dir> [--swift <exe>]
                 [--timeout-seconds <s>] --list|--smoke|--run-all
                                      run the 69-case hardening series
-      lint-benchmarks --tool <exe> --binary <exe> --output <dir> [--run]
+      lint-benchmarks --tool <exe> --binary <exe> --output <dir> [--native-code-heavy] [--run]
                                      list or measure the nine Lint benchmark cases
       fuzz-linux --output <dir> [--seconds <n>]
                                      run the libFuzzer campaign (Linux)
@@ -211,9 +211,10 @@ func execute(_ arguments: [String]) async throws -> Int32 {
                                                         mode: chosen[0].1)
         return passed ? 0 : 1
     case "lint-benchmarks":
-        let parsed = try Arguments(rest, valued: ["--tool", "--binary", "--output"], flags: ["--run"])
+        let parsed = try Arguments(rest, valued: ["--tool", "--binary", "--output"], flags: ["--run", "--native-code-heavy"])
         try BenchmarkRunners.Lint.run(tool: try parsed.required("--tool"), binary: try parsed.required("--binary"),
-                                      output: try parsed.required("--output"), measure: parsed.flags.contains("--run"))
+                                      output: try parsed.required("--output"), measure: parsed.flags.contains("--run"),
+                                      nativeCodeHeavy: parsed.flags.contains("--native-code-heavy"))
     case "fuzz-linux":
         let parsed = try Arguments(rest, valued: ["--output", "--seconds"], flags: [])
         try FuzzCampaign.run(output: try parsed.required("--output"), seconds: try parsed.number("--seconds", default: 180))

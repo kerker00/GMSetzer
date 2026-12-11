@@ -69,6 +69,13 @@ let package = Package(
             path: "Benchmarks/HardeningBenchmarks",
             plugins: [.plugin(name: "BenchmarkPlugin", package: "package-benchmark")]
         ),
+        .executableTarget(
+            name: "NativeLintBenchmarks",
+            dependencies: ["BenchmarkCorpus", .product(name: "GMSetzer", package: "GMSetzer"),
+                           .product(name: "Benchmark", package: "package-benchmark")],
+            path: "Benchmarks/NativeLintBenchmarks",
+            plugins: [.plugin(name: "BenchmarkPlugin", package: "package-benchmark")]
+        ),
         // GMSetzer Lint analysis cost over an already parsed document (WP06).
         .executableTarget(
             name: "LintBenchmarks",
