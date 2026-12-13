@@ -81,4 +81,43 @@ struct DocumentSchemaLimitsTests {
         #expect(changed.findings.first?.diagnostic.message.key == "gmsetzer.lint.data.enum")
         #expect(changed.findings.first?.fixes.isEmpty == true)
     }
+
+    @Test func allTitlesShareTheByteAllowanceIncludingEmptyFinalTitles() throws {
+        let rule = try schema()
+        let first = String(repeating: "a", count: 32_755)
+        let second = String(repeating: "é", count: 16_377) + "b"
+        for extra in ["", "x"] {
+            let reference = rule.validate(instance([first, second + extra]))
+            let result = try report("# " + first + "\n\n# " + second + extra + "\n", schema: rule)
+            #expect(reference.isComplete == extra.isEmpty)
+            #expect((result.completeness == .complete) == reference.isComplete)
+            #expect(result.findings.isEmpty)
+        }
+        let title = String(repeating: "x", count: 65_510)
+        let reference = rule.validate(instance([title, ""]))
+        let result = try report("# " + title + "\n\n# <b></b>\n", schema: rule)
+        #expect(reference.isValid && result.completeness == .complete && result.findings.isEmpty)
+    }
+
+    @Test func metadataBytesStillConsumeTheFullInstanceAllowance() throws {
+        let rule = try schema()
+        // Root member names (16), heading keys (9), metadata key/value (2).
+        let title = String(repeating: "x", count: 65_509)
+        for extra in ["", "x"] {
+            let result = try report("---\na: b\n---\n\n# " + title + extra + "\n", schema: rule)
+            #expect((result.completeness == .complete) == extra.isEmpty)
+            #expect(result.findings.isEmpty)
+            #expect(result.skippedRules.isEmpty == extra.isEmpty)
+        }
+    }
+
+    @Test func largeSourceSpellingDoesNotReplaceTheDecodedByteLimit() throws {
+        let rule = try schema()
+        for title in [String(repeating: "&amp;", count: 20_000),
+                      "<span title=\"" + String(repeating: "x", count: 100_000) + "\">ok</span>"] {
+            #expect(title.utf8.count > 65_536)
+            let result = try report("# " + title + "\n", schema: rule)
+            #expect(result.completeness == .complete && result.findings.isEmpty && result.skippedRules.isEmpty)
+        }
+    }
 }

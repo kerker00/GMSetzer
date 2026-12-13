@@ -1797,6 +1797,20 @@ including the unchanged 65,536-byte, depth and work limits; it does not establis
 that a large document is supported. Whole-instance enum/agreement observations
 are preserved.
 
+Heading text construction shares the remaining UTF-8 output allowance across
+all titles after reserving the known root/member names. Each decoded text/code
+fragment or break-space is checked before appending; exceeding the allowance
+returns the existing unsupported limit outcome, never truncated schema data.
+HTML and custom subtrees are omitted exactly as in the original plain-text
+projection; link/image children retain their text. Original source spelling is
+not a byte-limit substitute: entity-heavy titles or long ignored tags may fit
+when their decoded text does. Traversal checks cancellation per visited node
+and keeps only a depth-sized sibling stack. The existing tree/semantic strings
+are not copied wholesale. Metadata's own key/value bytes still count in the
+unchanged full validator after heading projection. This bounds accumulated title
+output without adding a separate numeric AST-visit limit or certifying the
+complete instance as valid.
+
 #### Typed metadata subset
 
 `LintMetadataReader.read(document, limits:isCancelled:)` distinguishes absent

@@ -1709,6 +1709,59 @@ observation; this [Linux supplement](Validation/L11/performance/wp25d3e3-linux-s
 closes that execution gap for `4f0cdd2` only. No installation, new environment
 or timing campaign is involved.
 
+##### Bounded schema heading text (local)
+
+The next small WP25d3e4 correction on `bench/lint-workspace-wp25d3c` bounds
+heading-text materialization below the count preflight. Previously, a single
+large decoded title or several titles together could be fully copied before
+the validator rejected their byte total. The new internal `SchemaHeadingText`
+projection reserves the known root/member names from the existing 65,536-byte
+allowance, then shares the remainder across all heading titles. An over-budget
+fragment is rejected before appending; no partial title or reduced instance is
+passed to the schema. Original heading ranges and complete in-bound text remain
+unchanged. Metadata's own key/value bytes stay subject to the unchanged final
+validator; the heading reservation alone is only a necessary lower bound.
+
+Projection retains the existing plain-text semantics: text/code strings and
+space for soft/hard breaks, traversal through ordinary inline containers and
+link/image children, opaque HTML/custom subtrees. Raw source bytes do not replace
+decoded text accounting. A depth-sized sibling stack avoids allocating a pending
+entry for every sibling. Cancellation is checked per visited node, including
+within one heading. No new numeric AST-visit ceiling is introduced; existing
+tree/string storage is outside this output bound. The public validator, default
+limits, source ranges, full-instance enum/agreements, input corpus and finding
+retention are unchanged. The retained 5 MB instance still exceeds the node bound
+and is not made complete by this correction.
+
+Seven additional library tests cover shared title bytes including an empty final
+heading, metadata byte accounting, large entity/HTML source spelling with small
+decoded output, LF/CRLF/CR decoded-title equivalence, nested sibling traversal
+and root boundaries, opaque custom children, early overflow before a wide tail,
+and cancellation within one heading. The frozen native and code-heavy inputs,
+workspace/fix workloads and existing schema fixtures are checked separately.
+
+Final macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3 Debug and
+Release runs each pass all 603 tests in 62 suites plus 13 specification/corpus
+tests, with no Linux exclusions. The four selected development-tool suites pass
+13 tests. Six DocC archives build with warnings as errors; the frozen API check
+passes at 1,540 current declarations. The rebuilt native preflight inventory
+and all five retained input SHA-256 values match the preceding node-only packet
+exactly; no combined finding/completeness/skip outcome is changed.
+
+PowerG5 first validates the previously missing node-only checkpoint separately,
+then verifies its entire 239-file source inventory before applying a four-file
+source/test delta. All 241 final files match local SHA-256 values before the
+new Debug/Release runs. Only Package.swift, Sources, Tests and the previously
+explicitly authorized unchanged ledger are present in the transfer; no Tools,
+licence files, Git data or credentials. Existing tools and the task's own
+working directory are reused. Minimum Swift 6.2 and final-source Apple/client/
+release qualification remain open. No latency or peak-RSS verdict is inferred
+from test/build durations.
+
+Final execution evidence and qualification gaps are recorded in the
+[heading-text receipt](Validation/L11/performance/wp25d3e4-schema-heading-text.json).
+No benchmark sampling, push, PR, tag or publication is part of this correction.
+
 **WP25a qualification, 11 December 2026.** On
 `ci/lint-minimum-swift-wp25a`, `.github/workflows/ci.yml` replaces the optimized
 library-only build with `swift test -c release` for both existing OS lanes. Debug
