@@ -1788,6 +1788,15 @@ Missing metadata may receive a new YAML block only from an explicit host value
 or configured default; BOM and line endings are preserved. Comments outside an
 edited range remain verbatim; collection edits containing comments are withheld.
 
+The document-schema instance retains all headings even when the schema does
+not declare a `headings` property. A count preflight stops before title
+projection when the root, array and heading objects alone necessarily exceed
+the unchanged 10,000-data-node allowance (3,333 headings). Metadata can consume
+additional nodes. Passing this preflight still requires full instance validation,
+including the unchanged 65,536-byte, depth and work limits; it does not establish
+that a large document is supported. Whole-instance enum/agreement observations
+are preserved.
+
 #### Typed metadata subset
 
 `LintMetadataReader.read(document, limits:isCancelled:)` distinguishes absent

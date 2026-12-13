@@ -1224,7 +1224,7 @@ coverage corrections and performance failures determine the remaining effort.
 The separate parser-throughput branch and consuming-editor UI work stay outside
 this release path.
 
-**WP25d3c workspace preparation, 12 December 2026 (local, uncommitted).**
+**WP25d3c workspace preparation, 12 December 2026 (locally committed; not merged).**
 Branch `bench/lint-workspace-wp25d3c` starts at `a94c031`, retaining the preceding
 release-plan documentation commit above local `origin/main` (`4c79304`). This
 packet changes development tools and this handbook; library runtime/API,
@@ -1305,10 +1305,10 @@ Tools/.build/release/WorkspaceLintQualificationProbe --list --documents 1000 --o
 Tools/.build/release/WorkspaceLintQualificationProbe --preflight --documents 10000 --output /private/tmp/new-workspace-preflight-10000
 ```
 
-**WP25d3d fix preparation, 12 December 2026 (local, uncommitted).**
+**WP25d3d fix preparation, 12 December 2026 (locally committed; not merged).**
 On the owner's instruction to continue, this separate tool packet is added to
-the active `bench/lint-workspace-wp25d3c` checkout, preserving the uncommitted
-workspace packet. Neither packet is merged. Earlier receipts retain the exact
+the active `bench/lint-workspace-wp25d3c` checkout, preserving the workspace
+packet. Neither packet is merged. Earlier receipts retain the exact
 source/manifest identities at their own checkpoint; the d3d receipt identifies
 the combined development manifest and new fix sources. Runtime Sources, root
 manifest/Tests, API and existing timing definitions are unchanged.
@@ -1499,7 +1499,7 @@ publication occurred. No release-boundary exception has been approved.
 ##### Footnote paragraph-projection correction (local)
 
 On 12 December 2026 the owner requested implementation of the first WP25d3e
-correction. It remains uncommitted on `bench/lint-workspace-wp25d3c`, alongside
+correction. It is saved locally on `bench/lint-workspace-wp25d3c`, alongside
 the preserved workspace/fix preparation. The preceding coverage report is a
 historical **pre-correction** snapshot; its footnote observation is superseded
 by the new execution receipt below, not edited retroactively into a pass.
@@ -1581,7 +1581,7 @@ On 12 December 2026 the owner requested the next bounded native-prose step.
 This local WP25d3e2 packet isolates `empty-section`'s structural work from
 unnecessary paragraph projection. It does not change schema validation,
 duplicate-paragraph processing, finding retention, input bytes or acceptance
-ceilings. Work remains uncommitted on `bench/lint-workspace-wp25d3c` alongside
+ceilings. Work is saved locally on `bench/lint-workspace-wp25d3c` alongside
 the previous preparation and footnote correction.
 
 Previously, `empty-section` requested full `MetricFacts`: all paragraph/heading/
@@ -1656,6 +1656,47 @@ No benchmark sampling, push, PR, tag or publication is part of this packet.
 Minimum Swift 6.2 and final-source Apple/client/release qualification remain open.
 The next separate design must address schema and workspace projection costs
 without suppressing findings, weakening validation or silently changing budgets.
+
+##### Schema node preflight (local)
+
+On 13 December 2026 the owner requested a reviewable checkpoint followed by a
+small schema step. Five separate local commits save workspace preparation
+(`d70078c`), fix preparation (`7a98012`), the historical coverage review
+(`ac8db1c`), footnote geometry (`b347245`) and structural section facts
+(`8f891f3`). Their source/artifact identities match the retained receipts;
+historical receipts retain their original uncommitted status and documentation
+hashes. The branch remains active in the normal checkout. These commits have
+not been pushed or merged; the published release is still 1.0.0.
+
+The next WP25d3e3 change adds a necessary node-count preflight to
+`document-schema`. The derived root object and headings array cost two data
+nodes; each heading costs three more (object, level, text). At 3,333 headings,
+even without metadata, the instance necessarily exceeds the existing 10,000-node
+allowance. Analysis now stops with the existing schema-validation-stopped /
+limit-exceeded unsupported outcome before materializing any heading titles for
+such an instance. Cancellation is checked during both the count scan and the
+remaining heading construction. The scan stops at the first certain overflow.
+
+This is an allocation-avoidance correction, not a larger supported schema scope.
+Under the bound, the same full instance still goes to the unchanged public
+validator: metadata, decoded title bytes, keys, depth, checks, enum and agreements
+remain subject to its existing semantics and limits. Metadata can exhaust the
+shared allowance sooner; the count preflight does not certify validity. Title
+projection below the heading-count bound remains eager and is not newly bounded
+by this patch. No selected-field shortcut, empty headings substitution, higher
+allowance, new public API or timing acceptance is introduced.
+
+Four additional library tests cover 3,332/3,333 headings against independently
+supplied public-validator data, metadata at 10,000/10,001 aggregate nodes,
+65,536/65,537 UTF-8 bytes and whole-instance enum observations. The retained
+5,000,167-byte native input is also tested with schema alone, independently of
+its finding cap: its headings necessarily exceed the node allowance and the
+schema outcome remains incomplete. The combined native outcomes remain the
+same. Resolving full large-document schema coverage and workspace projection
+is still separate work; mandatory release gates remain open.
+
+Validation evidence and remaining host/toolchain gaps are recorded in the
+[schema receipt](Validation/L11/performance/wp25d3e3-schema-preflight.json).
 
 **WP25a qualification, 11 December 2026.** On
 `ci/lint-minimum-swift-wp25a`, `.github/workflows/ci.yml` replaces the optimized

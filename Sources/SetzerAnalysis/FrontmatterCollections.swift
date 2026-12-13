@@ -139,9 +139,25 @@ extension RecommendedRule {
 
     func metadataSchema(_ facts: RecommendedFacts, _ view: NativeMetadataView, _ setting: LintEffectiveRule, _ sink: inout LintSink) throws {
         guard let schema = facts.context.schema else { return }
+        // The root object and headings array consume two nodes; each heading
+        // adds an object plus its level and text. This necessary lower bound
+        // excludes metadata, which the unchanged validator still accounts for.
+        // Reject certain overflow before projecting any heading text.
+        let maximumHeadings = (LintDataLimits().nodes - 2) / 3
+        var headingCount = 0
+        for index in facts.nodes(.heading) {
+            guard !sink.isCancelled() else { throw LintStop.cancelled }
+            guard case .heading = facts.document.nodes[index].data else { continue }
+            headingCount += 1
+            guard headingCount <= maximumHeadings else {
+                throw LintUnsupportedSyntax(.schemaValidationStopped,
+                    arguments: ["status": .string(LintDataIssueCode.limitExceeded.rawValue)])
+            }
+        }
         var members: [LintMetadataMember] = []
         if let metadata = view.metadata { members.append(.init(name: "metadata", range: metadata.range, node: metadata.root)) }
-        let headings: [LintMetadataNode] = facts.nodes(.heading).compactMap { index in
+        let headings: [LintMetadataNode] = try facts.nodes(.heading).compactMap { index in
+            guard !sink.isCancelled() else { throw LintStop.cancelled }
             let node = facts.document.nodes[index]
             guard case .heading(let level) = node.data else { return nil }
             return .init(.object([

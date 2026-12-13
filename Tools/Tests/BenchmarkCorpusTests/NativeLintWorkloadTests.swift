@@ -43,6 +43,17 @@ struct NativeLintWorkloadTests {
             #expect(result.completeness == .findingLimitReached)
             #expect(report.skippedRules.contains { $0.rule == .crossFileDuplicateContent && $0.reason == .unsupportedSyntax })
             #expect(report.skippedRules.contains { $0.rule == .documentSchema && $0.reason == .unsupportedSyntax })
+            let headingCount = document.nodes.filter {
+                if case .heading = $0.data { true } else { false }
+            }.count
+            #expect(2 + 3 * headingCount > LintDataLimits().maximumNodes)
+            let schemaOnly = try LintWorkspaceAnalyzer.analyze(NativeLintWorkload.snapshot(document),
+                configuration: NativeLintWorkload.configuration(rules: [.documentSchema]).configuration)
+            #expect(schemaOnly.completeness == .incompleteContext)
+            #expect(schemaOnly.documents[0].report.findings.isEmpty)
+            #expect(schemaOnly.documents[0].report.skippedRules.contains {
+                $0.rule == .documentSchema && $0.reason == .unsupportedSyntax
+            })
             #expect(!report.skippedRules.contains { $0.rule == .emptySection })
             #expect(report.skippedRules.contains { $0.rule == .unusedSuppression && $0.reason == .incompleteRun })
             let isolated = try LintWorkspaceAnalyzer.analyze(NativeLintWorkload.snapshot(document),
