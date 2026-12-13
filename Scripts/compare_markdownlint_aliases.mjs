@@ -9,7 +9,7 @@
 //                   production dependencies installed
 //   --check         fail instead of writing when the committed findings differ
 import { createHash } from "node:crypto";
-import { readFile, writeFile } from "node:fs/promises";
+import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -34,7 +34,7 @@ const fixtureFiles = ["recommended-cases", "whitespace-cases", "alias-cases", "l
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const fixtureDirectory = resolve(root, "Tests/SetzerParserTests/LintFixtures");
 const findingsPath = resolve(fixtureDirectory, "markdownlint-reference.json");
-const receiptPath = resolve(root, "Docs/Validation/L11/alias-acceptance.json");
+const receiptPath = resolve(root, ".artifacts/lint-reference/alias-acceptance.json");
 
 const hash = bytes => createHash("sha256").update(bytes).digest("hex");
 const packageBytes = await readFile(resolve(referenceRoot, "package.json"));
@@ -153,6 +153,7 @@ if (check) {
     configurationDivergences: JSON.parse(configurationBytes).filter(item => item.divergence)
       .map(item => ({ name: item.name, reason: item.divergence })),
   };
+  await mkdir(dirname(receiptPath), { recursive: true });
   await writeFile(receiptPath, JSON.stringify(receipt, null, 2) + "\n");
   console.log(`Recorded ${cases.length} reference cases for ${rules.length} rules and ${configurations.length} configurations`);
 }

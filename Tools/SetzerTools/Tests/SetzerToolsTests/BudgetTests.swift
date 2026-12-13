@@ -4,10 +4,24 @@ import Testing
 
 struct ParseBudgetTests {
     typealias Key = ParseBudget.Key
-    let data = Paths.join(repositoryRoot, "Docs/BenchmarkData/M1-B")
+
+    // Synthetic formatter inputs exercise the gate; they are not actual timings.
+    func fixture(_ stage: String = "after") -> String {
+        var rows: [String] = []
+        for profile in ["CommonMark", "GFM"] {
+            for (size, count, control) in [("100 KB", 100_284, 1.0), ("1 MB", 1_000_100, 10.0), ("5 MB", 5_000_500, 50.0)] {
+                for engine in ["GMSetzer", "cmark-gfm (C)"] {
+                    let factor = engine == "cmark-gfm (C)" ? 1.0 : stage == "before" && profile == "CommonMark" ? 3.0 : 1.5
+                    let micros = control * factor * 1000
+                    rows.append("### \(engine) \(profile) parse \(size) (bytes: \(count), corpus: mixed-v1)\n| Time (wall clock) (μs) * | 1 | 1 | \(micros) | 1 | 1 | 1 | 1 | 20 |\n")
+                }
+            }
+        }
+        return rows.joined(separator: "\n")
+    }
 
     func recorded(_ stage: String = "after") throws -> ParseBudget.Results {
-        try ParseBudget.parseResults(Files.text(Paths.join(data, "\(stage).md")))
+        try ParseBudget.parseResults(fixture(stage))
     }
 
     func failures(_ report: JSON) -> [String] { report["failures"]!.array!.map { $0.string! } }
@@ -16,7 +30,7 @@ struct ParseBudgetTests {
         "### GMSetzer CommonMark parse 100 KB (bytes: 100284, corpus: mixed-v1)\n| Time (wall clock) (\(unit)) * | 0 | 0 | \(value) | 0 | 0 | 0 | 0 | 10 |\n"
     }
 
-    @Test func recordedRegressionIsDetectedAndCheckedOptimisationPasses() throws {
+    @Test func syntheticRegressionAndPassingCasesAreDistinguished() throws {
         let before = try ParseBudget.evaluate(recorded("before"))
         let after = try ParseBudget.evaluate(recorded())
         #expect(failures(before).count == 3)
@@ -54,7 +68,7 @@ struct ParseBudgetTests {
         var missing = results
         missing[key] = nil
         #expect(throws: ToolError.self) { try ParseBudget.evaluate(missing) }
-        let raw = try Files.text(Paths.join(data, "after.md"))
+        let raw = fixture()
         #expect(throws: ToolError.self) { try ParseBudget.parseResults(raw + raw) }
         for value in ["nan", "inf", "-1", "0"] {
             #expect(throws: ToolError.self) { try ParseBudget.parseResults(row(value)) }
@@ -201,10 +215,9 @@ struct M2BudgetTests {
 }
 
 struct ProgressiveHTMLBudgetTests {
-    static let evidence = Paths.join(repositoryRoot, "Docs/BenchmarkData/m6-progressive-html/linux-arm64-2026-11-21")
     var rows: JSON
 
-    init() throws { rows = try Files.json(Paths.join(Self.evidence, "summary.json")) }
+    init() { rows = ProgressiveBudgetFixture.rows }
 
     func index(_ name: String) -> Int { rows.array!.firstIndex { $0["case"]?.string == name }! }
 
@@ -225,7 +238,7 @@ struct ProgressiveHTMLBudgetTests {
 
         init() throws {
             directory = try TemporaryDirectory()
-            try Files.copyDirectory(ProgressiveHTMLBudgetTests.evidence, to: Paths.join(directory.path, "evidence"))
+            try ProgressiveBudgetFixture.write(to: evidence)
             let files = ["Package.swift": "// manifest", "Sources/Example.swift": "enum Example {}",
                          "Tools/ProgressiveHTMLProbe/Package.swift": "// tool manifest",
                          "Tools/ProgressiveHTMLProbe/run-linux-matrix.py": "# measurement tool"]
@@ -261,9 +274,9 @@ struct ProgressiveHTMLBudgetTests {
         }
     }
 
-    @Test func archivedMatrixPasses() throws {
-        // Historical evidence remains testable when later runtime sources change.
-        let report = try ProgressiveHTMLBudget.check(directory: Self.evidence, sourceRoot: nil, includeMeasurementTools: false)
+    @Test func completeSyntheticArchivePassesWithoutSourceVerification() throws {
+        let fixture = try Fixture()
+        let report = try ProgressiveHTMLBudget.check(directory: fixture.evidence, sourceRoot: nil, includeMeasurementTools: false)
         #expect(report["failures"] == [] && report["cases"]?.array?.count == 42 && report["source_verification"] == "not requested")
     }
 

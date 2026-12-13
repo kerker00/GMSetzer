@@ -54,8 +54,10 @@ gh pr list --state open --json number,headRefName,baseRefName,title
   Swift 6.2 on macOS and Linux, DocC, API compatibility. CI runs only for release
   tags and on manual dispatch, so a missing run on a recent commit is expected;
   say which commit the newest run covers.
-- Records under `Docs/Validation/`: which commit each one validates. A record
-  for an older commit is not proof for the current one.
+- Compact qualification summaries, active contracts and `Docs/Validation/archive-index.json`:
+  which source each result validates and where its raw archive lives. Read
+  historical raw data from its immutable snapshot/archive when needed; an older
+  record is not proof for the current source. Do not recommit raw execution data.
 - Benchmarks and performance budgets: date and commit of the last receipts.
 
 ## 4. Platform coverage

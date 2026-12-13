@@ -21,15 +21,10 @@ struct SHA256Tests {
         }
     }
 
-    @Test func retainedEvidenceDigestsVerify() throws {
-        // Directory manifests under Docs/BenchmarkData were written by other tools.
-        let directory = Paths.join(repositoryRoot, "Docs/BenchmarkData/m7-utf8-2026-11-22")
-        let manifest = try Files.json(Paths.join(directory, "sha256.json"))
-        let members = try #require(manifest.object?.members)
-        #expect(!members.isEmpty)
-        for (name, digest) in members {
-            #expect(SHA256.hex(try Files.bytes(Paths.join(directory, name))) == digest.string, "\(name)")
-        }
+    @Test func independentBinaryAndUTF8VectorsMatch() {
+        // Expected values calculated independently with Python hashlib.
+        #expect(SHA256.hex((0...255).map(UInt8.init) + [0, 255, 1]) == "6ef5a65eab40f5e69e9070b49e1bfa1c994370c7c058773e06cea0c86d2e1df7")
+        #expect(SHA256.hex(Array("Cafe\u{301} ☕\r\n".utf8)) == "beccd474a8b146efb70583db46eb3efcc99c6eeb10c2f4fd24ad4c72e28a3a8d")
     }
 }
 
@@ -57,7 +52,7 @@ struct JSONTests {
 
     @Test func repositoryEvidenceIsReproducedByteForByte() throws {
         // The API baseline is written with sorted keys; receipts keep their order.
-        for (path, sorted) in [("Docs/API/1.0.0.json", true), ("Docs/Validation/L11/reference-catalogues.json", false),
+        for (path, sorted) in [("Docs/API/1.0.0.json", true), ("Tools/SetzerTools/Tests/Fixtures/reference-catalogues.json", false),
                                ("Docs/Validation/L11/reference-ledger.json", false)] {
             let text = try Files.text(Paths.join(repositoryRoot, path))
             #expect(try JSON.parse(text).formatted(sortedKeys: sorted) == text, "\(path)")

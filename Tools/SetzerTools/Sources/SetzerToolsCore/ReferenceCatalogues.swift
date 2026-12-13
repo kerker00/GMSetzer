@@ -4,7 +4,7 @@ import Foundation
 /// catalogues. Each file is parsed as text only; every ledger entry, and
 /// nothing else, must appear in the upstream list.
 public enum ReferenceCatalogues {
-    public static let receiptPath = "Docs/Validation/L11/reference-catalogues.json"
+    public static let receiptPath = ".artifacts/reference-catalogues.json"
     public static let command = "swift run --package-path Tools/SetzerTools setzer-tools reference-catalogues --fetch <empty-directory>"
     static let obsidianPages = ["content", "footnote", "heading", "paste", "spacing", "yaml"]
 

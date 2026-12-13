@@ -41,6 +41,17 @@ checkout may be required. Preserve historical validation records as history.
    directly on main without another approval or docs PR (20 November 2026).
    This exception does not include code or executable workflows.
 
+## Execution artifacts
+
+Keep active contracts, API/spec baselines and deliberate regression fixtures in
+Git. Full test/build logs, benchmark samples, profiles, generated inventories
+and intermediate receipts belong in ignored `.artifacts/` or an explicit
+external archive with a SHA-256 manifest. Record compact outcomes and remaining
+gaps in Docs/Development.md; do not commit another run archive. See
+`Docs/Validation/archive-index.json` for the pre-cleanup snapshot and backup.
+Normal tests use small synthetic fixtures rather than historical measurement
+campaigns. These fixtures never count as measured acceptance evidence.
+
 ## Rules
 
 - English for code, comments, commits, pull requests and documentation.

@@ -129,7 +129,9 @@ func execute(_ arguments: [String]) async throws -> Int32 {
         guard problems.isEmpty else { throw ToolError(problems.joined(separator: "\n")) }
         if let date = parsed.options["--write-receipt"] {
             let receipt = try ReferenceCatalogues.receipt(root: root, date: date, results: results)
-            try Files.write(receipt.formatted(), to: Paths.join(root, ReferenceCatalogues.receiptPath))
+            let output = Paths.join(root, ReferenceCatalogues.receiptPath)
+            try Files.createDirectory((output as NSString).deletingLastPathComponent)
+            try Files.write(receipt.formatted(), to: output)
             print("Wrote \(ReferenceCatalogues.receiptPath)")
         }
         standardError("All pinned catalogues match the ledger.")

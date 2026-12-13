@@ -23,7 +23,7 @@ provides task guides and individual symbol references.
 Requires Swift 6.2+, with declared deployment minimums macOS 15, iOS 18 and
 visionOS 2; Linux is supported. The package has no runtime dependencies.
 `1.0.0` builds natively on Linux x86_64 and aarch64 (Ubuntu 24.04, CachyOS,
-Debian 13 on Raspberry Pi 5); see the [native build record](Validation/Release/1.0.0.md#native-platform-builds-after-publication-23-november-2026).
+Debian 13 on Raspberry Pi 5); see the [native build record](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/Release/1.0.0.md#native-platform-builds-after-publication-23-november-2026).
 GMSetzer `1.0.0` is published as the first stable source release and is
 available through SwiftPM.
 The examples below describe the 1.0 API. The [release checklist](Development.md#release-checklist)
@@ -66,20 +66,19 @@ a runtime dependency, platform UI framework, file/network access or consumer
 checkout requirement. Swift 6.2 and the existing declared Apple deployment
 minimums (macOS 15, iOS 18, visionOS 2) are the declared 1.0 floor; Linux remains
 supported. Actual runtime/minimum-compiler evidence has its own recorded scope.
-The current 1.1 source also has [Apple target build evidence](Validation/L11/platforms/wp25b-execution.json)
+The current 1.1 source also has [Apple target build evidence](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/platforms/wp25b-execution.json)
 for all six modules: macOS arm64/x86_64, iOS arm64 and simulator arm64/x86_64,
 and visionOS arm64 and simulator arm64, using SDKs 27.2 with the declared
 minimum deployment versions. WP25b merged through PR #71 as `5d142ff`; these
 cross-builds do not establish minimum-OS runtime or consumer UI behavior.
-A separate [independent consumer receipt](Validation/L11/platforms/wp25c-execution.json)
+A separate [independent consumer receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/platforms/wp25c-execution.json)
 records all six products resolved anonymously over HTTPS at public revision
 `5d142ff` and seven public API smoke groups passing in Debug/Release on macOS
 with Swift 6.4.2. WP25c merged through PR #72 as `bec65bd`; the revision is an
 unreleased development source, not a 1.1 release tag.
 
-The frozen source API inventory is [API/1.0.0.json](API/1.0.0.json). Its module
-records are exactly equal to the [review inventory](API/1.0-candidate.json),
-which remains unchanged as historical evidence. Its 611 export records include 610 source-declared public symbols
+The frozen source API inventory is [API/1.0.0.json](API/1.0.0.json). The earlier candidate has identical declarations and is retained in the
+[pre-cleanup snapshot](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/API/1.0-candidate.json). Its 611 export records include 610 source-declared public symbols
 and one presentation-only `extension Profile` grouping node. Checks normalise
 that grouping node while retaining the actual `Profile` type, the GFM member
 and declared conformances. The baseline is preserved without source paths or line numbers.
@@ -1488,7 +1487,7 @@ multiline code spans; MD020 also recognises even backslash runs and marks the
 complete Unicode scalar before closing hashes rather than splitting an emoji's
 UTF-16 pair. WP24 implements those differences in the separately selected foreign profile;
 the native IDs retain their behavior. The other four mappings are verified for options
-and findings, not fixes. See the [executed receipt](Validation/L11/alias-acceptance.json).
+and findings, not fixes. See the [executed receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/alias-acceptance.json).
 
 ### Heading style and structure rules
 
@@ -1511,7 +1510,7 @@ The independently authored 114-case corpus is compared with markdownlint
 length; the other four rules are compared by line because the reference gives no
 range. Front-matter title cases need the `frontmatter` extension. Options and
 findings are verified, fixes are not compared. See the
-[executed receipt](Validation/L11/alias-acceptance.json).
+[executed receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/alias-acceptance.json).
 
 ### List rules
 
@@ -1560,7 +1559,7 @@ findings; six retain differences in tab geometry (one has the same location
 but different measured indentation). MD004, MD029 and MD032 are accepted;
 WP24 provides their character-based geometry in the separate foreign profile.
 Native tab-stop geometry stays unchanged.
-Fix parity has not been compared. See the [receipt](Validation/L11/alias-acceptance.json).
+Fix parity has not been compared. See the [receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/alias-acceptance.json).
 
 ### Quote and inline style rules
 
@@ -1612,7 +1611,7 @@ code; MD049/MD050 use Unicode intraword boundaries. Those five aliases stay
 blocked, with separate option/finding/fix parity. The quote-tab case is native
 only: pinned markdownlint rejects its own MD027 range for that input. No other
 foreign-reference parity or upstream fix parity is claimed. See the
-[receipt](Validation/L11/alias-acceptance.json).
+[receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/alias-acceptance.json).
 
 ### Code, HTML and extension rules
 
@@ -1663,7 +1662,7 @@ profile is verified but findings differ. MD040's upstream-option findings match;
 its extra native `default_language` makes option parity differ, so that alias
 also stays blocked. Every upstream option is exercised; fixes have not been
 compared. All new fixes require review and retain exact edited-byte
-preconditions. See the [receipt](Validation/L11/alias-acceptance.json).
+preconditions. See the [receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/alias-acceptance.json).
 
 ### Link, reference and image rules
 
@@ -1705,7 +1704,7 @@ The native MD011-related behavior remains distinct: a resolved shortcut referenc
 `(Harbor)[map]` is a real link, so the text before it is not reversed syntax,
 while markdownlint matches the bracket pattern textually. Every upstream option
 is exercised; fixes have not been compared. See the
-[receipt](Validation/L11/alias-acceptance.json).
+[receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/alias-acceptance.json).
 
 ### Table and footnote rules
 
@@ -1744,7 +1743,7 @@ individually without changing their source coordinates.
 The 112 independently authored cases include 84 pinned markdownlint
 executions, and all 84 match the normalised findings with their ranges. MD055,
 MD058 and MD060 are accepted. Every upstream option is exercised; fixes have
-not been compared. See the [receipt](Validation/L11/alias-acceptance.json).
+not been compared. See the [receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/alias-acceptance.json).
 
 ### Front matter and schema rules
 
@@ -2507,7 +2506,7 @@ and the facade performs no editor/file writes. `MarkdownLintError` belongs to
 the single-pass `lint` facade's runtime parser/cancellation/source-limit errors;
 fix-all represents those conditions in its result issues.
 
-The [WP23b acceptance receipt](Validation/L11/review-corrections/acceptance.json)
+The [WP23b acceptance receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/review-corrections/acceptance.json)
 records full Debug/Release runs at `75fde6a`: 592 tests each on macOS arm64 /
 Swift 6.4.2 and Linux x86_64 / Swift 6.4.3, plus DocC/API and repository-tool
 checks. This is correction-package evidence; WP25 platform/performance and
@@ -2549,13 +2548,13 @@ extensions. Hosts select the appropriate GFM/front-matter/footnote/math grammar;
 foreign grammars such as MDX remain outside the declared profile.
 
 `Scripts/compare_markdownlint_profile.mjs` executes our own retained cases against
-the pinned black-box program. The [receipt](Validation/L11/markdownlint-profile/profile-receipt.json)
+the pinned black-box program. The [receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/markdownlint-profile/profile-receipt.json)
 records all 53 rules, every published option field and normalized source ranges:
 1,336 successful comparisons, with no finding/range differences. Three oracle
 failures remain explicit: MD027 rejects its own quote-tab range; extreme integer
 options make MD007/MD030 throw `Invalid string length`. These are not clean passes.
 The Swift regression fixture runs without Node. Earlier native alias comparisons
-remain historical evidence in [alias-acceptance.json](Validation/L11/alias-acceptance.json).
+remain historical evidence in [alias-acceptance.json](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/alias-acceptance.json).
 Fix parity is unverified; proposals retain GMSetzer's safety/consent policies.
 
 ### markdownlint import

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "snapshotCommit": "f8f44e492940a114744400166130ff2c3b3c6700",
+  "scope": "Historical measurement, execution and reference-observation files removed from the current tree; no source, test oracle, API baseline or numeric contract is removed.",
+  "historicalFiles": {
+    "archived": 1217,
+    "removedFromCurrentTree": 1212,
+    "archivedSourceBytes": 19682537,
+    "archiveSHA256": "06a90da77d2d42995e790e908e73da7bc6635bbbc99ef6758f1dbebfc103169b"
+  },
+  "archive": {
+    "localPathFromRepository": "../GMSetzer-Archives/repository-data-2026-12-13-f8f44e4/data.tar.gz",
+    "manifest": "../GMSetzer-Archives/repository-data-2026-12-13-f8f44e4/manifest.json",
+    "gitSnapshot": "https://github.com/kerker00/GMSetzer/tree/f8f44e492940a114744400166130ff2c3b3c6700",
+    "restoration": "Extract the archive into an ignored .artifacts/archive directory, or read the original file with git show <snapshotCommit>:<path>. The manifest contains per-file SHA-256 values."
+  },
+  "retainedContracts": [
+    "Docs/Validation/L11/performance/wp25d2-input-contract.json",
+    "Docs/Validation/L11/performance/wp25d3b-input-contract.json",
+    "Docs/Validation/L11/reference-ledger.json",
+    "Docs/Validation/M1Acceptance/inline-budget.json",
+    "Docs/Validation/M1Acceptance/m2-baseline.md"
+  ],
+  "policy": "Full run outputs belong in ignored .artifacts or an explicitly chosen external archive. Keep only active contracts, necessary independent test fixtures and compact qualification summaries in Git. Synthetic test measurements establish validator behavior only.",
+  "runtimeQualification": {
+    "sourceCommit": "f8f44e492940a114744400166130ff2c3b3c6700",
+    "librarySourcesChangedByCleanup": false,
+    "macOSSwift": "6.4.2",
+    "linuxSwift": "6.4.3",
+    "debugAndReleasePerHost": {
+      "libraryTests": 605,
+      "specAndCorpusTests": 13
+    },
+    "specIDsPreserved": true,
+    "publicAPIDeclarations": 1540,
+    "publishedVersion": "1.0.0",
+    "remaining": [
+      "5-MB prose finding/schema/duplicate-projection bounds",
+      "Performance matrix completion, sampling and acceptance",
+      "Minimum Swift 6.2 and final-source Apple/client/release qualification"
+    ]
+  },
+  "cleanupValidation": {
+    "scope": "Cleanup represented by the commit containing this index; raw logs remain in ignored .artifacts/cleanup. Library source and inputs are identical to snapshotCommit.",
+    "macOS": {
+      "swift": "6.4.2",
+      "debugLibraryAndSpecTests": 618,
+      "releaseLibraryAndSpecTests": 618,
+      "debugToolTests": 111,
+      "releaseToolTests": 111
+    },
+    "documentationModules": 6,
+    "publicAPIDeclarations": 1540,
+    "restoredHistoricalMatrixCases": 42,
+    "historicalMatrixFailures": 0,
+    "verifiedImmutableDocumentationTargets": 40,
+    "linux": "No new Linux execution for this storage-only cleanup; unchanged library source/input qualification remains at snapshotCommit. Tools Linux qualification remains open."
+  }
+}

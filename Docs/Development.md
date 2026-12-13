@@ -12,6 +12,46 @@
 - [Licences and origins](#licences-and-origins)
 - [Historical records](#historical-records)
 
+## Repository data retention
+
+On 13 December 2026 the owner authorized repository-wide artifact cleanup.
+Before removal, all 1,216 files in the two evidence folders and the redundant
+API candidate were backed up outside Git with a verified per-file SHA-256 manifest. The compact
+[index](Validation/archive-index.json) records the source snapshot, archive
+location/hash and retained active contracts. Historical links now point to the
+immutable pre-cleanup commit; published tags and Git history are not rewritten.
+
+The current tree retains the rule ledger, two lint input contracts, the frozen
+M2 comparison/budget and all independent specification/regression expectations.
+The final 1.0 API baseline is unchanged; the duplicate candidate inventory is
+available in the historical snapshot. Full output archives have been removed
+from the current tree. New run outputs go to ignored `.artifacts/` or an explicit
+external archive. Small qualification summaries belong in this handbook; do not
+commit per-run raw data or source/hash inventories.
+
+Parse-budget tests now generate deliberate timing-table fixtures. Progressive
+validator tests generate the complete 42-case protocol matrix, timing/RSS records
+and archive in temporary directories, retaining corruption, completeness,
+configuration, source-identity and budget refusal checks. These synthetic values
+are not measurements or acceptance evidence. SHA-256 tests use independent
+binary/UTF-8 vectors instead of a historical 68-file archive. The measurement
+validators and their numeric ceilings are unchanged. Historical commands using
+old data paths refer to their snapshot; materialize the archive under
+`.artifacts/archive` when independently checking such evidence.
+
+The library sources, root manifest, all library/spec test inputs and active
+contract bytes are unchanged by this cleanup. The earlier macOS/Linux library
+qualification therefore retains its original source scope; storage cleanup does
+not close any performance, minimum-Swift or release gate. Cleanup checks on macOS / Swift 6.4.2 pass in Debug and Release: 605 library
+tests plus 13 specification/corpus tests per configuration, and 111 repository-
+tool tests per configuration. Six DocC archives build with warnings as errors;
+the API check preserves 1,540 declarations. The original archived 42-case
+progressive matrix also passes the unchanged validator after restoration outside
+Git. Forty immutable documentation targets were checked against their original
+Git objects. No new Linux tool execution or benchmark sampling is claimed;
+raw logs stay in ignored `.artifacts/cleanup`.
+
+
 ## Current state
 
 **1.1 GMSetzer Lint, in progress (unreleased).** On 4 December 2026 the owner
@@ -25,7 +65,7 @@ Since 4 December 2026 CI runs only for release tags and on manual dispatch
 
 | Package | PR / merge | Result | Validation actually run |
 | --- | --- | --- | --- |
-| WP01 reference ledger | #34 / `5a817d7` | [Ledger](Validation/L11/reference-ledger.json): 427 entries map to 168 planned native rules, all kept in 1.1 by owner decision | `check_lint_ledger.py`; `test_lint_ledger.py` (9 tests). Upstream comparison retained later as a [receipt](Validation/L11/reference-catalogues.json) with file hashes |
+| WP01 reference ledger | #34 / `5a817d7` | [Ledger](Validation/L11/reference-ledger.json): 427 entries map to 168 planned native rules, all kept in 1.1 by owner decision | `check_lint_ledger.py`; `test_lint_ledger.py` (9 tests). Upstream comparison retained later as a [receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/reference-catalogues.json) with file hashes |
 | WP02 API proposal | #35 / `1258f74` | [Proposed additive API](#proposed-additive-api-wp02-for-owner-review) with owner decisions A–D | Documentation only; ledger check |
 | WP03 catalogue | #37 / `5d1e1eb` | Rule IDs, descriptors, typed options/values, foreign references, selector resolution; the three legacy rules are the only built-in descriptors | `swift build --build-tests`; `swift test --filter 'LintCatalogTests\|NativeAnalysis'` (21 tests); DocC build; API check (744 declarations, additive) |
 | WP04 analysis | #38 / `8fa26e1` | `LintAnalyzer`, `LintReport`, `LintFinding`, `LintRunControl`, skipped-rule reporting, `LintContext`, `LintFixDescriptor`; `LintConfiguration` is public only as `.off` until WP07 | Same commands, filter `'Lint\|NativeAnalysis'` (29 tests); API check (836 declarations, additive) |
@@ -36,7 +76,7 @@ Since 4 December 2026 CI runs only for release tags and on manual dispatch
 | WP10 recommended slice | #43 / `f61c5d5` | Twelve native preset rules, shared source/reference/HTML facts, English/German messages and advisory fixes; foreign aliases remain unverified | Full Debug/Release on macOS and Linux: 334 tests per run; Python 76 on both; six DocC archives; API 958 declarations; ledger passes. First measured baseline and profiled optimization below; 5 MB full-document timing gate remains open |
 | WP11a core whitespace | #44 / `1730dd0` | Six rules: `hard-tabs`, `multiple-blank-lines`, `final-newline`, `line-ending-style`, `indentation-character`, `multiple-consecutive-spaces`; `.consistent` now includes `final-newline`; 49 own fixture cases; no reference comparison (WP09a covers MD010/MD012/MD047) | macOS arm64 / Swift 6.4.2: `swift test` and `swift test -c release` pass 340 tests each (327 in 36 suites plus 13 corpus tests); Python 76 with `-I` and `-O -I`; ledger; six DocC archives; API 964 declarations, additive. Linux x86_64 / Swift 6.4.3 (PowerG5, clean `git archive` of `e77f69b`): Debug and Release 340 tests, Python 76. Not run: minimum Swift 6.2, Apple cross-builds, benchmarks |
 | WP11b text hygiene | #45 / `cebc545` | Nine opt-in rules: `character-spacing`, `cjk-latin-spacing`, `ellipsis-character`, `hyphenated-line-break`, `invalid-utf8`, `invisible-characters`, `mojibake`, `merge-conflict-markers`, `unclosed-html-comment`; all fixes review-required or none; 67 own fixture cases; no foreign alias | macOS arm64 / Swift 6.4.2: `swift test` and `swift test -c release` pass 346 tests each (333 in 37 suites plus 13 corpus tests); Python 76 with `-I` and `-O -I`; ledger; six DocC archives; API 973 declarations, additive. Linux x86_64 / Swift 6.4.3 (PowerG5, clean `git archive` of `e8f903a`): Debug and Release 346 tests, Python 76. Not run: minimum Swift 6.2, Apple cross-builds, benchmarks |
-| WP09a markdownlint alias acceptance | #46 / `d4f96a1` | All 13 mappings accepted as executable aliases (options and findings verified, fixes not compared); MD052 with one documented deviation (Unicode case folding, owner decision); `.markdownlint` now enables the thirteen. Native behaviour aligned where the reference is defensible: MD012 counts the empty last line and checks HTML blocks, MD047 accepts a whitespace-only last line, MD010 `code_blocks: false` skips code spans, MD001 title pattern ignores case, MD059 word normalisation; ranges of MD053/MD056/MD059 narrowed | `Scripts/compare_markdownlint_aliases.mjs` against markdownlint 0.42.2 (`92992da`, Node 26.13.1): 169 own cases, 168 match, one documented divergence ([receipt](Validation/L11/alias-acceptance.json)). macOS arm64 / Swift 6.4.2: `swift test` and `swift test -c release` pass 349 tests each (336 in 38 suites plus 13 corpus tests); Python 77 with `-I` and `-O -I`; ledger; six DocC archives; API 973 declarations, unchanged. Linux x86_64 / Swift 6.4.3 (PowerG5, clean `git archive` of `e14336d`): Debug and Release 349 tests, Python 77. Not run: minimum Swift 6.2, Apple cross-builds, benchmarks |
+| WP09a markdownlint alias acceptance | #46 / `d4f96a1` | All 13 mappings accepted as executable aliases (options and findings verified, fixes not compared); MD052 with one documented deviation (Unicode case folding, owner decision); `.markdownlint` now enables the thirteen. Native behaviour aligned where the reference is defensible: MD012 counts the empty last line and checks HTML blocks, MD047 accepts a whitespace-only last line, MD010 `code_blocks: false` skips code spans, MD001 title pattern ignores case, MD059 word normalisation; ranges of MD053/MD056/MD059 narrowed | `Scripts/compare_markdownlint_aliases.mjs` against markdownlint 0.42.2 (`92992da`, Node 26.13.1): 169 own cases, 168 match, one documented divergence ([receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/alias-acceptance.json)). macOS arm64 / Swift 6.4.2: `swift test` and `swift test -c release` pass 349 tests each (336 in 38 suites plus 13 corpus tests); Python 77 with `-I` and `-O -I`; ledger; six DocC archives; API 973 declarations, unchanged. Linux x86_64 / Swift 6.4.3 (PowerG5, clean `git archive` of `e14336d`): Debug and Release 349 tests, Python 77. Not run: minimum Swift 6.2, Apple cross-builds, benchmarks |
 | WP09 markdownlint import | #47 / `1faf288` | markdownlint configuration files (JSON, JSONC, YAML subset) read with markdownlint's meaning: `default` first, rule numbers/names/tags in written order ignoring case, each value replacing the whole rule setting; files without `extends` start from `.markdownlint`. New `LintSelectorStatus.unavailable` and `unavailableRule` issue for markdownlint rules without a native equivalent. markdownlint comments in the markdownlint policy: line model with disable/enable, -line, -next-line, -file, capture/restore; `configure-file` reported as unsupported. Severity follows markdownlint (enabled without a severity is an error; owner decision); native configuration keeps warning. Deliberate differences: in `extends` chains a nearer `default` does not precede the extended file's rule keys and a repeated key does not keep the extended position; only parser-recognised comments apply | 26 configurations, 9 `extends` chains and 28 comment cases against markdownlint 0.42.2 (`compare_markdownlint_aliases.mjs`), severities included: 60 match; three documented divergences (two chain cases, comments inside code) are required to keep differing. macOS arm64 / Swift 6.4.2: `swift test` and `swift test -c release` pass 359 tests each (346 in 39 suites plus 13 corpus tests); Python 77; ledger; six DocC archives; API 975 declarations, additive. Linux x86_64 / Swift 6.4.3 (PowerG5, clean `git archive` of `9ee9514`): Debug and Release 359 tests, Python 77. Not run: minimum Swift 6.2, Apple cross-builds, benchmarks |
 | WP09b host settings support | #48 / `8c6b59c` | Public option shapes (`LintOptionKind.control` with open `LintOptionControl`, range/choice/element/field accessors, `accepts(_:)`); `LintRuleCatalog.availability(of:in:)` with the analyzer's skip reason; fix offer `LintFixOffer` (`all`, `safe`, `none`) as layer key `fixes`, part of `identity`; `LintConfiguration.differences(from:for:)`; `LintConfigurationLayer.resetting(_:to:catalog:)` with `LintResetTarget` (`inherited`, `ruleDefaults`), exact for every document key including path overrides; `LintConfigurationWriter` for canonical native `.gmsetzerlint.json`; configuration issues carry `selector`, `rule` and `option` | macOS arm64 / Swift 6.4.2: `swift test` and `swift test -c release` pass 368 tests each (355 in 40 suites plus 13 corpus tests); reset test checks every rule, every tag and all rules for both targets, three layer variants and four document keys, and fails under deliberate mutations of splitting and folding; Python 77 with `-I` and `-O -I`; ledger; six DocC archives; API 1030 declarations, additive; markdownlint reference `--check` current. Linux x86_64 / Swift 6.4.3 (PowerG5, clean `git archive` of `cf5ab84`): Debug and Release 368 tests, Python 77. Not run: minimum Swift 6.2, Apple cross-builds, benchmarks |
 | WP12 length rules | #49 / `ba9bc44` | `line-length` (MD013 option names; heading and code limits follow `line_length` by default; strict/stern; reference definitions, front matter and link-only lines exempt) and `heading-length` (`maximum: 60`); lengths count visible characters, extended grapheme clusters (owner decision, 4 December 2026; a column mode for wide CJK characters is deferred). MD013 is compared but not accepted: markdownlint counts UTF-16 code units | 70 own cases; 63 MD013 cases against markdownlint 0.42.2 (`compare_markdownlint_aliases.mjs`): 58 match, five documented divergences (three counting cases, emphasis around a link followed by text, footnote definitions). macOS arm64 / Swift 6.4.2: `swift test` and `swift test -c release` pass 374 tests each (361 in 41 suites plus 13 corpus tests); Python 77 with `-I` and `-O -I`; ledger; six DocC archives; API 1032 declarations, additive. Linux x86_64 / Swift 6.4.3 (PowerG5, clean `git archive` of `37772b0`): Debug and Release 374 tests, Python 77. Not run: minimum Swift 6.2, Apple cross-builds, benchmarks |
@@ -52,7 +92,7 @@ Since 4 December 2026 CI runs only for release tags and on manual dispatch
 | WP21 workspace analysis | #65 / `613e202` | Twelve native workspace/filename rules; supplied parses, resources, HTTP receipts and navigation; exact keys, selectable base slugs, cross-file locations and dependency edges. No I/O, fixes, preset or alias changes. | 143 independently authored rule cases and nineteen focused workspace/API tests. macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3: Debug and Release pass 487 tests each (474 in 50 suites plus 13 corpus tests); all 652 CommonMark and 672 GFM IDs protected. Tools: 103 tests; ledger; six DocC archives; frozen API 1340 declarations, additive; documentation example typechecks; pinned reference --check unchanged at 884 cases and 64 configurations. Minimum Swift 6.2, Apple cross-builds, consumer UI, new benchmarks and foreign workspace/filename parity not checked. |
 | WP22 remaining rules | #66 / `58d0aae` | Four generated-content profiles (TOC, catalog, exact includes and supplied build receipts), six outstanding heading profiles, explicit generated regions and full-snapshot identity foundation brought forward from WP23. All 168 planned native IDs exist; presets/aliases unchanged; no new edits or I/O. | 125 own rule cases, 267 own byte/digest cases and sixteen typed API/control/regression tests. macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3: Debug and Release pass 503 tests each (490 in 51 suites plus 13 corpus tests); all 652 CommonMark and 672 GFM IDs protected. Tools: 103 tests; ledger; six DocC archives; frozen API 1371 declarations, additive; documentation example typechecks; pinned reference --check unchanged at 884 cases and 64 configurations. Minimum Swift 6.2, Apple cross-builds, independent exact-revision client, fresh all-rule timings and full foreign parity not checked. |
 | WP23 fix planner | #67 / `c6075a3` | Parser-independent multi-document transaction planning, explicit policy/consent skips, whole-source validation, and parse-owning bounded fix-all with semantic checks and fresh reports. No rule/preset/alias changes or I/O. | 56 own planner fixtures, 225 independent interval-pair checks and 31 focused Swift tests. macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3: Debug and Release pass 534 tests each (521 in 53 suites plus 13 corpus tests), protecting all 652 CommonMark and 672 GFM IDs. Tools: 103 tests; ledger; six DocC archives; frozen API 1485 declarations, additive; guide example typechecks/executes; pinned reference --check unchanged at 884 cases and 64 configurations. Minimum Swift 6.2, Apple cross-builds, independent exact-revision client, benchmarks and full foreign parity not checked. |
-| WP24 reference acceptance | #68 / `7eb9ed6` | Seven frozen catalogues audited; explicit native-profile boundaries and separate compatibility mode for all 53 markdownlint rules. Merged; validation binds source `27f1277`. | macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3: 543 tests each in Debug and Release (530 in 55 suites plus 13 corpus tests), protecting 652 CommonMark and 672 GFM IDs. Tools 103; probe 8; Node protocol 8; six DocC archives; frozen API 1492 declarations, additive. 6,700 observations / 427 entries / 683 option fields; the markdownlint profile has 1,336 matching observations, every published option field and no normalized-range/schema differences, with three explicit oracle errors. [Receipt](Validation/L11/reference-acceptance/validation.json). WP25 and WP26 gates remain open. |
+| WP24 reference acceptance | #68 / `7eb9ed6` | Seven frozen catalogues audited; explicit native-profile boundaries and separate compatibility mode for all 53 markdownlint rules. Merged; validation binds source `27f1277`. | macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3: 543 tests each in Debug and Release (530 in 55 suites plus 13 corpus tests), protecting 652 CommonMark and 672 GFM IDs. Tools 103; probe 8; Node protocol 8; six DocC archives; frozen API 1492 declarations, additive. 6,700 observations / 427 entries / 683 option fields; the markdownlint profile has 1,336 matching observations, every published option field and no normalized-range/schema differences, with three explicit oracle errors. [Receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/reference-acceptance/validation.json). WP25 and WP26 gates remain open. |
 
 WP22 implements the [remaining heading and generated-content contract](README.md#remaining-heading-and-generated-content-rules).
 Native rule-ID coverage is 168/168 plus three legacy rules. WP22 incorporates the
@@ -105,36 +145,36 @@ verified fix-all error contract, F8's separate unique-edit/work budgets and F1's
 opt-in conflict deferral. Combined-package acceptance passed on 11 December at
 `75fde6a` on current macOS arm64 and Linux x86_64 toolchains; the additional
 input-model identity gap found during acceptance is fixed in that source.
-[Execution evidence](Validation/L11/review-corrections/acceptance.json) includes
+[Execution evidence](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/review-corrections/acceptance.json) includes
 redacted logs and source-integrity checks. The merged implementation matches
 that tested source; its completed correction branch was removed locally and
 remotely after containment checks.
 WP25a passed on `ci/lint-minimum-swift-wp25a` at `305e856`: minimum-Swift CI
 executes full Debug/Release tests on macOS and Linux, repository tools and
 DocC/API. Two Swift 6.2 compiler timeouts required expression decomposition;
-[execution evidence](Validation/L11/platforms/wp25a-execution.json) identifies
+[execution evidence](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/platforms/wp25a-execution.json) identifies
 the corrected source and all three successful jobs. PR #70 merged as `dc199f5`;
 its branch was verified merged and removed locally/remotely.
 WP25b Apple target builds passed locally on `build/lint-apple-targets-wp25b` at
 `2a1ef33`: seven Release variants with Xcode 27.2 / Swift 6.4.2, all six modules,
 and exact object architecture/platform/deployment-floor checks. The
-[receipt](Validation/L11/platforms/wp25b-execution.json) retains logs and hashes;
+[receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/platforms/wp25b-execution.json) retains logs and hashes;
 PR #71 merged this evidence as `5d142ff`; its branch was verified merged and
 removed locally/remotely. WP25c also passes locally on
 `build/lint-independent-client-wp25c`: a standalone anonymous HTTPS SwiftPM
 consumer pins public revision `5d142ff` and passes seven public API smoke groups
-in Debug and Release. The [receipt](Validation/L11/platforms/wp25c-execution.json)
+in Debug and Release. The [receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/platforms/wp25c-execution.json)
 retains the manifest, pin, probe and logs. PR #72 merged as `bec65bd`; its branch was verified merged and removed locally/remotely;
 WP25d1 input preparation now passes locally on `bench/lint-inputs-wp25d1`:
 a separately named GFM fixture completes recommended analysis at all three
 sizes, while the historical 5 MB `mixed-v1` control still reaches the finding
-limit. The [preparation receipt](Validation/L11/performance/wp25d1-preparation.json)
+limit. The [preparation receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/performance/wp25d1-preparation.json)
 freezes hashes, actual sizes and completeness; it contains no timing samples.
 PR #73 merged as `dcfbef6`; its branch was verified merged and removed locally/remotely. WP25d measurement drivers, all-rule/workspace/
 fix scopes, authorized timings and WP26 release preparation remain open.
 WP25d2 now builds/lists locally on `bench/lint-driver-wp25d2`: nine historical
 controls plus three frozen complete recommended/GFM cases, with input hashes,
-completeness and sample guards. The [receipt](Validation/L11/performance/wp25d2-preparation.json)
+completeness and sample guards. The [receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/performance/wp25d2-preparation.json)
 records 109 passing tool tests and direct-driver `listed-only` validation, with
 zero measured cases. PR #74 merged as `8b2683c`; its branch was verified merged
 and removed locally/remotely. WP25d3a now prepares the explicit native-default
@@ -142,7 +182,7 @@ profile on `bench/lint-native-profile-wp25d3a`: all 168 individual small-input
 setup cases complete, and combined 100 KB/1 MB reports complete. The combined
 5 MB report is explicitly partial; a separate footnote control retains the
 known unsupported paragraph projection. The
-[receipt](Validation/L11/performance/wp25d3a-preparation.json) records three
+[receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/performance/wp25d3a-preparation.json) records three
 passing tests and Release preflight, without timings. PR #75 merged as
 `6bfc4ca`; its branch was verified merged and removed locally/remotely; full-size native coverage, workspace/fix scopes, measured acceptance
 and WP26 remain open. WP25d3b merged a separately named code-heavy
@@ -150,7 +190,7 @@ native candidate and its three-case Release timing executable through
 PR #76 as `1e40457`. Its branch was verified merged and removed locally/remotely. Reports complete through 5 MB with all 168
 native defaults; the old prose-heavy/footnote controls remain partial. Both
 new and existing direct-driver scopes validate in list-only mode. The
-[receipt](Validation/L11/performance/wp25d3b-preparation.json) records four corpus
+[receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/performance/wp25d3b-preparation.json) records four corpus
 tests and 111 tool tests, without timings. Scope review remains
 pending; this is not a prose-heavy or exhaustive-feature acceptance verdict.
 1.1 is not release-accepted.
@@ -697,7 +737,7 @@ by WP18, replaced by the separate 53-rule WP24 profile. Selecting an unverified
 foreign alias remains a configuration issue.
 
 The independently authored JSON corpus contains 76 cases. The retained
-[reference-line comparison](Validation/L11/recommended-reference.json) executes
+[reference-line comparison](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/recommended-reference.json) executes
 66 against markdownlint 0.42.2 at the frozen revision: 60 match and six
 reference-link/definition cases differ (native findings, no reference finding).
 This is only a comparison of finding lines, not full option/range/message/fix
@@ -713,7 +753,7 @@ case with a `reference` field (recommended, whitespace and the new 79-case
 `alias-cases.json`) against the pinned release and writes
 `Tests/SetzerParserTests/LintFixtures/markdownlint-reference.json` (findings as
 line, UTF-16 column and length, plus the option schema) and the
-[receipt](Validation/L11/alias-acceptance.json); `--check` verifies the
+[receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/alias-acceptance.json); `--check` verifies the
 committed file. `AliasAcceptanceTests` compares native findings with that file,
 checks option names/defaults/types/ranges against the schema, requires every
 option to be exercised and checks the historical 37 native aliases without Node. WP24 adds a separate
@@ -734,7 +774,7 @@ fragment links. The original measurements remain evidence, not replaced results;
 the control run must identify its own source/binary hashes.
 
 WP10 validation, 4 December 2026, code `55f20c5`: the retained
-[receipt and raw logs](Validation/L11/recommended-validation.json) record 334
+[receipt and raw logs](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/recommended-validation.json) record 334
 tests per Debug/Release run (321 native functions in 35 suites plus 13 corpus
 functions in two suites) on macOS 27.0.1 arm64 / Swift 6.4.2 and Linux x86_64 /
 Swift 6.4.3. All 652 CommonMark and 672 GFM protected IDs pass. The Python suite
@@ -776,7 +816,7 @@ archives and the 610-declaration source API check. A fresh public-HTTPS consumer
 resolves that revision without credentials and passes the retained probe.
 The evidence-only follow-up at `8c42dae` also passes all three CI jobs in
 [run 45134446590](https://github.com/kerker00/GMSetzer/actions/runs/45134446590).
-The [1.0 preparation record](Validation/Release/1.0.0.md) retains exact receipts,
+The [1.0 preparation record](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/Release/1.0.0.md) retains exact receipts,
 commands, hashes and limits. Documentation consolidation changes no runtime
 source, API baseline, package manifest, fixture, dependency or workflow.
 
@@ -809,16 +849,16 @@ Checkpoint updated on 11 December 2026 for a short next-session restart:
   The WP23b receipt at `75fde6a` remains immutable historical evidence.
 - **WP25a passed and merged.** PR #70 merged as `dc199f5`; its branch was
   removed locally/remotely after containment checks. CI `48781174188` tests
-  `305e856`; [receipt](Validation/L11/platforms/wp25a-execution.json): macOS
+  `305e856`; [receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/platforms/wp25a-execution.json): macOS
   Swift 6.2.3 / Linux Swift 6.2.0, 592 tests per Debug/Release run, tools 103,
   six DocC archives and API 1540.
 - **WP25b passed and merged.** PR #71 merged as `5d142ff`; its branch was
   removed locally/remotely after containment checks. The
-  [receipt](Validation/L11/platforms/wp25b-execution.json) records seven Release
+  [receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/platforms/wp25b-execution.json) records seven Release
   variants and 42 module-object architecture/platform/deployment-floor checks.
 - **WP25c passed and merged.** PR #72 merged as `bec65bd`; its branch was
   removed locally/remotely after containment checks. The independent-client
-  [receipt](Validation/L11/platforms/wp25c-execution.json) remains exact-source
+  [receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/platforms/wp25c-execution.json) remains exact-source
   evidence, not a 1.1 release publication.
 - **WP25d1 passed and merged.** PR #73 merged as `dcfbef6`; its branch was
   removed locally/remotely after containment checks. The frozen generator,
@@ -837,7 +877,7 @@ Checkpoint updated on 11 December 2026 for a short next-session restart:
   host facts. Complete at 100048/1000036/5000032 bytes, 174 findings each.
   This is low-node-density code coverage, not a repair/replacement of the
   prose-heavy/footnote limits or a universal full-native 5 MB verdict.
-- The [receipt](Validation/L11/performance/wp25d3b-preparation.json) records four
+- The [receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/performance/wp25d3b-preparation.json) records four
   corpus tests in two suites (including old partial controls), 111 maintenance
   tests in 20 suites, real Release builds/listings and direct-driver validation:
   three new cases with `--native-code-heavy`, original twelve cases without it.
@@ -1078,7 +1118,7 @@ API check passes at 1540 source declarations.
 #### Combined WP23b acceptance — 11 December 2026
 
 **Passed for source `75fde6a` on the following toolchains.** The
-[machine-readable receipt](Validation/L11/review-corrections/acceptance.json)
+[machine-readable receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/review-corrections/acceptance.json)
 retains commands, hashes, source identity and redacted compressed logs.
 
 | Platform / check | Executed result |
@@ -1147,7 +1187,7 @@ restored and split UTF-16 surrogates expand to whole source scalars. No fixes ar
 claimed equivalent. Swift regression fixtures require no foreign runtime.
 
 PR #68 merged this implementation and its retained evidence as `7eb9ed6`.
-The final [validation record](Validation/L11/reference-acceptance/validation.json)
+The final [validation record](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/reference-acceptance/validation.json)
 binds the executed source to owner commit `27f1277`; the merge does not replace
 that historical source identity. macOS arm64 / Swift 6.4.2
 and Linux x86_64 / Swift 6.4.3 each pass 543 tests in Debug and Release: 530 Swift
@@ -1293,7 +1333,7 @@ changed generated output, duplicate metadata/changed anchors and document-limit
 rejection. Release probe build and both sizes' real preflight/list modes pass;
 Python hashlib independently checks every exported source hash, the aggregate
 framing and graph hashes, and list/preflight identities agree. The
-[preparation receipt](Validation/L11/performance/wp25d3c-preparation.json)
+[preparation receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/performance/wp25d3c-preparation.json)
 retains source/binary identities, summaries and compressed inventories/logs.
 Root library suites, full tool suites, DocC/API, minimum Swift 6.2 and Linux
 were not rerun. No Tools transfer, installation, timing campaign, CI dispatch,
@@ -1391,7 +1431,7 @@ Validation: on macOS arm64 / Swift 6.4.2, nine targeted tests in two suites pass
 (four fix-test functions, including seven parameter cases, plus five workspace
 tests). Release probe preflight/list, eight real benchmark registrations and
 independent exported-byte/hash checks are recorded in the
-[preparation receipt](Validation/L11/performance/wp25d3d-preparation.json).
+[preparation receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/performance/wp25d3d-preparation.json).
 No sampling, source transfer, Linux/minimum-Swift validation, CI dispatch,
 push, PR, tag or publication occurred. Root/full Tools suites and DocC/API
 were not rerun for this development-only change.
@@ -1409,7 +1449,7 @@ This is a scoped, read-only review of the proposed measurement matrix and its
 retained execution evidence. It changes no runtime, corpus, contract, budget,
 benchmark registration or executable driver. The active branch and uncommitted
 d3c/d3d preparation are preserved. The
-[coverage report](Validation/L11/performance/wp25d3e-coverage-review.json)
+[coverage report](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/performance/wp25d3e-coverage-review.json)
 binds the reviewed files/receipts and separates preparation from measured
 acceptance. **The matrix is not ready for a campaign; WP25d3e remains open.**
 
@@ -1537,7 +1577,7 @@ invalid original UTF-8, budget/cancellation and unknown custom containers.
 Checks include exact output bytes, footnote HTML equivalence, complete reanalysis,
 review/consent denial, scalar/CRLF edit boundaries and whole-snapshot stale-input
 rejection. The
-[execution receipt](Validation/L11/performance/wp25d3e1-footnote-correction.json)
+[execution receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/performance/wp25d3e1-footnote-correction.json)
 records actual final checks and source identities. Historical benchmark receipts
 retain their original runtime hashes; they are not performance evidence for this
 changed runtime. Minimum Swift, Apple builds, independent-client and measured
@@ -1627,7 +1667,7 @@ This removes one unnecessary dependency; it is not complete all-native prose
 acceptance and does not replace the retained overload control with code-heavy
 content or raise a ceiling.
 
-The [execution receipt](Validation/L11/performance/wp25d3e2-section-facts.json)
+The [execution receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/performance/wp25d3e2-section-facts.json)
 records actual validation, source/binary/input identity and the precise changed
 report. Prior WP25d3a/d3e1 receipts keep their original runtime hashes and statuses.
 Final current-toolchain validation on macOS arm64 / Swift 6.4.2 and Linux
@@ -1697,7 +1737,7 @@ same. Resolving full large-document schema coverage and workspace projection
 is still separate work; mandatory release gates remain open.
 
 Validation evidence and remaining host/toolchain gaps are recorded in the
-[schema receipt](Validation/L11/performance/wp25d3e3-schema-preflight.json).
+[schema receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/performance/wp25d3e3-schema-preflight.json).
 
 On 13 December 2026 PowerG5 became reachable again. The exact node-only source
 `4f0cdd2` now passes all 596 tests in 61 suites plus 13 specification/corpus tests
@@ -1706,7 +1746,7 @@ archive and every extracted file are SHA-256 verified before any subsequent
 source update. It contains only Package.swift, Sources, Tests and the explicitly
 authorized unchanged ledger; no Tools, licence files, Git data or credentials.
 There are no excluded Linux checks. The original receipt retains its timeout
-observation; this [Linux supplement](Validation/L11/performance/wp25d3e3-linux-supplement.json)
+observation; this [Linux supplement](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/performance/wp25d3e3-linux-supplement.json)
 closes that execution gap for `4f0cdd2` only. No installation, new environment
 or timing campaign is involved.
 
@@ -1760,7 +1800,7 @@ release qualification remain open. No latency or peak-RSS verdict is inferred
 from test/build durations.
 
 Final execution evidence and qualification gaps are recorded in the
-[heading-text receipt](Validation/L11/performance/wp25d3e4-schema-heading-text.json).
+[heading-text receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/performance/wp25d3e4-schema-heading-text.json).
 No benchmark sampling, push, PR, tag or publication is part of this correction.
 
 ##### Branch review and corrections (local)
@@ -1810,7 +1850,7 @@ are resolved after re-reading the changed integration paths.
 
 Final-source checks, exact review inventory, corrected identities and remaining
 qualification gaps are recorded in the
-[review-correction receipt](Validation/L11/performance/wp25d3e5-review-corrections.json).
+[review-correction receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/performance/wp25d3e5-review-corrections.json).
 PR preparation does not approve the 5 MB prose gate, adopt the code-heavy scope,
 authorize timing samples or establish release acceptance. Push and PR creation
 remain separate owner approvals; the task branch stays active in the normal
@@ -1824,7 +1864,7 @@ Xcode versions before DocC/API checks. Manual/reusable triggers, read-only
 permissions, pinned actions, OS matrix and timeouts are unchanged. The manifest,
 protected baseline and frozen API files remain unchanged.
 
-The [preparation receipt](Validation/L11/platforms/wp25a-preparation.json)
+The [preparation receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/platforms/wp25a-preparation.json)
 records the workflow hash, scope and local inventory. Only usable Xcode 27.2 /
 Swift 6.4.2 was found in the checked local toolchain locations; swiftly lists no
 installed release/snapshot toolchains, and the user `swift-latest` entry has no
@@ -1856,7 +1896,7 @@ passed all three jobs at `305e8564d4b057743498597a69a1fcdab4790b09`:
 
 All 652 CommonMark and 672 GFM IDs remain protected. Swift 6.2 reports all
 592 tests together; the prior Swift 6.4 receipt reported 579+13 separately.
-The [execution receipt](Validation/L11/platforms/wp25a-execution.json) retains
+The [execution receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/platforms/wp25a-execution.json) retains
 exact source/workflow Git objects, job steps, hashes and redacted execution logs,
 including the first failure. The preparation receipt remains a historical snapshot.
 Compiler output includes an unused `public import SetzerSyntax` warning in
@@ -1888,7 +1928,7 @@ build wall times are not runtime performance measurements. No dependency,
 toolchain, SDK or runtime was installed, and no signing, device/simulator launch,
 tag or release occurred.
 
-The [execution receipt](Validation/L11/platforms/wp25b-execution.json) retains
+The [execution receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/platforms/wp25b-execution.json) retains
 exact commands, source objects, seven compressed redacted logs and hashes for
 42 module objects and 42 binary Swift modules. `xcrun vtool -show-build` and
 `xcrun lipo -archs` verify all six objects per lane against the expected device/
@@ -1936,7 +1976,7 @@ writer's optional bytes and failed compilation; this was corrected in the
 client alone. Its log retains the fresh fetch, and corrected Debug/Release
 share only this task directory. No library correction was needed.
 
-The [receipt](Validation/L11/platforms/wp25c-execution.json) retains exact commands,
+The [receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/platforms/wp25c-execution.json) retains exact commands,
 client manifest, `Package.resolved`, probe, source identities and hashed redacted
 logs including that authoring error. Preconditions remain active in Release.
 The runtime version constant still reports 1.0.0; this is validation of an
@@ -1984,7 +2024,7 @@ protect the old corpus sizes. Both tests and the Release preflight pass on the
 existing M2 / macOS 27.2.1 / Xcode 27.2 / Swift 6.4.2. A first tool compile found
 missing MainActor isolation on the helper; it was corrected before both passes.
 
-The [preparation receipt](Validation/L11/performance/wp25d1-preparation.json)
+The [preparation receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/performance/wp25d1-preparation.json)
 retains exact source/binary/input hashes, commands and compressed redacted logs.
 Generated input files stay under `/private/tmp` and can be reproduced by the
 frozen generator. Library sources, root Tests/manifest, accepted tools/API inputs
@@ -2042,7 +2082,7 @@ Validation on the existing M2 / macOS 27.2.1 / Xcode 27.2 / Swift 6.4.2: all
 build/list succeeds with twelve cases. The Release direct driver successfully
 lists and validates all twelve again, with `sourceAndBinaryHashesUnchanged:
 true`, status `listed-only` and an empty measured-cases array. The
-[preparation receipt](Validation/L11/performance/wp25d2-preparation.json) retains
+[preparation receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/performance/wp25d2-preparation.json) retains
 exact commands, hashes, inventory, compressed logs and the failed listing.
 This was a dirty development snapshot with identified source hashes; the
 follow-up commit preserves those files. No actual BenchmarkTool `run` command
@@ -2117,7 +2157,7 @@ swift run --package-path Tools --configuration release NativeLintQualificationPr
 swift test --package-path Tools --filter NativeLintWorkloadTests
 ```
 
-The [receipt](Validation/L11/performance/wp25d3a-preparation.json) retains exact
+The [receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/performance/wp25d3a-preparation.json) retains exact
 commands, source/binary/input hashes, all per-rule configuration identities,
 complete/partial reports, context facts and compressed logs including the first
 footnote exposure. Generated input bytes remain under `/private/tmp`. Root
@@ -2196,7 +2236,7 @@ swift package --package-path Tools benchmark list --target NativeLintBenchmarks
 swift run --package-path Tools/SetzerTools --configuration release setzer-tools lint-benchmarks --native-code-heavy --tool /absolute/release/bin/BenchmarkTool --binary /absolute/release/bin/NativeLintBenchmarks --output /private/tmp/new-native-code-list
 ```
 
-The [receipt](Validation/L11/performance/wp25d3b-preparation.json) retains exact
+The [receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/performance/wp25d3b-preparation.json) retains exact
 commands, input/source/binary/allocator hashes, scope distribution, controls,
 raw listing receipts and compressed logs. Generated input bytes stay under
 `/private/tmp`. The shared metadata encoder is used by probe and benchmark;
@@ -2365,7 +2405,7 @@ existing owner authorisation.
 `.github/workflows/ci.yml` defines minimum Swift 6.2 library/specification and
 repository-tool checks on macOS and Linux, plus warning-as-error DocC/API checks.
 WP25a executes full Release tests in place of the earlier optimized build-only
-step; the corrected-source [receipt](Validation/L11/platforms/wp25a-execution.json)
+step; the corrected-source [receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/platforms/wp25a-execution.json)
 records successful minimum-compiler execution on both OS lanes.
 Since 4 December 2026 (owner decision) it no longer runs on pull
 requests or pushes to `main`: the tag-triggered release workflow calls it, and it
@@ -2437,7 +2477,7 @@ remain source review, protected tests and release-review responsibilities.
 The [package README](../README.md#performance) gives a bounded M7 snapshot.
 Its rows retain their measured source/runtime identity and are not timings for
 the published 0.6.0 tag or fresh 1.0 results. Read the
-[inline-input report](Validation/M7/inline-input-2026-11-22.md#completion),
+[inline-input report](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/M7/inline-input-2026-11-22.md#completion),
 [README control check](https://github.com/kerker00/GMSetzer/blob/418882ff66357ce17e968d389b62d77296d665db/Docs/Benchmarks.md#readme-control-check-23-november-2026)
 and [historical measurement ledger](https://github.com/kerker00/GMSetzer/blob/418882ff66357ce17e968d389b62d77296d665db/Docs/Benchmarks.md) for exact scopes.
 
@@ -2458,7 +2498,7 @@ swift package --package-path Tools benchmark list --target ParserBenchmarks
 ```
 
 On native Linux, invoke the built `BenchmarkTool` directly after build/list,
-following the [direct-driver report](Validation/M7/linux-x64-2026-11-21.md).
+following the [direct-driver report](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/M7/linux-x64-2026-11-21.md).
 The SwiftPM parent caused measurable CPU competition in earlier runs. Run full
 series only under the owner's applicable authorization; this documentation
 cleanup runs no new benchmark or stress campaign.
@@ -2489,8 +2529,8 @@ or `selected-inline` to count selected rule work inside the same allowance.
 Use each script's `--help` and the archived receipt for baseline/variant options.
 Progressive resource checking requires matching runtime/tool inventories and
 raw records; never relabel old hashes as a measurement of newer code. The
-[HTML-copy report](Validation/M7/html-copies-2026-11-22.md) and
-[inline-input report](Validation/M7/inline-input-2026-11-22.md) link their actual
+[HTML-copy report](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/M7/html-copies-2026-11-22.md) and
+[inline-input report](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/M7/inline-input-2026-11-22.md) link their actual
 42-case / 126-check progressive resource results. No general C parity,
 constant-memory or minimum-device latency claim follows from them.
 
@@ -2529,10 +2569,10 @@ Follow each explicit confirmation at its corresponding step.
    protect open PRs and dirty worktrees, remove only verified merged branches
    and reconcile current documentation. The owner retains merge/publication control.
 
-The [1.0 preparation record](Validation/Release/1.0.0.md) links local and minimum-
+The [1.0 preparation record](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/Release/1.0.0.md) links local and minimum-
 compiler checks, the retained independent consumer probe and prepared Index data.
-Published [0.4.0](Validation/Release/0.4.0.md), [0.5.0](Validation/Release/0.5.0.md)
-and [0.6.0](Validation/Release/0.6.0.md) records describe their own tags.
+Published [0.4.0](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/Release/0.4.0.md), [0.5.0](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/Release/0.5.0.md)
+and [0.6.0](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/Release/0.6.0.md) records describe their own tags.
 
 The Index's [inclusion requirements](https://swiftpackageindex.com/add-a-package)
 are a public root Swift package, a SemVer tag, valid latest-toolchain
@@ -3432,7 +3472,7 @@ Xcode 27.2 (4 December 2026), pure analysis over GFM parses:
 | 1,000,100 | below 1 μs display resolution | 3.332 ms | 44.335 ms | Complete, 5,473 findings |
 | 5,000,500 | below 1 μs display resolution | 17.809 ms | 115.147 ms | Partial, 10,000-finding cap |
 
-The [optimized receipt](BenchmarkData/lint-recommended-2026-12-04/optimized/receipt.json)
+The [optimized receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/BenchmarkData/lint-recommended-2026-12-04/optimized/receipt.json)
 identifies committed source `55f20c5`, a clean tree, binaries/allocator/lockfile,
 configuration, actual sizes, sample counts and unchanged hashes. The 100 KB /
 1 MB medians fall under 5/50 ms; the partial 5 MB result cannot close the 250 ms
@@ -3442,12 +3482,12 @@ No own build/test workload ran during timing; the desktop host was not dedicated
 and active desktop/system background processes were observed. These results are
 scoped evidence, not portable latency promises.
 
-The [initial measured series](BenchmarkData/lint-recommended-2026-12-04/initial/receipt.json)
+The [initial measured series](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/BenchmarkData/lint-recommended-2026-12-04/initial/receipt.json)
 at `9f8b461` records 7.541 / 75.497 / 172.098 ms for recommended analysis
 (last case partial), exceeding the first two ceilings. Both earlier driver
 attempts are retained: a tagged-name filter produced no samples, and the next
 attempt rejected a real off-mode median rounded to zero. Neither is counted as
-a successful series. The [sampling profile](BenchmarkData/lint-recommended-2026-12-04/profile/gmsetzer-wp10-profile.sample)
+a successful series. The [sampling profile](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/BenchmarkData/lint-recommended-2026-12-04/profile/gmsetzer-wp10-profile.sample)
 is diagnostic evidence only; its instrumented run is not an acceptance timing.
 Measure full compatibility/all-rule workloads separately within the existing
 all-services **10 / 200 / 1000 ms** goal. A conflict with an established parser/
@@ -3505,7 +3545,7 @@ IDs, boundary classes that claim rules, native entries outside their rule's
 packet, unreferenced rules not marked as GMSetzer-only, and reference counts
 that differ from the table above. On 4 December 2026 the seven catalogues were
 compared with their pinned upstream revisions: every list matches exactly. The
-[comparison receipt](Validation/L11/reference-catalogues.json) records each
+[comparison receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/reference-catalogues.json) records each
 downloaded file's URL, size and SHA-256; repeat it with
 `swift run --package-path Tools/SetzerTools setzer-tools reference-catalogues --fetch <empty-directory>`
 (needs network access).
@@ -3646,13 +3686,15 @@ pre-cleanup commit rather than keeping duplicate documents in an archive.
 Dates, counts and pending-status statements in those snapshots refer to their
 recorded checkpoint, not today's release state.
 
-`API/` contains machine-readable compatibility inventories; `BenchmarkData/`
-and `Validation/` retain raw measurements, logs, hashes and executed receipts.
-`Releases/` holds version-specific release notes read by automation. Those
-separate artifacts are evidence and inputs, rather than additional current
-handbooks; their machine-consumed paths and bytes are preserved. The one-off
+`API/` contains the frozen compatibility baseline. `Validation/` retains only
+active contracts and a compact archive index; full measurements, logs, profiles,
+intermediate receipts and generated inventories belong in ignored `.artifacts/`
+or an explicitly chosen external archive. `Releases/` holds version-specific
+release notes read by automation. Test expectations, pinned generator inputs,
+API/spec baselines and their licences remain versioned. Normal tests use small
+synthetic fixtures rather than depending on historical measurement campaigns. The one-off
 Python measurement scripts once archived beside the M7 data were retired on
 5 December 2026 to keep the repository to one language;
-[BenchmarkData/retired-scripts.json](BenchmarkData/retired-scripts.json)
+[BenchmarkData/retired-scripts.json](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/BenchmarkData/retired-scripts.json)
 records each path, digest and the last commit that contains it, and the
 directory hash manifests no longer list them.
