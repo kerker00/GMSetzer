@@ -1494,6 +1494,85 @@ release and Package Index were not refreshed in this targeted review. No fresh
 benchmarks, stress series, Linux execution, runtime correction, push, PR or
 publication occurred. No release-boundary exception has been approved.
 
+##### Footnote paragraph-projection correction (local)
+
+On 12 December 2026 the owner requested implementation of the first WP25d3e
+correction. It remains uncommitted on `bench/lint-workspace-wp25d3c`, alongside
+the preserved workspace/fix preparation. The preceding coverage report is a
+historical **pre-correction** snapshot; its footnote observation is superseded
+by the new execution receipt below, not edited retroactively into a pass.
+
+`paragraph-indentation` now checks built-in footnote paragraphs instead of
+rejecting every definition. `FootnoteParagraphGeometry` walks AST-proven
+ancestors, caches opening/padding facts and replays footnote/list/quote prefixes
+in original source columns. Footnotes retain their four-column continuation
+padding; list padding derives from the actual opening spelling, including empty
+markers, ordered/task items, nested definitions and physical tab stops. Lazy
+list/quote continuation prefixes do not count as extra indentation.
+
+Only excess original whitespace is proposed for removal. A tab shared between
+structural and excess columns receives a finding without a replacement. Every
+proposal remains review-required with independent `reflow` consent, and planner
+application still validates the entire snapshot. Unknown host-defined container
+subtrees remain opaque in the shared facts; mismatched known-definition geometry
+is explicitly unsupported. A custom prefix is not assumed removable. The existing 2,000,000-step metric budget and cancellation
+checks bound ancestor/prefix scans. No parser dependency, Foundation import,
+runtime dependency, public signature, finding allowance or timing ceiling is
+added or widened. The dedicated list/quote rules' footnote limitations remain.
+
+The original `footnoteControl()` bytes and the old WP25d3a/d3b/d3e evidence are
+retained unchanged. Its current expectation is complete analysis without skips,
+directive errors or coded workspace issues; the native qualification probe now
+enforces that expectation. The standalone rule fixture also keeps its original
+input, replacing the former unsupported outcome with the expected line-two
+finding. The 5 MB prose finding/projection/schema/block limits remain unresolved.
+
+Tests cover fourteen correction shapes with LF/CRLF/CR, a BOM and token collection
+both off/on (84 combinations), required/lazy/empty-marker prefixes, nested
+footnotes/list/quote/task containers, escaped Unicode labels, partial tabs,
+invalid original UTF-8, budget/cancellation and unknown custom containers.
+Checks include exact output bytes, footnote HTML equivalence, complete reanalysis,
+review/consent denial, scalar/CRLF edit boundaries and whole-snapshot stale-input
+rejection. The
+[execution receipt](Validation/L11/performance/wp25d3e1-footnote-correction.json)
+records actual final checks and source identities. Historical benchmark receipts
+retain their original runtime hashes; they are not performance evidence for this
+changed runtime. Minimum Swift, Apple builds, independent-client and measured
+acceptance evidence must be reconciled in the final-source qualification.
+
+Final local validation on macOS arm64 / Swift 6.4.2 passes in Debug and Release:
+586 tests in 59 suites plus 13 specification/corpus tests per configuration,
+protecting every baseline ID. Thirteen selected development-corpus tests in
+four suites and all 111 maintenance-tool tests in twenty suites pass. All six
+DocC archives build with warnings as errors; the frozen 1.0 API check passes
+with 1,540 current declarations across six modules. The Release native preflight
+rechecks all 168 small-input rule configurations, unchanged combined prose
+reports and the retained 1,388-byte footnote input: still 23 findings, now
+`complete` with no skipped rules. Independent SHA-256/SHA-512 checks bind every
+input to the original WP25d3a bytes, including the still-partial 5 MB prose case.
+The three unchanged native code-heavy registrations also build/list against
+the corrected runtime. The direct driver validates their frozen contract with
+`listed-only` status, unchanged source/binary hashes and no measured cases.
+
+PowerG5 initially timed out; after the owner confirmed it was available, the
+configured alias reached existing CachyOS / x86_64 / Swift 6.4.3. Automatic
+approval review rejected an archive that also contained ledger/licence files.
+The narrower `Package.swift`/`Sources`/`Tests` archive was approved: 233 files,
+SHA-256 `cb5e59c5e7f57eee33f4f7ef35036fccae7514330958db273735e813b0114bec`,
+verified on both hosts before extraction into a fresh task directory.
+
+Linux Debug and Release now cover all 586 tests in 59 suites plus 13
+specification/corpus tests per configuration. Three initially excluded
+ledger-reading tests (catalogue inventory, accepted-alias agreement and the
+168/53 rule/profile check) passed separately in both configurations after the
+owner explicitly authorized the unchanged 149,846-byte ledger file. Its SHA-256
+`a375b7c9c9d78ac498602ec116ac7ade8bd6bdaa18e9d8b09eb3d6b7fbb19c79`
+matches on both hosts. No Linux checks remain excluded. No licence files, Git
+data, Tools or credentials were transferred. No install or new execution
+environment was started. Minimum Swift 6.2 and final-source Apple/client checks
+remain open. This change includes no sampling campaign, push, PR, tag or
+publication. Build/test durations establish no latency or RSS verdict.
+
 **WP25a qualification, 11 December 2026.** On
 `ci/lint-minimum-swift-wp25a`, `.github/workflows/ci.yml` replaces the optimized
 library-only build with `swift test -c release` for both existing OS lanes. Debug

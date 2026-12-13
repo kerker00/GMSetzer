@@ -49,6 +49,10 @@ if codeHeavy {
     let controlDocument = parser.parse(controlText)
     let controlResult = try LintWorkspaceAnalyzer.analyze(NativeLintWorkload.snapshot(controlDocument), configuration: compiled.configuration)
     let controlReport = controlResult.documents[0].report
+    guard controlResult.completeness == .complete, controlReport.skippedRules.isEmpty,
+          controlReport.directiveIssues.isEmpty, controlResult.codedIssues.isEmpty else {
+        throw NativePreflightError.skippedRule("retained footnote input: " + controlResult.completeness.rawValue)
+    }
     try Data(controlText.utf8).write(to: output.appendingPathComponent("footnote-control.md"), options: .withoutOverwriting)
     let control: [String: Any] = ["inputFile": "footnote-control.md", "completeness": controlResult.completeness.rawValue,
         "findings": controlReport.findings.count,

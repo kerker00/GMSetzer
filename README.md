@@ -121,7 +121,10 @@ A separate [code-heavy native candidate](Docs/Validation/L11/performance/wp25d3b
 now completes analysis through 5 MB with all 168 native defaults and has its
 own validated three-case measurement driver. PR #76 merged as `1e40457`;
 reviewed adoption of this narrow scope remains pending;
-the text-heavy and footnote limits remain.
+the text-heavy limits remain. A local, unmerged
+[footnote paragraph correction](Docs/Development.md#footnote-paragraph-projection-correction-local)
+now analyzes the retained footnote input completely; dedicated list/quote
+footnote boundaries remain separate.
 Timing measurements and the acceptance verdict remain pending. **The published release
 remains 1.0.0**, with three optional native
 analysis rules. See the [implementation status and release gates](Docs/Development.md#current-state).

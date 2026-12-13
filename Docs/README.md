@@ -1911,7 +1911,17 @@ unsupported.
 | `word-repetition` | `maximum: 3`, `minimum_length: 3` graphemes, `ignore: []`. Count scalar-lowercased words independently in each paragraph; every occurrence beyond the maximum warns with the first as a related location. No stemming or linguistic word classification. | None |
 | `token-budget` | `maximum: 8192`, `mode: tokenizer`, `bytes_per_token: 4`. Consume the host's named `LintTokenizer` over the complete original byte snapshot. Explicit `estimate` mode uses byte counts instead. | None |
 | `blank-lines-around-paragraphs` | `list_items: false`. Exactly one blank source line between paragraphs and adjacent sibling blocks. Document/container edges and front matter are exempt; list-item paragraphs are opt-in. | Insert/remove blank lines while retaining quote prefixes, BOM and EOL spelling; review required and `reflow` consent |
-| `paragraph-indentation` | Continuation lines have no indentation beyond required list/quote prefixes. Physical four-column tab stops are measured; list task boxes do not increase continuation padding. Footnote container columns remain unsupported. | Remove excess whitespace while preserving container prefixes; partial-tab proposals withheld; review required and `reflow` consent |
+| `paragraph-indentation` | Continuation lines have no indentation beyond required list/quote/footnote prefixes. Footnotes keep four continuation columns, including nested definitions and core list/quote combinations. Physical four-column tab stops are measured; list task boxes do not increase continuation padding. Unknown custom subtrees remain opaque. | Remove excess whitespace while preserving container prefixes; partial-tab proposals withheld; review required and `reflow` consent |
+
+For footnote paragraphs, container prefixes are replayed from the parsed ancestor
+chain in original source columns, with cached list padding and definition
+openings. Lazy list/quote continuations remain valid. A tab can supply both
+structural and excess columns: the excess is reported, but an edit is withheld
+when preserving the structural part would split that byte. The original BOM,
+labels, line endings and non-whitespace bytes stay outside edits. Unverified
+definition geometry returns `unsupported-syntax` rather than guessed corrections;
+unknown host-defined subtrees remain outside the rule's traversal. This paragraph rule does not remove the separate footnote
+limitations of the dedicated list/quote indentation rules.
 
 The prose segmentation profile is Unicode scalar based: letters, numeric
 scalars, marks and underscores form words; ASCII/curly apostrophes join a word

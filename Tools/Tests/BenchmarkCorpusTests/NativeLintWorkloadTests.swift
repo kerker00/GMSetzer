@@ -17,13 +17,14 @@ struct NativeLintWorkloadTests {
         #expect(result.documents[0].report.skippedRules.isEmpty)
         #expect(!result.documents[0].report.findings.isEmpty)
     }
-    @Test func unsupportedFootnoteProjectionStaysAnExplicitControl() throws {
+    @Test func retainedFootnoteInputNowCompletes() throws {
         let document = try NativeLintWorkload.parser().parse(NativeLintWorkload.footnoteControl())
         let result = try LintWorkspaceAnalyzer.analyze(NativeLintWorkload.snapshot(document),
             configuration: NativeLintWorkload.configuration().configuration)
-        #expect(result.completeness == .incompleteContext)
-        #expect(result.documents[0].report.skippedRules.contains { $0.rule == .paragraphIndentation && $0.reason == .unsupportedSyntax })
-        #expect(result.documents[0].report.skippedRules.contains { $0.rule == .unusedSuppression && $0.reason == .incompleteRun })
+        #expect(result.completeness == .complete)
+        #expect(result.documents[0].report.skippedRules.isEmpty)
+        #expect(result.documents[0].report.directiveIssues.isEmpty)
+        #expect(result.codedIssues.isEmpty)
     }
 
     @Test(arguments: [100_000, 1_000_000, 5_000_000])
