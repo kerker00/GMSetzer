@@ -1303,6 +1303,104 @@ Tools/.build/release/WorkspaceLintQualificationProbe --list --documents 1000 --o
 Tools/.build/release/WorkspaceLintQualificationProbe --preflight --documents 10000 --output /private/tmp/new-workspace-preflight-10000
 ```
 
+**WP25d3d fix preparation, 12 December 2026 (local, uncommitted).**
+On the owner's instruction to continue, this separate tool packet is added to
+the active `bench/lint-workspace-wp25d3c` checkout, preserving the uncommitted
+workspace packet. Neither packet is merged. Earlier receipts retain the exact
+source/manifest identities at their own checkpoint; the d3d receipt identifies
+the combined development manifest and new fix sources. Runtime Sources, root
+manifest/Tests, API and existing timing definitions are unchanged.
+
+`FixLintWorkload` generates `fix-transactions-v1`. Advisory plan inputs are 100
+or 1,000 ASCII documents, each with two single-space removals offered by the
+native trailing-spaces rule. Source sizes are 2,280/24,780 bytes; each document
+has a heading and a body line, and deliberately lacks a final newline. Its
+expected transformed bytes are independently generated. Parser/analysis setup
+must be complete, diagnostic-free and produce exactly two proposals per file.
+
+| Plan control | Selected proposals at N documents | Retained edits | Skips | Conflicts / application |
+| --- | ---: | ---: | --- | --- |
+| Clean | 2N | 2N | 0 | No conflicts; every output matches |
+| Exact duplicate | 2N + 1 | 2N | 1 duplicate | Output equals clean plan |
+| Native EOF conflict | 2N + 1 | 2N − 1 | 2 conflict | 1 conflict; application throws `conflict` |
+| Inconsistent supplied identity | 2N + 1 | 2N − 2 | 3 stale | `incomplete-context`; application throws `incomplete-plan` |
+
+The conflict comes from a real final-newline proposal on the first document:
+its insertion at EOF touches the trailing-space deletion. No custom diagnostic
+or internal initializer is used. A second stale-input control changes an
+**unedited** byte in the last supplied document after a clean plan is prepared;
+application throws `stale-snapshot`, with every caller-owned input unchanged.
+Whole-plan validation happens before transformed values are returned.
+
+Fix-all uses a separate single-document, CommonMark/default-parser scope:
+
+| Fix-all input | Paragraphs | Source bytes | Accepted rounds | Applied transactions | Final result |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Whitespace | 100 / 1,000 | 1,290 / 13,890 | 1 | 100 / 1,000 | `converged`, no findings |
+| Replacement chain (`foo` → `bar` → `baz`) | 100 / 1,000 | 1,590 / 16,890 | 2 | 200 / 2,000 | `converged`, no findings |
+| Replacement cycle (`foo` → `bar` → `foo`) | 100 / 1,000 | 1,590 / 16,890 | 1 | 100 / 1,000 | `repeated-state`, 100 / 1,000 findings retained |
+
+The chain/cycle explicitly allow review-required replacements, without granting
+other consent categories. The maximum is three rounds, within the unchanged
+library limit. A one-round chain control stops at `round-limit` with a fresh
+report and all remaining findings; denying review permission stops without
+changing bytes and skips every proposal. Cyclic/limited/stale/conflicted cases
+are expected-refusal controls, never successful convergence or performance
+acceptance. Safe whitespace and the completed chain also have small-scale
+idempotence checks.
+
+`FixLintQualificationProbe` accepts only `--list|--preflight --output <new-dir>`.
+It loads the bundled [frozen contract](../Tools/Sources/FixLintQualificationProbe/fix-contract.json),
+with 16 cases covering both sizes. Canonical length-prefixed UTF-8 fields bind
+ASCII source keys/bytes, ordered plan edits and exact replacements, snapshots,
+skips/conflicts and fix-all history. Preflight checks exact plan/output/history
+SHA-512 and all expected counts/termination results against that contract;
+list mode checks input/configuration metadata and declares `listed-only`, without
+planning, application or fix-all. It does parse/analyze the plan inputs as
+selection setup. Exported `.bin`/`.md` data permit independent hash verification.
+No list result is declared a timing or completeness pass.
+
+`FixLintBenchmarks` registers eight measured-case candidates, separately for
+each size: clean planning, clean application, whitespace fix-all and chain
+fix-all. Registration performs one correctness preflight; `benchmark list` does
+not sample. Setup loads/generates inputs and configurations. For **planning**,
+parsing, initial analysis, selections and source fingerprints are also setup;
+the operation is `LintFixPlanner.plan` plus driver eligibility checks. For
+**application**, the clean plan is setup; the operation includes validation of
+all whole-source identities/edit boundaries/expected bytes, application and
+returned dictionaries/arrays plus exact-output checks. For **fix-all**, initial
+parse/analysis, snapshot hashing, each plan/application, semantic verification,
+candidate reparses/reanalysis and final fresh report all belong to the operation.
+Only generation/configuration and expected-output construction are setup.
+All three scopes retain their input ownership. Per-iteration correctness checks
+are driver overhead included in the eventual reported cost; JSON export and
+qualification fingerprinting are outside sampling.
+
+These are bounded cost cases, not MB-scale document, worst-case conflict graph,
+all-rule/option, malformed-byte or workspace fix-all coverage. No new runtime
+fixes or automatic I/O are added. Gross allocator traffic is not peak RSS;
+the fresh-process RSS protocol above also applies here. Integration with the
+source-scoped direct measurement driver, minimum Swift 6.2/Linux checks, case
+selection and numeric time/RSS budgets remain WP25d3e/d4 work. No allowance or
+performance ceiling is changed.
+
+Validation: on macOS arm64 / Swift 6.4.2, nine targeted tests in two suites pass
+(four fix-test functions, including seven parameter cases, plus five workspace
+tests). Release probe preflight/list, eight real benchmark registrations and
+independent exported-byte/hash checks are recorded in the
+[preparation receipt](Validation/L11/performance/wp25d3d-preparation.json).
+No sampling, source transfer, Linux/minimum-Swift validation, CI dispatch,
+push, PR, tag or publication occurred. Root/full Tools suites and DocC/API
+were not rerun for this development-only change.
+
+```sh
+swift test --package-path Tools --filter 'FixLintWorkloadTests|WorkspaceLintWorkloadTests'
+swift build --package-path Tools --configuration release --product FixLintQualificationProbe
+Tools/.build/release/FixLintQualificationProbe --list --output /private/tmp/new-fix-list
+Tools/.build/release/FixLintQualificationProbe --preflight --output /private/tmp/new-fix-preflight
+swift package --package-path Tools benchmark list --target FixLintBenchmarks
+```
+
 **WP25a qualification, 11 December 2026.** On
 `ci/lint-minimum-swift-wp25a`, `.github/workflows/ci.yml` replaces the optimized
 library-only build with `swift test -c release` for both existing OS lanes. Debug

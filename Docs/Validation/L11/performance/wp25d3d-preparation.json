@@ -1,0 +1,173 @@
+{
+  "artifacts": {
+    "wp25d3d/all-chain-100-expected.md.gz": "1cacf162b5e43abdf044ea781d8ccd2f002cb6f3864de4efd6af43c8f7b66153",
+    "wp25d3d/all-chain-100-history.bin.gz": "935992a9903098b952824f094edc1b963ecd75239a8b4385d1628e7595a594a2",
+    "wp25d3d/all-chain-100-input.md.gz": "1187f938d0054a59fe21b48661a18af1086f055fe4560c7b154e2c5264f2a1f1",
+    "wp25d3d/all-chain-100-output.md.gz": "1cacf162b5e43abdf044ea781d8ccd2f002cb6f3864de4efd6af43c8f7b66153",
+    "wp25d3d/all-chain-1000-expected.md.gz": "3e15c521e666a125f013aee0eaff54896786b8a3bb32ada592f1f367d7860b02",
+    "wp25d3d/all-chain-1000-history.bin.gz": "93c935edf69324a15c535d91b8bd3a035aff5ac9ac5d3d9e060234bbe626c659",
+    "wp25d3d/all-chain-1000-input.md.gz": "08a29dc837f5531ed80ef0bf3a4898cf1d002c117de470b4656c88ab03f74bbf",
+    "wp25d3d/all-chain-1000-output.md.gz": "3e15c521e666a125f013aee0eaff54896786b8a3bb32ada592f1f367d7860b02",
+    "wp25d3d/all-cycle-100-expected.md.gz": "0183e13a1b07c91792c8875b749276163997d3eb583620c03c567e4ff4d3b22e",
+    "wp25d3d/all-cycle-100-history.bin.gz": "c4aea80b9250741cad1ac845ab8a01fe0e7d67c123440f186dea34f95dccffde",
+    "wp25d3d/all-cycle-100-input.md.gz": "1187f938d0054a59fe21b48661a18af1086f055fe4560c7b154e2c5264f2a1f1",
+    "wp25d3d/all-cycle-100-output.md.gz": "0183e13a1b07c91792c8875b749276163997d3eb583620c03c567e4ff4d3b22e",
+    "wp25d3d/all-cycle-1000-expected.md.gz": "f2fb8607498dbb79a177dc099fd8d3033a9bf083503e33bcd0e1f8408d92baf9",
+    "wp25d3d/all-cycle-1000-history.bin.gz": "fe8401dedb45b3497f1b045ce026357bdd33875e1ff1e7626553ff88fb48eb32",
+    "wp25d3d/all-cycle-1000-input.md.gz": "08a29dc837f5531ed80ef0bf3a4898cf1d002c117de470b4656c88ab03f74bbf",
+    "wp25d3d/all-cycle-1000-output.md.gz": "f2fb8607498dbb79a177dc099fd8d3033a9bf083503e33bcd0e1f8408d92baf9",
+    "wp25d3d/all-whitespace-100-expected.md.gz": "31c697ceb618679a55cddd15ead215e23ae7440994219b46544666463eaf0605",
+    "wp25d3d/all-whitespace-100-history.bin.gz": "7330110296a6512da3f5903c45dbed2d2ab2ae531b1385222ce4f0c7b7d43652",
+    "wp25d3d/all-whitespace-100-input.md.gz": "d414b62069de22e2461d3785e93f0fe1e56928c980baa4a4f440589ba1a91e93",
+    "wp25d3d/all-whitespace-100-output.md.gz": "31c697ceb618679a55cddd15ead215e23ae7440994219b46544666463eaf0605",
+    "wp25d3d/all-whitespace-1000-expected.md.gz": "34bfa47028ee608076340d8fc9c777ae3cab2eebcf35246b09d49ac0d360c0aa",
+    "wp25d3d/all-whitespace-1000-history.bin.gz": "021209bc527ee5e58cb6cc1fd5347ad89df99d0c61c00db611a25f1b3a990262",
+    "wp25d3d/all-whitespace-1000-input.md.gz": "324b3eae7d41be564755d7179e71e735fc8d75c3e576c041707ddf1e21654087",
+    "wp25d3d/all-whitespace-1000-output.md.gz": "34bfa47028ee608076340d8fc9c777ae3cab2eebcf35246b09d49ac0d360c0aa",
+    "wp25d3d/apply-100-output.bin.gz": "4eb860d0d30ceeeda2adeb2296c7aff035e4ce4bac786093776c9ec25b9d151a",
+    "wp25d3d/apply-1000-output.bin.gz": "8ca442dc7a3a06360cb8ce9cfb0267e5c903824b033bbf135cf9725f28b8565a",
+    "wp25d3d/benchmark-list.log.gz": "61279d2c1916c07c98dde81755ef4a45cdeb95985dff68453cb31e62e2696566",
+    "wp25d3d/build.log.gz": "f07f6d3db7a72efefe53e8af74ea021529c91db8d72c17218d9c295dceba9d61",
+    "wp25d3d/independent.log.gz": "d942878056cd702e0c992531e715f77f598d43bc1d70d93200a35885950d0507",
+    "wp25d3d/inventory.json.gz": "61824966e3b80c1019a5efc95af8a1621ae48115ee9f0fdb146b734f00225870",
+    "wp25d3d/list.log.gz": "4a384a9e995532259eb16b0b8ddf09ab7af509276e84baa2924c370309a5f781",
+    "wp25d3d/listed-inventory.json.gz": "c7592338e6277f7ed522b3a74a009a0714bab001660ae2a3e061b514bab140a8",
+    "wp25d3d/plan-100-expected.bin.gz": "4eb860d0d30ceeeda2adeb2296c7aff035e4ce4bac786093776c9ec25b9d151a",
+    "wp25d3d/plan-100-input.bin.gz": "848f742880e20ca3768edaf55e6a8a4a7883aa806562f0b313f6f161d178032d",
+    "wp25d3d/plan-1000-expected.bin.gz": "8ca442dc7a3a06360cb8ce9cfb0267e5c903824b033bbf135cf9725f28b8565a",
+    "wp25d3d/plan-1000-input.bin.gz": "d5fcbe3c0365cdf2fb0b27da72a84678f647a09e82074b3286c42ac7cfa10580",
+    "wp25d3d/plan-clean-100.bin.gz": "c526f532caf89513f9dfa9333a98389cd719498939a9618488b215174ff89705",
+    "wp25d3d/plan-clean-1000.bin.gz": "53587f13a7616c45b06a5ad7bea009488f62182aaf69b0a7a64cc2bfc0eb6ec3",
+    "wp25d3d/plan-conflict-100.bin.gz": "49cf358343a6b6f21b63c811cffa3a9af1749f2385e62a72a74b2f0e7869a485",
+    "wp25d3d/plan-conflict-1000.bin.gz": "cf01030938e206e89fc17370881af68e6118327a4a13ed690f32978864d4e168",
+    "wp25d3d/plan-duplicate-100.bin.gz": "bea1a17912821d7cf13f2fe79bfce9de75d1fd358dddc155fe67979f499bdfa7",
+    "wp25d3d/plan-duplicate-1000.bin.gz": "6ad45b187efad3606e125666e72373e83d4018c27c68917e5b354911c63a0a57",
+    "wp25d3d/plan-stale-100.bin.gz": "a8a02d5ee3c741eb9e3519af77d0b4460264bc74fda4125141d0c20edbd91dc1",
+    "wp25d3d/plan-stale-1000.bin.gz": "3a0c28a891a23cb14f614be7837c233c96df6ed3b0b457662a674b7c8d4b2543",
+    "wp25d3d/preflight.log.gz": "4f082008f032fac06355be792c5e76f8095d098f63a0a983e33b9d319034ce70",
+    "wp25d3d/tests.log.gz": "4589bd97032cd5e50ab7954308659ff11ade62334db72adab484236bcca8b6b9"
+  },
+  "baseCommit": "a94c03138510fe4f861bfed2e6c747f398be25b1",
+  "binarySHA256": {
+    "BenchmarkTool": "6429f21d4bae5ede5fff5b51f3bef9b3bf2006d18f33473b45c235b5ceed64db",
+    "FixLintBenchmarks": "4e609a0582317370c35658b027dbba4b9265b3f9ce5b5069bcd907d447a9233f",
+    "FixLintQualificationProbe": "2a1cbe84d57fb9460fe7393b7df8a82396a3cff744eb0f8cf513137bed7fc52d"
+  },
+  "branch": "bench/lint-workspace-wp25d3c",
+  "bundledContractSHA256": "d7f64079aaf8b35a9fa8a8cbc8ae813aa00e74d2df4098310a753f1c935036d5",
+  "commands": [
+    [
+      "swift",
+      "test",
+      "--package-path",
+      "Tools",
+      "--filter",
+      "FixLintWorkloadTests|WorkspaceLintWorkloadTests"
+    ],
+    [
+      "swift",
+      "build",
+      "--package-path",
+      "Tools",
+      "--configuration",
+      "release",
+      "--product",
+      "FixLintQualificationProbe"
+    ],
+    [
+      "Tools/.build/release/FixLintQualificationProbe",
+      "--list",
+      "--output",
+      "/private/tmp/gmsetzer-wp25d3d-final-list"
+    ],
+    [
+      "Tools/.build/release/FixLintQualificationProbe",
+      "--preflight",
+      "--output",
+      "/private/tmp/gmsetzer-wp25d3d-final-preflight"
+    ],
+    [
+      "swift",
+      "package",
+      "--package-path",
+      "Tools",
+      "benchmark",
+      "list",
+      "--target",
+      "FixLintBenchmarks"
+    ]
+  ],
+  "contractSHA512": "7d643fad20a4a47a8ffa70189802dcdf4e4cca3628ee48117c96f1c7c4ecf4d01d3682ade8ac427accebc9845c8a1cd862bbf5f99bdb16dd64f79f7dd421a6bf",
+  "date": "2026-12-12",
+  "environment": {
+    "platform": "macOS 27.2.1 arm64",
+    "swift": "6.4.2"
+  },
+  "independentVerification": {
+    "exactApplicationAndFixAllBytes": "pass",
+    "firstAndLastHistoryIdentities": "pass",
+    "listMetadataMatchesContract": "pass",
+    "releaseBundledContractMatchesSource": "pass",
+    "sha512ArtifactChecks": 36
+  },
+  "limits": {
+    "defaultsWidened": false,
+    "maximumRounds": 3,
+    "numericLatencyAndRSSBudgets": "not approved; WP25d4 pending"
+  },
+  "measuredAcceptance": false,
+  "packet": "WP25d3d",
+  "parentPreparationReceiptSHA256": "b6393b007225b1cfacbceb3d4d01f345fcc62febdd904af838eb7930d0a694ae",
+  "pending": [
+    "Review and merge of local workspace/fix preparation",
+    "WP25d3e matrix, prose/footnote boundaries and narrow-scope adoption",
+    "Direct source-scoped measurement-driver integration",
+    "Minimum Swift 6.2/Linux Tools validation and separate Tools transfer consent",
+    "Explicit measurement campaign approval and numeric time/RSS budgets",
+    "Root/full Tools suites and DocC/API not repeated"
+  ],
+  "registeredMeasurementCases": [
+    "GMSetzer fix plan 100 documents",
+    "GMSetzer fix apply 100 documents",
+    "GMSetzer fix all whitespace 100 paragraphs",
+    "GMSetzer fix all chain 100 paragraphs",
+    "GMSetzer fix plan 1000 documents",
+    "GMSetzer fix apply 1000 documents",
+    "GMSetzer fix all whitespace 1000 paragraphs",
+    "GMSetzer fix all chain 1000 paragraphs"
+  ],
+  "schemaVersion": 1,
+  "scopes": {
+    "application": "Plan is setup. Complete-source/edit validation, applying to returned values and exact-output checks count inside the operation.",
+    "fixAll": "Input/configuration generation is setup. Initial parse/analysis, plan/application, semantic validation, reparsing/reanalysis, final reports and eligibility checks count inside the operation.",
+    "planning": "Input generation/loading, parsing, initial analysis and finding selection/fingerprints are setup. Plan construction and eligibility checks count inside the operation."
+  },
+  "sourceSHA256": {
+    "Tools/Benchmarks/FixLintBenchmarks/FixLintBenchmarks.swift": "5ac570879e60ca8cbc3f50f5309788cd8acc1302f0b81e08af0d4693885ebcb5",
+    "Tools/Package.resolved": "b04f6826b9801a9655860ce82f86725f8fc6204915ca0771b7028f76cfcf6002",
+    "Tools/Package.swift": "a0ea1a8ec1b7e84445b5964524b804040ccb7a54e6b71be91dff423166a47c0a",
+    "Tools/Sources/BenchmarkCorpus/Corpus.swift": "3c3423dac5442d14257c0ea364bad0faf87dbbc83439ff1cf9fdb77452f4a101",
+    "Tools/Sources/BenchmarkCorpus/FixLintWorkload.swift": "a7c5f0f5d5b0f9b4f8dea5d1a637af3fef4830ae4d5c4fd1c00e90cf05a5de26",
+    "Tools/Sources/BenchmarkCorpus/HardeningWorkload.swift": "cb3d2a26b1f76475c68b2b92dc5c2583a5ef9f9c274d2337576e3bafa22ecbc5",
+    "Tools/Sources/BenchmarkCorpus/LintWorkload.swift": "d0a579ef9c4aa247a51f51b06ec053f0f172a73ef8e62c674017e7bbdc51bd04",
+    "Tools/Sources/BenchmarkCorpus/NativeCodeLintWorkload.swift": "b3b2c274286b327cb1b2a6cb87bb1705219f618bb1e41a222b03415bce7bfc9f",
+    "Tools/Sources/BenchmarkCorpus/NativeLintWorkload.swift": "2042789928b8f363ecc47c86d33f90342458681ee96c8ea7f4033265843d179c",
+    "Tools/Sources/BenchmarkCorpus/ParserProbes.swift": "3c3e6a8afbb51aef5040f5239e1b7e226e142e8e2c115d8adeb7be91e3c6cc05",
+    "Tools/Sources/BenchmarkCorpus/UTF8Workload.swift": "a3b2ea8f6a5c05e2f61eb47963ddd4ea36584279c0a6e8e7509a3566d9fbdbb2",
+    "Tools/Sources/BenchmarkCorpus/WorkspaceLintWorkload.swift": "dee9987b832e320212596856161159697a3f8ad01ef5edc6825aa853f4f8fb66",
+    "Tools/Sources/FixLintQualificationProbe/fix-contract.json": "d7f64079aaf8b35a9fa8a8cbc8ae813aa00e74d2df4098310a753f1c935036d5",
+    "Tools/Sources/FixLintQualificationProbe/main.swift": "c0ce643cca450b3e5bf0b9b1e6fa2285afdcbe23f8f5f4cec4bbdcbdd34089d2",
+    "Tools/Tests/BenchmarkCorpusTests/FixLintWorkloadTests.swift": "1b92ae9e52d288341ef70e1a85595012b2a01c18dbe7ee6630907904c6d56ecc"
+  },
+  "status": "local-prepared-uncommitted",
+  "targetedTests": {
+    "failed": 0,
+    "fixParameterCases": 7,
+    "fixTestFunctions": 4,
+    "passed": 9,
+    "suites": 2,
+    "workspaceTestFunctions": 5
+  },
+  "timingSamples": 0,
+  "workloadAndControlCases": 16
+}
