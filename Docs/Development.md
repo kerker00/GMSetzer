@@ -1698,6 +1698,17 @@ is still separate work; mandatory release gates remain open.
 Validation evidence and remaining host/toolchain gaps are recorded in the
 [schema receipt](Validation/L11/performance/wp25d3e3-schema-preflight.json).
 
+On 13 December 2026 PowerG5 became reachable again. The exact node-only source
+`4f0cdd2` now passes all 596 tests in 61 suites plus 13 specification/corpus tests
+in Debug and Release on Linux x86_64 / Swift 6.4.3. The 239-file source-only
+archive and every extracted file are SHA-256 verified before any subsequent
+source update. It contains only Package.swift, Sources, Tests and the explicitly
+authorized unchanged ledger; no Tools, licence files, Git data or credentials.
+There are no excluded Linux checks. The original receipt retains its timeout
+observation; this [Linux supplement](Validation/L11/performance/wp25d3e3-linux-supplement.json)
+closes that execution gap for `4f0cdd2` only. No installation, new environment
+or timing campaign is involved.
+
 **WP25a qualification, 11 December 2026.** On
 `ci/lint-minimum-swift-wp25a`, `.github/workflows/ci.yml` replaces the optimized
 library-only build with `swift test -c release` for both existing OS lanes. Debug

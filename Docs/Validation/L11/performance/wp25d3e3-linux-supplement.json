@@ -1,0 +1,63 @@
+{
+  "architecture": "x86_64",
+  "artifacts": {
+    "wp25d3e3-linux/debug.log.gz": "b0e3401e77e1bf0640d1a8f3f66ace94fd7061f907d258270b33204738d97467",
+    "wp25d3e3-linux/release.log.gz": "78b151c1a0aba17a69e066e17512f1af8c08924a2de8af451a1ac8498b4df400",
+    "wp25d3e3-linux/source-hashes.log.gz": "5d1236c9b7e32db1946e809677d57835e6a2a0659f688f82db8ea19e486bbec2",
+    "wp25d3e3-linux/transfer.json.gz": "3dbefae01c1e6dcc928ef97dfdf04d02bc2c4a3672a71702cd9ec7271290b1e4"
+  },
+  "commands": [
+    "swift test",
+    "swift test --configuration release"
+  ],
+  "configurations": {
+    "debug": {
+      "exclusions": [],
+      "modernSuites": 61,
+      "modernTests": 596,
+      "specAndCorpusTests": 13,
+      "specSuites": 2
+    },
+    "release": {
+      "exclusions": [],
+      "modernSuites": 61,
+      "modernTests": 596,
+      "specAndCorpusTests": 13,
+      "specSuites": 2
+    }
+  },
+  "date": "2026-12-13",
+  "hostAlias": "PowerG5",
+  "kernel": "7.3.6-3-cachyos",
+  "originalReceipt": "wp25d3e3-schema-preflight.json",
+  "originalReceiptSHA256": "762c51797ef868642516f62f9651c2bf14de4abca5f5e8175af56ac47a84dd74",
+  "os": "Linux",
+  "packet": "WP25d3e3 Linux supplement",
+  "remaining": [
+    "Minimum Swift 6.2",
+    "Final-source Apple/client/release qualification",
+    "No benchmark latency/RSS acceptance"
+  ],
+  "result": "passed",
+  "schemaVersion": 1,
+  "scope": "Closes Linux execution gap for node-only source 4f0cdd2; later heading-byte source is qualified separately. Original receipt remains historical.",
+  "sourceCommit": "4f0cdd2545b0f211cd51884c1321ee7dfecb1119",
+  "swift": "6.4.3",
+  "transfer": {
+    "allFilesSHA256VerifiedBeforeSubsequentUpdate": true,
+    "archiveSHA256": "0cf40734015c087d0f2d2b8c0cf68674d3779c0db1e22c90416b570372eac3c4",
+    "contents": [
+      "Package.swift",
+      "Sources",
+      "Tests",
+      "unchanged explicitly authorized reference ledger"
+    ],
+    "excluded": [
+      "Tools",
+      "licences",
+      "Git data",
+      "credentials"
+    ],
+    "files": 239
+  }
+}
