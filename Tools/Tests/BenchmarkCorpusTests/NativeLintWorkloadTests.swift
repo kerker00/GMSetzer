@@ -43,8 +43,13 @@ struct NativeLintWorkloadTests {
             #expect(result.completeness == .findingLimitReached)
             #expect(report.skippedRules.contains { $0.rule == .crossFileDuplicateContent && $0.reason == .unsupportedSyntax })
             #expect(report.skippedRules.contains { $0.rule == .documentSchema && $0.reason == .unsupportedSyntax })
-            #expect(report.skippedRules.contains { $0.rule == .emptySection && $0.reason == .unsupportedSyntax })
+            #expect(!report.skippedRules.contains { $0.rule == .emptySection })
             #expect(report.skippedRules.contains { $0.rule == .unusedSuppression && $0.reason == .incompleteRun })
+            let isolated = try LintWorkspaceAnalyzer.analyze(NativeLintWorkload.snapshot(document),
+                configuration: NativeLintWorkload.configuration(rules: [.emptySection]).configuration)
+            #expect(isolated.completeness == .complete && isolated.documents.count == 1)
+            #expect(isolated.documents[0].report.findings.isEmpty && isolated.documents[0].report.skippedRules.isEmpty)
+            #expect(isolated.codedIssues.isEmpty)
         }
     }
 

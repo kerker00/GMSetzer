@@ -42,7 +42,7 @@ extension RecommendedRule {
              finding: ("Heading structure does not match {expected}.", "Überschriftenstruktur entspricht nicht {expected}."), category: .structure, tags: ["headings"], foreign: ("MD043", "required-headings"),
              options: [("headings", .stringList, .array([]), "Required # Title entries; * and + are whole-entry wildcards.", "Erforderliche Einträge # Titel; * und + gelten als ganze Platzhalter-Einträge."), metricCase]),
         Self(id: .emptySection, name: ("Empty section", "Leerer Abschnitt"),
-             explanation: ("A heading has a parsed body block before its section ends. Heading-only subtrees and reference/comment-only bodies are empty; code, tables, images and opaque blocks count as content.", "Eine Überschrift hat vor dem Abschnittsende einen erkannten Inhaltsblock. Reine Überschriftenbäume und reine Referenz-/Kommentarkörper sind leer; Code, Tabellen, Bilder und opake Blöcke zählen als Inhalt."),
+             explanation: ("A heading has a parsed body block before its section ends. Heading-only subtrees and reference/comment-only bodies are empty; code, tables, images and opaque blocks count as content. Body presence is indexed structurally without decoded paragraph projection.", "Eine Überschrift hat vor dem Abschnittsende einen erkannten Inhaltsblock. Reine Überschriftenbäume und reine Referenz-/Kommentarkörper sind leer; Code, Tabellen, Bilder und opake Blöcke zählen als Inhalt. Die Inhaltsprüfung indexiert Blöcke ohne decodierte Absatzprojektion."),
              finding: ("Section {section} has no body content.", "Abschnitt {section} hat keinen Inhalt."), category: .structure, tags: ["headings"], options: [metricSubsections]),
         Self(id: .sectionRequiredContent, name: ("Required section content", "Erforderlicher Abschnittsinhalt"),
              explanation: ("Selected sections contain each supplied literal and whole-block glob in decoded prose. Own heading titles are excluded; patterns never span blocks or enter code, HTML or opaque content.", "Ausgewählte Abschnitte enthalten jeden übergebenen wörtlichen Text und Ganzblock-Glob im decodierten Fließtext. Der eigene Titel zählt nicht; Muster überbrücken keine Blöcke und betreten keinen Code, HTML oder opaken Inhalt."),
@@ -136,9 +136,10 @@ extension RecommendedRule {
         if id == .paragraphIndentation { try metricParagraphIndent(facts, setting, &sink); return }
         if id == .blankLinesAroundParagraphs { try metricParagraphBoundaries(facts, setting, &sink); return }
         if id == .tableReadability { try metricTables(facts, setting, &sink); return }
+        if id == .emptySection { try metricEmptySections(facts, setting, &sink); return }
         let metrics = try facts.metrics(isCancelled: sink.isCancelled)
         switch id {
-        case .requiredHeadings, .emptySection, .sectionRequiredContent, .maxSectionLength: try metricSections(facts, metrics, setting, &sink)
+        case .requiredHeadings, .sectionRequiredContent, .maxSectionLength: try metricSections(facts, metrics, setting, &sink)
         default: try metricProse(facts, metrics, setting, &sink)
         }
     }

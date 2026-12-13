@@ -53,6 +53,21 @@ extension RecommendedRule {
         }
     }
 
+    func metricEmptySections(_ facts: RecommendedFacts, _ setting: LintEffectiveRule, _ sink: inout LintSink) throws {
+        guard !sink.isCancelled() else { throw LintStop.cancelled }
+        guard !facts.nodes(.heading).isEmpty else { return }
+        let sections = try facts.metricSections(isCancelled: sink.isCancelled)
+        var budget = MetricBudget(isCancelled: sink.isCancelled)
+        let subsections = setting.options.flag("include_subsections")
+        for section in sections.sections {
+            try budget.step()
+            if !sections.hasContent(section, subsections: subsections) {
+                try emit(facts.document.nodes[section.heading].range, setting: setting, sink: &sink,
+                         arguments: ["section": .string(section.title)])
+            }
+        }
+    }
+
     func metricSections(_ facts: RecommendedFacts, _ metrics: MetricFacts, _ setting: LintEffectiveRule, _ sink: inout LintSink) throws {
         var budget = MetricBudget(isCancelled: sink.isCancelled)
         if id == .requiredHeadings {
@@ -83,21 +98,17 @@ extension RecommendedRule {
             return
         }
         let subsections = setting.options.flag("include_subsections")
-        if id == .emptySection || id == .maxSectionLength {
+        if id == .maxSectionLength {
             for section in metrics.sections {
                 try budget.step()
                 let node = facts.document.nodes[section.heading]
-                if id == .emptySection {
-                    if !metrics.hasContent(section, subsections: subsections) { try emit(node.range, setting: setting, sink: &sink, arguments: ["section": .string(section.title)]) }
-                } else {
-                    let end = subsections ? section.end : section.directEnd
-                    let lines = end > section.bodyStart ? metricLineIndex(facts, end - 1) - metricLineIndex(facts, section.bodyStart) + 1 : 0
-                    let words = metrics.wordCount(metrics.blockRange(section, subsections: subsections))
-                    for (option, unit, count) in [("maximum_lines", "source-lines", lines), ("maximum_words", "prose-words", words)] {
-                        let maximum = setting.options.integer(option)
-                        if maximum > 0, count > maximum { try emit(node.range, setting: setting, sink: &sink,
-                            arguments: ["section": .string(section.title), "actual": .integer(count), "maximum": .integer(maximum), "unit": .string(unit)]) }
-                    }
+                let end = subsections ? section.end : section.directEnd
+                let lines = end > section.bodyStart ? metricLineIndex(facts, end - 1) - metricLineIndex(facts, section.bodyStart) + 1 : 0
+                let words = metrics.wordCount(metrics.blockRange(section, subsections: subsections))
+                for (option, unit, count) in [("maximum_lines", "source-lines", lines), ("maximum_words", "prose-words", words)] {
+                    let maximum = setting.options.integer(option)
+                    if maximum > 0, count > maximum { try emit(node.range, setting: setting, sink: &sink,
+                        arguments: ["section": .string(section.title), "actual": .integer(count), "maximum": .integer(maximum), "unit": .string(unit)]) }
                 }
             }
             return

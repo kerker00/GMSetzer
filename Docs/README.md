@@ -1896,7 +1896,7 @@ unsupported.
 | Canonical suffix | Defaults and scope | Advisory fix |
 | --- | --- | --- |
 | `required-headings` | `headings: []`, `match_case: false`. Exact ordered `# Title` entries compare heading levels and decoded titles; `*` accepts zero or more headings and `+` exactly one. Empty requirements disable the check. | None; missing headings are not invented |
-| `empty-section` | `include_subsections: true`. A heading needs a body block before the next heading at its level or above. Nested body content counts; heading-only trees, references and comments do not. Code, tables, images, thematic breaks and opaque blocks count. | None |
+| `empty-section` | `include_subsections: true`. A heading needs a body block before the next heading at its level or above. Nested body content counts; heading-only trees, references and comments do not. Code, tables, images, thematic breaks and opaque blocks count. Body presence uses an independent structural index, without decoded paragraph projection. | None |
 | `section-required-content` | `headings: []` selects all sections; `required: []`, `patterns: []`, `match_case: false`, `include_subsections: true`. Each literal/glob must match a single body prose block; all heading titles are excluded. Section selection uses literal decoded titles. | None |
 | `max-file-length` | `maximum: 1000` physical source lines, including metadata/code/blanks. Empty input and BOM alone have zero lines; the final line ending creates no extra line. | None |
 | `max-section-length` | `maximum_lines: 200`, `maximum_words: 2000`, `include_subsections: true`; zero disables a limit. The owning heading is excluded. Source lines include blank/code lines; prose words exclude all headings and protected regions. | None |
@@ -1922,6 +1922,17 @@ labels, line endings and non-whitespace bytes stay outside edits. Unverified
 definition geometry returns `unsupported-syntax` rather than guessed corrections;
 unknown host-defined subtrees remain outside the rule's traversal. This paragraph rule does not remove the separate footnote
 limitations of the dedicated list/quote indentation rules.
+
+Section ranges/titles and body-block starts are cached separately from decoded
+prose metrics. `empty-section` therefore remains available after paragraph
+projection fails; cached structure never bypasses the separate prose limits.
+Prose metrics still require valid structural facts for their section data. The structural
+index keeps the 100,000-heading and 100,000-body-block ceilings, bounds heading
+source/title projection to 1,000,000 bytes and charges its preparation to the
+existing 2,000,000-step metric budget, including a reserved step per section query.
+Prose metrics retain the 100,000 combined
+projection-root and 1,000,000-byte aggregate projection limits. The index is
+constructed inside analysis; no loading/indexing work is moved to callers.
 
 The prose segmentation profile is Unicode scalar based: letters, numeric
 scalars, marks and underscores form words; ASCII/curly apostrophes join a word
