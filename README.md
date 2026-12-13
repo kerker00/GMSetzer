@@ -121,10 +121,14 @@ A separate [code-heavy native candidate](https://github.com/kerker00/GMSetzer/bl
 now completes analysis through 5 MB with all 168 native defaults and has its
 own validated three-case measurement driver. PR #76 merged as `1e40457`;
 reviewed adoption of this narrow scope remains pending;
-the text-heavy limits remain. A local, unmerged
-[footnote paragraph correction](Docs/Development.md#footnote-paragraph-projection-correction-local)
-now analyzes the retained footnote input completely; dedicated list/quote
-footnote boundaries remain separate.
+the text-heavy limits remain.
+[PR #77](https://github.com/kerker00/GMSetzer/pull/77) merged as `2c47a19`, adding
+[footnote paragraph support](Docs/Development.md#footnote-paragraph-projection-correction),
+independent structural section facts, bounded heading-text preparation and
+workspace/fix preflights. The retained footnote input now completes; dedicated
+list/quote footnote boundaries remain separate. The same PR moves full execution
+archives out of the current repository tree while preserving active contracts
+and independent test fixtures.
 Timing measurements and the acceptance verdict remain pending. **The published release
 remains 1.0.0**, with three optional native
 analysis rules. See the [implementation status and release gates](Docs/Development.md#current-state).

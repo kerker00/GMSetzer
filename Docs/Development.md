@@ -54,6 +54,19 @@ raw logs stay in ignored `.artifacts/cleanup`.
 
 ## Current state
 
+[PR #77](https://github.com/kerker00/GMSetzer/pull/77) merged on
+13 December 2026 as `2c47a19`. WP25d3c workspace inputs, WP25d3d fix workloads, footnote paragraph support, structural section facts,
+bounded schema/section heading text and the two final review corrections are
+now on main. Repository-wide artifact cleanup is also merged: the versioned
+tree has 375 files (about 5.7 MB), with raw execution data in the verified archive
+and only active contracts/compact provenance retained. The merge tree has the
+same bytes as reviewed `15b5f57`; no new code qualification is inferred from merge.
+
+Published version remains 1.0.0. The retained 5 MB prose finding/schema/projection
+limits, missing timing scopes, minimum-Swift/Linux tool checks and
+measured/release acceptance remain open. No benchmark campaign is authorized by
+this merge.
+
 **1.1 GMSetzer Lint, in progress (unreleased).** On 4 December 2026 the owner
 selected comprehensive native linting as 1.1 and paused consuming-editor
 implementation until it is ready; Vale is excluded. The
@@ -180,15 +193,16 @@ zero measured cases. PR #74 merged as `8b2683c`; its branch was verified merged
 and removed locally/remotely. WP25d3a now prepares the explicit native-default
 profile on `bench/lint-native-profile-wp25d3a`: all 168 individual small-input
 setup cases complete, and combined 100 KB/1 MB reports complete. The combined
-5 MB report is explicitly partial; a separate footnote control retains the
-known unsupported paragraph projection. The
+5 MB report is explicitly partial. Its historical footnote control recorded
+unsupported paragraph projection; PR #77 subsequently makes that input complete. The
 [receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/performance/wp25d3a-preparation.json) records three
 passing tests and Release preflight, without timings. PR #75 merged as
 `6bfc4ca`; its branch was verified merged and removed locally/remotely; full-size native coverage, workspace/fix scopes, measured acceptance
 and WP26 remain open. WP25d3b merged a separately named code-heavy
 native candidate and its three-case Release timing executable through
 PR #76 as `1e40457`. Its branch was verified merged and removed locally/remotely. Reports complete through 5 MB with all 168
-native defaults; the old prose-heavy/footnote controls remain partial. Both
+native defaults; the prose-heavy control remains partial. PR #77 subsequently
+makes the retained footnote paragraph control complete. Both
 new and existing direct-driver scopes validate in list-only mode. The
 [receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/performance/wp25d3b-preparation.json) records four corpus
 tests and 111 tool tests, without timings. Scope review remains
@@ -843,7 +857,7 @@ checkpoints' pending full-suite/Linux notes.
 
 #### WP25 restart checkpoint
 
-Checkpoint updated on 11 December 2026 for a short next-session restart:
+Checkpoint updated on 13 December 2026 after PR #77 merged:
 
 - Repository: `GMSetzer`. PR #69 merged as `2404684`; its branch was cleaned up.
   The WP23b receipt at `75fde6a` remains immutable historical evidence.
@@ -884,13 +898,12 @@ Checkpoint updated on 11 December 2026 for a short next-session restart:
   Status is `listed-only`, zero measured cases/samples. Hash contracts, source/
   binary identities and original-control hashes are retained. The candidate
   needs reviewed scope adoption before timing acceptance.
-- **Next:** follow [Remaining path to 1.1.0](#remaining-path-to-110), starting
-  with review of the local WP25d3c workspace and WP25d3d fix preparations,
-  retaining explicit disposition of the old text/footnote limits. Integrate the
-  reviewed matrix and obtain explicit timing approval (WP25d4). Root library/
-  Tests/manifest/API, old corpus bytes, old timing definitions/contract and
-  Tools lockfile are unchanged. New minimum-Swift/Linux tool checks, full
-  prose-heavy native coverage and WP26 remain open.
+- **Next:** follow [Remaining path to 1.1.0](#remaining-path-to-110). The
+  workspace/fix preparations and derived-fact corrections are merged in PR #77.
+  Resolve the retained 5 MB prose finding/schema/projection bounds and missing
+  markdownlint/composed timing scopes, then integrate the reviewed matrix and
+  obtain explicit timing approval (WP25d4). Minimum-Swift/Linux tool checks,
+  measured acceptance and WP26 remain open. Raw run data stays outside Git.
 - Use Codex assistance trailers. Local restricted checks use a writable module
   cache under `/private/tmp` and `swift test --disable-sandbox`. Do not repeat
   unchanged-source runs for documentation-only updates. The existing PowerG5
@@ -1228,7 +1241,7 @@ Keep the remaining work compact and source-scoped:
 | WP25a | Minimum Swift: full Debug/Release library/spec tests and tool tests on the existing macOS/Linux CI matrix; DocC/API with its actual toolchain recorded. | Passed at `305e856`, CI `48781174188`; PR #70 merged as `dc199f5` |
 | WP25b | Build the declared Apple targets with available SDKs and deployment floors. Keep build proof separate from minimum-OS runtime/UI proof. | Seven Release variants passed at `2a1ef33`; PR #71 merged as `5d142ff` |
 | WP25c | Build an independent consumer from anonymous HTTPS at an exact public revision, outside this workspace and without sibling-checkout dependencies. | Passed locally at public revision `5d142ff`, seven API groups in Debug/Release; PR #72 merged as `bec65bd` |
-| WP25d | Freeze full-document inputs and runtime identity; measure recommended/all-rule, workspace and fix costs in their declared scopes. Close the full 5 MB gate without treating a finding-limited pass as complete or widening the ceilings. | WP25d1/d2/d3a/d3b merged; d3c/d3d locally prepared. The d3e coverage review below identifies missing compatibility/composed timing cases, prose/footnote boundaries and missing workspace/fix driver integration. Measurement readiness remains blocked. |
+| WP25d | Freeze full-document inputs and runtime identity; measure recommended/all-rule, workspace and fix costs in their declared scopes. Close the full 5 MB gate without treating a finding-limited pass as complete or widening the ceilings. | WP25d1/d2/d3a/d3b merged; d3c/d3d and d3e1–e5 corrections merged in PR #77 (`2c47a19`). Missing compatibility/composed timing cases, retained prose bounds and workspace/fix driver integration remain open. Measurement readiness remains blocked. |
 
 #### Remaining path to 1.1.0
 
@@ -1236,18 +1249,20 @@ Plan prepared on 11 December 2026 after PR #76 merged as `1e40457`.
 The 168 native rules and separate 53-rule markdownlint compatibility profile
 are implemented. This plan closes remaining qualification and publication work;
 it does not reopen completed rule packets or infer release acceptance from merges.
-All steps below are planned, not new execution evidence.
+The original plan did not establish execution evidence; the statuses below
+reflect the latest verified merge and qualification state.
 
 Work in this order, with one bounded change per preparation packet. Keep its
 branch active in the normal checkout until the owner merges it. Each packet
 records its source identity, actual checks, remaining limits and next action in
-this handbook; retain machine-readable evidence under `Docs/Validation/L11/`.
+this handbook. Keep active contracts in Git and full raw execution evidence in
+ignored `.artifacts/` or the explicit external archive.
 
 | Order / packet | Concrete work | Completion criterion |
 | --- | --- | --- |
-| 1 — WP25d3c workspace inputs | Independently generate and freeze deterministic 1,000/10,000-document workspaces with declared sizes, links/fragments, metadata, generated-region facts and complete supplied context. Separate caller loading from graph/fact construction and analysis. Add preflight/list-only driver validation and define peak-RSS collection. | Locally prepared below: both sizes complete; frozen hashes, configuration, graph, findings and phase/RSS boundaries. Review/merge pending; no timing verdict. |
-| 2 — WP25d3d fix inputs | Freeze advisory fix-plan and fix-all workloads separately. Include multi-file plans, conflicts/stale inputs and bounded convergence. Define setup, parsing/reparsing, planning, application and repeated-analysis costs explicitly. | Locally prepared below: 16 workload/control cases and eight separate benchmark registrations, frozen plan/output/history hashes and phase boundaries. Review/merge and measured acceptance pending. |
-| 3 — WP25d3e coverage decision | Review the entire proposed matrix: recommended, native defaults, markdownlint compatibility, workspace, fixes and composed services. Review the narrow code-heavy candidate separately. Resolve the prose-heavy finding-limit and footnote-projection gaps: implement required corrections in separate small PRs, or obtain an explicit owner decision on precisely documented release boundaries compatible with the mandatory gates. | Scoped review recorded below; decision/implementation work remains open. Missing cases and unsupported/partial results still block readiness. No release boundary, higher allowance or replacement of prose coverage has been approved. |
+| 1 — WP25d3c workspace inputs | Independently generate and freeze deterministic 1,000/10,000-document workspaces with declared sizes, links/fragments, metadata, generated-region facts and complete supplied context. Separate caller loading from graph/fact construction and analysis. Add preflight/list-only driver validation and define peak-RSS collection. | Merged in PR #77 (`2c47a19`): both sizes complete; frozen hashes, configuration, graph, findings and phase/RSS boundaries. No timing verdict. |
+| 2 — WP25d3d fix inputs | Freeze advisory fix-plan and fix-all workloads separately. Include multi-file plans, conflicts/stale inputs and bounded convergence. Define setup, parsing/reparsing, planning, application and repeated-analysis costs explicitly. | Merged in PR #77 (`2c47a19`): 16 workload/control cases and eight separate benchmark registrations, frozen plan/output/history hashes and phase boundaries. Measured acceptance pending. |
+| 3 — WP25d3e coverage decision | Review the entire proposed matrix: recommended, native defaults, markdownlint compatibility, workspace, fixes and composed services. Review the narrow code-heavy candidate separately. Resolve the prose-heavy finding-limit and footnote-projection gaps: implement required corrections in separate small PRs, or obtain an explicit owner decision on precisely documented release boundaries compatible with the mandatory gates. | Scoped review and separate corrections are merged through PR #77; remaining scope decisions and implementation work stay open. Missing cases and unsupported/partial results still block readiness. No release boundary, higher allowance or replacement of prose coverage has been approved. |
 | 4 — WP25d4a measurement readiness | Assemble the exact case list and budgets, repeat counts, host/toolchain, time/memory metrics and failure criteria. Build/list the final committed drivers; validate new Tools code with minimum Swift 6.2 and Linux using existing authorized CI/hosts. Obtain additional transfer consent if Tools must be sent to PowerG5. | Clean committed source, frozen contracts and passing eligible preflights; measurement matrix and concrete campaign receive explicit owner approval. Prior source-transfer consent does not cover Tools. |
 | 5 — WP25d4b measured acceptance | Run the approved matrix without competing own workloads. Preserve source/binary/input hashes, environment, raw samples, completeness, memory and failures. Check recommended additional-analysis goals of 5/50/250 ms and the separate composed-service goals of 10/200/1000 ms at nominal 100 KB/1 MB/5 MB. Record native/workspace/fix budgets explicitly before measurement. | Evidence-backed pass/fail per applicable gate. A partial result, list-only receipt or rounded zero is not a pass. If a target fails, isolate an optimization PR and rerun affected frozen cases; never rewrite inputs or ceilings to manufacture a pass. |
 | 6 — WP26a release preparation | Once WP25 is accepted, prepare final `1.1.0` runtime identity, `Docs/Releases/1.1.0.md`, consumer examples, limitations, notices and documentation/API checks. Reconcile all L11-G01–G08 gates with exact evidence. | Owner-reviewed preparation PR is merged; no unexplained mandatory gate remains open. Published version is still 1.0.0 until publication. |
@@ -1255,16 +1270,16 @@ this handbook; retain machine-readable evidence under `Docs/Validation/L11/`.
 | 8 — WP26c tag and draft verification | Create the separately authorized immutable annotated `v1.1.0` tag. Check the release workflow and draft, an anonymous public-HTTPS exact-version SwiftPM client, both automatic source archives, notes, flags and absence of uploaded binaries. | Tagged checks and exact-version consumer pass; draft and source archives correspond to the approved commit. Preserve existing tags, including the owner's beta tag. A public tag already makes the version resolvable. |
 | 9 — WP26d publication | Obtain explicit publication approval, publish the verified draft and record its immutable identity and evidence. Check existing Swift Package Index state; request separate approval only if an external submission is needed. | Public 1.1.0 release and accurate README/handbook links. Record Index results as verified or pending; do not infer them from local builds. |
 
-**Immediate next action:** review the local footnote and structural-section
-corrections below, then resolve the independently retained schema/workspace
-projection limits and missing timing scopes. Do not advance to WP25d4 merely because the
+**Immediate next action:** resolve the independently retained 5 MB finding,
+schema/workspace projection bounds and missing timing scopes. The preparation
+and small corrections below are merged through PR #77. Do not advance to WP25d4 merely because the
 workspace/fix preflights pass. No measured campaign, installation, new execution environment, tag or
 publication is authorized merely by this plan. No calendar estimate is assigned:
 coverage corrections and performance failures determine the remaining effort.
 The separate parser-throughput branch and consuming-editor UI work stay outside
 this release path.
 
-**WP25d3c workspace preparation, 12 December 2026 (locally committed; not merged).**
+**WP25d3c workspace preparation, 12 December 2026 (merged in PR #77 as `2c47a19`).**
 Branch `bench/lint-workspace-wp25d3c` starts at `a94c031`, retaining the preceding
 release-plan documentation commit above local `origin/main` (`4c79304`). This
 packet changes development tools and this handbook; library runtime/API,
@@ -1346,10 +1361,10 @@ Tools/.build/release/WorkspaceLintQualificationProbe --list --documents 1000 --o
 Tools/.build/release/WorkspaceLintQualificationProbe --preflight --documents 10000 --output /private/tmp/new-workspace-preflight-10000
 ```
 
-**WP25d3d fix preparation, 12 December 2026 (locally committed; not merged).**
+**WP25d3d fix preparation, 12 December 2026 (merged in PR #77 as `2c47a19`).**
 On the owner's instruction to continue, this separate tool packet is added to
 the active `bench/lint-workspace-wp25d3c` checkout, preserving the workspace
-packet. Neither packet is merged. Earlier receipts retain the exact
+packet. Both packets merged in PR #77 (`2c47a19`). Earlier receipts retain the exact
 source/manifest identities at their own checkpoint; the d3d receipt identifies
 the combined development manifest and new fix sources. Runtime Sources, root
 manifest/Tests, API and existing timing definitions are unchanged.
@@ -1537,11 +1552,11 @@ release and Package Index were not refreshed in this targeted review. No fresh
 benchmarks, stress series, Linux execution, runtime correction, push, PR or
 publication occurred. No release-boundary exception has been approved.
 
-##### Footnote paragraph-projection correction (local)
+##### Footnote paragraph-projection correction
 
 On 12 December 2026 the owner requested implementation of the first WP25d3e
-correction. It is saved locally on `bench/lint-workspace-wp25d3c`, alongside
-the preserved workspace/fix preparation. The preceding coverage report is a
+correction. It merged with the workspace/fix preparation in PR #77
+(`2c47a19`). The preceding coverage report is a
 historical **pre-correction** snapshot; its footnote observation is superseded
 by the new execution receipt below, not edited retroactively into a pass.
 
@@ -1616,14 +1631,14 @@ environment was started. Minimum Swift 6.2 and final-source Apple/client checks
 remain open. This change includes no sampling campaign, push, PR, tag or
 publication. Build/test durations establish no latency or RSS verdict.
 
-##### Structural section facts correction (local)
+##### Structural section facts correction
 
 On 12 December 2026 the owner requested the next bounded native-prose step.
-This local WP25d3e2 packet isolates `empty-section`'s structural work from
+WP25d3e2 isolates `empty-section`'s structural work from
 unnecessary paragraph projection. It does not change schema validation,
 duplicate-paragraph processing, finding retention, input bytes or acceptance
-ceilings. Work is saved locally on `bench/lint-workspace-wp25d3c` alongside
-the previous preparation and footnote correction.
+ceilings. It merged alongside the previous preparation and footnote correction
+in PR #77 (`2c47a19`).
 
 Previously, `empty-section` requested full `MetricFacts`: all paragraph/heading/
 table-cell roots, scalar/word projections, section titles/ranges and body starts.
@@ -1698,7 +1713,7 @@ Minimum Swift 6.2 and final-source Apple/client/release qualification remain ope
 The next separate design must address schema and workspace projection costs
 without suppressing findings, weakening validation or silently changing budgets.
 
-##### Schema node preflight (local)
+##### Schema node preflight
 
 On 13 December 2026 the owner requested a reviewable checkpoint followed by a
 small schema step. Five separate local commits save workspace preparation
@@ -1706,8 +1721,8 @@ small schema step. Five separate local commits save workspace preparation
 (`ac8db1c`), footnote geometry (`b347245`) and structural section facts
 (`8f891f3`). Their source/artifact identities match the retained receipts;
 historical receipts retain their original uncommitted status and documentation
-hashes. The branch remains active in the normal checkout. These commits have
-not been pushed or merged; the published release is still 1.0.0.
+hashes. These commits were subsequently pushed and merged in PR #77
+(`2c47a19`); the published release is still 1.0.0.
 
 The next WP25d3e3 change adds a necessary node-count preflight to
 `document-schema`. The derived root object and headings array cost two data
@@ -1750,9 +1765,9 @@ observation; this [Linux supplement](https://github.com/kerker00/GMSetzer/blob/f
 closes that execution gap for `4f0cdd2` only. No installation, new environment
 or timing campaign is involved.
 
-##### Bounded schema heading text (local)
+##### Bounded schema heading text
 
-The next small WP25d3e4 correction on `bench/lint-workspace-wp25d3c` bounds
+The WP25d3e4 correction, merged in PR #77 (`2c47a19`), bounds
 heading-text materialization below the count preflight. Previously, a single
 large decoded title or several titles together could be fully copied before
 the validator rejected their byte total. The new internal `SchemaHeadingText`
@@ -1803,7 +1818,7 @@ Final execution evidence and qualification gaps are recorded in the
 [heading-text receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/performance/wp25d3e4-schema-heading-text.json).
 No benchmark sampling, push, PR, tag or publication is part of this correction.
 
-##### Branch review and corrections (local)
+##### Branch review and corrections
 
 On 13 December 2026 the owner requested review and PR preparation for the complete
 nine-commit series from current `origin/main` (`4c79304`) to `bfade8c`. The
@@ -1812,9 +1827,9 @@ bounds/caches/cancellation/fix provenance and tool preflight/measurement contrac
 and verifies all 129 added compressed artifacts against their recorded SHA-256
 values. The latest runtime, tests and documentation match the d3e4 receipt.
 Root Package.swift, frozen API declarations, protected spec IDs and notices are
-unchanged. GitHub has no open PR for this work; the latest successful minimum-
-Swift CI remains historical (`305e856`, run `48781174188`). It is not evidence
-for this new runtime. Published version remains 1.0.0.
+unchanged. This reviewed work merged in PR #77 as `2c47a19`; the latest
+successful minimum-Swift CI remains historical (`305e856`, run `48781174188`).
+It is not evidence for this new runtime. Published version remains 1.0.0.
 
 Two review corrections were separately authorized. First, structural section
 facts checked decoded title size only after `plainText` concatenation. Valid
@@ -1851,10 +1866,10 @@ are resolved after re-reading the changed integration paths.
 Final-source checks, exact review inventory, corrected identities and remaining
 qualification gaps are recorded in the
 [review-correction receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/performance/wp25d3e5-review-corrections.json).
-PR preparation does not approve the 5 MB prose gate, adopt the code-heavy scope,
-authorize timing samples or establish release acceptance. Push and PR creation
-remain separate owner approvals; the task branch stays active in the normal
-checkout until merge.
+The work is now merged through PR #77 (`2c47a19`). This does not approve the
+5 MB prose gate, adopt the code-heavy scope, authorize timing samples or establish
+release acceptance. The verified task branch was removed and the normal checkout
+returned to main after merge.
 
 **WP25a qualification, 11 December 2026.** On
 `ci/lint-minimum-swift-wp25a`, `.github/workflows/ci.yml` replaces the optimized
