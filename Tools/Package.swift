@@ -20,6 +20,9 @@ let package = Package(
         .package(url: "https://github.com/swiftlang/swift-cmark.git", from: "0.9.0"),
     ],
     targets: [
+        .executableTarget(name: "WorkspaceLintQualificationProbe", dependencies: [
+            "BenchmarkCorpus", .product(name: "GMSetzer", package: "GMSetzer"),
+        ]),
         .executableTarget(name: "NativeLintQualificationProbe", dependencies: [
             "BenchmarkCorpus", .product(name: "GMSetzer", package: "GMSetzer"),
         ]),

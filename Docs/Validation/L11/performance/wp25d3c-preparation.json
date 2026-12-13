@@ -1,0 +1,197 @@
+{
+  "artifacts": {
+    "wp25d3c/build.log.gz": "a96caec903f4a52ac29d7671f0d3375cdfcf17d7ede8d570b14a4691aa0e506e",
+    "wp25d3c/graph-1000.json.gz": "95dfcf0caf15c6b2d87874758d1b85cfb14aedbc990e6dd0ea7fd15a258aadbf",
+    "wp25d3c/graph-10000.json.gz": "1d1d52aeed4aa1071b93bf73538c23b7b8e43503d5d796707a736f0dec915126",
+    "wp25d3c/list-1000.json.gz": "7276b8279c3b45a7c591733c13061c539cac14d28d2c366962ff352d99d5fb6e",
+    "wp25d3c/list-1000.log.gz": "e76ee7d723a337e40e15a620c6b89b8038ccbe291cca8ab05ac58e41e1ee27a4",
+    "wp25d3c/list-10000.json.gz": "0a77c7ace3b4a1333e5d07cea03203215a8ef1b79d26d24548b2417570935edc",
+    "wp25d3c/list-10000.log.gz": "86132b5a15673ec0796d25475402a4a29c8eabc0dbbcb4a185e812a4d02be39c",
+    "wp25d3c/preflight-1000.json.gz": "15ec6267bfdefd62ca8a9c119ebf50e55b8678239ffb2a090904b26dbddc336f",
+    "wp25d3c/preflight-1000.log.gz": "82368f57b6fb426312edda5740e91b6237d858e4811bb0f3e8f9f3061b6f1497",
+    "wp25d3c/preflight-10000.json.gz": "bf6bc3362a422e82b302045b78a755c44750d19a822e48ba3cf08d5b60701e00",
+    "wp25d3c/preflight-10000.log.gz": "d625e172b4e5eb7140b65a854f20ad7ba1b629478a7f45ea02f59e9b55ae2bb2",
+    "wp25d3c/tests.log.gz": "f70916cc8b5d1bdbb2e375bdfd2b0b3f717a732970d53fbe5cb0cbfc2bb65e10"
+  },
+  "baseCommit": "a94c03138510fe4f861bfed2e6c747f398be25b1",
+  "binarySHA256": "952b891416a17134c98510144a5127c613584f32281cd3b0aad7787bb7e96d51",
+  "branch": "bench/lint-workspace-wp25d3c",
+  "cases": [
+    {
+      "closedInventory": true,
+      "collectSyntaxDetails": true,
+      "completeness": "complete",
+      "configurationIdentity": "lint-v1|gmsetzer.lint.build-section-sync:warning:{},gmsetzer.lint.cross-file-links:warning:{},gmsetzer.lint.cross-file-unique-frontmatter:warning:{\"fields\":[\"id\"]},gmsetzer.lint.external-link-status:warning:{},gmsetzer.lint.include-sync:warning:{},gmsetzer.lint.site-navigation-targets:warning:{}",
+      "corpus": "workspace-ring-v1",
+      "crossDocumentFindings": 1,
+      "dependencies": 4001,
+      "documentFindings": 0,
+      "documents": 1000,
+      "eligible": true,
+      "expectedCrossDocumentFindings": 1,
+      "expectedDependencies": 4001,
+      "expectedDocumentFindings": 0,
+      "framedInputSHA512": "2335b0d4e6f215b39330484a873da481578b15c1cbbf785a1e5da16825e0d6898598fdc74f6267e41a67d6f30d5f64367c141ce41c3a34d157d5b1de5f100545",
+      "generatedOutputBytes": 16,
+      "generatedOutputSHA512": "4c510a6678dc2d76686e331f7fe287224671d873560db96cd7b6c3b81f148d42b7d74861787aca021ac18571f1432317d68c020ae8cb91aa06a0b7e816391427",
+      "generatedRegions": 2000,
+      "graphSHA512": "d197835a4a2f170c1de8732ccb06f5ef5e537ba6190bf770c99e93ee8039f1a38d9aa2927fb4c194df45fc53d039a41d202cd724f32e3fb6fb414708c8d8e860",
+      "httpReceipts": 1,
+      "inputFraming": "UTF8 decimal key byte count, colon, key, decimal source byte count, colon, source; input order",
+      "maximumDocuments": 10000,
+      "maximumFindingsPerDocument": 10000,
+      "maximumWorkspaceBytes": 268435456,
+      "mode": "--preflight",
+      "navigation": 1000,
+      "parseNodes": 14003,
+      "resources": 1000,
+      "rules": [
+        "gmsetzer.lint.cross-file-links",
+        "gmsetzer.lint.site-navigation-targets",
+        "gmsetzer.lint.external-link-status",
+        "gmsetzer.lint.cross-file-unique-frontmatter",
+        "gmsetzer.lint.include-sync",
+        "gmsetzer.lint.build-section-sync"
+      ],
+      "schemaVersion": 1,
+      "slugPolicy": "gmsetzer",
+      "sourceBytes": 142480,
+      "timingSamples": 0
+    },
+    {
+      "closedInventory": true,
+      "collectSyntaxDetails": true,
+      "completeness": "complete",
+      "configurationIdentity": "lint-v1|gmsetzer.lint.build-section-sync:warning:{},gmsetzer.lint.cross-file-links:warning:{},gmsetzer.lint.cross-file-unique-frontmatter:warning:{\"fields\":[\"id\"]},gmsetzer.lint.external-link-status:warning:{},gmsetzer.lint.include-sync:warning:{},gmsetzer.lint.site-navigation-targets:warning:{}",
+      "corpus": "workspace-ring-v1",
+      "crossDocumentFindings": 1,
+      "dependencies": 40001,
+      "documentFindings": 0,
+      "documents": 10000,
+      "eligible": true,
+      "expectedCrossDocumentFindings": 1,
+      "expectedDependencies": 40001,
+      "expectedDocumentFindings": 0,
+      "framedInputSHA512": "535990adc97818769aee51a7510de5126d4a9f7a50287f696e8b6c844d200d92ce36a058c2503cb9a3295939e06fe7c3d0fc5633a2cf4cad250e833cb05e6358",
+      "generatedOutputBytes": 16,
+      "generatedOutputSHA512": "4c510a6678dc2d76686e331f7fe287224671d873560db96cd7b6c3b81f148d42b7d74861787aca021ac18571f1432317d68c020ae8cb91aa06a0b7e816391427",
+      "generatedRegions": 20000,
+      "graphSHA512": "0ece47a2593d75a1b67b814ddcdf8cbd9b945e098f41e8f50176dc279d5521faade5ca1e560071d5087864c48cfc2661d1118476714359f26ef6903101f0a09b",
+      "httpReceipts": 1,
+      "inputFraming": "UTF8 decimal key byte count, colon, key, decimal source byte count, colon, source; input order",
+      "maximumDocuments": 10000,
+      "maximumFindingsPerDocument": 10000,
+      "maximumWorkspaceBytes": 268435456,
+      "mode": "--preflight",
+      "navigation": 10000,
+      "parseNodes": 140003,
+      "resources": 10000,
+      "rules": [
+        "gmsetzer.lint.cross-file-links",
+        "gmsetzer.lint.site-navigation-targets",
+        "gmsetzer.lint.external-link-status",
+        "gmsetzer.lint.cross-file-unique-frontmatter",
+        "gmsetzer.lint.include-sync",
+        "gmsetzer.lint.build-section-sync"
+      ],
+      "schemaVersion": 1,
+      "slugPolicy": "gmsetzer",
+      "sourceBytes": 1474480,
+      "timingSamples": 0
+    }
+  ],
+  "commands": [
+    [
+      "swift",
+      "test",
+      "--package-path",
+      "Tools",
+      "--filter",
+      "WorkspaceLintWorkloadTests"
+    ],
+    [
+      "swift",
+      "build",
+      "--package-path",
+      "Tools",
+      "--configuration",
+      "release",
+      "--product",
+      "WorkspaceLintQualificationProbe"
+    ],
+    [
+      "Tools/.build/release/WorkspaceLintQualificationProbe",
+      "--list",
+      "--documents",
+      "1000",
+      "--output",
+      "/private/tmp/gmsetzer-wp25d3c-final-list-1000"
+    ],
+    [
+      "Tools/.build/release/WorkspaceLintQualificationProbe",
+      "--preflight",
+      "--documents",
+      "1000",
+      "--output",
+      "/private/tmp/gmsetzer-wp25d3c-final-preflight-1000"
+    ],
+    [
+      "Tools/.build/release/WorkspaceLintQualificationProbe",
+      "--list",
+      "--documents",
+      "10000",
+      "--output",
+      "/private/tmp/gmsetzer-wp25d3c-final-list-10000"
+    ],
+    [
+      "Tools/.build/release/WorkspaceLintQualificationProbe",
+      "--preflight",
+      "--documents",
+      "10000",
+      "--output",
+      "/private/tmp/gmsetzer-wp25d3c-final-preflight-10000"
+    ]
+  ],
+  "date": "2026-12-12",
+  "environment": {
+    "platform": "macOS 27.2.1 arm64",
+    "swift": "6.4.2"
+  },
+  "independentVerification": [
+    {
+      "documents": 1000,
+      "framingAndGraphHashes": "pass",
+      "independentHashlibSourceHashesChecked": 2000,
+      "listMatchesPreflight": "pass"
+    },
+    {
+      "documents": 10000,
+      "framingAndGraphHashes": "pass",
+      "independentHashlibSourceHashesChecked": 20000,
+      "listMatchesPreflight": "pass"
+    }
+  ],
+  "measuredAcceptance": false,
+  "packet": "WP25d3c",
+  "pending": [
+    "Review and merge",
+    "Minimum Swift 6.2 and Linux Tools validation",
+    "WP25d3d fix workloads",
+    "WP25d3e coverage decision",
+    "Approved workspace time/RSS budgets and measured campaign",
+    "Root full tests, full Tools tests and DocC/API not repeated"
+  ],
+  "schemaVersion": 1,
+  "sourceSHA256": {
+    "Tools/Package.swift": "c2f088d29886abc6ce8e7e410d4d498389e20f54b849e49bfda9e9795750368e",
+    "Tools/Sources/BenchmarkCorpus/WorkspaceLintWorkload.swift": "dee9987b832e320212596856161159697a3f8ad01ef5edc6825aa853f4f8fb66",
+    "Tools/Sources/WorkspaceLintQualificationProbe/main.swift": "ff2e0d0e953ddfc8eca206de4124eb7a4ae4f231cfda623457329e28e28cc4ea",
+    "Tools/Tests/BenchmarkCorpusTests/WorkspaceLintWorkloadTests.swift": "6e4c0c08d2c3bcdc43ddb96f11ccf47ca98dcc50eb8f2c3ed71256058f616f0b"
+  },
+  "status": "local-prepared-uncommitted",
+  "targetedTests": {
+    "failed": 0,
+    "passed": 5
+  },
+  "timingSamples": 0
+}

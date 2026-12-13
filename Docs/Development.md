@@ -1222,6 +1222,87 @@ coverage corrections and performance failures determine the remaining effort.
 The separate parser-throughput branch and consuming-editor UI work stay outside
 this release path.
 
+**WP25d3c workspace preparation, 12 December 2026 (local, uncommitted).**
+Branch `bench/lint-workspace-wp25d3c` starts at `a94c031`, retaining the preceding
+release-plan documentation commit above local `origin/main` (`4c79304`). This
+packet changes development tools and this handbook; library runtime/API,
+single-document inputs, previous timing contracts and limits are unchanged.
+
+`WorkspaceLintWorkload` independently generates `workspace-ring-v1`, a closed
+ring with unique frontmatter IDs, one heading/fragment destination per document,
+one navigation entry per document, one supplied reachable HTTP receipt, and two
+authoritative generated bodies per document. Includes copy the next document's
+heading range; build bodies use supplied exact output and current whole-source
+input identities. No files are discovered and no HTTP requests or builds run.
+The first document deliberately links to `missing.md#absent`.
+
+| Documents | Source bytes | Parse nodes | Dependency edges | Expected findings | Completeness |
+| --- | ---: | ---: | ---: | ---: | --- |
+| 1,000 | 142,480 | 14,003 | 4,001 | 1 workspace, 0 document | Complete |
+| 10,000 | 1,474,480 | 140,003 | 40,001 | 1 workspace, 0 document | Complete |
+
+This profile explicitly enables six rules: cross-file links, unique frontmatter
+(`fields: ["id"]`), external-link status, site-navigation targets, include sync
+and build-section sync. Other options retain catalogue defaults. It exercises
+graph, metadata, anchors, supplied receipts and generated comparisons at scale;
+it is not all-native, all-workspace-rule, exhaustive option, large-body or
+adversarial graph coverage. Catalog/TOC, duplicate prose, filenames and composed
+services remain separate coverage decisions in WP25d3e. Default limits remain
+10,000 documents, 256 MiB supplied bytes, 10,000 findings per document, and all
+internal graph/derived-fact limits remain intact.
+
+`WorkspaceLintQualificationProbe` accepts only `--list` or `--preflight` with
+`--documents 1000|10000 --output <new-directory>`. List mode generates and verifies
+frozen inputs but does not parse/analyze or claim eligibility. Preflight parses
+and requires diagnostic-free input, complete reports, no skipped rules/directive
+or coded issues, exactly the deliberate cross-file finding at document zero,
+and the frozen dependency graph. Both modes reject changed input byte counts or
+SHA-512 identities; preflight also rejects changed graph SHA-512. Length-prefixed
+key/source bytes are exported as `inputs.bin`, with per-document hashes/ranges
+and configuration in `inventory.json`; `graph.json` records exact sorted edges.
+These are correctness/list runs with zero timing samples.
+
+Future measurement boundaries are explicit: generation/loading, parsing and
+fingerprinting are setup. The workspace operation begins with supplied context,
+resource/navigation facts and build-receipt construction in `snapshot`, then
+includes analyzer preflight, internal indexes, lazy graph/metadata/anchor facts,
+rules and report construction. There is no separate public index-build API;
+do not label this analysis-only over prebuilt indexes. Each iteration constructs
+a fresh snapshot and analyzer state; eligibility checks must be reported as
+driver overhead. Source/parse ownership remains retained throughout an iteration.
+The preflight's exported framing, hashing and JSON allocations are excluded from
+future operation timings.
+
+For peak RSS, the future approved campaign must use a fresh process for each
+case/sample with `/usr/bin/time -l` on macOS (maximum resident set size in bytes)
+or `/usr/bin/time -v` on Linux (maximum resident set size in KiB, converted to
+bytes). Retain raw output, exit status, environment and source/binary/input
+hashes. This is **whole-process peak**, including loading, parsing, retained
+sources and reports, rather than incremental analyzer memory. Report a separate
+setup-only process as a baseline; never subtract high-water marks to infer
+incremental memory. Latency repeats, workspace time/RSS acceptance ceilings and
+measurement authorization remain WP25d4 decisions; no RSS or latency verdict
+is established here.
+
+Validation on macOS arm64 / Swift 6.4.2: five targeted corpus tests pass,
+covering exact ring edges/finding, missing HTTP receipt/partial inventory,
+changed generated output, duplicate metadata/changed anchors and document-limit
+rejection. Release probe build and both sizes' real preflight/list modes pass;
+Python hashlib independently checks every exported source hash, the aggregate
+framing and graph hashes, and list/preflight identities agree. The
+[preparation receipt](Validation/L11/performance/wp25d3c-preparation.json)
+retains source/binary identities, summaries and compressed inventories/logs.
+Root library suites, full tool suites, DocC/API, minimum Swift 6.2 and Linux
+were not rerun. No Tools transfer, installation, timing campaign, CI dispatch,
+push, PR, tag or publication occurred.
+
+```sh
+swift test --package-path Tools --filter WorkspaceLintWorkloadTests
+swift build --package-path Tools --configuration release --product WorkspaceLintQualificationProbe
+Tools/.build/release/WorkspaceLintQualificationProbe --list --documents 1000 --output /private/tmp/new-workspace-list-1000
+Tools/.build/release/WorkspaceLintQualificationProbe --preflight --documents 10000 --output /private/tmp/new-workspace-preflight-10000
+```
+
 **WP25a qualification, 11 December 2026.** On
 `ci/lint-minimum-swift-wp25a`, `.github/workflows/ci.yml` replaces the optimized
 library-only build with `swift test -c release` for both existing OS lanes. Debug
