@@ -1401,6 +1401,99 @@ Tools/.build/release/FixLintQualificationProbe --preflight --output /private/tmp
 swift package --package-path Tools benchmark list --target FixLintBenchmarks
 ```
 
+**WP25d3e coverage review, 12 December 2026 (local; decisions open).**
+This is a scoped, read-only review of the proposed measurement matrix and its
+retained execution evidence. It changes no runtime, corpus, contract, budget,
+benchmark registration or executable driver. The active branch and uncommitted
+d3c/d3d preparation are preserved. The
+[coverage report](Validation/L11/performance/wp25d3e-coverage-review.json)
+binds the reviewed files/receipts and separates preparation from measured
+acceptance. **The matrix is not ready for a campaign; WP25d3e remains open.**
+
+| Scope | Existing preparation / execution | Missing evidence before its intended acceptance |
+| --- | --- | --- |
+| Legacy controls | Nine `mixed-v1` off/legacy/recommended registrations and historical WP10 measurements. The old 5 MB recommended report is partial. | Retain controls and old identities; they cannot close a current complete-input gate. |
+| Recommended GFM | Three complete `lint-full-gfm-v1` candidates: 100,395 / 1,000,081 / 5,000,249 bytes, 1 / 18 / 91 findings. Registered, frozen and guarded by the direct driver. | Explicit scope adoption and fresh approved measurements against 5 / 50 / 250 ms additional analysis. Footnote/frontmatter conditional rules do not execute in this GFM-only source. |
+| Recommended extension content | Correctness fixtures exist, but no dedicated scaled timing input in `LintBenchmarks` executes both conditional recommended members. | Add a separately named, frozen frontmatter/footnote case, including expected active rules, findings, parser/context identity and complete reports. Do not infer this coverage from extension registration alone. |
+| Native default prose | All 168 IDs selected with supplied schema, tokenizer and workspace context. 100,324 / 1,000,130 bytes complete at 995 / 9,739 findings; 5,000,167 bytes reaches the finding cap and skips bounded services. | Small cases lack timing registrations/driver mode. The 5 MB prose distribution is not an eligible complete native case; resolve its bounds or obtain a precise compatible release-boundary decision. |
+| Native code-heavy | Three complete registered/guarded candidates at 100,048 / 1,000,036 / 5,000,032 bytes, each 174 findings. | Supplementary scope adoption and measurements only. The 5 MB case is approximately 99.7% opaque code payload; it cannot replace prose, extension-content or exhaustive option coverage. |
+| Footnote projection | The unchanged native control reports `incomplete-context`: `paragraph-indentation` is unsupported and `unused-suppression` records an incomplete run. Reproduced by one focused test during this review. | Implement/test the projection or explicitly decide its rule-specific release boundary. Quotes/lists inside footnotes have additional documented geometry boundaries; fixing this one control does not prove all combinations. |
+| Markdownlint compatibility | WP24 retains 1,336 matching observations for the separate 53-rule `markdownlint-0.42.2` profile. | No dedicated compatibility timing corpus, registration or guarded direct-driver mode exists. Reference parity is correctness evidence, not latency evidence. Freeze native execution of that exact profile separately. |
+| Workspace | Local d3c preflights complete for 1,000/10,000 documents, 4,001/40,001 edges and six selected rules; input/graph hashes and RSS protocol frozen. | No workspace benchmark target/registration, source-scoped sampling driver or RSS execution yet. Review expensive omitted families such as duplicate prose and TOC/catalog comparisons separately; six selected rules are not full workspace-rule coverage. Time/RSS budgets remain unset. |
+| Advisory plan/application | Local d3d freezes 100/1,000 documents, 200/2,000 clean edits, duplicate/conflict/stale controls and exact output. Four positive benchmark registrations list successfully. | Bind each future process to frozen selections/plan/input/output identity and a clean source using a dedicated guarded runner. Set scoped time/RSS budgets; expected refusals remain controls. |
+| Fix-all | Local d3d has four positive whitespace/chain registrations plus cycle, round-limit and review-policy controls; output/history hashes are frozen. | Guarded sampling integration and scoped budgets. The 1.3–16.9 KB workloads are bounded cost cases, not the 5 MB all-services gate or exhaustive fix behavior. |
+| Composed services | `ParserBenchmarks` has `editor snapshot`: CommonMark parse, tree/position indexes, outline and the three legacy `NativeAnalyzer` rules. | It contains neither recommended 1.1 lint, all-native lint nor the markdownlint profile. Freeze explicit composed profiles and included services over identical bytes, with fresh complete reports and 10 / 200 / 1000 ms goals. Do not add independent medians or count the legacy snapshot as 1.1 composition. |
+
+The recommended and composed ceilings remain independent. Native, workspace
+and fix operations need explicit scoped budgets before measurement; this review
+assigns no new numeric ceilings. The existing parser goals and M2 allowance
+also remain unchanged. List-only/preflight evidence does not close L11-G06.
+All-rule selection is not exhaustive option or grammar coverage; correctness
+fixtures/reference comparisons and representative performance inputs serve
+different purposes.
+
+The native prose failure has **separate causes**. Its repeated input generates
+many real default-profile findings; at 5 MB the retained first 10,000 findings
+are `flavor-compatibility` findings. Withholding findings, disabling that rule,
+changing defaults or raising the cap would change the contract. Keep that
+overload input as a negative control. A separately reviewed prose distribution
+with fewer genuine findings would still have to address the independently
+reported paragraph-projection, schema-validation and metric-block bounds.
+
+The current source explicitly caps aggregate duplicate-paragraph projection at
+1,000,000 bytes (`WorkspaceFacts`); `MetricFacts` caps block roots at 100,000 and
+aggregate projected bytes at 1,000,000. Native schema validation is bounded by
+`LintDataLimits` (including 65,536 bytes, 10,000 nodes and 100,000 checks), and
+`metadataSchema` constructs the supplied document's headings instance before
+validation. The retained report says `limit-exceeded`; it does not identify
+which schema counter fired, and this review does not guess. These are explicit
+work/support boundaries, not evidence that the whole analyzer crashed. A
+correction needs a bounded algorithm/design with semantic and limit tests;
+editing constants or evading the counters is not an optimization.
+
+The footnote boundary is also deliberate in the current code:
+`metricParagraphIndent` rejects paragraphs with a footnote-definition ancestor
+before it computes physical columns. The descriptor and package guide disclose
+this limitation. A correction must use original-byte container geometry, retain
+source provenance, handle list/quote nesting, tabs and line endings, and withhold
+edits when a tab/boundary cannot be represented safely. Existing quote/list
+footnote boundaries must remain explicit until separately addressed. Preserve
+old control inputs/hashes and historical receipts; a corrected implementation
+gets new execution evidence and revised expectations, rather than rewriting the
+old partial receipt as a pass.
+
+Recommended bounded follow-up order:
+
+1. Prepare the footnote paragraph-projection correction with independently
+   authored positive/negative/container cases, fix-policy/boundary checks and
+   the original retained control. Review related quote/list cases separately.
+2. Resolve a bounded native-prose design and representative complete workload.
+   Retain the finding-overload control and all existing allowances; document
+   any necessary product-boundary decision for the owner instead of assuming it.
+3. Add separate recommended-extension, markdownlint-profile and composed
+   preparations. Freeze exact parser/rule/context/options/services and bytes;
+   compare each to its actual gate, keeping old controls intact.
+4. Register the frozen workspace cases, decide representative coverage for its
+   omitted rule families and finish workspace/fix direct-driver guards. Reuse
+   the frozen d3c/d3d data; retain declared scope differences.
+5. On clean committed preparation, validate new Tools with minimum Swift 6.2
+   and Linux under the existing host/CI constraints; any PowerG5 Tools transfer
+   still needs separate consent. Reconcile platform evidence after runtime changes.
+6. Only after every required scope has an eligible case or an explicit compatible
+   boundary, obtain adoption of the exact matrix, workspace/native/fix time/RSS
+   budgets and campaign authorization in WP25d4. Sampling and release remain later.
+
+Validation actually performed here: source/benchmark/driver inspection, receipt
+and contract cross-checks, exact eight-name comparison with the retained d3d
+Release listing, and one existing footnote-control test passing on macOS arm64 /
+Swift 6.4.2 (it asserts the current unsupported status). Root Sources, Tests,
+manifest and frozen API Git objects match the recorded d3a runtime and have no
+tracked diff. This is source-identity corroboration of old evidence, not a new
+full-suite/spec/API or latency result. The latest remote branches, PRs, CI,
+release and Package Index were not refreshed in this targeted review. No fresh
+benchmarks, stress series, Linux execution, runtime correction, push, PR or
+publication occurred. No release-boundary exception has been approved.
+
 **WP25a qualification, 11 December 2026.** On
 `ci/lint-minimum-swift-wp25a`, `.github/workflows/ci.yml` replaces the optimized
 library-only build with `swift test -c release` for both existing OS lanes. Debug
