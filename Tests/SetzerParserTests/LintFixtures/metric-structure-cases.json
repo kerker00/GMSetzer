@@ -1515,14 +1515,14 @@
     "lines": []
   },
   {
-    "name": "paragraph-indentation: footnote skip",
+    "name": "paragraph-indentation: footnote continuation",
     "rule": "paragraph-indentation",
     "source": "[^x]: one\n      two\n",
-    "lines": [],
+    "lines": [2],
     "extensions": [
       "footnotes"
     ],
-    "completeness": "incomplete-context"
+    "completeness": "complete"
   },
   {
     "name": "blank-lines-around-paragraphs: before heading",

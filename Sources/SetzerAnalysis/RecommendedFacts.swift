@@ -151,7 +151,13 @@ final class RecommendedFacts {
     }
     private var referenceStorage: LintReferenceFacts?
     private var metricStorage: Result<MetricFacts, any Error>?
-    func metrics(isCancelled: @Sendable () -> Bool) throws -> MetricFacts {
+    private var metricSectionStorage: Result<MetricSectionFacts, any Error>?
+    func metricSections(isCancelled: @escaping @Sendable () -> Bool) throws -> MetricSectionFacts {
+        if let metricSectionStorage { return try metricSectionStorage.get() }
+        let result = Result { try MetricSectionFacts(self, isCancelled: isCancelled) }
+        metricSectionStorage = result; return try result.get()
+    }
+    func metrics(isCancelled: @escaping @Sendable () -> Bool) throws -> MetricFacts {
         if let metricStorage { return try metricStorage.get() }
         let result = Result { try MetricFacts(self, isCancelled: isCancelled) }
         metricStorage = result; return try result.get()

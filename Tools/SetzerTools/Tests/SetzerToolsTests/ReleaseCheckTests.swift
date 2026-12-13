@@ -162,9 +162,11 @@ struct ReferenceCatalogueTests {
         #expect(problems.contains { $0.contains("remark-lint: unreadable catalogue") })
     }
 
-    @Test func retainedReceiptMatchesTheLedgerPinsAndCounts() throws {
+    @Test func catalogueFixtureMatchesTheLedgerPinsAndCounts() throws {
         let ledger = try Files.json(Paths.join(repositoryRoot, LintLedger.path))
-        let receipt = try Files.json(Paths.join(repositoryRoot, ReferenceCatalogues.receiptPath))
+        // Small independent expectation from the pinned catalogue comparison.
+        // Fresh run receipts go to .artifacts; this fixture changes with pins.
+        let receipt = try Files.json(Paths.join(repositoryRoot, "Tools/SetzerTools/Tests/Fixtures/reference-catalogues.json"))
         let expected = ledger["references"]!.array!.map { [$0["key"], $0["revision"], $0["entries"]] }
         let actual = receipt["references"]!.array!.map { [$0["reference"], $0["revision"], $0["entries"]] }
         #expect(actual == expected)

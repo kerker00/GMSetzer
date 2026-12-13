@@ -27,7 +27,7 @@ in 58.4 seconds, with 8,192 parses and no AddressSanitizer finding.
 
 This is bounded deterministic mutation, **not coverage-guided libFuzzer**.
 It does not prove larger-input scaling, absence of all memory errors or every
-extension combination. See [M7 validation](../../Docs/Validation/M7/utf8-2026-11-22.md)
+extension combination. See [M7 validation](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/M7/utf8-2026-11-22.md)
 for actual toolchain capabilities and retained evidence.
 
 ## Separate coverage-guided Linux harness

@@ -7,3 +7,17 @@ DerivedData/
 Tools/.build/
 Tools/.benchmarkBaselines/
 __pycache__/
+
+# Execution artifacts stay local; only explicitly retained contracts belong in Git.
+/.artifacts/
+/Docs/BenchmarkData/
+/Docs/Validation/**
+!/Docs/Validation/archive-index.json
+!/Docs/Validation/L11/
+!/Docs/Validation/L11/reference-ledger.json
+!/Docs/Validation/L11/performance/
+!/Docs/Validation/L11/performance/wp25d2-input-contract.json
+!/Docs/Validation/L11/performance/wp25d3b-input-contract.json
+!/Docs/Validation/M1Acceptance/
+!/Docs/Validation/M1Acceptance/m2-baseline.md
+!/Docs/Validation/M1Acceptance/inline-budget.json

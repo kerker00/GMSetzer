@@ -81,4 +81,4 @@ Actual compiler execution is recorded; compiling Swift language mode 6 or a
 macOS 15 target with Swift 6.4.2 does not prove Swift 6.2 compiler compatibility
 or execution on the minimum OS. Production adoption needs those checks and
 paired full-parser measurements with unchanged semantic/resource gates.
-See the [results report](../../Docs/Validation/M7/scan-evaluation-2026-11-22.md).
+See the [results report](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/M7/scan-evaluation-2026-11-22.md).

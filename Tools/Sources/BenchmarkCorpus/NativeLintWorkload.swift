@@ -44,7 +44,8 @@ public enum NativeLintWorkload {
               linkReceipts: [.init(destination: destination, outcome: .reachable, statusCode: 200)],
               isComplete: true, navigation: [])
     }
-    /// Separate retained unsupported-syntax control; never a complete timing case.
+    /// Retained historical footnote input; its bytes stay fixed as support improves.
+    /// This small correctness control is not a scaled timing case.
     public static func footnoteControl() -> String {
         document(minimumBytes: 1024) + "\nA note[^note].\n\n[^note]: A short endnote.\n"
     }

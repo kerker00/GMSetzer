@@ -23,7 +23,7 @@ provides task guides and individual symbol references.
 Requires Swift 6.2+, with declared deployment minimums macOS 15, iOS 18 and
 visionOS 2; Linux is supported. The package has no runtime dependencies.
 `1.0.0` builds natively on Linux x86_64 and aarch64 (Ubuntu 24.04, CachyOS,
-Debian 13 on Raspberry Pi 5); see the [native build record](Validation/Release/1.0.0.md#native-platform-builds-after-publication-23-november-2026).
+Debian 13 on Raspberry Pi 5); see the [native build record](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/Release/1.0.0.md#native-platform-builds-after-publication-23-november-2026).
 GMSetzer `1.0.0` is published as the first stable source release and is
 available through SwiftPM.
 The examples below describe the 1.0 API. The [release checklist](Development.md#release-checklist)
@@ -66,20 +66,19 @@ a runtime dependency, platform UI framework, file/network access or consumer
 checkout requirement. Swift 6.2 and the existing declared Apple deployment
 minimums (macOS 15, iOS 18, visionOS 2) are the declared 1.0 floor; Linux remains
 supported. Actual runtime/minimum-compiler evidence has its own recorded scope.
-The current 1.1 source also has [Apple target build evidence](Validation/L11/platforms/wp25b-execution.json)
+The current 1.1 source also has [Apple target build evidence](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/platforms/wp25b-execution.json)
 for all six modules: macOS arm64/x86_64, iOS arm64 and simulator arm64/x86_64,
 and visionOS arm64 and simulator arm64, using SDKs 27.2 with the declared
 minimum deployment versions. WP25b merged through PR #71 as `5d142ff`; these
 cross-builds do not establish minimum-OS runtime or consumer UI behavior.
-A separate [independent consumer receipt](Validation/L11/platforms/wp25c-execution.json)
+A separate [independent consumer receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/platforms/wp25c-execution.json)
 records all six products resolved anonymously over HTTPS at public revision
 `5d142ff` and seven public API smoke groups passing in Debug/Release on macOS
 with Swift 6.4.2. WP25c merged through PR #72 as `bec65bd`; the revision is an
 unreleased development source, not a 1.1 release tag.
 
-The frozen source API inventory is [API/1.0.0.json](API/1.0.0.json). Its module
-records are exactly equal to the [review inventory](API/1.0-candidate.json),
-which remains unchanged as historical evidence. Its 611 export records include 610 source-declared public symbols
+The frozen source API inventory is [API/1.0.0.json](API/1.0.0.json). The earlier candidate has identical declarations and is retained in the
+[pre-cleanup snapshot](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/API/1.0-candidate.json). Its 611 export records include 610 source-declared public symbols
 and one presentation-only `extension Profile` grouping node. Checks normalise
 that grouping node while retaining the actual `Profile` type, the GFM member
 and declared conformances. The baseline is preserved without source paths or line numbers.
@@ -1488,7 +1487,7 @@ multiline code spans; MD020 also recognises even backslash runs and marks the
 complete Unicode scalar before closing hashes rather than splitting an emoji's
 UTF-16 pair. WP24 implements those differences in the separately selected foreign profile;
 the native IDs retain their behavior. The other four mappings are verified for options
-and findings, not fixes. See the [executed receipt](Validation/L11/alias-acceptance.json).
+and findings, not fixes. See the [executed receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/alias-acceptance.json).
 
 ### Heading style and structure rules
 
@@ -1511,7 +1510,7 @@ The independently authored 114-case corpus is compared with markdownlint
 length; the other four rules are compared by line because the reference gives no
 range. Front-matter title cases need the `frontmatter` extension. Options and
 findings are verified, fixes are not compared. See the
-[executed receipt](Validation/L11/alias-acceptance.json).
+[executed receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/alias-acceptance.json).
 
 ### List rules
 
@@ -1560,7 +1559,7 @@ findings; six retain differences in tab geometry (one has the same location
 but different measured indentation). MD004, MD029 and MD032 are accepted;
 WP24 provides their character-based geometry in the separate foreign profile.
 Native tab-stop geometry stays unchanged.
-Fix parity has not been compared. See the [receipt](Validation/L11/alias-acceptance.json).
+Fix parity has not been compared. See the [receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/alias-acceptance.json).
 
 ### Quote and inline style rules
 
@@ -1612,7 +1611,7 @@ code; MD049/MD050 use Unicode intraword boundaries. Those five aliases stay
 blocked, with separate option/finding/fix parity. The quote-tab case is native
 only: pinned markdownlint rejects its own MD027 range for that input. No other
 foreign-reference parity or upstream fix parity is claimed. See the
-[receipt](Validation/L11/alias-acceptance.json).
+[receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/alias-acceptance.json).
 
 ### Code, HTML and extension rules
 
@@ -1663,7 +1662,7 @@ profile is verified but findings differ. MD040's upstream-option findings match;
 its extra native `default_language` makes option parity differ, so that alias
 also stays blocked. Every upstream option is exercised; fixes have not been
 compared. All new fixes require review and retain exact edited-byte
-preconditions. See the [receipt](Validation/L11/alias-acceptance.json).
+preconditions. See the [receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/alias-acceptance.json).
 
 ### Link, reference and image rules
 
@@ -1705,7 +1704,7 @@ The native MD011-related behavior remains distinct: a resolved shortcut referenc
 `(Harbor)[map]` is a real link, so the text before it is not reversed syntax,
 while markdownlint matches the bracket pattern textually. Every upstream option
 is exercised; fixes have not been compared. See the
-[receipt](Validation/L11/alias-acceptance.json).
+[receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/alias-acceptance.json).
 
 ### Table and footnote rules
 
@@ -1744,7 +1743,7 @@ individually without changing their source coordinates.
 The 112 independently authored cases include 84 pinned markdownlint
 executions, and all 84 match the normalised findings with their ranges. MD055,
 MD058 and MD060 are accepted. Every upstream option is exercised; fixes have
-not been compared. See the [receipt](Validation/L11/alias-acceptance.json).
+not been compared. See the [receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/alias-acceptance.json).
 
 ### Front matter and schema rules
 
@@ -1787,6 +1786,29 @@ implicit nested-container creation and insertion into existing TOML are withheld
 Missing metadata may receive a new YAML block only from an explicit host value
 or configured default; BOM and line endings are preserved. Comments outside an
 edited range remain verbatim; collection edits containing comments are withheld.
+
+The document-schema instance retains all headings even when the schema does
+not declare a `headings` property. A count preflight stops before title
+projection when the root, array and heading objects alone necessarily exceed
+the unchanged 10,000-data-node allowance (3,333 headings). Metadata can consume
+additional nodes. Passing this preflight still requires full instance validation,
+including the unchanged 65,536-byte, depth and work limits; it does not establish
+that a large document is supported. Whole-instance enum/agreement observations
+are preserved.
+
+Heading text construction shares the remaining UTF-8 output allowance across
+all titles after reserving the known root/member names. Each decoded text/code
+fragment or break-space is checked before appending; exceeding the allowance
+returns the existing unsupported limit outcome, never truncated schema data.
+HTML and custom subtrees are omitted exactly as in the original plain-text
+projection; link/image children retain their text. Original source spelling is
+not a byte-limit substitute: entity-heavy titles or long ignored tags may fit
+when their decoded text does. Traversal checks cancellation per visited node
+and keeps only a depth-sized sibling stack. The existing tree/semantic strings
+are not copied wholesale. Metadata's own key/value bytes still count in the
+unchanged full validator after heading projection. This bounds accumulated title
+output without adding a separate numeric AST-visit limit or certifying the
+complete instance as valid.
 
 #### Typed metadata subset
 
@@ -1896,7 +1918,7 @@ unsupported.
 | Canonical suffix | Defaults and scope | Advisory fix |
 | --- | --- | --- |
 | `required-headings` | `headings: []`, `match_case: false`. Exact ordered `# Title` entries compare heading levels and decoded titles; `*` accepts zero or more headings and `+` exactly one. Empty requirements disable the check. | None; missing headings are not invented |
-| `empty-section` | `include_subsections: true`. A heading needs a body block before the next heading at its level or above. Nested body content counts; heading-only trees, references and comments do not. Code, tables, images, thematic breaks and opaque blocks count. | None |
+| `empty-section` | `include_subsections: true`. A heading needs a body block before the next heading at its level or above. Nested body content counts; heading-only trees, references and comments do not. Code, tables, images, thematic breaks and opaque blocks count. Body presence uses an independent structural index, without decoded paragraph projection. | None |
 | `section-required-content` | `headings: []` selects all sections; `required: []`, `patterns: []`, `match_case: false`, `include_subsections: true`. Each literal/glob must match a single body prose block; all heading titles are excluded. Section selection uses literal decoded titles. | None |
 | `max-file-length` | `maximum: 1000` physical source lines, including metadata/code/blanks. Empty input and BOM alone have zero lines; the final line ending creates no extra line. | None |
 | `max-section-length` | `maximum_lines: 200`, `maximum_words: 2000`, `include_subsections: true`; zero disables a limit. The owning heading is excluded. Source lines include blank/code lines; prose words exclude all headings and protected regions. | None |
@@ -1911,7 +1933,33 @@ unsupported.
 | `word-repetition` | `maximum: 3`, `minimum_length: 3` graphemes, `ignore: []`. Count scalar-lowercased words independently in each paragraph; every occurrence beyond the maximum warns with the first as a related location. No stemming or linguistic word classification. | None |
 | `token-budget` | `maximum: 8192`, `mode: tokenizer`, `bytes_per_token: 4`. Consume the host's named `LintTokenizer` over the complete original byte snapshot. Explicit `estimate` mode uses byte counts instead. | None |
 | `blank-lines-around-paragraphs` | `list_items: false`. Exactly one blank source line between paragraphs and adjacent sibling blocks. Document/container edges and front matter are exempt; list-item paragraphs are opt-in. | Insert/remove blank lines while retaining quote prefixes, BOM and EOL spelling; review required and `reflow` consent |
-| `paragraph-indentation` | Continuation lines have no indentation beyond required list/quote prefixes. Physical four-column tab stops are measured; list task boxes do not increase continuation padding. Footnote container columns remain unsupported. | Remove excess whitespace while preserving container prefixes; partial-tab proposals withheld; review required and `reflow` consent |
+| `paragraph-indentation` | Continuation lines have no indentation beyond required list/quote/footnote prefixes. Footnotes keep four continuation columns, including nested definitions and core list/quote combinations. Physical four-column tab stops are measured; list task boxes do not increase continuation padding. Unknown custom subtrees remain opaque. | Remove excess whitespace while preserving container prefixes; partial-tab proposals withheld; review required and `reflow` consent |
+
+For footnote paragraphs, container prefixes are replayed from the parsed ancestor
+chain in original source columns, with cached list padding and definition
+openings. Lazy list/quote continuations remain valid. A tab can supply both
+structural and excess columns: the excess is reported, but an edit is withheld
+when preserving the structural part would split that byte. The original BOM,
+labels, line endings and non-whitespace bytes stay outside edits. Unverified
+definition geometry returns `unsupported-syntax` rather than guessed corrections;
+unknown host-defined subtrees remain outside the rule's traversal. This paragraph rule does not remove the separate footnote
+limitations of the dedicated list/quote indentation rules.
+
+Section ranges/titles and body-block starts are cached separately from decoded
+prose metrics. `empty-section` therefore remains available after paragraph
+projection fails; cached structure never bypasses the separate prose limits.
+Prose metrics still require valid structural facts for their section data. The structural
+index keeps the 100,000-heading and 100,000-body-block ceilings, bounds heading
+source/title projection to 1,000,000 bytes and charges its preparation to the
+existing 2,000,000-step metric budget, including a reserved step per section query.
+Decoded section titles use the same bounded plain-text projector as schema
+headings: the remaining title allowance is checked before each append, including
+for host-built trees whose semantic strings exceed their source ranges. Each
+visited title node consumes preparation budget and checks cancellation before
+continuing. The callbacks run synchronously and are not retained.
+Prose metrics retain the 100,000 combined
+projection-root and 1,000,000-byte aggregate projection limits. The index is
+constructed inside analysis; no loading/indexing work is moved to callers.
 
 The prose segmentation profile is Unicode scalar based: letters, numeric
 scalars, marks and underscores form words; ASCII/curly apostrophes join a word
@@ -2458,7 +2506,7 @@ and the facade performs no editor/file writes. `MarkdownLintError` belongs to
 the single-pass `lint` facade's runtime parser/cancellation/source-limit errors;
 fix-all represents those conditions in its result issues.
 
-The [WP23b acceptance receipt](Validation/L11/review-corrections/acceptance.json)
+The [WP23b acceptance receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/review-corrections/acceptance.json)
 records full Debug/Release runs at `75fde6a`: 592 tests each on macOS arm64 /
 Swift 6.4.2 and Linux x86_64 / Swift 6.4.3, plus DocC/API and repository-tool
 checks. This is correction-package evidence; WP25 platform/performance and
@@ -2500,13 +2548,13 @@ extensions. Hosts select the appropriate GFM/front-matter/footnote/math grammar;
 foreign grammars such as MDX remain outside the declared profile.
 
 `Scripts/compare_markdownlint_profile.mjs` executes our own retained cases against
-the pinned black-box program. The [receipt](Validation/L11/markdownlint-profile/profile-receipt.json)
+the pinned black-box program. The [receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/markdownlint-profile/profile-receipt.json)
 records all 53 rules, every published option field and normalized source ranges:
 1,336 successful comparisons, with no finding/range differences. Three oracle
 failures remain explicit: MD027 rejects its own quote-tab range; extreme integer
 options make MD007/MD030 throw `Invalid string length`. These are not clean passes.
 The Swift regression fixture runs without Node. Earlier native alias comparisons
-remain historical evidence in [alias-acceptance.json](Validation/L11/alias-acceptance.json).
+remain historical evidence in [alias-acceptance.json](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/alias-acceptance.json).
 Fix parity is unverified; proposals retain GMSetzer's safety/consent policies.
 
 ### markdownlint import

@@ -36,15 +36,19 @@ fill a documentation entry; follow the owner's existing authorization.
   behavior, diagnostic underlines or device acceptance.
 - [README.md](../../../README.md): update the public summary, installation,
   examples and limitations when behavior or release state changes.
-- For speed-relevant work, update Development's measurement summary and retain
-  scoped execution reports/raw data under `Docs/Validation/` and
-  `Docs/BenchmarkData/`. Record configuration/source identities and pending
-  measurements without rewriting older evidence as current results.
-- Keep current prose in the two handbooks; fold in useful contracts and remove
-  superseded standalone documents rather than adding an archive copy. Historical
-  prose remains in Git history; use immutable commit links when old context is
-  needed. Preserve machine-readable/raw evidence and versioned release notes
-  in their established directories. Do not create new milestone/status files.
+- For speed-relevant work, keep a compact measurement/qualification summary in
+  Development: exact source, toolchain, scope, result and remaining gates. Store
+  full raw logs, samples, profiles, inventories and generated outputs in ignored
+  `.artifacts/` or an explicitly chosen external archive, with a SHA-256 manifest.
+  Do not commit raw execution archives, per-run source/hash dumps or intermediate
+  receipts. Actual performance conclusions still require the original raw data;
+  synthetic test records establish validator behavior only.
+- Keep current prose in the two handbooks. Historical narratives and pre-cleanup
+  raw evidence remain accessible through immutable Git snapshot links and the
+  compact archive index. Preserve active input contracts, independent expected
+  test data, API/spec baselines, notices and versioned release notes. Do not
+  erase qualification gaps or rewrite numeric budgets during a storage cleanup.
+  Normal tests must use small deliberate fixtures, not archived measurement runs.
 - `Tests/SetzerSpecTests/Resources/baseline.json` and its `README.md`: add newly
   passing IDs with the implementation and keep corpus descriptions current.
   Never remove protected IDs to hide regressions or trade failures for passes.

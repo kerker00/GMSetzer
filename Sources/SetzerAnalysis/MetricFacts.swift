@@ -4,21 +4,12 @@ import SetzerSyntax
 /// section queries independent of nested section depth and body size.
 struct MetricFacts {
     struct Block { let node: Int; let range: SourceRange; let kind: NodeKind; let text: MetricText }
-    struct Section {
-        let heading: Int
-        let level: Int
-        let title: String
-        let bodyStart: Int
-        var end: Int
-        let directEnd: Int
-    }
+    typealias Section = MetricSectionFacts.Section
     let blocks: [Block]
     let sections: [Section]
     private let words: [Int]
-    private let content: [Int]
-    private let contentStarts: [Int]
 
-    init(_ facts: RecommendedFacts, isCancelled: @Sendable () -> Bool) throws {
+    init(_ facts: RecommendedFacts, isCancelled: @escaping @Sendable () -> Bool) throws {
         let document = facts.document
         let roots = (facts.nodes(.paragraph) + facts.nodes(.heading) + facts.nodes(.tableCell)).sorted {
             let a = document.nodes[$0].range.lowerBound, b = document.nodes[$1].range.lowerBound
@@ -38,43 +29,8 @@ struct MetricFacts {
             blocks.append(.init(node: root, range: node.range, kind: node.kind, text: text))
             words.append(words.last! + (node.kind == .heading ? 0 : text.words.count))
         }
-        var sections: [Section] = [], stack: [Int] = []
-        let headings = facts.nodes(.heading).sorted {
-            let a = document.nodes[$0].range.lowerBound, b = document.nodes[$1].range.lowerBound
-            return a == b ? $0 < $1 : a < b
-        }
-        for (index, heading) in headings.enumerated() {
-            if isCancelled() { throw LintStop.cancelled }
-            let node = document.nodes[heading]
-            guard case .heading(let level) = node.data else { continue }
-            while let prior = stack.last, sections[prior].level >= level {
-                sections[prior].end = node.range.lowerBound; stack.removeLast()
-            }
-            let directEnd = index + 1 < headings.count ? document.nodes[headings[index + 1]].range.lowerBound : document.source.count
-            sections.append(.init(heading: heading, level: level, title: facts.text(heading),
-                                  bodyStart: min(node.range.upperBound, directEnd), end: document.source.count, directEnd: directEnd))
-            stack.append(sections.count - 1)
-        }
-        var content = [0], starts: [Int] = []
-        for index in facts.indices {
-            if isCancelled() { throw LintStop.cancelled }
-            let node = document.nodes[index]
-            let contributes: Bool
-            switch node.data {
-            case .paragraph, .codeBlock, .table, .thematicBreak: contributes = true
-            case .htmlBlock(let block): contributes = block.kind != .comment
-            case .custom(_, let role, _): contributes = role == .block && node.kind != NodeKind("frontmatter.block")
-            default: contributes = false
-            }
-            if contributes {
-                guard starts.count < 100_000 else { throw LintUnsupportedSyntax(.metricBodyBlockLimit) }
-                starts.append(node.range.lowerBound)
-            }
-        }
-        starts.sort()
-        for _ in starts { content.append(content.last! + 1) }
-        self.blocks = blocks; self.sections = sections; self.words = words
-        self.content = content; contentStarts = starts
+        let structure = try facts.metricSections(isCancelled: isCancelled)
+        self.blocks = blocks; self.sections = structure.sections; self.words = words
     }
 
     static func lowerBound(_ values: [Int], _ value: Int) -> Int {
@@ -91,11 +47,6 @@ struct MetricFacts {
         blockIndex(section.bodyStart)..<blockIndex(subsections ? section.end : section.directEnd)
     }
     func wordCount(_ range: Range<Int>) -> Int { words[range.upperBound] - words[range.lowerBound] }
-    func hasContent(_ section: Section, subsections: Bool) -> Bool {
-        let a = Self.lowerBound(contentStarts, section.bodyStart)
-        let b = Self.lowerBound(contentStarts, subsections ? section.end : section.directEnd)
-        return content[b] > content[a]
-    }
 }
 
 extension RecommendedFacts {

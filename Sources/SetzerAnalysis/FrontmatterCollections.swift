@@ -139,14 +139,40 @@ extension RecommendedRule {
 
     func metadataSchema(_ facts: RecommendedFacts, _ view: NativeMetadataView, _ setting: LintEffectiveRule, _ sink: inout LintSink) throws {
         guard let schema = facts.context.schema else { return }
+        // The root object and headings array consume two nodes; each heading
+        // adds an object plus its level and text. This necessary lower bound
+        // excludes metadata, which the unchanged validator still accounts for.
+        // Reject certain overflow before projecting any heading text.
+        let limits = LintDataLimits()
+        let maximumHeadings = (limits.nodes - 2) / 3
+        var headingCount = 0
+        for index in facts.nodes(.heading) {
+            guard !sink.isCancelled() else { throw LintStop.cancelled }
+            guard case .heading = facts.document.nodes[index].data else { continue }
+            headingCount += 1
+            guard headingCount <= maximumHeadings else {
+                throw LintUnsupportedSyntax(.schemaValidationStopped,
+                    arguments: ["status": .string(LintDataIssueCode.limitExceeded.rawValue)])
+            }
+        }
+        // Reserve the known root/member names before any title allocation.
+        // Metadata's own values/keys remain the full validator's responsibility.
+        var titleBytes = limits.bytes - "headings".utf8.count
+            - headingCount * ("level".utf8.count + "text".utf8.count)
+            - (view.metadata == nil ? 0 : "metadata".utf8.count)
         var members: [LintMetadataMember] = []
         if let metadata = view.metadata { members.append(.init(name: "metadata", range: metadata.range, node: metadata.root)) }
-        let headings: [LintMetadataNode] = facts.nodes(.heading).compactMap { index in
+        let headings: [LintMetadataNode] = try facts.nodes(.heading).compactMap { index in
+            guard !sink.isCancelled() else { throw LintStop.cancelled }
             let node = facts.document.nodes[index]
             guard case .heading(let level) = node.data else { return nil }
+            let text = try BoundedHeadingText.project(facts.document, at: index,
+                remainingBytes: &titleBytes, isCancelled: sink.isCancelled,
+                limitExceeded: .init(.schemaValidationStopped,
+                    arguments: ["status": .string(LintDataIssueCode.limitExceeded.rawValue)]))
             return .init(.object([
                 .init(name: "level", range: node.range, node: .init(.integer(level), range: node.range)),
-                .init(name: "text", range: node.range, node: .init(.string(facts.text(index)), range: node.range)),
+                .init(name: "text", range: node.range, node: .init(.string(text), range: node.range)),
             ]), range: node.range)
         }
         let all = SourceRange(0, facts.document.source.count)

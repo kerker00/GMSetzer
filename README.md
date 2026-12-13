@@ -21,7 +21,7 @@ and **Codex (OpenAI)**.
 
 Requires **Swift 6.2+**. Declared Apple deployment minimums: macOS 15,
 iOS 18 and visionOS 2. Linux builds are verified on x86_64 and aarch64
-([record](Docs/Validation/Release/1.0.0.md#native-platform-builds-after-publication-23-november-2026)). The [1.x source-compatibility policy](Docs/README.md#source-compatibility) applies.
+([record](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/Release/1.0.0.md#native-platform-builds-after-publication-23-november-2026)). The [1.x source-compatibility policy](Docs/README.md#source-compatibility) applies.
 
 ## Usage
 
@@ -89,39 +89,42 @@ The corrected 1.1 implementation passes **592 tests in both Debug and Release**
 on macOS arm64 / Swift 6.2.3 and Linux x86_64 / Swift 6.2.0, including all 652
 protected CommonMark and 672 GFM examples. Repository tools pass 103 tests on
 each OS; six DocC archives and the frozen 1.0 API check pass.
-[Minimum-toolchain evidence](Docs/Validation/L11/platforms/wp25a-execution.json)
+[Minimum-toolchain evidence](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/platforms/wp25a-execution.json)
 identifies the tested commit, merged through PR #70 as `dc199f5`. The separate
-[WP24 evidence](Docs/Validation/L11/reference-acceptance/validation.json) retains
+[WP24 evidence](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/reference-acceptance/validation.json) retains
 all seven reference runs at their recorded source and the 53-rule compatibility profile.
 
 Seven Apple-target Release builds also pass locally with Xcode 27.2 / Swift
 6.4.2 at the declared macOS 15, iOS 18 and visionOS 2 deployment floors.
-[Apple build evidence](Docs/Validation/L11/platforms/wp25b-execution.json) covers
+[Apple build evidence](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/platforms/wp25b-execution.json) covers
 all six modules on device/simulator and supported architecture variants; this
 step merged through PR #71 as `5d142ff` and does not establish minimum-OS
 runtime behavior.
 
-An [independent HTTPS SwiftPM client](Docs/Validation/L11/platforms/wp25c-execution.json)
+An [independent HTTPS SwiftPM client](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/platforms/wp25c-execution.json)
 also passes seven public API smoke groups in Debug and Release at exact public
 revision `5d142ff`, importing all six products. This WP25c evidence
 merged through PR #72 as `bec65bd`.
 
 Before 1.1 is ready, measured performance acceptance (WP25d) and release
 preparation (WP26) remain.
-[Performance input preparation](Docs/Validation/L11/performance/wp25d1-preparation.json)
+[Performance input preparation](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/performance/wp25d1-preparation.json)
 now verifies complete recommended/GFM analysis through 5 MB on a separately
-named fixture. The [twelve-case measurement driver](Docs/Validation/L11/performance/wp25d2-preparation.json)
+named fixture. The [twelve-case measurement driver](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/performance/wp25d2-preparation.json)
 is also built and its input validation passes; it merged through PR #74 as
 `8b2683c`.
-The [native-default profile preflight](Docs/Validation/L11/performance/wp25d3a-preparation.json)
+The [native-default profile preflight](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/performance/wp25d3a-preparation.json)
 also classifies all 168 small-input setup cases and combined inputs: 100 KB and
 1 MB complete, 5 MB explicitly partial; this preparation merged through PR #75
 as `6bfc4ca`.
-A separate [code-heavy native candidate](Docs/Validation/L11/performance/wp25d3b-preparation.json)
+A separate [code-heavy native candidate](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/performance/wp25d3b-preparation.json)
 now completes analysis through 5 MB with all 168 native defaults and has its
 own validated three-case measurement driver. PR #76 merged as `1e40457`;
 reviewed adoption of this narrow scope remains pending;
-the text-heavy and footnote limits remain.
+the text-heavy limits remain. A local, unmerged
+[footnote paragraph correction](Docs/Development.md#footnote-paragraph-projection-correction-local)
+now analyzes the retained footnote input completely; dedicated list/quote
+footnote boundaries remain separate.
 Timing measurements and the acceptance verdict remain pending. **The published release
 remains 1.0.0**, with three optional native
 analysis rules. See the [implementation status and release gates](Docs/Development.md#current-state).
@@ -153,8 +156,8 @@ GMSetzer and C enable source positions. `swift-markdown` uses different default
 options and includes its Swift tree; it is a contextual comparison. The rows
 predate 1.0 release preparation and are not release-specific timings or a general speed guarantee.
 Actual inputs are 100,284 and 1,000,100 UTF-8 bytes. See
-[measurement conditions and native x64 results](Docs/Validation/M7/inline-input-2026-11-22.md#completion),
-[same-run raw timings](Docs/BenchmarkData/m7-inline-input-2026-11-22/mac-parser-b/receipt.json) and
+[measurement conditions and native x64 results](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/M7/inline-input-2026-11-22.md#completion),
+[same-run raw timings](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/BenchmarkData/m7-inline-input-2026-11-22/mac-parser-b/receipt.json) and
 [all benchmark reports](Docs/Development.md#performance-measurements). A
 [23 November control check](https://github.com/kerker00/GMSetzer/blob/418882ff66357ce17e968d389b62d77296d665db/Docs/Benchmarks.md#readme-control-check-23-november-2026)
 records 2.14 / 22.33 ms for GMSetzer on the same runtime sources.
@@ -200,7 +203,7 @@ Add `.product(name: "GMSetzer", package: "GMSetzer")` to your target, or choose
 one of the five lower-level products. GitHub provides automatic source ZIP and
 tar.gz downloads; no registry or binary assets are required.
 See the [release notes](Docs/Releases/1.0.0.md),
-[executed release checks](Docs/Validation/Release/1.0.0.md),
+[executed release checks](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/Release/1.0.0.md),
 [API contract](Docs/README.md#source-compatibility) and
 [development roadmap](Docs/Development.md#roadmap).
 
@@ -223,3 +226,8 @@ Check public source compatibility with
 
 [MIT](LICENSE). Third-party notices and test-fixture licences are in [NOTICE](NOTICE).
 The specification examples are CC-BY-SA 4.0 test data, not part of the library.
+
+Execution logs, benchmark samples and generated run inventories are kept outside
+Git. Active input contracts and deliberate test fixtures remain versioned; the
+[archive index](Docs/Validation/archive-index.json) identifies the historical
+snapshot and the verified backup.

@@ -114,5 +114,5 @@ harness inventory/hashes as well. That stricter mode is intended for the
 recorded harness checkout (`fe6a505` for this baseline), and correctly rejects
 the subsequently improved runner. Source matching is required before applying
 historical results to a current runtime checkout. The candidate budgets and
-limitations are in [review readiness](../../Docs/Validation/M6/review-readiness.md). A
+limitations are in [review readiness](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/M6/review-readiness.md). A
 passed check is not owner acceptance, a new run or application UI evidence.

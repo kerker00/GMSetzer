@@ -12,6 +12,46 @@
 - [Licences and origins](#licences-and-origins)
 - [Historical records](#historical-records)
 
+## Repository data retention
+
+On 13 December 2026 the owner authorized repository-wide artifact cleanup.
+Before removal, all 1,216 files in the two evidence folders and the redundant
+API candidate were backed up outside Git with a verified per-file SHA-256 manifest. The compact
+[index](Validation/archive-index.json) records the source snapshot, archive
+location/hash and retained active contracts. Historical links now point to the
+immutable pre-cleanup commit; published tags and Git history are not rewritten.
+
+The current tree retains the rule ledger, two lint input contracts, the frozen
+M2 comparison/budget and all independent specification/regression expectations.
+The final 1.0 API baseline is unchanged; the duplicate candidate inventory is
+available in the historical snapshot. Full output archives have been removed
+from the current tree. New run outputs go to ignored `.artifacts/` or an explicit
+external archive. Small qualification summaries belong in this handbook; do not
+commit per-run raw data or source/hash inventories.
+
+Parse-budget tests now generate deliberate timing-table fixtures. Progressive
+validator tests generate the complete 42-case protocol matrix, timing/RSS records
+and archive in temporary directories, retaining corruption, completeness,
+configuration, source-identity and budget refusal checks. These synthetic values
+are not measurements or acceptance evidence. SHA-256 tests use independent
+binary/UTF-8 vectors instead of a historical 68-file archive. The measurement
+validators and their numeric ceilings are unchanged. Historical commands using
+old data paths refer to their snapshot; materialize the archive under
+`.artifacts/archive` when independently checking such evidence.
+
+The library sources, root manifest, all library/spec test inputs and active
+contract bytes are unchanged by this cleanup. The earlier macOS/Linux library
+qualification therefore retains its original source scope; storage cleanup does
+not close any performance, minimum-Swift or release gate. Cleanup checks on macOS / Swift 6.4.2 pass in Debug and Release: 605 library
+tests plus 13 specification/corpus tests per configuration, and 111 repository-
+tool tests per configuration. Six DocC archives build with warnings as errors;
+the API check preserves 1,540 declarations. The original archived 42-case
+progressive matrix also passes the unchanged validator after restoration outside
+Git. Forty immutable documentation targets were checked against their original
+Git objects. No new Linux tool execution or benchmark sampling is claimed;
+raw logs stay in ignored `.artifacts/cleanup`.
+
+
 ## Current state
 
 **1.1 GMSetzer Lint, in progress (unreleased).** On 4 December 2026 the owner
@@ -25,7 +65,7 @@ Since 4 December 2026 CI runs only for release tags and on manual dispatch
 
 | Package | PR / merge | Result | Validation actually run |
 | --- | --- | --- | --- |
-| WP01 reference ledger | #34 / `5a817d7` | [Ledger](Validation/L11/reference-ledger.json): 427 entries map to 168 planned native rules, all kept in 1.1 by owner decision | `check_lint_ledger.py`; `test_lint_ledger.py` (9 tests). Upstream comparison retained later as a [receipt](Validation/L11/reference-catalogues.json) with file hashes |
+| WP01 reference ledger | #34 / `5a817d7` | [Ledger](Validation/L11/reference-ledger.json): 427 entries map to 168 planned native rules, all kept in 1.1 by owner decision | `check_lint_ledger.py`; `test_lint_ledger.py` (9 tests). Upstream comparison retained later as a [receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/reference-catalogues.json) with file hashes |
 | WP02 API proposal | #35 / `1258f74` | [Proposed additive API](#proposed-additive-api-wp02-for-owner-review) with owner decisions A–D | Documentation only; ledger check |
 | WP03 catalogue | #37 / `5d1e1eb` | Rule IDs, descriptors, typed options/values, foreign references, selector resolution; the three legacy rules are the only built-in descriptors | `swift build --build-tests`; `swift test --filter 'LintCatalogTests\|NativeAnalysis'` (21 tests); DocC build; API check (744 declarations, additive) |
 | WP04 analysis | #38 / `8fa26e1` | `LintAnalyzer`, `LintReport`, `LintFinding`, `LintRunControl`, skipped-rule reporting, `LintContext`, `LintFixDescriptor`; `LintConfiguration` is public only as `.off` until WP07 | Same commands, filter `'Lint\|NativeAnalysis'` (29 tests); API check (836 declarations, additive) |
@@ -36,7 +76,7 @@ Since 4 December 2026 CI runs only for release tags and on manual dispatch
 | WP10 recommended slice | #43 / `f61c5d5` | Twelve native preset rules, shared source/reference/HTML facts, English/German messages and advisory fixes; foreign aliases remain unverified | Full Debug/Release on macOS and Linux: 334 tests per run; Python 76 on both; six DocC archives; API 958 declarations; ledger passes. First measured baseline and profiled optimization below; 5 MB full-document timing gate remains open |
 | WP11a core whitespace | #44 / `1730dd0` | Six rules: `hard-tabs`, `multiple-blank-lines`, `final-newline`, `line-ending-style`, `indentation-character`, `multiple-consecutive-spaces`; `.consistent` now includes `final-newline`; 49 own fixture cases; no reference comparison (WP09a covers MD010/MD012/MD047) | macOS arm64 / Swift 6.4.2: `swift test` and `swift test -c release` pass 340 tests each (327 in 36 suites plus 13 corpus tests); Python 76 with `-I` and `-O -I`; ledger; six DocC archives; API 964 declarations, additive. Linux x86_64 / Swift 6.4.3 (PowerG5, clean `git archive` of `e77f69b`): Debug and Release 340 tests, Python 76. Not run: minimum Swift 6.2, Apple cross-builds, benchmarks |
 | WP11b text hygiene | #45 / `cebc545` | Nine opt-in rules: `character-spacing`, `cjk-latin-spacing`, `ellipsis-character`, `hyphenated-line-break`, `invalid-utf8`, `invisible-characters`, `mojibake`, `merge-conflict-markers`, `unclosed-html-comment`; all fixes review-required or none; 67 own fixture cases; no foreign alias | macOS arm64 / Swift 6.4.2: `swift test` and `swift test -c release` pass 346 tests each (333 in 37 suites plus 13 corpus tests); Python 76 with `-I` and `-O -I`; ledger; six DocC archives; API 973 declarations, additive. Linux x86_64 / Swift 6.4.3 (PowerG5, clean `git archive` of `e8f903a`): Debug and Release 346 tests, Python 76. Not run: minimum Swift 6.2, Apple cross-builds, benchmarks |
-| WP09a markdownlint alias acceptance | #46 / `d4f96a1` | All 13 mappings accepted as executable aliases (options and findings verified, fixes not compared); MD052 with one documented deviation (Unicode case folding, owner decision); `.markdownlint` now enables the thirteen. Native behaviour aligned where the reference is defensible: MD012 counts the empty last line and checks HTML blocks, MD047 accepts a whitespace-only last line, MD010 `code_blocks: false` skips code spans, MD001 title pattern ignores case, MD059 word normalisation; ranges of MD053/MD056/MD059 narrowed | `Scripts/compare_markdownlint_aliases.mjs` against markdownlint 0.42.2 (`92992da`, Node 26.13.1): 169 own cases, 168 match, one documented divergence ([receipt](Validation/L11/alias-acceptance.json)). macOS arm64 / Swift 6.4.2: `swift test` and `swift test -c release` pass 349 tests each (336 in 38 suites plus 13 corpus tests); Python 77 with `-I` and `-O -I`; ledger; six DocC archives; API 973 declarations, unchanged. Linux x86_64 / Swift 6.4.3 (PowerG5, clean `git archive` of `e14336d`): Debug and Release 349 tests, Python 77. Not run: minimum Swift 6.2, Apple cross-builds, benchmarks |
+| WP09a markdownlint alias acceptance | #46 / `d4f96a1` | All 13 mappings accepted as executable aliases (options and findings verified, fixes not compared); MD052 with one documented deviation (Unicode case folding, owner decision); `.markdownlint` now enables the thirteen. Native behaviour aligned where the reference is defensible: MD012 counts the empty last line and checks HTML blocks, MD047 accepts a whitespace-only last line, MD010 `code_blocks: false` skips code spans, MD001 title pattern ignores case, MD059 word normalisation; ranges of MD053/MD056/MD059 narrowed | `Scripts/compare_markdownlint_aliases.mjs` against markdownlint 0.42.2 (`92992da`, Node 26.13.1): 169 own cases, 168 match, one documented divergence ([receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/alias-acceptance.json)). macOS arm64 / Swift 6.4.2: `swift test` and `swift test -c release` pass 349 tests each (336 in 38 suites plus 13 corpus tests); Python 77 with `-I` and `-O -I`; ledger; six DocC archives; API 973 declarations, unchanged. Linux x86_64 / Swift 6.4.3 (PowerG5, clean `git archive` of `e14336d`): Debug and Release 349 tests, Python 77. Not run: minimum Swift 6.2, Apple cross-builds, benchmarks |
 | WP09 markdownlint import | #47 / `1faf288` | markdownlint configuration files (JSON, JSONC, YAML subset) read with markdownlint's meaning: `default` first, rule numbers/names/tags in written order ignoring case, each value replacing the whole rule setting; files without `extends` start from `.markdownlint`. New `LintSelectorStatus.unavailable` and `unavailableRule` issue for markdownlint rules without a native equivalent. markdownlint comments in the markdownlint policy: line model with disable/enable, -line, -next-line, -file, capture/restore; `configure-file` reported as unsupported. Severity follows markdownlint (enabled without a severity is an error; owner decision); native configuration keeps warning. Deliberate differences: in `extends` chains a nearer `default` does not precede the extended file's rule keys and a repeated key does not keep the extended position; only parser-recognised comments apply | 26 configurations, 9 `extends` chains and 28 comment cases against markdownlint 0.42.2 (`compare_markdownlint_aliases.mjs`), severities included: 60 match; three documented divergences (two chain cases, comments inside code) are required to keep differing. macOS arm64 / Swift 6.4.2: `swift test` and `swift test -c release` pass 359 tests each (346 in 39 suites plus 13 corpus tests); Python 77; ledger; six DocC archives; API 975 declarations, additive. Linux x86_64 / Swift 6.4.3 (PowerG5, clean `git archive` of `9ee9514`): Debug and Release 359 tests, Python 77. Not run: minimum Swift 6.2, Apple cross-builds, benchmarks |
 | WP09b host settings support | #48 / `8c6b59c` | Public option shapes (`LintOptionKind.control` with open `LintOptionControl`, range/choice/element/field accessors, `accepts(_:)`); `LintRuleCatalog.availability(of:in:)` with the analyzer's skip reason; fix offer `LintFixOffer` (`all`, `safe`, `none`) as layer key `fixes`, part of `identity`; `LintConfiguration.differences(from:for:)`; `LintConfigurationLayer.resetting(_:to:catalog:)` with `LintResetTarget` (`inherited`, `ruleDefaults`), exact for every document key including path overrides; `LintConfigurationWriter` for canonical native `.gmsetzerlint.json`; configuration issues carry `selector`, `rule` and `option` | macOS arm64 / Swift 6.4.2: `swift test` and `swift test -c release` pass 368 tests each (355 in 40 suites plus 13 corpus tests); reset test checks every rule, every tag and all rules for both targets, three layer variants and four document keys, and fails under deliberate mutations of splitting and folding; Python 77 with `-I` and `-O -I`; ledger; six DocC archives; API 1030 declarations, additive; markdownlint reference `--check` current. Linux x86_64 / Swift 6.4.3 (PowerG5, clean `git archive` of `cf5ab84`): Debug and Release 368 tests, Python 77. Not run: minimum Swift 6.2, Apple cross-builds, benchmarks |
 | WP12 length rules | #49 / `ba9bc44` | `line-length` (MD013 option names; heading and code limits follow `line_length` by default; strict/stern; reference definitions, front matter and link-only lines exempt) and `heading-length` (`maximum: 60`); lengths count visible characters, extended grapheme clusters (owner decision, 4 December 2026; a column mode for wide CJK characters is deferred). MD013 is compared but not accepted: markdownlint counts UTF-16 code units | 70 own cases; 63 MD013 cases against markdownlint 0.42.2 (`compare_markdownlint_aliases.mjs`): 58 match, five documented divergences (three counting cases, emphasis around a link followed by text, footnote definitions). macOS arm64 / Swift 6.4.2: `swift test` and `swift test -c release` pass 374 tests each (361 in 41 suites plus 13 corpus tests); Python 77 with `-I` and `-O -I`; ledger; six DocC archives; API 1032 declarations, additive. Linux x86_64 / Swift 6.4.3 (PowerG5, clean `git archive` of `37772b0`): Debug and Release 374 tests, Python 77. Not run: minimum Swift 6.2, Apple cross-builds, benchmarks |
@@ -52,7 +92,7 @@ Since 4 December 2026 CI runs only for release tags and on manual dispatch
 | WP21 workspace analysis | #65 / `613e202` | Twelve native workspace/filename rules; supplied parses, resources, HTTP receipts and navigation; exact keys, selectable base slugs, cross-file locations and dependency edges. No I/O, fixes, preset or alias changes. | 143 independently authored rule cases and nineteen focused workspace/API tests. macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3: Debug and Release pass 487 tests each (474 in 50 suites plus 13 corpus tests); all 652 CommonMark and 672 GFM IDs protected. Tools: 103 tests; ledger; six DocC archives; frozen API 1340 declarations, additive; documentation example typechecks; pinned reference --check unchanged at 884 cases and 64 configurations. Minimum Swift 6.2, Apple cross-builds, consumer UI, new benchmarks and foreign workspace/filename parity not checked. |
 | WP22 remaining rules | #66 / `58d0aae` | Four generated-content profiles (TOC, catalog, exact includes and supplied build receipts), six outstanding heading profiles, explicit generated regions and full-snapshot identity foundation brought forward from WP23. All 168 planned native IDs exist; presets/aliases unchanged; no new edits or I/O. | 125 own rule cases, 267 own byte/digest cases and sixteen typed API/control/regression tests. macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3: Debug and Release pass 503 tests each (490 in 51 suites plus 13 corpus tests); all 652 CommonMark and 672 GFM IDs protected. Tools: 103 tests; ledger; six DocC archives; frozen API 1371 declarations, additive; documentation example typechecks; pinned reference --check unchanged at 884 cases and 64 configurations. Minimum Swift 6.2, Apple cross-builds, independent exact-revision client, fresh all-rule timings and full foreign parity not checked. |
 | WP23 fix planner | #67 / `c6075a3` | Parser-independent multi-document transaction planning, explicit policy/consent skips, whole-source validation, and parse-owning bounded fix-all with semantic checks and fresh reports. No rule/preset/alias changes or I/O. | 56 own planner fixtures, 225 independent interval-pair checks and 31 focused Swift tests. macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3: Debug and Release pass 534 tests each (521 in 53 suites plus 13 corpus tests), protecting all 652 CommonMark and 672 GFM IDs. Tools: 103 tests; ledger; six DocC archives; frozen API 1485 declarations, additive; guide example typechecks/executes; pinned reference --check unchanged at 884 cases and 64 configurations. Minimum Swift 6.2, Apple cross-builds, independent exact-revision client, benchmarks and full foreign parity not checked. |
-| WP24 reference acceptance | #68 / `7eb9ed6` | Seven frozen catalogues audited; explicit native-profile boundaries and separate compatibility mode for all 53 markdownlint rules. Merged; validation binds source `27f1277`. | macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3: 543 tests each in Debug and Release (530 in 55 suites plus 13 corpus tests), protecting 652 CommonMark and 672 GFM IDs. Tools 103; probe 8; Node protocol 8; six DocC archives; frozen API 1492 declarations, additive. 6,700 observations / 427 entries / 683 option fields; the markdownlint profile has 1,336 matching observations, every published option field and no normalized-range/schema differences, with three explicit oracle errors. [Receipt](Validation/L11/reference-acceptance/validation.json). WP25 and WP26 gates remain open. |
+| WP24 reference acceptance | #68 / `7eb9ed6` | Seven frozen catalogues audited; explicit native-profile boundaries and separate compatibility mode for all 53 markdownlint rules. Merged; validation binds source `27f1277`. | macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3: 543 tests each in Debug and Release (530 in 55 suites plus 13 corpus tests), protecting 652 CommonMark and 672 GFM IDs. Tools 103; probe 8; Node protocol 8; six DocC archives; frozen API 1492 declarations, additive. 6,700 observations / 427 entries / 683 option fields; the markdownlint profile has 1,336 matching observations, every published option field and no normalized-range/schema differences, with three explicit oracle errors. [Receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/reference-acceptance/validation.json). WP25 and WP26 gates remain open. |
 
 WP22 implements the [remaining heading and generated-content contract](README.md#remaining-heading-and-generated-content-rules).
 Native rule-ID coverage is 168/168 plus three legacy rules. WP22 incorporates the
@@ -105,36 +145,36 @@ verified fix-all error contract, F8's separate unique-edit/work budgets and F1's
 opt-in conflict deferral. Combined-package acceptance passed on 11 December at
 `75fde6a` on current macOS arm64 and Linux x86_64 toolchains; the additional
 input-model identity gap found during acceptance is fixed in that source.
-[Execution evidence](Validation/L11/review-corrections/acceptance.json) includes
+[Execution evidence](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/review-corrections/acceptance.json) includes
 redacted logs and source-integrity checks. The merged implementation matches
 that tested source; its completed correction branch was removed locally and
 remotely after containment checks.
 WP25a passed on `ci/lint-minimum-swift-wp25a` at `305e856`: minimum-Swift CI
 executes full Debug/Release tests on macOS and Linux, repository tools and
 DocC/API. Two Swift 6.2 compiler timeouts required expression decomposition;
-[execution evidence](Validation/L11/platforms/wp25a-execution.json) identifies
+[execution evidence](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/platforms/wp25a-execution.json) identifies
 the corrected source and all three successful jobs. PR #70 merged as `dc199f5`;
 its branch was verified merged and removed locally/remotely.
 WP25b Apple target builds passed locally on `build/lint-apple-targets-wp25b` at
 `2a1ef33`: seven Release variants with Xcode 27.2 / Swift 6.4.2, all six modules,
 and exact object architecture/platform/deployment-floor checks. The
-[receipt](Validation/L11/platforms/wp25b-execution.json) retains logs and hashes;
+[receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/platforms/wp25b-execution.json) retains logs and hashes;
 PR #71 merged this evidence as `5d142ff`; its branch was verified merged and
 removed locally/remotely. WP25c also passes locally on
 `build/lint-independent-client-wp25c`: a standalone anonymous HTTPS SwiftPM
 consumer pins public revision `5d142ff` and passes seven public API smoke groups
-in Debug and Release. The [receipt](Validation/L11/platforms/wp25c-execution.json)
+in Debug and Release. The [receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/platforms/wp25c-execution.json)
 retains the manifest, pin, probe and logs. PR #72 merged as `bec65bd`; its branch was verified merged and removed locally/remotely;
 WP25d1 input preparation now passes locally on `bench/lint-inputs-wp25d1`:
 a separately named GFM fixture completes recommended analysis at all three
 sizes, while the historical 5 MB `mixed-v1` control still reaches the finding
-limit. The [preparation receipt](Validation/L11/performance/wp25d1-preparation.json)
+limit. The [preparation receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/performance/wp25d1-preparation.json)
 freezes hashes, actual sizes and completeness; it contains no timing samples.
 PR #73 merged as `dcfbef6`; its branch was verified merged and removed locally/remotely. WP25d measurement drivers, all-rule/workspace/
 fix scopes, authorized timings and WP26 release preparation remain open.
 WP25d2 now builds/lists locally on `bench/lint-driver-wp25d2`: nine historical
 controls plus three frozen complete recommended/GFM cases, with input hashes,
-completeness and sample guards. The [receipt](Validation/L11/performance/wp25d2-preparation.json)
+completeness and sample guards. The [receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/performance/wp25d2-preparation.json)
 records 109 passing tool tests and direct-driver `listed-only` validation, with
 zero measured cases. PR #74 merged as `8b2683c`; its branch was verified merged
 and removed locally/remotely. WP25d3a now prepares the explicit native-default
@@ -142,7 +182,7 @@ profile on `bench/lint-native-profile-wp25d3a`: all 168 individual small-input
 setup cases complete, and combined 100 KB/1 MB reports complete. The combined
 5 MB report is explicitly partial; a separate footnote control retains the
 known unsupported paragraph projection. The
-[receipt](Validation/L11/performance/wp25d3a-preparation.json) records three
+[receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/performance/wp25d3a-preparation.json) records three
 passing tests and Release preflight, without timings. PR #75 merged as
 `6bfc4ca`; its branch was verified merged and removed locally/remotely; full-size native coverage, workspace/fix scopes, measured acceptance
 and WP26 remain open. WP25d3b merged a separately named code-heavy
@@ -150,7 +190,7 @@ native candidate and its three-case Release timing executable through
 PR #76 as `1e40457`. Its branch was verified merged and removed locally/remotely. Reports complete through 5 MB with all 168
 native defaults; the old prose-heavy/footnote controls remain partial. Both
 new and existing direct-driver scopes validate in list-only mode. The
-[receipt](Validation/L11/performance/wp25d3b-preparation.json) records four corpus
+[receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/performance/wp25d3b-preparation.json) records four corpus
 tests and 111 tool tests, without timings. Scope review remains
 pending; this is not a prose-heavy or exhaustive-feature acceptance verdict.
 1.1 is not release-accepted.
@@ -238,8 +278,8 @@ dictionary, locale, clock, file or network service is loaded by the library.
 All seventeen rules add typed options and English/German messages. The additive
 `availability(of:in:options:)` accepts validated effective options and handles
 explicit token estimates without a tokenizer; the original overload and all
-1.0 declarations remain intact. Missing named lexicons, unsupported footnote
-indentation, malformed policies and exhausted budgets are explicit incomplete
+1.0 declarations remain intact. Missing named lexicons, unverified container
+geometry, malformed policies and exhausted budgets are explicit incomplete
 outcomes. New paragraph-layout proposals require `reflow`; spelling-only changes
 require `caseChange`; no semantic/content rewrite is silently applied.
 
@@ -697,7 +737,7 @@ by WP18, replaced by the separate 53-rule WP24 profile. Selecting an unverified
 foreign alias remains a configuration issue.
 
 The independently authored JSON corpus contains 76 cases. The retained
-[reference-line comparison](Validation/L11/recommended-reference.json) executes
+[reference-line comparison](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/recommended-reference.json) executes
 66 against markdownlint 0.42.2 at the frozen revision: 60 match and six
 reference-link/definition cases differ (native findings, no reference finding).
 This is only a comparison of finding lines, not full option/range/message/fix
@@ -713,7 +753,7 @@ case with a `reference` field (recommended, whitespace and the new 79-case
 `alias-cases.json`) against the pinned release and writes
 `Tests/SetzerParserTests/LintFixtures/markdownlint-reference.json` (findings as
 line, UTF-16 column and length, plus the option schema) and the
-[receipt](Validation/L11/alias-acceptance.json); `--check` verifies the
+[receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/alias-acceptance.json); `--check` verifies the
 committed file. `AliasAcceptanceTests` compares native findings with that file,
 checks option names/defaults/types/ranges against the schema, requires every
 option to be exercised and checks the historical 37 native aliases without Node. WP24 adds a separate
@@ -734,7 +774,7 @@ fragment links. The original measurements remain evidence, not replaced results;
 the control run must identify its own source/binary hashes.
 
 WP10 validation, 4 December 2026, code `55f20c5`: the retained
-[receipt and raw logs](Validation/L11/recommended-validation.json) record 334
+[receipt and raw logs](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/recommended-validation.json) record 334
 tests per Debug/Release run (321 native functions in 35 suites plus 13 corpus
 functions in two suites) on macOS 27.0.1 arm64 / Swift 6.4.2 and Linux x86_64 /
 Swift 6.4.3. All 652 CommonMark and 672 GFM protected IDs pass. The Python suite
@@ -776,7 +816,7 @@ archives and the 610-declaration source API check. A fresh public-HTTPS consumer
 resolves that revision without credentials and passes the retained probe.
 The evidence-only follow-up at `8c42dae` also passes all three CI jobs in
 [run 45134446590](https://github.com/kerker00/GMSetzer/actions/runs/45134446590).
-The [1.0 preparation record](Validation/Release/1.0.0.md) retains exact receipts,
+The [1.0 preparation record](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/Release/1.0.0.md) retains exact receipts,
 commands, hashes and limits. Documentation consolidation changes no runtime
 source, API baseline, package manifest, fixture, dependency or workflow.
 
@@ -809,16 +849,16 @@ Checkpoint updated on 11 December 2026 for a short next-session restart:
   The WP23b receipt at `75fde6a` remains immutable historical evidence.
 - **WP25a passed and merged.** PR #70 merged as `dc199f5`; its branch was
   removed locally/remotely after containment checks. CI `48781174188` tests
-  `305e856`; [receipt](Validation/L11/platforms/wp25a-execution.json): macOS
+  `305e856`; [receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/platforms/wp25a-execution.json): macOS
   Swift 6.2.3 / Linux Swift 6.2.0, 592 tests per Debug/Release run, tools 103,
   six DocC archives and API 1540.
 - **WP25b passed and merged.** PR #71 merged as `5d142ff`; its branch was
   removed locally/remotely after containment checks. The
-  [receipt](Validation/L11/platforms/wp25b-execution.json) records seven Release
+  [receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/platforms/wp25b-execution.json) records seven Release
   variants and 42 module-object architecture/platform/deployment-floor checks.
 - **WP25c passed and merged.** PR #72 merged as `bec65bd`; its branch was
   removed locally/remotely after containment checks. The independent-client
-  [receipt](Validation/L11/platforms/wp25c-execution.json) remains exact-source
+  [receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/platforms/wp25c-execution.json) remains exact-source
   evidence, not a 1.1 release publication.
 - **WP25d1 passed and merged.** PR #73 merged as `dcfbef6`; its branch was
   removed locally/remotely after containment checks. The frozen generator,
@@ -837,14 +877,15 @@ Checkpoint updated on 11 December 2026 for a short next-session restart:
   host facts. Complete at 100048/1000036/5000032 bytes, 174 findings each.
   This is low-node-density code coverage, not a repair/replacement of the
   prose-heavy/footnote limits or a universal full-native 5 MB verdict.
-- The [receipt](Validation/L11/performance/wp25d3b-preparation.json) records four
+- The [receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/performance/wp25d3b-preparation.json) records four
   corpus tests in two suites (including old partial controls), 111 maintenance
   tests in 20 suites, real Release builds/listings and direct-driver validation:
   three new cases with `--native-code-heavy`, original twelve cases without it.
   Status is `listed-only`, zero measured cases/samples. Hash contracts, source/
   binary identities and original-control hashes are retained. The candidate
   needs reviewed scope adoption before timing acceptance.
-- **Next after merge:** prepare large-workspace and fix scopes separately,
+- **Next:** follow [Remaining path to 1.1.0](#remaining-path-to-110), starting
+  with review of the local WP25d3c workspace and WP25d3d fix preparations,
   retaining explicit disposition of the old text/footnote limits. Integrate the
   reviewed matrix and obtain explicit timing approval (WP25d4). Root library/
   Tests/manifest/API, old corpus bytes, old timing definitions/contract and
@@ -1077,7 +1118,7 @@ API check passes at 1540 source declarations.
 #### Combined WP23b acceptance — 11 December 2026
 
 **Passed for source `75fde6a` on the following toolchains.** The
-[machine-readable receipt](Validation/L11/review-corrections/acceptance.json)
+[machine-readable receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/review-corrections/acceptance.json)
 retains commands, hashes, source identity and redacted compressed logs.
 
 | Platform / check | Executed result |
@@ -1146,7 +1187,7 @@ restored and split UTF-16 surrogates expand to whole source scalars. No fixes ar
 claimed equivalent. Swift regression fixtures require no foreign runtime.
 
 PR #68 merged this implementation and its retained evidence as `7eb9ed6`.
-The final [validation record](Validation/L11/reference-acceptance/validation.json)
+The final [validation record](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/reference-acceptance/validation.json)
 binds the executed source to owner commit `27f1277`; the merge does not replace
 that historical source identity. macOS arm64 / Swift 6.4.2
 and Linux x86_64 / Swift 6.4.3 each pass 543 tests in Debug and Release: 530 Swift
@@ -1187,7 +1228,633 @@ Keep the remaining work compact and source-scoped:
 | WP25a | Minimum Swift: full Debug/Release library/spec tests and tool tests on the existing macOS/Linux CI matrix; DocC/API with its actual toolchain recorded. | Passed at `305e856`, CI `48781174188`; PR #70 merged as `dc199f5` |
 | WP25b | Build the declared Apple targets with available SDKs and deployment floors. Keep build proof separate from minimum-OS runtime/UI proof. | Seven Release variants passed at `2a1ef33`; PR #71 merged as `5d142ff` |
 | WP25c | Build an independent consumer from anonymous HTTPS at an exact public revision, outside this workspace and without sibling-checkout dependencies. | Passed locally at public revision `5d142ff`, seven API groups in Debug/Release; PR #72 merged as `bec65bd` |
-| WP25d | Freeze full-document inputs and runtime identity; measure recommended/all-rule, workspace and fix costs in their declared scopes. Close the full 5 MB gate without treating a finding-limited pass as complete or widening the ceilings. | WP25d1/d2/d3a/d3b merged; separate code-heavy native candidate/driver built and listed; old text control partial, remaining scopes/timings pending |
+| WP25d | Freeze full-document inputs and runtime identity; measure recommended/all-rule, workspace and fix costs in their declared scopes. Close the full 5 MB gate without treating a finding-limited pass as complete or widening the ceilings. | WP25d1/d2/d3a/d3b merged; d3c/d3d locally prepared. The d3e coverage review below identifies missing compatibility/composed timing cases, prose/footnote boundaries and missing workspace/fix driver integration. Measurement readiness remains blocked. |
+
+#### Remaining path to 1.1.0
+
+Plan prepared on 11 December 2026 after PR #76 merged as `1e40457`.
+The 168 native rules and separate 53-rule markdownlint compatibility profile
+are implemented. This plan closes remaining qualification and publication work;
+it does not reopen completed rule packets or infer release acceptance from merges.
+All steps below are planned, not new execution evidence.
+
+Work in this order, with one bounded change per preparation packet. Keep its
+branch active in the normal checkout until the owner merges it. Each packet
+records its source identity, actual checks, remaining limits and next action in
+this handbook; retain machine-readable evidence under `Docs/Validation/L11/`.
+
+| Order / packet | Concrete work | Completion criterion |
+| --- | --- | --- |
+| 1 — WP25d3c workspace inputs | Independently generate and freeze deterministic 1,000/10,000-document workspaces with declared sizes, links/fragments, metadata, generated-region facts and complete supplied context. Separate caller loading from graph/fact construction and analysis. Add preflight/list-only driver validation and define peak-RSS collection. | Locally prepared below: both sizes complete; frozen hashes, configuration, graph, findings and phase/RSS boundaries. Review/merge pending; no timing verdict. |
+| 2 — WP25d3d fix inputs | Freeze advisory fix-plan and fix-all workloads separately. Include multi-file plans, conflicts/stale inputs and bounded convergence. Define setup, parsing/reparsing, planning, application and repeated-analysis costs explicitly. | Locally prepared below: 16 workload/control cases and eight separate benchmark registrations, frozen plan/output/history hashes and phase boundaries. Review/merge and measured acceptance pending. |
+| 3 — WP25d3e coverage decision | Review the entire proposed matrix: recommended, native defaults, markdownlint compatibility, workspace, fixes and composed services. Review the narrow code-heavy candidate separately. Resolve the prose-heavy finding-limit and footnote-projection gaps: implement required corrections in separate small PRs, or obtain an explicit owner decision on precisely documented release boundaries compatible with the mandatory gates. | Scoped review recorded below; decision/implementation work remains open. Missing cases and unsupported/partial results still block readiness. No release boundary, higher allowance or replacement of prose coverage has been approved. |
+| 4 — WP25d4a measurement readiness | Assemble the exact case list and budgets, repeat counts, host/toolchain, time/memory metrics and failure criteria. Build/list the final committed drivers; validate new Tools code with minimum Swift 6.2 and Linux using existing authorized CI/hosts. Obtain additional transfer consent if Tools must be sent to PowerG5. | Clean committed source, frozen contracts and passing eligible preflights; measurement matrix and concrete campaign receive explicit owner approval. Prior source-transfer consent does not cover Tools. |
+| 5 — WP25d4b measured acceptance | Run the approved matrix without competing own workloads. Preserve source/binary/input hashes, environment, raw samples, completeness, memory and failures. Check recommended additional-analysis goals of 5/50/250 ms and the separate composed-service goals of 10/200/1000 ms at nominal 100 KB/1 MB/5 MB. Record native/workspace/fix budgets explicitly before measurement. | Evidence-backed pass/fail per applicable gate. A partial result, list-only receipt or rounded zero is not a pass. If a target fails, isolate an optimization PR and rerun affected frozen cases; never rewrite inputs or ceilings to manufacture a pass. |
+| 6 — WP26a release preparation | Once WP25 is accepted, prepare final `1.1.0` runtime identity, `Docs/Releases/1.1.0.md`, consumer examples, limitations, notices and documentation/API checks. Reconcile all L11-G01–G08 gates with exact evidence. | Owner-reviewed preparation PR is merged; no unexplained mandatory gate remains open. Published version is still 1.0.0 until publication. |
+| 7 — WP26b final-source qualification | Manually run CI against the exact merged release source: Debug/Release, minimum Swift/macOS/Linux, protected specification IDs, tool tests, six DocC archives and additive API checks. Reconcile earlier Apple-build and independent-client evidence against any subsequent runtime changes; repeat affected checks. | All required jobs pass for the release source. Older receipts retain their original scope; a changed runtime requires renewed relevant evidence. Owner approves the exact commit/version before tagging. |
+| 8 — WP26c tag and draft verification | Create the separately authorized immutable annotated `v1.1.0` tag. Check the release workflow and draft, an anonymous public-HTTPS exact-version SwiftPM client, both automatic source archives, notes, flags and absence of uploaded binaries. | Tagged checks and exact-version consumer pass; draft and source archives correspond to the approved commit. Preserve existing tags, including the owner's beta tag. A public tag already makes the version resolvable. |
+| 9 — WP26d publication | Obtain explicit publication approval, publish the verified draft and record its immutable identity and evidence. Check existing Swift Package Index state; request separate approval only if an external submission is needed. | Public 1.1.0 release and accurate README/handbook links. Record Index results as verified or pending; do not infer them from local builds. |
+
+**Immediate next action:** review the local footnote and structural-section
+corrections below, then resolve the independently retained schema/workspace
+projection limits and missing timing scopes. Do not advance to WP25d4 merely because the
+workspace/fix preflights pass. No measured campaign, installation, new execution environment, tag or
+publication is authorized merely by this plan. No calendar estimate is assigned:
+coverage corrections and performance failures determine the remaining effort.
+The separate parser-throughput branch and consuming-editor UI work stay outside
+this release path.
+
+**WP25d3c workspace preparation, 12 December 2026 (locally committed; not merged).**
+Branch `bench/lint-workspace-wp25d3c` starts at `a94c031`, retaining the preceding
+release-plan documentation commit above local `origin/main` (`4c79304`). This
+packet changes development tools and this handbook; library runtime/API,
+single-document inputs, previous timing contracts and limits are unchanged.
+
+`WorkspaceLintWorkload` independently generates `workspace-ring-v1`, a closed
+ring with unique frontmatter IDs, one heading/fragment destination per document,
+one navigation entry per document, one supplied reachable HTTP receipt, and two
+authoritative generated bodies per document. Includes copy the next document's
+heading range; build bodies use supplied exact output and current whole-source
+input identities. No files are discovered and no HTTP requests or builds run.
+The first document deliberately links to `missing.md#absent`.
+
+| Documents | Source bytes | Parse nodes | Dependency edges | Expected findings | Completeness |
+| --- | ---: | ---: | ---: | ---: | --- |
+| 1,000 | 142,480 | 14,003 | 4,001 | 1 workspace, 0 document | Complete |
+| 10,000 | 1,474,480 | 140,003 | 40,001 | 1 workspace, 0 document | Complete |
+
+This profile explicitly enables six rules: cross-file links, unique frontmatter
+(`fields: ["id"]`), external-link status, site-navigation targets, include sync
+and build-section sync. Other options retain catalogue defaults. It exercises
+graph, metadata, anchors, supplied receipts and generated comparisons at scale;
+it is not all-native, all-workspace-rule, exhaustive option, large-body or
+adversarial graph coverage. Catalog/TOC, duplicate prose, filenames and composed
+services remain separate coverage decisions in WP25d3e. Default limits remain
+10,000 documents, 256 MiB supplied bytes, 10,000 findings per document, and all
+internal graph/derived-fact limits remain intact.
+
+`WorkspaceLintQualificationProbe` accepts only `--list` or `--preflight` with
+`--documents 1000|10000 --output <new-directory>`. List mode generates and verifies
+frozen inputs but does not parse/analyze or claim eligibility. Preflight parses
+and requires diagnostic-free input, complete reports, no skipped rules/directive
+or coded issues, exactly the deliberate cross-file finding at document zero,
+and the frozen dependency graph. Both modes reject changed input byte counts or
+SHA-512 identities; preflight also rejects changed graph SHA-512. Length-prefixed
+key/source bytes are exported as `inputs.bin`, with per-document hashes/ranges
+and configuration in `inventory.json`; `graph.json` records exact sorted edges.
+These are correctness/list runs with zero timing samples.
+
+Future measurement boundaries are explicit: generation/loading, parsing and
+exported-corpus fingerprinting are setup. The workspace operation begins with supplied context,
+resource/navigation facts and build-receipt construction (including its source
+snapshot hashing) in `snapshot`, then
+includes analyzer preflight, internal indexes, lazy graph/metadata/anchor facts,
+rules and report construction. There is no separate public index-build API;
+do not label this analysis-only over prebuilt indexes. Each iteration constructs
+a fresh snapshot and analyzer state; eligibility checks must be reported as
+driver overhead. Source/parse ownership remains retained throughout an iteration.
+The preflight's exported framing, hashing and JSON allocations are excluded from
+future operation timings.
+
+For peak RSS, the future approved campaign must use a fresh process for each
+case/sample with `/usr/bin/time -l` on macOS (maximum resident set size in bytes)
+or `/usr/bin/time -v` on Linux (maximum resident set size in KiB, converted to
+bytes). Retain raw output, exit status, environment and source/binary/input
+hashes. This is **whole-process peak**, including loading, parsing, retained
+sources and reports, rather than incremental analyzer memory. Report a separate
+setup-only process as a baseline; never subtract high-water marks to infer
+incremental memory. Latency repeats, workspace time/RSS acceptance ceilings and
+measurement authorization remain WP25d4 decisions; no RSS or latency verdict
+is established here.
+
+Validation on macOS arm64 / Swift 6.4.2: five targeted corpus tests pass,
+covering exact ring edges/finding, missing HTTP receipt/partial inventory,
+changed generated output, duplicate metadata/changed anchors and document-limit
+rejection. Release probe build and both sizes' real preflight/list modes pass;
+Python hashlib independently checks every exported source hash, the aggregate
+framing and graph hashes, and list/preflight identities agree. The
+[preparation receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/performance/wp25d3c-preparation.json)
+retains source/binary identities, summaries and compressed inventories/logs.
+Root library suites, full tool suites, DocC/API, minimum Swift 6.2 and Linux
+were not rerun. No Tools transfer, installation, timing campaign, CI dispatch,
+push, PR, tag or publication occurred.
+
+```sh
+swift test --package-path Tools --filter WorkspaceLintWorkloadTests
+swift build --package-path Tools --configuration release --product WorkspaceLintQualificationProbe
+Tools/.build/release/WorkspaceLintQualificationProbe --list --documents 1000 --output /private/tmp/new-workspace-list-1000
+Tools/.build/release/WorkspaceLintQualificationProbe --preflight --documents 10000 --output /private/tmp/new-workspace-preflight-10000
+```
+
+**WP25d3d fix preparation, 12 December 2026 (locally committed; not merged).**
+On the owner's instruction to continue, this separate tool packet is added to
+the active `bench/lint-workspace-wp25d3c` checkout, preserving the workspace
+packet. Neither packet is merged. Earlier receipts retain the exact
+source/manifest identities at their own checkpoint; the d3d receipt identifies
+the combined development manifest and new fix sources. Runtime Sources, root
+manifest/Tests, API and existing timing definitions are unchanged.
+
+`FixLintWorkload` generates `fix-transactions-v1`. Advisory plan inputs are 100
+or 1,000 ASCII documents, each with two single-space removals offered by the
+native trailing-spaces rule. Source sizes are 2,280/24,780 bytes; each document
+has a heading and a body line, and deliberately lacks a final newline. Its
+expected transformed bytes are independently generated. Parser/analysis setup
+must be complete, diagnostic-free and produce exactly two proposals per file.
+
+| Plan control | Selected proposals at N documents | Retained edits | Skips | Conflicts / application |
+| --- | ---: | ---: | --- | --- |
+| Clean | 2N | 2N | 0 | No conflicts; every output matches |
+| Exact duplicate | 2N + 1 | 2N | 1 duplicate | Output equals clean plan |
+| Native EOF conflict | 2N + 1 | 2N − 1 | 2 conflict | 1 conflict; application throws `conflict` |
+| Inconsistent supplied identity | 2N + 1 | 2N − 2 | 3 stale | `incomplete-context`; application throws `incomplete-plan` |
+
+The conflict comes from a real final-newline proposal on the first document:
+its insertion at EOF touches the trailing-space deletion. No custom diagnostic
+or internal initializer is used. A second stale-input control changes an
+**unedited** byte in the last supplied document after a clean plan is prepared;
+application throws `stale-snapshot`, with every caller-owned input unchanged.
+Whole-plan validation happens before transformed values are returned.
+
+Fix-all uses a separate single-document, CommonMark/default-parser scope:
+
+| Fix-all input | Paragraphs | Source bytes | Accepted rounds | Applied transactions | Final result |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Whitespace | 100 / 1,000 | 1,290 / 13,890 | 1 | 100 / 1,000 | `converged`, no findings |
+| Replacement chain (`foo` → `bar` → `baz`) | 100 / 1,000 | 1,590 / 16,890 | 2 | 200 / 2,000 | `converged`, no findings |
+| Replacement cycle (`foo` → `bar` → `foo`) | 100 / 1,000 | 1,590 / 16,890 | 1 | 100 / 1,000 | `repeated-state`, 100 / 1,000 findings retained |
+
+The chain/cycle explicitly allow review-required replacements, without granting
+other consent categories. The maximum is three rounds, within the unchanged
+library limit. A one-round chain control stops at `round-limit` with a fresh
+report and all remaining findings; denying review permission stops without
+changing bytes and skips every proposal. Cyclic/limited/stale/conflicted cases
+are expected-refusal controls, never successful convergence or performance
+acceptance. Safe whitespace and the completed chain also have small-scale
+idempotence checks.
+
+`FixLintQualificationProbe` accepts only `--list|--preflight --output <new-dir>`.
+It loads the bundled [frozen contract](../Tools/Sources/FixLintQualificationProbe/fix-contract.json),
+with 16 cases covering both sizes. Canonical length-prefixed UTF-8 fields bind
+ASCII source keys/bytes, ordered plan edits and exact replacements, snapshots,
+skips/conflicts and fix-all history. Preflight checks exact plan/output/history
+SHA-512 and all expected counts/termination results against that contract;
+list mode checks input/configuration metadata and declares `listed-only`, without
+planning, application or fix-all. It does parse/analyze the plan inputs as
+selection setup. Exported `.bin`/`.md` data permit independent hash verification.
+No list result is declared a timing or completeness pass.
+
+`FixLintBenchmarks` registers eight measured-case candidates, separately for
+each size: clean planning, clean application, whitespace fix-all and chain
+fix-all. Registration performs one correctness preflight; `benchmark list` does
+not sample. Setup loads/generates inputs and configurations. For **planning**,
+parsing, initial analysis, selections and source fingerprints are also setup;
+the operation is `LintFixPlanner.plan` plus driver eligibility checks. For
+**application**, the clean plan is setup; the operation includes validation of
+all whole-source identities/edit boundaries/expected bytes, application and
+returned dictionaries/arrays plus exact-output checks. For **fix-all**, initial
+parse/analysis, snapshot hashing, each plan/application, semantic verification,
+candidate reparses/reanalysis and final fresh report all belong to the operation.
+Only generation/configuration and expected-output construction are setup.
+All three scopes retain their input ownership. Per-iteration correctness checks
+are driver overhead included in the eventual reported cost; JSON export and
+qualification fingerprinting are outside sampling.
+
+These are bounded cost cases, not MB-scale document, worst-case conflict graph,
+all-rule/option, malformed-byte or workspace fix-all coverage. No new runtime
+fixes or automatic I/O are added. Gross allocator traffic is not peak RSS;
+the fresh-process RSS protocol above also applies here. Integration with the
+source-scoped direct measurement driver, minimum Swift 6.2/Linux checks, case
+selection and numeric time/RSS budgets remain WP25d3e/d4 work. No allowance or
+performance ceiling is changed.
+
+Validation: on macOS arm64 / Swift 6.4.2, nine targeted tests in two suites pass
+(four fix-test functions, including seven parameter cases, plus five workspace
+tests). Release probe preflight/list, eight real benchmark registrations and
+independent exported-byte/hash checks are recorded in the
+[preparation receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/performance/wp25d3d-preparation.json).
+No sampling, source transfer, Linux/minimum-Swift validation, CI dispatch,
+push, PR, tag or publication occurred. Root/full Tools suites and DocC/API
+were not rerun for this development-only change.
+
+```sh
+swift test --package-path Tools --filter 'FixLintWorkloadTests|WorkspaceLintWorkloadTests'
+swift build --package-path Tools --configuration release --product FixLintQualificationProbe
+Tools/.build/release/FixLintQualificationProbe --list --output /private/tmp/new-fix-list
+Tools/.build/release/FixLintQualificationProbe --preflight --output /private/tmp/new-fix-preflight
+swift package --package-path Tools benchmark list --target FixLintBenchmarks
+```
+
+**WP25d3e coverage review, 12 December 2026 (local; decisions open).**
+This is a scoped, read-only review of the proposed measurement matrix and its
+retained execution evidence. It changes no runtime, corpus, contract, budget,
+benchmark registration or executable driver. The active branch and uncommitted
+d3c/d3d preparation are preserved. The
+[coverage report](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/performance/wp25d3e-coverage-review.json)
+binds the reviewed files/receipts and separates preparation from measured
+acceptance. **The matrix is not ready for a campaign; WP25d3e remains open.**
+
+| Scope | Existing preparation / execution | Missing evidence before its intended acceptance |
+| --- | --- | --- |
+| Legacy controls | Nine `mixed-v1` off/legacy/recommended registrations and historical WP10 measurements. The old 5 MB recommended report is partial. | Retain controls and old identities; they cannot close a current complete-input gate. |
+| Recommended GFM | Three complete `lint-full-gfm-v1` candidates: 100,395 / 1,000,081 / 5,000,249 bytes, 1 / 18 / 91 findings. Registered, frozen and guarded by the direct driver. | Explicit scope adoption and fresh approved measurements against 5 / 50 / 250 ms additional analysis. Footnote/frontmatter conditional rules do not execute in this GFM-only source. |
+| Recommended extension content | Correctness fixtures exist, but no dedicated scaled timing input in `LintBenchmarks` executes both conditional recommended members. | Add a separately named, frozen frontmatter/footnote case, including expected active rules, findings, parser/context identity and complete reports. Do not infer this coverage from extension registration alone. |
+| Native default prose | All 168 IDs selected with supplied schema, tokenizer and workspace context. 100,324 / 1,000,130 bytes complete at 995 / 9,739 findings; 5,000,167 bytes reaches the finding cap and skips bounded services. | Small cases lack timing registrations/driver mode. The 5 MB prose distribution is not an eligible complete native case; resolve its bounds or obtain a precise compatible release-boundary decision. |
+| Native code-heavy | Three complete registered/guarded candidates at 100,048 / 1,000,036 / 5,000,032 bytes, each 174 findings. | Supplementary scope adoption and measurements only. The 5 MB case is approximately 99.7% opaque code payload; it cannot replace prose, extension-content or exhaustive option coverage. |
+| Footnote projection | The unchanged native control reports `incomplete-context`: `paragraph-indentation` is unsupported and `unused-suppression` records an incomplete run. Reproduced by one focused test during this review. | Implement/test the projection or explicitly decide its rule-specific release boundary. Quotes/lists inside footnotes have additional documented geometry boundaries; fixing this one control does not prove all combinations. |
+| Markdownlint compatibility | WP24 retains 1,336 matching observations for the separate 53-rule `markdownlint-0.42.2` profile. | No dedicated compatibility timing corpus, registration or guarded direct-driver mode exists. Reference parity is correctness evidence, not latency evidence. Freeze native execution of that exact profile separately. |
+| Workspace | Local d3c preflights complete for 1,000/10,000 documents, 4,001/40,001 edges and six selected rules; input/graph hashes and RSS protocol frozen. | No workspace benchmark target/registration, source-scoped sampling driver or RSS execution yet. Review expensive omitted families such as duplicate prose and TOC/catalog comparisons separately; six selected rules are not full workspace-rule coverage. Time/RSS budgets remain unset. |
+| Advisory plan/application | Local d3d freezes 100/1,000 documents, 200/2,000 clean edits, duplicate/conflict/stale controls and exact output. Four positive benchmark registrations list successfully. | Bind each future process to frozen selections/plan/input/output identity and a clean source using a dedicated guarded runner. Set scoped time/RSS budgets; expected refusals remain controls. |
+| Fix-all | Local d3d has four positive whitespace/chain registrations plus cycle, round-limit and review-policy controls; output/history hashes are frozen. | Guarded sampling integration and scoped budgets. The 1.3–16.9 KB workloads are bounded cost cases, not the 5 MB all-services gate or exhaustive fix behavior. |
+| Composed services | `ParserBenchmarks` has `editor snapshot`: CommonMark parse, tree/position indexes, outline and the three legacy `NativeAnalyzer` rules. | It contains neither recommended 1.1 lint, all-native lint nor the markdownlint profile. Freeze explicit composed profiles and included services over identical bytes, with fresh complete reports and 10 / 200 / 1000 ms goals. Do not add independent medians or count the legacy snapshot as 1.1 composition. |
+
+The recommended and composed ceilings remain independent. Native, workspace
+and fix operations need explicit scoped budgets before measurement; this review
+assigns no new numeric ceilings. The existing parser goals and M2 allowance
+also remain unchanged. List-only/preflight evidence does not close L11-G06.
+All-rule selection is not exhaustive option or grammar coverage; correctness
+fixtures/reference comparisons and representative performance inputs serve
+different purposes.
+
+The native prose failure has **separate causes**. Its repeated input generates
+many real default-profile findings; at 5 MB the retained first 10,000 findings
+are `flavor-compatibility` findings. Withholding findings, disabling that rule,
+changing defaults or raising the cap would change the contract. Keep that
+overload input as a negative control. A separately reviewed prose distribution
+with fewer genuine findings would still have to address the independently
+reported paragraph-projection, schema-validation and metric-block bounds.
+
+The current source explicitly caps aggregate duplicate-paragraph projection at
+1,000,000 bytes (`WorkspaceFacts`); `MetricFacts` caps block roots at 100,000 and
+aggregate projected bytes at 1,000,000. Native schema validation is bounded by
+`LintDataLimits` (including 65,536 bytes, 10,000 nodes and 100,000 checks), and
+`metadataSchema` constructs the supplied document's headings instance before
+validation. The retained report says `limit-exceeded`; it does not identify
+which schema counter fired, and this review does not guess. These are explicit
+work/support boundaries, not evidence that the whole analyzer crashed. A
+correction needs a bounded algorithm/design with semantic and limit tests;
+editing constants or evading the counters is not an optimization.
+
+The footnote boundary is also deliberate in the current code:
+`metricParagraphIndent` rejects paragraphs with a footnote-definition ancestor
+before it computes physical columns. The descriptor and package guide disclose
+this limitation. A correction must use original-byte container geometry, retain
+source provenance, handle list/quote nesting, tabs and line endings, and withhold
+edits when a tab/boundary cannot be represented safely. Existing quote/list
+footnote boundaries must remain explicit until separately addressed. Preserve
+old control inputs/hashes and historical receipts; a corrected implementation
+gets new execution evidence and revised expectations, rather than rewriting the
+old partial receipt as a pass.
+
+Recommended bounded follow-up order:
+
+1. Prepare the footnote paragraph-projection correction with independently
+   authored positive/negative/container cases, fix-policy/boundary checks and
+   the original retained control. Review related quote/list cases separately.
+2. Resolve a bounded native-prose design and representative complete workload.
+   Retain the finding-overload control and all existing allowances; document
+   any necessary product-boundary decision for the owner instead of assuming it.
+3. Add separate recommended-extension, markdownlint-profile and composed
+   preparations. Freeze exact parser/rule/context/options/services and bytes;
+   compare each to its actual gate, keeping old controls intact.
+4. Register the frozen workspace cases, decide representative coverage for its
+   omitted rule families and finish workspace/fix direct-driver guards. Reuse
+   the frozen d3c/d3d data; retain declared scope differences.
+5. On clean committed preparation, validate new Tools with minimum Swift 6.2
+   and Linux under the existing host/CI constraints; any PowerG5 Tools transfer
+   still needs separate consent. Reconcile platform evidence after runtime changes.
+6. Only after every required scope has an eligible case or an explicit compatible
+   boundary, obtain adoption of the exact matrix, workspace/native/fix time/RSS
+   budgets and campaign authorization in WP25d4. Sampling and release remain later.
+
+Validation actually performed here: source/benchmark/driver inspection, receipt
+and contract cross-checks, exact eight-name comparison with the retained d3d
+Release listing, and one existing footnote-control test passing on macOS arm64 /
+Swift 6.4.2 (it asserts the current unsupported status). Root Sources, Tests,
+manifest and frozen API Git objects match the recorded d3a runtime and have no
+tracked diff. This is source-identity corroboration of old evidence, not a new
+full-suite/spec/API or latency result. The latest remote branches, PRs, CI,
+release and Package Index were not refreshed in this targeted review. No fresh
+benchmarks, stress series, Linux execution, runtime correction, push, PR or
+publication occurred. No release-boundary exception has been approved.
+
+##### Footnote paragraph-projection correction (local)
+
+On 12 December 2026 the owner requested implementation of the first WP25d3e
+correction. It is saved locally on `bench/lint-workspace-wp25d3c`, alongside
+the preserved workspace/fix preparation. The preceding coverage report is a
+historical **pre-correction** snapshot; its footnote observation is superseded
+by the new execution receipt below, not edited retroactively into a pass.
+
+`paragraph-indentation` now checks built-in footnote paragraphs instead of
+rejecting every definition. `FootnoteParagraphGeometry` walks AST-proven
+ancestors, caches opening/padding facts and replays footnote/list/quote prefixes
+in original source columns. Footnotes retain their four-column continuation
+padding; list padding derives from the actual opening spelling, including empty
+markers, ordered/task items, nested definitions and physical tab stops. Lazy
+list/quote continuation prefixes do not count as extra indentation.
+
+Only excess original whitespace is proposed for removal. A tab shared between
+structural and excess columns receives a finding without a replacement. Every
+proposal remains review-required with independent `reflow` consent, and planner
+application still validates the entire snapshot. Unknown host-defined container
+subtrees remain opaque in the shared facts; mismatched known-definition geometry
+is explicitly unsupported. A custom prefix is not assumed removable. The existing 2,000,000-step metric budget and cancellation
+checks bound ancestor/prefix scans. No parser dependency, Foundation import,
+runtime dependency, public signature, finding allowance or timing ceiling is
+added or widened. The dedicated list/quote rules' footnote limitations remain.
+
+The original `footnoteControl()` bytes and the old WP25d3a/d3b/d3e evidence are
+retained unchanged. Its current expectation is complete analysis without skips,
+directive errors or coded workspace issues; the native qualification probe now
+enforces that expectation. The standalone rule fixture also keeps its original
+input, replacing the former unsupported outcome with the expected line-two
+finding. The 5 MB prose finding/projection/schema/block limits remain unresolved.
+
+Tests cover fourteen correction shapes with LF/CRLF/CR, a BOM and token collection
+both off/on (84 combinations), required/lazy/empty-marker prefixes, nested
+footnotes/list/quote/task containers, escaped Unicode labels, partial tabs,
+invalid original UTF-8, budget/cancellation and unknown custom containers.
+Checks include exact output bytes, footnote HTML equivalence, complete reanalysis,
+review/consent denial, scalar/CRLF edit boundaries and whole-snapshot stale-input
+rejection. The
+[execution receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/performance/wp25d3e1-footnote-correction.json)
+records actual final checks and source identities. Historical benchmark receipts
+retain their original runtime hashes; they are not performance evidence for this
+changed runtime. Minimum Swift, Apple builds, independent-client and measured
+acceptance evidence must be reconciled in the final-source qualification.
+
+Final local validation on macOS arm64 / Swift 6.4.2 passes in Debug and Release:
+586 tests in 59 suites plus 13 specification/corpus tests per configuration,
+protecting every baseline ID. Thirteen selected development-corpus tests in
+four suites and all 111 maintenance-tool tests in twenty suites pass. All six
+DocC archives build with warnings as errors; the frozen 1.0 API check passes
+with 1,540 current declarations across six modules. The Release native preflight
+rechecks all 168 small-input rule configurations, unchanged combined prose
+reports and the retained 1,388-byte footnote input: still 23 findings, now
+`complete` with no skipped rules. Independent SHA-256/SHA-512 checks bind every
+input to the original WP25d3a bytes, including the still-partial 5 MB prose case.
+The three unchanged native code-heavy registrations also build/list against
+the corrected runtime. The direct driver validates their frozen contract with
+`listed-only` status, unchanged source/binary hashes and no measured cases.
+
+PowerG5 initially timed out; after the owner confirmed it was available, the
+configured alias reached existing CachyOS / x86_64 / Swift 6.4.3. Automatic
+approval review rejected an archive that also contained ledger/licence files.
+The narrower `Package.swift`/`Sources`/`Tests` archive was approved: 233 files,
+SHA-256 `cb5e59c5e7f57eee33f4f7ef35036fccae7514330958db273735e813b0114bec`,
+verified on both hosts before extraction into a fresh task directory.
+
+Linux Debug and Release now cover all 586 tests in 59 suites plus 13
+specification/corpus tests per configuration. Three initially excluded
+ledger-reading tests (catalogue inventory, accepted-alias agreement and the
+168/53 rule/profile check) passed separately in both configurations after the
+owner explicitly authorized the unchanged 149,846-byte ledger file. Its SHA-256
+`a375b7c9c9d78ac498602ec116ac7ade8bd6bdaa18e9d8b09eb3d6b7fbb19c79`
+matches on both hosts. No Linux checks remain excluded. No licence files, Git
+data, Tools or credentials were transferred. No install or new execution
+environment was started. Minimum Swift 6.2 and final-source Apple/client checks
+remain open. This change includes no sampling campaign, push, PR, tag or
+publication. Build/test durations establish no latency or RSS verdict.
+
+##### Structural section facts correction (local)
+
+On 12 December 2026 the owner requested the next bounded native-prose step.
+This local WP25d3e2 packet isolates `empty-section`'s structural work from
+unnecessary paragraph projection. It does not change schema validation,
+duplicate-paragraph processing, finding retention, input bytes or acceptance
+ceilings. Work is saved locally on `bench/lint-workspace-wp25d3c` alongside
+the previous preparation and footnote correction.
+
+Previously, `empty-section` requested full `MetricFacts`: all paragraph/heading/
+table-cell roots, scalar/word projections, section titles/ranges and body starts.
+The frozen 5,000,167-byte native input exceeded the projection-root allowance,
+so this purely structural rule was skipped before it could inspect body presence.
+`MetricSectionFacts` now independently builds the shared heading ranges/titles
+and sorted body-block starts. A first-start binary search replaces the old
+two-search/count-prefix presence query. Prose metrics reuse the immutable section
+array and keep their original projections and word-count prefixes; no per-section
+body rescan, reparsing or consumer-side preprocessing is introduced.
+
+The shared snapshot owns two independent `Result` caches. A failed prose
+projection does not prevent structural analysis; successful structure lookup
+does not bypass prose limits. Section preparation keeps at most 100,000 headings
+and 100,000 contributing body blocks, bounds cumulative heading source/title
+bytes at 1,000,000 and charges title bytes, ancestor-stack work and AST visits
+to the existing 2,000,000-step metric budget, reserving one step per section
+for the subsequent empty-section queries within that same ceiling. Full prose still caps its combined
+paragraph/heading/table-cell roots at 100,000 and projected bytes at 1,000,000.
+No numeric limit increases. Unknown custom subtrees, code/opaque body presence,
+comments/reference-only emptiness, nested ranges and `include_subsections` retain
+their previous semantics. Cancellation/errors remain explicit. All index
+construction and checks belong inside future analysis timing scope.
+
+Six new test functions (seven invocations, including the two count-limit kinds)
+cover genuine prose above 1 MB, more than 100,000 projection roots with admissible
+heading/body counts, independent cache failures in both request orders, a manual
+nested-section oracle and direct-scan comparison, shared prose word counts,
+exact/over-limit heading bytes, unchanged heading/body count ceilings and
+cancellation. Existing layout/prose, footnote, reference and specification tests
+remain part of validation. No public API or runtime dependency is added.
+
+The Release native preflight reproduces the original five input hashes. Its
+168 individual audits, 100 KB / 1 MB findings (995 / 9,739) and complete retained
+footnote control (23 findings) are unchanged. The 5 MB report remains explicitly
+partial at 10,000 findings; its `empty-section` skip is removed, leaving
+`cross-file-duplicate-content`, `document-schema` and `unused-suppression` skips.
+A separate analysis of that same already-parsed 5 MB input with only
+`empty-section` enabled must complete with no findings, skips or coded issues.
+This removes one unnecessary dependency; it is not complete all-native prose
+acceptance and does not replace the retained overload control with code-heavy
+content or raise a ceiling.
+
+The [execution receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/performance/wp25d3e2-section-facts.json)
+records actual validation, source/binary/input identity and the precise changed
+report. Prior WP25d3a/d3e1 receipts keep their original runtime hashes and statuses.
+Final current-toolchain validation on macOS arm64 / Swift 6.4.2 and Linux
+x86_64 / Swift 6.4.3 passes 592 tests in 60 suites plus 13 specification/corpus
+tests per configuration in both Debug and Release (605 total each). All 652
+CommonMark/672 GFM baseline IDs remain protected. The thirteen selected Tools
+corpus tests (including the isolated frozen 5 MB check) and 111 maintenance
+tests pass. Six DocC archives build with warnings as errors; the frozen 1.0 API
+check passes at 1,540 current declarations. Independent hashlib checks preserve
+all five WP25d3a input byte counts and SHA-256/SHA-512 values; the only report
+change from d3e1 is the intended removal of the 5 MB `empty-section` skip.
+The three existing native code-heavy registrations build/list on the final
+runtime; their direct driver validates the unchanged frozen inventory with
+`listed-only` status, unchanged source/binary hashes and an empty measured-case
+array. This is preparation evidence, not a latency or allocation verdict.
+
+PowerG5 uses a fresh task directory and the existing toolchain. The verified
+236-file source-only archive contains only Package.swift, Sources, Tests and
+the previously explicitly approved unchanged ledger; no Tools, licence files,
+Git data or credentials are transferred. A single subsequent Swift source
+update makes the query-budget reservation explicit; its SHA-256 is checked on
+both hosts before final Debug/Release runs. No new host, installation or
+execution environment is introduced. Test/build durations are not latency
+results, and these checks do not establish peak RSS.
+
+No benchmark sampling, push, PR, tag or publication is part of this packet.
+Minimum Swift 6.2 and final-source Apple/client/release qualification remain open.
+The next separate design must address schema and workspace projection costs
+without suppressing findings, weakening validation or silently changing budgets.
+
+##### Schema node preflight (local)
+
+On 13 December 2026 the owner requested a reviewable checkpoint followed by a
+small schema step. Five separate local commits save workspace preparation
+(`d70078c`), fix preparation (`7a98012`), the historical coverage review
+(`ac8db1c`), footnote geometry (`b347245`) and structural section facts
+(`8f891f3`). Their source/artifact identities match the retained receipts;
+historical receipts retain their original uncommitted status and documentation
+hashes. The branch remains active in the normal checkout. These commits have
+not been pushed or merged; the published release is still 1.0.0.
+
+The next WP25d3e3 change adds a necessary node-count preflight to
+`document-schema`. The derived root object and headings array cost two data
+nodes; each heading costs three more (object, level, text). At 3,333 headings,
+even without metadata, the instance necessarily exceeds the existing 10,000-node
+allowance. Analysis now stops with the existing schema-validation-stopped /
+limit-exceeded unsupported outcome before materializing any heading titles for
+such an instance. Cancellation is checked during both the count scan and the
+remaining heading construction. The scan stops at the first certain overflow.
+
+This is an allocation-avoidance correction, not a larger supported schema scope.
+Under the bound, the same full instance still goes to the unchanged public
+validator: metadata, decoded title bytes, keys, depth, checks, enum and agreements
+remain subject to its existing semantics and limits. Metadata can exhaust the
+shared allowance sooner; the count preflight does not certify validity. Title
+projection below the heading-count bound remains eager and is not newly bounded
+by this patch. No selected-field shortcut, empty headings substitution, higher
+allowance, new public API or timing acceptance is introduced.
+
+Four additional library tests cover 3,332/3,333 headings against independently
+supplied public-validator data, metadata at 10,000/10,001 aggregate nodes,
+65,536/65,537 UTF-8 bytes and whole-instance enum observations. The retained
+5,000,167-byte native input is also tested with schema alone, independently of
+its finding cap: its headings necessarily exceed the node allowance and the
+schema outcome remains incomplete. The combined native outcomes remain the
+same. Resolving full large-document schema coverage and workspace projection
+is still separate work; mandatory release gates remain open.
+
+Validation evidence and remaining host/toolchain gaps are recorded in the
+[schema receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/performance/wp25d3e3-schema-preflight.json).
+
+On 13 December 2026 PowerG5 became reachable again. The exact node-only source
+`4f0cdd2` now passes all 596 tests in 61 suites plus 13 specification/corpus tests
+in Debug and Release on Linux x86_64 / Swift 6.4.3. The 239-file source-only
+archive and every extracted file are SHA-256 verified before any subsequent
+source update. It contains only Package.swift, Sources, Tests and the explicitly
+authorized unchanged ledger; no Tools, licence files, Git data or credentials.
+There are no excluded Linux checks. The original receipt retains its timeout
+observation; this [Linux supplement](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/performance/wp25d3e3-linux-supplement.json)
+closes that execution gap for `4f0cdd2` only. No installation, new environment
+or timing campaign is involved.
+
+##### Bounded schema heading text (local)
+
+The next small WP25d3e4 correction on `bench/lint-workspace-wp25d3c` bounds
+heading-text materialization below the count preflight. Previously, a single
+large decoded title or several titles together could be fully copied before
+the validator rejected their byte total. The new internal `SchemaHeadingText`
+projection reserves the known root/member names from the existing 65,536-byte
+allowance, then shares the remainder across all heading titles. An over-budget
+fragment is rejected before appending; no partial title or reduced instance is
+passed to the schema. Original heading ranges and complete in-bound text remain
+unchanged. Metadata's own key/value bytes stay subject to the unchanged final
+validator; the heading reservation alone is only a necessary lower bound.
+
+Projection retains the existing plain-text semantics: text/code strings and
+space for soft/hard breaks, traversal through ordinary inline containers and
+link/image children, opaque HTML/custom subtrees. Raw source bytes do not replace
+decoded text accounting. A depth-sized sibling stack avoids allocating a pending
+entry for every sibling. Cancellation is checked per visited node, including
+within one heading. No new numeric AST-visit ceiling is introduced; existing
+tree/string storage is outside this output bound. The public validator, default
+limits, source ranges, full-instance enum/agreements, input corpus and finding
+retention are unchanged. The retained 5 MB instance still exceeds the node bound
+and is not made complete by this correction.
+
+Seven additional library tests cover shared title bytes including an empty final
+heading, metadata byte accounting, large entity/HTML source spelling with small
+decoded output, LF/CRLF/CR decoded-title equivalence, nested sibling traversal
+and root boundaries, opaque custom children, early overflow before a wide tail,
+and cancellation within one heading. The frozen native and code-heavy inputs,
+workspace/fix workloads and existing schema fixtures are checked separately.
+
+Final macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3 Debug and
+Release runs each pass all 603 tests in 62 suites plus 13 specification/corpus
+tests, with no Linux exclusions. The four selected development-tool suites pass
+13 tests. Six DocC archives build with warnings as errors; the frozen API check
+passes at 1,540 current declarations. The rebuilt native preflight inventory
+and all five retained input SHA-256 values match the preceding node-only packet
+exactly; no combined finding/completeness/skip outcome is changed.
+
+PowerG5 first validates the previously missing node-only checkpoint separately,
+then verifies its entire 239-file source inventory before applying a four-file
+source/test delta. All 241 final files match local SHA-256 values before the
+new Debug/Release runs. Only Package.swift, Sources, Tests and the previously
+explicitly authorized unchanged ledger are present in the transfer; no Tools,
+licence files, Git data or credentials. Existing tools and the task's own
+working directory are reused. Minimum Swift 6.2 and final-source Apple/client/
+release qualification remain open. No latency or peak-RSS verdict is inferred
+from test/build durations.
+
+Final execution evidence and qualification gaps are recorded in the
+[heading-text receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/performance/wp25d3e4-schema-heading-text.json).
+No benchmark sampling, push, PR, tag or publication is part of this correction.
+
+##### Branch review and corrections (local)
+
+On 13 December 2026 the owner requested review and PR preparation for the complete
+nine-commit series from current `origin/main` (`4c79304`) to `bfade8c`. The
+working tree was clean. Review inventories all 165 changed paths, traces runtime
+bounds/caches/cancellation/fix provenance and tool preflight/measurement contracts,
+and verifies all 129 added compressed artifacts against their recorded SHA-256
+values. The latest runtime, tests and documentation match the d3e4 receipt.
+Root Package.swift, frozen API declarations, protected spec IDs and notices are
+unchanged. GitHub has no open PR for this work; the latest successful minimum-
+Swift CI remains historical (`305e856`, run `48781174188`). It is not evidence
+for this new runtime. Published version remains 1.0.0.
+
+Two review corrections were separately authorized. First, structural section
+facts checked decoded title size only after `plainText` concatenation. Valid
+host-built trees can have large semantic text with empty source ranges; the
+source-size precheck therefore did not bound this intermediate output or observe
+cancellation within the title. Schema and section facts now share the internal
+`BoundedHeadingText` projector (renamed from `SchemaHeadingText`). Section title
+fragments must fit the remaining existing 1,000,000-byte allowance before append,
+and each visited title node consumes the existing preparation work budget.
+Limits, title semantics, source ranges, caches and public signatures are retained.
+Two additional tests cover aggregate programmatic titles at/above the limit and
+cancellation during an oversized title. The latter fails on an isolated copy of
+`bfade8c` with the old late limit error and passes with the correction; the
+expected failing baseline log is retained separately from passing results.
+
+Second, workspace scope prose had called all fingerprinting setup while
+`snapshot` actually computes build-receipt source identities in the counted
+operation. The handbook and source comment now distinguish exported-corpus
+fingerprinting (setup) from build-receipt snapshot hashing (counted). No work,
+input, executable behavior or timing boundary is moved to obtain a better result.
+
+Final macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3 Debug and
+Release runs each pass 605 tests in 62 suites plus 13 specification/corpus tests
+(618 total per configuration), with no excluded Linux checks. All 241 transferred
+source/fixture files match local SHA-256 values. The transfer retains the existing
+Package.swift/Sources/Tests/unchanged-ledger scope and excludes Tools, licences,
+Git data and credentials. Thirteen corpus tests and 111 repository-tool tests
+pass on the corrected source. Six DocC archives and the API check pass at 1,540
+declarations. Fresh workspace preflights at both scales, all 16 fix controls and
+the native preflight reproduce the old inventories exactly; all eight fix
+benchmark registrations build/list without sampling. Initial review findings
+are resolved after re-reading the changed integration paths.
+
+Final-source checks, exact review inventory, corrected identities and remaining
+qualification gaps are recorded in the
+[review-correction receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/performance/wp25d3e5-review-corrections.json).
+PR preparation does not approve the 5 MB prose gate, adopt the code-heavy scope,
+authorize timing samples or establish release acceptance. Push and PR creation
+remain separate owner approvals; the task branch stays active in the normal
+checkout until merge.
 
 **WP25a qualification, 11 December 2026.** On
 `ci/lint-minimum-swift-wp25a`, `.github/workflows/ci.yml` replaces the optimized
@@ -1197,7 +1864,7 @@ Xcode versions before DocC/API checks. Manual/reusable triggers, read-only
 permissions, pinned actions, OS matrix and timeouts are unchanged. The manifest,
 protected baseline and frozen API files remain unchanged.
 
-The [preparation receipt](Validation/L11/platforms/wp25a-preparation.json)
+The [preparation receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/platforms/wp25a-preparation.json)
 records the workflow hash, scope and local inventory. Only usable Xcode 27.2 /
 Swift 6.4.2 was found in the checked local toolchain locations; swiftly lists no
 installed release/snapshot toolchains, and the user `swift-latest` entry has no
@@ -1229,7 +1896,7 @@ passed all three jobs at `305e8564d4b057743498597a69a1fcdab4790b09`:
 
 All 652 CommonMark and 672 GFM IDs remain protected. Swift 6.2 reports all
 592 tests together; the prior Swift 6.4 receipt reported 579+13 separately.
-The [execution receipt](Validation/L11/platforms/wp25a-execution.json) retains
+The [execution receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/platforms/wp25a-execution.json) retains
 exact source/workflow Git objects, job steps, hashes and redacted execution logs,
 including the first failure. The preparation receipt remains a historical snapshot.
 Compiler output includes an unused `public import SetzerSyntax` warning in
@@ -1261,7 +1928,7 @@ build wall times are not runtime performance measurements. No dependency,
 toolchain, SDK or runtime was installed, and no signing, device/simulator launch,
 tag or release occurred.
 
-The [execution receipt](Validation/L11/platforms/wp25b-execution.json) retains
+The [execution receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/platforms/wp25b-execution.json) retains
 exact commands, source objects, seven compressed redacted logs and hashes for
 42 module objects and 42 binary Swift modules. `xcrun vtool -show-build` and
 `xcrun lipo -archs` verify all six objects per lane against the expected device/
@@ -1309,7 +1976,7 @@ writer's optional bytes and failed compilation; this was corrected in the
 client alone. Its log retains the fresh fetch, and corrected Debug/Release
 share only this task directory. No library correction was needed.
 
-The [receipt](Validation/L11/platforms/wp25c-execution.json) retains exact commands,
+The [receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/platforms/wp25c-execution.json) retains exact commands,
 client manifest, `Package.resolved`, probe, source identities and hashed redacted
 logs including that authoring error. Preconditions remain active in Release.
 The runtime version constant still reports 1.0.0; this is validation of an
@@ -1357,7 +2024,7 @@ protect the old corpus sizes. Both tests and the Release preflight pass on the
 existing M2 / macOS 27.2.1 / Xcode 27.2 / Swift 6.4.2. A first tool compile found
 missing MainActor isolation on the helper; it was corrected before both passes.
 
-The [preparation receipt](Validation/L11/performance/wp25d1-preparation.json)
+The [preparation receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/performance/wp25d1-preparation.json)
 retains exact source/binary/input hashes, commands and compressed redacted logs.
 Generated input files stay under `/private/tmp` and can be reproduced by the
 frozen generator. Library sources, root Tests/manifest, accepted tools/API inputs
@@ -1415,7 +2082,7 @@ Validation on the existing M2 / macOS 27.2.1 / Xcode 27.2 / Swift 6.4.2: all
 build/list succeeds with twelve cases. The Release direct driver successfully
 lists and validates all twelve again, with `sourceAndBinaryHashesUnchanged:
 true`, status `listed-only` and an empty measured-cases array. The
-[preparation receipt](Validation/L11/performance/wp25d2-preparation.json) retains
+[preparation receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/performance/wp25d2-preparation.json) retains
 exact commands, hashes, inventory, compressed logs and the failed listing.
 This was a dirty development snapshot with identified source hashes; the
 follow-up commit preserves those files. No actual BenchmarkTool `run` command
@@ -1490,7 +2157,7 @@ swift run --package-path Tools --configuration release NativeLintQualificationPr
 swift test --package-path Tools --filter NativeLintWorkloadTests
 ```
 
-The [receipt](Validation/L11/performance/wp25d3a-preparation.json) retains exact
+The [receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/performance/wp25d3a-preparation.json) retains exact
 commands, source/binary/input hashes, all per-rule configuration identities,
 complete/partial reports, context facts and compressed logs including the first
 footnote exposure. Generated input bytes remain under `/private/tmp`. Root
@@ -1569,7 +2236,7 @@ swift package --package-path Tools benchmark list --target NativeLintBenchmarks
 swift run --package-path Tools/SetzerTools --configuration release setzer-tools lint-benchmarks --native-code-heavy --tool /absolute/release/bin/BenchmarkTool --binary /absolute/release/bin/NativeLintBenchmarks --output /private/tmp/new-native-code-list
 ```
 
-The [receipt](Validation/L11/performance/wp25d3b-preparation.json) retains exact
+The [receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/performance/wp25d3b-preparation.json) retains exact
 commands, input/source/binary/allocator hashes, scope distribution, controls,
 raw listing receipts and compressed logs. Generated input bytes stay under
 `/private/tmp`. The shared metadata encoder is used by probe and benchmark;
@@ -1738,7 +2405,7 @@ existing owner authorisation.
 `.github/workflows/ci.yml` defines minimum Swift 6.2 library/specification and
 repository-tool checks on macOS and Linux, plus warning-as-error DocC/API checks.
 WP25a executes full Release tests in place of the earlier optimized build-only
-step; the corrected-source [receipt](Validation/L11/platforms/wp25a-execution.json)
+step; the corrected-source [receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/platforms/wp25a-execution.json)
 records successful minimum-compiler execution on both OS lanes.
 Since 4 December 2026 (owner decision) it no longer runs on pull
 requests or pushes to `main`: the tag-triggered release workflow calls it, and it
@@ -1810,7 +2477,7 @@ remain source review, protected tests and release-review responsibilities.
 The [package README](../README.md#performance) gives a bounded M7 snapshot.
 Its rows retain their measured source/runtime identity and are not timings for
 the published 0.6.0 tag or fresh 1.0 results. Read the
-[inline-input report](Validation/M7/inline-input-2026-11-22.md#completion),
+[inline-input report](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/M7/inline-input-2026-11-22.md#completion),
 [README control check](https://github.com/kerker00/GMSetzer/blob/418882ff66357ce17e968d389b62d77296d665db/Docs/Benchmarks.md#readme-control-check-23-november-2026)
 and [historical measurement ledger](https://github.com/kerker00/GMSetzer/blob/418882ff66357ce17e968d389b62d77296d665db/Docs/Benchmarks.md) for exact scopes.
 
@@ -1831,7 +2498,7 @@ swift package --package-path Tools benchmark list --target ParserBenchmarks
 ```
 
 On native Linux, invoke the built `BenchmarkTool` directly after build/list,
-following the [direct-driver report](Validation/M7/linux-x64-2026-11-21.md).
+following the [direct-driver report](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/M7/linux-x64-2026-11-21.md).
 The SwiftPM parent caused measurable CPU competition in earlier runs. Run full
 series only under the owner's applicable authorization; this documentation
 cleanup runs no new benchmark or stress campaign.
@@ -1862,8 +2529,8 @@ or `selected-inline` to count selected rule work inside the same allowance.
 Use each script's `--help` and the archived receipt for baseline/variant options.
 Progressive resource checking requires matching runtime/tool inventories and
 raw records; never relabel old hashes as a measurement of newer code. The
-[HTML-copy report](Validation/M7/html-copies-2026-11-22.md) and
-[inline-input report](Validation/M7/inline-input-2026-11-22.md) link their actual
+[HTML-copy report](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/M7/html-copies-2026-11-22.md) and
+[inline-input report](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/M7/inline-input-2026-11-22.md) link their actual
 42-case / 126-check progressive resource results. No general C parity,
 constant-memory or minimum-device latency claim follows from them.
 
@@ -1902,10 +2569,10 @@ Follow each explicit confirmation at its corresponding step.
    protect open PRs and dirty worktrees, remove only verified merged branches
    and reconcile current documentation. The owner retains merge/publication control.
 
-The [1.0 preparation record](Validation/Release/1.0.0.md) links local and minimum-
+The [1.0 preparation record](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/Release/1.0.0.md) links local and minimum-
 compiler checks, the retained independent consumer probe and prepared Index data.
-Published [0.4.0](Validation/Release/0.4.0.md), [0.5.0](Validation/Release/0.5.0.md)
-and [0.6.0](Validation/Release/0.6.0.md) records describe their own tags.
+Published [0.4.0](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/Release/0.4.0.md), [0.5.0](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/Release/0.5.0.md)
+and [0.6.0](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/Release/0.6.0.md) records describe their own tags.
 
 The Index's [inclusion requirements](https://swiftpackageindex.com/add-a-package)
 are a public root Swift package, a SemVer tag, valid latest-toolchain
@@ -2805,7 +3472,7 @@ Xcode 27.2 (4 December 2026), pure analysis over GFM parses:
 | 1,000,100 | below 1 μs display resolution | 3.332 ms | 44.335 ms | Complete, 5,473 findings |
 | 5,000,500 | below 1 μs display resolution | 17.809 ms | 115.147 ms | Partial, 10,000-finding cap |
 
-The [optimized receipt](BenchmarkData/lint-recommended-2026-12-04/optimized/receipt.json)
+The [optimized receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/BenchmarkData/lint-recommended-2026-12-04/optimized/receipt.json)
 identifies committed source `55f20c5`, a clean tree, binaries/allocator/lockfile,
 configuration, actual sizes, sample counts and unchanged hashes. The 100 KB /
 1 MB medians fall under 5/50 ms; the partial 5 MB result cannot close the 250 ms
@@ -2815,12 +3482,12 @@ No own build/test workload ran during timing; the desktop host was not dedicated
 and active desktop/system background processes were observed. These results are
 scoped evidence, not portable latency promises.
 
-The [initial measured series](BenchmarkData/lint-recommended-2026-12-04/initial/receipt.json)
+The [initial measured series](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/BenchmarkData/lint-recommended-2026-12-04/initial/receipt.json)
 at `9f8b461` records 7.541 / 75.497 / 172.098 ms for recommended analysis
 (last case partial), exceeding the first two ceilings. Both earlier driver
 attempts are retained: a tagged-name filter produced no samples, and the next
 attempt rejected a real off-mode median rounded to zero. Neither is counted as
-a successful series. The [sampling profile](BenchmarkData/lint-recommended-2026-12-04/profile/gmsetzer-wp10-profile.sample)
+a successful series. The [sampling profile](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/BenchmarkData/lint-recommended-2026-12-04/profile/gmsetzer-wp10-profile.sample)
 is diagnostic evidence only; its instrumented run is not an acceptance timing.
 Measure full compatibility/all-rule workloads separately within the existing
 all-services **10 / 200 / 1000 ms** goal. A conflict with an established parser/
@@ -2878,7 +3545,7 @@ IDs, boundary classes that claim rules, native entries outside their rule's
 packet, unreferenced rules not marked as GMSetzer-only, and reference counts
 that differ from the table above. On 4 December 2026 the seven catalogues were
 compared with their pinned upstream revisions: every list matches exactly. The
-[comparison receipt](Validation/L11/reference-catalogues.json) records each
+[comparison receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/reference-catalogues.json) records each
 downloaded file's URL, size and SHA-256; repeat it with
 `swift run --package-path Tools/SetzerTools setzer-tools reference-catalogues --fetch <empty-directory>`
 (needs network access).
@@ -3019,13 +3686,15 @@ pre-cleanup commit rather than keeping duplicate documents in an archive.
 Dates, counts and pending-status statements in those snapshots refer to their
 recorded checkpoint, not today's release state.
 
-`API/` contains machine-readable compatibility inventories; `BenchmarkData/`
-and `Validation/` retain raw measurements, logs, hashes and executed receipts.
-`Releases/` holds version-specific release notes read by automation. Those
-separate artifacts are evidence and inputs, rather than additional current
-handbooks; their machine-consumed paths and bytes are preserved. The one-off
+`API/` contains the frozen compatibility baseline. `Validation/` retains only
+active contracts and a compact archive index; full measurements, logs, profiles,
+intermediate receipts and generated inventories belong in ignored `.artifacts/`
+or an explicitly chosen external archive. `Releases/` holds version-specific
+release notes read by automation. Test expectations, pinned generator inputs,
+API/spec baselines and their licences remain versioned. Normal tests use small
+synthetic fixtures rather than depending on historical measurement campaigns. The one-off
 Python measurement scripts once archived beside the M7 data were retired on
 5 December 2026 to keep the repository to one language;
-[BenchmarkData/retired-scripts.json](BenchmarkData/retired-scripts.json)
+[BenchmarkData/retired-scripts.json](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/BenchmarkData/retired-scripts.json)
 records each path, digest and the last commit that contains it, and the
 directory hash manifests no longer list them.

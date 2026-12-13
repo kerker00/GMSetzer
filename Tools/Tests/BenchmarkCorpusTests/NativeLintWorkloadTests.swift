@@ -17,13 +17,14 @@ struct NativeLintWorkloadTests {
         #expect(result.documents[0].report.skippedRules.isEmpty)
         #expect(!result.documents[0].report.findings.isEmpty)
     }
-    @Test func unsupportedFootnoteProjectionStaysAnExplicitControl() throws {
+    @Test func retainedFootnoteInputNowCompletes() throws {
         let document = try NativeLintWorkload.parser().parse(NativeLintWorkload.footnoteControl())
         let result = try LintWorkspaceAnalyzer.analyze(NativeLintWorkload.snapshot(document),
             configuration: NativeLintWorkload.configuration().configuration)
-        #expect(result.completeness == .incompleteContext)
-        #expect(result.documents[0].report.skippedRules.contains { $0.rule == .paragraphIndentation && $0.reason == .unsupportedSyntax })
-        #expect(result.documents[0].report.skippedRules.contains { $0.rule == .unusedSuppression && $0.reason == .incompleteRun })
+        #expect(result.completeness == .complete)
+        #expect(result.documents[0].report.skippedRules.isEmpty)
+        #expect(result.documents[0].report.directiveIssues.isEmpty)
+        #expect(result.codedIssues.isEmpty)
     }
 
     @Test(arguments: [100_000, 1_000_000, 5_000_000])
@@ -42,8 +43,24 @@ struct NativeLintWorkloadTests {
             #expect(result.completeness == .findingLimitReached)
             #expect(report.skippedRules.contains { $0.rule == .crossFileDuplicateContent && $0.reason == .unsupportedSyntax })
             #expect(report.skippedRules.contains { $0.rule == .documentSchema && $0.reason == .unsupportedSyntax })
-            #expect(report.skippedRules.contains { $0.rule == .emptySection && $0.reason == .unsupportedSyntax })
+            let headingCount = document.nodes.filter {
+                if case .heading = $0.data { true } else { false }
+            }.count
+            #expect(2 + 3 * headingCount > LintDataLimits().maximumNodes)
+            let schemaOnly = try LintWorkspaceAnalyzer.analyze(NativeLintWorkload.snapshot(document),
+                configuration: NativeLintWorkload.configuration(rules: [.documentSchema]).configuration)
+            #expect(schemaOnly.completeness == .incompleteContext)
+            #expect(schemaOnly.documents[0].report.findings.isEmpty)
+            #expect(schemaOnly.documents[0].report.skippedRules.contains {
+                $0.rule == .documentSchema && $0.reason == .unsupportedSyntax
+            })
+            #expect(!report.skippedRules.contains { $0.rule == .emptySection })
             #expect(report.skippedRules.contains { $0.rule == .unusedSuppression && $0.reason == .incompleteRun })
+            let isolated = try LintWorkspaceAnalyzer.analyze(NativeLintWorkload.snapshot(document),
+                configuration: NativeLintWorkload.configuration(rules: [.emptySection]).configuration)
+            #expect(isolated.completeness == .complete && isolated.documents.count == 1)
+            #expect(isolated.documents[0].report.findings.isEmpty && isolated.documents[0].report.skippedRules.isEmpty)
+            #expect(isolated.codedIssues.isEmpty)
         }
     }
 
