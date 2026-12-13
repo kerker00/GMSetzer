@@ -1265,8 +1265,9 @@ and configuration in `inventory.json`; `graph.json` records exact sorted edges.
 These are correctness/list runs with zero timing samples.
 
 Future measurement boundaries are explicit: generation/loading, parsing and
-fingerprinting are setup. The workspace operation begins with supplied context,
-resource/navigation facts and build-receipt construction in `snapshot`, then
+exported-corpus fingerprinting are setup. The workspace operation begins with supplied context,
+resource/navigation facts and build-receipt construction (including its source
+snapshot hashing) in `snapshot`, then
 includes analyzer preflight, internal indexes, lazy graph/metadata/anchor facts,
 rules and report construction. There is no separate public index-build API;
 do not label this analysis-only over prebuilt indexes. Each iteration constructs
@@ -1761,6 +1762,59 @@ from test/build durations.
 Final execution evidence and qualification gaps are recorded in the
 [heading-text receipt](Validation/L11/performance/wp25d3e4-schema-heading-text.json).
 No benchmark sampling, push, PR, tag or publication is part of this correction.
+
+##### Branch review and corrections (local)
+
+On 13 December 2026 the owner requested review and PR preparation for the complete
+nine-commit series from current `origin/main` (`4c79304`) to `bfade8c`. The
+working tree was clean. Review inventories all 165 changed paths, traces runtime
+bounds/caches/cancellation/fix provenance and tool preflight/measurement contracts,
+and verifies all 129 added compressed artifacts against their recorded SHA-256
+values. The latest runtime, tests and documentation match the d3e4 receipt.
+Root Package.swift, frozen API declarations, protected spec IDs and notices are
+unchanged. GitHub has no open PR for this work; the latest successful minimum-
+Swift CI remains historical (`305e856`, run `48781174188`). It is not evidence
+for this new runtime. Published version remains 1.0.0.
+
+Two review corrections were separately authorized. First, structural section
+facts checked decoded title size only after `plainText` concatenation. Valid
+host-built trees can have large semantic text with empty source ranges; the
+source-size precheck therefore did not bound this intermediate output or observe
+cancellation within the title. Schema and section facts now share the internal
+`BoundedHeadingText` projector (renamed from `SchemaHeadingText`). Section title
+fragments must fit the remaining existing 1,000,000-byte allowance before append,
+and each visited title node consumes the existing preparation work budget.
+Limits, title semantics, source ranges, caches and public signatures are retained.
+Two additional tests cover aggregate programmatic titles at/above the limit and
+cancellation during an oversized title. The latter fails on an isolated copy of
+`bfade8c` with the old late limit error and passes with the correction; the
+expected failing baseline log is retained separately from passing results.
+
+Second, workspace scope prose had called all fingerprinting setup while
+`snapshot` actually computes build-receipt source identities in the counted
+operation. The handbook and source comment now distinguish exported-corpus
+fingerprinting (setup) from build-receipt snapshot hashing (counted). No work,
+input, executable behavior or timing boundary is moved to obtain a better result.
+
+Final macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.3 Debug and
+Release runs each pass 605 tests in 62 suites plus 13 specification/corpus tests
+(618 total per configuration), with no excluded Linux checks. All 241 transferred
+source/fixture files match local SHA-256 values. The transfer retains the existing
+Package.swift/Sources/Tests/unchanged-ledger scope and excludes Tools, licences,
+Git data and credentials. Thirteen corpus tests and 111 repository-tool tests
+pass on the corrected source. Six DocC archives and the API check pass at 1,540
+declarations. Fresh workspace preflights at both scales, all 16 fix controls and
+the native preflight reproduce the old inventories exactly; all eight fix
+benchmark registrations build/list without sampling. Initial review findings
+are resolved after re-reading the changed integration paths.
+
+Final-source checks, exact review inventory, corrected identities and remaining
+qualification gaps are recorded in the
+[review-correction receipt](Validation/L11/performance/wp25d3e5-review-corrections.json).
+PR preparation does not approve the 5 MB prose gate, adopt the code-heavy scope,
+authorize timing samples or establish release acceptance. Push and PR creation
+remain separate owner approvals; the task branch stays active in the normal
+checkout until merge.
 
 **WP25a qualification, 11 December 2026.** On
 `ci/lint-minimum-swift-wp25a`, `.github/workflows/ci.yml` replaces the optimized

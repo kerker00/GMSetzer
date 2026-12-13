@@ -166,8 +166,10 @@ extension RecommendedRule {
             guard !sink.isCancelled() else { throw LintStop.cancelled }
             let node = facts.document.nodes[index]
             guard case .heading(let level) = node.data else { return nil }
-            let text = try SchemaHeadingText.project(facts.document, at: index,
-                remainingBytes: &titleBytes, isCancelled: sink.isCancelled)
+            let text = try BoundedHeadingText.project(facts.document, at: index,
+                remainingBytes: &titleBytes, isCancelled: sink.isCancelled,
+                limitExceeded: .init(.schemaValidationStopped,
+                    arguments: ["status": .string(LintDataIssueCode.limitExceeded.rawValue)]))
             return .init(.object([
                 .init(name: "level", range: node.range, node: .init(.integer(level), range: node.range)),
                 .init(name: "text", range: node.range, node: .init(.string(text), range: node.range)),

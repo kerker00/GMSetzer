@@ -1953,6 +1953,11 @@ Prose metrics still require valid structural facts for their section data. The s
 index keeps the 100,000-heading and 100,000-body-block ceilings, bounds heading
 source/title projection to 1,000,000 bytes and charges its preparation to the
 existing 2,000,000-step metric budget, including a reserved step per section query.
+Decoded section titles use the same bounded plain-text projector as schema
+headings: the remaining title allowance is checked before each append, including
+for host-built trees whose semantic strings exceed their source ranges. Each
+visited title node consumes preparation budget and checks cancellation before
+continuing. The callbacks run synchronously and are not retained.
 Prose metrics retain the 100,000 combined
 projection-root and 1,000,000-byte aggregate projection limits. The index is
 constructed inside analysis; no loading/indexing work is moved to callers.

@@ -34,7 +34,10 @@ struct MetricSectionFacts {
             let size = node.sourceSegments.reduce(0, { $0 + $1.count })
             guard size <= 1_000_000 - titleBytes else { throw LintUnsupportedSyntax(.metricProjectionLimit) }
             try budget.step(size)
-            let title = facts.text(heading)
+            var available = 1_000_000 - titleBytes
+            let title = try BoundedHeadingText.project(document, at: heading,
+                remainingBytes: &available, isCancelled: isCancelled,
+                onVisit: { try budget.step() }, limitExceeded: .init(.metricProjectionLimit))
             titleBytes += max(size, title.utf8.count)
             guard titleBytes <= 1_000_000 else { throw LintUnsupportedSyntax(.metricProjectionLimit) }
             while let prior = stack.last, sections[prior].level >= level {

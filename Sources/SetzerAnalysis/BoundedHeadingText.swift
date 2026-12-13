@@ -2,12 +2,15 @@ import SetzerSyntax
 
 /// Same semantic text as Document.plainText, with a shared output-byte bound.
 /// A sibling stack keeps traversal storage proportional to depth, not width.
-enum SchemaHeadingText {
+enum BoundedHeadingText {
     static func project(_ document: Document, at root: Int, remainingBytes: inout Int,
-                        isCancelled: @Sendable () -> Bool) throws -> String {
+                        isCancelled: @Sendable () -> Bool,
+                        onVisit: () throws -> Void = {},
+                        limitExceeded: @autoclosure () -> LintUnsupportedSyntax) throws -> String {
         var output = "", current: Int? = root, siblings: [Int] = []
         while let index = current {
             guard !isCancelled() else { throw LintStop.cancelled }
+            try onVisit()
             let node = document.nodes[index]
             let fragment: String?
             switch node.data {
@@ -24,10 +27,7 @@ enum SchemaHeadingText {
             }
             if let fragment {
                 let count = fragment.utf8.count
-                guard count <= remainingBytes else {
-                    throw LintUnsupportedSyntax(.schemaValidationStopped,
-                        arguments: ["status": .string(LintDataIssueCode.limitExceeded.rawValue)])
-                }
+                guard count <= remainingBytes else { throw limitExceeded() }
                 remainingBytes -= count
                 output += fragment
             }

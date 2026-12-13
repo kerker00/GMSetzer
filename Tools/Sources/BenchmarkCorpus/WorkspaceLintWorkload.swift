@@ -57,7 +57,8 @@ public enum WorkspaceLintWorkload {
 
     /// Counted scope for future measurement: supplied-context/receipt construction,
     /// followed by LintWorkspaceAnalyzer's internal indexes, facts and rules.
-    /// Source loading, parsing and fingerprinting are excluded.
+    /// Source loading, parsing and exported-corpus fingerprinting are excluded.
+    /// Build-receipt snapshot hashing below belongs to the counted operation.
     public static func snapshot(_ inputs: [Input], documents: [Document]) -> LintWorkspaceSnapshot {
         precondition(inputs.count == documents.count)
         let supplied = inputs.indices.map { index -> LintWorkspaceDocument in

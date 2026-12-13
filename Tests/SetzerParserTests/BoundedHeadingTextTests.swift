@@ -3,7 +3,14 @@ import Synchronization
 import Testing
 @testable import SetzerAnalysis
 
-struct SchemaHeadingTextTests {
+struct BoundedHeadingTextTests {
+    private func project(_ document: Document, at root: Int, remainingBytes: inout Int,
+                         isCancelled: @Sendable () -> Bool) throws -> String {
+        try BoundedHeadingText.project(document, at: root, remainingBytes: &remainingBytes,
+            isCancelled: isCancelled, limitExceeded: .init(.schemaValidationStopped,
+                arguments: ["status": .string(LintDataIssueCode.limitExceeded.rawValue)]))
+    }
+
     @Test(arguments: ["\n", "\r\n", "\r"])
     func parsedTitlesRetainTheirDecodedText(eol: String) throws {
         let inputs = [
@@ -16,13 +23,13 @@ struct SchemaHeadingTextTests {
             for index in document.nodes.indices where document.nodes[index].kind == .heading {
                 let expected = document.plainText(of: index)
                 var bytes = expected.utf8.count
-                let actual = try SchemaHeadingText.project(document, at: index, remainingBytes: &bytes, isCancelled: { false })
+                let actual = try project(document, at: index, remainingBytes: &bytes, isCancelled: { false })
                 #expect(actual.utf8.elementsEqual(expected.utf8))
                 #expect(bytes == 0)
                 if !expected.isEmpty {
                     var short = expected.utf8.count - 1
                     #expect(throws: LintUnsupportedSyntax.self) {
-                        try SchemaHeadingText.project(document, at: index, remainingBytes: &short, isCancelled: { false })
+                        try project(document, at: index, remainingBytes: &short, isCancelled: { false })
                     }
                 }
             }
@@ -49,7 +56,7 @@ struct SchemaHeadingTextTests {
         try builder.append(.text("outside"), range: range, to: next)
         let document = try builder.build()
         var bytes = 7
-        #expect(try SchemaHeadingText.project(document, at: heading, remainingBytes: &bytes, isCancelled: { false }) == "ABCD  e")
+        #expect(try project(document, at: heading, remainingBytes: &bytes, isCancelled: { false }) == "ABCD  e")
         #expect(bytes == 0)
     }
 
@@ -62,7 +69,7 @@ struct SchemaHeadingTextTests {
         let document = try builder.build(), visits = Mutex(0)
         var bytes = 65_519
         #expect(throws: LintUnsupportedSyntax.self) {
-            try SchemaHeadingText.project(document, at: heading, remainingBytes: &bytes, isCancelled: {
+            try project(document, at: heading, remainingBytes: &bytes, isCancelled: {
                 visits.withLock { $0 += 1 }; return false
             })
         }
@@ -76,7 +83,7 @@ struct SchemaHeadingTextTests {
         var bytes = 100
         let visits = Mutex(0)
         #expect(throws: LintStop.self) {
-            try SchemaHeadingText.project(document, at: heading, remainingBytes: &bytes, isCancelled: {
+            try project(document, at: heading, remainingBytes: &bytes, isCancelled: {
                 visits.withLock { $0 += 1; return $0 > 3 }
             })
         }

@@ -1,5 +1,6 @@
 import GMSetzer
 import Testing
+import Synchronization
 @testable import SetzerAnalysis
 
 struct MetricSectionFactsTests {
@@ -112,6 +113,45 @@ struct MetricSectionFactsTests {
         let declined = try empty("# " + title + "x\n\nbody\n")
         #expect(declined.completeness == .incompleteContext && !declined.skippedRules.isEmpty)
         #expect(throws: LintStop.self) { try facts("# H\n\nbody\n").metricSections(isCancelled: { true }) }
+    }
+
+    @Test func programmaticTitlesShareTheSameDecodedByteLimit() throws {
+        let title = String(repeating: "é", count: 250_000)
+        for extra in ["", "x"] {
+            var builder = DocumentBuilder(source: [])
+            for text in [title, title + extra] {
+                let heading = try builder.append(.heading(level: 1), range: SourceRange(0, 0))
+                try builder.append(.text(text), range: SourceRange(0, 0), to: heading)
+            }
+            let view = RecommendedFacts(document: try builder.build(), context: .init())
+            if extra.isEmpty {
+                let structure = try view.metricSections(isCancelled: { false })
+                #expect(structure.sections.map(\.title) == [title, title])
+            } else {
+                do {
+                    _ = try view.metricSections(isCancelled: { false })
+                    Issue.record("Accepted oversized programmatic titles")
+                } catch let error as LintUnsupportedSyntax {
+                    #expect(error.message.key == LintUnsupportedCode.metricProjectionLimit.template.key)
+                }
+            }
+        }
+    }
+
+    @Test func cancellationInterruptsOversizedProgrammaticTitleBeforeLimitFailure() throws {
+        var builder = DocumentBuilder(source: [])
+        let heading = try builder.append(.heading(level: 1), range: SourceRange(0, 0))
+        let text = String(repeating: "x", count: 100_000)
+        for _ in 0..<30 { try builder.append(.text(text), range: SourceRange(0, 0), to: heading) }
+        let view = RecommendedFacts(document: try builder.build(), context: .init())
+        let calls = Mutex(0)
+        // The old whole-title projection made no cancellation calls between
+        // these fragments and returned a limit error after concatenating 3 MB.
+        #expect(throws: LintStop.self) {
+            try view.metricSections(isCancelled: {
+                calls.withLock { $0 += 1; return $0 >= 12 }
+            })
+        }
     }
 
     @Test(arguments: [NodeKind.heading, .paragraph])
