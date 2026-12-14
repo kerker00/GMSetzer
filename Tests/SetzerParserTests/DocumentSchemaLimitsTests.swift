@@ -71,6 +71,49 @@ struct DocumentSchemaLimitsTests {
         #expect(exceeds.skippedRules.contains { $0.rule == .documentSchema && $0.reason == .unsupportedSyntax })
     }
 
+    @Test(arguments: [33_332, 33_333])
+    func explicitLargeProfileMatchesTheIndependentHeadingNodeBoundary(count: Int) throws {
+        let rule = try schema()
+        let reference = rule.validate(instance(Array(repeating: "H", count: count)), profile: .largeDocument)
+        let result = try lintRecommended(String(repeating: "# H\n", count: count), rule: .documentSchema,
+            extensions: ["frontmatter"], schema: rule, schemaValidationProfile: .largeDocument)
+        #expect(reference.isValid == (count == 33_332))
+        #expect((result.completeness == .complete) == reference.isComplete)
+        #expect(result.findings.isEmpty && result.skippedRules.isEmpty == reference.isComplete)
+    }
+
+    @Test func largeProfileStillChargesMetadataToTheSharedNodeAllowance() throws {
+        let headings = String(repeating: "# H\n", count: 33_332)
+        let rule = try schema()
+        for fields in ["a: 1", "a: 1\nb: 2"] {
+            let result = try lintRecommended("---\n" + fields + "\n---\n" + headings,
+                rule: .documentSchema, extensions: ["frontmatter"], schema: rule,
+                schemaValidationProfile: .largeDocument)
+            #expect((result.completeness == .complete) == (fields == "a: 1"))
+            #expect(result.findings.isEmpty)
+        }
+    }
+
+    @Test(arguments: ["", "x"])
+    func largeProfileSharesTheDecodedTitleByteAllowance(extra: String) throws {
+        let title = String(repeating: "é", count: 524_279) + "x" + extra
+        let rule = try schema()
+        let reference = rule.validate(instance([title]), profile: .largeDocument)
+        let result = try lintRecommended("# " + title + "\n", rule: .documentSchema,
+            extensions: ["frontmatter"], schema: rule, schemaValidationProfile: .largeDocument)
+        #expect(reference.isValid == extra.isEmpty)
+        #expect((result.completeness == .complete) == reference.isComplete)
+        #expect(result.findings.isEmpty && result.skippedRules.isEmpty == reference.isComplete)
+    }
+
+    @Test func largeSchemaProfileDoesNotRelaxMetadataReading() throws {
+        let result = try lintRecommended("---\na: " + String(repeating: "x", count: 65_537) + "\n---\n# H\n",
+            rule: .documentSchema, extensions: ["frontmatter"], schema: try schema(),
+            schemaValidationProfile: .largeDocument)
+        #expect(result.completeness == .incompleteContext && result.findings.isEmpty)
+        #expect(result.skippedRules.contains { $0.rule == .documentSchema && $0.reason == .unsupportedSyntax })
+    }
+
     @Test func decodedUTF8ByteBoundaryRemainsIndependentOfHeadingCount() throws {
         let rule = try schema()
         // "headings", "level" and "text" consume 17 bytes. The UTF-8 title

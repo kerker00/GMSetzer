@@ -17,8 +17,49 @@ public struct LintSchema: Sendable {
     /// Work/finding limits and cancellation never produce a valid clean result.
     public func validate(_ data: LintMetadataNode, limits: LintDataLimits = .init(),
                          isCancelled: @escaping @Sendable () -> Bool = { false }) -> LintSchemaValidationResult {
-        var validator = NativeSchemaValidator(limits: limits, isCancelled: isCancelled)
+        var validator = NativeSchemaValidator(limits: SchemaValidationLimits(limits), isCancelled: isCancelled)
         return validator.validate(data, schema: root)
+    }
+
+    /// Validates the complete supplied instance using an explicit resource profile.
+    /// This does not change schema-compilation or metadata-reader limits.
+    public func validate(_ data: LintMetadataNode, profile: LintSchemaValidationProfile,
+                         isCancelled: @escaping @Sendable () -> Bool = { false }) -> LintSchemaValidationResult {
+        var validator = NativeSchemaValidator(limits: profile.limits, isCancelled: isCancelled)
+        return validator.validate(data, schema: root)
+    }
+}
+
+/// Fixed resource ceilings for validating a complete native schema instance.
+/// Both profiles retain depth 32, at most 1,000 issues and cancellation checks.
+public enum LintSchemaValidationProfile: Hashable, Sendable {
+    /// The default: 65,536 decoded bytes, 10,000 nodes and 100,000 checks.
+    case standard
+    /// Explicit opt-in: 1 MiB decoded bytes, 100,000 nodes and 1,000,000 checks.
+    /// These are instance-data limits, not Markdown file-size guarantees.
+    case largeDocument
+
+    var limits: SchemaValidationLimits {
+        var limits = SchemaValidationLimits(LintDataLimits())
+        if self == .largeDocument {
+            limits.bytes = 1 << 20
+            limits.nodes = 100_000
+            limits.checks = 1_000_000
+        }
+        return limits
+    }
+}
+
+struct SchemaValidationLimits {
+    var bytes: Int
+    let depth: Int
+    var nodes: Int
+    let findings: Int
+    var checks: Int
+
+    init(_ limits: LintDataLimits) {
+        bytes = limits.bytes; depth = limits.depth; nodes = limits.nodes
+        findings = limits.findings; checks = limits.checks
     }
 }
 

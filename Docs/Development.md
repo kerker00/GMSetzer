@@ -117,19 +117,40 @@ limits, missing timing scopes and measured/release acceptance remain open.
 The development-tool minimum-Swift/Linux build/test/list gap is closed on main
 through PR #78; this does not authorize a benchmark campaign.
 
-The next schema-boundary follow-up, based on `11233c3`, distinguishes Markdown
+The initial schema-boundary checkpoint `ed31d28`, based on `11233c3`, distinguishes Markdown
 size from derived-instance size. Two generated files of exactly 5,000,000 bytes
 have one or 3,333 short headings and a large ordinary paragraph. The first
 validates completely; the second exceeds the existing 10,000-node allowance,
 matching independently supplied typed-instance validation. Eight targeted
-`DocumentSchemaLimitsTests` pass in Debug and Release on macOS / Swift 6.4.2.
+`DocumentSchemaLimitsTests` passed in Debug and Release on macOS / Swift 6.4.2.
 The full library suite, Linux and minimum-Swift checks were not repeated for
-this boundary-only follow-up. No runtime limits, validation semantics, frozen
-workloads or public APIs have changed.
-An explicit larger-instance resource profile is proposed separately (100,000
-nodes, 1 MiB decoded data and 1,000,000 checks, with existing defaults retained);
-the owner's scope decision is pending. This does not resolve the original
-native overload input's finding cap or workspace projection limit.
+that boundary-only checkpoint. It changed no runtime limits, validation
+semantics, frozen workloads or public APIs.
+The owner selected an explicit larger-instance profile on 14 December 2026.
+The active `feature/schema-large-document-profile` branch implements
+`LintSchemaValidationProfile.largeDocument`: 100,000 data nodes, 1 MiB decoded
+instance data and 1,000,000 validation checks, retaining depth 32 and 1,000 issues.
+`LintContext.schemaValidationProfile` defaults to `.standard`; the explicit
+`LintSchema.validate(data, profile:)` overload supports independent typed data.
+The legacy limits overload, metadata reader and schema compiler retain their
+existing limits. The selected profile governs both heading construction and
+the unchanged complete-instance validator; enum, agreements and unselected
+data are still checked. This does not resolve the original native overload
+input's finding cap or workspace projection limit.
+
+Validation on macOS arm64 / Swift 6.4.2 and Linux x86_64 (PowerG5) / Swift 6.4.3
+passes Debug and Release: 620 library tests plus 13 protected specification tests
+per configuration. Linux uses a hash-verified 242-file source-only archive;
+no development package, Git data or credentials are transferred. On macOS,
+the 28 development-tool tests pass in both configurations. The retained
+5,000,167-byte native prose input completes schema-only validation with the
+explicit larger profile, including through the workspace API; its standard
+context still retains the original overload outcome. All 200 existing default
+benchmark registrations list unchanged without sampling. Six DocC archives
+and the frozen API compatibility check pass (1,545 source declarations, additive).
+Full logs and SHA-256 manifests stay in ignored
+`.artifacts/schema-large-document-profile/`. New minimum-Swift, Apple/client
+and measured/release acceptance are not established by these checks.
 
 **1.1 GMSetzer Lint, in progress (unreleased).** On 4 December 2026 the owner
 selected comprehensive native linting as 1.1 and paused consuming-editor

@@ -85,7 +85,7 @@ let configuration = LintConfigurationCompiler.compile([
 let report = try LintAnalyzer.analyze(document, configuration: configuration)
 ```
 
-The current 1.1 implementation at `99a2f07` passes **618 tests in both Debug
+The 1.1 implementation at `99a2f07` passed **618 tests in both Debug
 and Release** on macOS / Swift 6.2.3 and Linux / Swift 6.2.0, including all 652
 protected CommonMark and 672 GFM examples. Maintenance tools in
 `Tools/SetzerTools` pass 111 tests on each OS; six DocC archives and the frozen
@@ -138,6 +138,11 @@ workspace/fix preflights. The retained footnote input now completes; dedicated
 list/quote footnote boundaries remain separate. The same PR moves full execution
 archives out of the current repository tree while preserving active contracts
 and independent test fixtures.
+The unreleased schema API also offers an explicit `.largeDocument` validation
+profile: 100,000 instance nodes, 1 MiB decoded data and 1,000,000 checks.
+It completes schema-only validation of the retained 5 MB prose input; the
+standard profile and that input's all-rule overload result are preserved.
+See the [schema profile contract](Docs/README.md#native-schema-subset).
 Timing measurements and the acceptance verdict remain pending. **The published release
 remains 1.0.0**, with three optional native
 analysis rules. See the [implementation status and release gates](Docs/Development.md#current-state).

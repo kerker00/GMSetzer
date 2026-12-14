@@ -1,12 +1,12 @@
 import SetzerSyntax
 
 struct NativeSchemaValidator {
-    let limits: LintDataLimits
+    let limits: SchemaValidationLimits
     let isCancelled: @Sendable () -> Bool
     private var remaining = 0
     private var issues: [LintDataIssue] = []
     private struct Stop: Error { let code: LintDataIssueCode }
-    init(limits: LintDataLimits, isCancelled: @escaping @Sendable () -> Bool) { self.limits = limits; self.isCancelled = isCancelled }
+    init(limits: SchemaValidationLimits, isCancelled: @escaping @Sendable () -> Bool) { self.limits = limits; self.isCancelled = isCancelled }
 
     private mutating func step(_ count: Int = 1) throws {
         if isCancelled() { throw Stop(code: .cancelled) }

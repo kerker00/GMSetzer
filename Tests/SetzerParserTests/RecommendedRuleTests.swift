@@ -50,12 +50,14 @@ func lintParser(_ extensions: [String] = []) -> MarkdownParser {
 func lintRecommended(_ source: String, rule: LintRuleID, options: LintObject = .empty,
                              extensions: [String] = [], expectedTitle: String? = nil,
                              expectedTimestamp: String? = nil, schema: LintSchema? = nil,
+                             schemaValidationProfile: LintSchemaValidationProfile = .standard,
                              tokenizer: LintTokenizer? = nil, lexicons: [String: [String]] = [:]) throws -> LintReport {
     let result = LintConfigurationCompiler.compile([LintConfigurationLayer(origin: "fixture", assignments: [
         LintRuleAssignment(selector: rule.rawValue, setting: LintRuleSetting(enabled: true, options: options))])])
     #expect(result.issues.isEmpty)
     var context = LintContext(); context.extensions = Set(extensions); context.dialect = .gfm
     context.expectedTitle = expectedTitle; context.expectedTimestamp = expectedTimestamp; context.schema = schema
+    context.schemaValidationProfile = schemaValidationProfile
     context.tokenizer = tokenizer; context.lexicons = lexicons
     return try LintAnalyzer.analyze(lintParser(extensions).parse(source), context: context, configuration: result.configuration)
 }

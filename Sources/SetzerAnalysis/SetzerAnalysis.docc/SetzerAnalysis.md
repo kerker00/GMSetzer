@@ -136,6 +136,7 @@ Applications can use the stable key/argument catalogue for other translations.
 - ``LintDataIssue``
 - ``LintDataIssueCode``
 - ``LintSchema``
+- ``LintSchemaValidationProfile``
 - ``LintSchemaReadResult``
 - ``LintSchemaValidationResult``
 
