@@ -127,7 +127,10 @@ The full library suite, Linux and minimum-Swift checks were not repeated for
 that boundary-only checkpoint. It changed no runtime limits, validation
 semantics, frozen workloads or public APIs.
 The owner selected an explicit larger-instance profile on 14 December 2026.
-The active `feature/schema-large-document-profile` branch implements
+[PR #79](https://github.com/kerker00/GMSetzer/pull/79) merged on 14 December 2026
+as `3dd3149`, adding the profile and CI follow-up below to main. Its merge tree
+matches reviewed `e8e864d`; runtime/test source still matches qualified `5907b7d`.
+It implements
 `LintSchemaValidationProfile.largeDocument`: 100,000 data nodes, 1 MiB decoded
 instance data and 1,000,000 validation checks, retaining depth 32 and 1,000 issues.
 `LintContext.schemaValidationProfile` defaults to `.standard`; the explicit
@@ -965,7 +968,7 @@ checkpoints' pending full-suite/Linux notes.
 
 #### WP25 restart checkpoint
 
-Checkpoint updated on 14 December 2026 after PR #78 merged the qualified development-tool follow-up:
+Checkpoint updated on 14 December 2026 after PR #79 merged the qualified explicit schema profile:
 
 - Repository: `GMSetzer`. PR #69 merged as `2404684`; its branch was cleaned up.
   The WP23b receipt at `75fde6a` remains immutable historical evidence.
@@ -1008,10 +1011,12 @@ Checkpoint updated on 14 December 2026 after PR #78 merged the qualified develop
   needs reviewed scope adoption before timing acceptance.
 - **Next:** follow [Remaining path to 1.1.0](#remaining-path-to-110). The
   workspace/fix preparations and derived-fact corrections are merged in PR #77.
-  Resolve the retained 5 MB prose finding/schema/projection bounds and missing
-  markdownlint/composed timing scopes, then integrate the reviewed matrix and
-  obtain explicit timing approval (WP25d4). The minimum-Swift development-tool
-  build/test/list checks are merged in PR #78. Measured acceptance and
+  Explicit large-instance schema validation is merged in PR #79 and passes the
+  retained 5 MB prose input in schema-only mode. Resolve the default prose
+  finding/projection boundaries and adopt the intended schema scope, fill missing
+  markdownlint/composed timing cases, then integrate the reviewed matrix and
+  obtain explicit timing approval (WP25d4). Minimum-Swift library/tool/DocC/API
+  qualification covers the PR #79 runtime. Measured acceptance and
   WP26 remain open. Raw run data stays outside Git.
 - Use Codex assistance trailers. Local restricted checks use a writable module
   cache under `/private/tmp` and `swift test --disable-sandbox`. Do not repeat

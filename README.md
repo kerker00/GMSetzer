@@ -140,8 +140,9 @@ workspace/fix preflights. The retained footnote input now completes; dedicated
 list/quote footnote boundaries remain separate. The same PR moves full execution
 archives out of the current repository tree while preserving active contracts
 and independent test fixtures.
-The unreleased schema API also offers an explicit `.largeDocument` validation
-profile: 100,000 instance nodes, 1 MiB decoded data and 1,000,000 checks.
+[PR #79](https://github.com/kerker00/GMSetzer/pull/79), merged as `3dd3149`, adds
+an explicit `.largeDocument` validation profile to the unreleased schema API:
+100,000 instance nodes, 1 MiB decoded data and 1,000,000 checks.
 It completes schema-only validation of the retained 5 MB prose input; the
 standard profile and that input's all-rule overload result are preserved.
 See the [schema profile contract](Docs/README.md#native-schema-subset).
