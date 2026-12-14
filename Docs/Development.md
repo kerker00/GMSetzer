@@ -85,6 +85,11 @@ directory named `development-check`: the development manifest now explicitly
 names its local `GMSetzer` dependency, fixing a reproduced failure when the
 parent checkout has another name. Effective dependency pins are printed because
 package-benchmark selects different dependency graphs by Swift toolchain.
+The optional tool matrix uses `macos-26-intel` and Ubuntu; the normal library
+and DocC jobs retain `macos-26`. The `development_tools_only` input can run just
+the tool matrix when unchanged library sources already have current evidence.
+This avoids another ARM runner allocation after GitHub cancelled the initial
+macOS tool job without assigning a runner; its first four sibling jobs passed.
 Only the GitHub development-tool runners install the Swift 6.2 `jemalloc`
 system dependency; no tools were installed on the owner's existing hosts.
 The Swift 6.2 development-tool jobs have not yet been dispatched; their
