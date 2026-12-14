@@ -13,7 +13,7 @@ let package = Package(
     name: "GMSetzerTools",
     platforms: [.macOS(.v15)],
     dependencies: [
-        .package(path: ".."),
+        .package(name: "GMSetzer", path: ".."),
         .package(url: "https://github.com/ordo-one/package-benchmark", from: "1.27.0"),
         .package(url: "https://github.com/swiftlang/swift-markdown", from: "0.9.0"),
         // cmark-gfm in C, the reference for parse speed.

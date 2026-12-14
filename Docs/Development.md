@@ -76,10 +76,43 @@ merged library and maintenance tools; they do not exercise the separate
 benchmark/development package in `Tools/Package.swift`. Full logs and their
 SHA-256 manifest remain in ignored `.artifacts/ci-swift62-99a2f07/`.
 
+The follow-up branch `ci/development-tools-swift62` adds opt-in development-tool
+checks to manual/reusable CI. `development_tools=true` includes them alongside
+the usual jobs; `development_tools_only=true` runs just the tool matrix when
+library sources already have current evidence. Defaults are unchanged. The
+extra tool job uses `macos-26-intel` with Xcode 26.2; library/DocC retain their
+ARM runners. Only the GitHub tool runners install the Swift 6.2 `jemalloc`
+dependency. The development manifest explicitly names its local `GMSetzer`
+dependency, fixing a reproduced failure in differently named checkouts; CI
+exercises that correction with the directory `development-check`.
+
+[Development-tool CI](https://github.com/kerker00/GMSetzer/actions/runs/49310133138)
+passed on 14 December 2026 at exact source
+`8a6ce1594768e7947b428faa7067e078c27f1269`. macOS Intel / Swift 6.2.3 and Linux
+x86_64 / Swift 6.2.0 each pass 27 tests in 11 suites in both Debug and Release.
+The Release driver builds and all six benchmark executables list the same 200
+cases: Parser 72, UTF8 36, Hardening 69, Lint 12, NativeLint 3 and FixLint 8.
+No sampling is performed. Committed dependency pins remain unchanged; CI logs
+record the effective Swift 6.2 graph (including package-benchmark 1.39.0 and
+swift-argument-parser 1.5.1).
+
+The [initial run](https://github.com/kerker00/GMSetzer/actions/runs/49305656751)
+at `ac3db6e` passed its four executed jobs: library Debug/Release and maintenance
+tools on both platforms, Linux development tools, and DocC/API. GitHub cancelled
+its ARM development-tool job without assigning a runner; a waiting retry was
+stopped before the Intel follow-up. Only CI/documentation changed between the
+two sources. Supplemental macOS arm64 / Swift 6.4.2 and native Linux x86_64
+(PowerG5) / Swift 6.4.3 checks also pass 27 tool tests in both configurations and
+list the same 200 cases. These are build/correctness checks, not performance
+acceptance or execution of every qualification probe at every input size.
+Full logs, failed attempts and SHA-256 manifests stay in ignored
+`.artifacts/ci-devtools-8a6ce15/`, `.artifacts/ci-devtools-ac3db6e/` and
+`.artifacts/development-tools-f5be19d/`.
+
 Published version remains 1.0.0. The retained 5 MB prose finding/schema/projection
-limits, missing timing scopes, benchmark/development tool minimum-Swift/Linux
-checks and measured/release acceptance remain open. No benchmark campaign is authorized by
-this merge.
+limits, missing timing scopes and measured/release acceptance remain open.
+The development-tool minimum-Swift/Linux build/test/list gap is closed on the
+follow-up branch; this does not authorize a benchmark campaign.
 
 **1.1 GMSetzer Lint, in progress (unreleased).** On 4 December 2026 the owner
 selected comprehensive native linting as 1.1 and paused consuming-editor
@@ -871,7 +904,7 @@ checkpoints' pending full-suite/Linux notes.
 
 #### WP25 restart checkpoint
 
-Checkpoint updated on 14 December 2026 after PR #77 merged and its minimum-Swift CI passed:
+Checkpoint updated on 14 December 2026 after PR #77 merged and the minimum-Swift development-tool follow-up passed:
 
 - Repository: `GMSetzer`. PR #69 merged as `2404684`; its branch was cleaned up.
   The WP23b receipt at `75fde6a` remains immutable historical evidence.
@@ -916,8 +949,9 @@ Checkpoint updated on 14 December 2026 after PR #77 merged and its minimum-Swift
   workspace/fix preparations and derived-fact corrections are merged in PR #77.
   Resolve the retained 5 MB prose finding/schema/projection bounds and missing
   markdownlint/composed timing scopes, then integrate the reviewed matrix and
-  obtain explicit timing approval (WP25d4). Benchmark/development tool
-  minimum-Swift/Linux checks, measured acceptance and WP26 remain open. Raw run data stays outside Git.
+  obtain explicit timing approval (WP25d4). The minimum-Swift development-tool
+  build/test/list checks pass on the follow-up branch. Measured acceptance and
+  WP26 remain open. Raw run data stays outside Git.
 - Use Codex assistance trailers. Local restricted checks use a writable module
   cache under `/private/tmp` and `swift test --disable-sandbox`. Do not repeat
   unchanged-source runs for documentation-only updates. The existing PowerG5

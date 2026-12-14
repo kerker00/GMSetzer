@@ -25,6 +25,16 @@ checkout may be required. Preserve historical validation records as history.
    including the direct driver for native Linux. Obtain the owner's confirmation before full benchmark runs
    or long test runs. CI does not run on pull requests; it runs for release
    tags and on manual dispatch, so local validation is the PR's evidence.
+   To include the separate `Tools/Package.swift` package in an authorized manual
+   run, use `gh workflow run ci.yml --ref <branch> -f development_tools=true`.
+   This adds Swift 6.2 macOS/Linux Debug and Release tool tests and Release
+   benchmark listings without sampling. The default CI run only checks the
+   library and `Tools/SetzerTools`. Development-tool jobs print their effective
+   dependency pins because package-benchmark uses a different graph on Swift 6.2.
+   If the library sources already have current qualification, use
+   `-f development_tools_only=true` to run just the development-tool matrix.
+   It uses an Intel macOS runner with Xcode 26.2 and an Ubuntu runner; the
+   normal library/DocC jobs retain their existing macOS ARM runner.
 4. Follow [feature-docs](.claude/skills/feature-docs/SKILL.md) to update the
    affected documentation with the implementation, including milestone,
    contract and validation changes.
