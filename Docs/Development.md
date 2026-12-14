@@ -153,6 +153,14 @@ Full logs and SHA-256 manifests stay in ignored
 `.artifacts/schema-large-document-profile/`. New minimum-Swift, Apple/client
 and measured/release acceptance are not established by these checks.
 
+Minimum-Swift CI at `7be7e71` passes its four executed library/tool jobs;
+the ARM DocC job receives no runner in two attempts. The follow-up moves only
+documentation execution to the existing Intel/Xcode 26.2 image and adds
+`documentation_only=true` for a targeted DocC/API dispatch. It takes precedence
+over tool inputs; defaults still run the library and documentation checks.
+Runtime/test source remains identical to `5907b7d`; the targeted documentation
+result is pending. No successful test job is repeated for this runner change.
+
 **1.1 GMSetzer Lint, in progress (unreleased).** On 4 December 2026 the owner
 selected comprehensive native linting as 1.1 and paused consuming-editor
 implementation until it is ready; Vale is excluded. The
