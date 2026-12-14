@@ -138,7 +138,8 @@ the unchanged complete-instance validator; enum, agreements and unselected
 data are still checked. This does not resolve the original native overload
 input's finding cap or workspace projection limit.
 
-Validation on macOS arm64 / Swift 6.4.2 and Linux x86_64 (PowerG5) / Swift 6.4.3
+Validation of runtime/test source `5907b7d` on macOS arm64 / Swift 6.4.2 and
+Linux x86_64 (PowerG5) / Swift 6.4.3
 passes Debug and Release: 620 library tests plus 13 protected specification tests
 per configuration. Linux uses a hash-verified 242-file source-only archive;
 no development package, Git data or credentials are transferred. On macOS,
