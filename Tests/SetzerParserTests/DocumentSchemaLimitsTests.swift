@@ -41,6 +41,24 @@ struct DocumentSchemaLimitsTests {
         }
     }
 
+    @Test(arguments: [1, 3333])
+    func fiveMegabyteSourceStillUsesTheDerivedInstanceAllowance(headings: Int) throws {
+        let rule = try schema([("type", .string("object"))])
+        let prefix = String(repeating: "# H\n", count: headings) + "\n"
+        let source = prefix + String(repeating: "p", count: 5_000_000 - prefix.utf8.count - 1) + "\n"
+        #expect(source.utf8.count == 5_000_000)
+        let reference = rule.validate(instance(Array(repeating: "H", count: headings)))
+        let result = try report(source, schema: rule)
+        #expect(reference.isComplete == (headings == 1))
+        #expect((result.completeness == .complete) == reference.isComplete)
+        #expect(result.findings.isEmpty)
+        #expect(result.skippedRules.isEmpty == reference.isComplete)
+        if !reference.isComplete {
+            #expect(reference.stopReason == .limitExceeded)
+            #expect(result.skippedRules.contains { $0.rule == .documentSchema && $0.reason == .unsupportedSyntax })
+        }
+    }
+
     @Test func metadataStillConsumesTheSharedNodeAllowance() throws {
         // 9,998 heading/root nodes fit alone. A metadata object with two
         // scalar values takes the unchanged whole-instance total to 10,001.

@@ -1880,6 +1880,13 @@ Heading text is the existing plain-text projection; each derived value points
 to the original heading range. No filename or application-specific kind is
 inferred. The same compiled schema can validate a caller's own typed kind data.
 
+The data limits apply to that complete derived instance, rather than Markdown
+file size. A 5 MB file with one short heading and a large ordinary paragraph can
+fit; 3,333 headings exceed the 10,000-node limit even in a much smaller file
+(two root/array nodes plus three per heading, before metadata). The shared
+65,536-byte allowance includes decoded heading titles and member names. A
+permissive schema does not bypass these limits or omit unselected headings.
+
 ```swift
 let definition = LintValue.object(LintObject([
     ("type", .string("object")),

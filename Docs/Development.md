@@ -117,6 +117,20 @@ limits, missing timing scopes and measured/release acceptance remain open.
 The development-tool minimum-Swift/Linux build/test/list gap is closed on main
 through PR #78; this does not authorize a benchmark campaign.
 
+The next schema-boundary follow-up, based on `11233c3`, distinguishes Markdown
+size from derived-instance size. Two generated files of exactly 5,000,000 bytes
+have one or 3,333 short headings and a large ordinary paragraph. The first
+validates completely; the second exceeds the existing 10,000-node allowance,
+matching independently supplied typed-instance validation. Eight targeted
+`DocumentSchemaLimitsTests` pass in Debug and Release on macOS / Swift 6.4.2.
+The full library suite, Linux and minimum-Swift checks were not repeated for
+this boundary-only follow-up. No runtime limits, validation semantics, frozen
+workloads or public APIs have changed.
+An explicit larger-instance resource profile is proposed separately (100,000
+nodes, 1 MiB decoded data and 1,000,000 checks, with existing defaults retained);
+the owner's scope decision is pending. This does not resolve the original
+native overload input's finding cap or workspace projection limit.
+
 **1.1 GMSetzer Lint, in progress (unreleased).** On 4 December 2026 the owner
 selected comprehensive native linting as 1.1 and paused consuming-editor
 implementation until it is ready; Vale is excluded. The
