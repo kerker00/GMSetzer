@@ -76,8 +76,11 @@ merged library and maintenance tools; they do not exercise the separate
 benchmark/development package in `Tools/Package.swift`. Full logs and their
 SHA-256 manifest remain in ignored `.artifacts/ci-swift62-99a2f07/`.
 
-The follow-up branch `ci/development-tools-swift62` adds opt-in development-tool
-checks to manual/reusable CI. `development_tools=true` includes them alongside
+[PR #78](https://github.com/kerker00/GMSetzer/pull/78) merged on 14 December 2026
+as `51e18ef`, adding opt-in development-tool checks to manual/reusable CI and
+the checkout-directory fix below. The merge tree matches reviewed `aed7f5e`;
+its changes after tested `8a6ce15` are documentation only.
+`development_tools=true` includes the tool checks alongside
 the usual jobs; `development_tools_only=true` runs just the tool matrix when
 library sources already have current evidence. Defaults are unchanged. The
 extra tool job uses `macos-26-intel` with Xcode 26.2; library/DocC retain their
@@ -111,8 +114,8 @@ Full logs, failed attempts and SHA-256 manifests stay in ignored
 
 Published version remains 1.0.0. The retained 5 MB prose finding/schema/projection
 limits, missing timing scopes and measured/release acceptance remain open.
-The development-tool minimum-Swift/Linux build/test/list gap is closed on the
-follow-up branch; this does not authorize a benchmark campaign.
+The development-tool minimum-Swift/Linux build/test/list gap is closed on main
+through PR #78; this does not authorize a benchmark campaign.
 
 **1.1 GMSetzer Lint, in progress (unreleased).** On 4 December 2026 the owner
 selected comprehensive native linting as 1.1 and paused consuming-editor
@@ -904,7 +907,7 @@ checkpoints' pending full-suite/Linux notes.
 
 #### WP25 restart checkpoint
 
-Checkpoint updated on 14 December 2026 after PR #77 merged and the minimum-Swift development-tool follow-up passed:
+Checkpoint updated on 14 December 2026 after PR #78 merged the qualified development-tool follow-up:
 
 - Repository: `GMSetzer`. PR #69 merged as `2404684`; its branch was cleaned up.
   The WP23b receipt at `75fde6a` remains immutable historical evidence.
@@ -950,7 +953,7 @@ Checkpoint updated on 14 December 2026 after PR #77 merged and the minimum-Swift
   Resolve the retained 5 MB prose finding/schema/projection bounds and missing
   markdownlint/composed timing scopes, then integrate the reviewed matrix and
   obtain explicit timing approval (WP25d4). The minimum-Swift development-tool
-  build/test/list checks pass on the follow-up branch. Measured acceptance and
+  build/test/list checks are merged in PR #78. Measured acceptance and
   WP26 remain open. Raw run data stays outside Git.
 - Use Codex assistance trailers. Local restricted checks use a writable module
   cache under `/private/tmp` and `swift test --disable-sandbox`. Do not repeat

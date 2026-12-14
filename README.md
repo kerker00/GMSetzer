@@ -91,9 +91,15 @@ protected CommonMark and 672 GFM examples. Maintenance tools in
 `Tools/SetzerTools` pass 111 tests on each OS; six DocC archives and the frozen
 1.0 API compatibility check also pass.
 [Minimum-toolchain CI](https://github.com/kerker00/GMSetzer/actions/runs/49154582476)
-completed successfully on 13 December 2026. The separate benchmark/development
-package in `Tools/Package.swift` was not exercised by this run.
-The separate
+completed successfully on 13 December 2026.
+
+The separate benchmark/development package in `Tools/Package.swift` also passes
+[minimum-toolchain CI](https://github.com/kerker00/GMSetzer/actions/runs/49310133138)
+at `8a6ce15`: 27 tests in Debug and Release on both macOS Intel / Swift 6.2.3
+and Linux / Swift 6.2.0, plus listings of all 200 benchmark cases without sampling.
+This opt-in CI and the checkout-directory fix merged through
+[PR #78](https://github.com/kerker00/GMSetzer/pull/78) as `51e18ef`;
+performance acceptance remains open. The separate
 [WP24 evidence](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/reference-acceptance/validation.json) retains
 all seven reference runs at their recorded source and the 53-rule compatibility profile.
 
