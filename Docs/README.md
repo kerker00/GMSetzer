@@ -1880,6 +1880,35 @@ Heading text is the existing plain-text projection; each derived value points
 to the original heading range. No filename or application-specific kind is
 inferred. The same compiled schema can validate a caller's own typed kind data.
 
+The data limits apply to that complete derived instance, rather than Markdown
+file size. A 5 MB file with one short heading and a large ordinary paragraph can
+fit; with the default profile, 3,333 headings exceed the 10,000-node limit even
+in a much smaller file (two root/array nodes plus three per heading, before
+metadata). The standard profile's shared 65,536-byte allowance includes decoded
+heading titles and member names. A permissive schema does not bypass these
+limits or omit unselected headings.
+
+For a larger complete instance, explicitly select
+`context.schemaValidationProfile = .largeDocument`. Independent typed data uses
+`schema.validate(data, profile: .largeDocument)`. The default is `.standard`;
+the existing `validate(data, limits:)` overload retains its clamped limits.
+
+| Validation profile | Decoded data bytes | Data nodes | Validation checks |
+| --- | ---: | ---: | ---: |
+| `.standard` | 65,536 | 10,000 | 100,000 |
+| `.largeDocument` | 1,048,576 (1 MiB) | 100,000 | 1,000,000 |
+
+Both profiles retain depth 32, at most 1,000 issues, cancellation and full-instance
+validation, including unselected fields, enum and agreements. Heading construction
+uses the selected instance allowance before allocating title output. Metadata
+reading and schema compilation keep their separate `LintDataLimits`; choosing a
+larger validation profile does not make oversized front matter or schemas valid.
+These are resource ceilings, not a guarantee for every file of a given size.
+Other rule limits, finding retention and workspace projection budgets remain
+independent. The retained native 5 MB overload input remains partial with its
+original default context; explicit schema-only validation can use the larger
+profile without changing that control or its source bytes.
+
 ```swift
 let definition = LintValue.object(LintObject([
     ("type", .string("object")),

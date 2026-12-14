@@ -3,6 +3,24 @@ import GMSetzer
 import Testing
 
 struct NativeLintWorkloadTests {
+    @Test func explicitLargeSchemaProfileCompletesTheRetainedFiveMegabyteInstance() throws {
+        let source = NativeLintWorkload.document(minimumBytes: 5_000_000)
+        #expect(source.utf8.count == 5_000_167)
+        let document = try NativeLintWorkload.parser().parse(source)
+        #expect(document.diagnostics.isEmpty)
+        var context = NativeLintWorkload.context(for: document)
+        context.schemaValidationProfile = .largeDocument
+        let snapshot = LintWorkspaceSnapshot(documents: [
+            .init(key: NativeLintWorkload.key, document: document, context: context),
+        ], isComplete: true)
+        let result = try LintWorkspaceAnalyzer.analyze(snapshot,
+            configuration: NativeLintWorkload.configuration(rules: [.documentSchema]).configuration)
+        let report = try #require(result.documents.first?.report)
+        #expect(result.completeness == .complete && result.documents.count == 1 && result.codedIssues.isEmpty)
+        #expect(report.completeness == .complete && report.findings.isEmpty && report.skippedRules.isEmpty)
+        #expect(report.directiveIssues.isEmpty)
+    }
+
     @Test func explicitHostProfileSelectsEveryNativeRule() throws {
         let source = NativeLintWorkload.document(minimumBytes: 1024)
         #expect(source == NativeLintWorkload.document(minimumBytes: 1024))

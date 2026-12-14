@@ -34,7 +34,11 @@ checkout may be required. Preserve historical validation records as history.
    If the library sources already have current qualification, use
    `-f development_tools_only=true` to run just the development-tool matrix.
    It uses an Intel macOS runner with Xcode 26.2 and an Ubuntu runner; the
-   normal library/DocC jobs retain their existing macOS ARM runner.
+   normal library tests retain their existing macOS ARM runner.
+   To repeat only the six documentation builds and frozen API check after
+   unchanged runtime sources are qualified, use `-f documentation_only=true`.
+   This mode takes precedence over the development-tool inputs. Documentation
+   uses the same Intel/Xcode 26.2 image to avoid ARM runner allocation failures.
 4. Follow [feature-docs](.claude/skills/feature-docs/SKILL.md) to update the
    affected documentation with the implementation, including milestone,
    contract and validation changes.

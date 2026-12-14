@@ -85,17 +85,19 @@ let configuration = LintConfigurationCompiler.compile([
 let report = try LintAnalyzer.analyze(document, configuration: configuration)
 ```
 
-The current 1.1 implementation at `99a2f07` passes **618 tests in both Debug
-and Release** on macOS / Swift 6.2.3 and Linux / Swift 6.2.0, including all 652
+The 1.1 implementation at `7be7e71` passes **633 tests in both Debug
+and Release** on macOS ARM / Swift 6.2.3 and Linux / Swift 6.2.0, including all 652
 protected CommonMark and 672 GFM examples. Maintenance tools in
-`Tools/SetzerTools` pass 111 tests on each OS; six DocC archives and the frozen
-1.0 API compatibility check also pass.
-[Minimum-toolchain CI](https://github.com/kerker00/GMSetzer/actions/runs/49154582476)
-completed successfully on 13 December 2026.
+`Tools/SetzerTools` pass 111 tests on each OS in the
+[runtime/tool CI](https://github.com/kerker00/GMSetzer/actions/runs/49354466423).
+Six DocC archives and the frozen 1.0 API compatibility check pass in the
+[targeted documentation follow-up](https://github.com/kerker00/GMSetzer/actions/runs/49362117887)
+at `a08880f`, with identical runtime/test sources. Its Intel/Xcode 26.2 runner
+replaces two unassigned ARM DocC attempts; all four executed runtime/tool jobs passed.
 
 The separate benchmark/development package in `Tools/Package.swift` also passes
-[minimum-toolchain CI](https://github.com/kerker00/GMSetzer/actions/runs/49310133138)
-at `8a6ce15`: 27 tests in Debug and Release on both macOS Intel / Swift 6.2.3
+[minimum-toolchain CI](https://github.com/kerker00/GMSetzer/actions/runs/49354466423)
+at `7be7e71`: 28 tests in Debug and Release on both macOS Intel / Swift 6.2.3
 and Linux / Swift 6.2.0, plus listings of all 200 benchmark cases without sampling.
 This opt-in CI and the checkout-directory fix merged through
 [PR #78](https://github.com/kerker00/GMSetzer/pull/78) as `51e18ef`;
@@ -138,6 +140,11 @@ workspace/fix preflights. The retained footnote input now completes; dedicated
 list/quote footnote boundaries remain separate. The same PR moves full execution
 archives out of the current repository tree while preserving active contracts
 and independent test fixtures.
+The unreleased schema API also offers an explicit `.largeDocument` validation
+profile: 100,000 instance nodes, 1 MiB decoded data and 1,000,000 checks.
+It completes schema-only validation of the retained 5 MB prose input; the
+standard profile and that input's all-rule overload result are preserved.
+See the [schema profile contract](Docs/README.md#native-schema-subset).
 Timing measurements and the acceptance verdict remain pending. **The published release
 remains 1.0.0**, with three optional native
 analysis rules. See the [implementation status and release gates](Docs/Development.md#current-state).

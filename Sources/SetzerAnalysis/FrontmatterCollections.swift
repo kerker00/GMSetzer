@@ -143,7 +143,8 @@ extension RecommendedRule {
         // adds an object plus its level and text. This necessary lower bound
         // excludes metadata, which the unchanged validator still accounts for.
         // Reject certain overflow before projecting any heading text.
-        let limits = LintDataLimits()
+        let profile = facts.context.schemaValidationProfile
+        let limits = profile.limits
         let maximumHeadings = (limits.nodes - 2) / 3
         var headingCount = 0
         for index in facts.nodes(.heading) {
@@ -177,7 +178,7 @@ extension RecommendedRule {
         }
         let all = SourceRange(0, facts.document.source.count)
         members.append(.init(name: "headings", range: all, node: .init(.array(headings), range: all)))
-        let result = schema.validate(.init(.object(members), range: all), isCancelled: sink.isCancelled)
+        let result = schema.validate(.init(.object(members), range: all), profile: profile, isCancelled: sink.isCancelled)
         if result.stopReason == .cancelled { throw LintStop.cancelled }
         guard result.isComplete else { throw LintUnsupportedSyntax(.schemaValidationStopped, arguments: ["status": .string(result.stopReason?.rawValue ?? "incomplete")]) }
         for issue in result.issues { try emit(issue.range ?? all, setting: setting, sink: &sink, findingMessage: issue.message) }
