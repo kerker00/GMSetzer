@@ -85,12 +85,15 @@ let configuration = LintConfigurationCompiler.compile([
 let report = try LintAnalyzer.analyze(document, configuration: configuration)
 ```
 
-The corrected 1.1 implementation passes **592 tests in both Debug and Release**
-on macOS arm64 / Swift 6.2.3 and Linux x86_64 / Swift 6.2.0, including all 652
-protected CommonMark and 672 GFM examples. Repository tools pass 103 tests on
-each OS; six DocC archives and the frozen 1.0 API check pass.
-[Minimum-toolchain evidence](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/platforms/wp25a-execution.json)
-identifies the tested commit, merged through PR #70 as `dc199f5`. The separate
+The current 1.1 implementation at `99a2f07` passes **618 tests in both Debug
+and Release** on macOS / Swift 6.2.3 and Linux / Swift 6.2.0, including all 652
+protected CommonMark and 672 GFM examples. Maintenance tools in
+`Tools/SetzerTools` pass 111 tests on each OS; six DocC archives and the frozen
+1.0 API compatibility check also pass.
+[Minimum-toolchain CI](https://github.com/kerker00/GMSetzer/actions/runs/49154582476)
+completed successfully on 13 December 2026. The separate benchmark/development
+package in `Tools/Package.swift` was not exercised by this run.
+The separate
 [WP24 evidence](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/reference-acceptance/validation.json) retains
 all seven reference runs at their recorded source and the 53-rule compatibility profile.
 
