@@ -76,6 +76,33 @@ merged library and maintenance tools; they do not exercise the separate
 benchmark/development package in `Tools/Package.swift`. Full logs and their
 SHA-256 manifest remain in ignored `.artifacts/ci-swift62-99a2f07/`.
 
+The follow-up branch `ci/development-tools-swift62` adds an opt-in
+`development_tools` input to the manual/reusable CI workflow. It tests the
+separate development package in Debug and Release on both Swift 6.2 runners,
+then lists all six Release benchmark executables through the direct driver
+without sampling. Default CI behavior is unchanged. The job checks out into a
+directory named `development-check`: the development manifest now explicitly
+names its local `GMSetzer` dependency, fixing a reproduced failure when the
+parent checkout has another name. Effective dependency pins are printed because
+package-benchmark selects different dependency graphs by Swift toolchain.
+Only the GitHub development-tool runners install the Swift 6.2 `jemalloc`
+system dependency; no tools were installed on the owner's existing hosts.
+The Swift 6.2 development-tool jobs have not yet been dispatched; their
+qualification remains open until actual results are available.
+
+Development-tool checks on 14 December 2026 use base `f5be19d` plus the explicit
+local dependency-name correction above. macOS arm64 / Swift 6.4.2 and native
+Linux x86_64 (PowerG5) / Swift 6.4.3 each pass 27 tests in Debug and Release
+(20 workload tests in seven suites and seven reference tests in four suites).
+The Release `BenchmarkTool` builds on both hosts; all six benchmark executables
+list the same 200 cases without sampling: Parser 72, UTF8 36, Hardening 69,
+Lint 12, NativeLint 3 and FixLint 8. The Linux checkout retains its distinct
+directory name, exercising the package-name correction. Library sources, frozen
+input contracts and dependency pins are unchanged. Full logs, failed initial
+attempts and a SHA-256 manifest stay in ignored
+`.artifacts/development-tools-f5be19d/`; these are build/correctness checks,
+not performance acceptance.
+
 Published version remains 1.0.0. The retained 5 MB prose finding/schema/projection
 limits, missing timing scopes, benchmark/development tool minimum-Swift/Linux
 checks and measured/release acceptance remain open. No benchmark campaign is authorized by

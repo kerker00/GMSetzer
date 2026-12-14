@@ -5,12 +5,81 @@ name: CI
 # manual dispatch, e.g. `gh workflow run ci.yml --ref main`.
 on:
   workflow_dispatch:
+    inputs:
+      development_tools:
+        description: Build, test and list development benchmarks without sampling
+        type: boolean
+        default: false
   workflow_call:
+    inputs:
+      development_tools:
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 jobs:
+  development-tools:
+    if: inputs.development_tools
+    name: Development tools / Swift 6.2 / ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-26, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          # Exercise the explicitly named local dependency outside a GMSetzer directory.
+          path: development-check
+      - name: Select Xcode 26.2
+        if: runner.os == 'macOS'
+        run: echo 'DEVELOPER_DIR=/Applications/Xcode_26.2.app/Contents/Developer' >> "$GITHUB_ENV"
+      - name: Install Swift 6.2
+        if: runner.os == 'Linux'
+        uses: swift-actions/setup-swift@7ca6abe6b3b0e8b5421b88be48feee39cbf52c6a # v2.4.0
+        with:
+          swift-version: '6.2.0'
+      - name: Report toolchain
+        run: swift --version
+      - name: Install Swift 6.2 benchmark allocator on macOS
+        if: runner.os == 'macOS'
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: '1'
+        run: |
+          brew list --versions jemalloc >/dev/null 2>&1 || brew install jemalloc
+          echo "PKG_CONFIG_PATH=$(brew --prefix jemalloc)/lib/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}" >> "$GITHUB_ENV"
+      - name: Install Swift 6.2 benchmark allocator on Linux
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libjemalloc-dev
+      - name: Test development tools in Debug and Release
+        working-directory: development-check
+        run: |
+          swift test --package-path Tools
+          swift test --package-path Tools -c release
+      - name: List Release benchmarks without sampling
+        working-directory: development-check
+        run: |
+          swift build --package-path Tools -c release --product BenchmarkTool
+          bin=$(swift build --package-path Tools -c release --show-bin-path)
+          for target in ParserBenchmarks UTF8Benchmarks HardeningBenchmarks LintBenchmarks NativeLintBenchmarks FixLintBenchmarks; do
+            "$bin/BenchmarkTool" --command list --format markdown --grouping benchmark \
+              --baseline-storage-path "$RUNNER_TEMP/gmsetzer-tool-list" --no-progress \
+              --targets "$target" --benchmark-executable-paths "$bin/$target"
+          done
+      - name: Report effective development dependency pins
+        if: always()
+        working-directory: development-check
+        # package-benchmark selects a different dependency graph on Swift 6.2.
+        run: |
+          cat Tools/Package.resolved
+          git diff -- Tools/Package.resolved
+
   test:
     name: Swift 6.2 / ${{ matrix.os }}
     strategy:
