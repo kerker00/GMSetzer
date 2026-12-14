@@ -57,8 +57,8 @@ raw logs stay in ignored `.artifacts/cleanup`.
 [PR #77](https://github.com/kerker00/GMSetzer/pull/77) merged on
 13 December 2026 as `2c47a19`. WP25d3c workspace inputs, WP25d3d fix workloads, footnote paragraph support, structural section facts,
 bounded schema/section heading text and the two final review corrections are
-now on main. Repository-wide artifact cleanup is also merged: the versioned
-tree has 375 files (about 5.7 MB), with raw execution data in the verified archive
+now on main. Repository-wide artifact cleanup is also merged: that cleanup left
+375 versioned files (about 5.7 MB), with raw execution data in the verified archive
 and only active contracts/compact provenance retained. The merge tree has the
 same bytes as reviewed `15b5f57`; no new code qualification is inferred from merge.
 
@@ -83,8 +83,8 @@ its changes after tested `8a6ce15` are documentation only.
 `development_tools=true` includes the tool checks alongside
 the usual jobs; `development_tools_only=true` runs just the tool matrix when
 library sources already have current evidence. Defaults are unchanged. The
-extra tool job uses `macos-26-intel` with Xcode 26.2; library/DocC retain their
-ARM runners. Only the GitHub tool runners install the Swift 6.2 `jemalloc`
+extra tool job uses `macos-26-intel` with Xcode 26.2; library validation retains
+ARM, while the schema follow-up below moves DocC to Intel. Only the GitHub tool runners install the Swift 6.2 `jemalloc`
 dependency. The development manifest explicitly names its local `GMSetzer`
 dependency, fixing a reproduced failure in differently named checkouts; CI
 exercises that correction with the directory `development-check`.
@@ -153,13 +153,27 @@ Full logs and SHA-256 manifests stay in ignored
 `.artifacts/schema-large-document-profile/`. New minimum-Swift, Apple/client
 and measured/release acceptance are not established by these checks.
 
-Minimum-Swift CI at `7be7e71` passes its four executed library/tool jobs;
-the ARM DocC job receives no runner in two attempts. The follow-up moves only
-documentation execution to the existing Intel/Xcode 26.2 image and adds
-`documentation_only=true` for a targeted DocC/API dispatch. It takes precedence
-over tool inputs; defaults still run the library and documentation checks.
-Runtime/test source remains identical to `5907b7d`; the targeted documentation
-result is pending. No successful test job is repeated for this runner change.
+Minimum-Swift qualification completed on 14 December 2026. The
+[runtime/tool CI](https://github.com/kerker00/GMSetzer/actions/runs/49354466423)
+at exact head `7be7e7120eff8415203b0896a635307f0474a51c` passes all four executed
+jobs: macOS ARM / Swift 6.2.3 and Linux / Swift 6.2.0 each pass 633 library/spec
+tests in Debug and Release plus 111 maintenance-tool tests. The development
+package passes 28 tests in both configurations on macOS Intel / Swift 6.2.3 and
+Linux / Swift 6.2.0; all 200 benchmark registrations are retained without sampling.
+Its ARM DocC job receives no runner in two attempts; neither executes a step.
+
+The [targeted documentation follow-up](https://github.com/kerker00/GMSetzer/actions/runs/49362117887)
+at `a08880f7b0faaf11a1dd7c889ab6e6106b9dfa4e` passes all six DocC archives with
+warnings as errors and frozen API compatibility (1,545 source declarations)
+on Intel/Xcode 26.2 / Swift 6.2.3. Only CI/documentation changes between the two
+heads; runtime/test source remains identical to `5907b7d`. The workflow adds
+`documentation_only=true` for targeted qualification after unchanged runtime
+sources have current evidence. It takes precedence over tool inputs; defaults
+still run library and documentation checks. No successful test job is repeated
+for this runner change. Raw logs, allocation-failure evidence and SHA-256
+manifests stay in ignored `.artifacts/schema-profile-ci-7be7e71/` and
+`.artifacts/schema-profile-docc-a08880f/`. Apple/client and measured/release
+acceptance remain open.
 
 **1.1 GMSetzer Lint, in progress (unreleased).** On 4 December 2026 the owner
 selected comprehensive native linting as 1.1 and paused consuming-editor
