@@ -116,8 +116,10 @@ Published version remains 1.0.0. The release acceptance tools merged in
 [PR #80](https://github.com/kerker00/GMSetzer/pull/80) as `515b576`, adding the
 missing executable scopes and a guarded 35-case contract. Swift 6.2 macOS/Linux
 build/test/list qualification passes at `8430a09` (details below). The retained
-5 MB native-prose finding/projection boundary, matrix/campaign approval and
-measured/release acceptance remain open; no campaign is authorized by this merge.
+5 MB native-prose finding/projection boundary was explicitly accepted as a known
+release limitation before the first approved campaign at `5a13620`. That campaign
+completed all 105 repetitions: 20 cases pass, 12 miss time budgets and three off
+controls need finer timing export. Performance/release acceptance remains open.
 
 The initial schema-boundary checkpoint `ed31d28`, based on `11233c3`, distinguishes Markdown
 size from derived-instance size. Two generated files of exactly 5,000,000 bytes
@@ -1014,9 +1016,11 @@ Checkpoint updated on 14 December 2026 after PR #79 merged the qualified explici
 - **Next:** follow [Remaining path to 1.1.0](#remaining-path-to-110). The
   workspace/fix preparations and derived-fact corrections are merged in PR #77.
   Explicit large-instance schema validation is merged in PR #79 and passes the
-  retained 5 MB prose input in schema-only mode. Resolve the default prose
-  finding/projection boundaries and adopt the intended schema scope and exact
-  measurement matrix, then obtain explicit timing approval (WP25d4). The missing
+  retained 5 MB prose input in schema-only mode. Preserve the owner-approved
+  native-prose limitation and isolate the measured time/precision failures.
+  The approved WP25d4 campaign at
+  `5a13620` now identifies the concrete remaining blockers: compatibility/native
+  latency in 12 cases and off-control export precision in three. The missing
   executable scopes and guarded runner are merged in PR #80, with all 35 eligible
   cases and minimum-Swift macOS/Linux tool checks passing. Minimum-Swift library/tool/DocC/API
   qualification covers the PR #79 runtime. Measured acceptance and
@@ -1358,7 +1362,7 @@ Keep the remaining work compact and source-scoped:
 | WP25a | Minimum Swift: full Debug/Release library/spec tests and tool tests on the existing macOS/Linux CI matrix; DocC/API with its actual toolchain recorded. | Passed at `305e856`, CI `48781174188`; PR #70 merged as `dc199f5` |
 | WP25b | Build the declared Apple targets with available SDKs and deployment floors. Keep build proof separate from minimum-OS runtime/UI proof. | Seven Release variants passed at `2a1ef33`; PR #71 merged as `5d142ff` |
 | WP25c | Build an independent consumer from anonymous HTTPS at an exact public revision, outside this workspace and without sibling-checkout dependencies. | Passed locally at public revision `5d142ff`, seven API groups in Debug/Release; PR #72 merged as `bec65bd` |
-| WP25d | Freeze full-document inputs and runtime identity; measure recommended/all-rule, workspace and fix costs in their declared scopes. Close the full 5 MB gate without treating a finding-limited pass as complete or widening the ceilings. | WP25d1/d2/d3a/d3b merged; d3c/d3d and d3e1–e5 corrections merged in PR #77 (`2c47a19`). The 35-case release matrix and guarded document/workspace/fix driver merged in PR #80 (`515b576`), with minimum-Swift macOS/Linux qualification passing. Retained prose boundaries and explicit matrix/campaign approval remain open; no measured verdict. |
+| WP25d | Freeze full-document inputs and runtime identity; measure recommended/all-rule, workspace and fix costs in their declared scopes. Close the full 5 MB gate without treating a finding-limited pass as complete or widening the ceilings. | WP25d1/d2/d3a/d3b merged; d3c/d3d and d3e1–e5 corrections merged in PR #77 (`2c47a19`). The 35-case release matrix and guarded document/workspace/fix driver merged in PR #80 (`515b576`), with minimum-Swift macOS/Linux qualification passing. The owner approved the unchanged matrix and documented native-prose 5 MB boundary. The first 105-repeat campaign at `5a13620` completed: 20 cases pass, 12 exceed time budgets and three off controls remain unqualified due to rounded-zero export. Overall acceptance fails. |
 
 #### Remaining path to 1.1.0
 
@@ -1377,22 +1381,23 @@ ignored `.artifacts/` or the explicit external archive.
 
 | Order / packet | Concrete work | Completion criterion |
 | --- | --- | --- |
-| 1 — WP25d3c workspace inputs | Independently generate and freeze deterministic 1,000/10,000-document workspaces with declared sizes, links/fragments, metadata, generated-region facts and complete supplied context. Separate caller loading from graph/fact construction and analysis. Add preflight/list-only driver validation and define peak-RSS collection. | Merged in PR #77 (`2c47a19`): both sizes complete; frozen hashes, configuration, graph, findings and phase/RSS boundaries. No timing verdict. |
-| 2 — WP25d3d fix inputs | Freeze advisory fix-plan and fix-all workloads separately. Include multi-file plans, conflicts/stale inputs and bounded convergence. Define setup, parsing/reparsing, planning, application and repeated-analysis costs explicitly. | Merged in PR #77 (`2c47a19`): 16 workload/control cases and eight separate benchmark registrations, frozen plan/output/history hashes and phase boundaries. Measured acceptance pending. |
-| 3 — WP25d3e coverage decision | Review the entire proposed matrix: recommended, native defaults, markdownlint compatibility, workspace, fixes and composed services. Review the narrow code-heavy candidate separately. Resolve the prose-heavy finding-limit and footnote-projection gaps: implement required corrections in separate small PRs, or obtain an explicit owner decision on precisely documented release boundaries compatible with the mandatory gates. | Scoped review and separate corrections are merged through PR #77; remaining scope decisions and implementation work stay open. Missing cases and unsupported/partial results still block readiness. No release boundary, higher allowance or replacement of prose coverage has been approved. |
-| 4 — WP25d4a measurement readiness | Assemble the exact case list and budgets, repeat counts, host/toolchain, time/memory metrics and failure criteria. Build/list the final committed drivers; validate new Tools code with minimum Swift 6.2 and Linux using existing authorized CI/hosts. Obtain additional transfer consent if Tools must be sent to PowerG5. | Clean committed source, frozen contracts and passing eligible preflights; measurement matrix and concrete campaign receive explicit owner approval. Prior source-transfer consent does not cover Tools. |
+| 1 — WP25d3c workspace inputs | Independently generate and freeze deterministic 1,000/10,000-document workspaces with declared sizes, links/fragments, metadata, generated-region facts and complete supplied context. Separate caller loading from graph/fact construction and analysis. Add preflight/list-only driver validation and define peak-RSS collection. | Merged in PR #77 (`2c47a19`): both sizes complete; frozen hashes, configuration, graph, findings and phase/RSS boundaries. Both declared workspace scopes pass time/RSS budgets in the approved 15 December campaign below. |
+| 2 — WP25d3d fix inputs | Freeze advisory fix-plan and fix-all workloads separately. Include multi-file plans, conflicts/stale inputs and bounded convergence. Define setup, parsing/reparsing, planning, application and repeated-analysis costs explicitly. | Merged in PR #77 (`2c47a19`): 16 workload/control cases and eight separate benchmark registrations, frozen plan/output/history hashes and phase boundaries. All eight positive measured scopes pass in the approved 15 December campaign below. |
+| 3 — WP25d3e coverage decision | Review the entire proposed matrix: recommended, native defaults, markdownlint compatibility, workspace, fixes and composed services. Review the narrow code-heavy candidate separately. Resolve the prose-heavy finding-limit and footnote-projection gaps: implement required corrections in separate small PRs, or obtain an explicit owner decision on precisely documented release boundaries compatible with the mandatory gates. | Scoped review and separate corrections are merged through PR #77; executable missing scopes merged in PR #80. On 15 December the owner approved the documented native-prose 5 MB bound for this matrix; it remains a known incomplete control, not a passed full-input gate. No input replacement or higher allowance was adopted. |
+| 4 — WP25d4a measurement readiness | Assemble the exact case list and budgets, repeat counts, host/toolchain, time/memory metrics and failure criteria. Build/list the final committed drivers; validate new Tools code with minimum Swift 6.2 and Linux using existing authorized CI/hosts. Obtain additional transfer consent if Tools must be sent to PowerG5. | Completed for `5a13620`: clean committed source, frozen contracts, passing preflights and minimum-Swift macOS/Linux tool checks; owner explicitly approved the unchanged 35-case matrix and campaign. Prior source-transfer consent still does not cover Tools. |
 | 5 — WP25d4b measured acceptance | Run the approved matrix without competing own workloads. Preserve source/binary/input hashes, environment, raw samples, completeness, memory and failures. Check recommended additional-analysis goals of 5/50/250 ms and the separate composed-service goals of 10/200/1000 ms at nominal 100 KB/1 MB/5 MB. Record native/workspace/fix budgets explicitly before measurement. | Evidence-backed pass/fail per applicable gate. A partial result, list-only receipt or rounded zero is not a pass. If a target fails, isolate an optimization PR and rerun affected frozen cases; never rewrite inputs or ceilings to manufacture a pass. |
 | 6 — WP26a release preparation | Once WP25 is accepted, prepare final `1.1.0` runtime identity, `Docs/Releases/1.1.0.md`, consumer examples, limitations, notices and documentation/API checks. Reconcile all L11-G01–G08 gates with exact evidence. | Owner-reviewed preparation PR is merged; no unexplained mandatory gate remains open. Published version is still 1.0.0 until publication. |
 | 7 — WP26b final-source qualification | Manually run CI against the exact merged release source: Debug/Release, minimum Swift/macOS/Linux, protected specification IDs, tool tests, six DocC archives and additive API checks. Reconcile earlier Apple-build and independent-client evidence against any subsequent runtime changes; repeat affected checks. | All required jobs pass for the release source. Older receipts retain their original scope; a changed runtime requires renewed relevant evidence. Owner approves the exact commit/version before tagging. |
 | 8 — WP26c tag and draft verification | Create the separately authorized immutable annotated `v1.1.0` tag. Check the release workflow and draft, an anonymous public-HTTPS exact-version SwiftPM client, both automatic source archives, notes, flags and absence of uploaded binaries. | Tagged checks and exact-version consumer pass; draft and source archives correspond to the approved commit. Preserve existing tags, including the owner's beta tag. A public tag already makes the version resolvable. |
 | 9 — WP26d publication | Obtain explicit publication approval, publish the verified draft and record its immutable identity and evidence. Check existing Swift Package Index state; request separate approval only if an external submission is needed. | Public 1.1.0 release and accurate README/handbook links. Record Index results as verified or pending; do not infer them from local builds. |
 
-**Immediate next action:** obtain the explicit matrix/campaign decision for the
-merged and minimum-Swift/macOS/Linux-qualified measurement packet below. The retained native-prose 5 MB finding/projection bounds
-remain open; the optional large-schema profile alone does not close them. No
-measurement, higher allowance, release boundary, tag or publication follows
-implicitly from successful preparation. The parser-throughput branch and
-consuming-editor UI work stay outside this release path.
+**Immediate next action:** isolate and reduce the compatibility/native rule costs
+in the 12 measured time failures, and correct the off-control export precision.
+Recheck affected frozen cases after fixes; do not change inputs or approved ceilings
+to manufacture a pass. The native-prose 5 MB bound is now an explicitly approved
+known limitation, not a passed full-input gate. Performance acceptance and WP26
+remain open. The parser-throughput branch and consuming-editor UI work stay
+outside this release path.
 
 **Release performance acceptance packet, 15 December 2026 (merged).**
 [PR #80](https://github.com/kerker00/GMSetzer/pull/80) merged as `515b576`; its
@@ -1434,10 +1439,11 @@ findings, completeness and applicable plan/output/graph facts. All 35 constructi
 preflights completed locally; this establishes eligibility, **not timing or memory
 acceptance**. Native prose 5 MB remains a known finding/projection overload and is
 not a positive case. Code-heavy 5 MB is narrow coverage, not a substitute. Its
-release boundary still needs an explicit owner decision compatible with the
-mandatory gates; the runner never reports full release acceptance.
+release boundary required an explicit owner decision compatible with the
+mandatory gates; the owner accepted this documented limit before the campaign
+below. The runner never reports full release acceptance.
 
-| Budget scope | Proposed wall p50 limits | Proposed RSS ceiling |
+| Budget scope | Frozen wall p50 limits | Frozen RSS ceiling |
 | --- | --- | --- |
 | Recommended additional analysis | Existing mandatory 5 / 50 / 250 ms | 256 / 512 / 1,024 MiB |
 | All composed document services | Existing recommended goal extended as a proposal: 10 / 200 / 1,000 ms | 256 / 512 / 1,024 MiB |
@@ -1448,10 +1454,11 @@ mandatory gates; the runner never reports full release acceptance.
 | Fix plan, whitespace fix-all, chained fix-all 100 / 1,000 | 50 / 500 ms | 256 / 512 MiB |
 | Fix application 100 / 1,000 | 10 / 100 ms | 256 / 512 MiB |
 
-Except for the previously adopted recommended goals, these are **unapproved
-proposals**, fixed before sampling. They reuse the document service ceilings and
-linear workspace/fix size ratios as explicit acceptance targets, without inferring
-performance from preflight duration. Each of three independent fresh direct-driver
+At packet preparation, limits beyond the previously adopted recommended goals
+were proposals, fixed before sampling. The owner explicitly approved this unchanged
+matrix on 15 December 2026 before the campaign below. They reuse the document
+service ceilings and linear workspace/fix size ratios as explicit acceptance
+targets, without inferring performance from preflight duration. Each of three independent fresh direct-driver
 processes per case must satisfy its wall-p50 and RSS budget. Each process uses one
 warmup, at most 10,000 iterations / five seconds, and a 180-second process timeout.
 A zero rounded wall display, incomplete result, changed input, failed process,
@@ -1484,7 +1491,8 @@ Local qualification of this packet on macOS ARM with Swift 6.4.2: 29
 `Tools` Release tests (22 corpus and seven reference tests), 115 maintenance-tool
 tests in Debug and Release, and all 35 guarded Release listings/contracts pass.
 The retained workspace graph and fix-all history hashes match the earlier active
-contracts. No benchmark samples were collected. Minimum-Swift qualification
+contracts. Those build/list checks collected no benchmark samples; the approved
+campaign follows below. Minimum-Swift qualification
 passed in [CI run 49546117852](https://github.com/kerker00/GMSetzer/actions/runs/49546117852)
 at exact source `8430a09bed35b0bed9d75b0cd97ba5b3fd5cb59c`: macOS Intel /
 Swift 6.2.3 and Ubuntu 24.04 / Swift 6.2.0 each passed 29 development-tool and
@@ -1508,6 +1516,62 @@ it must not be generated as an assumed waiver. If that boundary is declined,
 resolve the full prose case before sampling this release matrix. A successful
 receipt means only `sampled-within-approved-scope`; release gates still require
 separate reconciliation.
+
+**First approved release performance campaign, 15 December 2026.** The owner
+explicitly approved the 35-case / three-repeat matrix and accepted the native-prose
+5 MB incomplete result as a documented limitation, without counting it as a full
+pass. The exact clean source is `5a13620d0587e1e4acb89539c5fe675299b8182f`;
+contract SHA-256 is `9aca8d6e8bf51f29cbe04e69e9dfc6d1167cf4f5a38e9a79b4ccbe5b5ea3fa77`.
+The original qualified measurement-source and binary hashes still match. Host:
+Apple M2, eight logical CPUs, 16 GiB RAM, Darwin 27.2.0 arm64, Swift 6.4.2.
+No competing own build/measurement jobs ran. One-minute system load was 2.29
+before and 2.25 after the completed campaign; per-process loads remain in receipts.
+This is macOS performance evidence, not Linux timing or consumer/device acceptance.
+
+An accidental window closure interrupted the first attempt during listing, with
+zero accepted samples. That attempt remains archived separately. The unchanged
+restart `campaign-5a13620-retry01` completed one guarded listing and **all 105
+fresh measurement processes**, each exiting successfully without timeout. All
+inventories match the frozen complete-result contract; source/binary/allocator
+identity checks pass. The final archive manifest was independently verified.
+
+**Result: performance acceptance fails.** Twenty cases pass all three repetitions,
+12 fail time budgets in all three repetitions, and three off controls remain
+unqualified because the microsecond export rounds their p50 to zero. This last
+group is a measurement-precision problem, not evidence of slow disabled lint.
+All 105 RSS values satisfy their respective frozen ceilings. Gross allocation
+count/bytes are retained in raw results and are not live-heap measurements.
+
+The following values are the largest wall p50 across three independent processes
+per case, in milliseconds; the frozen contract retains exact bytes and budgets.
+
+| Document scope | 100 KB | 1 MB | 5 MB | Verdict |
+| --- | ---: | ---: | ---: | --- |
+| Off analysis | rounded zero | rounded zero | rounded zero | Precision unresolved |
+| Recommended analysis | 3.578 | 35.357 | 187.826 | Pass; limits 5 / 50 / 250 |
+| Recommended composed | 6.250 | 62.554 | 330.826 | Pass; limits 10 / 200 / 1,000 |
+| markdownlint analysis | 48.890 | 557.842 | 4,192.207 | Time failure; limits 5 / 50 / 250 |
+| markdownlint composed | 51.282 | 573.047 | 3,978.297 | Time failure; limits 10 / 200 / 1,000 |
+| Native prose analysis | 139.067 | 1,391.460 | Known incomplete; excluded | Time failure; limits 10 / 200 |
+| Native prose composed | 152.044 | 1,558.184 | Known incomplete; excluded | Time failure; limits 10 / 200 |
+| Native code analysis | 25.641 | 31.949 | 60.162 | 100 KB fails 10; larger cases pass |
+| Native code composed | 27.984 | 36.962 | 74.514 | 100 KB fails 10; larger cases pass |
+
+Both six-rule workspace cases pass: 1,000 documents take at most 84.869 ms /
+33.39 MiB RSS, and 10,000 take 918.553 ms / 192.59 MiB, below 200 / 2,000 ms and
+512 / 2,048 MiB. All eight fix cases pass. At 100 / 1,000, their worst wall p50
+values are: planning 0.734 / 6.771 ms; application 0.305 / 3.078 ms; whitespace
+fix-all 0.895 / 8.204 ms; chained fix-all 4.637 / 46.367 ms. Their RSS stays below
+24 MiB. Document RSS peaks at 518.58 MiB and stays within the applicable ceilings.
+These are the declared narrow scopes, not exhaustive workspace coverage.
+
+Raw samples, inventories, process/load/RSS records, approval, summaries and
+SHA-256 manifests stay under ignored `.artifacts/lint-release-acceptance/`.
+No raw campaign data or new generated inputs are committed. The source/contracts
+were unchanged during measurement; this result does not authorize higher limits,
+a substituted corpus, a tag or publication. WP25d4b remains failed pending focused
+runtime optimization and a finer off-control export, followed by affected frozen
+case checks. WP26 has not started.
 
 **WP25d3c workspace preparation, 12 December 2026 (merged in PR #77 as `2c47a19`).**
 Branch `bench/lint-workspace-wp25d3c` starts at `a94c031`, retaining the preceding

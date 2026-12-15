@@ -102,7 +102,9 @@ and Linux / Swift 6.2.0, plus 115 maintenance-tool tests in both configurations,
 existing benchmark listings and the guarded contract for 35 release cases,
 without sampling. The acceptance tools merged in
 [PR #80](https://github.com/kerker00/GMSetzer/pull/80) as `515b576`;
-matrix/campaign approval and measured performance acceptance remain open. The separate
+the first approved campaign completed all 105 repetitions. Compatibility/native
+latency and off-control timing precision still block performance acceptance
+([results](Docs/Development.md#remaining-path-to-110)). The separate
 [WP24 evidence](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/reference-acceptance/validation.json) retains
 all seven reference runs at their recorded source and the 53-rule compatibility profile.
 
