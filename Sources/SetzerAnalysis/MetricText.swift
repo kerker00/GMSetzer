@@ -18,7 +18,7 @@ struct MetricText {
 
     init(_ units: [Unit]) {
         self.units = units
-        text = String(String.UnicodeScalarView(units.map(\.scalar)))
+        text = Self.spelling(units)
         characters = text.count
         var words: [Word] = [], at = 0
         while at < units.count {
@@ -29,7 +29,7 @@ struct MetricText {
                 else if [UInt32(39), 0x2019].contains(units[at].scalar.value), at + 1 < units.count, Self.word(units[at + 1].scalar) { at += 2 }
                 else { break }
             }
-            let value = String(String.UnicodeScalarView(units[start..<at].map(\.scalar)))
+            let value = Self.spelling(units[start..<at])
             words.append(.init(text: value, start: start, end: at))
         }
         self.words = words
@@ -45,6 +45,18 @@ struct MetricText {
             }
         }
         sentences = count + (pending ? 1 : 0)
+    }
+
+    /// Avoid the intermediate scalar array and generic scalar-view append.
+    /// Units contain valid Unicode scalars, so their UTF-8 bytes are exact.
+    private static func spelling<C: Collection>(_ units: C) -> String where C.Element == Unit {
+        var bytes: [UInt8] = []
+        bytes.reserveCapacity(units.count)
+        for unit in units {
+            if unit.scalar.value < 128 { bytes.append(UInt8(unit.scalar.value)) }
+            else { for byte in unit.scalar.utf8 { bytes.append(byte) } }
+        }
+        return String(decoding: bytes, as: UTF8.self)
     }
 
     static func word(_ scalar: Unicode.Scalar) -> Bool {

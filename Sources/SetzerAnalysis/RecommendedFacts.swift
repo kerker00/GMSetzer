@@ -150,6 +150,20 @@ final class RecommendedFacts {
         generatedStorage = result; return try result.get()
     }
     private var referenceStorage: LintReferenceFacts?
+    // Per-run reuse between workspace duplicate checks and metric rules.
+    // Admission bounds affect caching only; a full cache never skips analysis.
+    private var metricTextStorage: [Int: MetricText] = [:]
+    private var metricTextUnits = 0
+    func metricText(_ node: Int, isCancelled: @Sendable () -> Bool) throws -> MetricText {
+        if isCancelled() { throw LintStop.cancelled }
+        if let value = metricTextStorage[node] { return value }
+        let value = try MetricText.build(self, node: node, isCancelled: isCancelled)
+        if metricTextStorage.count < 4096 && value.units.count <= 1_000_000 - metricTextUnits {
+            metricTextStorage[node] = value
+            metricTextUnits += value.units.count
+        }
+        return value
+    }
     private var metricStorage: Result<MetricFacts, any Error>?
     private var metricSectionStorage: Result<MetricSectionFacts, any Error>?
     func metricSections(isCancelled: @escaping @Sendable () -> Bool) throws -> MetricSectionFacts {
