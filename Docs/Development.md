@@ -1480,9 +1480,15 @@ Local qualification of this packet on macOS ARM with Swift 6.4.2: 29
 `Tools` Release tests (22 corpus and seven reference tests), 115 maintenance-tool
 tests in Debug and Release, and all 35 guarded Release listings/contracts pass.
 The retained workspace graph and fix-all history hashes match the earlier active
-contracts. No benchmark samples were collected. Minimum Swift 6.2/Linux execution
-of these new tools remains pending the optional CI run. Root library/spec/API
-sources are unchanged; their earlier evidence retains its original scope.
+contracts. No benchmark samples were collected. Minimum-Swift qualification
+passed in [CI run 49546117852](https://github.com/kerker00/GMSetzer/actions/runs/49546117852)
+at exact source `8430a09bed35b0bed9d75b0cd97ba5b3fd5cb59c`: macOS Intel /
+Swift 6.2.3 and Ubuntu 24.04 / Swift 6.2.0 each passed 29 development-tool and
+115 maintenance-tool tests in both Debug and Release, existing benchmark listings
+and the guarded 35-case release-contract listing. Root library/spec/API sources
+are unchanged; their earlier evidence retains its original scope. The root and
+DocC jobs were intentionally skipped in this development-tools-only run.
+Raw CI logs and the SHA-256 manifest remain in the ignored packet archive.
 
 A campaign needs separate owner approval after the packet is reviewable. Proposed
 host: this existing macOS ARM host with Swift 6.4.2, no competing own workloads;
