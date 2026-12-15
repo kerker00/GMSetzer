@@ -1649,8 +1649,8 @@ ceilings. Further profiling and targeted optimization, minimum-Swift validation
 and affected frozen-case repetitions remain required. This packet does not close
 WP25d4b or authorize WP26, tagging or publication.
 
-**Shared prose projection and direct text construction, local preparation after
-PR #81.** Branch `perf/shared-prose-projection` starts at `7a6b82b`.
+**Shared prose projection and direct text construction, merged in [PR #82](https://github.com/kerker00/GMSetzer/pull/82)
+as `7e390d0`.** The merge tree matches reviewed `4f29906`, prepared from `7a6b82b`.
 The workspace duplicate-paragraph check and metric rules previously built the
 same decoded paragraph independently. A per-document, per-run cache now reuses
 successful immutable `MetricText` values, with at most 4,096 entries and 1,000,000
@@ -1690,7 +1690,9 @@ Release, including protected 652 CommonMark and 672 GFM IDs; all 29 development-
 Release tests; all 35 frozen complete-case listings; six DocC archives and frozen
 API compatibility at 1,545 declarations. PowerG5 / Linux x86_64 / Swift 6.4.3
 also passes all 637 tests in Debug and Release; tested changed-file hashes match
-locally. Minimum Swift 6.2 execution of this packet remains pending CI. Further native
+locally. [Minimum Swift 6.2 CI](https://github.com/kerker00/GMSetzer/actions/runs/49649997859)
+is running at exact source `4f29906cabe206efdc67244606c3c3950745538f`; its outcome
+remains pending and is not inferred from the merge. Further native
 and compatibility optimization and affected-case performance acceptance remain
 open; this packet does not establish a release pass or start WP26.
 

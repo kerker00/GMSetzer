@@ -100,7 +100,12 @@ The first approved campaign completed all 105 repetitions and exposed latency
 failures and rounded disabled-control timings. The first targeted corrections
 merged in [PR #81](https://github.com/kerker00/GMSetzer/pull/81) as `450b734`.
 Compatibility/native latency and affected-case performance acceptance remain open
-([results](Docs/Development.md#remaining-path-to-110)). The separate
+([results](Docs/Development.md#remaining-path-to-110)).
+Shared prose projection and direct text construction subsequently merged in
+[PR #82](https://github.com/kerker00/GMSetzer/pull/82) as `7e390d0`, with 637 tests
+passing locally on macOS and Linux in Debug/Release. Its
+[minimum-Swift CI](https://github.com/kerker00/GMSetzer/actions/runs/49649997859)
+is running; measured release acceptance remains open. The separate
 [WP24 evidence](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/reference-acceptance/validation.json) retains
 all seven reference runs at their recorded source and the 53-rule compatibility profile.
 
