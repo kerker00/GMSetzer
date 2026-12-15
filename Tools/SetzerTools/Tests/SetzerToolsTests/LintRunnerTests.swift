@@ -74,6 +74,20 @@ import Testing
     | Time (wall clock) (μs) * | 0 | 1 | 0 | 3 | 4 | 5 | 6 | 8 |
     """
 
+    @Test func nanosecondExportPreservesFastNonzeroMeasurements() throws {
+        let text = Self.result.replacingOccurrences(of: "(μs)", with: "(ns)")
+            .replacingOccurrences(of: "| 0 | 1 | 0 |", with: "| 0 | 1 | 125 |")
+        let metrics = try BenchmarkRunners.Lint.resultMetrics(text, expected: Self.name, nanoseconds: true)
+        #expect(Double(metrics["wallMillisecondsP50"]!.string!) == 0.000125)
+        #expect(metrics["wallP50DisplayRoundedToZero"]?.bool == false)
+        #expect(throws: ToolError.self) {
+            try BenchmarkRunners.Lint.resultMetrics(Self.result, expected: Self.name, nanoseconds: true)
+        }
+        #expect(throws: ToolError.self) {
+            try BenchmarkRunners.Lint.resultMetrics(text, expected: Self.name)
+        }
+    }
+
     @Test func zeroDisplayWithRealSamplesIsAccepted() throws {
         let metrics = try BenchmarkRunners.Lint.resultMetrics(Self.result, expected: Self.name)
         #expect(metrics["wallP50DisplayRoundedToZero"]?.bool == true)

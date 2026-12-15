@@ -21,15 +21,34 @@ extension RecommendedRule {
         let pattern = id == .reversedLink
             ? #"\([^()\[\]\r\n]+\)\[[^\[\]\r\n]+\]"#
             : #"(?i)(?:https?://|www\.)[^\s<>\[\]\x22\x27]+|[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9](?:[a-z0-9.-]*\.[a-z]{2,})"#
-        let regex = try Regex<AnyRegexOutput>(pattern)
+        var regex: Regex<AnyRegexOutput>?
         let spans = setting.profile == .markdownlint && id == .reversedLink
             ? LintSpans.merged(facts.visibleTextSpans + facts.linkSource.media.filter { $0.style == "shortcut" }.map { facts.document.nodes[$0.node].range })
             : facts.visibleTextSpans
         for span in spans {
             guard !sink.isCancelled() else { throw LintStop.cancelled }
+            // Every alternative needs one of these ASCII markers. Avoid
+            // Unicode regex search/backtracking in spans that cannot match.
+            let bytes = source[span.lowerBound..<span.upperBound]
+            if id == .reversedLink {
+                guard bytes.contains(40), bytes.contains(93) else { continue }
+            } else if !bytes.contains(64) && !bytes.contains(58) {
+                var hasWWW = false
+                if span.upperBound - span.lowerBound >= 4 {
+                    for at in span.lowerBound..<(span.upperBound - 3) where
+                        (source[at] | 32) == 119 && (source[at + 1] | 32) == 119
+                            && (source[at + 2] | 32) == 119 && source[at + 3] == 46 {
+                        hasWWW = true; break
+                    }
+                }
+                guard hasWWW else { continue }
+            }
+            let matcher: Regex<AnyRegexOutput>
+            if let prepared = regex { matcher = prepared }
+            else { matcher = try Regex<AnyRegexOutput>(pattern); regex = matcher }
             let text = facts.sourceText(span)
             var previous = text.startIndex, offset = 0
-            for match in text.matches(of: regex) {
+            for match in text.matches(of: matcher) {
                 guard !sink.isCancelled() else { throw LintStop.cancelled }
                 offset += text.utf8.distance(from: previous, to: match.range.lowerBound)
                 let count = text.utf8.distance(from: match.range.lowerBound, to: match.range.upperBound)

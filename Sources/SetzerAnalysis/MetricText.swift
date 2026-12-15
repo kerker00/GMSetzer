@@ -48,6 +48,11 @@ struct MetricText {
     }
 
     static func word(_ scalar: Unicode.Scalar) -> Bool {
+        let value = scalar.value
+        if value < 128 {
+            return (value >= 65 && value <= 90) || (value >= 97 && value <= 122)
+                || (value >= 48 && value <= 57) || value == 95
+        }
         if scalar.value == 95 || scalar.properties.isAlphabetic { return true }
         switch scalar.properties.generalCategory {
         case .decimalNumber, .letterNumber, .otherNumber, .nonspacingMark, .spacingMark, .enclosingMark: return true

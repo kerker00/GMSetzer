@@ -83,7 +83,7 @@ public enum ReleaseLintAcceptance {
             "startedUTC": .string(Host.utcNow()), "platform": .string(Host.platform),
             "logicalCPUs": JSON(Host.logicalCPUs), "physicalMemoryBytes": JSON(Int(ProcessInfo.processInfo.physicalMemory)),
             "swift": .string(try BenchmarkRunners.compilerVersion("swift")), "loadBefore": Host.loadAverage(),
-            "approval": approval, "status": "listing", "samples": [],
+            "timeUnits": "nanoseconds for off controls; microseconds otherwise", "approval": approval, "status": "listing", "samples": [],
             "workingTreeStatusBeforeOutput": .array(try BenchmarkRunners.gitLines(root, "status", "--short").map(JSON.string))]
         #if os(macOS)
         receipt["cpu"] = .string(String(decoding: try ChildProcess.capture(["sysctl", "-n", "machdep.cpu.brand_string"], timeout: 10).stdout, as: UTF8.self))
@@ -101,17 +101,18 @@ public enum ReleaseLintAcceptance {
         }
         var environment = ChildProcess.cleanEnvironment(removing: ["GMSETZER_RELEASE_CASE", "GMSETZER_RELEASE_INVENTORY"])
         let common = ["--baseline-storage-path", output, "--format", "markdown", "--grouping", "benchmark",
-                      "--time-units", "microseconds", "--no-progress", "--targets", "ReleaseLintBenchmarks",
+                      "--no-progress", "--targets", "ReleaseLintBenchmarks",
                       "--benchmark-executable-paths", binary]
         func execute(_ stem: String, command: String, filter: String? = nil) throws -> ChildProcess.ObservedOutcome {
             let inventory = Paths.join(output, stem + ".inventory.json")
             environment["GMSETZER_RELEASE_INVENTORY"] = inventory
             let started = Host.monotonicSeconds(), load = Host.loadAverage()
-            let result = try ChildProcess.runObserved([tool, "--command", command] + common
+            let units = environment["GMSETZER_RELEASE_CASE"]?.hasPrefix("off.") == true ? "nanoseconds" : "microseconds"
+            let result = try ChildProcess.runObserved([tool, "--command", command] + common + ["--time-units", units]
                 + (filter.map { ["--filter", BenchmarkRunners.exactFilter($0)] } ?? []),
                 stdout: Paths.join(output, stem + ".stdout"), stderr: Paths.join(output, stem + ".stderr"),
                 environment: environment, timeout: 180, grace: 2)
-            let process: JSON = ["exit": JSON(Int(result.outcome.code)), "timedOut": .bool(result.outcome.timedOut),
+            let process: JSON = ["timeUnits": .string(units), "exit": JSON(Int(result.outcome.code)), "timedOut": .bool(result.outcome.timedOut),
                                  "peakRSSBytes": JSON(result.peakRSSBytes), "loadBefore": load,
                                  "loadAfter": Host.loadAverage(), "elapsedSeconds": JSON(Host.monotonicSeconds() - started)]
             try Files.create(process.formatted(), at: Paths.join(output, stem + ".process.json"))
@@ -149,7 +150,7 @@ public enum ReleaseLintAcceptance {
                     let observed = try execute(stem, command: "run", filter: base)
                     let single: JSON = ["cases": [entry]]
                     try validate(Files.json(Paths.join(output, stem + ".inventory.json")), names: [name], contract: single)
-                    let metrics = try BenchmarkRunners.Lint.resultMetrics(Files.text(Paths.join(output, stem + ".stdout")), expected: name)
+                    let metrics = try BenchmarkRunners.Lint.resultMetrics(Files.text(Paths.join(output, stem + ".stdout")), expected: name, nanoseconds: id.hasPrefix("off."))
                     let wall = Double(metrics["wallMillisecondsP50"]!.string!)!
                     let passed = metrics["wallP50DisplayRoundedToZero"]?.bool == false
                         && wall <= entry["wallP50Milliseconds"]!.double!

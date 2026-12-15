@@ -73,13 +73,14 @@ extension RecommendedRule {
 
     private func missingHeadingSpace(_ facts: RecommendedFacts, _ setting: LintEffectiveRule, _ sink: inout LintSink) throws {
         let source = facts.document.source, protected = facts.protectedRegions
+        // This document-wide index is independent of the current heading.
+        let code = setting.profile == .markdownlint
+            ? LintRanges(facts.nodes(.codeBlock).map { facts.document.nodes[$0].range }) : protected.code
         for line in facts.contentLines {
             guard !sink.isCancelled() else { throw LintStop.cancelled }
             let start = line.start == 0 && source.starts(with: [0xEF, 0xBB, 0xBF]) ? 3 : line.start
             guard let atx = HeadingATX(source, start: start, end: line.end) else { continue }
             let marker = SourceRange(start, atx.openEnd)
-            let code = setting.profile == .markdownlint
-                ? LintRanges(facts.nodes(.codeBlock).map { facts.document.nodes[$0].range }) : protected.code
             if code.intersects(marker) || protected.html.intersects(marker) || protected.opaque.intersects(marker) { continue }
             let leftMissing = atx.openEnd < atx.end && !HeadingATX.space(source[atx.openEnd])
             if id == .atxHeadingMissingSpace {

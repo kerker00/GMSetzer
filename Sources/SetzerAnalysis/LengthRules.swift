@@ -53,6 +53,17 @@ extension RecommendedRule {
         func limit(_ name: String) -> Int { options.integer(name) == 0 ? lineLimit : options.integer(name) }
         let source = facts.document.source
         let lines = facts.lines
+        // A byte count is an upper bound for both character and UTF-16
+        // length. No exemptions or link parsing are needed if every line fits.
+        let smallestLimit = min(lineLimit, limit("heading_line_length"), limit("code_block_line_length"))
+        if smallestLimit > 0 {
+            var fits = true
+            for line in lines {
+                guard !sink.isCancelled() else { throw LintStop.cancelled }
+                if line.end - line.start > smallestLimit { fits = false; break }
+            }
+            if fits { return }
+        }
         // Line indices covered by each kind of block.
         func covered(_ kinds: [NodeKind]) -> Set<Int> {
             var result = Set<Int>()
