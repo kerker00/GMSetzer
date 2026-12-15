@@ -1384,14 +1384,126 @@ ignored `.artifacts/` or the explicit external archive.
 | 8 — WP26c tag and draft verification | Create the separately authorized immutable annotated `v1.1.0` tag. Check the release workflow and draft, an anonymous public-HTTPS exact-version SwiftPM client, both automatic source archives, notes, flags and absence of uploaded binaries. | Tagged checks and exact-version consumer pass; draft and source archives correspond to the approved commit. Preserve existing tags, including the owner's beta tag. A public tag already makes the version resolvable. |
 | 9 — WP26d publication | Obtain explicit publication approval, publish the verified draft and record its immutable identity and evidence. Check existing Swift Package Index state; request separate approval only if an external submission is needed. | Public 1.1.0 release and accurate README/handbook links. Record Index results as verified or pending; do not infer them from local builds. |
 
-**Immediate next action:** resolve the independently retained 5 MB finding,
-schema/workspace projection bounds and missing timing scopes. The preparation
-and small corrections below are merged through PR #77. Do not advance to WP25d4 merely because the
-workspace/fix preflights pass. No measured campaign, installation, new execution environment, tag or
-publication is authorized merely by this plan. No calendar estimate is assigned:
-coverage corrections and performance failures determine the remaining effort.
-The separate parser-throughput branch and consuming-editor UI work stay outside
-this release path.
+**Immediate next action:** finish and review the release measurement packet below,
+validate its development tools on minimum Swift/macOS/Linux, and obtain the exact
+matrix/campaign decision. The retained native-prose 5 MB finding/projection bounds
+remain open; the optional large-schema profile alone does not close them. No
+measurement, higher allowance, release boundary, tag or publication follows
+implicitly from successful preparation. The parser-throughput branch and
+consuming-editor UI work stay outside this release path.
+
+**Release performance acceptance packet, 15 December 2026 (local preparation).**
+`bench/lint-release-acceptance` starts at `0c24b40`. It changes development tools,
+their optional CI and documentation; library runtime/API and old frozen inputs
+remain unchanged. This packet consolidates the missing measurement scopes rather
+than opening another runtime optimization. The active compact contract is
+`Tools/ReleaseAcceptance/contract.json`; generated inventories and raw execution
+records remain ignored under `.artifacts/lint-release-acceptance/`.
+
+`ReleaseLintBenchmarks` registers 35 eligible positive cases:
+
+| Scope | Nominal sizes | Count | Counted operation |
+| --- | --- | --- | --- |
+| Off control | 100 KB / 1 MB / 5 MB | 3 | Analysis of prepared GFM documents |
+| Recommended | 100 KB / 1 MB / 5 MB | 6 | Separate analysis and composed services |
+| markdownlint compatibility | 100 KB / 1 MB / 5 MB | 6 | Separate analysis and composed services; all 53 compatibility rules |
+| Native prose | 100 KB / 1 MB | 4 | Separate analysis and composed services; all 168 native defaults |
+| Native code-heavy | 100 KB / 1 MB / 5 MB | 6 | Separate analysis and composed services; all 168 native defaults |
+| Supplied workspace | 1,000 / 10,000 documents | 2 | Snapshot/context/receipt/index construction and analysis; six frozen rules |
+| Fix plan / application / whitespace fix-all / chained fix-all | 100 / 1,000 | 8 | Four separate operations, retaining original d3d setup/reparse boundaries |
+
+Composed services count GFM parsing with syntax details, `SourceIndex`,
+`DocumentIndex`, outline extraction and analysis in that order. Native services
+also use the five previously frozen extensions and supplied closed-workspace
+context. External receipt acquisition, configuration, native supplied metadata,
+initial parsing for analysis-only cases and preflight/hash calculation are setup.
+Internal analysis facts/indexes and per-iteration eligibility checks count. Plan
+selection setup is excluded from planning; prepared plan construction is excluded
+from application. Fix-all includes its configured analysis, planning, application
+and reparsing rounds. Outputs stay alive through the benchmark's black hole.
+The independently authored short-line `lint-compatibility-v1` input retains GFM
+structures/Unicode and avoids a fixture consisting primarily of repeated long-line
+violations. It does not replace the old full-GFM or prose overload controls.
+
+The contract freezes exact source/configuration SHA-512 identities, byte counts,
+findings, completeness and applicable plan/output/graph facts. All 35 construction
+preflights completed locally; this establishes eligibility, **not timing or memory
+acceptance**. Native prose 5 MB remains a known finding/projection overload and is
+not a positive case. Code-heavy 5 MB is narrow coverage, not a substitute. Its
+release boundary still needs an explicit owner decision compatible with the
+mandatory gates; the runner never reports full release acceptance.
+
+| Budget scope | Proposed wall p50 limits | Proposed RSS ceiling |
+| --- | --- | --- |
+| Recommended additional analysis | Existing mandatory 5 / 50 / 250 ms | 256 / 512 / 1,024 MiB |
+| All composed document services | Existing recommended goal extended as a proposal: 10 / 200 / 1,000 ms | 256 / 512 / 1,024 MiB |
+| Compatibility additional analysis | 5 / 50 / 250 ms | 256 / 512 / 1,024 MiB |
+| Native additional analysis | 10 / 200 / 1,000 ms where eligible | 256 / 512 / 1,024 MiB where eligible |
+| Off control | 0.05 ms each | 256 / 512 / 1,024 MiB |
+| Workspace 1,000 / 10,000 | 200 / 2,000 ms | 512 / 2,048 MiB |
+| Fix plan, whitespace fix-all, chained fix-all 100 / 1,000 | 50 / 500 ms | 256 / 512 MiB |
+| Fix application 100 / 1,000 | 10 / 100 ms | 256 / 512 MiB |
+
+Except for the previously adopted recommended goals, these are **unapproved
+proposals**, fixed before sampling. They reuse the document service ceilings and
+linear workspace/fix size ratios as explicit acceptance targets, without inferring
+performance from preflight duration. Each of three independent fresh direct-driver
+processes per case must satisfy its wall-p50 and RSS budget. Each process uses one
+warmup, at most 10,000 iterations / five seconds, and a 180-second process timeout.
+A zero rounded wall display, incomplete result, changed input, failed process,
+missing/duplicate case or unavailable RSS fails acceptance. Malloc metrics retain
+gross allocation count/bytes; they are not retained heap. RSS is `wait4`'s OS-reported
+process/terminated-descendant high water including startup/setup, not a sum of
+simultaneous process-tree resident memory or incremental analysis memory. macOS
+reports bytes; Linux's KiB value is converted to bytes.
+
+Build and list without sampling:
+
+```sh
+swift build --package-path Tools -c release --product BenchmarkTool
+swift build --package-path Tools -c release --product ReleaseLintBenchmarks
+bin=$(swift build --package-path Tools -c release --show-bin-path)
+swift run --package-path Tools/SetzerTools setzer-tools lint-release-acceptance \
+  --tool "$bin/BenchmarkTool" --binary "$bin/ReleaseLintBenchmarks" \
+  --output .artifacts/lint-release-list
+```
+
+The guarded runner validates all listings against the compact contract. A sampled
+process initializes only its selected case and repeats the exact inventory check.
+It records source/binary/allocator hashes, revision, compiler, host CPU/RAM,
+load, raw stdout/stderr, process outcome/RSS and SHA-256 archive manifest. It
+rejects a dirty or changing measurement tree and preserves failed evidence.
+The optional development-tools CI now also runs maintenance-tool tests and lists
+the new target on Swift 6.2 macOS/Linux; listing does not sample.
+
+Local qualification of this packet on macOS ARM with Swift 6.4.2: 29
+`Tools` Release tests (22 corpus and seven reference tests), 115 maintenance-tool
+tests in Debug and Release, and all 35 guarded Release listings/contracts pass.
+The retained workspace graph and fix-all history hashes match the earlier active
+contracts. No benchmark samples were collected. Minimum-Swift qualification
+passed in [CI run 49546117852](https://github.com/kerker00/GMSetzer/actions/runs/49546117852)
+at exact source `8430a09bed35b0bed9d75b0cd97ba5b3fd5cb59c`: macOS Intel /
+Swift 6.2.3 and Ubuntu 24.04 / Swift 6.2.0 each passed 29 development-tool and
+115 maintenance-tool tests in both Debug and Release, existing benchmark listings
+and the guarded 35-case release-contract listing. Root library/spec/API sources
+are unchanged; their earlier evidence retains its original scope. The root and
+DocC jobs were intentionally skipped in this development-tools-only run.
+Raw CI logs and the SHA-256 manifest remain in the ignored packet archive.
+
+A campaign needs separate owner approval after the packet is reviewable. Proposed
+host: this existing macOS ARM host with Swift 6.4.2, no competing own workloads;
+105 fresh sampling processes, allow approximately 20 minutes including setup.
+Minimum-Swift/Linux tool checks qualify portability separately. PowerG5 sampling
+or Tools transfer is not included in the existing source-only transfer consent.
+For an approved campaign, create an ignored approval JSON containing `status`
+`owner-approved`, exact `revision`, `contractSHA256`, `platform` (the runner's
+`Host.platform`) and the explicit `nativeProse5MB` decision
+`known-overload-not-full-gate`. Add `--run --approval <that-file>` to the list
+command with a fresh output directory. This file records an actual owner decision;
+it must not be generated as an assumed waiver. If that boundary is declined,
+resolve the full prose case before sampling this release matrix. A successful
+receipt means only `sampled-within-approved-scope`; release gates still require
+separate reconciliation.
 
 **WP25d3c workspace preparation, 12 December 2026 (merged in PR #77 as `2c47a19`).**
 Branch `bench/lint-workspace-wp25d3c` starts at `a94c031`, retaining the preceding

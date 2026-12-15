@@ -14,6 +14,45 @@ public enum ChildProcess {
         public var timedOut: Bool
     }
 
+    public struct ObservedOutcome: Sendable {
+        public let outcome: Outcome
+        /// OS-reported process/terminated-descendant RSS high water, including setup.
+        /// This is not a sum of simultaneously resident process-tree memory.
+        public let peakRSSBytes: Int
+    }
+
+    /// Like run, but retains wait4's process/descendant high-water memory value.
+    public static func runObserved(_ command: [String], stdout: String, stderr: String,
+                                   environment: [String: String]? = nil,
+                                   timeout: Double, grace: Double = 2) throws -> ObservedOutcome {
+        guard !command.isEmpty else { throw ToolError("empty command") }
+        let pid = try spawn(command, stdout: stdout, stderr: stderr,
+                            environment: environment ?? ProcessInfo.processInfo.environment, directory: nil)
+        func observed(_ seconds: Double) -> (Int32, Int)? {
+            let deadline = Date().addingTimeInterval(seconds.isFinite ? seconds : 1e9)
+            var status: Int32 = 0, usage = rusage()
+            while true {
+                let result = wait4(pid, &status, WNOHANG, &usage)
+                if result == pid {
+                    let signal = status & 0x7f
+                    let code = signal == 0 ? (status >> 8) & 0xff : -signal
+                    return (code, max(0, Int(usage.ru_maxrss)) * (Host.isLinux ? 1024 : 1))
+                }
+                if result < 0 && errno != EINTR { return (-1, 0) }
+                if Date() >= deadline { return nil }
+                usleep(10_000)
+            }
+        }
+        if let result = observed(timeout) {
+            return .init(outcome: .init(code: result.0, timedOut: false), peakRSSBytes: result.1)
+        }
+        kill(-pid, SIGTERM)
+        let result = observed(grace)
+        kill(-pid, SIGKILL)
+        let final = result ?? observed(.infinity)!
+        return .init(outcome: .init(code: final.0, timedOut: true), peakRSSBytes: final.1)
+    }
+
     /// The current environment without allocator interposition variables.
     public static func cleanEnvironment(removing names: [String] = ["LD_PRELOAD", "DYLD_INSERT_LIBRARIES"]) -> [String: String] {
         var environment = ProcessInfo.processInfo.environment
