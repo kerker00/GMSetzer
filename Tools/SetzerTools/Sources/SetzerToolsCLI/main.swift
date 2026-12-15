@@ -32,6 +32,7 @@ let usage = """
       hardening-benchmarks --tool <exe> --binary <exe> --output <dir> [--swift <exe>]
                 [--timeout-seconds <s>] --list|--smoke|--run-all
                                      run the 69-case hardening series
+      lint-release-acceptance --tool <BenchmarkTool> --binary <ReleaseLintBenchmarks> --output <new-.artifacts-dir> [--run --approval <json>]
       lint-benchmarks --tool <exe> --binary <exe> --output <dir> [--native-code-heavy] [--run]
                                      list or measure the nine Lint benchmark cases
       fuzz-linux --output <dir> [--seconds <n>]
@@ -212,6 +213,11 @@ func execute(_ arguments: [String]) async throws -> Int32 {
                                                         timeout: try parsed.number("--timeout-seconds", default: 30.0),
                                                         mode: chosen[0].1)
         return passed ? 0 : 1
+    case "lint-release-acceptance":
+        let parsed = try Arguments(rest, valued: ["--tool", "--binary", "--output", "--approval"], flags: ["--run"])
+        try ReleaseLintAcceptance.run(tool: try parsed.required("--tool"), binary: try parsed.required("--binary"),
+                                      output: try parsed.required("--output"), measure: parsed.flags.contains("--run"),
+                                      approvalPath: parsed.options["--approval"])
     case "lint-benchmarks":
         let parsed = try Arguments(rest, valued: ["--tool", "--binary", "--output"], flags: ["--run", "--native-code-heavy"])
         try BenchmarkRunners.Lint.run(tool: try parsed.required("--tool"), binary: try parsed.required("--binary"),

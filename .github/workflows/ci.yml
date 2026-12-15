@@ -77,6 +77,8 @@ jobs:
         run: |
           swift test --package-path Tools
           swift test --package-path Tools -c release
+          swift test --package-path Tools/SetzerTools
+          swift test --package-path Tools/SetzerTools -c release
       - name: List Release benchmarks without sampling
         working-directory: development-check
         run: |
@@ -87,6 +89,9 @@ jobs:
               --baseline-storage-path "$RUNNER_TEMP/gmsetzer-tool-list" --no-progress \
               --targets "$target" --benchmark-executable-paths "$bin/$target"
           done
+          swift run --package-path Tools/SetzerTools -c release setzer-tools lint-release-acceptance \
+            --tool "$bin/BenchmarkTool" --binary "$bin/ReleaseLintBenchmarks" \
+            --output .artifacts/ci-release-lint-list
       - name: Report effective development dependency pins
         if: always()
         working-directory: development-check

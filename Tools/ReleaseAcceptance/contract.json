@@ -1,0 +1,635 @@
+{
+  "budgetStatus": "proposed-owner-approval-required",
+  "cases": [
+    {
+      "inventory": {
+        "bytes": "100395",
+        "completeness": "complete",
+        "configurationSHA512": "c5e7896fc0ed71e494b4bee7177038fd2dc93350175e7703583432ac28fe27f0b6fefd30663082e6f539c73b4f73a17c87fb372ddd0bf42479b2bbbaff19cb41",
+        "corpus": "lint-full-gfm-v1",
+        "findings": "0",
+        "id": "off.analysis.100000",
+        "inputSHA512": "ddec5fbdefe30ed6d864ce85146b365d41b7f02564aec5bbc013a186f4c3897180bdde430b604639604a44a7d861ab59fb42286872e4a552313414ac5e4b4b64",
+        "name": "GMSetzer release off.analysis.100000",
+        "phase": "analysis-only",
+        "schemaValidationProfile": "standard",
+        "syntaxDetails": "false"
+      },
+      "peakRSSBytes": 268435456,
+      "wallP50Milliseconds": 0.05
+    },
+    {
+      "inventory": {
+        "bytes": "1000081",
+        "completeness": "complete",
+        "configurationSHA512": "c5e7896fc0ed71e494b4bee7177038fd2dc93350175e7703583432ac28fe27f0b6fefd30663082e6f539c73b4f73a17c87fb372ddd0bf42479b2bbbaff19cb41",
+        "corpus": "lint-full-gfm-v1",
+        "findings": "0",
+        "id": "off.analysis.1000000",
+        "inputSHA512": "002d03b1cce329e09bf0612e7166ae4a93639ae2d5ea83449ea971a7feaba2018a4c6208d6259560250d7512f834afee67ca8ea8da7e279c96a6976797c7a302",
+        "name": "GMSetzer release off.analysis.1000000",
+        "phase": "analysis-only",
+        "schemaValidationProfile": "standard",
+        "syntaxDetails": "false"
+      },
+      "peakRSSBytes": 536870912,
+      "wallP50Milliseconds": 0.05
+    },
+    {
+      "inventory": {
+        "bytes": "5000249",
+        "completeness": "complete",
+        "configurationSHA512": "c5e7896fc0ed71e494b4bee7177038fd2dc93350175e7703583432ac28fe27f0b6fefd30663082e6f539c73b4f73a17c87fb372ddd0bf42479b2bbbaff19cb41",
+        "corpus": "lint-full-gfm-v1",
+        "findings": "0",
+        "id": "off.analysis.5000000",
+        "inputSHA512": "f521e06be991f988fb4263584c3e80d4a9c5f8e907f6fd29afd9f62aa82026c83ff9e1a25db9d28a6ad2c438c1644feadfeb94c34f9a4d26968d29ecabe6e495",
+        "name": "GMSetzer release off.analysis.5000000",
+        "phase": "analysis-only",
+        "schemaValidationProfile": "standard",
+        "syntaxDetails": "false"
+      },
+      "peakRSSBytes": 1073741824,
+      "wallP50Milliseconds": 0.05
+    },
+    {
+      "inventory": {
+        "bytes": "100395",
+        "completeness": "complete",
+        "configurationSHA512": "49f5c58e961ca00fff9b86f3e91d370176f6c1474ddd986b6ac2a99198b063b30bcf145953d6a339990d2d7f7c497e6022e931f987d0012ac8da3487cb25bf59",
+        "corpus": "lint-full-gfm-v1",
+        "findings": "1",
+        "id": "recommended.analysis.100000",
+        "inputSHA512": "ddec5fbdefe30ed6d864ce85146b365d41b7f02564aec5bbc013a186f4c3897180bdde430b604639604a44a7d861ab59fb42286872e4a552313414ac5e4b4b64",
+        "name": "GMSetzer release recommended.analysis.100000",
+        "phase": "analysis-only",
+        "schemaValidationProfile": "standard",
+        "syntaxDetails": "false"
+      },
+      "peakRSSBytes": 268435456,
+      "wallP50Milliseconds": 5
+    },
+    {
+      "inventory": {
+        "bytes": "1000081",
+        "completeness": "complete",
+        "configurationSHA512": "49f5c58e961ca00fff9b86f3e91d370176f6c1474ddd986b6ac2a99198b063b30bcf145953d6a339990d2d7f7c497e6022e931f987d0012ac8da3487cb25bf59",
+        "corpus": "lint-full-gfm-v1",
+        "findings": "18",
+        "id": "recommended.analysis.1000000",
+        "inputSHA512": "002d03b1cce329e09bf0612e7166ae4a93639ae2d5ea83449ea971a7feaba2018a4c6208d6259560250d7512f834afee67ca8ea8da7e279c96a6976797c7a302",
+        "name": "GMSetzer release recommended.analysis.1000000",
+        "phase": "analysis-only",
+        "schemaValidationProfile": "standard",
+        "syntaxDetails": "false"
+      },
+      "peakRSSBytes": 536870912,
+      "wallP50Milliseconds": 50
+    },
+    {
+      "inventory": {
+        "bytes": "5000249",
+        "completeness": "complete",
+        "configurationSHA512": "49f5c58e961ca00fff9b86f3e91d370176f6c1474ddd986b6ac2a99198b063b30bcf145953d6a339990d2d7f7c497e6022e931f987d0012ac8da3487cb25bf59",
+        "corpus": "lint-full-gfm-v1",
+        "findings": "91",
+        "id": "recommended.analysis.5000000",
+        "inputSHA512": "f521e06be991f988fb4263584c3e80d4a9c5f8e907f6fd29afd9f62aa82026c83ff9e1a25db9d28a6ad2c438c1644feadfeb94c34f9a4d26968d29ecabe6e495",
+        "name": "GMSetzer release recommended.analysis.5000000",
+        "phase": "analysis-only",
+        "schemaValidationProfile": "standard",
+        "syntaxDetails": "false"
+      },
+      "peakRSSBytes": 1073741824,
+      "wallP50Milliseconds": 250
+    },
+    {
+      "inventory": {
+        "bytes": "100395",
+        "completeness": "complete",
+        "configurationSHA512": "49f5c58e961ca00fff9b86f3e91d370176f6c1474ddd986b6ac2a99198b063b30bcf145953d6a339990d2d7f7c497e6022e931f987d0012ac8da3487cb25bf59",
+        "corpus": "lint-full-gfm-v1",
+        "findings": "1",
+        "id": "recommended.composed.100000",
+        "inputSHA512": "ddec5fbdefe30ed6d864ce85146b365d41b7f02564aec5bbc013a186f4c3897180bdde430b604639604a44a7d861ab59fb42286872e4a552313414ac5e4b4b64",
+        "name": "GMSetzer release recommended.composed.100000",
+        "phase": "parse+syntax+positions+tree+outline+analysis",
+        "schemaValidationProfile": "standard",
+        "syntaxDetails": "true"
+      },
+      "peakRSSBytes": 268435456,
+      "wallP50Milliseconds": 10
+    },
+    {
+      "inventory": {
+        "bytes": "1000081",
+        "completeness": "complete",
+        "configurationSHA512": "49f5c58e961ca00fff9b86f3e91d370176f6c1474ddd986b6ac2a99198b063b30bcf145953d6a339990d2d7f7c497e6022e931f987d0012ac8da3487cb25bf59",
+        "corpus": "lint-full-gfm-v1",
+        "findings": "18",
+        "id": "recommended.composed.1000000",
+        "inputSHA512": "002d03b1cce329e09bf0612e7166ae4a93639ae2d5ea83449ea971a7feaba2018a4c6208d6259560250d7512f834afee67ca8ea8da7e279c96a6976797c7a302",
+        "name": "GMSetzer release recommended.composed.1000000",
+        "phase": "parse+syntax+positions+tree+outline+analysis",
+        "schemaValidationProfile": "standard",
+        "syntaxDetails": "true"
+      },
+      "peakRSSBytes": 536870912,
+      "wallP50Milliseconds": 200
+    },
+    {
+      "inventory": {
+        "bytes": "5000249",
+        "completeness": "complete",
+        "configurationSHA512": "49f5c58e961ca00fff9b86f3e91d370176f6c1474ddd986b6ac2a99198b063b30bcf145953d6a339990d2d7f7c497e6022e931f987d0012ac8da3487cb25bf59",
+        "corpus": "lint-full-gfm-v1",
+        "findings": "91",
+        "id": "recommended.composed.5000000",
+        "inputSHA512": "f521e06be991f988fb4263584c3e80d4a9c5f8e907f6fd29afd9f62aa82026c83ff9e1a25db9d28a6ad2c438c1644feadfeb94c34f9a4d26968d29ecabe6e495",
+        "name": "GMSetzer release recommended.composed.5000000",
+        "phase": "parse+syntax+positions+tree+outline+analysis",
+        "schemaValidationProfile": "standard",
+        "syntaxDetails": "true"
+      },
+      "peakRSSBytes": 1073741824,
+      "wallP50Milliseconds": 1000
+    },
+    {
+      "inventory": {
+        "bytes": "100107",
+        "completeness": "complete",
+        "configurationSHA512": "38f65a8efcbc1b50bfd1b3ef2d26f96d07a9da40df5122029637f31f5abe20c944d77ea8a88fc1b1309fcbd961da069a45a8b5ea8f49483f9d587cfc9ed4a6ef",
+        "corpus": "lint-compatibility-v1",
+        "findings": "1",
+        "id": "markdownlint.analysis.100000",
+        "inputSHA512": "982d5571abc83719f507a90edd0b33ddf9bdc6aed36c1e40d8c5e04234bace2c64c198d1576b7a5810597d3e072809ecc158b88be385453f590e3669b4b0a5dd",
+        "name": "GMSetzer release markdownlint.analysis.100000",
+        "phase": "analysis-only",
+        "schemaValidationProfile": "standard",
+        "syntaxDetails": "false"
+      },
+      "peakRSSBytes": 268435456,
+      "wallP50Milliseconds": 5
+    },
+    {
+      "inventory": {
+        "bytes": "1000055",
+        "completeness": "complete",
+        "configurationSHA512": "38f65a8efcbc1b50bfd1b3ef2d26f96d07a9da40df5122029637f31f5abe20c944d77ea8a88fc1b1309fcbd961da069a45a8b5ea8f49483f9d587cfc9ed4a6ef",
+        "corpus": "lint-compatibility-v1",
+        "findings": "1",
+        "id": "markdownlint.analysis.1000000",
+        "inputSHA512": "c2c12e54ab24f3ff8199169a43c59531b6e51e7e816349dc517aae2c24b01126687c68f8f67a8b3100d065fdf9eae2c36c64e2068cb3a0a6bad7f4c9afa1b757",
+        "name": "GMSetzer release markdownlint.analysis.1000000",
+        "phase": "analysis-only",
+        "schemaValidationProfile": "standard",
+        "syntaxDetails": "false"
+      },
+      "peakRSSBytes": 536870912,
+      "wallP50Milliseconds": 50
+    },
+    {
+      "inventory": {
+        "bytes": "5000255",
+        "completeness": "complete",
+        "configurationSHA512": "38f65a8efcbc1b50bfd1b3ef2d26f96d07a9da40df5122029637f31f5abe20c944d77ea8a88fc1b1309fcbd961da069a45a8b5ea8f49483f9d587cfc9ed4a6ef",
+        "corpus": "lint-compatibility-v1",
+        "findings": "1",
+        "id": "markdownlint.analysis.5000000",
+        "inputSHA512": "2704ab5f462be6358103b114f5d5f332216730c5b4f4973e5859dfb7cde36a1b1f2c80fffbf5d83ab76012116c535a5c640a35e93eb633797646299cb3d04ba0",
+        "name": "GMSetzer release markdownlint.analysis.5000000",
+        "phase": "analysis-only",
+        "schemaValidationProfile": "standard",
+        "syntaxDetails": "false"
+      },
+      "peakRSSBytes": 1073741824,
+      "wallP50Milliseconds": 250
+    },
+    {
+      "inventory": {
+        "bytes": "100107",
+        "completeness": "complete",
+        "configurationSHA512": "38f65a8efcbc1b50bfd1b3ef2d26f96d07a9da40df5122029637f31f5abe20c944d77ea8a88fc1b1309fcbd961da069a45a8b5ea8f49483f9d587cfc9ed4a6ef",
+        "corpus": "lint-compatibility-v1",
+        "findings": "1",
+        "id": "markdownlint.composed.100000",
+        "inputSHA512": "982d5571abc83719f507a90edd0b33ddf9bdc6aed36c1e40d8c5e04234bace2c64c198d1576b7a5810597d3e072809ecc158b88be385453f590e3669b4b0a5dd",
+        "name": "GMSetzer release markdownlint.composed.100000",
+        "phase": "parse+syntax+positions+tree+outline+analysis",
+        "schemaValidationProfile": "standard",
+        "syntaxDetails": "true"
+      },
+      "peakRSSBytes": 268435456,
+      "wallP50Milliseconds": 10
+    },
+    {
+      "inventory": {
+        "bytes": "1000055",
+        "completeness": "complete",
+        "configurationSHA512": "38f65a8efcbc1b50bfd1b3ef2d26f96d07a9da40df5122029637f31f5abe20c944d77ea8a88fc1b1309fcbd961da069a45a8b5ea8f49483f9d587cfc9ed4a6ef",
+        "corpus": "lint-compatibility-v1",
+        "findings": "1",
+        "id": "markdownlint.composed.1000000",
+        "inputSHA512": "c2c12e54ab24f3ff8199169a43c59531b6e51e7e816349dc517aae2c24b01126687c68f8f67a8b3100d065fdf9eae2c36c64e2068cb3a0a6bad7f4c9afa1b757",
+        "name": "GMSetzer release markdownlint.composed.1000000",
+        "phase": "parse+syntax+positions+tree+outline+analysis",
+        "schemaValidationProfile": "standard",
+        "syntaxDetails": "true"
+      },
+      "peakRSSBytes": 536870912,
+      "wallP50Milliseconds": 200
+    },
+    {
+      "inventory": {
+        "bytes": "5000255",
+        "completeness": "complete",
+        "configurationSHA512": "38f65a8efcbc1b50bfd1b3ef2d26f96d07a9da40df5122029637f31f5abe20c944d77ea8a88fc1b1309fcbd961da069a45a8b5ea8f49483f9d587cfc9ed4a6ef",
+        "corpus": "lint-compatibility-v1",
+        "findings": "1",
+        "id": "markdownlint.composed.5000000",
+        "inputSHA512": "2704ab5f462be6358103b114f5d5f332216730c5b4f4973e5859dfb7cde36a1b1f2c80fffbf5d83ab76012116c535a5c640a35e93eb633797646299cb3d04ba0",
+        "name": "GMSetzer release markdownlint.composed.5000000",
+        "phase": "parse+syntax+positions+tree+outline+analysis",
+        "schemaValidationProfile": "standard",
+        "syntaxDetails": "true"
+      },
+      "peakRSSBytes": 1073741824,
+      "wallP50Milliseconds": 1000
+    },
+    {
+      "inventory": {
+        "bytes": "100324",
+        "completeness": "complete",
+        "configurationSHA512": "19bd83cfb64303d02462d842fd545df9620eb768c36a98fda8f80ee15dbafaf17e7919adca93b1e8832359f671de607352a82069ddbc432a58308b077ff63b71",
+        "corpus": "native-all-ascii-v1",
+        "findings": "995",
+        "id": "native-prose.analysis.100000",
+        "inputSHA512": "30d4aeebd3d7f2854260ddeaa9d11dcf9dc665a573f777d853a9a2f6980967f8d83296228e9dfb38dccab45999035fcf4dc542c9684f12a0cd4aef88b3f5c739",
+        "name": "GMSetzer release native-prose.analysis.100000",
+        "phase": "analysis-only",
+        "schemaValidationProfile": "standard",
+        "syntaxDetails": "true"
+      },
+      "peakRSSBytes": 268435456,
+      "wallP50Milliseconds": 10
+    },
+    {
+      "inventory": {
+        "bytes": "1000130",
+        "completeness": "complete",
+        "configurationSHA512": "19bd83cfb64303d02462d842fd545df9620eb768c36a98fda8f80ee15dbafaf17e7919adca93b1e8832359f671de607352a82069ddbc432a58308b077ff63b71",
+        "corpus": "native-all-ascii-v1",
+        "findings": "9739",
+        "id": "native-prose.analysis.1000000",
+        "inputSHA512": "7967c1e85a96ef212fd7f045c98c878ec6d496045fd5cfa69ded9f4527e3cd6cba3ad6acd479d946a7a331afa2ccf2a9e18d2f51d8d6264393d21bf5a2e118a3",
+        "name": "GMSetzer release native-prose.analysis.1000000",
+        "phase": "analysis-only",
+        "schemaValidationProfile": "standard",
+        "syntaxDetails": "true"
+      },
+      "peakRSSBytes": 536870912,
+      "wallP50Milliseconds": 200
+    },
+    {
+      "inventory": {
+        "bytes": "100324",
+        "completeness": "complete",
+        "configurationSHA512": "19bd83cfb64303d02462d842fd545df9620eb768c36a98fda8f80ee15dbafaf17e7919adca93b1e8832359f671de607352a82069ddbc432a58308b077ff63b71",
+        "corpus": "native-all-ascii-v1",
+        "findings": "995",
+        "id": "native-prose.composed.100000",
+        "inputSHA512": "30d4aeebd3d7f2854260ddeaa9d11dcf9dc665a573f777d853a9a2f6980967f8d83296228e9dfb38dccab45999035fcf4dc542c9684f12a0cd4aef88b3f5c739",
+        "name": "GMSetzer release native-prose.composed.100000",
+        "phase": "parse+syntax+positions+tree+outline+analysis",
+        "schemaValidationProfile": "standard",
+        "syntaxDetails": "true"
+      },
+      "peakRSSBytes": 268435456,
+      "wallP50Milliseconds": 10
+    },
+    {
+      "inventory": {
+        "bytes": "1000130",
+        "completeness": "complete",
+        "configurationSHA512": "19bd83cfb64303d02462d842fd545df9620eb768c36a98fda8f80ee15dbafaf17e7919adca93b1e8832359f671de607352a82069ddbc432a58308b077ff63b71",
+        "corpus": "native-all-ascii-v1",
+        "findings": "9739",
+        "id": "native-prose.composed.1000000",
+        "inputSHA512": "7967c1e85a96ef212fd7f045c98c878ec6d496045fd5cfa69ded9f4527e3cd6cba3ad6acd479d946a7a331afa2ccf2a9e18d2f51d8d6264393d21bf5a2e118a3",
+        "name": "GMSetzer release native-prose.composed.1000000",
+        "phase": "parse+syntax+positions+tree+outline+analysis",
+        "schemaValidationProfile": "standard",
+        "syntaxDetails": "true"
+      },
+      "peakRSSBytes": 536870912,
+      "wallP50Milliseconds": 200
+    },
+    {
+      "inventory": {
+        "bytes": "100048",
+        "completeness": "complete",
+        "configurationSHA512": "19bd83cfb64303d02462d842fd545df9620eb768c36a98fda8f80ee15dbafaf17e7919adca93b1e8832359f671de607352a82069ddbc432a58308b077ff63b71",
+        "corpus": "native-code-heavy-v1",
+        "findings": "174",
+        "id": "native-code.analysis.100000",
+        "inputSHA512": "f25a2cbdf6441906db68d1160cac683670a7dfab1a4245f8a0eccb7727f73528cc262b65a7fd1469b4587e057f33e92c0c8633f5475e9fad271ee3b8267bbd8f",
+        "name": "GMSetzer release native-code.analysis.100000",
+        "phase": "analysis-only",
+        "schemaValidationProfile": "standard",
+        "syntaxDetails": "true"
+      },
+      "peakRSSBytes": 268435456,
+      "wallP50Milliseconds": 10
+    },
+    {
+      "inventory": {
+        "bytes": "1000036",
+        "completeness": "complete",
+        "configurationSHA512": "19bd83cfb64303d02462d842fd545df9620eb768c36a98fda8f80ee15dbafaf17e7919adca93b1e8832359f671de607352a82069ddbc432a58308b077ff63b71",
+        "corpus": "native-code-heavy-v1",
+        "findings": "174",
+        "id": "native-code.analysis.1000000",
+        "inputSHA512": "ae6ebdbb57dab3f6d7e259f045e7da3b5ba328c54a9f508036b61a444bb10e6d4bdda4f93ce740d47eca644eab7c304e653d0eb35569d131ceb3155edbfff413",
+        "name": "GMSetzer release native-code.analysis.1000000",
+        "phase": "analysis-only",
+        "schemaValidationProfile": "standard",
+        "syntaxDetails": "true"
+      },
+      "peakRSSBytes": 536870912,
+      "wallP50Milliseconds": 200
+    },
+    {
+      "inventory": {
+        "bytes": "5000032",
+        "completeness": "complete",
+        "configurationSHA512": "19bd83cfb64303d02462d842fd545df9620eb768c36a98fda8f80ee15dbafaf17e7919adca93b1e8832359f671de607352a82069ddbc432a58308b077ff63b71",
+        "corpus": "native-code-heavy-v1",
+        "findings": "174",
+        "id": "native-code.analysis.5000000",
+        "inputSHA512": "fcd2da8c8158ca6a9af23e7c59ae90997a01084882136777d99b5848fb75023a08a6b0069520baa6a2d1d0929746c333fdc9007c5d340b335a49875a95d9955a",
+        "name": "GMSetzer release native-code.analysis.5000000",
+        "phase": "analysis-only",
+        "schemaValidationProfile": "standard",
+        "syntaxDetails": "true"
+      },
+      "peakRSSBytes": 1073741824,
+      "wallP50Milliseconds": 1000
+    },
+    {
+      "inventory": {
+        "bytes": "100048",
+        "completeness": "complete",
+        "configurationSHA512": "19bd83cfb64303d02462d842fd545df9620eb768c36a98fda8f80ee15dbafaf17e7919adca93b1e8832359f671de607352a82069ddbc432a58308b077ff63b71",
+        "corpus": "native-code-heavy-v1",
+        "findings": "174",
+        "id": "native-code.composed.100000",
+        "inputSHA512": "f25a2cbdf6441906db68d1160cac683670a7dfab1a4245f8a0eccb7727f73528cc262b65a7fd1469b4587e057f33e92c0c8633f5475e9fad271ee3b8267bbd8f",
+        "name": "GMSetzer release native-code.composed.100000",
+        "phase": "parse+syntax+positions+tree+outline+analysis",
+        "schemaValidationProfile": "standard",
+        "syntaxDetails": "true"
+      },
+      "peakRSSBytes": 268435456,
+      "wallP50Milliseconds": 10
+    },
+    {
+      "inventory": {
+        "bytes": "1000036",
+        "completeness": "complete",
+        "configurationSHA512": "19bd83cfb64303d02462d842fd545df9620eb768c36a98fda8f80ee15dbafaf17e7919adca93b1e8832359f671de607352a82069ddbc432a58308b077ff63b71",
+        "corpus": "native-code-heavy-v1",
+        "findings": "174",
+        "id": "native-code.composed.1000000",
+        "inputSHA512": "ae6ebdbb57dab3f6d7e259f045e7da3b5ba328c54a9f508036b61a444bb10e6d4bdda4f93ce740d47eca644eab7c304e653d0eb35569d131ceb3155edbfff413",
+        "name": "GMSetzer release native-code.composed.1000000",
+        "phase": "parse+syntax+positions+tree+outline+analysis",
+        "schemaValidationProfile": "standard",
+        "syntaxDetails": "true"
+      },
+      "peakRSSBytes": 536870912,
+      "wallP50Milliseconds": 200
+    },
+    {
+      "inventory": {
+        "bytes": "5000032",
+        "completeness": "complete",
+        "configurationSHA512": "19bd83cfb64303d02462d842fd545df9620eb768c36a98fda8f80ee15dbafaf17e7919adca93b1e8832359f671de607352a82069ddbc432a58308b077ff63b71",
+        "corpus": "native-code-heavy-v1",
+        "findings": "174",
+        "id": "native-code.composed.5000000",
+        "inputSHA512": "fcd2da8c8158ca6a9af23e7c59ae90997a01084882136777d99b5848fb75023a08a6b0069520baa6a2d1d0929746c333fdc9007c5d340b335a49875a95d9955a",
+        "name": "GMSetzer release native-code.composed.5000000",
+        "phase": "parse+syntax+positions+tree+outline+analysis",
+        "schemaValidationProfile": "standard",
+        "syntaxDetails": "true"
+      },
+      "peakRSSBytes": 1073741824,
+      "wallP50Milliseconds": 1000
+    },
+    {
+      "inventory": {
+        "bytes": "142480",
+        "completeness": "complete",
+        "configurationSHA512": "1eb65cc8f35616013447dec0f01e162c690a172328281818a213f8c6e05095a893d6ec79dc608783bbe54736ae681d84c76bfe815213e791a25dab78f70f7b2c",
+        "corpus": "workspace-ring-v1",
+        "documents": "1000",
+        "edges": "4001",
+        "findings": "1",
+        "generatedOutputSHA512": "4c510a6678dc2d76686e331f7fe287224671d873560db96cd7b6c3b81f148d42b7d74861787aca021ac18571f1432317d68c020ae8cb91aa06a0b7e816391427",
+        "graphSHA512": "d197835a4a2f170c1de8732ccb06f5ef5e537ba6190bf770c99e93ee8039f1a38d9aa2927fb4c194df45fc53d039a41d202cd724f32e3fb6fb414708c8d8e860",
+        "id": "workspace.analysis.1000",
+        "inputSHA512": "2335b0d4e6f215b39330484a873da481578b15c1cbbf785a1e5da16825e0d6898598fdc74f6267e41a67d6f30d5f64367c141ce41c3a34d157d5b1de5f100545",
+        "name": "GMSetzer release workspace.analysis.1000",
+        "phase": "supplied-context+receipts+workspace-indexes+analysis"
+      },
+      "peakRSSBytes": 536870912,
+      "wallP50Milliseconds": 200
+    },
+    {
+      "inventory": {
+        "bytes": "1474480",
+        "completeness": "complete",
+        "configurationSHA512": "1eb65cc8f35616013447dec0f01e162c690a172328281818a213f8c6e05095a893d6ec79dc608783bbe54736ae681d84c76bfe815213e791a25dab78f70f7b2c",
+        "corpus": "workspace-ring-v1",
+        "documents": "10000",
+        "edges": "40001",
+        "findings": "1",
+        "generatedOutputSHA512": "4c510a6678dc2d76686e331f7fe287224671d873560db96cd7b6c3b81f148d42b7d74861787aca021ac18571f1432317d68c020ae8cb91aa06a0b7e816391427",
+        "graphSHA512": "0ece47a2593d75a1b67b814ddcdf8cbd9b945e098f41e8f50176dc279d5521faade5ca1e560071d5087864c48cfc2661d1118476714359f26ef6903101f0a09b",
+        "id": "workspace.analysis.10000",
+        "inputSHA512": "535990adc97818769aee51a7510de5126d4a9f7a50287f696e8b6c844d200d92ce36a058c2503cb9a3295939e06fe7c3d0fc5633a2cf4cad250e833cb05e6358",
+        "name": "GMSetzer release workspace.analysis.10000",
+        "phase": "supplied-context+receipts+workspace-indexes+analysis"
+      },
+      "peakRSSBytes": 2147483648,
+      "wallP50Milliseconds": 2000
+    },
+    {
+      "inventory": {
+        "bytes": "2280",
+        "completeness": "complete",
+        "configurationSHA512": "54b1b29a1162890809cd6f6050421fdf60324a2b83c84229eac27bf9d62173a5b6030c1b3e4166152f1e8a1832d7dcd354171c598f1373269e7c9c6948f020b4",
+        "corpus": "fix-transactions-v1",
+        "documents": "100",
+        "findings": "0",
+        "id": "fix.plan.100",
+        "inputSHA512": "ba72f9d1710cf0fc93b4f4437c8acf024eadfba1738a3df54600cbe9e169fe7329bb959c00ac07090ccea504b589d3dbfb87e870a2cae0eeedb2963c5a2a4c7c",
+        "name": "GMSetzer release fix.plan.100",
+        "outputSHA512": "7d2ee69c993d967202b1081e10eb95da4af958fe35f1216f125ccd46f11bbc8a9c950182ffe09ece7a4710584afb6b28aa32f9d9b7feef436f0da55d25c95284",
+        "phase": "plan",
+        "planSHA512": "60081cf022f34f14696f6d79f2f56eba75bf3bf0114795977924f075cbdf90604f13297a318fb0be00b1f2cd7c013609c5bf434a8e986a426a7c8ede6fe53443"
+      },
+      "peakRSSBytes": 268435456,
+      "wallP50Milliseconds": 50
+    },
+    {
+      "inventory": {
+        "bytes": "24780",
+        "completeness": "complete",
+        "configurationSHA512": "54b1b29a1162890809cd6f6050421fdf60324a2b83c84229eac27bf9d62173a5b6030c1b3e4166152f1e8a1832d7dcd354171c598f1373269e7c9c6948f020b4",
+        "corpus": "fix-transactions-v1",
+        "documents": "1000",
+        "findings": "0",
+        "id": "fix.plan.1000",
+        "inputSHA512": "e2bca6d2f6664d9e24ec7b77e5951cd23f9e821efbc86f494a3aced2b88f1d045105cea3a41f1ba7a218b5df3b87ed87a54d9d4ab3e96cbace5e3fecb36f88cb",
+        "name": "GMSetzer release fix.plan.1000",
+        "outputSHA512": "0e1a20b5532aa215b5c7d64e6f1f45aa88596c2eb07cbeeb0e5d0035bc24ac905675fe9b01a2c04fe4470e5cebb81fb4544c2680842e3ae0f431e0f0f038bf90",
+        "phase": "plan",
+        "planSHA512": "7357d6f83274f124534893062bf4b609db6c5826458e479b79714e15e708aef24eb85448b35e71f097542fd87f1148f04dc7e6df069ed0719152f787dad86864"
+      },
+      "peakRSSBytes": 536870912,
+      "wallP50Milliseconds": 500
+    },
+    {
+      "inventory": {
+        "bytes": "2280",
+        "completeness": "complete",
+        "configurationSHA512": "54b1b29a1162890809cd6f6050421fdf60324a2b83c84229eac27bf9d62173a5b6030c1b3e4166152f1e8a1832d7dcd354171c598f1373269e7c9c6948f020b4",
+        "corpus": "fix-transactions-v1",
+        "documents": "100",
+        "findings": "0",
+        "id": "fix.apply.100",
+        "inputSHA512": "ba72f9d1710cf0fc93b4f4437c8acf024eadfba1738a3df54600cbe9e169fe7329bb959c00ac07090ccea504b589d3dbfb87e870a2cae0eeedb2963c5a2a4c7c",
+        "name": "GMSetzer release fix.apply.100",
+        "outputSHA512": "7d2ee69c993d967202b1081e10eb95da4af958fe35f1216f125ccd46f11bbc8a9c950182ffe09ece7a4710584afb6b28aa32f9d9b7feef436f0da55d25c95284",
+        "phase": "apply",
+        "planSHA512": "60081cf022f34f14696f6d79f2f56eba75bf3bf0114795977924f075cbdf90604f13297a318fb0be00b1f2cd7c013609c5bf434a8e986a426a7c8ede6fe53443"
+      },
+      "peakRSSBytes": 268435456,
+      "wallP50Milliseconds": 10
+    },
+    {
+      "inventory": {
+        "bytes": "24780",
+        "completeness": "complete",
+        "configurationSHA512": "54b1b29a1162890809cd6f6050421fdf60324a2b83c84229eac27bf9d62173a5b6030c1b3e4166152f1e8a1832d7dcd354171c598f1373269e7c9c6948f020b4",
+        "corpus": "fix-transactions-v1",
+        "documents": "1000",
+        "findings": "0",
+        "id": "fix.apply.1000",
+        "inputSHA512": "e2bca6d2f6664d9e24ec7b77e5951cd23f9e821efbc86f494a3aced2b88f1d045105cea3a41f1ba7a218b5df3b87ed87a54d9d4ab3e96cbace5e3fecb36f88cb",
+        "name": "GMSetzer release fix.apply.1000",
+        "outputSHA512": "0e1a20b5532aa215b5c7d64e6f1f45aa88596c2eb07cbeeb0e5d0035bc24ac905675fe9b01a2c04fe4470e5cebb81fb4544c2680842e3ae0f431e0f0f038bf90",
+        "phase": "apply",
+        "planSHA512": "7357d6f83274f124534893062bf4b609db6c5826458e479b79714e15e708aef24eb85448b35e71f097542fd87f1148f04dc7e6df069ed0719152f787dad86864"
+      },
+      "peakRSSBytes": 536870912,
+      "wallP50Milliseconds": 100
+    },
+    {
+      "inventory": {
+        "allowReviewRequired": "false",
+        "bytes": "1290",
+        "completeness": "complete",
+        "configurationSHA512": "54b1b29a1162890809cd6f6050421fdf60324a2b83c84229eac27bf9d62173a5b6030c1b3e4166152f1e8a1832d7dcd354171c598f1373269e7c9c6948f020b4",
+        "corpus": "fix-transactions-v1",
+        "findings": "0",
+        "historySHA512": "8f851d00d50940adff505d55b4cdbdd1e28b06a3d2d75707cb4f18dd90c7023b23988de583c31ab47c36f83e50d38dc17bdc496d3597673c6ce7a0b98a63a7dc",
+        "id": "fix.whitespace.100",
+        "inputSHA512": "e1710da9b2c352aaa4e24cf7319fd1990050170ae76fa1ca173d77b5f25f68a20a4611a06090a31fd3dbb3334a002e2bf164904a82f678f0071d5f3eb400d281",
+        "maximumRounds": "3",
+        "name": "GMSetzer release fix.whitespace.100",
+        "outputSHA512": "58efc2d82d47b55b492fbadb9320f9c0dcafcbd27bde45f6fa4770d5745ca6d4e75c20da41ee98851a1030f865872c0145f8a8bfa37c728bccdd457cc28cdc0c",
+        "paragraphs": "100",
+        "phase": "fix-all-whitespace",
+        "rounds": "1",
+        "termination": "converged"
+      },
+      "peakRSSBytes": 268435456,
+      "wallP50Milliseconds": 50
+    },
+    {
+      "inventory": {
+        "allowReviewRequired": "false",
+        "bytes": "13890",
+        "completeness": "complete",
+        "configurationSHA512": "54b1b29a1162890809cd6f6050421fdf60324a2b83c84229eac27bf9d62173a5b6030c1b3e4166152f1e8a1832d7dcd354171c598f1373269e7c9c6948f020b4",
+        "corpus": "fix-transactions-v1",
+        "findings": "0",
+        "historySHA512": "92caba678d7f5dc10adc5d1923daa51ca5473d68aded1e54b65395f927feee60633a2d9b9c7a3a4c25dcd2fe113573524167d8217bf68b858235fd15a52571fe",
+        "id": "fix.whitespace.1000",
+        "inputSHA512": "8d10c6c24d0e2c7b5be9c2a74609312609dd2e92f095d717d8bc316f3a87a6338087fa5edeb8afc481db0fb0497f1304dbbecd30c6477d86273d5d6241acb812",
+        "maximumRounds": "3",
+        "name": "GMSetzer release fix.whitespace.1000",
+        "outputSHA512": "6688af52dc640a544bdb2049781e7c2f00db3d7fa0d3d0e704cc84d90e36fcc79ea0798cf1e2f54de2a8a393af22e4c6cdc71b4953849d69b43058ec5fb808ff",
+        "paragraphs": "1000",
+        "phase": "fix-all-whitespace",
+        "rounds": "1",
+        "termination": "converged"
+      },
+      "peakRSSBytes": 536870912,
+      "wallP50Milliseconds": 500
+    },
+    {
+      "inventory": {
+        "allowReviewRequired": "true",
+        "bytes": "1590",
+        "completeness": "complete",
+        "configurationSHA512": "b5747ad683b63ad4a338f6c5c99d05cdda5f2fc8b36536ef080a4433db8dbb4da17c8d3a6503b3d3145718f2340bd7bd3d898c91d25771acd74b179851fa919f",
+        "corpus": "fix-transactions-v1",
+        "findings": "0",
+        "historySHA512": "dff8e44975f424e8899251963ac5a0feafc98b6b1d7325e2895c1a4938c17b7b5198d0e7c49ef55467dd0ffbef4fd11886e5b44bd3f06bf370479e193c48b7ee",
+        "id": "fix.chain.100",
+        "inputSHA512": "ed87afd09bee87315a5755b5064de43abae9d8ecd9d67997f5dfac76f47b38465ad2285fb6c998c7def8d4ae6c74ca4fbee7dfa1813f92fc4e60631f937d0bcb",
+        "maximumRounds": "3",
+        "name": "GMSetzer release fix.chain.100",
+        "outputSHA512": "7ed7e4acd9d087c5f6ddffa7593582a4144b587ca4c01a6b753c32e0c32be6b445c56b2457617c85cad4b95df1e6e39de7faec600c711a728ae7102b078a27e2",
+        "paragraphs": "100",
+        "phase": "fix-all-chain",
+        "rounds": "2",
+        "termination": "converged"
+      },
+      "peakRSSBytes": 268435456,
+      "wallP50Milliseconds": 50
+    },
+    {
+      "inventory": {
+        "allowReviewRequired": "true",
+        "bytes": "16890",
+        "completeness": "complete",
+        "configurationSHA512": "b5747ad683b63ad4a338f6c5c99d05cdda5f2fc8b36536ef080a4433db8dbb4da17c8d3a6503b3d3145718f2340bd7bd3d898c91d25771acd74b179851fa919f",
+        "corpus": "fix-transactions-v1",
+        "findings": "0",
+        "historySHA512": "0cc7bf896f0f5d9d134e385e41d5fdc4a108e6c1542f082eb52ebf292b2bf7b504a76f6fdad64aad12ca25d8ec5b9f9c19f03912414192a7294124436e2d3af0",
+        "id": "fix.chain.1000",
+        "inputSHA512": "c789e6cc227ee146ebb8751331e931067c84f46b9503fea2baff870387adb68616af153f6f8bbef0b390ebc8203cabb0b93f8ea9928f0b0c7a020809935e5a21",
+        "maximumRounds": "3",
+        "name": "GMSetzer release fix.chain.1000",
+        "outputSHA512": "a5bdf3ac22181830563a37b223ae853e8dd449d0fceeccda0941b2d056e56895549047586e0c253b2e8a11340fe1f2f136ae9646d27187da1d063372f4f57cc9",
+        "paragraphs": "1000",
+        "phase": "fix-all-chain",
+        "rounds": "2",
+        "termination": "converged"
+      },
+      "peakRSSBytes": 536870912,
+      "wallP50Milliseconds": 500
+    }
+  ],
+  "format": 1,
+  "maximumDurationSeconds": 5,
+  "maximumIterations": 10000,
+  "nativeProse5MB": "known-overload-not-full-gate",
+  "repetitions": 3,
+  "timeoutSecondsPerProcess": 180,
+  "warmupIterations": 1
+}
