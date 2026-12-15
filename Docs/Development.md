@@ -1573,8 +1573,8 @@ a substituted corpus, a tag or publication. WP25d4b remains failed pending focus
 runtime optimization and a finer off-control export, followed by affected frozen
 case checks. WP26 has not started.
 
-**First measured-blocker corrections, 15 December 2026 (local branch
-`perf/lint-release-blockers`, based on `fc3c4fb`).** Rule-boundary timing in two
+**First measured-blocker corrections, 15 December 2026 ([PR #81](https://github.com/kerker00/GMSetzer/pull/81),
+branch `perf/lint-release-blockers`, based on `fc3c4fb`).** Rule-boundary timing in two
 short diagnostic cases identified literal bare-URL matching as the largest
 compatibility cost. Source inspection also found the same code-region range index
 being rebuilt and sorted inside the heading loop. This packet moves that index
@@ -1624,8 +1624,14 @@ modules. PowerG5 / Linux x86_64 / Swift 6.4.3 also passes all 635 tests in
 both Debug and Release on the final transferred source; hashes of the six changed
 library files and new regression tests match locally. All 29 development-tool
 Release tests pass locally, and the final guarded listing validates all 35 frozen
-complete-case inventories. Minimum Swift 6.2 execution of these corrections remains
-pending CI. The first PowerG5 attempt passed Debug, then lost its Release
+complete-case inventories. [CI run 49634918033](https://github.com/kerker00/GMSetzer/actions/runs/49634918033)
+passes all five jobs at exact source `3d5698da18298b9e3f82085099b5365e7871bc81`:
+macOS ARM / Swift 6.2.3 and Ubuntu 24.04 / Swift 6.2.0 each pass 635 library/spec
+tests in Debug and Release. The Intel macOS and Ubuntu development-tool jobs each
+pass 29 development-tool and 116 maintenance-tool tests in both configurations,
+existing benchmark listings and the guarded 35-case release-contract listing.
+The Intel DocC job builds six archives and passes the frozen API check at 1,545
+declarations. The follow-up qualification change is documentation only. The first PowerG5 attempt passed Debug, then lost its Release
 connection/result; that incomplete attempt is retained and is not a pass.
 
 **Remaining blocker:** compatibility/native latency still exceeds the approved
