@@ -121,6 +121,14 @@ release limitation before the first approved campaign at `5a13620`. That campaig
 completed all 105 repetitions: 20 cases pass, 12 miss time budgets and three off
 controls need finer timing export. Performance/release acceptance remains open.
 
+The first measured-blocker corrections merged in [PR #81](https://github.com/kerker00/GMSetzer/pull/81)
+as `450b734`. [Full minimum-Swift CI](https://github.com/kerker00/GMSetzer/actions/runs/49634918033)
+passes all five jobs at `3d5698d`: 635 library/spec tests on macOS/Linux in both
+configurations, 116 maintenance-tool tests, 29 development-tool tests, all 35
+frozen listings, six DocC archives and the API check. The corrections reduce
+repeated index/regex/Unicode work and export off controls in nanoseconds. Further
+latency optimization and affected-case performance acceptance remain open.
+
 The initial schema-boundary checkpoint `ed31d28`, based on `11233c3`, distinguishes Markdown
 size from derived-instance size. Two generated files of exactly 5,000,000 bytes
 have one or 3,333 short headings and a large ordinary paragraph. The first
@@ -1574,7 +1582,9 @@ runtime optimization and a finer off-control export, followed by affected frozen
 case checks. WP26 has not started.
 
 **First measured-blocker corrections, 15 December 2026 ([PR #81](https://github.com/kerker00/GMSetzer/pull/81),
-branch `perf/lint-release-blockers`, based on `fc3c4fb`).** Rule-boundary timing in two
+merged as `450b734`, based on `fc3c4fb`).** The merged code matches qualified
+`3d5698d`; subsequent changes only record documentation/qualification.
+Rule-boundary timing in two
 short diagnostic cases identified literal bare-URL matching as the largest
 compatibility cost. Source inspection also found the same code-region range index
 being rebuilt and sorted inside the heading loop. This packet moves that index

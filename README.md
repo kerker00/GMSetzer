@@ -85,25 +85,21 @@ let configuration = LintConfigurationCompiler.compile([
 let report = try LintAnalyzer.analyze(document, configuration: configuration)
 ```
 
-The 1.1 implementation at `7be7e71` passes **633 tests in both Debug
+The 1.1 implementation at `3d5698d` passes **635 tests in both Debug
 and Release** on macOS ARM / Swift 6.2.3 and Linux / Swift 6.2.0, including all 652
-protected CommonMark and 672 GFM examples. Maintenance tools in
-`Tools/SetzerTools` pass 111 tests on each OS in the
-[runtime/tool CI](https://github.com/kerker00/GMSetzer/actions/runs/49354466423).
-Six DocC archives and the frozen 1.0 API compatibility check pass in the
-[targeted documentation follow-up](https://github.com/kerker00/GMSetzer/actions/runs/49362117887)
-at `a08880f`, with identical runtime/test sources. Its Intel/Xcode 26.2 runner
-replaces two unassigned ARM DocC attempts; all four executed runtime/tool jobs passed.
+protected CommonMark and 672 GFM examples. The
+[full minimum-toolchain CI](https://github.com/kerker00/GMSetzer/actions/runs/49634918033)
+passes all five jobs: library/specification tests on both platforms, six DocC
+archives and the frozen 1.0 API check (1,545 declarations), plus development tools.
+The separate package in `Tools/Package.swift` passes 29 tests in Debug and Release
+on Intel macOS and Linux, and `Tools/SetzerTools` passes 116 tests in both
+configurations. Existing benchmark listings and the guarded contract for all
+35 release cases pass without sampling.
 
-The separate benchmark/development package in `Tools/Package.swift` also passes
-[minimum-toolchain CI](https://github.com/kerker00/GMSetzer/actions/runs/49546117852)
-at `8430a09`: 29 tests in Debug and Release on both macOS Intel / Swift 6.2.3
-and Linux / Swift 6.2.0, plus 115 maintenance-tool tests in both configurations,
-existing benchmark listings and the guarded contract for 35 release cases,
-without sampling. The acceptance tools merged in
-[PR #80](https://github.com/kerker00/GMSetzer/pull/80) as `515b576`;
-the first approved campaign completed all 105 repetitions. Compatibility/native
-latency and off-control timing precision still block performance acceptance
+The first approved campaign completed all 105 repetitions and exposed latency
+failures and rounded disabled-control timings. The first targeted corrections
+merged in [PR #81](https://github.com/kerker00/GMSetzer/pull/81) as `450b734`.
+Compatibility/native latency and affected-case performance acceptance remain open
 ([results](Docs/Development.md#remaining-path-to-110)). The separate
 [WP24 evidence](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/reference-acceptance/validation.json) retains
 all seven reference runs at their recorded source and the 53-rule compatibility profile.
