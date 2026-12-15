@@ -1649,6 +1649,51 @@ ceilings. Further profiling and targeted optimization, minimum-Swift validation
 and affected frozen-case repetitions remain required. This packet does not close
 WP25d4b or authorize WP26, tagging or publication.
 
+**Shared prose projection and direct text construction, local preparation after
+PR #81.** Branch `perf/shared-prose-projection` starts at `7a6b82b`.
+The workspace duplicate-paragraph check and metric rules previously built the
+same decoded paragraph independently. A per-document, per-run cache now reuses
+successful immutable `MetricText` values, with at most 4,096 entries and 1,000,000
+scalar units admitted. A full cache falls back to computation; it neither skips
+analysis nor raises a completeness/limit result. Consumers still debit their own
+unchanged projection budgets. Cancellation is polled even on cache hits, raw
+projections bypass the cache, and no global or cross-document cache is introduced.
+
+A three-second CPU sample then identified intermediate scalar arrays and generic
+scalar-view appending in text/word construction as allocation costs. The new
+builder emits each valid scalar's UTF-8 bytes directly before constructing the
+String. Scalar order, decoded spellings, NUL barriers, word boundaries and source
+provenance stay unchanged. Regression tests exercise entities, combining marks,
+emoji, protected content, independent documents, cached cancellation and analysis
+past the cache entry bound.
+
+Two selected Release diagnostics on this Mac (Apple M2 / Swift 6.4.2), with the
+same allocation instrumentation and frozen inventories, observe:
+
+| Native prose analysis | Before p50 | After p50 | Gross malloc count p50, before / after | After peak RSS |
+| --- | ---: | ---: | ---: | ---: |
+| 100 KB | 85.393 ms | 59.802 ms | 868 K / 366 K | 26.84 MiB |
+| 1 MB | 844.104 ms | 622.854 ms | 8,528 K / 3,778 K | 130.27 MiB |
+
+Allocation counts use the exporter's rounded K scale (1,000 requests), not live
+heap. RSS is macOS `time -l`'s process/descendant high water including setup, not
+summed concurrent residency. These are exploratory single-process checks, not
+three-repeat release acceptance: approved 10 / 200 ms time limits still fail.
+Both inventories match the original source/configuration/findings/phase contract.
+Before/after source and executable SHA-256 identities, patches, outputs, CPU
+sample and manifests stay in ignored `.artifacts/prose-projection/`; raw execution
+data is not committed. The source generator, settings, phase boundaries and
+approved budgets are unchanged.
+
+Local validation: 637 library/spec tests on macOS ARM / Swift 6.4.2 in Debug and
+Release, including protected 652 CommonMark and 672 GFM IDs; all 29 development-tool
+Release tests; all 35 frozen complete-case listings; six DocC archives and frozen
+API compatibility at 1,545 declarations. PowerG5 / Linux x86_64 / Swift 6.4.3
+also passes all 637 tests in Debug and Release; tested changed-file hashes match
+locally. Minimum Swift 6.2 execution of this packet remains pending CI. Further native
+and compatibility optimization and affected-case performance acceptance remain
+open; this packet does not establish a release pass or start WP26.
+
 **WP25d3c workspace preparation, 12 December 2026 (merged in PR #77 as `2c47a19`).**
 Branch `bench/lint-workspace-wp25d3c` starts at `a94c031`, retaining the preceding
 release-plan documentation commit above local `origin/main` (`4c79304`). This

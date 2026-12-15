@@ -23,7 +23,7 @@ struct MetricFacts {
             // Before allocating a projection, bound its contributing source.
             let size = node.sourceSegments.reduce(0, { $0 + $1.count })
             guard size <= 1_000_000 - bytes else { throw LintUnsupportedSyntax(.metricProjectionLimit) }
-            let text = try MetricText.build(facts, node: root, isCancelled: isCancelled)
+            let text = try facts.metricText(root, isCancelled: isCancelled)
             bytes += max(size, text.text.utf8.count)
             guard bytes <= 1_000_000 else { throw LintUnsupportedSyntax(.metricProjectionLimit) }
             blocks.append(.init(node: root, range: node.range, kind: node.kind, text: text))
