@@ -361,7 +361,10 @@ extension RecommendedRule {
             // UTF-8 by Character so joined emoji do not accumulate scalar widths.
             // Keep the byte-wise fallback for malformed source, where replacement
             // characters would otherwise lose the original byte coordinates.
-            if let text = String(validating: source[at..<pipe], as: UTF8.self) {
+            if source[at..<pipe].allSatisfy({ $0 < 128 }) {
+                for byte in source[at..<pipe] where byte >= 32 && byte < 127 { column += 1 }
+                at = pipe
+            } else if let text = String(validating: source[at..<pipe], as: UTF8.self) {
                 for character in text { column += clusterDisplayWidth(character) }
                 at = pipe
             } else {

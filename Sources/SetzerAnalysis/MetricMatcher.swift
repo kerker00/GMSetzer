@@ -11,7 +11,17 @@ struct MetricMatcher {
     private let lengths: [Int]
     private let states: [State]
     static func scalars(_ text: String, sensitive: Bool) -> [UInt32] {
-        text.unicodeScalars.flatMap { scalar in (sensitive ? String(scalar) : String(scalar).lowercased()).unicodeScalars.map(\.value) }
+        var result: [UInt32] = []
+        result.reserveCapacity(text.utf8.count)
+        for scalar in text.unicodeScalars {
+            let value = scalar.value
+            if sensitive || value < 128 {
+                result.append(!sensitive && value >= 65 && value <= 90 ? value + 32 : value)
+            } else {
+                result.append(contentsOf: String(scalar).lowercased().unicodeScalars.map(\.value))
+            }
+        }
+        return result
     }
     static func checkSize(_ patterns: [String]) throws {
         guard patterns.count <= 256, patterns.reduce(0, { $0 + min($1.utf8.count, 16_385) }) <= 16_384 else {
@@ -50,7 +60,13 @@ struct MetricMatcher {
         try budget.step(text.units.count)
         var values: [UInt32] = [], indices: [Int] = [], starts: [Bool] = [], ends: [Bool] = []
         for (index, unit) in text.units.enumerated() {
-            let folded = Self.scalars(String(unit.scalar), sensitive: sensitive)
+            let value = unit.scalar.value
+            if sensitive || value < 128 {
+                values.append(!sensitive && value >= 65 && value <= 90 ? value + 32 : value)
+                indices.append(index); starts.append(true); ends.append(true)
+                continue
+            }
+            let folded = Self.scalars(String(unit.scalar), sensitive: false)
             for (offset, value) in folded.enumerated() {
                 values.append(value); indices.append(index); starts.append(offset == 0); ends.append(offset == folded.count - 1)
             }

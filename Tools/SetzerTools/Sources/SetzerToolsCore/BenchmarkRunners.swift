@@ -226,7 +226,7 @@ public enum BenchmarkRunners {
 
     public enum Lint {
         /// Wall time and allocation metrics of one exported case; a zero display is allowed.
-        public static func resultMetrics(_ text: String, expected: String) throws -> JSON {
+        public static func resultMetrics(_ text: String, expected: String, nanoseconds: Bool = false) throws -> JSON {
             guard headers(text) == [expected] else {
                 throw ToolError("Missing, duplicate or unexpected benchmark output; no valid timing sample")
             }
@@ -242,11 +242,11 @@ public enum BenchmarkRunners {
                 metrics[cells[0]] = ["p50": .string(DecimalText.normalized(cells[3])), "samples": JSON(samples)]
             }
             let wall = metrics.keys.filter { $0.hasPrefix("Time (wall clock)") }
-            guard metrics.count == 3, wall.count == 1, wall[0].contains("(μs)") else {
-                throw ToolError("Expected wall time in microseconds and both allocation metrics")
+            guard metrics.count == 3, wall.count == 1, wall[0].contains(nanoseconds ? "(ns)" : "(μs)") else {
+                throw ToolError("Expected wall time in the requested units and both allocation metrics")
             }
             let value = metrics[wall[0]]!["p50"]!.string!
-            return ["wallMillisecondsP50": .string(DecimalText.thousandth(value)),
+            return ["wallMillisecondsP50": .string(nanoseconds ? DecimalText.thousandth(DecimalText.thousandth(value)) : DecimalText.thousandth(value)),
                     "wallP50DisplayRoundedToZero": .bool(DecimalText.isZero(value)), "metrics": .object(metrics)]
         }
 

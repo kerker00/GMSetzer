@@ -1573,6 +1573,66 @@ a substituted corpus, a tag or publication. WP25d4b remains failed pending focus
 runtime optimization and a finer off-control export, followed by affected frozen
 case checks. WP26 has not started.
 
+**First measured-blocker corrections, 15 December 2026 (local branch
+`perf/lint-release-blockers`, based on `fc3c4fb`).** Rule-boundary timing in two
+short diagnostic cases identified literal bare-URL matching as the largest
+compatibility cost. Source inspection also found the same code-region range index
+being rebuilt and sorted inside the heading loop. This packet moves that index
+outside the loop, applies necessary ASCII-marker checks before literal-link regex
+search, and delays regex compilation until a span can match. Short physical lines
+skip unnecessary line-exemption construction when their bytes already fit every
+applicable limit. ASCII scalar folding, word classification and table display
+columns avoid general Unicode work; non-ASCII text retains the existing paths.
+Cancellation polling, protected ranges, messages/fixes and all frozen limits remain
+part of analysis. No temporary rule timers or diagnostic target remains in Sources
+or the Tools manifest.
+
+The release driver exports off controls in nanoseconds and other cases in the
+original microseconds. The pinned exporter switches large nanosecond values to
+scientific notation; limiting the finer unit to the short controls retains exact
+plain-decimal parsing. Each process receipt records its unit; conversion to
+milliseconds is decimal and exact. Legacy runners still request microseconds.
+The contract, source generator, settings, phase boundaries and budgets are unchanged.
+
+Five targeted diagnostic processes, using Release binaries with allocation
+instrumentation and the original frozen inventories, observed:
+
+| Case | First approved campaign, largest p50 (ms) | Targeted working-tree p50 (ms) | Limit (ms) |
+| --- | ---: | ---: | ---: |
+| Off analysis, 100 KB | Rounded zero; unqualified | 0.000500 (500 ns) | 0.05 |
+| markdownlint analysis, 100 KB | 48.890 | 12.689 | 5 |
+| markdownlint analysis, 5 MB | 4,192.207 | 681.050 | 250 |
+| Native prose analysis, 100 KB | 139.067 | 92.733 | 10 |
+| Native code analysis, 100 KB | 25.641 | 17.744 | 10 |
+
+These are exploratory single-process checks of selected cases, not a repeated
+35-case acceptance campaign or proof that the remaining time gates pass. All five
+exported source/configuration/findings/phase inventories match the original
+contract exactly. The final optional-regex-binding cleanup retains the same
+algorithm but is not represented as a separately measured binary. Raw timing logs and input inventories stay in ignored
+`.artifacts/lint-release-blockers/`. The intermediate diagnostic binaries were
+not archived with exact hashes; these numbers therefore establish a debugging
+lead, not final-source performance qualification. Final-source tests and listing
+hashes are retained separately. The source has no new runtime
+dependency or public API. The approved native-prose 5 MB limitation is retained.
+
+Local final-source macOS ARM / Swift 6.4.2 Debug and Release each pass 635 tests
+(13 specification plus 622 library tests), including protected 652 CommonMark and
+672 GFM IDs. Maintenance tools pass 116 tests. Six DocC archives build with warnings
+as errors; the frozen 1.0 source API check passes at 1,545 declarations across six
+modules. PowerG5 / Linux x86_64 / Swift 6.4.3 also passes all 635 tests in
+both Debug and Release on the final transferred source; hashes of the six changed
+library files and new regression tests match locally. All 29 development-tool
+Release tests pass locally, and the final guarded listing validates all 35 frozen
+complete-case inventories. Minimum Swift 6.2 execution of these corrections remains
+pending CI. The first PowerG5 attempt passed Debug, then lost its Release
+connection/result; that incomplete attempt is retained and is not a pass.
+
+**Remaining blocker:** compatibility/native latency still exceeds the approved
+ceilings. Further profiling and targeted optimization, minimum-Swift validation
+and affected frozen-case repetitions remain required. This packet does not close
+WP25d4b or authorize WP26, tagging or publication.
+
 **WP25d3c workspace preparation, 12 December 2026 (merged in PR #77 as `2c47a19`).**
 Branch `bench/lint-workspace-wp25d3c` starts at `a94c031`, retaining the preceding
 release-plan documentation commit above local `origin/main` (`4c79304`). This
