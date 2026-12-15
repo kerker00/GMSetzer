@@ -112,10 +112,12 @@ Full logs, failed attempts and SHA-256 manifests stay in ignored
 `.artifacts/ci-devtools-8a6ce15/`, `.artifacts/ci-devtools-ac3db6e/` and
 `.artifacts/development-tools-f5be19d/`.
 
-Published version remains 1.0.0. The retained 5 MB prose finding/schema/projection
-limits, missing timing scopes and measured/release acceptance remain open.
-The development-tool minimum-Swift/Linux build/test/list gap is closed on main
-through PR #78; this does not authorize a benchmark campaign.
+Published version remains 1.0.0. The release acceptance tools merged in
+[PR #80](https://github.com/kerker00/GMSetzer/pull/80) as `515b576`, adding the
+missing executable scopes and a guarded 35-case contract. Swift 6.2 macOS/Linux
+build/test/list qualification passes at `8430a09` (details below). The retained
+5 MB native-prose finding/projection boundary, matrix/campaign approval and
+measured/release acceptance remain open; no campaign is authorized by this merge.
 
 The initial schema-boundary checkpoint `ed31d28`, based on `11233c3`, distinguishes Markdown
 size from derived-instance size. Two generated files of exactly 5,000,000 bytes
@@ -1013,9 +1015,10 @@ Checkpoint updated on 14 December 2026 after PR #79 merged the qualified explici
   workspace/fix preparations and derived-fact corrections are merged in PR #77.
   Explicit large-instance schema validation is merged in PR #79 and passes the
   retained 5 MB prose input in schema-only mode. Resolve the default prose
-  finding/projection boundaries and adopt the intended schema scope, fill missing
-  markdownlint/composed timing cases, then integrate the reviewed matrix and
-  obtain explicit timing approval (WP25d4). Minimum-Swift library/tool/DocC/API
+  finding/projection boundaries and adopt the intended schema scope and exact
+  measurement matrix, then obtain explicit timing approval (WP25d4). The missing
+  executable scopes and guarded runner are merged in PR #80, with all 35 eligible
+  cases and minimum-Swift macOS/Linux tool checks passing. Minimum-Swift library/tool/DocC/API
   qualification covers the PR #79 runtime. Measured acceptance and
   WP26 remain open. Raw run data stays outside Git.
 - Use Codex assistance trailers. Local restricted checks use a writable module
@@ -1355,7 +1358,7 @@ Keep the remaining work compact and source-scoped:
 | WP25a | Minimum Swift: full Debug/Release library/spec tests and tool tests on the existing macOS/Linux CI matrix; DocC/API with its actual toolchain recorded. | Passed at `305e856`, CI `48781174188`; PR #70 merged as `dc199f5` |
 | WP25b | Build the declared Apple targets with available SDKs and deployment floors. Keep build proof separate from minimum-OS runtime/UI proof. | Seven Release variants passed at `2a1ef33`; PR #71 merged as `5d142ff` |
 | WP25c | Build an independent consumer from anonymous HTTPS at an exact public revision, outside this workspace and without sibling-checkout dependencies. | Passed locally at public revision `5d142ff`, seven API groups in Debug/Release; PR #72 merged as `bec65bd` |
-| WP25d | Freeze full-document inputs and runtime identity; measure recommended/all-rule, workspace and fix costs in their declared scopes. Close the full 5 MB gate without treating a finding-limited pass as complete or widening the ceilings. | WP25d1/d2/d3a/d3b merged; d3c/d3d and d3e1–e5 corrections merged in PR #77 (`2c47a19`). Missing compatibility/composed timing cases, retained prose bounds and workspace/fix driver integration remain open. Measurement readiness remains blocked. |
+| WP25d | Freeze full-document inputs and runtime identity; measure recommended/all-rule, workspace and fix costs in their declared scopes. Close the full 5 MB gate without treating a finding-limited pass as complete or widening the ceilings. | WP25d1/d2/d3a/d3b merged; d3c/d3d and d3e1–e5 corrections merged in PR #77 (`2c47a19`). The 35-case release matrix and guarded document/workspace/fix driver merged in PR #80 (`515b576`), with minimum-Swift macOS/Linux qualification passing. Retained prose boundaries and explicit matrix/campaign approval remain open; no measured verdict. |
 
 #### Remaining path to 1.1.0
 
@@ -1384,16 +1387,17 @@ ignored `.artifacts/` or the explicit external archive.
 | 8 — WP26c tag and draft verification | Create the separately authorized immutable annotated `v1.1.0` tag. Check the release workflow and draft, an anonymous public-HTTPS exact-version SwiftPM client, both automatic source archives, notes, flags and absence of uploaded binaries. | Tagged checks and exact-version consumer pass; draft and source archives correspond to the approved commit. Preserve existing tags, including the owner's beta tag. A public tag already makes the version resolvable. |
 | 9 — WP26d publication | Obtain explicit publication approval, publish the verified draft and record its immutable identity and evidence. Check existing Swift Package Index state; request separate approval only if an external submission is needed. | Public 1.1.0 release and accurate README/handbook links. Record Index results as verified or pending; do not infer them from local builds. |
 
-**Immediate next action:** finish and review the release measurement packet below,
-validate its development tools on minimum Swift/macOS/Linux, and obtain the exact
-matrix/campaign decision. The retained native-prose 5 MB finding/projection bounds
+**Immediate next action:** obtain the explicit matrix/campaign decision for the
+merged and minimum-Swift/macOS/Linux-qualified measurement packet below. The retained native-prose 5 MB finding/projection bounds
 remain open; the optional large-schema profile alone does not close them. No
 measurement, higher allowance, release boundary, tag or publication follows
 implicitly from successful preparation. The parser-throughput branch and
 consuming-editor UI work stay outside this release path.
 
-**Release performance acceptance packet, 15 December 2026 (local preparation).**
-`bench/lint-release-acceptance` starts at `0c24b40`. It changes development tools,
+**Release performance acceptance packet, 15 December 2026 (merged).**
+[PR #80](https://github.com/kerker00/GMSetzer/pull/80) merged as `515b576`; its
+merge tree matches reviewed `a6c80bf`, with only documentation after qualified
+`8430a09`. Prepared from `0c24b40`, it changes development tools,
 their optional CI and documentation; library runtime/API and old frozen inputs
 remain unchanged. This packet consolidates the missing measurement scopes rather
 than opening another runtime optimization. The active compact contract is

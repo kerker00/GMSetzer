@@ -96,12 +96,13 @@ at `a08880f`, with identical runtime/test sources. Its Intel/Xcode 26.2 runner
 replaces two unassigned ARM DocC attempts; all four executed runtime/tool jobs passed.
 
 The separate benchmark/development package in `Tools/Package.swift` also passes
-[minimum-toolchain CI](https://github.com/kerker00/GMSetzer/actions/runs/49354466423)
-at `7be7e71`: 28 tests in Debug and Release on both macOS Intel / Swift 6.2.3
-and Linux / Swift 6.2.0, plus listings of all 200 benchmark cases without sampling.
-This opt-in CI and the checkout-directory fix merged through
-[PR #78](https://github.com/kerker00/GMSetzer/pull/78) as `51e18ef`;
-performance acceptance remains open. The separate
+[minimum-toolchain CI](https://github.com/kerker00/GMSetzer/actions/runs/49546117852)
+at `8430a09`: 29 tests in Debug and Release on both macOS Intel / Swift 6.2.3
+and Linux / Swift 6.2.0, plus 115 maintenance-tool tests in both configurations,
+existing benchmark listings and the guarded contract for 35 release cases,
+without sampling. The acceptance tools merged in
+[PR #80](https://github.com/kerker00/GMSetzer/pull/80) as `515b576`;
+matrix/campaign approval and measured performance acceptance remain open. The separate
 [WP24 evidence](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/reference-acceptance/validation.json) retains
 all seven reference runs at their recorded source and the 53-rule compatibility profile.
 
