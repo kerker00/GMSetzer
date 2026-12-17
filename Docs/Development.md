@@ -1691,10 +1691,58 @@ Release tests; all 35 frozen complete-case listings; six DocC archives and froze
 API compatibility at 1,545 declarations. PowerG5 / Linux x86_64 / Swift 6.4.3
 also passes all 637 tests in Debug and Release; tested changed-file hashes match
 locally. [Minimum Swift 6.2 CI](https://github.com/kerker00/GMSetzer/actions/runs/49649997859)
-is running at exact source `4f29906cabe206efdc67244606c3c3950745538f`; its outcome
-remains pending and is not inferred from the merge. Further native
-and compatibility optimization and affected-case performance acceptance remain
+passes all five jobs at exact source `4f29906cabe206efdc67244606c3c3950745538f`,
+including 637 tests in Debug/Release on each platform, 29 development-tool tests,
+116 maintenance-tool tests, six DocC archives and the 1,545-declaration API check.
+The initial macOS ARM job was cancelled before executing any steps; its rerun
+passed. Original and completed-run logs remain in the ignored evidence packet.
+Further native and compatibility optimization and affected-case performance acceptance remain
 open; this packet does not establish a release pass or start WP26.
+
+**ASCII spacing and default link-confusable scans (local, branch
+`perf/native-spacing-scan`, based on `2270707`).** A CPU sample of the merged
+source identified scalar-array construction in spacing rules and repeated
+canonical Unicode searches in ordinary ASCII link destinations. ASCII-only
+spacing spans now scan whitespace gaps directly; CJK spacing skips spans that
+cannot contain a CJK letter. Unicode spans and configured space/tab keys retain
+the scalar path, including overlapping sub-runs. Gap ownership preserves the
+preceding character's message when both ends match, original source ranges and
+review-required fixes.
+
+Link-confusable patterns are read once per rule invocation. Only the finite
+built-in list permits skipping ASCII destinations after percent decoding.
+Custom patterns keep canonical String matching: for example, a configured Kelvin
+sign still matches ASCII `K`. Regression tests compare spacing messages, byte
+ranges and applied fixes with the Unicode path, cover configured whitespace and
+percent-encoded confusables, and verify that none of the built-in patterns can
+canonically match ASCII.
+
+Selected Release diagnostics on Apple M2 / Swift 6.4.2, with no competing own
+builds, preserve both frozen native-prose inventories:
+
+| Native prose analysis | Merged source p50 | Local change p50 | Gross malloc count p50, before / after | After peak RSS |
+| --- | ---: | ---: | ---: | ---: |
+| 100 KB | 56.361 ms | 46.498 ms | 366 K / 320 K | 26.55 MiB |
+| 1 MB | 580.911 ms | 473.956 ms | 3,778 K / 3,321 K | 129.41 MiB |
+
+These single-process diagnostics reduce latency by about 18%; they do not pass
+the unchanged 10 / 200 ms limits or establish three-repeat release acceptance.
+Malloc counts and RSS use the same exporter/process-high-water conventions as
+the preceding packet. Source/binary hashes, patches, sample, inventories and raw
+outputs remain in ignored `.artifacts/native-hotspots/`. An initial sandboxed
+attempt could not collect RSS and is retained separately from the successful
+diagnostic. No input, configuration, limit, public API or runtime dependency
+changes are included. Compatibility latency, affected-case acceptance and WP26
+remain open.
+
+Local validation: all 641 library/spec tests pass in Debug and Release on macOS
+ARM / Swift 6.4.2, including protected 652 CommonMark and 672 GFM IDs; all 29
+development-tool Release tests pass. All 35 frozen complete-case listings match
+without sampling; six DocC archives build with warnings treated as errors and
+the frozen API check passes at 1,545 declarations. PowerG5 did not answer the SSH
+attempt, so current-source Linux validation is still open. Minimum-Swift CI has
+not run for this branch; the earlier merged-source results above do not qualify
+these changes.
 
 **WP25d3c workspace preparation, 12 December 2026 (merged in PR #77 as `2c47a19`).**
 Branch `bench/lint-workspace-wp25d3c` starts at `a94c031`, retaining the preceding
