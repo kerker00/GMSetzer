@@ -135,7 +135,7 @@ extension RecommendedRule {
         var documentEdges: (Bool, Bool)?
         for table in facts.nodes(.table) {
             guard !sink.isCancelled() else { throw LintStop.cancelled }
-            let lines = Self.tableLines(facts, table: table)
+            let lines = facts.tableLines(table)
             guard let header = lines.first else { continue }
             switch id {
             case .blankLinesAroundTables: try tableBoundaries(facts, lines, setting, &sink)

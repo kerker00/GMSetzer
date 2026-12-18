@@ -1843,8 +1843,60 @@ development-tool Release tests pass. All 35 frozen complete-case listings match
 without sampling; six DocC archives build with warnings treated as errors and
 the frozen API check passes at 1,545 declarations.
 [Minimum-Swift CI](https://github.com/kerker00/GMSetzer/actions/runs/50250168535)
-is running at exact source `8a828a1f871ed674278763fa70a9f4a359898677`; its outcome
-remains pending and is not inferred from the merge.
+passes all five jobs at exact source `8a828a1f871ed674278763fa70a9f4a359898677`:
+645 library/spec tests in Debug and Release on both macOS ARM and Linux x86_64,
+29 development-tool and 116 maintenance-tool tests in both configurations on
+Intel macOS and Linux, six DocC archives, the frozen API check and benchmark
+listings. Logs and hashes remain in the ignored evidence packet.
+
+**Shared immutable lint views and configuration identity (local, branch
+`perf/shared-lint-ranges`, based on `b65d290`).** Fresh native and compatibility
+profiles identify repeated protection/text/prose traversal and table-line
+preparation. These immutable views now reuse document/run-local storage. Table
+retention admits at most 4,096 entries and 1,000,000 row/pipe units; a full cache
+computes uncached, without changing analysis limits or completeness. A regression
+fixture checks all 4,100 tables, exact final-row offsets and independent documents
+past the entry bound. Existing rule eligibility and cancellation points stay
+unchanged.
+
+A profile of the narrowly failing code case also identifies two complete
+configuration-identity constructions inside one analyzer run. The report and its
+diagnostic envelope now receive the same once-computed String. Its canonical
+bytes, path-override semantics and public fields remain unchanged; no cache is
+shared between analysis runs. No input, configuration, limit, public API or
+runtime dependency changes are included.
+
+Selected Release diagnostics on Apple M2 / Swift 6.4.2, without competing own
+builds, match all eight frozen inventories:
+
+| Scope | Merged source p50 | Local change p50 | Approved limit |
+| --- | ---: | ---: | ---: |
+| Compatibility analysis, 100 KB | 9.167 ms | 8.643 ms | 5 ms |
+| Compatibility analysis, 1 MB | 87.753 ms | 84.083 ms | 50 ms |
+| Compatibility analysis, 5 MB | 498.598 ms | 491.782 ms | 250 ms |
+| Compatibility composed, 100 KB | 12.075 ms | 11.657 ms | 10 ms |
+| Native prose analysis, 100 KB | 36.569 ms | 31.867 ms | 10 ms |
+| Native prose analysis, 1 MB | 375.652 ms | 332.399 ms | 200 ms |
+| Native code analysis, 100 KB | 8.389 ms | 7.238 ms | 10 ms |
+| Native code composed, 100 KB | 10.879 ms | 9.757 ms | 10 ms |
+
+Two additional fresh-process code-composed diagnostics observe p50s of 9.626 and
+9.691 ms, with identical frozen inventories. All three observed medians are
+below 10 ms, but this is exploratory dirty-source evidence, not the clean-commit
+acceptance campaign. Six other selected time limits still fail. Compatibility
+improvements are small, particularly at 5 MB; they do not establish acceptance.
+All selected RSS ceilings hold; the largest observed process/descendant high water
+is 337.45 MiB. Raw profiles, intermediate observations, outputs, patches,
+inventories and source/executable hashes remain in ignored
+`.artifacts/lint-scan-hotspots/`. Performance acceptance and WP26 stay open.
+
+Local validation: all 646 library/spec tests pass in Debug and Release on macOS
+ARM / Swift 6.4.2, including protected 652 CommonMark and 672 GFM IDs; all 29
+development-tool Release tests pass. All 35 frozen complete-case listings match
+without sampling; six DocC archives build with warnings treated as errors and
+the frozen API check passes at 1,545 declarations. Current-source Linux and
+minimum-Swift CI have not run; PR #85's completed jobs above qualify its own
+source, not these changes.
 
 **WP25d3c workspace preparation, 12 December 2026 (merged in PR #77 as `2c47a19`).**
 Branch `bench/lint-workspace-wp25d3c` starts at `a94c031`, retaining the preceding

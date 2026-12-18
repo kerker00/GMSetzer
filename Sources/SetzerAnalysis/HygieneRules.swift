@@ -436,26 +436,6 @@ extension RecommendedRule {
     }
 }
 
-extension RecommendedFacts {
-    /// Text spans that render as prose: Markdown text outside autolinks,
-    /// whose visible text is a URL.
-    var proseSpans: [SourceRange] {
-        let source = document.source
-        return LintSpans.merged(nodes(.text).filter { index in
-            var parent = parents[index]
-            while parent > 0 {
-                let node = document.nodes[parent]
-                if node.kind == .link, source[node.range.lowerBound] != 91 { return false }
-                parent = parents[parent]
-            }
-            return true
-        }.flatMap { index -> [SourceRange] in
-            let node = document.nodes[index]
-            return node.sourceSegments.isEmpty ? [node.range] : node.sourceSegments
-        })
-    }
-}
-
 enum LintSpans {
     /// Sorted ranges with touching or overlapping ones joined.
     static func merged(_ ranges: [SourceRange]) -> [SourceRange] {
