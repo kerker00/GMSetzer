@@ -100,8 +100,21 @@ struct MetricText {
         let document = facts.document
         var units: [Unit] = [], pending = [node], remaining = 1_000_000
         func append(_ text: String, ranges: [SourceRange], fallback: SourceRange) throws {
-            guard text.utf8.count <= remaining else { throw LintUnsupportedSyntax(.metricTextProjectionLimit) }
-            remaining -= text.utf8.count
+            let count = text.utf8.count
+            guard count <= remaining else { throw LintUnsupportedSyntax(.metricTextProjectionLimit) }
+            remaining -= count
+            if ranges.count == 1, let range = ranges.first, range.count == count,
+               document.source[range.lowerBound..<range.upperBound].elementsEqual(text.utf8) {
+                // Byte equality with String proves valid UTF-8 and a contiguous
+                // mapping, so scalar widths give exact provenance directly.
+                var offset = range.lowerBound
+                for scalar in text.unicodeScalars {
+                    let end = offset + scalar.utf8.count
+                    units.append(.init(scalar: scalar, range: SourceRange(offset, end), exact: true))
+                    offset = end
+                }
+                return
+            }
             let source = ranges.flatMap { Array(document.source[$0.lowerBound..<$0.upperBound]) }
             let exact = source.elementsEqual(text.utf8)
             let mapped = exact || String(decoding: source, as: UTF8.self).utf8.elementsEqual(text.utf8)

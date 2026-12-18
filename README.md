@@ -93,8 +93,9 @@ tests, six DocC archives, the frozen 1.0 API check (1,545 declarations) and all
 35 guarded release-case listings without sampling.
 
 Its [minimum-Swift CI](https://github.com/kerker00/GMSetzer/actions/runs/50258551908)
-has passed Linux library tests, Linux development tools and DocC/API; Intel macOS
-development tools are running and the macOS ARM job is queued. The latest fully
+passed Linux library tests, Linux development tools and DocC/API, but finished
+unsuccessfully: the ARM job was cancelled before executing steps and the Intel
+development-tool job ended during benchmark allocator preparation. The latest fully
 successful [five-job minimum-Swift CI](https://github.com/kerker00/GMSetzer/actions/runs/50250168535)
 qualifies earlier source `8a828a1` (645 library/spec tests on macOS and Linux;
 29 development-tool and 116 maintenance-tool tests on Intel macOS and Linux).

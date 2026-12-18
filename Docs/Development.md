@@ -1950,8 +1950,53 @@ without sampling; six DocC archives build with warnings treated as errors and
 the frozen API check passes at 1,545 declarations.
 [Minimum-Swift CI](https://github.com/kerker00/GMSetzer/actions/runs/50258551908)
 at exact source `42013858d7a331c80c0fea31ccdbd86318d047e3` has passed Linux library
-tests, Linux development tools and DocC/API; Intel macOS development tools are
-running and the macOS ARM job is queued. The full outcome remains pending.
+tests, Linux development tools and DocC/API. The run finished unsuccessfully:
+macOS ARM was cancelled without executing steps; Intel development tools ended
+during benchmark allocator preparation, before tests. The job log endpoint
+returned `BlobNotFound`, so the preparation failure has no confirmed cause.
+These outcomes do not establish current-source macOS CI qualification.
+
+**Exact contiguous metric provenance, local implementation, 18 December 2026.**
+Branch `perf/exact-metric-provenance` starts at `eb28aea`. `MetricText.build`
+now projects scalar ranges directly when a leaf has one source segment whose
+bytes exactly equal the decoded text. This proof establishes valid UTF-8 and a
+contiguous mapping without copying the source into a temporary array or
+revalidating each scalar. The existing projection budget is checked before
+both paths. Changed spellings, multiple segments and invalid UTF-8 retain the
+existing fallback and provenance behavior. No public API, dependencies,
+configuration or acceptance budgets change.
+
+Fresh-process Release diagnostics on Apple M2 / Swift 6.4.2 compare the base
+source with this local implementation. All six frozen input inventories match:
+
+| Scope | Base p50 | Local p50 | Approved limit |
+| --- | ---: | ---: | ---: |
+| Native prose analysis, 100 KB | 35.160 ms | 30.802 ms | 10 ms |
+| Native prose analysis, 1 MB | 356.254 ms | 315.359 ms | 200 ms |
+| Native prose composed, 100 KB | 49.840 ms | 44.564 ms | 10 ms |
+| Native prose composed, 1 MB | 522.191 ms | 451.150 ms | 200 ms |
+| Native code composed, 100 KB | 10.150 ms | 9.601 ms | 10 ms |
+| Unchanged compatibility analysis control, 1 MB | 85.328 ms | 78.053 ms | 50 ms |
+
+The unchanged control also became faster, so these single-process observations
+do not isolate a causal latency improvement or close a release gate. All four
+prose timings and the compatibility control still exceed their ceilings.
+Rounded gross malloc requests fall from 1,921 K to 1,775 K for 1 MB prose
+analysis, and from 2,179 K to 2,033 K for composed prose; the unchanged control
+remains at 409 K. All selected RSS ceilings hold (largest process high water:
+162.86 MiB for composed prose at 1 MB, below 512 MiB). These are exploratory
+diagnostics, not the clean-commit 105-repeat acceptance campaign. Source and
+executable identities, raw measurements, CPU sample and SHA-256 manifest remain
+in ignored `.artifacts/exact-metric-provenance/`.
+
+Two regressions cover combining marks, multibyte scalars, nonzero offsets,
+entity spelling changes, raw exact text and invalid UTF-8 provenance. Local
+Debug and Release validation passes 649 library/spec tests, retaining all
+protected 652 CommonMark and 672 GFM IDs. All 29
+development-tool Release tests pass; all 35 frozen complete-case listings match
+without sampling, six DocC archives build with warnings treated as errors and
+the frozen API check passes at 1,545 declarations. Minimum-Swift/macOS/Linux CI
+for this new source is pending. Performance acceptance and WP26 remain open.
 
 **WP25d3c workspace preparation, 12 December 2026 (merged in PR #77 as `2c47a19`).**
 Branch `bench/lint-workspace-wp25d3c` starts at `a94c031`, retaining the preceding
