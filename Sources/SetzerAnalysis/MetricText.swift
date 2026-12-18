@@ -16,9 +16,13 @@ struct MetricText {
     let sentences: Int
     let characters: Int
 
-    init(_ units: [Unit]) {
-        self.units = units
-        text = Self.spelling(units)
+    struct Projection { let units: [Unit]; let text: String }
+
+    init(_ units: [Unit]) { self.init(Projection(units: units, text: Self.spelling(units))) }
+
+    init(_ projection: Projection) {
+        units = projection.units
+        text = projection.text
         characters = text.count
         var words: [Word] = [], at = 0
         while at < units.count {
@@ -97,6 +101,11 @@ struct MetricText {
 
     static func build(_ facts: RecommendedFacts, node: Int, raw: Bool = false,
                       isCancelled: @Sendable () -> Bool) throws -> Self {
+        Self(try project(facts, node: node, raw: raw, isCancelled: isCancelled))
+    }
+
+    static func project(_ facts: RecommendedFacts, node: Int, raw: Bool = false,
+                        isCancelled: @Sendable () -> Bool) throws -> Projection {
         let document = facts.document
         var units: [Unit] = [], pending = [node], remaining = 1_000_000
         func append(_ text: String, ranges: [SourceRange], fallback: SourceRange) throws {
@@ -174,7 +183,7 @@ struct MetricText {
                 throw LintUnsupportedSyntax(.missingMetricProvenance)
             }
         }
-        return Self(units)
+        return Projection(units: units, text: Self.spelling(units))
     }
 
     /// Explicit English ASCII vowel-run heuristic, not a pronunciation model.

@@ -2087,6 +2087,37 @@ from eagerly derived word/sentence/character metrics, preserving rule order and
 all limits. No performance gate closes. Prototype patch, logs, paired outputs
 and identities remain in ignored `.artifacts/reuse-metric-projections/`.
 
+**Separate text projection and metric statistics, local experiment (base `b454992`).**
+On branch `perf/native-prose-costs`, `MetricText.Projection` contains only scalar
+provenance and decoded spelling. The existing bounded cache retains projections;
+workspace duplicate checking consumes those directly. Metric consumers construct
+full `MetricText` values sharing the projection buffers and applying the original
+word, sentence and grapheme algorithms. This uses value types without a new
+per-projection reference object. Cancellation and projection/work budgets,
+cache admission limits, public API and runtime dependencies stay unchanged.
+A regression covers shared projection buffers, Unicode/graphemes, apostrophes,
+decimals, sentence marks and copies. An earlier reference-object variant showed
+no material speed benefit and slightly more allocations; it is excluded.
+Local final-source validation passes 654 library/spec tests in Debug and Release,
+including all protected 652 CommonMark and 672 GFM IDs; six DocC archives build
+with warnings as errors and the frozen API check passes at 1,545 declarations.
+All six frozen inventories match in paired Release diagnostics on Apple M2 /
+Swift 6.4.2, with no competing own builds and all selected RSS ceilings holding
+(largest observed process high water in the first comparison: 168.81 MiB).
+At 1 MB, rounded gross malloc requests fall from 1,639 K to 1,613 K for prose
+analysis and 1,897 K to 1,872 K for composed prose. The first paired p50s were
+289.145 to 279.183 ms for analysis and 431.227 to 464.519 ms for composed;
+compatibility control varied from 142.344 to 88.998 ms. A second paired check
+observed 322.961 to 309.854 ms, 462.422 to 469.762 ms and control 88.474 to
+86.901 ms respectively. The host/control variation prevents a precise causal
+latency claim, and both observed composed comparisons are slower. The time
+tradeoff remains unresolved despite lower allocations; all prose ceilings still
+fail. This is a local refactoring experiment, not a merge recommendation or
+performance acceptance. Minimum-Swift/macOS/Linux CI is pending. Before proposing
+merge, repeat affected comparisons under stable host conditions and investigate
+any persistent composed regression. Raw variants, logs and identities stay in ignored
+`.artifacts/lazy-metric-statistics/`. Performance acceptance and WP26 remain open.
+
 **WP25d3c workspace preparation, 12 December 2026 (merged in PR #77 as `2c47a19`).**
 Branch `bench/lint-workspace-wp25d3c` starts at `a94c031`, retaining the preceding
 release-plan documentation commit above local `origin/main` (`4c79304`). This
