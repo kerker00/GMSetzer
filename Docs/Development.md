@@ -1793,10 +1793,56 @@ development-tool Release tests pass. All 35 frozen complete-case listings match
 without sampling; six DocC archives build with warnings treated as errors and
 the frozen API check passes at 1,545 declarations. PowerG5 again timed out.
 [Minimum-Swift CI](https://github.com/kerker00/GMSetzer/actions/runs/50245974707)
-at exact source `0d9f2207caf82039eee31b8b698215fe914937d1` has passed the macOS ARM
-and Linux library/spec jobs, Linux development tools and DocC/API; Intel macOS
-development tools are still running. This establishes Linux library qualification
-through CI, while the full five-job outcome remains pending.
+passes all five jobs at exact source `0d9f2207caf82039eee31b8b698215fe914937d1`:
+642 library/spec tests in Debug and Release on both macOS ARM and Linux x86_64,
+29 development-tool and 116 maintenance-tool tests in both configurations on
+Intel macOS and Linux, six DocC archives, the frozen API check and benchmark
+listings. Logs and hashes remain in the ignored evidence packet.
+
+**Streaming text metrics (local, branch `perf/stream-text-metrics`, based on
+`23eb785`).** A fresh native 1 MB CPU sample identifies temporary word buffers,
+filtered scalar arrays in emphasis counts and intermediate arrays in the English
+syllable heuristic. Metric spelling now initializes String storage directly;
+its exact UTF-8 capacity and written bytes derive from the same immutable scalar
+sequence. Emphasis counts stream scalars, using the ASCII whitespace set and the
+unchanged Unicode property for non-ASCII values. Syllables stream the same
+lowercased words, retaining silent-e handling and non-ASCII eligibility rules.
+Word spelling, grapheme/scalar counts, provenance, limits and fixes stay unchanged.
+
+Regression fixtures check UTF-8 width boundaries, small/large strings, NUL, CRLF,
+combining marks, emoji, exact word bytes, ASCII/Unicode whitespace and heuristic
+edge cases such as Kelvin-sign lowercasing and dotted-I rejection. All three
+focused tests also pass with AddressSanitizer. No input, configuration, public
+API, runtime dependency or release budget changes are included.
+
+Selected Release diagnostics on Apple M2 / Swift 6.4.2, without competing own
+builds, match all six frozen inventories:
+
+| Native scope | Merged source p50 | Local change p50 | Approved limit |
+| --- | ---: | ---: | ---: |
+| Prose analysis, 100 KB | 41.648 ms | 37.093 ms | 10 ms |
+| Prose analysis, 1 MB | 433.586 ms | 374.079 ms | 200 ms |
+| Prose composed, 100 KB | 55.640 ms | 50.397 ms | 10 ms |
+| Prose composed, 1 MB | 568.852 ms | 510.132 ms | 200 ms |
+| Code analysis, 100 KB | 9.347 ms | 8.421 ms | 10 ms |
+| Code composed, 100 KB | 11.887 ms | 10.928 ms | 10 ms |
+
+These single-process observations improve latency about 8–14%; they do not
+establish three-repeat acceptance. Only code analysis is below its time ceiling
+in these diagnostics, both before and after the change; the other five time
+limits still fail. All six RSS ceilings hold, with a largest observed process
+high water of 157.08 MiB. RSS retains the process/descendant definition above.
+Raw profiles, samples, patches, inventories and source/executable hashes remain
+in ignored `.artifacts/native-metric-hotspots/`. Performance acceptance and WP26
+remain open.
+
+Local validation: all 645 library/spec tests pass in Debug and Release on macOS
+ARM / Swift 6.4.2, including protected 652 CommonMark and 672 GFM IDs; all 29
+development-tool Release tests pass. All 35 frozen complete-case listings match
+without sampling; six DocC archives build with warnings treated as errors and
+the frozen API check passes at 1,545 declarations. Current-source Linux and
+minimum-Swift CI are not yet run; the green PR #84 result qualifies its own
+source, not these subsequent changes.
 
 **WP25d3c workspace preparation, 12 December 2026 (merged in PR #77 as `2c47a19`).**
 Branch `bench/lint-workspace-wp25d3c` starts at `a94c031`, retaining the preceding
