@@ -85,52 +85,28 @@ let configuration = LintConfigurationCompiler.compile([
 let report = try LintAnalyzer.analyze(document, configuration: configuration)
 ```
 
-The 1.1 implementation at `3d5698d` passes **635 tests in both Debug
-and Release** on macOS ARM / Swift 6.2.3 and Linux / Swift 6.2.0, including all 652
-protected CommonMark and 672 GFM examples. The
-[full minimum-toolchain CI](https://github.com/kerker00/GMSetzer/actions/runs/49634918033)
-passes all five jobs: library/specification tests on both platforms, six DocC
-archives and the frozen 1.0 API check (1,545 declarations), plus development tools.
-The separate package in `Tools/Package.swift` passes 29 tests in Debug and Release
-on Intel macOS and Linux, and `Tools/SetzerTools` passes 116 tests in both
-configurations. Existing benchmark listings and the guarded contract for all
-35 release cases pass without sampling.
+The latest optimization merged in [PR #87](https://github.com/kerker00/GMSetzer/pull/87)
+as `10387f6`, matching reviewed source `4201385`. Local macOS ARM / Swift 6.4.2
+validation passes **647 library/spec tests in Debug and Release**, including all
+652 protected CommonMark and 672 GFM examples, plus 29 development-tool Release
+tests, six DocC archives, the frozen 1.0 API check (1,545 declarations) and all
+35 guarded release-case listings without sampling.
+
+Its [minimum-Swift CI](https://github.com/kerker00/GMSetzer/actions/runs/50258551908)
+has passed Linux library tests, Linux development tools and DocC/API; Intel macOS
+development tools are running and the macOS ARM job is queued. The latest fully
+successful [five-job minimum-Swift CI](https://github.com/kerker00/GMSetzer/actions/runs/50250168535)
+qualifies earlier source `8a828a1` (645 library/spec tests on macOS and Linux;
+29 development-tool and 116 maintenance-tool tests on Intel macOS and Linux).
+It does not qualify subsequent runtime changes. The ARM job for PR #86 and its
+retry were cancelled before executing steps; current-source macOS CI remains open.
 
 The first approved campaign completed all 105 repetitions and exposed latency
-failures and rounded disabled-control timings. The first targeted corrections
-merged in [PR #81](https://github.com/kerker00/GMSetzer/pull/81) as `450b734`.
-Compatibility/native latency and affected-case performance acceptance remain open
-([results](Docs/Development.md#remaining-path-to-110)).
-Shared prose projection and direct text construction subsequently merged in
-[PR #82](https://github.com/kerker00/GMSetzer/pull/82) as `7e390d0`, with 637 tests
-passing locally on macOS and Linux in Debug/Release. Its
-[minimum-Swift CI](https://github.com/kerker00/GMSetzer/actions/runs/49649997859)
-passes all five jobs at reviewed source `4f29906`; measured release acceptance
-remains open. ASCII spacing and default link-confusable scans subsequently merged
-in [PR #83](https://github.com/kerker00/GMSetzer/pull/83) as `0306235`;
-[full CI](https://github.com/kerker00/GMSetzer/actions/runs/50234766207) passes
-all five jobs at reviewed source `c605c0e`, including 641 library/spec tests in
-Debug and Release on macOS and Linux. Focused native-prose diagnostics improve
-latency by about 18%, while the approved time limits remain unmet.
-Shared visible spans and streamlined reference scanning merged in
-[PR #84](https://github.com/kerker00/GMSetzer/pull/84) as `1c6299b`, with 642
-library/spec tests passing locally in Debug and Release. Its
-[minimum-Swift CI](https://github.com/kerker00/GMSetzer/actions/runs/50245974707)
-passes all five jobs at reviewed source `0d9f220`, including library checks on
-macOS and Linux, development tools on both platforms and DocC/API. Performance
-acceptance remains open. Streaming text metrics subsequently merged in
-[PR #85](https://github.com/kerker00/GMSetzer/pull/85) as `13b1f96`, with 645 tests
-passing locally in Debug and Release and focused AddressSanitizer checks passing.
-Its [minimum-Swift CI](https://github.com/kerker00/GMSetzer/actions/runs/50250168535)
-passes all five jobs at reviewed source `8a828a1`, including macOS/Linux library
-tests, development tools on both platforms and DocC/API. Performance acceptance
-remains open. Shared immutable lint views and configuration identity subsequently
-merged in [PR #86](https://github.com/kerker00/GMSetzer/pull/86) as `6ac9e97`, with
-646 tests passing locally in Debug and Release. Its
-[minimum-Swift CI](https://github.com/kerker00/GMSetzer/actions/runs/50253248577)
-has passed Linux library tests, development tools on both platforms and DocC/API.
-Its macOS ARM job was cancelled before executing steps; the targeted retry is
-queued. Performance acceptance remains open. The separate
+failures and rounded disabled-control timings. Focused corrections have merged
+through PR #87, but measured performance acceptance remains open
+([results and remaining release steps](Docs/Development.md#remaining-path-to-110)).
+
+The separate
 [WP24 evidence](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/reference-acceptance/validation.json) retains
 all seven reference runs at their recorded source and the 53-rule compatibility profile.
 

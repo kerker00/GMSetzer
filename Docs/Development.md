@@ -1899,12 +1899,14 @@ the frozen API check passes at 1,545 declarations.
 [Minimum-Swift CI](https://github.com/kerker00/GMSetzer/actions/runs/50253248577)
 at exact source `7773a3f97a2cd8015897ec1140a17495fc348a8b` has passed Linux library
 tests, development tools on Linux/Intel macOS and DocC/API. The initial macOS ARM
-job was cancelled with no executed steps; its targeted retry is queued. The full
-five-job outcome remains pending. Original and retry metadata are retained in
+job and its targeted retry were cancelled with no executed steps. Four other
+jobs passed, but this run does not establish macOS ARM qualification. Original
+and retry metadata are retained in
 the ignored evidence packet.
 
-**Deferred URL-reference exclusions (local, branch
-`perf/lazy-link-reference-index`, based on `ee96c2e`).** The bare-URL rule
+**Deferred URL-reference exclusions, merged in
+[PR #87](https://github.com/kerker00/GMSetzer/pull/87) as `10387f6`.** The merge
+tree matches reviewed `4201385`, based on `ee96c2e`. The bare-URL rule
 previously prepared native reference facts and a range index before knowing
 whether any URL candidate required exclusion. The index is now prepared on its
 first actual query and reused for the remaining candidates in that rule call.
@@ -1945,9 +1947,11 @@ Local validation: 647 library/spec tests pass in Debug and Release on macOS ARM 
 Swift 6.4.2, including protected 652 CommonMark and 672 GFM IDs; all 29
 development-tool Release tests pass. All 35 frozen complete-case listings match
 without sampling; six DocC archives build with warnings treated as errors and
-the frozen API check passes at 1,545 declarations. Current-source Linux and
-minimum-Swift CI have not run; PR #86's completed jobs above qualify its own
-source, not these changes.
+the frozen API check passes at 1,545 declarations.
+[Minimum-Swift CI](https://github.com/kerker00/GMSetzer/actions/runs/50258551908)
+at exact source `42013858d7a331c80c0fea31ccdbd86318d047e3` has passed Linux library
+tests, Linux development tools and DocC/API; Intel macOS development tools are
+running and the macOS ARM job is queued. The full outcome remains pending.
 
 **WP25d3c workspace preparation, 12 December 2026 (merged in PR #77 as `2c47a19`).**
 Branch `bench/lint-workspace-wp25d3c` starts at `a94c031`, retaining the preceding
