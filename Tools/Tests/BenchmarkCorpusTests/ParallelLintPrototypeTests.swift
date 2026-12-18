@@ -65,6 +65,27 @@ struct ParallelLintPrototypeTests {
         #expect(throws: DiagnosticError.invalidLocation) { try outcome.commit(into: &sink) }
         #expect(sink.findings.isEmpty)
     }
+    @Test func foreignMetricGrammarIsRejectedBeforePreparationOrWorkers() async throws {
+        final class Trace: Sendable { let phases = Mutex<[String]>([]) }
+        let document = MarkdownParser().parse("the word word word.\n")
+        let config = configuration()
+        for grammar in ["mdx", "MDX", "quarto", "jsx", "directives", "slidev", "dataview", "obsidian-tags"] {
+            var context = LintContext(); context.extensions = [grammar]
+            for limit in [0, 1, 10_000] {
+                var control = LintRunControl(); control.maximumFindings = limit
+                let expected = try LintAnalyzer.analyze(document, context: context, configuration: config, control: control)
+                #expect(expected.completeness == .incompleteContext)
+                for workers in [1, 2, 4] {
+                    let trace = Trace()
+                    var settings = options(workers, limit: limit)
+                    settings.trace = { phase, _ in trace.phases.withLock { $0.append(phase) } }
+                    let actual = try await LintAnalyzer.prototype(document, context: context, configuration: config, options: settings)
+                    #expect(LintReportSnapshot(expected).firstDifference(from: LintReportSnapshot(actual)) == nil)
+                    #expect(trace.phases.withLock { $0.isEmpty })
+                }
+            }
+        }
+    }
     @Test func customCancellationObserverRetainsSerialInvocationOrder() async throws {
         final class Counter: Sendable {
             let count = Mutex(0)

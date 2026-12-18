@@ -21,6 +21,15 @@ extension LintAnalyzer {
             return try run(document, context: context, configuration: configuration,
                 catalog: catalog, control: control, workspace: workspace)
         }
+        // metricRules rejects these grammars before demanding metrics. The
+        // direct pure kernel must not bypass that prerequisite or prepare facts
+        // for a rule that would have declined the grammar without reading them.
+        let declared = Set(context.extensions.map(RecommendedRule.asciiLowercased))
+            .union([RecommendedRule.asciiLowercased(context.dialect.identifier)])
+        guard declared.isDisjoint(with: RecommendedRule.foreignGrammars) else {
+            return try run(document, context: context, configuration: configuration,
+                catalog: catalog, control: control, workspace: workspace)
+        }
         let enabled = configuration.effectiveRules(for: context.key)
         var skipped: [LintSkippedRule] = []
         var runnable: [(rule: any LintRule, setting: LintEffectiveRule)] = []

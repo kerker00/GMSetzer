@@ -1404,12 +1404,13 @@ The next agreed architecture experiment (owner, 18 December 2026) is the
 immutable shared facts, isolated workers, deterministic results and measured
 1/2/4-worker execution. It records PR #89's successful exact-head CI, dedicated
 Linux evidence, rejected approaches and the remaining release constraints.
-An internal four-rule parallel pilot is being qualified on
+An internal four-rule parallel pilot has focused qualification and measurements on
 `perf/parallel-lint-prototype`; it is compiled only with the explicit
 `GMSETZER_LINT_PROTOTYPE` development flag. The public synchronous path remains
 serial. The [ownership audit](Plans/parallel-lint-design.md) records dependency,
-callback, cancellation, buffering and API decisions; no measured benefit or
-production recommendation is established yet. PR #89 merged on 18 December
+callback, cancellation, buffering and API decisions. The pilot decision is to
+retain the ownership proof and rework coverage before production integration: it
+does not establish a material whole-service gain. PR #89 merged on 18 December
 as `68b2109`; the merge retains the runtime/build inputs of the verified serial
 checkpoint below and all five successful CI jobs at `3fd7bbc`. The local handoff
 and P0 documentation commits have been carried forward explicitly.
@@ -1428,11 +1429,43 @@ pending merge/comparator gates; raw evidence stays in ignored
 `.artifacts/parallel-lint/p0/`. No runtime changes or new test-suite execution
 are part of this checkpoint.
 
-**Immediate next action:** finish qualification of the bounded four-rule pilot
-and compare old serial / candidate serial / prepared one-worker / two-worker /
-four-worker execution, including exact reports, preparation, merging, allocations
-and RSS. Expand the eligible dependency coverage only after checking the
-one-worker overhead and the measured pilot behavior. The 12 original measured time failures and fresh
+The pilot at `a464319` (development inventory-export fix `152ef14`) passes 654
+library/spec tests in Debug and Release on macOS ARM / Swift 6.4.2 and native
+Linux x86_64 / Swift 6.4.3, plus 13 focused Release tests on each host. macOS
+also passes 34 normal development-tool Release tests, eight ThreadSanitizer
+concurrency tests without reported races, six DocC archives and the unchanged
+1,545-declaration API check. Thirty complete report comparisons against the
+original serial source match byte-for-byte; all 108 paired measurement processes
+match their frozen inventories. One failed initial export is archived separately.
+
+On dedicated PowerG5, Phase A's 1 MB native prose old-serial / prepared-one-worker
+medians are 376.701 / 377.750 ms analysis and 579.863 / 580.387 ms composed.
+Phase B's 1/2/4-worker medians are 378.536 / 367.526 / 365.691 ms analysis and
+582.484 / 573.571 / 570.425 ms composed. The observed four-worker deltas are
+about 3.4% / 2.1%, while a compatibility control without eligible kernels also
+moves about 2.4%; do not assign a precise causal speedup to the whole delta.
+The separate worker-phase probe falls from about 38 to 27 ms, but gross
+allocation traffic stays essentially unchanged. Largest sampled process/
+descendant RSS is 184.27 MiB; comparator exports run in separate processes.
+The [detailed pilot decision](Plans/parallel-lint-analysis.md#pilot-measurements-and-decision--18-december-2026)
+records all cases, phases, flags, memory scope and limitations. Raw evidence
+stays under ignored `.artifacts/parallel-lint/`. These are internal async
+experiments, not synchronous-API or M2 release acceptance. Minimum Swift 6.2 and
+production integration remain open; no production PR is proposed for this small
+effect.
+
+A follow-up audit found a prerequisite bypass for declared foreign metric
+grammars in the internal direct-kernel path. The correction fences those
+contexts to the serial oracle before preparing facts; a dedicated 72-combination
+regression and renewed focused qualification are in progress. Existing GFM
+measurements above retain their recorded source scope.
+
+**Immediate next action:** expand demanded immutable fact coverage and the
+bounded coordinator for high-volume rule emissions before another performance
+packet. The four-rule pilot's one-worker overhead is small, but its eligible
+work is only about 10% of total analysis; worker-count tuning cannot close the
+release blockers. Profile parser P4 separately before parser concurrency design.
+The 12 original measured time failures and fresh
 off-control precision qualification remain acceptance work.
 Recheck affected frozen cases after fixes; do not change inputs or approved ceilings
 to manufacture a pass. The native-prose 5 MB bound is now an explicitly approved

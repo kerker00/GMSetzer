@@ -6,7 +6,8 @@ match the P0 serial oracle (`a805d3c`). See the
 [execution plan](parallel-lint-analysis.md) for frozen cases, limits and gates.
 This document records the dependency audit and implemented four-rule pilot.
 Broader rule-family preparation and production integration remain unimplemented;
-performance and full qualification are pending.
+focused native measurements are recorded in the execution plan. The decision
+is to retain the ownership proof and rework coverage before production use.
 
 ## Ownership inventory
 
@@ -113,6 +114,10 @@ provides the in-process oracle; P0 also retains its original source/executables.
 The copied serial orchestration must be reconciled whenever that oracle changes.
 This deliberate experimental duplication is not a proposed production API.
 
+The pilot first preserves `metricRules`' declared-grammar prerequisite:
+contexts declaring MDX/JSX/directives/Quarto/Slidev/Dataview/Obsidian tags use the
+serial oracle before preparing facts. The initial prototype missed this guard;
+the follow-up regression checks both report equality and absence of worker work.
 The four kernels share one genuinely Sendable `MetricFacts` value from the
 existing demand cache. At the first eligible paragraph rule they run through a
 bounded task group (1/2/4 workers), then commit at their original rule positions.
@@ -120,7 +125,8 @@ Other enabled rules still execute through the serial oracle at those positions.
 No walk/cache/directive reference crosses into a worker. `Synchronization.Mutex`
 from the Swift standard library guards four global worker reservations only;
 there is no lock around fact access. It introduces no external dependency.
-Swift 6.2/Linux support still needs exact-source execution evidence.
+Native Linux / Swift 6.4.3 tests and measurements pass; minimum Swift 6.2 and
+minimum-OS runtime support still need exact-source execution evidence.
 
 Each outcome holds at most 256 candidates and 64 KiB of logical payload,
 including strings/arguments/related locations. This is a conservative admission
@@ -145,8 +151,43 @@ so there is no fact-preparation queue or commit-frontier backpressure deadlock.
 The separate `ParallelLintProbe` exports exact full reports and phase diagnostics.
 Metric-preparation duration includes the actual first full-metrics construction,
 even when an earlier serial rule triggered it; it does not include every other
-lazy fact. Worker wall and ordered merge are separately recorded, and total
-includes all remaining serial work. Tracing runs outside sampled processes.
+lazy fact. Worker wall and ordered merge are separately recorded. Probe `total`
+ends at operation return and excludes returned-output teardown; it is not the
+BenchmarkTool total. Tracing retains the serial oracle and uses a different
+allocation/counter environment, in processes separate from sampled runs.
 `ParallelLintBenchmarks` uses native async benchmark closures with unchanged
 selected inputs, warmup and duration; the existing synchronous release target
 remains the only acceptance API. A future integration decision is still required.
+
+## Measured decision and reproduction
+
+The four kernels occupy only about 10% of the analysis probe. One-worker overhead
+is small; kernel wall falls from about 38 to 27 ms with four workers. Observed
+end-to-end medians improve only about 3.4% analysis / 2.1% composed at 1 MB,
+with control variation at a comparable scale. Keep this as an ownership proof,
+not a production optimization. See the execution plan for the exact paired data.
+Before expanding, add demanded immutable line/protected/prose views and bounded
+emission pages/resumable chunks for high-volume rules. The current whole-rule
+batch intentionally falls back beyond its caps; enabling thousands-of-findings
+rules without changing that model cannot deliver useful concurrency.
+
+Development-only commands (the flag never changes the default public API):
+
+```sh
+swift test --package-path Tools -c release -j 4 -Xswiftc -DGMSETZER_LINT_PROTOTYPE \
+  --filter '(ParallelLintPrototypeTests|LintReportSnapshotTests)'
+swift build --package-path Tools -c release -j 4 --product ParallelLintProbe \
+  -Xswiftc -enable-testing -Xswiftc -DGMSETZER_LINT_PROTOTYPE
+Tools/.build/release/ParallelLintProbe native-prose.analysis.1000000 4 /tmp/new-parallel-probe
+swift build --package-path Tools -c release -j 4 --product ParallelLintBenchmarks \
+  -Xswiftc -enable-testing -Xswiftc -DGMSETZER_LINT_PROTOTYPE
+```
+
+For selected sampling use the existing direct BenchmarkTool recipe with target
+`ParallelLintBenchmarks` and `GMSETZER_PROTOTYPE_WORKERS=0|1|2|4`; retain the
+normal selected-case/inventory variables, warmup, duration and timeout. Zero
+uses the serial operation; the old-source control needs the separately retained
+original source plus development-harness overlay. Never treat a prototype
+benchmark as release-campaign approval or replace the synchronous acceptance
+executable. Full report/phase exports belong to the separate probe, outside the
+sampling/RSS processes. The normal unselected benchmark list is empty by design.

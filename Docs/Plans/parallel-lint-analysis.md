@@ -2,7 +2,9 @@
 
 Status: P0 baseline recorded; PR #89 merged as `68b2109`. An internal
 build-flagged four-rule P1–P3 pilot is implemented on
-`perf/parallel-lint-prototype`; qualification and measurements are in progress.
+`perf/parallel-lint-prototype`; focused native qualification and 1/2/4-worker
+measurements are complete. Decision: retain the ownership proof and rework
+coverage before production integration.
 Historical checkpoints below retain their original observation dates.
 Prepared on 18 December 2026 for a new session. Project documentation is English;
 communicate with the owner in German. This file is the restart entry point.
@@ -631,6 +633,130 @@ processes so their export allocations do not inflate measured-operation RSS.
 The broader P1/P2 checklists below remain gates for expansion beyond this pilot.
 No performance benefit or production-integration recommendation is established
 by compilation or these focused tests.
+
+
+### Pilot measurements and decision — 18 December 2026
+
+**Decision: rework before production integration.** Keep the checked immutable
+facts, isolated outcomes, ordered commit and comparator as the ownership proof.
+The four-rule pilot covers only a small portion of total work and does not
+establish the material improvement needed for 1.1. Do not open a small-win
+production PR for it or tune worker counts as a substitute for broader coverage.
+
+Source: `a464319` implements the pilot; `152ef14` corrects only the development
+benchmark's inventory export. Library sources, root tests and manifest are
+identical between those commits. The old serial source is `5ddf55d` (runtime
+`a805d3c`), with only the new development harness overlaid. Both measured builds
+use `-enable-testing` so the development module can call the internal prototype;
+the candidate additionally uses `-DGMSETZER_LINT_PROTOTYPE`. These are diagnostic
+builds, not replacements for the frozen synchronous release executable.
+
+PowerG5 was rechecked: CachyOS x86_64, four-core i5-6600K, Swift 6.4.3 and
+jemalloc 5.4.0. Effective dependency pins match across builds. All builds, tests
+and full-output probes finished before sampling. The first launch failed during
+repeated inventory registration, before a usable sample; `152ef14` switches that
+export to the existing release target's atomic-write behavior. The failed start
+is retained separately and excluded. All 108 subsequent fresh-process runs
+succeed and match the complete unchanged frozen inventories. Thirty separate
+probes produce byte-identical complete reports across old serial, candidate
+serial and candidate 1/2/4-worker paths, including all 168 enabled native rules
+or the separate 53-rule compatibility scope as applicable.
+
+Phase A compares old serial, candidate serial and prepared one-worker in three
+fresh-process repetitions per case, alternating variant order and reversing
+case order in repetition two. Values below are medians of process p50s in ms.
+
+| Case | Old serial | Candidate serial | Prepared 1 worker |
+| --- | ---: | ---: | ---: |
+| Native prose analysis, 1 MB | 376.701 | 374.342 | 377.750 |
+| Native prose composed, 1 MB | 579.863 | 578.814 | 580.387 |
+| Native prose analysis, 100 KB | 35.488 | 35.389 | 35.717 |
+| Native prose composed, 100 KB | 53.608 | 53.477 | 53.838 |
+| Compatibility analysis, 1 MB | 103.612 | 103.481 | 103.154 |
+| Native code composed, 100 KB | 12.173 | 12.042 | 12.222 |
+
+The 1 MB native prose one-worker overhead is about 0.3% analysis / 0.1%
+composed relative to old serial; it does not duplicate large facts or introduce
+a significant gate-blocking cost. Phase B then repeats the prepared one-worker
+reference alongside 2/4 workers, again with three fresh processes and alternating
+order. Compare within each phase; do not splice A/B values into a precise causal
+old-serial-to-four-worker speedup.
+
+| Case | 1 worker | 2 workers | 4 workers |
+| --- | ---: | ---: | ---: |
+| Native prose analysis, 1 MB | 378.536 | 367.526 | 365.691 |
+| Native prose composed, 1 MB | 582.484 | 573.571 | 570.425 |
+| Native prose analysis, 100 KB | 35.750 | 34.865 | 34.734 |
+| Native prose composed, 100 KB | 53.903 | 53.969 | 53.641 |
+| Compatibility analysis, 1 MB | 105.972 | 103.612 | 103.416 |
+| Native code composed, 100 KB | 12.214 | 12.108 | 11.862 |
+
+The observed B medians improve by 3.4% analysis / 2.1% composed for 1 MB native
+prose with four workers, and all three paired repetitions move in that direction.
+However, the compatibility control has no eligible parallel kernel and also
+moves by about 2.4%; native code moves by about 2.9%. Host/measurement variation
+therefore matters at the size of this small effect. Do not describe the entire
+observed delta as a precisely isolated concurrency gain. The 100 KB composed
+case barely changes. There is no evidence for a factor near two.
+
+Separate, single untimed phase probes for 1 MB native prose analysis observe
+metric preparation of 47.937 / 45.634 / 45.188 ms and worker wall intervals of
+38.040 / 28.536 / 26.759 ms for 1/2/4 workers; ordered merge is about 0.001 ms
+with these mostly finding-free pilot rules. The four-rule work is only about
+10% of the one-worker probe total. The composed probe's worker interval similarly
+falls from 37.706 to 26.885 ms. These probes use a different allocation/counter
+environment and retain the serial comparison oracle; their `total` ends at
+operation return, before returned-output teardown. Do not compare those totals
+with BenchmarkTool timings or add independent/overlapping phase values. The
+sampled benchmark totals include required preparation, scheduling, committing
+and output destruction.
+
+Rounded gross allocation requests stay near 1,677 K / 312 M bytes for 1 MB native
+analysis and 1,972 K / 480 M bytes composed across B's worker counts. Parallelism
+does not materially reduce that traffic. Largest observed sampled process/
+descendant RSS across A/B is **184.27 MiB**, using the same fresh Python wrapper
+scope as P0; serialization/probe processes are excluded. There is no large
+per-worker copy of the full facts graph in these cases. The p50-derived
+single-stream analysis rate is about 2.642 / 2.721 / 2.735 documents/s, a latency
+proxy rather than a separately measured concurrent-document throughput result.
+
+Validation at runtime source `a464319`: macOS ARM / Swift 6.4.2 and native Linux
+x86_64 / Swift 6.4.3 each pass 654 library/spec tests in Debug and Release,
+protecting all 652 CommonMark and 672 GFM IDs. Thirteen focused Release
+prototype/comparator tests pass on each host. macOS additionally passes 34 normal
+development-tool Release tests, eight ThreadSanitizer concurrency tests without
+reported races, six DocC archives with warnings treated as errors and the frozen
+API check at 1,545 source declarations. Source and binary verification after the
+measurements matches all 293 old / 299 candidate non-resolved input files;
+effective pins and benchmark/probe/driver/allocator identities are unchanged.
+A follow-up prerequisite audit found that the direct paragraph kernel bypassed
+`metricRules`' rejection of declared foreign grammars (including MDX/Quarto).
+The correction returns to the serial oracle before fact preparation whenever
+that original grammar guard would reject the context. A new regression checks
+72 combinations of grammar/case spelling, finding limit and worker count,
+including the absence of preparation/worker trace events. All 14 focused
+Release tests pass on macOS with the correction. Linux and renewed selected
+measurements are being qualified separately; the tables above retain their exact `a464319` /
+`152ef14` source scope. Minimum Swift 6.2, wider adversarial/throughput coverage,
+minimum-OS runtime behavior, production API integration and fresh M2 acceptance
+remain unqualified. No CI, push of runtime changes, PR or release is claimed.
+
+Raw logs, full report hashes, allocation distributions, phase probes, source/
+binary identities, runner, failed-start archive and SHA-256 manifest stay under
+ignored `.artifacts/parallel-lint/pilot/`; `remote-job.json` locates the retained
+remote full report binaries and source workspaces. Local correctness, TSan,
+DocC/API logs and the review ledger stay under `.artifacts/parallel-lint/`.
+
+Next architecture work: map and prepare demanded immutable line/protected/prose
+views for the remaining expensive families. Extend P2 with bounded emission
+pages or resumable chunks before scheduling high-volume rules: a 256-event
+batch necessarily falls back for thousands of line-break findings. Preserve
+per-rule work budgets, validation/suppression order and workspace-related
+attachment; do not merely enable more IDs against the same overflowing recorder.
+Expand eligible coverage and measure it before choosing production integration.
+Profile P4 parser subphases separately with native syntax collection enabled;
+analysis concurrency alone cannot establish the composed-service target. The
+broader P1-P5 gates below remain open, and WP25/WP26 acceptance is unchanged.
 
 ### P1 — Dependency inventory and immutable preparation, still serial
 
