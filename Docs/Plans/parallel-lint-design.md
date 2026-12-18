@@ -217,12 +217,16 @@ by the relevant window, seeded from the existing parent cache, and observed
 through the original requesting dispatcher. Bounded metric projection retention
 is copied by value. Each child creates a private LintWalk/RecommendedFacts owner.
 
-Windows contain at most four consecutive eligible rules. Workers consume logical
+The first broad packet (`46faef7`) uses four-job windows. The follow-up exposes
+an internal window setting, hard-clamped to 1...16 jobs, with 16 as its experimental
+default and the same maximum four workers. Workers consume logical
 strided queues, preserving the commit frontier even when later jobs are blocked.
 A process-wide reservation limits concurrent workers across callers; contention
 selects the serial path. Generic jobs use the original `check` dispatcher and
 one bounded whole-rule outcome. Their overflow is an entirely uncommitted serial
-retry. Full fix/edit/expected/replacement/reason/consent payload is now charged
+retry. Oversized terminal messages and unknown error payloads also fall back
+before a whole-outcome prefix commits; they are not exempt from admission.
+Full fix/edit/expected/replacement/reason/consent payload is now charged
 conservatively instead of rejecting every fix-bearing candidate.
 
 Line-continuation breaks, hard-break spaces and flavor compatibility use the
@@ -235,6 +239,12 @@ item hands back its exact cursor and the coordinator drains the remaining items
 serially, without replaying the committed prefix. Construction of one candidate
 can allocate before admission; these logical caps are not hard allocator caps.
 
+At most 16 jobs therefore admit up to 32 pages / 2 MiB of logical payload,
+plus one transient candidate per producer, container overhead and fact/source
+storage. The process RSS must still be measured; the four-job experiment already
+shows substantially higher process RSS beyond logical payload; attribution to
+allocator, threads, caches or other retention remains open.
+
 The parent alone validates, marks suppression usage, consumes accepted quota,
 filters fixes and attaches workspace locations. On any commit failure it closes
 all channels and signals stop before leaving the task group, releasing suspended
@@ -245,3 +255,20 @@ The broad trace reports common preparation and whole window wall time (including
 ordered consumption), not an isolated kernel or merge sum. Probe totals still
 exclude returned-output teardown and cannot be equated to BenchmarkTool totals.
 The execution plan records qualification, measured results and remaining gates.
+
+
+The sixteen-job follow-up passes 17 focused Release tests on macOS/Linux,
+12 macOS ThreadSanitizer tests and 24 comparisons to original serial reports.
+Its 36 successful focused samples show 1-MB native analysis 376.963 → 322.437 ms
+and composed 580.387 → 521.142 ms with four workers. Prepared-one-worker cost
+is still 392.430 / 596.640 ms; peak sampled process/descendant RSS is 346.30 MiB
+versus old composed 180.84 MiB. Keep the mechanism experimental and rework
+before integration; profile parser P4 and attribute remaining analysis/memory
+costs before selecting a public execution API. The execution plan records the
+full scopes, allocations, controls, source receipts and open release gates.
+
+The subsequent terminal-admission correction has 18 focused Release tests on
+macOS/Linux and 13 macOS ThreadSanitizer tests; the timing/RSS packet retains
+its pre-correction source scope. Unknown terminal payloads fail closed to an
+uncommitted serial retry; a missing-lexicon error is preserved without retaining
+its oversized message in the speculative outcome.

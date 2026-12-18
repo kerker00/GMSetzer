@@ -81,7 +81,7 @@ enum LintBroadPrototype {
                 outcome = .init(findings: sink.findings, terminal: nil, overflow: false)
             } catch is LintCandidateBudget.Stop {
                 outcome = .init(findings: [], terminal: nil, overflow: true)
-            } catch { outcome = .init(findings: sink.findings, terminal: error, overflow: false) }
+            } catch { outcome = .failed(error, sink: sink) }
             _ = await channel.send(.init(outcome: outcome, finished: true))
             return
         }

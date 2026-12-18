@@ -168,9 +168,12 @@ struct ParallelLintPrototypeTests {
                     var control = LintRunControl(); control.maximumFindings = limit
                     let oracle = LintReportSnapshot(try LintAnalyzer.analyze(document, context: context, configuration: configuration, control: control))
                     for workers in [1, 2, 4] {
-                        let actual = try await LintAnalyzer.prototype(document, context: context, configuration: configuration,
-                            options: options(workers, limit: limit, cap: 3, seed: UInt64(workers)))
-                        #expect(oracle.firstDifference(from: LintReportSnapshot(actual)) == nil)
+                        for window in [1, 4, 16] {
+                            var settings = options(workers, limit: limit, cap: 3, seed: UInt64(workers))
+                            settings.windowSize = window
+                            let actual = try await LintAnalyzer.prototype(document, context: context, configuration: configuration, options: settings)
+                            #expect(oracle.firstDifference(from: LintReportSnapshot(actual)) == nil)
+                        }
                     }
                 }
             }
@@ -222,6 +225,30 @@ struct ParallelLintPrototypeTests {
                 Issue.record("Expected commit failure")
             } catch LintStop.findingLimit {}
             #expect(start.duration(to: .now) < .seconds(2))
+        }
+    }
+
+    @Test func oversizedTerminalMessageUsesUncommittedSerialFallback() async throws {
+        let document = MarkdownParser().parse("words here.\n")
+        let compiled = LintConfigurationCompiler.compile([.init(origin: "terminal", assignments: [
+            .init(selector: LintRuleID.properNames.rawValue, setting: .init(enabled: true,
+                options: LintObject([("lexicon", .string(String(repeating: "x", count: 100_000)))])!))])])
+        #expect(compiled.issues.isEmpty)
+        let configuration = compiled.configuration
+        let setting = try #require(configuration.effectiveRules(for: nil).first)
+        let job = LintBroadJob(rule: LintRuleCatalog.builtIn.rule(for: setting.id)! as! RecommendedRule, setting: setting)
+        let prepared = RecommendedFacts(document: document, context: .init()).preparePrototype()
+        for workers in [1, 4] {
+            let settings = options(workers, bytes: 4096)
+            try await LintBroadPrototype.run([job], prepared: prepared, options: settings, isCancelled: { false }) { _, page in
+                #expect(page.finished)
+                #expect(page.outcome.overflow)
+                #expect(page.outcome.findings.isEmpty)
+                #expect(page.outcome.terminal == nil)
+            }
+            let oracle = LintReportSnapshot(try LintAnalyzer.analyze(document, configuration: configuration))
+            let actual = try await LintAnalyzer.prototype(document, configuration: configuration, options: settings)
+            #expect(oracle.firstDifference(from: LintReportSnapshot(actual)) == nil)
         }
     }
 

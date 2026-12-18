@@ -1404,7 +1404,7 @@ The next agreed architecture experiment (owner, 18 December 2026) is the
 immutable shared facts, isolated workers, deterministic results and measured
 1/2/4-worker execution. It records PR #89's successful exact-head CI, dedicated
 Linux evidence, rejected approaches and the remaining release constraints.
-An internal four-rule parallel pilot has focused qualification and measurements on
+An internal parallel pilot has focused qualification and measurements on
 `perf/parallel-lint-prototype`; it is compiled only with the explicit
 `GMSETZER_LINT_PROTOTYPE` development flag. The public synchronous path remains
 serial. The [ownership audit](Plans/parallel-lint-design.md) records dependency,
@@ -1481,12 +1481,30 @@ synchronous API and frozen configuration are unchanged. On macOS ARM / Swift
 Debug/Release suites each retain all 654 library/spec tests and protected example
 IDs. Linux passes the 17 focused Release tests and 24 full-output comparisons
 against the old serial reports. Six DocC archives and the 1,545-declaration API
-check pass. The separate checkpoint records exact source receipts, the fresh Linux retry
-and the measured decision when available. This is still an internal experiment.
+check pass. The first broad packet, `46faef7`, has 45 successful focused samples: 1-MB native
+analysis falls from 378.012 to 330.826 ms and composed from 580.387 to 532.677 ms
+with four workers. One-worker overhead is about 4.5% / 2.9%; largest observed
+process/descendant RSS rises to 360.59 MiB (old composed control 178.46 MiB).
+That is about 12.5% / 8.2% less observed wall time, still above both 200-ms native
+targets. The follow-up's hard-clamped 16-job windows retain four workers and pass the
+same 17 tests on both hosts, 12 macOS ThreadSanitizer tests and 24 original-output
+comparisons. Its separate 36-process comparison gives old/four-worker medians
+376.963 / 322.437 ms analysis and 580.387 / 521.142 ms composed: about 14.5% /
+10.2% less observed wall time. One-worker overhead remains 4.1% / 2.8%; peak
+sampled process/descendant RSS is 346.30 MiB versus old composed 180.84 MiB.
+All source/product/pin/inventory checks pass. The checkpoint retains exact
+source/archive identities, raw locations, controls and memory/phase limitations.
+A subsequent prototype-only correction adds admission for oversized terminal
+messages, with a large missing-lexicon regression: all 18 focused tests pass on
+macOS/Linux and 13 macOS ThreadSanitizer tests pass without a reported race.
+Separate source/test receipts preserve the measured products; the timing values
+above retain their pre-correction source scope.
+Keep the mechanism experimental and rework before public integration; the
+200-ms native targets, near-twofold ambition and release acceptance remain open.
 
-**Immediate next action:** assess the broader experiment's full-output,
-one-worker overhead, multi-worker latency and RSS evidence before choosing
-production integration. The four-rule pilot's one-worker overhead is small, but its eligible
+**Immediate next action:** independently profile P4 block/inline/syntax services
+and attribute the remaining analysis preparation/commit/one-worker and memory
+costs before choosing production integration. The four-rule pilot's one-worker overhead is small, but its eligible
 work is only about 10% of total analysis; worker-count tuning cannot close the
 release blockers. Profile parser P4 separately before parser concurrency design.
 The 12 original measured time failures and fresh

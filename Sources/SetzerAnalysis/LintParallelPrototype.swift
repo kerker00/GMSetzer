@@ -74,7 +74,8 @@ extension LintAnalyzer {
                 if options.broadRules, completeness != .cancelled, completeness != .directiveLimitReached,
                    let kernel = rule as? RecommendedRule, kernel.isBroadPrototypeRule, setting.profile == .native {
                     var jobs: [LintBroadJob] = []
-                    for entry in ordered[position..<min(position + 4, ordered.count)] {
+                    let window = min(16, max(1, options.windowSize))
+                    for entry in ordered[position..<min(position + window, ordered.count)] {
                         guard let kernel = entry.rule as? RecommendedRule, kernel.isBroadPrototypeRule,
                               entry.setting.profile == .native else { break }
                         jobs.append(.init(rule: kernel, setting: entry.setting))

@@ -3,8 +3,10 @@
 Status: P0 baseline recorded; PR #89 merged as `68b2109`. An internal
 build-flagged P1–P3 pilot is implemented on `perf/parallel-lint-prototype`.
 The initial four-rule measurements require broader coverage before production
-integration. A broad window/streaming experiment now implements that next step;
-its separate checkpoint below records the current evidence and decision.
+integration. The broad window/streaming experiment now has separate native qualification
+and 1/2/4-worker measurements: about 14.5% / 10.2% observed time reduction for
+1-MB analysis/composed, with higher memory and remaining one-worker overhead.
+Keep the mechanism experimental; rework before public integration.
 Historical checkpoints below retain their original observation dates.
 Prepared on 18 December 2026 for a new session. Project documentation is English;
 communicate with the owner in German. This file is the restart entry point.
@@ -859,6 +861,133 @@ for six cases and 0/1/2/4 workers match the retained original serial outputs.
 Six DocC archives build with warnings as errors and the API check retains
 1,545 declarations. The measured decision is recorded below when complete; no new minimum-Swift, release acceptance,
 parser P4, production integration, source push or publication is implied.
+
+#### Four-job-window result (`46faef7`)
+
+All 301 archived inputs match commit `46faef7`. The focused comparison uses
+PowerG5 / Swift 6.4.3, the same native allocator/pins and original old-source
+control as the earlier runs. Forty-five successful measurement processes cover
+three cases, old serial, current serial and prepared 1/2/4 workers, each repeated
+three times. All frozen inventories match. Expanding the driver from four to
+five variants exposed a fixed four-entry third-round ordering list; the three
+omitted four-worker samples were added afterward in fresh processes, with no
+source/product changes. Both the failed summary and corrected schedule receipts
+are retained. No failed build or missing sample is counted as a measurement.
+
+| 1-MB case, ms | Old serial | Current serial | Prepared 1 | 2 workers | 4 workers |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Native prose analysis | 378.012 | 377.487 | 395.051 | 350.224 | 330.826 |
+| Native prose composed | 580.387 | 580.387 | 597.164 | 553.124 | 532.677 |
+| Compatibility analysis | 103.481 | 102.957 | 103.809 | 104.137 | 104.006 |
+
+Four workers reduce observed native wall time by about 12.5% analysis / 8.2%
+composed, larger than the control movement. This remains far short of the frozen
+200-ms native 1-MB targets. One-worker overhead is about 4.5% / 2.9%; that
+preparation/scheduling cost still needs work. Analysis allocation requests rise
+from about 1.678 million / 312 MB to 1.841 million / 334 MB with four workers;
+composed rises from about 1.972 million / 480 MB to 2.135 million / 502 MB.
+Largest measured process/descendant high water is 360.59 MiB, versus 178.46 MiB
+for the old composed control; logical buffer caps do not prevent allocator/
+thread/cache retention. It remains below this case's 512-MiB ceiling, without
+qualifying the full memory matrix. The raw per-process values are in `summary-C.json`.
+
+The follow-up tests a hard-clamped maximum 16-job window with the same four-worker
+limit and logical queue order, to check whether four-job boundaries leave work
+idle. It changes only internal prototype code and its tests; the flag-off
+library/API/DocC evidence above retains its scope. The 17 macOS Release tests now
+include 243 native comparisons across 1/4/16 job windows; all 12 ThreadSanitizer
+tests pass again. Its source receipt and separate measurements live under ignored
+`.artifacts/parallel-lint/window/`. After verification of the first comparison,
+the follow-up reuses its owned build directory; the original tar, full reports,
+source receipt and copied control products remain preserved. A locator alone
+must not be treated as proof that the live source still represents `46faef7`.
+
+#### Sixteen-job-window result and decision
+
+The follow-up source is `46faef7` plus the three-file window/test delta, archived
+as candidate tar SHA-256
+`768d280e058090b0da2013ffb5a72a74fe0abad2440664332776d371b4f99858`.
+All 17 focused Release tests pass on native Linux / Swift 6.4.3 as on macOS;
+all 24 reports (six cases, 0/1/2/4 workers) match the original serial reports.
+The successful 36-process comparison uses the unchanged old-source control,
+three cases, 0/1/2/4 variants and three alternating repetitions. All inventories
+match. Before/after checks preserve 300 non-resolved input files, effective pins
+and executable hashes, including the old control. The local 301-file input
+manifest also matches the final source; resolved files are recorded separately.
+
+| 1-MB case, ms | Old serial | Prepared 1 | 2 workers | 4 workers |
+| --- | ---: | ---: | ---: | ---: |
+| Native prose analysis | 376.963 | 392.430 | 339.214 | 322.437 |
+| Native prose composed | 580.387 | 596.640 | 542.114 | 521.142 |
+| Compatibility analysis | 103.154 | 105.513 | 103.350 | 103.547 |
+
+Observed four-worker reductions are about 14.5% analysis / 10.2% composed;
+one-worker overhead remains about 4.1% / 2.8%. Old native controls are stable
+between the four- and sixteen-job packets. The extra 8–12 ms versus four-job
+windows is modest; these separate packets do not establish a precise causal
+window-size percentage. Compatibility does no broad worker work; its variation
+still cautions against assigning meaning to small deltas.
+
+Analysis allocation requests are about 1.733 million / 323 MB for one worker
+and 1.813 million / 331 MB for four, versus 1.678 million / 312 MB old serial.
+Composed is about 2.108 million / 499 MB with four workers, versus 1.972 million /
+480 MB old serial. Largest process/descendant high water is 346.30 MiB, versus
+180.84 MiB old composed. Per-variant RSS is not monotonic with worker count;
+its cause is unqualified, not established as a leak or charged solely to the
+small logical pages. This focused scope remains below the 512-MiB case ceiling,
+without qualifying the full memory matrix. The same fresh Python child-high-water
+method applies; this is not summed process-tree RSS.
+
+Separate, untimed full-report probes show common preparation near 51 ms and
+whole analysis windows falling from about 208.5 to 144.3 ms for one/four workers.
+Those windows include ordered consumption, and metric seeding is outside that
+trace; they do not isolate merge or all preparation. Probe totals exclude output
+teardown and must not be substituted for BenchmarkTool timings or allocations.
+
+**Decision: keep the broader ownership/streaming mechanism as an experiment;
+rework before public integration.** Sixteen jobs remain the hard-bounded
+experimental default, with at most four workers. Broad coverage now provides a
+clearer whole-service effect than the initial four-rule pilot, but neither a
+near-twofold gain nor the 200-ms native targets has been established. The
+prepared one-worker path is still slower and measured RSS is materially higher.
+Do not ship the async prototype or propose a narrow production PR as if it
+closed those gates.
+
+Next architecture work is an independent P4 block/inline/syntax-services profile
+on the unchanged native composed input, alongside attribution of the remaining
+analysis preparation, ordered-commit and one-worker costs. Measure memory
+retention separately before choosing a public execution API. Avoid another
+window/worker-count tuning round without evidence of a substantial remaining
+fraction. Minimum Swift 6.2/OS checks, parser work, synchronous integration,
+the full 35-case release campaign and WP25/WP26 acceptance remain open. No
+source push, PR, tag or publication has been performed. Both packets together
+retain 81 successful focused samples and 48 exact full-report comparisons;
+these are distinct source scopes, not a new release-campaign verdict.
+
+#### Terminal-message admission follow-up
+
+A final resource review found an additional case outside the frozen complete
+workloads: a missing named metric lexicon can interpolate a large configured
+name into an unsupported terminal message. Whole-outcome recording now charges
+that message against the remaining byte budget. Unknown error payloads also
+select an entirely uncommitted serial retry; fixed cancellation/DiagnosticError
+payloads keep their existing behavior. A real-rule 100,000-byte missing-lexicon
+regression checks both admission fallback and byte-exact public report equality.
+This closes a result-buffer gap without truncating errors or changing public skips.
+
+This correction is entirely inside the prototype flag. Its source receipt and
+focused checks are in ignored `.artifacts/parallel-lint/terminal/` and the local
+terminal test logs in `window/`. The measured sixteen-job products are preserved
+before rebuilding. The 36-process timing/RSS values above qualify the archived
+pre-correction source, not a new exact-head performance run; no sampling was
+repeated for the correction. The frozen complete workloads do not take this
+error path, and the flaw does not explain their measured RSS increase. The
+regular flag-off library/API/DocC evidence remains applicable. All 18 focused
+Release tests pass on macOS and native Linux; 13 macOS ThreadSanitizer tests
+pass without a reported race. The current 300 non-resolved Linux source inputs
+and effective pins match after testing; the pre-correction measured products
+remain hash-identical in their preserved directory. Patch SHA-256:
+`28f62ac40ba5447c2517d35f985706a9fb99b02b5bad8648fd069788215d8204`.
 
 ### P1 — Dependency inventory and immutable preparation, still serial
 

@@ -11,6 +11,7 @@ struct LintPrototypeOptions: Sendable {
     var candidateBytes = 64 << 10
     var schedulingSeed: UInt64 = 0
     var broadRules = true
+    var windowSize = 16
     var minimumParallelBytes = 32 << 10
     var trace: (@Sendable (String, Duration) -> Void)?
     func control(_ cancellation: LintPrototypeCancellation) -> LintRunControl {
@@ -99,6 +100,21 @@ struct LintRuleOutcome: Sendable {
         if let terminal { throw terminal }
     }
 
+    /// Terminal messages are retained output too. Unknown error payloads use
+    /// the original serial rule before any part of a whole outcome commits.
+    static func failed(_ error: any Error, sink: LintSink) -> Self {
+        do {
+            var budget = sink.recording!
+            if let problem = error as? LintUnsupportedSyntax {
+                try budget.charge(MemoryLayout<LintUnsupportedSyntax>.stride)
+                try budget.message(problem.message)
+            } else if !(error is LintStop) && !(error is DiagnosticError) {
+                throw LintCandidateBudget.Stop.overflow
+            }
+            return .init(findings: sink.findings, terminal: error, overflow: false)
+        } catch { return .init(findings: [], terminal: nil, overflow: true) }
+    }
+
     static func record(_ job: LintParagraphJob, metrics: MetricFacts, source: [UInt8], options: LintPrototypeOptions, isCancelled: @escaping @Sendable () -> Bool) -> Self {
         var sink = LintSink(source: source, limit: 0, isCancelled: isCancelled)
         sink.recording = .init(remainingCount: max(0, options.candidateLimit), remainingBytes: max(0, options.candidateBytes))
@@ -108,7 +124,7 @@ struct LintRuleOutcome: Sendable {
         } catch is LintCandidateBudget.Stop {
             return .init(findings: [], terminal: nil, overflow: true)
         } catch {
-            return .init(findings: sink.findings, terminal: error, overflow: false)
+            return failed(error, sink: sink)
         }
     }
 
