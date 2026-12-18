@@ -1849,8 +1849,9 @@ passes all five jobs at exact source `8a828a1f871ed674278763fa70a9f4a359898677`:
 Intel macOS and Linux, six DocC archives, the frozen API check and benchmark
 listings. Logs and hashes remain in the ignored evidence packet.
 
-**Shared immutable lint views and configuration identity (local, branch
-`perf/shared-lint-ranges`, based on `b65d290`).** Fresh native and compatibility
+**Shared immutable lint views and configuration identity, merged in
+[PR #86](https://github.com/kerker00/GMSetzer/pull/86) as `6ac9e97`.** The merge
+tree matches reviewed `7773a3f`, based on `b65d290`. Fresh native and compatibility
 profiles identify repeated protection/text/prose traversal and table-line
 preparation. These immutable views now reuse document/run-local storage. Table
 retention admits at most 4,096 entries and 1,000,000 row/pipe units; a full cache
@@ -1894,9 +1895,10 @@ Local validation: all 646 library/spec tests pass in Debug and Release on macOS
 ARM / Swift 6.4.2, including protected 652 CommonMark and 672 GFM IDs; all 29
 development-tool Release tests pass. All 35 frozen complete-case listings match
 without sampling; six DocC archives build with warnings treated as errors and
-the frozen API check passes at 1,545 declarations. Current-source Linux and
-minimum-Swift CI have not run; PR #85's completed jobs above qualify its own
-source, not these changes.
+the frozen API check passes at 1,545 declarations.
+[Minimum-Swift CI](https://github.com/kerker00/GMSetzer/actions/runs/50253248577)
+is running at exact source `7773a3f97a2cd8015897ec1140a17495fc348a8b`; its outcome
+remains pending and is not inferred from the merge.
 
 **WP25d3c workspace preparation, 12 December 2026 (merged in PR #77 as `2c47a19`).**
 Branch `bench/lint-workspace-wp25d3c` starts at `a94c031`, retaining the preceding
