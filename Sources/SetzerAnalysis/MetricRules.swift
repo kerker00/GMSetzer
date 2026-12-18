@@ -126,6 +126,14 @@ extension RecommendedRule {
     ]
 
     private static let metricIDs = Set(metricRules.map { $0.descriptor.id })
+#if GMSETZER_LINT_PROTOTYPE
+    func prototypeNeedsMetrics(_ setting: LintEffectiveRule) -> Bool {
+        guard Self.metricIDs.contains(id) else { return false }
+        if id == .requiredHeadings, setting.options.strings("headings").isEmpty { return false }
+        return ![LintRuleID.maxFileLength, .tokenBudget, .paragraphIndentation, .blankLinesAroundParagraphs,
+                 .tableReadability, .emptySection].contains(id)
+    }
+#endif
     func metricRules(_ facts: RecommendedFacts, _ setting: LintEffectiveRule, _ sink: inout LintSink) throws {
         guard Self.metricIDs.contains(id) else { return }
         let declared = Set(facts.context.extensions.map(Self.asciiLowercased)).union([Self.asciiLowercased(facts.context.dialect.identifier)])

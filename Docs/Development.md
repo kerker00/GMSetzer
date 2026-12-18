@@ -1472,9 +1472,21 @@ Scheduling eligibility must preserve all original guards before fact preparation
 Minimum Swift 6.2, broad qualification, public integration and M2 acceptance
 remain open.
 
-**Immediate next action:** expand demanded immutable fact coverage and the
-bounded coordinator for high-volume rule emissions before another performance
-packet. The four-rule pilot's one-worker overhead is small, but its eligible
+The [broad window/streaming experiment](Plans/parallel-lint-analysis.md#broad-windowstreaming-checkpoint--18-december-2026)
+now expands native RecommendedRule coverage with immutable common fact snapshots,
+private caches and bounded resumable pages for high-volume break/flavor rules.
+Its callback, metadata and workspace exclusions remain explicit; the public
+synchronous API and frozen configuration are unchanged. On macOS ARM / Swift
+6.4.2, 17 focused Release tests and 12 ThreadSanitizer tests pass; the flag-off
+Debug/Release suites each retain all 654 library/spec tests and protected example
+IDs. Linux passes the 17 focused Release tests and 24 full-output comparisons
+against the old serial reports. Six DocC archives and the 1,545-declaration API
+check pass. The separate checkpoint records exact source receipts, the fresh Linux retry
+and the measured decision when available. This is still an internal experiment.
+
+**Immediate next action:** assess the broader experiment's full-output,
+one-worker overhead, multi-worker latency and RSS evidence before choosing
+production integration. The four-rule pilot's one-worker overhead is small, but its eligible
 work is only about 10% of total analysis; worker-count tuning cannot close the
 release blockers. Profile parser P4 separately before parser concurrency design.
 The 12 original measured time failures and fresh

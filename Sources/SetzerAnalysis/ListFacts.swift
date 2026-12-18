@@ -1,7 +1,7 @@
 import SetzerSyntax
 
 /// Source spelling of parsed list items. No syntax-token collection is required.
-struct LintListItem {
+struct LintListItem: Sendable {
     let node: Int
     let marker: SourceRange
     let gap: SourceRange
@@ -12,7 +12,7 @@ struct LintListItem {
     var ordered: Bool { number != nil }
 }
 
-struct LintListGroup {
+struct LintListGroup: Sendable {
     let node: Int
     let items: [LintListItem]
     let depth: Int
@@ -22,7 +22,7 @@ struct LintListGroup {
     let inFootnote: Bool
 }
 
-struct LintListFacts {
+struct LintListFacts: Sendable {
     let groups: [LintListGroup]
 
     init(_ facts: RecommendedFacts) {

@@ -10,6 +10,7 @@ struct LintPrototypeOptions: Sendable {
     var candidateLimit = 256
     var candidateBytes = 64 << 10
     var schedulingSeed: UInt64 = 0
+    var broadRules = true
     var minimumParallelBytes = 32 << 10
     var trace: (@Sendable (String, Duration) -> Void)?
     func control(_ cancellation: LintPrototypeCancellation) -> LintRunControl {
@@ -57,6 +58,14 @@ struct LintCandidateBudget {
         default: break
         }
     }
+    mutating func fixBytes(_ fix: SuggestedFix) throws {
+        try charge(MemoryLayout<SuggestedFix>.stride)
+        try message(fix.message)
+        for edit in fix.edits {
+            try charge(MemoryLayout<SuggestedEdit>.stride)
+            try charge(edit.expected.count); try charge(edit.replacement.count)
+        }
+    }
     mutating func accept(_ finding: LintFinding) throws {
         guard remainingCount > 0 else { throw Stop.overflow }
         remainingCount -= 1
@@ -68,9 +77,14 @@ struct LintCandidateBudget {
             try charge(MemoryLayout<RelatedDiagnosticLocation>.stride)
             if let text = related.message { try message(text) }
         }
-        // The first kernel never offers edits. Fail closed if its capabilities
-        // change: serial fallback preserves complete fix/consent semantics.
-        guard d.fixes.isEmpty, finding.fixes.isEmpty else { throw Stop.overflow }
+        for fix in d.fixes { try fixBytes(fix) }
+        for descriptor in finding.fixes {
+            try charge(MemoryLayout<LintFixDescriptor>.stride)
+            try charge(descriptor.safety.rawValue.utf8.count)
+            if let reason = descriptor.reason { try message(reason) }
+            for consent in descriptor.consent { try charge(consent.rawValue.utf8.count) }
+            try fixBytes(descriptor.fix)
+        }
     }
 }
 
@@ -100,7 +114,7 @@ struct LintRuleOutcome: Sendable {
 
     // Four worker reservations across all prototype calls, including nested or
     // concurrent document callers. No worker waits for another worker's facts.
-    private static let availableWorkers = Mutex(4)
+    static let availableWorkers = Mutex(4)
 
     static func evaluate(_ metrics: MetricFacts, source: [UInt8], jobs: [LintParagraphJob], options: LintPrototypeOptions, isCancelled: @escaping @Sendable () -> Bool) async -> [LintRuleID: Self] {
         var ordered = jobs

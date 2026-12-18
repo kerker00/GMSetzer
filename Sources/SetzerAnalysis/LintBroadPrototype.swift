@@ -1,0 +1,165 @@
+#if GMSETZER_LINT_PROTOTYPE
+import SetzerSyntax
+
+extension RecommendedRule {
+    private static let serialPrototypeIDs = Set(frontmatter.map { $0.descriptor.id })
+        .union([LintRuleID.frontmatterDuplicateKey, .tokenBudget])
+    var isBroadPrototypeRule: Bool { !Self.serialPrototypeIDs.contains(id) }
+}
+
+struct LintBroadJob: Sendable {
+    let rule: RecommendedRule
+    let setting: LintEffectiveRule
+    var streams: Bool { rule.id == .lineContinuationBreak || rule.id == .hardBreakSpaces || rule.id == .flavorCompatibility }
+
+    func nodes(_ facts: RecommendedFacts) -> [Int] {
+        rule.id == .flavorCompatibility ? facts.indices : facts.nodes(rule.id == .hardBreakSpaces ? .hardBreak : .softBreak)
+    }
+    func item(_ index: Int, facts: RecommendedFacts, policy: RecommendedRule.FlavorPolicy, sink: inout LintSink) throws {
+        if rule.id == .flavorCompatibility { try rule.flavorItem(facts, setting, &sink, index: index, policy: policy) }
+        else { try rule.breakSpaceItem(facts, setting, &sink, index: index) }
+    }
+    func remainder(from cursor: Int, facts: RecommendedFacts, sink: inout LintSink) throws {
+        let values = nodes(facts), policy = RecommendedRule.FlavorPolicy(setting)
+        for position in cursor..<values.count { try item(values[position], facts: facts, policy: policy, sink: &sink) }
+    }
+}
+
+/// One queued page and at most one producer-owned page per job. A terminal
+/// oversized item carries its cursor for serial continuation without replay.
+struct LintBroadPage: Sendable {
+    let outcome: LintRuleOutcome
+    let finished: Bool
+    var remainder: Int? = nil
+}
+
+actor LintPageChannel {
+    private var queued: LintBroadPage?
+    private var receiver: CheckedContinuation<LintBroadPage?, Never>?
+    private var sender: CheckedContinuation<Bool, Never>?
+    private var closed = false
+
+    func send(_ page: LintBroadPage) async -> Bool {
+        if closed { return false }
+        if queued != nil {
+            let proceed = await withCheckedContinuation { sender = $0 }
+            guard proceed, !closed else { return false }
+        }
+        if let receiver { self.receiver = nil; receiver.resume(returning: page) }
+        else { queued = page }
+        return true
+    }
+    func receive() async -> LintBroadPage? {
+        if let queued {
+            self.queued = nil
+            let sender = sender; self.sender = nil; sender?.resume(returning: true)
+            return queued
+        }
+        if closed { return nil }
+        return await withCheckedContinuation { receiver = $0 }
+    }
+    func close() {
+        closed = true; queued = nil
+        let receiver = receiver; self.receiver = nil; receiver?.resume(returning: nil)
+        let sender = sender; self.sender = nil; sender?.resume(returning: false)
+    }
+}
+
+enum LintBroadPrototype {
+    static func produce(_ job: LintBroadJob, walk: LintWalk, channel: LintPageChannel,
+                        options: LintPrototypeOptions, isCancelled: @escaping @Sendable () -> Bool) async {
+        func freshSink() -> LintSink {
+            var sink = LintSink(source: walk.document.source, limit: 0, isCancelled: isCancelled)
+            sink.recording = .init(remainingCount: max(0, options.candidateLimit), remainingBytes: max(0, options.candidateBytes))
+            return sink
+        }
+        var sink = freshSink()
+        guard job.streams else {
+            let outcome: LintRuleOutcome
+            do {
+                try job.rule.check(walk, setting: job.setting, into: &sink)
+                outcome = .init(findings: sink.findings, terminal: nil, overflow: false)
+            } catch is LintCandidateBudget.Stop {
+                outcome = .init(findings: [], terminal: nil, overflow: true)
+            } catch { outcome = .init(findings: sink.findings, terminal: error, overflow: false) }
+            _ = await channel.send(.init(outcome: outcome, finished: true))
+            return
+        }
+        let facts = walk.recommended
+        do {
+            // Exactly the prerequisite used by the original dispatcher.
+            if job.rule.id == .flavorCompatibility { try job.rule.codeHTMLPrerequisites(facts, job.setting) }
+            let values = job.nodes(facts), policy = RecommendedRule.FlavorPolicy(job.setting)
+            var cursor = 0
+            while cursor < values.count {
+                do {
+                    try job.item(values[cursor], facts: facts, policy: policy, sink: &sink)
+                    cursor += 1
+                } catch is LintCandidateBudget.Stop {
+                    if sink.findings.isEmpty {
+                        _ = await channel.send(.init(outcome: .init(findings: [], terminal: nil, overflow: false), finished: true, remainder: cursor))
+                        return
+                    }
+                    guard await channel.send(.init(outcome: .init(findings: sink.findings, terminal: nil, overflow: false), finished: false)) else { return }
+                    sink = freshSink()
+                }
+            }
+            _ = await channel.send(.init(outcome: .init(findings: sink.findings, terminal: nil, overflow: false), finished: true))
+        } catch {
+            _ = await channel.send(.init(outcome: .init(findings: sink.findings, terminal: error, overflow: false), finished: true))
+        }
+    }
+
+    /// Logical strided queues prevent a blocked later page from occupying the
+    /// worker needed by the current commit frontier. No task per catalog rule.
+    static func run(_ jobs: [LintBroadJob], prepared: RecommendedFacts.Prepared, options: LintPrototypeOptions,
+                    isCancelled: @escaping @Sendable () -> Bool,
+                    consume: (LintBroadJob, LintBroadPage) throws -> Void) async throws {
+        let requested = min(4, max(1, options.workers), jobs.count)
+        let reserved = LintRuleOutcome.availableWorkers.withLock { available -> Int in
+            guard available >= requested else { return 0 }
+            available -= requested; return requested
+        }
+        defer { if reserved > 0 { LintRuleOutcome.availableWorkers.withLock { $0 += reserved } } }
+        guard reserved > 0 else {
+            // The caller handles this as an uncommitted serial retry.
+            for job in jobs { try consume(job, .init(outcome: .init(findings: [], terminal: nil, overflow: true), finished: true)) }
+            return
+        }
+        let channels = jobs.map { _ in LintPageChannel() }, stop = LintPrototypeCancellation()
+        let start = ContinuousClock.now
+        options.trace?("workers-start", .zero)
+        defer { options.trace?("broad-worker-wall", start.duration(to: .now)) }
+        try await withThrowingTaskGroup(of: Void.self) { group in
+            for worker in 0..<reserved {
+                group.addTask {
+                    let walk = LintWalk(prepared: prepared, enabled: Set(jobs.map(\.setting.id)))
+                    for i in stride(from: worker, to: jobs.count, by: reserved) {
+                        if stop.isCancelled { return }
+                        if options.schedulingSeed != 0 { await Task.yield() }
+                        await produce(jobs[i], walk: walk, channel: channels[i], options: options,
+                                      isCancelled: { stop.isCancelled || isCancelled() })
+                    }
+                }
+            }
+            do {
+                for i in jobs.indices {
+                    while let page = await channels[i].receive() {
+                        try consume(jobs[i], page)
+                        if page.finished { break }
+                    }
+                }
+            } catch {
+                // Release suspended producers BEFORE structured task-group exit.
+                stop.cancel()
+                for channel in channels { await channel.close() }
+                group.cancelAll()
+                throw error
+            }
+            stop.cancel()
+            for channel in channels { await channel.close() }
+            try await group.waitForAll()
+        }
+    }
+}
+#endif

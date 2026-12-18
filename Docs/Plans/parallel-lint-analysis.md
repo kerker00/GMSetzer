@@ -1,10 +1,10 @@
 # Parallel lint analysis: implementation plan and session handoff
 
 Status: P0 baseline recorded; PR #89 merged as `68b2109`. An internal
-build-flagged four-rule P1–P3 pilot is implemented on
-`perf/parallel-lint-prototype`; focused native qualification and 1/2/4-worker
-measurements are complete. Decision: retain the ownership proof and rework
-coverage before production integration.
+build-flagged P1–P3 pilot is implemented on `perf/parallel-lint-prototype`.
+The initial four-rule measurements require broader coverage before production
+integration. A broad window/streaming experiment now implements that next step;
+its separate checkpoint below records the current evidence and decision.
 Historical checkpoints below retain their original observation dates.
 Prepared on 18 December 2026 for a new session. Project documentation is English;
 communicate with the owner in German. This file is the restart entry point.
@@ -816,6 +816,49 @@ bounded/resumable high-volume emissions and an independent P4 parser subphase
 profile. Do not propose a production PR for this narrow effect. Minimum Swift
 6.2, broader P1-P5 gates, public API integration and M2 release acceptance remain
 open; no source push, PR, tag or publication has occurred for the prototype.
+
+### Broad window/streaming checkpoint — 18 December 2026
+
+The next source packet expands the internal native RecommendedRule execution
+boundary, with immutable common fact snapshots and private worker cache owners.
+Up to four consecutive eligible rules share each bounded window. Token-budget
+callbacks, metadata, legacy, custom, project and completion rules remain serial;
+the native 168-rule configuration and frozen workload are unchanged. The public
+synchronous API stays serial. See the [ownership design](parallel-lint-design.md#broad-window-and-streaming-experiment).
+
+Line-continuation breaks, hard-break spaces and flavor compatibility now emit
+bounded resumable pages, sharing the serial per-node kernels and preflights.
+Oversized single items resume serially at their exact cursor; accepted prefixes
+are never replayed. Other overflowing rules still retry entirely uncommitted.
+Fix proposals, edits, reasons and consent payloads are charged conservatively.
+One queued and one producer-owned page per job, four jobs per window and a
+process-wide worker reservation bound speculation; early errors close channels
+before task-group teardown. Common syntax views are eager at the first broad
+rule; per-field demand preparation remains a possible overhead correction.
+
+Current local checks on macOS ARM / Swift 6.4.2: 17 focused Release tests pass,
+including 81 new complete native-profile comparisons across fixes, limits and
+worker counts, bounded pages, cursor fallback and early consumer failure.
+Twelve focused ThreadSanitizer tests pass with no reported race. The tests that
+require actual page production run serially against the shared reservation;
+the concurrent document/workspace test still launches concurrent callers.
+The regular flag-off Debug and Release suites each pass 641 library plus 13 specification tests,
+including all protected 652 CommonMark and 672 GFM IDs. An untimed full native
+1-MB four-worker probe also matches its in-process serial report exactly.
+
+Source receipt: parent `2f84965` plus the archived broad working-tree inputs,
+candidate tar SHA-256 `344af5b11bc8015f097c714badff79855dafb026f7e60d60f554df589eb1e475`.
+The 301-file manifest records exact bytes and dirty state; final source is
+checked against it. Raw tests, review, source receipts and focused Linux job
+scripts live under ignored `.artifacts/parallel-lint/broad/`. A relocated cached
+Linux build failed before tests/sampling because its compiled module cache
+retained the old absolute path; the retry cleans the new task's build output
+while preserving the old control and failed log. Only the successful fresh
+build may qualify the experiment. All 17 focused Release tests also pass on Linux / Swift 6.4.3; 24 full reports
+for six cases and 0/1/2/4 workers match the retained original serial outputs.
+Six DocC archives build with warnings as errors and the API check retains
+1,545 declarations. The measured decision is recorded below when complete; no new minimum-Swift, release acceptance,
+parser P4, production integration, source push or publication is implied.
 
 ### P1 — Dependency inventory and immutable preparation, still serial
 

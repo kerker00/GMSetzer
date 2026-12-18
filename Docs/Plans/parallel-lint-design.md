@@ -106,7 +106,7 @@ compares fields directly and identifies the first differing field/index.
 Serialization is for untimed development checks only; it is not a replacement
 for the frozen benchmark contract and must not enter measured iterations.
 
-## Implemented pilot boundary
+## Initial four-rule pilot boundary
 
 The source under `GMSETZER_LINT_PROTOTYPE` contains a separate internal async
 coordinator and workspace entry. Keeping the original serial runner intact
@@ -164,7 +164,7 @@ allocation/counter environment, in processes separate from sampled runs.
 selected inputs, warmup and duration; the existing synchronous release target
 remains the only acceptance API. A future integration decision is still required.
 
-## Measured decision and reproduction
+## Initial measured decision and reproduction
 
 The four kernels occupy only about 10% of the analysis probe. One-worker overhead
 is small; kernel wall falls from about 38 to 27 ms with four workers. Observed
@@ -196,3 +196,52 @@ original source plus development-harness overlay. Never treat a prototype
 benchmark as release-campaign approval or replace the synchronous acceptance
 executable. Full report/phase exports belong to the separate probe, outside the
 sampling/RSS processes. The normal unselected benchmark list is empty by design.
+
+
+## Broad window and streaming experiment
+
+The next implementation (after `2f84965`, source receipt in ignored
+`.artifacts/parallel-lint/broad/archives.json`) expands the default internal
+prototype to native `RecommendedRule` implementations except front-matter
+rules, duplicate metadata keys and token-budget callbacks. Legacy, arbitrary
+custom rules, ProjectRule and CompletionRule remain serial. All original rules
+and configuration inputs stay enabled. `broadRules = false` retains the narrow
+four-rule development route; the public synchronous analyzer stays serial.
+
+At the first eligible broad rule the coordinator snapshots common structural,
+line, protected-region, text/prose, code, list, quote, link, reference and HTML
+views. These are checked Sendable values with COW collections; no lazy owner is
+shared. This first version eagerly prepares those common views rather than
+planning individual demanded fields. Metrics and section results are demanded
+by the relevant window, seeded from the existing parent cache, and observed
+through the original requesting dispatcher. Bounded metric projection retention
+is copied by value. Each child creates a private LintWalk/RecommendedFacts owner.
+
+Windows contain at most four consecutive eligible rules. Workers consume logical
+strided queues, preserving the commit frontier even when later jobs are blocked.
+A process-wide reservation limits concurrent workers across callers; contention
+selects the serial path. Generic jobs use the original `check` dispatcher and
+one bounded whole-rule outcome. Their overflow is an entirely uncommitted serial
+retry. Full fix/edit/expected/replacement/reason/consent payload is now charged
+conservatively instead of rejecting every fix-bearing candidate.
+
+Line-continuation breaks, hard-break spaces and flavor compatibility use the
+same single-node kernel as the serial loop. Flavor streaming shares the original
+grammar/braced-fence preflight. Each item emits at most one finding. A channel
+holds one queued page and its producer can own one additional page; each page
+retains the existing 256-candidate / 64-KiB logical admission caps. A full page
+commits in logical order while its producer continues. An indivisible oversized
+item hands back its exact cursor and the coordinator drains the remaining items
+serially, without replaying the committed prefix. Construction of one candidate
+can allocate before admission; these logical caps are not hard allocator caps.
+
+The parent alone validates, marks suppression usage, consumes accepted quota,
+filters fixes and attaches workspace locations. On any commit failure it closes
+all channels and signals stop before leaving the task group, releasing suspended
+senders. Successful final pages are consumed before closure. No semaphore,
+detached task, unchecked Sendable or shared mutable cache was introduced.
+
+The broad trace reports common preparation and whole window wall time (including
+ordered consumption), not an isolated kernel or merge sum. Probe totals still
+exclude returned-output teardown and cannot be equated to BenchmarkTool totals.
+The execution plan records qualification, measured results and remaining gates.

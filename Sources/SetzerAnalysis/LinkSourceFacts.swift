@@ -2,7 +2,7 @@ import SetzerSyntax
 
 /// Source components of already parsed media/definitions. This only locates
 /// their spelling; it never recognises a new link or resolves a destination.
-struct LintLinkSource {
+struct LintLinkSource: Sendable {
     let node: Int
     let projection: LintProjection
     let style: String
@@ -102,7 +102,7 @@ private extension NodeData {
     var isCustomLinkPayload: Bool { if case .custom = self { true } else { false } }
 }
 
-struct LintLinkFacts {
+struct LintLinkFacts: Sendable {
     let media: [LintLinkSource]
     let definitions: [LintLinkSource]
     init(_ facts: RecommendedFacts) {

@@ -239,7 +239,7 @@ extension RecommendedRule {
 }
 
 /// Ranges that whitespace rules treat specially.
-struct LintProtectedRegions {
+struct LintProtectedRegions: Sendable {
     let code: LintRanges
     let html: LintRanges
     let opaque: LintRanges

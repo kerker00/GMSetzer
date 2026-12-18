@@ -372,6 +372,13 @@ final class LintWalk {
         self.workspace = workspace
     }
 
+#if GMSETZER_LINT_PROTOTYPE
+    convenience init(prepared: RecommendedFacts.Prepared, enabled: Set<LintRuleID>) {
+        self.init(document: prepared.document, context: prepared.context, enabled: enabled)
+        recommendedStorage = RecommendedFacts(prepared: prepared)
+    }
+#endif
+
     private var nodesByKind: [NodeKind: [Int]]?
 
     /// Node indices of `kind` in source preorder. Custom subtrees are opaque:

@@ -48,28 +48,42 @@ extension RecommendedRule {
                 }
             }
         case .flavorCompatibility:
-            let target = setting.options.text("target"), allowed = Set(setting.options.strings("allowed_extensions"))
-            let gfm: Set<String> = ["table", "tasklist", "strikethrough", "autolink"]
+            let policy = FlavorPolicy(setting)
             for index in facts.indices {
-                guard !sink.isCancelled() else { throw LintStop.cancelled }
-                let node = document.nodes[index]
-                let feature: String?
-                switch node.data {
-                case .table: feature = "table"
-                case .taskListItem: feature = "tasklist"
-                case .strikethrough: feature = "strikethrough"
-                case .link:
-                    let start = node.range.lowerBound
-                    feature = start < document.source.count && document.source[start] != 91 && document.source[start] != 60 ? "autolink" : nil
-                case .custom(let kind, _, _):
-                    feature = ["frontmatter", "footnotes", "math", "alerts", "callouts"].first { kind.description.hasPrefix($0 + ".") }
-                default: feature = nil
-                }
-                if let feature, !allowed.contains(feature), !(target == "gfm" && gfm.contains(feature)) {
-                    try emit(node.range, setting: setting, sink: &sink, arguments: ["feature": .string(feature), "target": .string(target)])
-                }
+                try flavorItem(facts, setting, &sink, index: index, policy: policy)
             }
         default: break
+        }
+    }
+
+    struct FlavorPolicy: Sendable {
+        let target: String
+        let allowed: Set<String>
+        let gfm: Set<String> = ["table", "tasklist", "strikethrough", "autolink"]
+        init(_ setting: LintEffectiveRule) {
+            target = setting.options.text("target"); allowed = Set(setting.options.strings("allowed_extensions"))
+        }
+    }
+
+    func flavorItem(_ facts: RecommendedFacts, _ setting: LintEffectiveRule, _ sink: inout LintSink, index: Int, policy: FlavorPolicy) throws {
+        guard !sink.isCancelled() else { throw LintStop.cancelled }
+        let document = facts.document
+        let target = policy.target, allowed = policy.allowed, gfm = policy.gfm
+        let node = document.nodes[index]
+        let feature: String?
+        switch node.data {
+        case .table: feature = "table"
+        case .taskListItem: feature = "tasklist"
+        case .strikethrough: feature = "strikethrough"
+        case .link:
+            let start = node.range.lowerBound
+            feature = start < document.source.count && document.source[start] != 91 && document.source[start] != 60 ? "autolink" : nil
+        case .custom(let kind, _, _):
+            feature = ["frontmatter", "footnotes", "math", "alerts", "callouts"].first { kind.description.hasPrefix($0 + ".") }
+        default: feature = nil
+        }
+        if let feature, !allowed.contains(feature), !(target == "gfm" && gfm.contains(feature)) {
+            try emit(node.range, setting: setting, sink: &sink, arguments: ["feature": .string(feature), "target": .string(target)])
         }
     }
 

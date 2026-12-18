@@ -2,14 +2,14 @@ import SetzerSyntax
 
 /// Lexical reference candidates over already parsed, eligible inline source.
 /// This does not invoke a parser or change the tree's interpretation.
-struct LintReferenceFacts {
-    struct Definition {
+struct LintReferenceFacts: Sendable {
+    struct Definition: Sendable {
         let node: Int
         let label: ReferenceLabel
         let spelling: String
         let duplicate: Bool
     }
-    struct Candidate {
+    struct Candidate: Sendable {
         let label: ReferenceLabel
         let spelling: String
         let range: SourceRange

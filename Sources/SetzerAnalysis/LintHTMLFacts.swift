@@ -1,6 +1,6 @@
 import SetzerSyntax
 
-struct LintHTMLElement {
+struct LintHTMLElement: Sendable {
     let owner: Int
     let name: String
     let attributes: [String: String]

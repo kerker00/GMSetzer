@@ -67,7 +67,48 @@ extension LintAnalyzer {
             var unusedSuppressionStarted = false
             var prepared = false
             var outcomes: [LintRuleID: LintRuleOutcome] = [:]
-            for (rule, setting) in ordered {
+            var broadPrepared: RecommendedFacts.Prepared?
+            var position = 0
+            while position < ordered.count {
+                let (rule, setting) = ordered[position]
+                if options.broadRules, completeness != .cancelled, completeness != .directiveLimitReached,
+                   let kernel = rule as? RecommendedRule, kernel.isBroadPrototypeRule, setting.profile == .native {
+                    var jobs: [LintBroadJob] = []
+                    for entry in ordered[position..<min(position + 4, ordered.count)] {
+                        guard let kernel = entry.rule as? RecommendedRule, kernel.isBroadPrototypeRule,
+                              entry.setting.profile == .native else { break }
+                        jobs.append(.init(rule: kernel, setting: entry.setting))
+                    }
+                    do {
+                        guard !control.isCancelled() else { throw LintStop.cancelled }
+                        if broadPrepared == nil {
+                            let start = ContinuousClock.now
+                            broadPrepared = walk.recommended.preparePrototype()
+                            options.trace?("broad-preparation", start.duration(to: .now))
+                        }
+                        walk.recommended.seedPrototype(&broadPrepared!, jobs: jobs, isCancelled: control.isCancelled)
+                        try await LintBroadPrototype.run(jobs, prepared: broadPrepared!, options: options, isCancelled: control.isCancelled) { job, page in
+                            let before = sink.findings.count
+                            defer { assertTranslated(sink.findings[before...], rule: job.rule, catalog: catalog) }
+                            do {
+                                if page.outcome.overflow {
+                                    try job.rule.check(walk, setting: job.setting, into: &sink)
+                                } else {
+                                    try page.outcome.commit(into: &sink)
+                                    if let cursor = page.remainder { try job.remainder(from: cursor, facts: walk.recommended, sink: &sink) }
+                                }
+                            } catch let problem as LintUnsupportedSyntax {
+                                skipped.append(LintSkippedRule(rule: job.setting.id, reason: .unsupportedSyntax,
+                                                               detail: problem.detail, message: problem.message))
+                                completeness = .incompleteContext
+                            }
+                        }
+                    } catch LintStop.cancelled { completeness = .cancelled; break }
+                    catch LintStop.findingLimit { completeness = .findingLimitReached; break }
+                    position += jobs.count
+                    continue
+                }
+                position += 1
                 guard completeness != .cancelled && completeness != .directiveLimitReached else { break }
                 if setting.id == .unusedSuppression && completeness != .complete { continue }
                 do {

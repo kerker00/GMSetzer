@@ -188,25 +188,29 @@ extension RecommendedRule {
     }
 
     private func breakSpaces(_ facts: RecommendedFacts, _ setting: LintEffectiveRule, _ sink: inout LintSink) throws {
-        let source = facts.document.source
         for index in facts.nodes(id == .hardBreakSpaces ? .hardBreak : .softBreak) {
-            guard !sink.isCancelled() else { throw LintStop.cancelled }
-            let range = facts.document.nodes[index].range, line = facts.line(containing: range.lowerBound)
-            if id == .hardBreakSpaces {
-                let spaces = SourceRange(range.lowerBound, line.end), wanted = setting.options.integer("spaces")
-                guard spaces.count > wanted, source[spaces.lowerBound..<spaces.upperBound].allSatisfy({ $0 == 32 }) else { continue }
-                try emit(spaces, setting: setting, sink: &sink, arguments: ["expected": .integer(wanted), "actual": .integer(spaces.count)],
-                         fix: (spaces, Array(repeating: 32, count: wanted), .safe))
-            } else {
-                var ancestor = facts.parents[index]
-                while ancestor > 0, facts.document.nodes[ancestor].data.role == .inline { ancestor = facts.parents[ancestor] }
-                guard ancestor > 0, facts.document.nodes[ancestor].kind == .paragraph else { continue }
-                var start = line.end
-                while start > line.start, HeadingATX.space(source[start - 1]) { start -= 1 }
-                let gap = SourceRange(start, line.end)
-                try emit(range, setting: setting, sink: &sink,
-                         fix: (gap, setting.options.text("style") == "backslash" ? [92] : [32, 32], .reviewRequired))
-            }
+            try breakSpaceItem(facts, setting, &sink, index: index)
+        }
+    }
+
+    func breakSpaceItem(_ facts: RecommendedFacts, _ setting: LintEffectiveRule, _ sink: inout LintSink, index: Int) throws {
+        guard !sink.isCancelled() else { throw LintStop.cancelled }
+        let source = facts.document.source
+        let range = facts.document.nodes[index].range, line = facts.line(containing: range.lowerBound)
+        if id == .hardBreakSpaces {
+            let spaces = SourceRange(range.lowerBound, line.end), wanted = setting.options.integer("spaces")
+            guard spaces.count > wanted, source[spaces.lowerBound..<spaces.upperBound].allSatisfy({ $0 == 32 }) else { return }
+            try emit(spaces, setting: setting, sink: &sink, arguments: ["expected": .integer(wanted), "actual": .integer(spaces.count)],
+                     fix: (spaces, Array(repeating: 32, count: wanted), .safe))
+        } else {
+            var ancestor = facts.parents[index]
+            while ancestor > 0, facts.document.nodes[ancestor].data.role == .inline { ancestor = facts.parents[ancestor] }
+            guard ancestor > 0, facts.document.nodes[ancestor].kind == .paragraph else { return }
+            var start = line.end
+            while start > line.start, HeadingATX.space(source[start - 1]) { start -= 1 }
+            let gap = SourceRange(start, line.end)
+            try emit(range, setting: setting, sink: &sink,
+                     fix: (gap, setting.options.text("style") == "backslash" ? [92] : [32, 32], .reviewRequired))
         }
     }
 

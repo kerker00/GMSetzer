@@ -2,7 +2,7 @@ import SetzerSyntax
 
 /// One source-prefix scan per physical line, bounded by the quote ancestors in
 /// the existing tree. A literal `>` in quote-contained code is never an owner.
-struct LintQuoteFacts {
+struct LintQuoteFacts: Sendable {
     let markers: [[SourceRange]]
     let depths: [Int]
     let previous: [Int: Int]

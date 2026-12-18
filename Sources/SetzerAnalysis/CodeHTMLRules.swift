@@ -99,11 +99,7 @@ extension RecommendedRule {
 
     func codeHTML(_ facts: RecommendedFacts, _ setting: LintEffectiveRule, _ sink: inout LintSink) throws {
         guard Self.codeHTMLIDs.contains(id) else { return }
-        let selected = Set(facts.context.extensions.map(Self.asciiLowercased)).union([Self.asciiLowercased(facts.context.dialect.identifier)])
-        if let foreign = selected.intersection(Self.foreignGrammars).sorted().first {
-            throw LintUnsupportedSyntax(.foreignCodeGrammar, arguments: ["grammar": .string(foreign)])
-        }
-        if setting.profile != .markdownlint && facts.code.foreignInfo { throw LintUnsupportedSyntax(.bracedFenceInfo) }
+        try codeHTMLPrerequisites(facts, setting)
         switch id {
         case .codeBlockStyle, .codeFenceMarker, .fencedCodeLanguage, .unclosedCodeFence, .nestedCodeFence,
              .shellPromptWithoutOutput, .blankLinesAroundFences: try codeBlocks(facts, setting, &sink)
@@ -111,6 +107,14 @@ extension RecommendedRule {
         case .spaceInCodeSpan: try codeSpanSpaces(facts, setting, &sink)
         default: try extensionBoundaries(facts, setting, &sink)
         }
+    }
+
+    func codeHTMLPrerequisites(_ facts: RecommendedFacts, _ setting: LintEffectiveRule) throws {
+        let selected = Set(facts.context.extensions.map(Self.asciiLowercased)).union([Self.asciiLowercased(facts.context.dialect.identifier)])
+        if let foreign = selected.intersection(Self.foreignGrammars).sorted().first {
+            throw LintUnsupportedSyntax(.foreignCodeGrammar, arguments: ["grammar": .string(foreign)])
+        }
+        if setting.profile != .markdownlint && facts.code.foreignInfo { throw LintUnsupportedSyntax(.bracedFenceInfo) }
     }
 
     private func codeBlocks(_ facts: RecommendedFacts, _ setting: LintEffectiveRule, _ sink: inout LintSink) throws {

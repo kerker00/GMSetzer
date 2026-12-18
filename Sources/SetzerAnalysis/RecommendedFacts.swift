@@ -15,7 +15,7 @@ struct LintUnsupportedSyntax: Error {
 }
 
 /// One projected AST content view with exact original-byte mapping.
-struct LintProjection {
+struct LintProjection: Sendable {
     let bytes: [UInt8]
     let segments: [SourceRange]
     let starts: [Int]
@@ -62,7 +62,7 @@ struct LintProjection {
     }
 }
 
-struct LintLine {
+struct LintLine: Sendable {
     let start: Int
     let end: Int
     let next: Int
@@ -71,7 +71,7 @@ struct LintLine {
 
 /// Prefix maxima give logarithmic containment/overlap queries, including
 /// nested ranges. The ranges are not merged or widened.
-struct LintRanges {
+struct LintRanges: Sendable {
     let values: [SourceRange]
     let ends: [Int]
     init(_ ranges: [SourceRange]) {
@@ -124,6 +124,60 @@ final class RecommendedFacts {
         }
         indices = result; self.parents = parents; byKind = table
     }
+
+#if GMSETZER_LINT_PROTOTYPE
+    /// Immutable COW views only. Workers create their own lazy cache owners.
+    struct Prepared: Sendable {
+        let document: Document
+        let context: LintContext
+        let indices: [Int]
+        let parents: [Int]
+        let byKind: [NodeKind: [Int]]
+        let lines: [LintLine]
+        let protectedRegions: LintProtectedRegions
+        let textSpans: [SourceRange]
+        let proseSpans: [SourceRange]
+        let visibleTextSpans: [SourceRange]
+        let code: LintCodeFacts
+        let lists: LintListFacts
+        let quotes: LintQuoteFacts
+        let links: LintLinkFacts
+        let references: LintReferenceFacts
+        let html: [LintHTMLElement]
+        var metrics: Result<MetricFacts, any Error>?
+        var sections: Result<MetricSectionFacts, any Error>?
+        var projections: [Int: MetricText.Projection] = [:]
+        var projectionUnits = 0
+    }
+
+    func seedPrototype(_ prepared: inout Prepared, jobs: [LintBroadJob], isCancelled: @escaping @Sendable () -> Bool) {
+        for job in jobs {
+            if job.rule.prototypeNeedsMetrics(job.setting) { _ = Result { try metrics(isCancelled: isCancelled) } }
+            if job.rule.id == .emptySection { _ = Result { try metricSections(isCancelled: isCancelled) } }
+        }
+        prepared.metrics = metricStorage; prepared.sections = metricSectionStorage
+        prepared.projections = metricTextStorage; prepared.projectionUnits = metricTextUnits
+    }
+
+    func preparePrototype() -> Prepared {
+        .init(document: document, context: context, indices: indices, parents: parents, byKind: byKind,
+              lines: lines, protectedRegions: protectedRegions, textSpans: textSpans, proseSpans: proseSpans,
+              visibleTextSpans: visibleTextSpans, code: code, lists: lists, quotes: quotes,
+              links: linkSource, references: references, html: html)
+    }
+
+    init(prepared: Prepared) {
+        document = prepared.document; context = prepared.context
+        indices = prepared.indices; parents = prepared.parents; byKind = prepared.byKind
+        lineStorage = prepared.lines; protectedRegionStorage = prepared.protectedRegions
+        textSpanStorage = prepared.textSpans; proseSpanStorage = prepared.proseSpans
+        visibleTextStorage = prepared.visibleTextSpans; codeStorage = prepared.code
+        listStorage = prepared.lists; quoteStorage = prepared.quotes; linkStorage = prepared.links
+        referenceStorage = prepared.references; htmlStorage = prepared.html
+        metricStorage = prepared.metrics; metricSectionStorage = prepared.sections
+        metricTextStorage = prepared.projections; metricTextUnits = prepared.projectionUnits
+    }
+#endif
 
     func nodes(_ kind: NodeKind) -> [Int] { byKind[kind] ?? [] }
 

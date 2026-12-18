@@ -5,6 +5,8 @@ import Synchronization
 @testable import SetzerAnalysis
 import BenchmarkCorpus
 
+// These tests assert actual page execution against the process-wide worker cap.
+@Suite(.serialized)
 struct ParallelLintPrototypeTests {
     private func configuration(fixes: LintFixOffer = .all) -> LintConfiguration {
         let rules: [(LintRuleID, [(String, LintValue)])] = [
@@ -149,6 +151,78 @@ struct ParallelLintPrototypeTests {
         let result = try await task.value
         #expect(result.completeness == .cancelled)
         #expect(start.duration(to: .now) < .seconds(2))
+    }
+
+    @Test func broadNativeReportsPreserveFixesLimitsAndPrerequisites() async throws {
+        let parser = try NativeLintWorkload.parser()
+        let sources = [NativeLintWorkload.footnoteControl(),
+            "# skipped level\n\n```{.swift}\nx\n```\n\ntext\nnext\n\n~~changed~~\n",
+            "<!-- gmsetzer-disable gmsetzer.lint.line-continuation-break -->\n\n" + String(repeating: "line\nnext\n\n~~change~~\n\n", count: 40)]
+        for source in sources {
+            let document = parser.parse(source), context = NativeLintWorkload.context(for: document)
+            for fixes: LintFixOffer in [.all, .safe, .none] {
+                let configuration = LintConfigurationCompiler.compile([.init(origin: "broad", assignments: NativeLintWorkload.ruleIDs.map {
+                    .init(selector: $0.rawValue, setting: .init(enabled: true))
+                }, fixes: fixes)]).configuration
+                for limit in [1, 7, 10_000] {
+                    var control = LintRunControl(); control.maximumFindings = limit
+                    let oracle = LintReportSnapshot(try LintAnalyzer.analyze(document, context: context, configuration: configuration, control: control))
+                    for workers in [1, 2, 4] {
+                        let actual = try await LintAnalyzer.prototype(document, context: context, configuration: configuration,
+                            options: options(workers, limit: limit, cap: 3, seed: UInt64(workers)))
+                        #expect(oracle.firstDifference(from: LintReportSnapshot(actual)) == nil)
+                    }
+                }
+            }
+        }
+    }
+
+    @Test func streamedPagesAreBoundedAndOversizedItemsContinueWithoutReplay() async throws {
+        let document = MarkdownParser(profile: .gfm).parse(String(repeating: "line\nnext\n\n~~change~~\n\n", count: 100))
+        let ids: [LintRuleID] = [.flavorCompatibility, .lineContinuationBreak, .hardBreakSpaces]
+        let configuration = NativeLintWorkload.configuration(rules: ids).configuration
+        let facts = RecommendedFacts(document: document, context: .init())
+        let prepared = facts.preparePrototype()
+        let jobs = configuration.effectiveRules(for: nil).map { setting in
+            LintBroadJob(rule: LintRuleCatalog.builtIn.rule(for: setting.id)! as! RecommendedRule, setting: setting)
+        }
+        let oracle = LintReportSnapshot(try LintAnalyzer.analyze(document, configuration: configuration))
+        for workers in [1, 2, 4] {
+            for bytes in [1, 64 << 10] {
+                let settings = options(workers, cap: 7, bytes: bytes)
+                let actual = try await LintAnalyzer.prototype(document, configuration: configuration, options: settings)
+                #expect(oracle.firstDifference(from: LintReportSnapshot(actual)) == nil)
+                var pages = 0, continuations = 0
+                try await LintBroadPrototype.run(jobs, prepared: prepared, options: settings, isCancelled: { false }) { _, page in
+                    #expect(page.outcome.findings.count <= 7)
+                    #expect(!page.outcome.overflow)
+                    #expect(page.outcome.terminal == nil)
+                    pages += 1
+                    if page.remainder != nil { continuations += 1 }
+                }
+                if bytes > 1 { #expect(pages > 20); #expect(continuations == 0) }
+                else { #expect(continuations == 2) }
+            }
+        }
+    }
+
+    @Test func earlyCommitFailureReleasesBackpressuredWorkers() async throws {
+        let document = MarkdownParser(profile: .gfm).parse(String(repeating: "line\nnext\n\n~~change~~\n\n", count: 500))
+        let configuration = NativeLintWorkload.configuration(rules: [.flavorCompatibility, .lineContinuationBreak, .hardBreakSpaces]).configuration
+        let prepared = RecommendedFacts(document: document, context: .init()).preparePrototype()
+        let jobs = configuration.effectiveRules(for: nil).map { setting in
+            LintBroadJob(rule: LintRuleCatalog.builtIn.rule(for: setting.id)! as! RecommendedRule, setting: setting)
+        }
+        for workers in [1, 2, 4] {
+            let start = ContinuousClock.now
+            do {
+                try await LintBroadPrototype.run(jobs, prepared: prepared, options: options(workers, cap: 1), isCancelled: { false }) { _, _ in
+                    throw LintStop.findingLimit
+                }
+                Issue.record("Expected commit failure")
+            } catch LintStop.findingLimit {}
+            #expect(start.duration(to: .now) < .seconds(2))
+        }
     }
 
 }
