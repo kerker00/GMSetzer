@@ -2061,6 +2061,32 @@ macOS/Linux CI is pending. Performance acceptance and WP26 remain open. Raw CPU
 samples, intermediate outputs, measurements and source/executable identities
 with a SHA-256 manifest stay in ignored `.artifacts/lint-message-rendering/`.
 
+**Projection reuse experiment, rejected after measurement (base `52646f2`).**
+A local prototype let later text requests reuse completed `MetricFacts.blocks`
+beyond the separate 4,096-entry admission cache, using binary lookup without
+raising cache limits or adding an index. The prototype passed 656 library/spec
+tests in Debug and Release (including both existing projection regressions),
+six DocC archives and the 1,545-declaration API check. Three additional tests
+covered storage reuse, tied offsets, cancellation and failed metric construction.
+
+Paired fresh-process Release diagnostics on Apple M2 / Swift 6.4.2 compared
+hash-verified preserved `52646f2` executables with the prototype after all builds
+finished. All six frozen inventories matched and selected RSS ceilings held.
+Native-prose analysis at 1 MB was 285.999 versus 285.737 ms, with identical
+1,639 K gross malloc requests; composed prose was 436.208 versus 432.013 ms,
+with identical 1,897 K requests. Controls also varied. No material speedup or
+allocation reduction is established, and the 200 ms limits still fail. The
+initial reference run overlapped a test build and is excluded.
+
+The review's ordering assumption was incorrect: rules run sorted by ID, so
+cross-file duplicate checking precedes metric construction in this workload.
+Reusing completed metrics therefore does not remove its earlier projection work.
+The prototype and its added tests were removed; runtime/test sources are restored
+to `52646f2`. The next architectural candidate is separating decoded projection
+from eagerly derived word/sentence/character metrics, preserving rule order and
+all limits. No performance gate closes. Prototype patch, logs, paired outputs
+and identities remain in ignored `.artifacts/reuse-metric-projections/`.
+
 **WP25d3c workspace preparation, 12 December 2026 (merged in PR #77 as `2c47a19`).**
 Branch `bench/lint-workspace-wp25d3c` starts at `a94c031`, retaining the preceding
 release-plan documentation commit above local `origin/main` (`4c79304`). This
