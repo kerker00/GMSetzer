@@ -20,7 +20,7 @@ let benchmarks: @Sendable () -> Void = {
         warmupIterations: 1, maxDuration: .seconds(5), maxIterations: 10_000)
     if let path = environment["GMSETZER_RELEASE_INVENTORY"] {
         try! JSONSerialization.data(withJSONObject: [operation.inventory], options: [.prettyPrinted, .sortedKeys])
-            .write(to: URL(fileURLWithPath: path), options: .withoutOverwriting)
+            .write(to: URL(fileURLWithPath: path), options: .atomic)
     }
     if workers == 0 {
         Benchmark(operation.name, configuration: settings) { benchmark in
