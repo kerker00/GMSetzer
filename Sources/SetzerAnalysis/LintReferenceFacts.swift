@@ -66,10 +66,22 @@ struct LintReferenceFacts {
                 default: pending.append(contentsOf: document.children(of: child))
                 }
             }
+            // Preserve protection's precedence at equal starts. The scan only
+            // moves forward, so visit sorted starts instead of hashing every
+            // byte; starts jumped over by an outer range remain ignored.
+            var skips = resolved
+            for (start, end) in protected { skips[start] = end }
+            let orderedSkips = skips.sorted { $0.key < $1.key }
+            var skipIndex = 0
             struct Opening { let offset: Int; var nested = false }
             var stack: [Opening] = [], offset = 0
             while offset < bytes.count {
-                if let end = protected[offset] ?? resolved[offset], end > offset { offset = end; continue }
+                while skipIndex < orderedSkips.count, orderedSkips[skipIndex].key < offset { skipIndex += 1 }
+                if skipIndex < orderedSkips.count, orderedSkips[skipIndex].key == offset {
+                    let end = orderedSkips[skipIndex].value
+                    skipIndex += 1
+                    if end > offset { offset = end; continue }
+                }
                 let byte = bytes[offset]
                 if byte == 92, offset + 1 < bytes.count, InlineDecoding.punctuation(bytes[offset + 1]) {
                     offset += 2; continue

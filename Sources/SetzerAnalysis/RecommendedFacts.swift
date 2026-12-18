@@ -127,6 +127,27 @@ final class RecommendedFacts {
 
     func nodes(_ kind: NodeKind) -> [Int] { byKind[kind] ?? [] }
 
+    private var visibleTextStorage: [SourceRange]?
+    /// Visible literal text, excluding URL-shaped autolinks. Merging adjacent
+    /// source spans preserves delimiter runs split among parser text nodes.
+    var visibleTextSpans: [SourceRange] {
+        if let visibleTextStorage { return visibleTextStorage }
+        let spans = LintSpans.merged(nodes(.text).flatMap { index -> [SourceRange] in
+            var at = parents[index]
+            while at > 0, document.nodes[at].data.role == .inline {
+                if document.nodes[at].kind == .link {
+                    let start = document.nodes[at].range.lowerBound
+                    if start >= document.source.count || document.source[start] != 91 { return [] }
+                }
+                at = parents[at]
+            }
+            let node = document.nodes[index]
+            return node.sourceSegments.isEmpty ? [node.range] : node.sourceSegments
+        })
+        visibleTextStorage = spans
+        return spans
+    }
+
     private var lineStorage: [LintLine]?
     var lines: [LintLine] {
         if let lineStorage { return lineStorage }

@@ -67,13 +67,13 @@ struct LintQuoteFacts {
 
 extension RecommendedRule {
     func quoteStyle(_ facts: RecommendedFacts, _ setting: LintEffectiveRule, _ sink: inout LintSink) throws {
-        let quotes = facts.quotes
-        if setting.profile != .markdownlint, [.blockquoteIndentation, .blockquoteLazyContinuation].contains(id), quotes.inFootnote {
+        if setting.profile != .markdownlint, [.blockquoteIndentation, .blockquoteLazyContinuation].contains(id), facts.quotes.inFootnote {
             throw LintUnsupportedSyntax(.footnoteQuoteProjection)
         }
         switch id {
         case .blockquoteIndentation: try quoteIndentation(facts, setting, &sink)
         case .blockquoteLazyContinuation:
+            let quotes = facts.quotes
             var seen: Set<Int> = []
             for paragraph in facts.nodes(.paragraph) {
                 for segment in facts.document.nodes[paragraph].sourceSegments where !segment.isEmpty {

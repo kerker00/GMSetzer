@@ -1749,6 +1749,50 @@ Intel macOS and Linux, six DocC archives, the frozen API check and benchmark
 listings. This establishes Linux qualification through CI; a separate current
 PowerG5 run was not performed. Logs and hashes remain in the ignored packet.
 
+**Shared visible spans and reference scanning (local, branch
+`perf/reference-span-scan`, based on `2a7e9dd`).** A selected 1 MB compatibility
+CPU sample identifies repeated visible-text preparation and per-byte reference
+protection lookups. Visible spans now reuse one immutable array per document/run;
+the reference scanner visits sorted protected/resolved starts with a forward
+cursor. Protection retains precedence at equal starts, and starts jumped over by
+an enclosing range stay ignored. A deliberate regression fixture checks exact
+reference spellings and byte ranges between alternating code, nested links/images
+and HTML tags in both native and compatibility facts.
+
+Two further preparations are avoided when unused: tab-free input returns before
+the tab rule constructs region/text indexes, and compatibility blockquote checks
+no longer build an additional native quote index. Native footnote-quote guards,
+canonical label handling, findings, fixes and cancellation checks remain intact.
+No input, default, limit, public API or runtime dependency changes are included.
+
+Selected Release diagnostics on Apple M2 / Swift 6.4.2, without competing own
+builds, match all five original frozen inventories:
+
+| Analysis scope | Merged source p50 | Local change p50 | Approved limit |
+| --- | ---: | ---: | ---: |
+| Compatibility, 100 KB | 11.813 ms | 9.380 ms | 5 ms |
+| Compatibility, 1 MB | 114.098 ms | 89.653 ms | 50 ms |
+| Compatibility, 5 MB | 627.573 ms | 505.938 ms | 250 ms |
+| Native prose, 100 KB | 46.236 ms | 42.795 ms | 10 ms |
+| Native prose, 1 MB | 485.491 ms | 441.450 ms | 200 ms |
+
+These are exploratory single-process observations, not three-repeat acceptance.
+Compatibility latency falls about 19–21% and native prose about 7–9%; all five
+time limits still fail. Retaining the shared span array trades some memory for
+reuse: the 5 MB compatibility process peak rises from 339.88 to 352.30 MiB,
+remaining below its 1,024 MiB ceiling. RSS retains the process/descendant
+high-water definition used above. Raw profiles, outputs, intermediate diagnostics,
+patches and source/executable SHA-256 identities stay in ignored
+`.artifacts/compat-hotspots/`, not Git. Performance acceptance and WP26 stay open.
+
+Local validation: 642 library/spec tests pass in Debug and Release on macOS ARM /
+Swift 6.4.2, including protected 652 CommonMark and 672 GFM IDs; all 29
+development-tool Release tests pass. All 35 frozen complete-case listings match
+without sampling; six DocC archives build with warnings treated as errors and
+the frozen API check passes at 1,545 declarations. PowerG5 again timed out;
+current-source Linux and minimum-Swift CI remain open. PR #83's green CI above
+qualifies its own source, not these subsequent changes.
+
 **WP25d3c workspace preparation, 12 December 2026 (merged in PR #77 as `2c47a19`).**
 Branch `bench/lint-workspace-wp25d3c` starts at `a94c031`, retaining the preceding
 release-plan documentation commit above local `origin/main` (`4c79304`). This
