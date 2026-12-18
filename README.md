@@ -111,7 +111,14 @@ in [PR #83](https://github.com/kerker00/GMSetzer/pull/83) as `0306235`;
 [full CI](https://github.com/kerker00/GMSetzer/actions/runs/50234766207) passes
 all five jobs at reviewed source `c605c0e`, including 641 library/spec tests in
 Debug and Release on macOS and Linux. Focused native-prose diagnostics improve
-latency by about 18%, while the approved time limits remain unmet. The separate
+latency by about 18%, while the approved time limits remain unmet.
+Shared visible spans and streamlined reference scanning merged in
+[PR #84](https://github.com/kerker00/GMSetzer/pull/84) as `1c6299b`, with 642
+library/spec tests passing locally in Debug and Release. Its
+[minimum-Swift CI](https://github.com/kerker00/GMSetzer/actions/runs/50245974707)
+has passed library checks on macOS and Linux, Linux development tools and DocC/API;
+Intel macOS development tools are still running. Performance acceptance remains
+open. The separate
 [WP24 evidence](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/reference-acceptance/validation.json) retains
 all seven reference runs at their recorded source and the 53-rule compatibility profile.
 

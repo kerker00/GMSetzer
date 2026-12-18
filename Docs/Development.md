@@ -1400,7 +1400,8 @@ ignored `.artifacts/` or the explicit external archive.
 | 9 — WP26d publication | Obtain explicit publication approval, publish the verified draft and record its immutable identity and evidence. Check existing Swift Package Index state; request separate approval only if an external submission is needed. | Public 1.1.0 release and accurate README/handbook links. Record Index results as verified or pending; do not infer them from local builds. |
 
 **Immediate next action:** isolate and reduce the compatibility/native rule costs
-in the 12 measured time failures, and correct the off-control export precision.
+in the 12 original measured time failures, and requalify the corrected off-control
+export precision with fresh samples.
 Recheck affected frozen cases after fixes; do not change inputs or approved ceilings
 to manufacture a pass. The native-prose 5 MB bound is now an explicitly approved
 known limitation, not a passed full-input gate. Performance acceptance and WP26
@@ -1749,8 +1750,9 @@ Intel macOS and Linux, six DocC archives, the frozen API check and benchmark
 listings. This establishes Linux qualification through CI; a separate current
 PowerG5 run was not performed. Logs and hashes remain in the ignored packet.
 
-**Shared visible spans and reference scanning (local, branch
-`perf/reference-span-scan`, based on `2a7e9dd`).** A selected 1 MB compatibility
+**Shared visible spans and reference scanning, merged in
+[PR #84](https://github.com/kerker00/GMSetzer/pull/84) as `1c6299b`.** The merge
+tree matches reviewed `0d9f220`, based on `2a7e9dd`. A selected 1 MB compatibility
 CPU sample identifies repeated visible-text preparation and per-byte reference
 protection lookups. Visible spans now reuse one immutable array per document/run;
 the reference scanner visits sorted protected/resolved starts with a forward
@@ -1789,9 +1791,12 @@ Local validation: 642 library/spec tests pass in Debug and Release on macOS ARM 
 Swift 6.4.2, including protected 652 CommonMark and 672 GFM IDs; all 29
 development-tool Release tests pass. All 35 frozen complete-case listings match
 without sampling; six DocC archives build with warnings treated as errors and
-the frozen API check passes at 1,545 declarations. PowerG5 again timed out;
-current-source Linux and minimum-Swift CI remain open. PR #83's green CI above
-qualifies its own source, not these subsequent changes.
+the frozen API check passes at 1,545 declarations. PowerG5 again timed out.
+[Minimum-Swift CI](https://github.com/kerker00/GMSetzer/actions/runs/50245974707)
+at exact source `0d9f2207caf82039eee31b8b698215fe914937d1` has passed the macOS ARM
+and Linux library/spec jobs, Linux development tools and DocC/API; Intel macOS
+development tools are still running. This establishes Linux library qualification
+through CI, while the full five-job outcome remains pending.
 
 **WP25d3c workspace preparation, 12 December 2026 (merged in PR #77 as `2c47a19`).**
 Branch `bench/lint-workspace-wp25d3c` starts at `a94c031`, retaining the preceding
