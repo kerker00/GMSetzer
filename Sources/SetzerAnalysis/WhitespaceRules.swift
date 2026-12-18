@@ -77,6 +77,8 @@ extension RecommendedRule {
 
     private func hardTabs(_ facts: RecommendedFacts, _ setting: LintEffectiveRule, _ sink: inout LintSink) throws {
         let source = facts.document.source
+        // No tab can produce a finding; avoid preparing unused region facts.
+        guard source.contains(9) else { return }
         let regions = facts.protectedRegions
         let ignored = Set(setting.options.strings("ignore_code_languages").map(Self.asciiLowercased))
         let skippedCode = LintRanges(facts.nodes(.codeBlock).compactMap { index -> SourceRange? in
