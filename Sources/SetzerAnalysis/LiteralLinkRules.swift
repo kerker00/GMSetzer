@@ -4,7 +4,13 @@ extension RecommendedRule {
     func literalLinks(_ facts: RecommendedFacts, _ setting: LintEffectiveRule, _ sink: inout LintSink) throws {
         let source = facts.document.source
         let parsed = LintRanges(facts.linkSource.media.map { facts.document.nodes[$0.node].range })
-        let references = id == .bareURL ? LintRanges(facts.references.candidates.map(\.range)) : LintRanges([])
+        var references: LintRanges?
+        func inReference(_ range: SourceRange) -> Bool {
+            if let references { return references.intersects(range) }
+            let value = LintRanges(facts.references.candidates.map(\.range))
+            references = value
+            return value.intersects(range)
+        }
         if id == .bareURL {
             for value in facts.linkSource.media where value.style == "bare" {
                 guard !sink.isCancelled() else { throw LintStop.cancelled }
@@ -14,7 +20,7 @@ extension RecommendedRule {
                 let spelled = Self.asciiLowercased(facts.sourceText(node.range))
                 let email = !spelled.contains(":") && spelled.utf8.contains(64)
                 guard Self.http(spelled) || spelled.hasPrefix("www.") || email,
-                      !references.intersects(node.range) else { continue }
+                      !inReference(node.range) else { continue }
                 try bareFinding(node.range, text, setting, &sink)
             }
         }
@@ -79,7 +85,7 @@ extension RecommendedRule {
                     while upper > lower, source[upper - 1] == 41, closes > opens { upper -= 1; closes -= 1 }
                     // Counts are local to the candidate; no URL is opened or normalised.
                     let range = SourceRange(lower, upper)
-                    guard !range.isEmpty, !parsed.intersects(range), !references.intersects(range) else { continue }
+                    guard !range.isEmpty, !parsed.intersects(range), !inReference(range) else { continue }
                     try bareFinding(range, facts.sourceText(range), setting, &sink)
                 }
             }

@@ -1897,8 +1897,57 @@ development-tool Release tests pass. All 35 frozen complete-case listings match
 without sampling; six DocC archives build with warnings treated as errors and
 the frozen API check passes at 1,545 declarations.
 [Minimum-Swift CI](https://github.com/kerker00/GMSetzer/actions/runs/50253248577)
-is running at exact source `7773a3f97a2cd8015897ec1140a17495fc348a8b`; its outcome
-remains pending and is not inferred from the merge.
+at exact source `7773a3f97a2cd8015897ec1140a17495fc348a8b` has passed Linux library
+tests, development tools on Linux/Intel macOS and DocC/API. The initial macOS ARM
+job was cancelled with no executed steps; its targeted retry is queued. The full
+five-job outcome remains pending. Original and retry metadata are retained in
+the ignored evidence packet.
+
+**Deferred URL-reference exclusions (local, branch
+`perf/lazy-link-reference-index`, based on `ee96c2e`).** The bare-URL rule
+previously prepared native reference facts and a range index before knowing
+whether any URL candidate required exclusion. The index is now prepared on its
+first actual query and reused for the remaining candidates in that rule call.
+Parsed-link and lexical-candidate guards keep their original order. Native label
+folding, compatibility behavior, source ranges, advisory fixes and cancellation
+checks remain unchanged. The regression test exercises both parsed GFM URLs and
+the CommonMark regex path, using native and MD034 selectors, an excluded
+reference-shaped URL and exact fix application.
+
+A focused ablation found no material incremental benefit from a larger scanner
+prototype, so that prototype is excluded from the final change. Selected Release
+diagnostics on Apple M2 / Swift 6.4.2, without competing own builds, match all eight
+frozen inventories. The three ablation cases and five remaining final cases use
+identical source and executable hashes:
+
+| Scope | Merged source p50 | Local change p50 | Approved limit |
+| --- | ---: | ---: | ---: |
+| Compatibility analysis, 100 KB | 8.692 ms | 8.147 ms | 5 ms |
+| Compatibility analysis, 1 MB | 84.673 ms | 78.250 ms | 50 ms |
+| Compatibility analysis, 5 MB | 499.909 ms | 459.276 ms | 250 ms |
+| Compatibility composed, 100 KB | 11.559 ms | 10.920 ms | 10 ms |
+| Compatibility composed, 1 MB | 115.540 ms | 109.249 ms | 200 ms |
+| Compatibility composed, 5 MB | 651.690 ms | 623.903 ms | 1,000 ms |
+| Native prose analysis, 1 MB | 336.593 ms | 336.331 ms | 200 ms |
+| Native code composed, 100 KB | 9.888 ms | 9.888 ms | 10 ms |
+
+Compatibility observations improve about 4–8%; native controls are effectively
+unchanged. At 1 MB, compatibility gross malloc requests fall from 481 K to 409 K
+(rounded exporter units). Five selected time ceilings still fail. These are
+single-process exploratory diagnostics, not clean-commit acceptance. All selected
+RSS ceilings hold; the largest process/descendant high water is 506.66 MiB for
+the 5 MB composed compatibility case, below its 1,024 MiB ceiling. No inputs,
+configuration, limits, public API or runtime dependencies change. Raw outputs,
+prototype/ablation records and source/executable hashes remain in ignored
+`.artifacts/lint-reference-hotspots/`. Performance acceptance and WP26 stay open.
+
+Local validation: 647 library/spec tests pass in Debug and Release on macOS ARM /
+Swift 6.4.2, including protected 652 CommonMark and 672 GFM IDs; all 29
+development-tool Release tests pass. All 35 frozen complete-case listings match
+without sampling; six DocC archives build with warnings treated as errors and
+the frozen API check passes at 1,545 declarations. Current-source Linux and
+minimum-Swift CI have not run; PR #86's completed jobs above qualify its own
+source, not these changes.
 
 **WP25d3c workspace preparation, 12 December 2026 (merged in PR #77 as `2c47a19`).**
 Branch `bench/lint-workspace-wp25d3c` starts at `a94c031`, retaining the preceding
