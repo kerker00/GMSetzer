@@ -465,17 +465,125 @@ an implementation experiment as release acceptance.
 
 ### P0 — Re-establish the baseline
 
-- [ ] Read rules, this plan and Development's remaining release path.
-- [ ] Verify working tree, branch, PR #89 and exact-head CI live.
+- [x] Read rules, this plan and Development's remaining release path.
+- [x] Verify working tree, branch, PR #89 and exact-head CI live (18 December;
+      PR open, all five jobs successful at `3fd7bbc`).
 - [ ] Follow merge/branch rules before activating the prototype branch.
-- [ ] Locate local evidence and check PowerG5 read-only; verify OS/compiler/tools
+- [x] Locate local evidence and check PowerG5 read-only; verify OS/compiler/tools
       again rather than assuming this session's host state still holds.
-- [ ] Capture a clean serial baseline at the actual prototype base. Reuse an
-      existing source-matching executable only after hash/identity verification.
+- [x] Capture a clean serial baseline at the prospective prototype base
+      (`68b0683`, runtime `a805d3c`); verify 290 files and rebuild both products.
+      Reconcile the actual merged base before implementation; repeat if its
+      runtime/build inputs differ.
 - [ ] Write the exact diagnostic cases, output comparator and memory scope before
-      implementing scheduling. Keep the existing serial oracle available.
+      implementing scheduling. Cases, comparator specification and memory scope
+      are recorded below; comparator implementation remains pending. The serial
+      oracle and hash-verified executables are retained.
 
 Exit: exact base and test/measurement protocol recorded; no unrelated changes.
+
+#### P0 diagnostic protocol — 18 December 2026
+
+Live recheck: PR #89 remains **OPEN** at `3fd7bbc`; run `50335116125`
+completed successfully in all five jobs at that exact head. The clean owner
+checkout is on `perf/native-prose-costs`, local head `68b0683`, one plan-only
+commit ahead of the remote. Its source, manifests, tests and benchmark inputs
+match runtime `a805d3c`; only Development and this plan differ. Keep that branch
+active and defer runtime implementation and prototype-branch activation until
+the prerequisite merges. Preserve the local handoff commit explicitly then.
+
+The prospective serial oracle is the unchanged synchronous analyzer at this
+runtime base. Verify every transferred source/build-input file against local
+HEAD and the working tree, reject extra source files, record effective Linux
+dependency pins separately from committed pins, and rebuild both
+`ReleaseLintBenchmarks` and `BenchmarkTool` before sampling. Source restoration
+alone does not qualify an old executable. Keep the oracle executable and its
+source/hash identity available for later paired comparisons.
+
+Focused baseline cases, in this order:
+
+1. `native-prose.analysis.1000000`
+2. `native-prose.composed.1000000`
+3. `native-prose.analysis.100000`
+4. `native-prose.composed.100000`
+5. `markdownlint.analysis.1000000`
+6. `native-code.composed.100000`
+
+Run three fresh processes per case with the existing selected-case BenchmarkTool
+arguments, one warmup, five-second maximum, 10,000-iteration maximum and
+180-second process timeout. Reverse case order in repetition two. Verify each
+complete inventory against the unchanged contract before accepting its sample.
+Report each process p50 and the median of those three p50s; retain allocation
+counts/bytes and raw distributions. This is a serial checkpoint, not a speedup
+comparison. Later comparisons alternate oracle/candidate order in paired fresh
+processes, including old serial, prepared one-worker, two-worker and four-worker
+paths. Build/test/profile activity must finish before measurements start.
+
+Memory scope: a fresh Python wrapper records Linux `RUSAGE_CHILDREN.ru_maxrss`
+after BenchmarkTool and its waited descendants exit (KiB). This is the largest
+process/descendant high water, including setup and teardown; it is not summed
+RSS across processes. Future worker threads share the benchmark address space,
+so their facts, queues, stacks, scratch and buffered results are included in
+that process high water. Report this gross scope alongside timed operation
+latency; never subtract setup RSS or infer aggregate concurrent-process memory.
+Phase instrumentation runs separately from qualification binaries. Record
+preparation, worker wall interval, ordered merge and total, identifying overlaps.
+
+Full-output comparator specification (implementation required before P1's exit):
+use an explicit versioned field encoder with tagged types, length-prefixed UTF-8
+bytes, integer bounds, nil/present tags and array counts. Preserve ordered arrays;
+sort only semantically unordered maps/sets by encoded key bytes. Include every
+field enumerated in section 10, including both finding order and diagnostic-report
+order, all workspace dependency/cross-finding/issue data, exact source and
+configuration bytes, and complete fix metadata. Compare encoded bytes directly
+and report the first field/index difference; a digest is only an archive identity.
+Never use `String`/`Hashable` equality, reflection, finding counts or the existing
+benchmark inventory as the full-output oracle. Add independent comparator checks
+for Unicode canonical distinctions, changed message arguments, edits, related
+locations, array order and completeness before trusting equivalence results.
+Thrown outcomes compare typed cases and payloads; cancellation at logical commit
+boundaries compares ordered prefixes separately from wall-clock response tests.
+The existing benchmark checks completeness and counts only: its matching
+inventories cannot establish full report equivalence.
+
+Before enabling scheduling, extend correctness coverage with the section 10
+fixtures and startup diagnostics with empty/small/off, recommended and one-rule
+inputs. These are additional checks, not replacements for the six frozen cases.
+P0 does not change callbacks, public API, cancellation, limits or release gates.
+
+#### P0 serial checkpoint results — 18 December 2026
+
+PowerG5 was rechecked: CachyOS x86_64, kernel `7.3.6-3-cachyos`, four-core
+Core i5-6600K, Swift 6.4.3, Python 3.14.10 and jemalloc 5.4.0. The expected
+290 files match local `68b0683` and the remote source before and after the
+measurements, with no extra source/test/benchmark files in the checked trees.
+Effective dependency pins match the prior restored Linux graph and remain
+unchanged through both Release builds. The RSS wrapper also matches the
+previously recorded script. The unchanged contract SHA-256 remains
+`9aca8d6e8bf51f29cbe04e69e9dfc6d1167cf4f5a38e9a79b4ccbe5b5ea3fa77`.
+
+All 18 fresh-process samples exit successfully and their full frozen inventories
+match the contract. Results are medians of three process p50s; RSS is the largest
+observed wrapper high water for that case, using the gross scope above.
+
+| Case | Serial median process p50 | Maximum observed RSS |
+| --- | ---: | ---: |
+| Native prose analysis, 1 MB | 377.225 ms | 133.61 MiB |
+| Native prose composed, 1 MB | 582.484 ms | 181.48 MiB |
+| Native prose analysis, 100 KB | 35.455 ms | 43.45 MiB |
+| Native prose composed, 100 KB | 53.740 ms | 49.36 MiB |
+| Compatibility analysis, 1 MB | 106.168 ms | 72.71 MiB |
+| Native code composed, 100 KB | 12.206 ms | 36.19 MiB |
+
+Raw logs, allocation distributions, inventories, source/binary identities,
+effective pins, environment, runner and SHA-256 manifest are under ignored
+`.artifacts/parallel-lint/p0/`. Its `remote-job.json` locates the remote evidence
+and retained `oracle-bin` executables. The six cases reproduce the prior serial
+scale; no parallel speedup, full-output equivalence, fresh M2 acceptance or
+new full-campaign verdict is established. No runtime source, public API, test or
+contract changes were made, and no new test suite was run for these descriptive
+updates. PR #89 remains the prerequisite: activate the prototype branch only
+after its confirmed merge and preservation of the unpushed handoff work.
 
 ### P1 — Dependency inventory and immutable preparation, still serial
 

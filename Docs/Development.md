@@ -1406,9 +1406,28 @@ immutable shared facts, isolated workers, deterministic results and measured
 Linux evidence, rejected approaches and the remaining release constraints.
 Parallel execution has not yet been implemented.
 
-**Immediate next action:** isolate and reduce the compatibility/native rule costs
-in the 12 original measured time failures, and requalify the corrected off-control
-export precision with fresh samples.
+P0 baseline recheck on 18 December at local `68b0683` (runtime `a805d3c`):
+290 transferred source/build-input files match before and after fresh Release
+builds on PowerG5 (CachyOS x86_64, Swift 6.4.3, four-core i5-6600K). All 18
+focused samples match their frozen inventories. Three-process median p50s are
+377.225 ms for native prose analysis and 582.484 ms composed at 1 MB; the
+100 KB counterparts are 35.455 / 53.740 ms. Compatibility analysis at 1 MB is
+106.168 ms and native code composed at 100 KB is 12.206 ms. Largest observed
+process/descendant high water is 181.48 MiB, collected by a fresh Python RSS
+wrapper. This establishes a serial diagnostic checkpoint, not a parallel gain
+or M2 release acceptance. The plan records the full protocol, per-case RSS and
+pending merge/comparator gates; raw evidence stays in ignored
+`.artifacts/parallel-lint/p0/`. No runtime changes or new test-suite execution
+are part of this checkpoint.
+
+**Immediate next action:** complete P0 of the parallel analysis plan: verify the
+prerequisite PR/CI and exact serial source, capture the focused serial baseline,
+and freeze the full-output comparison and memory protocol. The 18 December live
+recheck finds PR #89 still open with all five exact-head CI jobs successful at
+`3fd7bbc`; keep its branch active and defer new runtime changes until it merges.
+Then prepare immutable facts and the ordered one-worker coordinator before the
+bounded 2/4-worker experiment. The 12 original measured time failures and fresh
+off-control precision qualification remain acceptance work.
 Recheck affected frozen cases after fixes; do not change inputs or approved ceilings
 to manufacture a pass. The native-prose 5 MB bound is now an explicitly approved
 known limitation, not a passed full-input gate. Performance acceptance and WP26
