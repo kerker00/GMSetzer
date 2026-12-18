@@ -3,6 +3,25 @@ import Testing
 @testable import SetzerAnalysis
 
 struct LintPerformanceSemanticsTests {
+    @Test func reusedWordFoldsPreserveScalarPolicyAndCapacityFallback() {
+        var cache = MetricWordFoldCache()
+        let cases = [("é", "é"), ("e\u{301}", "e\u{301}"), ("İ", "i\u{307}"),
+                     ("Σ", "σ"), ("ς", "ς"), ("SS", "ss"), ("ß", "ß"), ("K", "k"), ("K", "k")]
+        for _ in 0..<2 {
+            for (input, expected) in cases {
+                #expect(cache.folded(input) == expected.unicodeScalars.map(\.value))
+            }
+        }
+        for index in 0..<300 {
+            #expect(cache.folded("ENTRY\(index)") == "entry\(index)".unicodeScalars.map(\.value))
+        }
+        let large = String(repeating: "A", count: 16_385)
+        #expect(cache.folded(large) == Array(repeating: UInt32(97), count: 16_385))
+        for (input, expected) in cases {
+            #expect(cache.folded(input) == expected.unicodeScalars.map(\.value))
+        }
+    }
+
     @Test func foldingRetainsASCIIAndUnicodeExpansion() {
         let text = "ABC xyz 019 _ İßΣé"
         #expect(MetricMatcher.scalars(text, sensitive: false) == Array("abc xyz 019 _ i\u{307}ßσé".unicodeScalars.map(\.value)))

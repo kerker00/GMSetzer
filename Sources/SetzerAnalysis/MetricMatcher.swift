@@ -94,6 +94,30 @@ struct MetricMatcher {
     }
 }
 
+/// Per-rule reuse of word folds. Byte equality keeps canonically equivalent
+/// spellings distinct, as the scalar matching policy requires. String's hash
+/// is still valid: byte-equal strings always have equal hashes.
+struct MetricWordFoldCache {
+    private struct Key: Hashable {
+        let text: String
+        static func == (left: Self, right: Self) -> Bool { left.text.utf8.elementsEqual(right.text.utf8) }
+        func hash(into hasher: inout Hasher) { text.hash(into: &hasher) }
+    }
+    private var values: [Key: [UInt32]] = [:]
+    private var remaining = 16_384
+
+    mutating func folded(_ text: String) -> [UInt32] {
+        let key = Key(text: text)
+        if let value = values[key] { return value }
+        let value = MetricMatcher.scalars(text, sensitive: false)
+        if values.count < 256, text.utf8.count <= 4096, value.count <= remaining {
+            values[key] = value
+            remaining -= value.count
+        }
+        return value
+    }
+}
+
 struct MetricBudget {
     let isCancelled: @Sendable () -> Bool
     var remaining = 2_000_000

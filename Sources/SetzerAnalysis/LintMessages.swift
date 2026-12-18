@@ -39,21 +39,22 @@ struct LintMessageTemplate: Hashable, Sendable {
     /// The filled template, or `nil` when an argument is missing or not text/integer.
     static func render(_ template: String, arguments: [String: SyntaxValue]) -> String? {
         var output = ""
-        var current: String?
-        for character in template {
-            switch (character, current) {
-            case ("{", nil): current = ""
-            case ("}", let name?):
-                switch arguments[name] {
-                case .string(let text): output += text
-                case .integer(let number): output += String(number)
-                default: return nil
-                }
-                current = nil
-            case (_, let name?): current = name + String(character)
-            case (_, nil): output.append(character)
+        var start = template.startIndex
+        // Keep Character-based delimiters, including their grapheme semantics,
+        // but append literal runs instead of rebuilding them one character at a time.
+        while let open = template[start...].firstIndex(of: "{") {
+            output += template[start..<open]
+            let nameStart = template.index(after: open)
+            guard let close = template[nameStart...].firstIndex(of: "}") else { return output }
+            switch arguments[String(template[nameStart..<close])] {
+            case .string(let text): output += text
+            case .integer(let number): output += String(number)
+            default: return nil
             }
+            start = template.index(after: close)
         }
+        if start == template.startIndex { return template }
+        output += template[start...]
         return output
     }
 }

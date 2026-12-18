@@ -3,6 +3,28 @@ import Testing
 @testable import SetzerAnalysis
 
 struct CodeHTMLRuleTests {
+    @Test func flavorCompatibilityRetainsCustomNamespacesAndOrdinaryNodes() throws {
+        let features = ["frontmatter", "footnotes", "math", "alerts", "callouts"]
+        let kinds = features.map { $0 + ".sample" } + ["unrelated.sample"]
+        var nodes = [Node(data: .document, range: SourceRange(0, 7), firstChild: 1)]
+        for (index, kind) in kinds.enumerated() {
+            nodes.append(Node(data: .custom(kind: NodeKind(kind), role: .block, attributes: [:]),
+                range: SourceRange(index, index + 1), nextSibling: index + 2))
+        }
+        nodes.append(Node(data: .paragraph, range: SourceRange(6, 7)))
+        let document = try Document(source: Array("abcdefg".utf8), nodes: nodes)
+        for allowed in [false, true] {
+            let options = LintObject([("allowed_extensions", .array(allowed ? features.map(LintValue.string) : []))])!
+            let configuration = LintConfigurationCompiler.compile([.init(origin: "fixture", assignments: [
+                .init(selector: LintRuleID.flavorCompatibility.rawValue, setting: .init(enabled: true, options: options))])]).configuration
+            let report = try LintAnalyzer.analyze(document, configuration: configuration)
+            #expect(report.completeness == .complete)
+            #expect(report.findings.map { $0.diagnostic.message.arguments["feature"] }
+                == (allowed ? [] : features.map(SyntaxValue.string)))
+            for finding in report.findings { try finding.diagnostic.validate(in: report.source) }
+        }
+    }
+
     @Test func fenceChangesArePairedAndProtectBodyDelimiters() throws {
         let options = LintObject([("style", .string("tilde"))])!
         for (source, expected) in [("```\n~~~\n```\n", "~~~~\n~~~\n~~~~\n"),

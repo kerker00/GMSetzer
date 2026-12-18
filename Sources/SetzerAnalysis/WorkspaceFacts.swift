@@ -222,7 +222,7 @@ final class WorkspaceFacts {
                 try poll()
                 count += 1
                 guard count <= 100_000 else { throw LintUnsupportedSyntax(.workspaceParagraphLimit) }
-                let text = try view.metricText(index, isCancelled: control.isCancelled).text
+                let text = try view.metricProjection(index, isCancelled: control.isCancelled).text
                 bytes += text.utf8.count
                 guard bytes <= 1_000_000 else { throw LintUnsupportedSyntax(.workspaceParagraphProjectionLimit) }
                 if text.utf8.contains(0) { continue } // opaque inline barriers exclude the paragraph

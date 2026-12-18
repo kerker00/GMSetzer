@@ -2004,6 +2004,155 @@ development/maintenance tools on Intel macOS and Linux, and DocC/API. This
 supersedes the incomplete macOS qualification of PRs #86–87 for the current
 source. Performance acceptance and WP26 remain open.
 
+**Native prose overhead, local implementation, 18 December 2026.**
+Branch `perf/native-prose-costs` starts at `8bc9575`. A fresh CPU sample of the
+unchanged 1 MB native-prose analysis case identifies three avoidable costs:
+repeated message reconstruction, extension-name checks on ordinary nodes and
+repeated word folding. The local change addresses those specific paths:
+
+- The message renderer appends literal spans and slices placeholder names;
+  templates without placeholders return their original text. Delimiters retain
+  Swift `Character` semantics, including combining marks. Argument lookup,
+  decimal integers, nonrecursive replacement and legacy malformed-template
+  rendering stay unchanged; catalog validation still rejects malformed templates.
+- Flavor compatibility switches on node data, examining extension namespaces
+  only for custom nodes. Ordinary nodes cannot have extension kinds; built-in
+  table/task/strikethrough/link handling and custom namespace matching stay intact.
+- Conciseness and word repetition reuse folded words within each rule call,
+  capped at 256 entries and 16,384 scalar values; keys over 4,096 UTF-8 bytes
+  are not retained. Overflow computes the original result without caching.
+  Keys use byte equality, so composed/decomposed spellings remain distinct
+  under the existing scalar policy even when String hashing collides for them.
+  Cache lifetime is one rule invocation; cancellation/work/match budgets remain
+  unchanged. No public API, dependencies, input contracts or ceilings change.
+
+Focused Release diagnostics on Apple M2 / Swift 6.4.2 compare the base source
+with the combined local implementation, without competing own builds. All six
+frozen inventories match:
+
+| Scope | Base p50 | Local p50 | Approved limit |
+| --- | ---: | ---: | ---: |
+| Native prose analysis, 100 KB | 30.540 ms | 28.361 ms | 10 ms |
+| Native prose analysis, 1 MB | 315.621 ms | 299.106 ms | 200 ms |
+| Native prose composed, 100 KB | 44.532 ms | 42.205 ms | 10 ms |
+| Native prose composed, 1 MB | 452.985 ms | 434.110 ms | 200 ms |
+| Native code composed, 100 KB | 9.593 ms | 9.241 ms | 10 ms |
+| Compatibility analysis control, 1 MB | 77.857 ms | 77.005 ms | 50 ms |
+
+Observed prose medians improve about 4–7%, while the compatibility control is
+about 1% faster. These are exploratory fresh-process diagnostics, not the
+clean-commit acceptance campaign or proof of a precise causal percentage.
+Two additional fresh-process 1 MB prose-analysis medians are 294.126 and
+292.815 ms, with identical frozen inventories and executable/source hashes.
+All four prose time ceilings and the compatibility ceiling remain exceeded;
+the code case was already below its ceiling. Gross malloc requests for 1 MB
+prose analysis fall from 1,775 K to 1,639 K and composed prose from 2,033 K to
+1,897 K (rounded exporter units); the control stays at 409 K. All selected RSS
+ceilings hold; the largest process high water is 167.08 MiB for composed prose
+at 1 MB, below 512 MiB. No new release gate is claimed closed.
+
+Four regressions cover message UTF-8 and placeholder behavior, all five custom
+namespaces and allowed-extension filtering, Unicode word folds and capacity
+fallback. Final-source local validation passes 653 library/spec tests in Debug
+and Release, retaining all protected 652 CommonMark and 672 GFM IDs; all 29
+development-tool Release tests pass. Six DocC archives build with warnings as
+errors and the frozen API check passes at 1,545 declarations. Minimum-Swift/
+macOS/Linux CI is pending. Performance acceptance and WP26 remain open. Raw CPU
+samples, intermediate outputs, measurements and source/executable identities
+with a SHA-256 manifest stay in ignored `.artifacts/lint-message-rendering/`.
+
+**Projection reuse experiment, rejected after measurement (base `52646f2`).**
+A local prototype let later text requests reuse completed `MetricFacts.blocks`
+beyond the separate 4,096-entry admission cache, using binary lookup without
+raising cache limits or adding an index. The prototype passed 656 library/spec
+tests in Debug and Release (including both existing projection regressions),
+six DocC archives and the 1,545-declaration API check. Three additional tests
+covered storage reuse, tied offsets, cancellation and failed metric construction.
+
+Paired fresh-process Release diagnostics on Apple M2 / Swift 6.4.2 compared
+hash-verified preserved `52646f2` executables with the prototype after all builds
+finished. All six frozen inventories matched and selected RSS ceilings held.
+Native-prose analysis at 1 MB was 285.999 versus 285.737 ms, with identical
+1,639 K gross malloc requests; composed prose was 436.208 versus 432.013 ms,
+with identical 1,897 K requests. Controls also varied. No material speedup or
+allocation reduction is established, and the 200 ms limits still fail. The
+initial reference run overlapped a test build and is excluded.
+
+The review's ordering assumption was incorrect: rules run sorted by ID, so
+cross-file duplicate checking precedes metric construction in this workload.
+Reusing completed metrics therefore does not remove its earlier projection work.
+The prototype and its added tests were removed; runtime/test sources are restored
+to `52646f2`. The next architectural candidate is separating decoded projection
+from eagerly derived word/sentence/character metrics, preserving rule order and
+all limits. No performance gate closes. Prototype patch, logs, paired outputs
+and identities remain in ignored `.artifacts/reuse-metric-projections/`.
+
+**Separate text projection and metric statistics, local experiment (base `b454992`).**
+On branch `perf/native-prose-costs`, `MetricText.Projection` contains only scalar
+provenance and decoded spelling. The existing bounded cache retains projections;
+workspace duplicate checking consumes those directly. Metric consumers construct
+full `MetricText` values sharing the projection buffers and applying the original
+word, sentence and grapheme algorithms. This uses value types without a new
+per-projection reference object. Cancellation and projection/work budgets,
+cache admission limits, public API and runtime dependencies stay unchanged.
+A regression covers shared projection buffers, Unicode/graphemes, apostrophes,
+decimals, sentence marks and copies. An earlier reference-object variant showed
+no material speed benefit and slightly more allocations; it is excluded.
+Local final-source validation passes 654 library/spec tests in Debug and Release,
+including all protected 652 CommonMark and 672 GFM IDs; six DocC archives build
+with warnings as errors and the frozen API check passes at 1,545 declarations.
+All six frozen inventories match in paired Release diagnostics on Apple M2 /
+Swift 6.4.2, with no competing own builds and all selected RSS ceilings holding
+(largest observed process high water in the first comparison: 168.81 MiB).
+At 1 MB, rounded gross malloc requests fall from 1,639 K to 1,613 K for prose
+analysis and 1,897 K to 1,872 K for composed prose. The first paired p50s were
+289.145 to 279.183 ms for analysis and 431.227 to 464.519 ms for composed;
+compatibility control varied from 142.344 to 88.998 ms. A second paired check
+observed 322.961 to 309.854 ms, 462.422 to 469.762 ms and control 88.474 to
+86.901 ms respectively. The host/control variation prevents a precise causal
+latency claim, and both observed composed comparisons are slower. The time
+tradeoff remains unresolved despite lower allocations; all prose ceilings still
+fail. This is a local refactoring experiment, not a merge recommendation or
+performance acceptance. Minimum-Swift/macOS/Linux CI is pending. Before proposing
+merge, repeat affected comparisons under stable host conditions and investigate
+any persistent composed regression. Raw variants, logs and identities stay in ignored
+`.artifacts/lazy-metric-statistics/`. Performance acceptance and WP26 remain open.
+
+
+**Native Linux follow-up, 18 December 2026, exact source `a805d3c`.**
+On the owner's existing dedicated CachyOS Linux x86_64 host (Core i5-6600K,
+32 GB RAM, Swift 6.4.3), all 654 library/spec tests pass in Debug and Release,
+including the protected CommonMark/GFM IDs. Source archives were verified against
+the transferred files after execution; effective development dependency pins
+match between baseline `b454992` and the refactoring. No code adaptation was
+needed for Linux.
+
+Six frozen cases were measured three times per revision in fresh processes,
+after all builds finished. The second repetition reversed before/after order.
+All 36 inventories match. These are medians of the three process p50s:
+
+| Scope | Baseline | Refactoring |
+| --- | ---: | ---: |
+| Native prose analysis, 100 KB | 35.750 ms | 35.521 ms |
+| Native prose analysis, 1 MB | 383.517 ms | 378.274 ms |
+| Native prose composed, 100 KB | 53.936 ms | 53.740 ms |
+| Native prose composed, 1 MB | 590.873 ms | 582.484 ms |
+| Native code composed, 100 KB | 12.173 ms | 12.190 ms |
+| Compatibility analysis control, 1 MB | 105.447 ms | 106.168 ms |
+
+Both 1 MB prose scopes are faster in all three pairs, with a modest observed
+improvement of about 1–2%; the Mac composed slowdown is not reproduced on this
+host. Rounded gross malloc requests fall from 1,703 K to 1,678 K for analysis
+and 1,998 K to 1,972 K for composed prose; the compatibility control stays at
+419 K and varies about 1% in time. The largest observed process/descendant RSS
+high water is 183.41 MiB. Linux memory is collected with Python's child resource
+usage because GNU time is unavailable; benchmark timing comes from the same
+BenchmarkTool metrics. These additional Linux comparisons do not substitute for
+the frozen M2 release-acceptance campaign or establish minimum Swift 6.2 CI.
+The original M2 time goals and final-source CI remain open. Raw archives, logs,
+source/binary verification, per-process results and SHA-256 manifest stay in
+ignored `.artifacts/powerg5-metric-statistics/`.
+
 **WP25d3c workspace preparation, 12 December 2026 (merged in PR #77 as `2c47a19`).**
 Branch `bench/lint-workspace-wp25d3c` starts at `a94c031`, retaining the preceding
 release-plan documentation commit above local `origin/main` (`4c79304`). This

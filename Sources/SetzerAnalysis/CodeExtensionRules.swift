@@ -54,15 +54,16 @@ extension RecommendedRule {
                 guard !sink.isCancelled() else { throw LintStop.cancelled }
                 let node = document.nodes[index]
                 let feature: String?
-                switch node.kind {
+                switch node.data {
                 case .table: feature = "table"
                 case .taskListItem: feature = "tasklist"
                 case .strikethrough: feature = "strikethrough"
                 case .link:
                     let start = node.range.lowerBound
                     feature = start < document.source.count && document.source[start] != 91 && document.source[start] != 60 ? "autolink" : nil
-                default:
-                    feature = ["frontmatter", "footnotes", "math", "alerts", "callouts"].first { node.kind.description.hasPrefix($0 + ".") }
+                case .custom(let kind, _, _):
+                    feature = ["frontmatter", "footnotes", "math", "alerts", "callouts"].first { kind.description.hasPrefix($0 + ".") }
+                default: feature = nil
                 }
                 if let feature, !allowed.contains(feature), !(target == "gfm" && gfm.contains(feature)) {
                     try emit(node.range, setting: setting, sink: &sink, arguments: ["feature": .string(feature), "target": .string(target)])
