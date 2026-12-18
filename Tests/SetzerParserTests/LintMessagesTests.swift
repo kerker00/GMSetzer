@@ -21,6 +21,32 @@ private let jump = LintMessageTemplate("gmsetzer.lint.sample",
     german: "Höchstens Ebene {maximum} in {scope} erwartet.")
 
 struct LintMessagesTests {
+    @Test func literalRunsPreserveBytesAndPlaceholderBoundaries() {
+        let arguments: [String: SyntaxValue] = ["word": .string("é e\u{301} 😀 {count}"), "count": .integer(-12)]
+        for (template, expected) in [
+            ("", ""),
+            ("Plain é e\u{301} 😀 text.", "Plain é e\u{301} 😀 text."),
+            ("{word}{count}!", "é e\u{301} 😀 {count}-12!"),
+            ("Before {count}, after {count}.", "Before -12, after -12."),
+            ("{count}", "-12"),
+            ("Literal {\u{301}} brace.", "Literal {\u{301}} brace."),
+        ] {
+            let actual = LintMessageTemplate.render(template, arguments: arguments)
+            #expect(actual?.utf8.elementsEqual(expected.utf8) == true)
+        }
+        #expect(LintMessageTemplate.render("{missing}", arguments: arguments) == nil)
+        #expect(LintMessageTemplate.render("Before {count}.", arguments: ["count": .boolean(true)]) == nil)
+    }
+
+    @Test func renderingKeepsLegacyMalformedTemplateBehavior() {
+        // Catalog validation still rejects these; rendering alone historically
+        // leaves stray closing braces and omits an unfinished placeholder.
+        #expect(LintMessageTemplate.render("a}b", arguments: [:]) == "a}b")
+        #expect(LintMessageTemplate.render("before {unfinished", arguments: [:]) == "before ")
+        #expect(LintMessageTemplate.render("{}", arguments: ["": .integer(0)]) == "0")
+        #expect(LintMessageTemplate.render("{a{b}}", arguments: ["a{b": .string("x")]) == "x}")
+    }
+
     @Test func placeholdersAreFilledInTheChosenLanguage() throws {
         let catalog = try LintRuleCatalog(rules: [MessageRule(extra: [jump])])
         let message = DiagnosticMessage(jump.key, arguments: ["maximum": .integer(2), "scope": .string("intro")],

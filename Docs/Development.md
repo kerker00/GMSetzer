@@ -2004,6 +2004,63 @@ development/maintenance tools on Intel macOS and Linux, and DocC/API. This
 supersedes the incomplete macOS qualification of PRs #86–87 for the current
 source. Performance acceptance and WP26 remain open.
 
+**Native prose overhead, local implementation, 18 December 2026.**
+Branch `perf/native-prose-costs` starts at `8bc9575`. A fresh CPU sample of the
+unchanged 1 MB native-prose analysis case identifies three avoidable costs:
+repeated message reconstruction, extension-name checks on ordinary nodes and
+repeated word folding. The local change addresses those specific paths:
+
+- The message renderer appends literal spans and slices placeholder names;
+  templates without placeholders return their original text. Delimiters retain
+  Swift `Character` semantics, including combining marks. Argument lookup,
+  decimal integers, nonrecursive replacement and legacy malformed-template
+  rendering stay unchanged; catalog validation still rejects malformed templates.
+- Flavor compatibility switches on node data, examining extension namespaces
+  only for custom nodes. Ordinary nodes cannot have extension kinds; built-in
+  table/task/strikethrough/link handling and custom namespace matching stay intact.
+- Conciseness and word repetition reuse folded words within each rule call,
+  capped at 256 entries and 16,384 scalar values; keys over 4,096 UTF-8 bytes
+  are not retained. Overflow computes the original result without caching.
+  Keys use byte equality, so composed/decomposed spellings remain distinct
+  under the existing scalar policy even when String hashing collides for them.
+  Cache lifetime is one rule invocation; cancellation/work/match budgets remain
+  unchanged. No public API, dependencies, input contracts or ceilings change.
+
+Focused Release diagnostics on Apple M2 / Swift 6.4.2 compare the base source
+with the combined local implementation, without competing own builds. All six
+frozen inventories match:
+
+| Scope | Base p50 | Local p50 | Approved limit |
+| --- | ---: | ---: | ---: |
+| Native prose analysis, 100 KB | 30.540 ms | 28.361 ms | 10 ms |
+| Native prose analysis, 1 MB | 315.621 ms | 299.106 ms | 200 ms |
+| Native prose composed, 100 KB | 44.532 ms | 42.205 ms | 10 ms |
+| Native prose composed, 1 MB | 452.985 ms | 434.110 ms | 200 ms |
+| Native code composed, 100 KB | 9.593 ms | 9.241 ms | 10 ms |
+| Compatibility analysis control, 1 MB | 77.857 ms | 77.005 ms | 50 ms |
+
+Observed prose medians improve about 4–7%, while the compatibility control is
+about 1% faster. These are exploratory fresh-process diagnostics, not the
+clean-commit acceptance campaign or proof of a precise causal percentage.
+Two additional fresh-process 1 MB prose-analysis medians are 294.126 and
+292.815 ms, with identical frozen inventories and executable/source hashes.
+All four prose time ceilings and the compatibility ceiling remain exceeded;
+the code case was already below its ceiling. Gross malloc requests for 1 MB
+prose analysis fall from 1,775 K to 1,639 K and composed prose from 2,033 K to
+1,897 K (rounded exporter units); the control stays at 409 K. All selected RSS
+ceilings hold; the largest process high water is 167.08 MiB for composed prose
+at 1 MB, below 512 MiB. No new release gate is claimed closed.
+
+Four regressions cover message UTF-8 and placeholder behavior, all five custom
+namespaces and allowed-extension filtering, Unicode word folds and capacity
+fallback. Final-source local validation passes 653 library/spec tests in Debug
+and Release, retaining all protected 652 CommonMark and 672 GFM IDs; all 29
+development-tool Release tests pass. Six DocC archives build with warnings as
+errors and the frozen API check passes at 1,545 declarations. Minimum-Swift/
+macOS/Linux CI is pending. Performance acceptance and WP26 remain open. Raw CPU
+samples, intermediate outputs, measurements and source/executable identities
+with a SHA-256 manifest stay in ignored `.artifacts/lint-message-rendering/`.
+
 **WP25d3c workspace preparation, 12 December 2026 (merged in PR #77 as `2c47a19`).**
 Branch `bench/lint-workspace-wp25d3c` starts at `a94c031`, retaining the preceding
 release-plan documentation commit above local `origin/main` (`4c79304`). This
