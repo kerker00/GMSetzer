@@ -1799,8 +1799,9 @@ passes all five jobs at exact source `0d9f2207caf82039eee31b8b698215fe914937d1`:
 Intel macOS and Linux, six DocC archives, the frozen API check and benchmark
 listings. Logs and hashes remain in the ignored evidence packet.
 
-**Streaming text metrics (local, branch `perf/stream-text-metrics`, based on
-`23eb785`).** A fresh native 1 MB CPU sample identifies temporary word buffers,
+**Streaming text metrics, merged in [PR #85](https://github.com/kerker00/GMSetzer/pull/85)
+as `13b1f96`.** The merge tree matches reviewed `8a828a1`, based on `23eb785`.
+A fresh native 1 MB CPU sample identifies temporary word buffers,
 filtered scalar arrays in emphasis counts and intermediate arrays in the English
 syllable heuristic. Metric spelling now initializes String storage directly;
 its exact UTF-8 capacity and written bytes derive from the same immutable scalar
@@ -1840,9 +1841,10 @@ Local validation: all 645 library/spec tests pass in Debug and Release on macOS
 ARM / Swift 6.4.2, including protected 652 CommonMark and 672 GFM IDs; all 29
 development-tool Release tests pass. All 35 frozen complete-case listings match
 without sampling; six DocC archives build with warnings treated as errors and
-the frozen API check passes at 1,545 declarations. Current-source Linux and
-minimum-Swift CI are not yet run; the green PR #84 result qualifies its own
-source, not these subsequent changes.
+the frozen API check passes at 1,545 declarations.
+[Minimum-Swift CI](https://github.com/kerker00/GMSetzer/actions/runs/50250168535)
+is running at exact source `8a828a1f871ed674278763fa70a9f4a359898677`; its outcome
+remains pending and is not inferred from the merge.
 
 **WP25d3c workspace preparation, 12 December 2026 (merged in PR #77 as `2c47a19`).**
 Branch `bench/lint-workspace-wp25d3c` starts at `a94c031`, retaining the preceding
