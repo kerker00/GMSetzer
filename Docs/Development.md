@@ -1454,11 +1454,23 @@ experiments, not synchronous-API or M2 release acceptance. Minimum Swift 6.2 and
 production integration remain open; no production PR is proposed for this small
 effect.
 
-A follow-up audit found a prerequisite bypass for declared foreign metric
-grammars in the internal direct-kernel path. The correction fences those
-contexts to the serial oracle before preparing facts; a dedicated 72-combination
-regression and renewed focused qualification are in progress. Existing GFM
-measurements above retain their recorded source scope.
+The follow-up `35d84b7` repairs a prerequisite bypass for declared foreign
+metric grammars in the internal direct-kernel path. It selects the serial oracle
+before preparation. All 14 focused Release tests pass on macOS/Linux, including
+72 grammar/limit/worker combinations; nine macOS ThreadSanitizer tests pass with
+no reported race. Twenty-four corrected-source reports match the original serial
+reports for all six diagnostic cases. A separate 36-process primary/control
+comparison succeeds with unchanged inventories and verified source/products/pins.
+Corrected old-serial / four-worker medians are 376.701 / 365.953 ms analysis and
+583.533 / 569.901 ms composed at 1 MB (about 2.9% / 2.3% observed changes).
+Largest sampled process/descendant RSS is 184.78 MiB. The
+[guard follow-up](Plans/parallel-lint-analysis.md#grammar-guard-follow-up--18-december-2026)
+keeps its flags, evidence scope and limitations separate from the initial data;
+raw evidence is in ignored `.artifacts/parallel-lint/guard/`. The decision remains
+to keep the ownership proof and rework coverage, not propose a production PR.
+Scheduling eligibility must preserve all original guards before fact preparation.
+Minimum Swift 6.2, broad qualification, public integration and M2 acceptance
+remain open.
 
 **Immediate next action:** expand demanded immutable fact coverage and the
 bounded coordinator for high-volume rule emissions before another performance

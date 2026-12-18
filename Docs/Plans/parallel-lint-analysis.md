@@ -735,8 +735,8 @@ The correction returns to the serial oracle before fact preparation whenever
 that original grammar guard would reject the context. A new regression checks
 72 combinations of grammar/case spelling, finding limit and worker count,
 including the absence of preparation/worker trace events. All 14 focused
-Release tests pass on macOS with the correction. Linux and renewed selected
-measurements are being qualified separately; the tables above retain their exact `a464319` /
+Release tests pass on macOS with the correction; the completed Linux and
+renewed selected measurements are recorded in the follow-up below; the tables above retain their exact `a464319` /
 `152ef14` source scope. Minimum Swift 6.2, wider adversarial/throughput coverage,
 minimum-OS runtime behavior, production API integration and fresh M2 acceptance
 remain unqualified. No CI, push of runtime changes, PR or release is claimed.
@@ -757,6 +757,65 @@ Expand eligible coverage and measure it before choosing production integration.
 Profile P4 parser subphases separately with native syntax collection enabled;
 analysis concurrency alone cannot establish the composed-service target. The
 broader P1-P5 gates below remain open, and WP25/WP26 acceptance is unchanged.
+
+
+### Grammar guard follow-up — 18 December 2026
+
+`35d84b7` repairs the prerequisite bypass found after the initial review. The
+internal prototype now selects the serial oracle for the original declared
+foreign-grammar set before metric preparation. The new regression exercises
+72 combinations: eight grammar/case spellings, three finding limits and 1/2/4
+workers. It requires exact serial report equality and no preparation/worker
+trace events. All **14 focused Release tests** pass on macOS ARM / Swift 6.4.2
+and Linux x86_64 / Swift 6.4.3; all **nine macOS ThreadSanitizer tests** pass
+without reported races. The earlier review's no-finding conclusion at `152ef14`
+was withdrawn for that counterexample; the follow-up review verifies the repair.
+
+A fresh source-only PowerG5 workspace retains the initial campaign unchanged.
+Twenty-four fresh full report probes (all six diagnostic cases, candidate
+0/1/2/4 modes) match the stored original serial reports byte-for-byte. The
+corrected-source measurement then runs the two primary 1 MB prose cases and
+compatibility control against old serial and corrected 1/2/4-worker paths, with
+three fresh-process repetitions, alternating order and unchanged warmup/duration.
+All **36** processes succeed and match the frozen inventories. These results are
+separate from A/B: never relabel the earlier six-case data as the corrected source.
+
+| Case | Old serial | 1 worker | 2 workers | 4 workers |
+| --- | ---: | ---: | ---: | ---: |
+| Native prose analysis, 1 MB | 376.701 ms | 379.585 ms | 368.574 ms | 365.953 ms |
+| Native prose composed, 1 MB | 583.533 ms | 583.008 ms | 571.998 ms | 569.901 ms |
+| Compatibility analysis, 1 MB | 105.251 ms | 103.875 ms | 103.678 ms | 103.481 ms |
+
+The observed four-worker medians are about 2.9% analysis / 2.3% composed below
+old serial, or 3.6% / 2.2% below the prepared one-worker reference. All three
+native prose repetitions move in that direction. Compatibility has no eligible
+kernel; its one-to-four-worker median changes only about 0.4%, but individual
+processes still vary. Treat the small observed differences as diagnostics, not
+a precise general speedup or a factor near two. Largest sampled process/
+descendant RSS is **184.78 MiB**. Rounded allocation traffic remains near
+1,677–1,678 K requests / 312 M bytes analysis and 1,972 K / 480 M bytes composed.
+
+The corrected products are the exact Release products built by the successful
+Swift test command (testing enabled by SwiftPM, plus the prototype flag); no
+second build changes their flags before sampling. The original verified driver
+and serial executable are reused unchanged. Post-run verification matches all
+299 non-resolved candidate input files, product hashes and effective pins, plus
+the retained original control products. Full output/phase probes again run in
+separate processes from sampling and RSS collection. Raw evidence and checksums
+are under ignored `.artifacts/parallel-lint/guard/`; its `remote-job.json` locates
+the retained workspace. Local regression/TSan logs and the updated review ledger
+are under `.artifacts/parallel-lint/`. Normal-library/API/DocC evidence above
+keeps its original source scope; the follow-up modifies only code/test bodies
+inside the explicit prototype flag, not the public synchronous path.
+
+**Decision unchanged: retain the ownership proof and rework coverage.** Scheduling
+eligibility must include every original prerequisite, not merely a kernel's
+parameter purity. Centralize guard/dependency decisions before expanding the
+prepared model. The next packet still needs demanded line/protected/prose facts,
+bounded/resumable high-volume emissions and an independent P4 parser subphase
+profile. Do not propose a production PR for this narrow effect. Minimum Swift
+6.2, broader P1-P5 gates, public API integration and M2 release acceptance remain
+open; no source push, PR, tag or publication has occurred for the prototype.
 
 ### P1 — Dependency inventory and immutable preparation, still serial
 

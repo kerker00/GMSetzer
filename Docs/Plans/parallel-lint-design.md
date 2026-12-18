@@ -118,6 +118,11 @@ The pilot first preserves `metricRules`' declared-grammar prerequisite:
 contexts declaring MDX/JSX/directives/Quarto/Slidev/Dataview/Obsidian tags use the
 serial oracle before preparing facts. The initial prototype missed this guard;
 the follow-up regression checks both report equality and absence of worker work.
+At `35d84b7`, 14 focused Release tests pass on both native hosts and nine macOS
+ThreadSanitizer tests pass; the separate corrected-source primary/control
+measurements retain the same small-effect/rework decision. Parameter purity
+alone is not scheduling eligibility: share prerequisite/dependency decisions
+with the serial path before expanding to another family.
 The four kernels share one genuinely Sendable `MetricFacts` value from the
 existing demand cache. At the first eligible paragraph rule they run through a
 bounded task group (1/2/4 workers), then commit at their original rule positions.
