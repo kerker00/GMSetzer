@@ -1404,7 +1404,10 @@ The next agreed architecture experiment (owner, 18 December 2026) is the
 immutable shared facts, isolated workers, deterministic results and measured
 1/2/4-worker execution. It records PR #89's successful exact-head CI, dedicated
 Linux evidence, rejected approaches and the remaining release constraints.
-Parallel execution has not yet been implemented.
+Parallel execution has not yet been implemented. PR #89 merged on 18 December
+as `68b2109`; the merge retains the runtime/build inputs of the verified serial
+checkpoint below and all five successful CI jobs at `3fd7bbc`. The local handoff
+and P0 documentation commits have been carried forward explicitly.
 
 P0 baseline recheck on 18 December at local `68b0683` (runtime `a805d3c`):
 290 transferred source/build-input files match before and after fresh Release
@@ -1420,12 +1423,8 @@ pending merge/comparator gates; raw evidence stays in ignored
 `.artifacts/parallel-lint/p0/`. No runtime changes or new test-suite execution
 are part of this checkpoint.
 
-**Immediate next action:** complete P0 of the parallel analysis plan: verify the
-prerequisite PR/CI and exact serial source, capture the focused serial baseline,
-and freeze the full-output comparison and memory protocol. The 18 December live
-recheck finds PR #89 still open with all five exact-head CI jobs successful at
-`3fd7bbc`; keep its branch active and defer new runtime changes until it merges.
-Then prepare immutable facts and the ordered one-worker coordinator before the
+**Immediate next action:** finish P0's full-output comparator, then prepare
+immutable facts and the ordered one-worker coordinator before the
 bounded 2/4-worker experiment. The 12 original measured time failures and fresh
 off-control precision qualification remain acceptance work.
 Recheck affected frozen cases after fixes; do not change inputs or approved ceilings

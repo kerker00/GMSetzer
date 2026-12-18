@@ -85,22 +85,22 @@ let configuration = LintConfigurationCompiler.compile([
 let report = try LintAnalyzer.analyze(document, configuration: configuration)
 ```
 
-The latest optimization merged in [PR #88](https://github.com/kerker00/GMSetzer/pull/88)
-as `5026ceb`, matching reviewed source `ca0644d`. Local macOS ARM / Swift 6.4.2
-validation passes **649 library/spec tests in Debug and Release**, including all
+The latest optimization merged in [PR #89](https://github.com/kerker00/GMSetzer/pull/89)
+as `68b2109`, retaining runtime source `a805d3c`. Local macOS ARM / Swift 6.4.2
+and Linux x86_64 / Swift 6.4.3 validation passes **654 library/spec tests in Debug and Release**, including all
 652 protected CommonMark and 672 GFM examples, plus 29 development-tool Release
 tests, six DocC archives, the frozen 1.0 API check (1,545 declarations) and all
 35 guarded release-case listings without sampling.
 
-All five jobs in its [minimum-Swift CI](https://github.com/kerker00/GMSetzer/actions/runs/50290344933)
-passed at exact source `ca0644d`: library Debug/Release on macOS ARM and Linux,
+All five jobs in its [minimum-Swift CI](https://github.com/kerker00/GMSetzer/actions/runs/50335116125)
+passed at exact source `3fd7bbc`: library Debug/Release on macOS ARM and Linux,
 development and maintenance tools on Intel macOS and Linux, and DocC/API.
 This provides current-source macOS/Linux correctness qualification; measured
 performance acceptance remains open.
 
 The first approved campaign completed all 105 repetitions and exposed latency
 failures and rounded disabled-control timings. Focused corrections have merged
-through PR #88, but measured performance acceptance remains open
+through PR #89, but measured performance acceptance remains open
 ([results and remaining release steps](Docs/Development.md#remaining-path-to-110)).
 
 The separate

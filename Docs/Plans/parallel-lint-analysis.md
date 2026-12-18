@@ -1,6 +1,8 @@
 # Parallel lint analysis: implementation plan and session handoff
 
-Status: agreed direction; concurrency implementation has **not** started.
+Status: P0 baseline recorded; PR #89 merged as `68b2109`. Concurrency
+implementation has **not** started. Historical checkpoints below retain their
+original observation dates.
 Prepared on 18 December 2026 for a new session. Project documentation is English;
 communicate with the owner in German. This file is the restart entry point.
 
@@ -468,7 +470,8 @@ an implementation experiment as release acceptance.
 - [x] Read rules, this plan and Development's remaining release path.
 - [x] Verify working tree, branch, PR #89 and exact-head CI live (18 December;
       PR open, all five jobs successful at `3fd7bbc`).
-- [ ] Follow merge/branch rules before activating the prototype branch.
+- [x] Confirm PR #89 merged as `68b2109`; preserve both local documentation
+      commits on updated main before activating `perf/parallel-lint-prototype`.
 - [x] Locate local evidence and check PowerG5 read-only; verify OS/compiler/tools
       again rather than assuming this session's host state still holds.
 - [x] Capture a clean serial baseline at the prospective prototype base
@@ -582,8 +585,10 @@ and retained `oracle-bin` executables. The six cases reproduce the prior serial
 scale; no parallel speedup, full-output equivalence, fresh M2 acceptance or
 new full-campaign verdict is established. No runtime source, public API, test or
 contract changes were made, and no new test suite was run for these descriptive
-updates. PR #89 remains the prerequisite: activate the prototype branch only
-after its confirmed merge and preservation of the unpushed handoff work.
+updates. PR #89 subsequently merged as `68b2109`; the local handoff and P0
+commits were cherry-picked onto updated main without changing their content.
+The merge runtime/build inputs match the recorded baseline. Continue on
+`perf/parallel-lint-prototype` in the normal owner checkout.
 
 ### P1 — Dependency inventory and immutable preparation, still serial
 
