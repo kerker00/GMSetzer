@@ -1699,8 +1699,9 @@ passed. Original and completed-run logs remain in the ignored evidence packet.
 Further native and compatibility optimization and affected-case performance acceptance remain
 open; this packet does not establish a release pass or start WP26.
 
-**ASCII spacing and default link-confusable scans (local, branch
-`perf/native-spacing-scan`, based on `2270707`).** A CPU sample of the merged
+**ASCII spacing and default link-confusable scans, merged in
+[PR #83](https://github.com/kerker00/GMSetzer/pull/83) as `0306235`.** The merge
+tree matches reviewed `c605c0e`, based on `2270707`. A CPU sample of the preceding
 source identified scalar-array construction in spacing rules and repeated
 canonical Unicode searches in ordinary ASCII link destinations. ASCII-only
 spacing spans now scan whitespace gaps directly; CJK spacing skips spans that
@@ -1740,9 +1741,13 @@ ARM / Swift 6.4.2, including protected 652 CommonMark and 672 GFM IDs; all 29
 development-tool Release tests pass. All 35 frozen complete-case listings match
 without sampling; six DocC archives build with warnings treated as errors and
 the frozen API check passes at 1,545 declarations. PowerG5 did not answer the SSH
-attempt, so current-source Linux validation is still open. Minimum-Swift CI has
-not run for this branch; the earlier merged-source results above do not qualify
-these changes.
+attempt. The subsequent [minimum-Swift CI](https://github.com/kerker00/GMSetzer/actions/runs/50234766207)
+passes all five jobs at exact source `c605c0e2cbe784eab66b904681d6c277e7082276`:
+641 library/spec tests in Debug and Release on both macOS ARM and Linux x86_64,
+29 development-tool and 116 maintenance-tool tests in both configurations on
+Intel macOS and Linux, six DocC archives, the frozen API check and benchmark
+listings. This establishes Linux qualification through CI; a separate current
+PowerG5 run was not performed. Logs and hashes remain in the ignored packet.
 
 **WP25d3c workspace preparation, 12 December 2026 (merged in PR #77 as `2c47a19`).**
 Branch `bench/lint-workspace-wp25d3c` starts at `a94c031`, retaining the preceding

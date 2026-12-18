@@ -106,7 +106,12 @@ Shared prose projection and direct text construction subsequently merged in
 passing locally on macOS and Linux in Debug/Release. Its
 [minimum-Swift CI](https://github.com/kerker00/GMSetzer/actions/runs/49649997859)
 passes all five jobs at reviewed source `4f29906`; measured release acceptance
-remains open. The separate
+remains open. ASCII spacing and default link-confusable scans subsequently merged
+in [PR #83](https://github.com/kerker00/GMSetzer/pull/83) as `0306235`;
+[full CI](https://github.com/kerker00/GMSetzer/actions/runs/50234766207) passes
+all five jobs at reviewed source `c605c0e`, including 641 library/spec tests in
+Debug and Release on macOS and Linux. Focused native-prose diagnostics improve
+latency by about 18%, while the approved time limits remain unmet. The separate
 [WP24 evidence](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/reference-acceptance/validation.json) retains
 all seven reference runs at their recorded source and the 53-rule compatibility profile.
 
