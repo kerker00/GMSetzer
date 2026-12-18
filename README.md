@@ -122,7 +122,9 @@ acceptance remains open. Streaming text metrics subsequently merged in
 [PR #85](https://github.com/kerker00/GMSetzer/pull/85) as `13b1f96`, with 645 tests
 passing locally in Debug and Release and focused AddressSanitizer checks passing.
 Its [minimum-Swift CI](https://github.com/kerker00/GMSetzer/actions/runs/50250168535)
-is running; performance acceptance remains open. The separate
+passes all five jobs at reviewed source `8a828a1`, including macOS/Linux library
+tests, development tools on both platforms and DocC/API. Performance acceptance
+remains open. The separate
 [WP24 evidence](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/reference-acceptance/validation.json) retains
 all seven reference runs at their recorded source and the 53-rule compatibility profile.
 

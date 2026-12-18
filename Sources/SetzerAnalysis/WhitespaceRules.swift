@@ -246,27 +246,6 @@ struct LintProtectedRegions {
 }
 
 extension RecommendedFacts {
-    var protectedRegions: LintProtectedRegions {
-        let all = document.nodes
-        return LintProtectedRegions(
-            code: LintRanges((nodes(.codeBlock) + nodes(.code)).map { document.nodes[$0].range }),
-            html: LintRanges((nodes(.htmlBlock) + nodes(.htmlInline)).map { document.nodes[$0].range }),
-            opaque: LintRanges(indices.compactMap { index -> SourceRange? in
-                let node = all[index]
-                if case .custom = node.data, node.kind != NodeKind("footnotes.definition") { return node.range }
-                return nil
-            }))
-    }
-
-    /// Source spans of Markdown text nodes; adjacent nodes form one span so
-    /// that a run split between nodes is still found.
-    var textSpans: [SourceRange] {
-        LintSpans.merged(nodes(.text).flatMap { index -> [SourceRange] in
-            let node = document.nodes[index]
-            return node.sourceSegments.isEmpty ? [node.range] : node.sourceSegments
-        })
-    }
-
     /// Physical lines without the empty pseudo-line after a final line ending.
     var contentLines: ArraySlice<LintLine> {
         let values = lines

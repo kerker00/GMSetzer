@@ -220,10 +220,11 @@ public enum LintAnalyzer {
                 location: .init(document: context.key!, location: finding.diagnostic.location),
                 related: sink.workspaceRelated[index] ?? [])
         }
+        let configurationIdentity = configuration.identity
         let diagnostics = try DiagnosticReport(source: document.source, provider: provider,
             providerVersion: version, dialect: context.dialect.identifier,
-            configurationID: configuration.identity, findings: findings.map(\.diagnostic))
-        return (LintReport(source: document.source, configurationIdentity: configuration.identity,
+            configurationID: configurationIdentity, findings: findings.map(\.diagnostic))
+        return (LintReport(source: document.source, configurationIdentity: configurationIdentity,
                           findings: findings, completeness: completeness,
                           skippedRules: skipped.sorted { $0.rule < $1.rule },
                           directiveIssues: directives?.issues ?? [], diagnosticReport: diagnostics), cross)

@@ -127,6 +127,72 @@ final class RecommendedFacts {
 
     func nodes(_ kind: NodeKind) -> [Int] { byKind[kind] ?? [] }
 
+    // Immutable structural views are shared only within this document/run.
+    private var protectedRegionStorage: LintProtectedRegions?
+    private var textSpanStorage: [SourceRange]?
+    private var proseSpanStorage: [SourceRange]?
+    var protectedRegions: LintProtectedRegions {
+        if let protectedRegionStorage { return protectedRegionStorage }
+        let all = document.nodes
+        let regions = LintProtectedRegions(
+            code: LintRanges((nodes(.codeBlock) + nodes(.code)).map { document.nodes[$0].range }),
+            html: LintRanges((nodes(.htmlBlock) + nodes(.htmlInline)).map { document.nodes[$0].range }),
+            opaque: LintRanges(indices.compactMap { index -> SourceRange? in
+                let node = all[index]
+                if case .custom = node.data, node.kind != NodeKind("footnotes.definition") { return node.range }
+                return nil
+            }))
+        protectedRegionStorage = regions
+        return regions
+    }
+
+    /// Source spans of Markdown text nodes; adjacent nodes form one span so
+    /// that a run split between nodes is still found.
+    var textSpans: [SourceRange] {
+        if let textSpanStorage { return textSpanStorage }
+        let spans = LintSpans.merged(nodes(.text).flatMap { index -> [SourceRange] in
+            let node = document.nodes[index]
+            return node.sourceSegments.isEmpty ? [node.range] : node.sourceSegments
+        })
+        textSpanStorage = spans
+        return spans
+    }
+
+    /// Text spans that render as prose: Markdown text outside autolinks,
+    /// whose visible text is a URL.
+    var proseSpans: [SourceRange] {
+        if let proseSpanStorage { return proseSpanStorage }
+        let source = document.source
+        let spans = LintSpans.merged(nodes(.text).filter { index in
+            var parent = parents[index]
+            while parent > 0 {
+                let node = document.nodes[parent]
+                if node.kind == .link, source[node.range.lowerBound] != 91 { return false }
+                parent = parents[parent]
+            }
+            return true
+        }.flatMap { index -> [SourceRange] in
+            let node = document.nodes[index]
+            return node.sourceSegments.isEmpty ? [node.range] : node.sourceSegments
+        })
+        proseSpanStorage = spans
+        return spans
+    }
+
+    private var tableLineStorage: [Int: [LintTableLine]] = [:]
+    private var tableLineUnits = 0
+    func tableLines(_ table: Int) -> [LintTableLine] {
+        if let value = tableLineStorage[table] { return value }
+        let value = RecommendedRule.tableLines(self, table: table)
+        // Admission limits only retained metadata; a full cache still computes.
+        let units = value.reduce(0) { $0 + 1 + $1.pipes.count }
+        if tableLineStorage.count < 4096, units <= 1_000_000 - tableLineUnits {
+            tableLineStorage[table] = value
+            tableLineUnits += units
+        }
+        return value
+    }
+
     private var visibleTextStorage: [SourceRange]?
     /// Visible literal text, excluding URL-shaped autolinks. Merging adjacent
     /// source spans preserves delimiter runs split among parser text nodes.
