@@ -111,6 +111,34 @@ extension RecommendedRule {
         var reported: Set<Int> = []
         for span in facts.proseSpans {
             guard !sink.isCancelled() else { throw LintStop.cancelled }
+            // ASCII cannot match fullwidth or dash options. Scan gaps rather
+            // than allocating and classifying every scalar. Whitespace keys
+            // retain the scalar path, which can report overlapping sub-runs.
+            if !before.contains(" ") && !before.contains("\t")
+                && !after.contains(" ") && !after.contains("\t")
+                && source[span.lowerBound..<span.upperBound].allSatisfy({ $0 < 128 }) {
+                var at = span.lowerBound
+                while at < span.upperBound {
+                    guard source[at] == 32 || source[at] == 9 else { at += 1; continue }
+                    let start = at
+                    while at < span.upperBound, source[at] == 32 || source[at] == 9 { at += 1 }
+                    let left = start > span.lowerBound && at < span.upperBound
+                        && after.contains(Unicode.Scalar(source[start - 1]))
+                    let right = at < span.upperBound && start > 0
+                        && source[start - 1] != 10 && source[start - 1] != 13
+                        && before.contains(Unicode.Scalar(source[at]))
+                    // The preceding character is visited first in the scalar
+                    // path and owns the message when both ends match.
+                    let character = left ? source[start - 1] : right ? source[at] : nil
+                    if let character, reported.insert(start).inserted {
+                        let run = SourceRange(start, at)
+                        try emit(run, setting: setting, sink: &sink,
+                                 arguments: ["character": .string(String(Unicode.Scalar(character)))],
+                                 fix: (run, [], .reviewRequired))
+                    }
+                }
+                continue
+            }
             let scalars = LintUTF8.scalars(source, in: span)
             for item in scalars {
                 var runs: [SourceRange] = []
@@ -141,6 +169,8 @@ extension RecommendedRule {
         }
         for span in facts.proseSpans {
             guard !sink.isCancelled() else { throw LintStop.cancelled }
+            // CJK letters are non-ASCII; an ASCII-only span cannot emit here.
+            if facts.document.source[span.lowerBound..<span.upperBound].allSatisfy({ $0 < 128 }) { continue }
             let scalars = LintUTF8.scalars(facts.document.source, in: span)
             for (left, right) in zip(scalars, scalars.dropFirst()) {
                 guard Self.isCJKLetter(left.scalar) && latin(right.scalar) || latin(left.scalar) && Self.isCJKLetter(right.scalar)

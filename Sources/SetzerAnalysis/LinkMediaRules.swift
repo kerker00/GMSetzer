@@ -8,6 +8,10 @@ extension RecommendedRule {
             facts.document.nodes[$0.node].range.lowerBound < facts.document.nodes[$1.node].range.lowerBound
         }
         let labels = id == .referenceLikeURL ? Set(facts.references.definitions.map(\.label)) : []
+        let confusables = id == .linkConfusables ? setting.options.strings("characters") : []
+        // The finite built-in warning list has no canonical ASCII equivalent.
+        // Custom patterns retain String's canonical-equivalence search.
+        let defaultConfusables = confusables == Self.linkConfusableCharacters
         var firstMarker: UInt8?
         for value in values {
             guard !sink.isCancelled() else { throw LintStop.cancelled }
@@ -72,8 +76,11 @@ extension RecommendedRule {
                         if start != part.lowerBound || end != part.upperBound { fix = (range, Array(bytes[start..<end]), .reviewRequired) }
                     }
                     try emit(range, setting: setting, sink: &sink, fix: fix, consent: fix == nil ? [] : [.linkRewrite])
-                } else if setting.options.strings("characters").contains(where: { !$0.isEmpty && decoded.contains($0) }) {
-                    try emit(range, setting: setting, sink: &sink)
+                } else {
+                    if defaultConfusables && decoded.utf8.allSatisfy({ $0 < 128 }) { continue }
+                    if confusables.contains(where: { !$0.isEmpty && decoded.contains($0) }) {
+                        try emit(range, setting: setting, sink: &sink)
+                    }
                 }
             case .referenceLikeURL:
                 if value.style == "inline", let destination = value.destination,
