@@ -47,16 +47,18 @@ struct MetricText {
         sentences = count + (pending ? 1 : 0)
     }
 
-    /// Avoid the intermediate scalar array and generic scalar-view append.
-    /// Units contain valid Unicode scalars, so their UTF-8 bytes are exact.
+    /// Initialize String storage directly, without a temporary byte array per
+    /// word. Capacity and written bytes come from the same immutable scalars.
     private static func spelling<C: Collection>(_ units: C) -> String where C.Element == Unit {
-        var bytes: [UInt8] = []
-        bytes.reserveCapacity(units.count)
-        for unit in units {
-            if unit.scalar.value < 128 { bytes.append(UInt8(unit.scalar.value)) }
-            else { for byte in unit.scalar.utf8 { bytes.append(byte) } }
+        let capacity = units.reduce(0) { $0 + ($1.scalar.value < 128 ? 1 : $1.scalar.utf8.count) }
+        return String(unsafeUninitializedCapacity: capacity) { bytes in
+            var at = 0
+            for unit in units {
+                if unit.scalar.value < 128 { bytes[at] = UInt8(unit.scalar.value); at += 1 }
+                else { for byte in unit.scalar.utf8 { bytes[at] = byte; at += 1 } }
+            }
+            return at
         }
-        return String(decoding: bytes, as: UTF8.self)
     }
 
     static func word(_ scalar: Unicode.Scalar) -> Bool {
@@ -167,15 +169,21 @@ struct MetricText {
     var englishSyllables: Int? {
         var total = 0
         for word in words {
-            let lower = Array(word.text.lowercased().unicodeScalars)
-            if lower.contains(where: { $0.value > 127 && Self.word($0) }) { return nil }
-            let letters = lower.filter { (97...122).contains($0.value) }.map(\.value)
-            var runs = 0, vowel = false
-            for letter in letters {
-                let next = [UInt32(97), 101, 105, 111, 117, 121].contains(letter)
+            var runs = 0, vowel = false, letters = 0
+            var last: UInt32 = 0, previous: UInt32 = 0
+            for scalar in word.text.lowercased().unicodeScalars {
+                let letter = scalar.value
+                if letter > 127 && Self.word(scalar) { return nil }
+                guard (97...122).contains(letter) else { continue }
+                letters += 1; previous = last; last = letter
+                let next: Bool
+                switch letter {
+                case 97, 101, 105, 111, 117, 121: next = true
+                default: next = false
+                }
                 if next && !vowel { runs += 1 }; vowel = next
             }
-            if letters.count > 2, letters.last == 101, runs > 1, letters[letters.count - 2] != 108 { runs -= 1 }
+            if letters > 2, last == 101, runs > 1, previous != 108 { runs -= 1 }
             total += max(1, runs)
         }
         return total

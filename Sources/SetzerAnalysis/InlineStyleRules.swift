@@ -253,7 +253,13 @@ extension RecommendedRule {
                 at = facts.parents[at]
             }
             guard at > 0, facts.document.nodes[at].kind == .paragraph else { continue }
-            let count = text.unicodeScalars.filter { !$0.properties.isWhitespace }.count
+            var count = 0
+            for scalar in text.unicodeScalars {
+                let value = scalar.value
+                if value < 128 {
+                    if value != 32 && !(9...13).contains(value) { count += 1 }
+                } else if !scalar.properties.isWhitespace { count += 1 }
+            }
             metrics[at, default: (0, 0)].total += count
             if marked { metrics[at, default: (0, 0)].marked += count }
         }
