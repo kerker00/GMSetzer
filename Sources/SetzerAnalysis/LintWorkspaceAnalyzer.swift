@@ -68,7 +68,7 @@ public enum LintWorkspaceAnalyzer {
         return .init(documents: reports, crossDocumentFindings: cross, dependencies: workspace.dependencies,
             completeness: completeness, codedIssues: snapshot.isComplete ? [] : [.init(.partialInventory)])
     }
-    private static func rank(_ status: LintCompleteness) -> Int {
+    static func rank(_ status: LintCompleteness) -> Int {
         switch status {
         case .complete: 0
         case .incompleteContext: 1

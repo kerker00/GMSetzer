@@ -1,8 +1,9 @@
 # Parallel lint analysis: implementation plan and session handoff
 
-Status: P0 baseline recorded; PR #89 merged as `68b2109`. Concurrency
-implementation has **not** started. Historical checkpoints below retain their
-original observation dates.
+Status: P0 baseline recorded; PR #89 merged as `68b2109`. An internal
+build-flagged four-rule P1–P3 pilot is implemented on
+`perf/parallel-lint-prototype`; qualification and measurements are in progress.
+Historical checkpoints below retain their original observation dates.
 Prepared on 18 December 2026 for a new session. Project documentation is English;
 communicate with the owner in German. This file is the restart entry point.
 
@@ -478,9 +479,10 @@ an implementation experiment as release acceptance.
       (`68b0683`, runtime `a805d3c`); verify 290 files and rebuild both products.
       Reconcile the actual merged base before implementation; repeat if its
       runtime/build inputs differ.
-- [ ] Write the exact diagnostic cases, output comparator and memory scope before
+- [x] Write the exact diagnostic cases, output comparator and memory scope before
       implementing scheduling. Cases, comparator specification and memory scope
-      are recorded below; comparator implementation remains pending. The serial
+      are recorded below; the explicit full-output comparator is implemented in
+      the development package with five independent tests. The serial
       oracle and hash-verified executables are retained.
 
 Exit: exact base and test/measurement protocol recorded; no unrelated changes.
@@ -589,6 +591,46 @@ updates. PR #89 subsequently merged as `68b2109`; the local handoff and P0
 commits were cherry-picked onto updated main without changing their content.
 The merge runtime/build inputs match the recorded baseline. Continue on
 `perf/parallel-lint-prototype` in the normal owner checkout.
+
+### Pilot implementation checkpoint — 18 December 2026
+
+The [ownership audit and execution decisions](parallel-lint-design.md) cover
+mutable fact/sink state, callback fences and the async API boundary. The first
+four-rule pilot is compiled only with `GMSETZER_LINT_PROTOTYPE`. It leaves the
+public synchronous analyzer on its serial path. `MetricFacts`, `MetricText`
+and section values satisfy checked `Sendable`; the paragraph kernel accepts
+these immutable values and private scratch, without a shared walk or cache.
+
+The prototype coordinator preserves the serial skip/directive/rule/report flow.
+It demands metrics at the first eligible rule, reuses the existing fact result,
+and computes only the four audited paragraph consumers. Recorded candidates
+commit at their original rule positions through the original validating sink.
+There are at most four worker reservations across concurrent callers, at most
+four outstanding rule outcomes, and per-outcome caps of 256 candidates / 64 KiB
+logical payload. Overflow retries the pure rule before any of its output commits.
+Fix-bearing future kernels fall back until their payload accounting is audited.
+Documents below 32 KiB keep the serial path; the small-fixture tests explicitly
+lower that development threshold. Arbitrary cancellation observers select the
+serial oracle; task cancellation is the prototype's supported parallel observer.
+
+Thirteen focused Release tests pass on macOS ARM / Swift 6.4.2 with the prototype
+flag: five comparator tests and eight pilot tests. They cover 324 exact report
+comparisons across workers/limits/scheduling seeds, suppression/overflow,
+validation/error precedence, custom observer ordering, concurrent workspace
+calls, malformed UTF-8, fix policy, logical commit cancellation and task
+cancellation while workers start. This is pilot coverage, not the complete
+section 10/P5 campaign. The final selector-qualified fixture revision and atomic task-cancellation
+control pass the same 13 tests; the 100 KB native-prose four-worker probe also
+passes exact in-process comparison.
+
+`ParallelLintBenchmarks` uses the benchmark package's native async closure
+support; no semaphore bridge is used. It is a separate diagnostic target, never
+a substitute for the synchronous `ReleaseLintBenchmarks` acceptance path.
+`ParallelLintProbe` runs full-output comparison and phase tracing in separate
+processes so their export allocations do not inflate measured-operation RSS.
+The broader P1/P2 checklists below remain gates for expansion beyond this pilot.
+No performance benefit or production-integration recommendation is established
+by compilation or these focused tests.
 
 ### P1 — Dependency inventory and immutable preparation, still serial
 

@@ -3,9 +3,9 @@ import SetzerSyntax
 /// Decoded prose with scalar provenance. Changed spellings (entities/escapes)
 /// retain their whole contributing leaf range; only exact contiguous source
 /// matches can receive replacement proposals.
-struct MetricText {
-    struct Unit { let scalar: Unicode.Scalar; let range: SourceRange; let exact: Bool }
-    struct Word {
+struct MetricText: Sendable {
+    struct Unit: Sendable { let scalar: Unicode.Scalar; let range: SourceRange; let exact: Bool }
+    struct Word: Sendable {
         let text: String
         let start: Int
         let end: Int
@@ -16,7 +16,7 @@ struct MetricText {
     let sentences: Int
     let characters: Int
 
-    struct Projection { let units: [Unit]; let text: String }
+    struct Projection: Sendable { let units: [Unit]; let text: String }
 
     init(_ units: [Unit]) { self.init(Projection(units: units, text: Self.spelling(units))) }
 

@@ -261,8 +261,15 @@ final class RecommendedFacts {
         let result = Result { try MetricSectionFacts(self, isCancelled: isCancelled) }
         metricSectionStorage = result; return try result.get()
     }
+#if GMSETZER_LINT_PROTOTYPE
+    private(set) var prototypeMetricPreparation: Duration = .zero
+#endif
     func metrics(isCancelled: @escaping @Sendable () -> Bool) throws -> MetricFacts {
         if let metricStorage { return try metricStorage.get() }
+#if GMSETZER_LINT_PROTOTYPE
+        let start = ContinuousClock.now
+        defer { prototypeMetricPreparation += start.duration(to: .now) }
+#endif
         let result = Result { try MetricFacts(self, isCancelled: isCancelled) }
         metricStorage = result; return try result.get()
     }

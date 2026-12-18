@@ -20,6 +20,11 @@ let package = Package(
         .package(url: "https://github.com/swiftlang/swift-cmark.git", from: "0.9.0"),
     ],
     targets: [
+        .executableTarget(name: "ParallelLintProbe", dependencies: ["BenchmarkCorpus"]),
+        .executableTarget(name: "ParallelLintBenchmarks", dependencies: [
+            "BenchmarkCorpus", .product(name: "Benchmark", package: "package-benchmark"),
+        ], path: "Benchmarks/ParallelLintBenchmarks",
+            plugins: [.plugin(name: "BenchmarkPlugin", package: "package-benchmark")]),
         .executableTarget(name: "ReleaseLintQualificationProbe", dependencies: ["BenchmarkCorpus"]),
         .executableTarget(name: "ReleaseLintBenchmarks", dependencies: [
             "BenchmarkCorpus", .product(name: "Benchmark", package: "package-benchmark"),

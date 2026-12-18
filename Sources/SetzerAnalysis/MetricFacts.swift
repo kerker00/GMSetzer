@@ -2,8 +2,8 @@ import SetzerSyntax
 
 /// A bounded shared prose/outline pass. Prefix sums and binary searches make
 /// section queries independent of nested section depth and body size.
-struct MetricFacts {
-    struct Block { let node: Int; let range: SourceRange; let kind: NodeKind; let text: MetricText }
+struct MetricFacts: Sendable {
+    struct Block: Sendable { let node: Int; let range: SourceRange; let kind: NodeKind; let text: MetricText }
     typealias Section = MetricSectionFacts.Section
     let blocks: [Block]
     let sections: [Section]

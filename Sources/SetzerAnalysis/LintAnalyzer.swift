@@ -231,7 +231,7 @@ public enum LintAnalyzer {
     }
 
     /// Debug check: every message a new rule emits has English/German text.
-    private static func assertTranslated(_ findings: ArraySlice<LintFinding>, rule: any LintRule,
+    static func assertTranslated(_ findings: ArraySlice<LintFinding>, rule: any LintRule,
                                          catalog: LintRuleCatalog) {
         guard !rule.descriptor.id.isLegacy else { return }
         for finding in findings {
@@ -274,7 +274,7 @@ public enum LintAnalyzer {
         }
     }
 
-    private static func order(_ findings: [LintFinding]) -> [Int] {
+    static func order(_ findings: [LintFinding]) -> [Int] {
         func key(_ location: DiagnosticLocation) -> (Int, Int, Int, Int) {
             switch location {
             case .document: (0, 0, 0, 0)
@@ -307,6 +307,9 @@ struct LintSink {
     let fixes: LintFixOffer
     private(set) var findings: [LintFinding] = []
     var directives: LintDirectives?
+#if GMSETZER_LINT_PROTOTYPE
+    var recording: LintCandidateBudget?
+#endif
     var workspaceRelated: [Int: [LintLocation]] = [:]
     init(source: [UInt8], limit: Int, isCancelled: @escaping @Sendable () -> Bool, fixes: LintFixOffer = .all) {
         self.source = source
@@ -317,6 +320,14 @@ struct LintSink {
 
     mutating func emit(_ finding: LintFinding) throws {
         guard !isCancelled() else { throw LintStop.cancelled }
+#if GMSETZER_LINT_PROTOTYPE
+        if var budget = recording {
+            try budget.accept(finding)
+            recording = budget
+            findings.append(finding)
+            return
+        }
+#endif
         // A directive must not conceal a malformed rule location or edit.
         try finding.diagnostic.validate(in: source)
         if directives?.suppresses(finding) == true { return }

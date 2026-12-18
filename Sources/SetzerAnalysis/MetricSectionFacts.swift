@@ -2,8 +2,8 @@ import SetzerSyntax
 
 /// Section ranges and body presence do not require decoded paragraph text.
 /// Shared with prose metrics, but cached independently of projection failures.
-struct MetricSectionFacts {
-    struct Section {
+struct MetricSectionFacts: Sendable {
+    struct Section: Sendable {
         let heading: Int
         let level: Int
         let title: String

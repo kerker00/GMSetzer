@@ -1,0 +1,135 @@
+#if GMSETZER_LINT_PROTOTYPE
+import SetzerSyntax
+
+/// Internal async experiment only. Arbitrary cancellation observers explicitly
+/// select the serial oracle. Worker counts are never inferred from callbacks.
+extension LintAnalyzer {
+    static func prototype(_ document: Document, context: LintContext = .init(),
+                          configuration: LintConfiguration, catalog: LintRuleCatalog = .builtIn,
+                          options: LintPrototypeOptions, serialControl: LintRunControl? = nil) async throws -> LintReport {
+        if let serialControl { return try analyze(document, context: context, configuration: configuration, catalog: catalog, control: serialControl) }
+        let cancellation = LintPrototypeCancellation()
+        return try await withTaskCancellationHandler {
+            try await prototypeRun(document, context: context, configuration: configuration,
+                catalog: catalog, control: options.control(cancellation), options: options).report
+        } onCancel: { cancellation.cancel() }
+    }
+    static func prototypeRun(_ document: Document, context: LintContext, configuration: LintConfiguration,
+                    catalog: LintRuleCatalog, control: LintRunControl, workspace: WorkspaceFacts? = nil, options: LintPrototypeOptions) async
+        throws -> (report: LintReport, cross: [LintWorkspaceFinding]) {
+        guard document.source.count >= options.minimumParallelBytes else {
+            return try run(document, context: context, configuration: configuration,
+                catalog: catalog, control: control, workspace: workspace)
+        }
+        let enabled = configuration.effectiveRules(for: context.key)
+        var skipped: [LintSkippedRule] = []
+        var runnable: [(rule: any LintRule, setting: LintEffectiveRule)] = []
+        for setting in enabled {
+            guard let rule = catalog.rule(for: setting.id) else {
+                skipped.append(LintSkippedRule(rule: setting.id, reason: .unknownRule, detail: ""))
+                continue
+            }
+            if let reason = skipReason(rule.descriptor, context: context, options: setting.options, workspace: workspace) {
+                // Preset members that need an absent extension simply do not apply.
+                if reason.reason == .missingExtension && setting.whenExtensionsPresent { continue }
+                skipped.append(LintSkippedRule(rule: setting.id, reason: reason.reason, detail: reason.detail))
+            } else {
+                runnable.append((rule, setting))
+            }
+        }
+
+        var completeness: LintCompleteness = skipped.isEmpty ? .complete : .incompleteContext
+        var sink = LintSink(source: document.source, limit: control.findingLimit, isCancelled: control.isCancelled,
+                            fixes: configuration.fixes)
+        var directives: LintDirectives?
+        if !runnable.isEmpty {
+            let walk = LintWalk(document: document, context: context,
+                                enabled: Set(runnable.map(\.setting.id)), workspace: workspace)
+            do {
+                directives = try LintDirectives(walk: walk, policy: configuration.directives,
+                                               catalog: catalog, control: control)
+                walk.directives = directives
+                sink.directives = directives
+            } catch LintStop.cancelled { completeness = .cancelled }
+            catch LintStop.directiveLimit { completeness = .directiveLimitReached }
+            // Unused suppressions can be judged only after all ordinary rules.
+            let ordered = runnable.filter { $0.setting.id != .unusedSuppression }
+                + runnable.filter { $0.setting.id == .unusedSuppression }
+            var unusedSuppressionStarted = false
+            var prepared = false
+            var outcomes: [LintRuleID: LintRuleOutcome] = [:]
+            for (rule, setting) in ordered {
+                guard completeness != .cancelled && completeness != .directiveLimitReached else { break }
+                if setting.id == .unusedSuppression && completeness != .complete { continue }
+                do {
+                    guard !control.isCancelled() else { throw LintStop.cancelled }
+                    if setting.id == .unusedSuppression { unusedSuppressionStarted = true }
+                    let before = sink.findings.count
+                    defer { assertTranslated(sink.findings[before...], rule: rule, catalog: catalog) }
+                    if !prepared, let kernel = rule as? RecommendedRule,
+                       kernel.isParagraphMetric, setting.profile == .native {
+                        prepared = true
+                        // Demand at the first eligible rule, never as global
+                        // preflight. Existing earlier metric consumers reuse
+                        // this same analysis-local cache.
+                        if case .success(let metrics) = Result(catching: { try walk.recommended.metrics(isCancelled: control.isCancelled) }) {
+                            options.trace?("metric-preparation", walk.recommended.prototypeMetricPreparation)
+                            let jobs = ordered.compactMap { rule, setting -> LintParagraphJob? in
+                                guard let kernel = rule as? RecommendedRule,
+                                      kernel.isParagraphMetric, setting.profile == .native else { return nil }
+                                return .init(rule: kernel, setting: setting)
+                            }
+                            outcomes = await LintRuleOutcome.evaluate(metrics, source: document.source, jobs: jobs, options: options, isCancelled: control.isCancelled)
+                        }
+                    }
+                    if let outcome = outcomes.removeValue(forKey: setting.id), !outcome.overflow {
+                        let start = ContinuousClock.now
+                        defer { options.trace?("merge", start.duration(to: .now)) }
+                        try outcome.commit(into: &sink)
+                    } else {
+                        // Overflow is an uncommitted pure-kernel retry. The
+                        // original finding quota and callback semantics apply.
+                        try rule.check(walk, setting: setting, into: &sink)
+                    }
+                } catch LintStop.cancelled {
+                    completeness = .cancelled
+                    break
+                } catch LintStop.findingLimit {
+                    completeness = .findingLimitReached
+                    break
+                } catch let problem as LintUnsupportedSyntax {
+                    skipped.append(LintSkippedRule(rule: setting.id, reason: .unsupportedSyntax,
+                                                   detail: problem.detail, message: problem.message))
+                    completeness = .incompleteContext
+                }
+            }
+            // Early stops can bypass the final rule entirely. Report its
+            // deferral once, without replacing an earlier prerequisite skip.
+            if !unusedSuppressionStarted && completeness != .complete,
+               runnable.contains(where: { $0.setting.id == .unusedSuppression }) {
+                skipped.append(LintSkippedRule(rule: .unusedSuppression, reason: .incompleteRun,
+                                               detail: completeness.rawValue))
+            }
+        }
+
+        let ordered = order(sink.findings)
+        let findings = ordered.map { sink.findings[$0] }.filter { catalog.descriptor(for: $0.rule)?.scope != .workspace }
+        let cross = ordered.compactMap { index -> LintWorkspaceFinding? in
+            let finding = sink.findings[index]
+            guard catalog.descriptor(for: finding.rule)?.scope == .workspace else { return nil }
+            return LintWorkspaceFinding(finding: finding,
+                location: .init(document: context.key!, location: finding.diagnostic.location),
+                related: sink.workspaceRelated[index] ?? [])
+        }
+        let configurationIdentity = configuration.identity
+        let diagnostics = try DiagnosticReport(source: document.source, provider: provider,
+            providerVersion: version, dialect: context.dialect.identifier,
+            configurationID: configurationIdentity, findings: findings.map(\.diagnostic))
+        return (LintReport(source: document.source, configurationIdentity: configurationIdentity,
+                          findings: findings, completeness: completeness,
+                          skippedRules: skipped.sorted { $0.rule < $1.rule },
+                          directiveIssues: directives?.issues ?? [], diagnosticReport: diagnostics), cross)
+    }
+
+}
+#endif

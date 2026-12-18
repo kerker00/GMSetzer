@@ -1404,7 +1404,12 @@ The next agreed architecture experiment (owner, 18 December 2026) is the
 immutable shared facts, isolated workers, deterministic results and measured
 1/2/4-worker execution. It records PR #89's successful exact-head CI, dedicated
 Linux evidence, rejected approaches and the remaining release constraints.
-Parallel execution has not yet been implemented. PR #89 merged on 18 December
+An internal four-rule parallel pilot is being qualified on
+`perf/parallel-lint-prototype`; it is compiled only with the explicit
+`GMSETZER_LINT_PROTOTYPE` development flag. The public synchronous path remains
+serial. The [ownership audit](Plans/parallel-lint-design.md) records dependency,
+callback, cancellation, buffering and API decisions; no measured benefit or
+production recommendation is established yet. PR #89 merged on 18 December
 as `68b2109`; the merge retains the runtime/build inputs of the verified serial
 checkpoint below and all five successful CI jobs at `3fd7bbc`. The local handoff
 and P0 documentation commits have been carried forward explicitly.
@@ -1423,9 +1428,11 @@ pending merge/comparator gates; raw evidence stays in ignored
 `.artifacts/parallel-lint/p0/`. No runtime changes or new test-suite execution
 are part of this checkpoint.
 
-**Immediate next action:** finish P0's full-output comparator, then prepare
-immutable facts and the ordered one-worker coordinator before the
-bounded 2/4-worker experiment. The 12 original measured time failures and fresh
+**Immediate next action:** finish qualification of the bounded four-rule pilot
+and compare old serial / candidate serial / prepared one-worker / two-worker /
+four-worker execution, including exact reports, preparation, merging, allocations
+and RSS. Expand the eligible dependency coverage only after checking the
+one-worker overhead and the measured pilot behavior. The 12 original measured time failures and fresh
 off-control precision qualification remain acceptance work.
 Recheck affected frozen cases after fixes; do not change inputs or approved ceilings
 to manufacture a pass. The native-prose 5 MB bound is now an explicitly approved

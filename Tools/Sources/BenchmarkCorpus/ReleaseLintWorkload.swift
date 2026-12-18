@@ -1,5 +1,8 @@
 import GMSetzer
 import Foundation
+#if GMSETZER_LINT_PROTOTYPE
+@testable import SetzerAnalysis
+#endif
 
 /// Release-acceptance operations only. No library defaults or old inputs change.
 public enum ReleaseLintWorkload {
@@ -13,9 +16,16 @@ public enum ReleaseLintWorkload {
         case applied([LintDocumentKey?: [UInt8]])
         case fixed(LintFixAllResult)
     }
+    public typealias Trace = @Sendable (String, Duration) -> Void
+    public typealias PrototypeOperation = @Sendable (Int, Trace?) async throws -> Output
     public struct Case: Sendable {
         public let inventory: [String: String]
         public let run: @Sendable () throws -> Output
+        public let prototype: PrototypeOperation?
+        init(inventory: [String: String], run: @escaping @Sendable () throws -> Output,
+             prototype: PrototypeOperation? = nil) {
+            self.inventory = inventory; self.run = run; self.prototype = prototype
+        }
         public var id: String { inventory["id"]! }
         public var name: String { "GMSetzer release " + id }
     }
@@ -139,6 +149,34 @@ public enum ReleaseLintWorkload {
         inventory["syntaxDetails"] = String(native || composed)
         inventory["schemaValidationProfile"] = "standard"
         inventory["phase"] = composed ? "parse+syntax+positions+tree+outline+analysis" : "analysis-only"
+        let prototype: PrototypeOperation?
+#if GMSETZER_LINT_PROTOTYPE
+        prototype = { workers, trace in
+            var options = LintPrototypeOptions(workers: workers); options.trace = trace
+            let document = composed ? parser.parse(text) : parsed
+            if !document.diagnostics.isEmpty { throw Failure.changedResult }
+            let positions = composed ? SourceIndex(document) : nil
+            let tree = composed ? DocumentIndex(document) : nil
+            let outline = tree?.outline()
+            if native {
+                let report = try await LintWorkspaceAnalyzer.prototype(composed ? snapshot(document, context: context) : prepared,
+                                                               configuration: configuration, options: options)
+                guard clean(report), report.documents[0].report.findings.count == expected else { throw Failure.changedResult }
+                if composed {
+                    return .composedWorkspace(document, positions!, tree!, outline!, report)
+                }
+                return .workspace(report)
+            }
+            let report = try await LintAnalyzer.prototype(document, context: context, configuration: configuration, options: options)
+            guard clean(report), report.findings.count == expected else { throw Failure.changedResult }
+            if composed {
+                return .composed(document, positions!, tree!, outline!, report)
+            }
+            return .analysis(report)
+        }
+#else
+        prototype = nil
+#endif
         return Case(inventory: inventory, run: {
             let document = composed ? parser.parse(text) : parsed
             if !document.diagnostics.isEmpty { throw Failure.changedResult }
@@ -160,7 +198,7 @@ public enum ReleaseLintWorkload {
                 return .composed(document, positions!, tree!, outline!, report)
             }
             return .analysis(report)
-        })
+        }, prototype: prototype)
     }
 
     private static func workspace(count: Int, id: String) throws -> Case {
