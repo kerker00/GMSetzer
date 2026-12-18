@@ -1956,8 +1956,9 @@ during benchmark allocator preparation, before tests. The job log endpoint
 returned `BlobNotFound`, so the preparation failure has no confirmed cause.
 These outcomes do not establish current-source macOS CI qualification.
 
-**Exact contiguous metric provenance, local implementation, 18 December 2026.**
-Branch `perf/exact-metric-provenance` starts at `eb28aea`. `MetricText.build`
+**Exact contiguous metric provenance, merged in
+[PR #88](https://github.com/kerker00/GMSetzer/pull/88) as `5026ceb`.** The merge
+tree matches reviewed `ca0644d`, based on `eb28aea`. `MetricText.build`
 now projects scalar ranges directly when a leaf has one source segment whose
 bytes exactly equal the decoded text. This proof establishes valid UTF-8 and a
 contiguous mapping without copying the source into a temporary array or
@@ -1995,8 +1996,13 @@ Debug and Release validation passes 649 library/spec tests, retaining all
 protected 652 CommonMark and 672 GFM IDs. All 29
 development-tool Release tests pass; all 35 frozen complete-case listings match
 without sampling, six DocC archives build with warnings treated as errors and
-the frozen API check passes at 1,545 declarations. Minimum-Swift/macOS/Linux CI
-for this new source is pending. Performance acceptance and WP26 remain open.
+the frozen API check passes at 1,545 declarations.
+[Minimum-Swift CI](https://github.com/kerker00/GMSetzer/actions/runs/50290344933)
+completed successfully at exact source `ca0644de38540f781049bb18e8a985d8b7856980`:
+all five jobs passed, covering library Debug/Release on macOS ARM and Linux,
+development/maintenance tools on Intel macOS and Linux, and DocC/API. This
+supersedes the incomplete macOS qualification of PRs #86–87 for the current
+source. Performance acceptance and WP26 remain open.
 
 **WP25d3c workspace preparation, 12 December 2026 (merged in PR #77 as `2c47a19`).**
 Branch `bench/lint-workspace-wp25d3c` starts at `a94c031`, retaining the preceding

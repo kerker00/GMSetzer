@@ -85,26 +85,22 @@ let configuration = LintConfigurationCompiler.compile([
 let report = try LintAnalyzer.analyze(document, configuration: configuration)
 ```
 
-The latest optimization merged in [PR #87](https://github.com/kerker00/GMSetzer/pull/87)
-as `10387f6`, matching reviewed source `4201385`. Local macOS ARM / Swift 6.4.2
-validation passes **647 library/spec tests in Debug and Release**, including all
+The latest optimization merged in [PR #88](https://github.com/kerker00/GMSetzer/pull/88)
+as `5026ceb`, matching reviewed source `ca0644d`. Local macOS ARM / Swift 6.4.2
+validation passes **649 library/spec tests in Debug and Release**, including all
 652 protected CommonMark and 672 GFM examples, plus 29 development-tool Release
 tests, six DocC archives, the frozen 1.0 API check (1,545 declarations) and all
 35 guarded release-case listings without sampling.
 
-Its [minimum-Swift CI](https://github.com/kerker00/GMSetzer/actions/runs/50258551908)
-passed Linux library tests, Linux development tools and DocC/API, but finished
-unsuccessfully: the ARM job was cancelled before executing steps and the Intel
-development-tool job ended during benchmark allocator preparation. The latest fully
-successful [five-job minimum-Swift CI](https://github.com/kerker00/GMSetzer/actions/runs/50250168535)
-qualifies earlier source `8a828a1` (645 library/spec tests on macOS and Linux;
-29 development-tool and 116 maintenance-tool tests on Intel macOS and Linux).
-It does not qualify subsequent runtime changes. The ARM job for PR #86 and its
-retry were cancelled before executing steps; current-source macOS CI remains open.
+All five jobs in its [minimum-Swift CI](https://github.com/kerker00/GMSetzer/actions/runs/50290344933)
+passed at exact source `ca0644d`: library Debug/Release on macOS ARM and Linux,
+development and maintenance tools on Intel macOS and Linux, and DocC/API.
+This provides current-source macOS/Linux correctness qualification; measured
+performance acceptance remains open.
 
 The first approved campaign completed all 105 repetitions and exposed latency
 failures and rounded disabled-control timings. Focused corrections have merged
-through PR #87, but measured performance acceptance remains open
+through PR #88, but measured performance acceptance remains open
 ([results and remaining release steps](Docs/Development.md#remaining-path-to-110)).
 
 The separate
