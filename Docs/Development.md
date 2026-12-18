@@ -1399,6 +1399,13 @@ ignored `.artifacts/` or the explicit external archive.
 | 8 — WP26c tag and draft verification | Create the separately authorized immutable annotated `v1.1.0` tag. Check the release workflow and draft, an anonymous public-HTTPS exact-version SwiftPM client, both automatic source archives, notes, flags and absence of uploaded binaries. | Tagged checks and exact-version consumer pass; draft and source archives correspond to the approved commit. Preserve existing tags, including the owner's beta tag. A public tag already makes the version resolvable. |
 | 9 — WP26d publication | Obtain explicit publication approval, publish the verified draft and record its immutable identity and evidence. Check existing Swift Package Index state; request separate approval only if an external submission is needed. | Public 1.1.0 release and accurate README/handbook links. Record Index results as verified or pending; do not infer them from local builds. |
 
+The next agreed architecture experiment (owner, 18 December 2026) is the
+[parallel lint analysis plan and session handoff](Plans/parallel-lint-analysis.md):
+immutable shared facts, isolated workers, deterministic results and measured
+1/2/4-worker execution. It records PR #89's successful exact-head CI, dedicated
+Linux evidence, rejected approaches and the remaining release constraints.
+Parallel execution has not yet been implemented.
+
 **Immediate next action:** isolate and reduce the compatibility/native rule costs
 in the 12 original measured time failures, and requalify the corrected off-control
 export precision with fresh samples.

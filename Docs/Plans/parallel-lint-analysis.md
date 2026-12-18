@@ -1,0 +1,746 @@
+# Parallel lint analysis: implementation plan and session handoff
+
+Status: agreed direction; concurrency implementation has **not** started.
+Prepared on 18 December 2026 for a new session. Project documentation is English;
+communicate with the owner in German. This file is the restart entry point.
+
+## 1. Owner objective and agreed next action
+
+Finish GMSetzer 1.1 against its existing correctness and performance requirements.
+The owner is dissatisfied with a sequence of small optimization PRs that do not
+close the release blockers. Prioritize a material measured improvement, not a
+large collection of individually plausible cleanup tasks.
+
+The owner agreed to investigate a larger architecture change:
+
+1. Prepare shared immutable analysis facts.
+2. Give bounded workers their own mutable rule/scratch/result state.
+3. Prototype execution with **1, 2 and 4 workers**.
+4. Commit results in the existing logical order and compare complete outputs
+   against the serial implementation.
+5. Measure preparation, execution, merging, latency and peak memory together.
+6. Separately profile block versus inline parsing before designing parser
+   concurrency. Analysis concurrency alone cannot be assumed to close the
+   composed-service target.
+
+The latest request is to write this plan and resume implementation in a **new
+session**. Do not start the runtime refactoring as part of saving the handoff.
+A factor near two is an experimental ambition, not a measured prediction. Four
+cores do not imply a fourfold gain. For illustration only, 25% serial work and
+75% perfectly parallel work cap four equal workers near 2.3x before overhead.
+The actual parallel fraction has not been measured.
+
+Suggested opening instruction for the next session:
+
+> Bitte lies AGENTS.md, CLAUDE.md und Docs/Plans/parallel-lint-analysis.md.
+> Prüfe zuerst PR #89 und den Arbeitsstand. Setze dann den Plan für den
+> begrenzten Parallelisierungsprototyp mit 1/2/4 Workern fort. Behalte alle
+> bestehenden Ergebnisse, Grenzen und Release-Ziele bei. Keine weitere Runde
+> kleiner Optimierungs-PRs ohne belegten Nutzen für die offenen Ziele.
+
+## 2. Repository and branch checkpoint
+
+The Git repository is `Setzling/GMSetzer`, **not** its parent `Setzling` directory.
+On the owner's current machine it is:
+`/Users/markus/Documents_off/GrafixMafia/Setzling/GMSetzer`.
+
+Last checked state before writing this plan:
+
+| Item | Verified state |
+| --- | --- |
+| Active branch in the normal owner checkout | `perf/native-prose-costs` |
+| Pushed head | `3fd7bbcd8f2034427eae36bdacfe60c2773f4542` |
+| Runtime implementation at that head | `a805d3c` plus documentation-only changes |
+| PR | [#89](https://github.com/kerker00/GMSetzer/pull/89), **OPEN**, owner has not merged it at this checkpoint |
+| Exact-head CI | [50335116125](https://github.com/kerker00/GMSetzer/actions/runs/50335116125), **all five jobs successful** at `3fd7bbc` |
+| Working tree before this plan | Clean; this plan may create a later documentation-only commit |
+| Last merged optimization | PR #88, merge `5026ceb`, reviewed source `ca0644d` |
+| Published version | Still 1.0.0; 1.1 release preparation/publication not completed |
+
+PR #89 contains these commits before the plan:
+
+- `52646f2`: render diagnostic literal spans, restrict extension namespace checks
+  to custom nodes, and reuse bounded scalar word folds.
+- `b454992`: document the rejected completed-projection reuse experiment.
+- `a805d3c`: separate `MetricText.Projection` from full derived metrics using
+  value types; workspace duplicate checking consumes projections directly.
+- `3fd7bbc`: record native Linux tests and paired measurements.
+
+The new plan commit is not new runtime qualification. CI proves the exact source
+above; later documentation-only commits can reuse that runtime evidence after
+verifying their source/manifest/test diff is empty.
+
+**Recheck live state.** The owner often merges between turns. Never infer merge
+from a green CI run or a prior message. If #89 remains open, keep its branch
+active and prepare the design/isolated diagnostic work without silently stacking
+new runtime changes onto it. If it is merged, follow branch-cleanup, then create
+`perf/parallel-lint-prototype` (or a similarly explicit task branch) from updated
+main and activate it in the normal checkout. Honor an explicit owner instruction
+for a different or stacked branch.
+
+If the owner merges #89 before a later local plan-only commit is pushed, that
+local commit is still unmerged work. Preserve/carry the plan forward explicitly;
+do not delete/reset the branch merely because the remote PR is merged. Verify
+both tips and retain anything not proven represented on main.
+
+Preserve `feature/parser-throughput` at `52dee26`: eight independent unmerged
+commits. Do not delete, merge or cherry-pick it automatically. Its older receipts
+are not current-source/native-syntax-on qualification. It contains old raw data;
+do not reintroduce those archives into the current tree.
+
+## 3. Rules, scope and authorization
+
+Read [CLAUDE.md](../../CLAUDE.md), [CONTRIBUTING.md](../../CONTRIBUTING.md),
+[Development](../Development.md), and the applicable skills before implementation:
+
+- [feature-docs](../../.claude/skills/feature-docs/SKILL.md): affected documentation
+  accompanies implementation; full execution records stay outside Git.
+- [project-review](../../.claude/skills/project-review/SKILL.md): reviews are
+  read-only unless fixes are commissioned. The parallel prototype itself is the
+  next agreed implementation direction; do not broaden it into unrelated work.
+- [branch-cleanup](../../.claude/skills/branch-cleanup/SKILL.md) after confirmed
+  merges; verify containment/equivalence, dependencies, tips and clean worktrees.
+- `linux-host-validation`, currently at
+  `~/.codex/skills/linux-host-validation/SKILL.md`, for PowerG5 execution.
+
+Owner preferences and constraints:
+
+- Keep the task branch checked out in the owner's normal directory so Xcode
+  builds it. Do not leave changes solely in another worktree while main is active.
+- Never discard, reset, overwrite or silently stash owner changes.
+- Every assisted commit and PR description ends with a blank line followed by
+  `Assisted-by: Codex (OpenAI)` when Codex contributed. Credit other tools only
+  when they actually contributed.
+- No Foundation in the core and no new external runtime/package dependencies.
+  Preserve current Swift 6.2 support and declared deployment floors in
+  [Package.swift](../../Package.swift). Review any proposed system-module/runtime
+  requirement explicitly; Dispatch is not an automatically approved dependency.
+- Preserve all **652 CommonMark and 672 GFM protected example IDs** and the frozen
+  1.0 source API. Current additive API check: **1,545 declarations**, six modules.
+- No copied/adapted implementation from reference parsers, even with permissive
+  licences. Keep notices and fixture provenance.
+- No subagent delegation was requested. Product multithreading is not a request
+  for multiple AI agents.
+- Source pushes, PR creation and publication require the repository's approval
+  step after a concrete reviewable result. Approval to push/open #89 and run its
+  CI was executed; do not treat it as approval for every later runtime push.
+- The owner merges. Tags, releases, visibility changes and publication remain
+  separately authorized actions; preserve the owner's `v1.1.0-beta.1` tag.
+- Existing consent covers source-only tests on PowerG5. On 18 December the owner
+  explicitly offered that host for exclusive testing; needed benchmark-tool
+  sources were transferred and targeted comparisons ran there. Continue needed
+  Debug/Release and focused diagnostics without repeatedly asking the same
+  permission. Exclude credentials, Git data and unrelated files. No installs,
+  upgrades, service changes, new hosts, VMs or containers were authorized.
+- A full acceptance campaign needs a new exact-source approval record. Do not
+  confuse focused experiments with that campaign or run the entire suite of
+  benchmarks just to fill a documentation table.
+- Automatic approval review previously rejected a direct main documentation
+  push despite the cleanup skill's standing rule. The owner then approved that
+  concrete update. If this happens again, do not bypass the rejection: explain
+  the action and stated reason and seek the concrete approval when needed.
+
+Raw logs, binaries, profiles, source/hash inventories, prototype patches and
+measurement scripts belong under ignored `.artifacts/` or an explicit external
+archive. The owner specifically requested removal of raw measurement archives
+from Git. This plan and compact qualification summaries are appropriate in Git.
+
+## 4. Release baseline and immutable measurement contract
+
+The active contract is
+[Tools/ReleaseAcceptance/contract.json](../../Tools/ReleaseAcceptance/contract.json).
+SHA-256 at this checkpoint:
+`9aca8d6e8bf51f29cbe04e69e9dfc6d1167cf4f5a38e9a79b4ccbe5b5ea3fa77`.
+
+It contains 35 cases, three fresh processes per case, one warmup, a maximum of
+10,000 iterations / five seconds, and a 180-second process timeout. The owner
+approved the numeric matrix and native-prose 5 MB limitation before the first
+campaign. Its static `budgetStatus` label still says
+`proposed-owner-approval-required`; do not edit the contract or ask to reapprove
+its already agreed numbers merely because of that label. A new full campaign
+still requires an approval file bound to its exact source, host and contract.
+
+| Scope | Time limits at nominal 100 KB / 1 MB / 5 MB |
+| --- | --- |
+| Off analysis | 0.05 / 0.05 / 0.05 ms; nanosecond export required |
+| Recommended and compatibility analysis | 5 / 50 / 250 ms |
+| Recommended and compatibility composed services | 10 / 200 / 1,000 ms |
+| Native prose analysis and composed services | 10 / 200 ms at 100 KB / 1 MB |
+| Native code analysis and composed services | 10 / 200 / 1,000 ms |
+
+Document RSS ceilings are 256 / 512 / 1,024 MiB. Workspace cases are 1,000
+and 10,000 documents with 200 / 2,000 ms and 512 / 2,048 MiB. Fix plan,
+whitespace and chain cases use 50 / 500 ms at 100 / 1,000 operations; fix apply
+uses 10 / 100 ms. Read the actual contract for authoritative exact inventories.
+
+Native prose 5 MB is an explicitly accepted **known incomplete control**, not
+a passed full-input gate. Do not reopen that boundary, raise limits, disable
+rules or shrink inputs to produce a pass. Workspace timing covers its declared
+six-rule scope, not the full native rule set. Preserve those distinctions.
+
+The first approved campaign at `5a13620` ran all 105 repetitions: 20/35 cases
+passed, 12 missed time ceilings and three off controls had rounded-zero export.
+Off precision was subsequently corrected. Later selected diagnostics do **not**
+constitute a new 35-case verdict. Compatibility and native performance acceptance
+remain open; only then proceed to WP26 version/release work. Do not tag 1.1 early.
+
+Native analysis here means the explicitly enabled **168 native rules** with
+frozen defaults/context; compatibility is the separate **53-rule** profile.
+For native composed cases, the timed work includes parsing with syntax details,
+source positions, tree/outline services and workspace analysis. Analysis-only
+uses a prepared parse. Run the same scopes before/after, including preparation
+required by the new concurrency implementation, dispatch, merge and teardown.
+
+## 5. What is actually proven
+
+### Correctness and tools
+
+At runtime `a805d3c`:
+
+- macOS ARM / Swift 6.4.2 and native Linux x86_64 / Swift 6.4.3 each pass **654
+  library/spec tests in Debug and Release**, including all protected corpus IDs.
+- Six DocC archives build with warnings treated as errors; the frozen API check
+  passes at 1,545 declarations.
+- Exact-head CI at `3fd7bbc` passes all five jobs: library Debug/Release on macOS
+  ARM and Linux, development/maintenance tools on Intel macOS and Linux, DocC/API.
+  The CI toolchains are the configured minimum Swift 6.2 lanes. Do not infer this
+  from the native host's newer Swift version; use the actual successful run.
+
+Earlier macOS CI capacity/allocator preparation failures for PRs #86–87 are
+historical. #88 and now #89 have successful complete five-job runs; do not spend
+another session retrying the superseded failed runs.
+
+### Stable dedicated-host comparison
+
+PowerG5: existing CachyOS Linux x86_64 host, Core i5-6600K, four cores, 32 GB RAM,
+Swift 6.4.3, jemalloc 5.4.0. No new environment or installation was created.
+Compare `b454992` (runtime `52646f2`) with `a805d3c`. Three fresh-process pairs
+per case; second repetition reversed order; builds finished before measurement.
+All 36 frozen inventories match and effective dependency pins agree.
+
+| Case | Baseline median process p50 | Refactoring median process p50 |
+| --- | ---: | ---: |
+| Native prose analysis, 100 KB | 35.750 ms | 35.521 ms |
+| Native prose analysis, 1 MB | 383.517 ms | 378.274 ms |
+| Native prose composed, 100 KB | 53.936 ms | 53.740 ms |
+| Native prose composed, 1 MB | 590.873 ms | 582.484 ms |
+| Native code composed, 100 KB | 12.173 ms | 12.190 ms |
+| Compatibility analysis control, 1 MB | 105.447 ms | 106.168 ms |
+
+Both 1 MB prose scopes improved in all three pairs, but only about 1–2%.
+Rounded gross malloc requests fell from 1,703 K to 1,678 K for analysis and
+1,998 K to 1,972 K for composed prose. Largest observed process/descendant RSS
+was 183.41 MiB. Linux comparisons are relative diagnostics; **they do not replace
+M2 release acceptance or make the M2 numeric ceilings pass**.
+
+Mac measurements were noisy: one comparison gave 289.145 -> 279.183 ms for
+analysis but 431.227 -> 464.519 ms composed, while the control varied from
+142.344 -> 88.998 ms. Another pair remained mixed. The composed regression was
+not reproduced on dedicated Linux. Do not cherry-pick a Mac pair or combine
+unrelated runs into a precise overall speedup.
+
+### Rule and phase investigation
+
+Temporary probes ran only in the owned PowerG5 scratch copy. Normal-checkout
+runtime sources remained unchanged; all remote transferred sources were verified
+restored afterwards and the normal benchmark was rebuilt.
+
+Per-rule diagnostic of 1 MB native prose: about 350 ms inside document analysis,
+330 ms charged to rules and 21 ms outside rules. Costs include shared preparation:
+
+| Observation | Approximate cost / finding count |
+| --- | --- |
+| Structural index construction | 12 ms |
+| First full metric construction | 29–32 ms, charged to the first requesting rule |
+| Word repetition | 27 ms, zero findings in this corpus |
+| Cross-file duplicate preparation | 24 ms |
+| Line-continuation-break | 19 ms, 7,296 findings |
+| Flavor compatibility | 7 ms, 2,434 findings |
+
+No single rule dominates enough to close the target. In particular, do not
+mistake the 29 ms charged to empty `forbidden-paragraph-starts` for intrinsic
+matching cost: it triggers shared `MetricFacts` creation first.
+
+A separate diagnostic counted **4,012,901 default cancellation polls** per
+document analysis. Its mutex-counted timings are invalid for speed comparisons.
+A non-production ceiling experiment forced the standard polling sites to false
+for the already noncancelled frozen workloads: 18 inventories still matched.
+Median process p50s were 377.487 -> 367.788 ms analysis and 581.435 -> 571.474 ms
+composed, with control 105.972 -> 103.875 ms. Even eliminating the polls saves
+only about 10 ms / 2–3%. **Do not ship that variant or weaken cancellation.**
+A default-callback fast path alone is not the answer to the release target.
+
+Separate composed-path diagnostics (not the exact benchmark instrumentation or
+allocator setup; do not substitute these numbers into the acceptance table):
+
+| Phase, 1 MB native prose | Median |
+| --- | ---: |
+| Parsing | 190.805 ms |
+| Source positions | 0.698 ms |
+| Document/tree index | 1.355 ms |
+| Outline | 0.972 ms |
+| Workspace/document analysis | 348.891 ms |
+| Whole operation including output destruction | 546.700 ms |
+
+Analysis-only operation in that probe was 347.857 ms including destruction.
+Parsing is the substantial added phase; positions/tree/outline together cost
+only about 3 ms. Measure block/inline/token/validation costs next; no such parser
+subphase attribution has yet been obtained for this native corpus.
+
+## 6. Previous experiments and traps not to repeat
+
+- Reusing *completed* `MetricFacts.blocks` beyond the 4,096-entry cache passed
+  correctness tests but showed no allocation reduction or material speedup.
+  The premise was wrong: cross-file duplicate checking runs **before** metric
+  construction in ID-sorted rule order. That prototype was removed, not shipped.
+- A reference-object variant of lazy metric statistics added allocations and
+  showed no useful speedup. It was replaced by the value-type projection split
+  now in `a805d3c`. Do not resurrect the object variant from ignored patches.
+- Two existing tests in `MetricProjectionReuseTests.swift` were accidentally
+  replaced during that experiment, then restored. Preserve them; adding a file
+  with an existing name can overwrite it. Check existing files before writing.
+- One reference measurement overlapped a test build. It is explicitly excluded.
+  Never measure while another own build/test/profiler is using the host.
+- An earlier large reference-scanner prototype was ablated away for no additional
+  benefit. PR #87 shipped only lazy URL-reference exclusion indexing. Do not
+  revive the discarded scanner as if it were an outstanding fix.
+- Counts alone are insufficient for concurrency equivalence. Equal finding
+  counts can hide different arguments, ranges, fixes or accepted prefixes.
+- Several older handbook paragraphs retain historical "local/pending" wording.
+  Use the exact source/PR/CI checkpoint above; reconcile current claims when the
+  branch completes instead of rerunning stale qualifications.
+
+## 7. Code map for implementation
+
+| File | Role / why read it |
+| --- | --- |
+| `Sources/SetzerAnalysis/LintAnalyzer.swift` | Public synchronous entry, rule order, skip/error handling, limit/completeness logic, final sorting, `LintSink`, `LintWalk`, legacy rule cache |
+| `Sources/SetzerAnalysis/RecommendedFacts.swift` | Mutable lazy indexes/caches, parents/by-kind data, protected/visible/prose spans, projection cache |
+| `Sources/SetzerAnalysis/WorkspaceFacts.swift` | Mutable cross-document caches, graph/fact limits, metadata, duplicate content |
+| `Sources/SetzerAnalysis/LintWorkspaceAnalyzer.swift` | Workspace preflight, document loop, aggregate status ordering |
+| `Sources/SetzerAnalysis/LintDirectives.swift` | Suppression ranges and **mutable directive-used state**; final unused audit |
+| `Sources/SetzerAnalysis/LintRuleCatalog.swift` | Internal rule protocol and catalogue; trusted compiled custom-rule form |
+| `Sources/SetzerAnalysis/RecommendedRules.swift` | Family dispatch and diagnostic/fix emission |
+| `Sources/SetzerAnalysis/MetricText.swift`, `MetricFacts.swift`, `MetricMatcher.swift` | Scalar provenance, projected text, derived statistics, word folding/matching and work limits |
+| `Sources/SetzerSyntax/Document.swift` | Immutable public `Document`, `Node`, inline-packed package `SourceSegments`, validation and child traversal |
+| `Sources/SetzerSyntax/DocumentDiagnostic.swift` | Diagnostic/fix validation and public report ordering |
+| `Sources/SetzerParser/MarkdownParser.swift`, `InlinePhase.swift` | Parse pipeline, shared inline controller, builder, token ownership and remapping |
+| `Tools/Sources/BenchmarkCorpus/ReleaseLintWorkload.swift` | Exact timed operation and input inventory, native analysis/composed scopes |
+| `Tools/Benchmarks/ReleaseLintBenchmarks/ReleaseLintBenchmarks.swift` | Selected-case environment variables, benchmark metrics/warmup/duration |
+| `Tools/Sources/BenchmarkCorpus/NativeLintWorkload.swift` | Native corpus/context and all 168 enabled defaults |
+| `Tools/SetzerTools/Sources` | Acceptance driver, approvals and DocC/API commands; find specific implementations with `rg` |
+
+### Concrete structural candidates, still unmeasured
+
+These are opportunities to support the new immutable model, not promised gains
+or a license to begin another series of small unrelated PRs:
+
+- `SourceSegments` stores `.one(range)` inline, but public `Node.sourceSegments`
+  converts it into a new one-element array. Analysis has 28 uses, including
+  repeated `.isEmpty ? fallback : .sourceSegments` accesses. An allocation-free
+  package-level segment view could retain the public API and avoid internal
+  materialization. Check zero/one/many segments, empty ranges and fallback
+  semantics; using the node's whole range in the wrong budget check changes
+  unsupported-input behavior.
+- Previous-sibling metadata is built in quote facts while heading-after-thematic-
+  break separately walks all nodes and rebuilds per-parent state. A shared dense
+  structural index may avoid that repeated hashing. Do not assume all custom
+  blocks contain only block children, or ignore special footnote traversal.
+- Multiple rules scan the same visible spans independently. Requested lexical
+  candidate features could be indexed once, respecting each rule's different
+  visibility/exclusion/option semantics.
+- Compact word spans, interned scalar-fold identities and generation-stamped
+  counters could replace repeated word dictionary work. Preserve case expansion,
+  grapheme minimum lengths, apostrophes, barriers and canonical-distinct spelling.
+
+## 8. Proposed architecture and mandatory semantics
+
+### Prepared immutable data and isolated worker state
+
+Introduce an internal, genuinely `Sendable` prepared document/workspace model
+(names such as `PreparedLintDocument` / `PreparedLintWorkspace` are suggestions,
+not an approved public API). It owns immutable snapshots and only the indexes
+required by the actual runnable rules. Model fact dependencies explicitly.
+
+`RecommendedFacts`, `WorkspaceFacts`, `LintWalk` and `LintDirectives` currently
+have mutable lazy state and cannot simply be shared across tasks. Do not add
+`@unchecked Sendable` or a global lock around them to make warnings disappear.
+A lock around every fact query may serialize the hot path and add contention.
+
+Each worker owns mutable scratch, budgets and uncommitted results. Shared
+scalars/bytes/indexes should be immutable COW values or another proven immutable
+representation. Precompute shared facts once, not once per worker. Preserve
+lazy applicability: preparing every possible fact can increase cost or throw an
+unsupported error for a rule that would never request it. A prepared result may
+need a stored success/failure per requested fact, observed at the original rule
+position rather than thrown globally at preparation time.
+
+### Rule order, results and exceptions
+
+The serial implementation is the oracle:
+
+1. Effective rules are sorted by ID, subject to existing skip logic.
+2. `unused-suppression` runs after ordinary rules and only when allowed by
+   completeness; early stops can defer it with an explicit skip reason.
+3. A rule can emit findings and then fail with unsupported syntax; its accepted
+   partial findings are retained and later rules may still run.
+4. A finding is validated **before** suppression. Suppression may mark one or
+   more directives used. Only accepted findings consume the finding quota.
+5. Final report ordering is separate from execution/acceptance order.
+
+Workers may compute out of order, but an ordered coordinator must commit the
+same logical prefix in original rule/emission order. **Do not collect everything,
+sort and take the first 10,000**: this changes the accepted subset. Preserve
+per-rule emission ordinals, stable ties, related locations, discriminators,
+workspace-related index rebasing, fixes and error precedence. A later speculative
+error must not escape if an earlier stop would have prevented that rule running.
+Audit all uses of `sink.findings`, not just `emit`.
+
+Separate read-only suppression matching from directive-use recording. Commit
+usage evidence only for the logically consumed prefix, including suppressed
+findings; do not union usage from discarded speculative work. Run the unused
+suppression audit after the ordinary-result barrier.
+
+### Memory, backpressure and fallbacks
+
+Current defaults include 10,000 kept findings per document, 10,000 documents,
+256 MiB supplied workspace bytes and 10,000 directives. Metric matching has a
+2,000,000-step / 100,000-match budget per relevant rule call. The projection
+cache retains at most 4,096 entries / 1,000,000 scalar units; word-fold caching
+retains at most 256 entries / 16,384 scalar values with 4,096-byte keys. Cache
+limits govern retention only: overflow still computes normally. Do not turn a
+full cache into a skipped rule or change a work limit into a per-worker multiple.
+Read the actual constructors for other independent projection/schema/fix bounds.
+
+Do not start 168 independent tasks or keep unbounded per-rule reports. Start with
+at most 2–4 workers and explicitly bounded outstanding groups/result storage.
+Suppressed candidates can be numerous even with a 10,000-kept-finding limit, so
+that limit alone is not a bound on a candidate-event buffer.
+
+Design either bounded streaming/backpressure or a prototype batch cap with a
+correct serial fallback for an uncommitted overflowing group. Do not convert an
+internal scheduling overflow into a new user-visible unsupported state or drop
+findings. Do not rerun side-effecting host callbacks as part of fallback.
+
+Prevent head-of-line deadlocks: the next commit-frontier group must have a worker
+and cannot wait on fact preparation queued behind workers blocked on later
+results. Complete required dependencies before launching those consumers.
+Account for all preparation, queues, workers, temporary data and merging in RSS.
+Nested callers or parallel documents must not multiply worker pools unboundedly.
+
+### Cancellation and callbacks
+
+Keep cancellation supported and responsive, with cancelled/incomplete states
+never reported as clean. Preserve work, match, projection, directive, finding,
+workspace and fix limits. The no-poll diagnostic variant is not a shortcut.
+
+Do not promise identical partial output at the same wall-clock instant across
+worker counts: scheduling changes where cancellation is observed. Define the
+supported ordered-prefix contract before integration. Test exact no-cancel
+report equivalence, deterministic cancellation injected at logical commit
+boundaries, and bounded-latency wall-clock cancellation separately. Do not make
+existing tests pass by deleting cancellation expectations.
+
+`@Sendable` does not mean a host tokenizer/callback is pure or order-independent.
+Audit callback execution and fence callbacks/unknown rule capabilities where
+necessary. Cancellation observer ordering, speculative invocation and callback
+repetition need an explicit design, not an accidental behavior change.
+
+### Execution API decision
+
+The existing public analyzer is **synchronous**. A new async-only entry does not
+speed that API or qualify its frozen benchmark path. Consider the prototype's
+standard Swift concurrency harness separately from production integration.
+Keep the serial API intact while measuring. Decide whether to integrate bounded
+parallel execution under it or add an explicit additive API/control after the
+prototype is reviewable. Do not silently switch the benchmark to a different API
+and declare the existing target passed. Avoid `Task` plus semaphore blocking on
+a cooperative executor; review portability/deployment and nested-call behavior.
+Small documents and unsuitable rule sets should retain a cheap serial path.
+
+## 9. Work packages and decision gates
+
+Update this checklist with exact commits/results as work proceeds. Do not mark
+an implementation experiment as release acceptance.
+
+### P0 — Re-establish the baseline
+
+- [ ] Read rules, this plan and Development's remaining release path.
+- [ ] Verify working tree, branch, PR #89 and exact-head CI live.
+- [ ] Follow merge/branch rules before activating the prototype branch.
+- [ ] Locate local evidence and check PowerG5 read-only; verify OS/compiler/tools
+      again rather than assuming this session's host state still holds.
+- [ ] Capture a clean serial baseline at the actual prototype base. Reuse an
+      existing source-matching executable only after hash/identity verification.
+- [ ] Write the exact diagnostic cases, output comparator and memory scope before
+      implementing scheduling. Keep the existing serial oracle available.
+
+Exit: exact base and test/measurement protocol recorded; no unrelated changes.
+
+### P1 — Dependency inventory and immutable preparation, still serial
+
+- [ ] Map runnable rules to required facts and to callback/directive/legacy needs.
+- [ ] Audit mutable caches, sibling/line indexes and all sink/global-state uses.
+- [ ] Prepare only demanded immutable views; store fact failures with their
+      original logical observation point.
+- [ ] Provide serial consumers/adapters without changing public API, inputs or
+      accepted results. Keep mutable caches analysis-local until replaced.
+- [ ] Include allocation-free internal segment views/dense indexes only when
+      needed by this model and measure their effect separately.
+- [ ] Compare the prepared **one-worker** path against the old serial path.
+
+Exit: byte-exact full report equivalence; preparation and one-worker overhead
+measured. If this is significantly slower or duplicates large facts, fix it
+before adding workers. Do not hide its preparation outside the timed scope.
+
+### P2 — Isolated rule outcome and deterministic serial coordinator
+
+- [ ] Represent rule emissions, suppression evidence and terminal outcome without
+      shared `LintSink` mutation. Preserve partial emissions before an error.
+- [ ] Implement commit order, validation-before-suppression, accepted-finding
+      limit and workspace-related rebasing with one worker first.
+- [ ] Implement the ordinary-rules barrier and unused-suppression audit.
+- [ ] Define callback/cancellation observation and error-precedence contracts.
+- [ ] Define result memory caps and correct overflow/fallback behavior.
+
+Exit: existing edge cases and new focused coordinator tests pass in serial mode.
+
+### P3 — Bounded 2/4-worker prototype
+
+- [ ] Launch only groups with resolved immutable dependencies and safe callbacks.
+      Prefer a bounded pool consuming jobs over one task per rule. Balance real
+      work using measured/general costs, not case-specific benchmark shortcuts;
+      physical scheduling order must remain separate from logical commit order.
+- [ ] Give workers private scratch/budgets; retain stable logical ordinals.
+- [ ] Implement ordered commit, cancellation/stop propagation, bounded buffering
+      and a cheap serial fallback/threshold. Avoid oversubscription.
+- [ ] Exercise **1, 2 and 4 workers**, including randomized completion order.
+- [ ] Record preparation, worker wall time, merge and total time; allocation
+      traffic, RSS and throughput; do not add overlapping phase timings together.
+- [ ] Compare both old serial vs prepared-one-worker and prepared-one-worker vs
+      2/4 workers. This distinguishes data-model gains from parallel speedup.
+
+Exit: meaningful repeatable end-to-end benefit with exact correctness and memory
+bounds. Reject/rework if overhead, contention or memory erases the benefit.
+Do not set a fabricated measured speedup threshold after seeing the results.
+
+### Suggested first pilot inside P3
+
+Start with a narrow, auditable consumer of already prepared metrics: paragraph
+structure, paragraph conciseness, paragraph readability and word repetition.
+Their first branch in `MetricProseRules.swift` largely needs immutable
+`MetricFacts`, settings and a result recorder. It avoids starting with the
+cross-document graph or the parser's shared builders. Audit actual dependencies
+before extracting it; these names are a starting choice, not a hardcoded special
+case in the shipped engine.
+
+Keep every other enabled rule executing through the serial oracle, at its
+original logical position. Do not remove rules from the frozen configuration
+to inflate the apparent gain. An initial internal harness can fall back to the
+serial path for directive/callback situations it does not yet support; do not
+silently skip those situations or guess whether an arbitrary closure is the
+default callback by pointer identity. Complete P2 semantics before recommending
+production use.
+
+This pilot validates ownership, scheduling, reporting and memory behavior. Its
+profiled rules cover only a minority of total runtime, so it cannot demonstrate
+a twofold whole-analysis gain on its own. If it works, expand to other genuinely
+independent, prepared rule families and measure eligible coverage. Do not open a
+production PR for a tiny pilot win while presenting it as the architecture goal.
+
+### P4 — Parser subphase experiment, separate from analyzer implementation
+
+- [ ] Profile block parse, reference preparation, inline parse, syntax-token
+      construction, transforms, validation/assembly and destruction on the exact
+      native prose corpus with syntax collection enabled.
+- [ ] Identify independent paragraphs/headings/cells after reference prerequisites.
+- [ ] Audit bundled and external extension callbacks and global transforms.
+- [ ] If inline work is substantial, prototype private fragment builders and
+      deterministic merge/remapping for nodes, ranges, tokens and diagnostics.
+- [ ] Preserve forward references, nested containers, footnotes, table behavior,
+      custom opacity, extension ordering and depth limits; use serial fallback
+      for unknown parallel capabilities.
+
+Exit: a separate evidence-based decision for parser concurrency. Do not blindly
+parallelize the shared `InlineParser`/`DocumentBuilder`, or merge the independent
+old throughput branch as a substitute for this experiment.
+
+### P5 — Qualification and integration
+
+- [ ] Complete focused equivalence, budget, cancellation and race tests below.
+- [ ] Run Debug/Release, minimum Swift/macOS/Linux, DocC/API and affected Tools
+      checks appropriate to the final change. Use TSan where supported; record
+      actual support/toolchain and results. ASan is relevant if new unsafe buffer
+      code is introduced. Passing one sanitizer is not proof of all concurrency.
+- [ ] Repeat affected frozen cases on quiet M2 and dedicated Linux with identities,
+      controls and no competing own work. Linux does not replace the M2 verdict.
+- [ ] Prepare a bounded reviewable PR with final behavior, tests, memory and
+      speedup/limitations. Seek the required publication approval once concrete.
+- [ ] Only after required performance work passes, obtain the exact-source full
+      campaign approval, rerun the matrix, then continue WP26 release preparation.
+
+## 10. Correctness test and comparison matrix
+
+Use small independent fixtures for normal tests. Generated measurement archives
+are not unit-test fixtures. Keep existing tests; add tests only for meaningful
+concurrency, ownership or contract behavior.
+
+The full comparator must include source bytes, configuration identity,
+completeness, ordered findings and diagnostic report, provider/version/dialect,
+rule/code/severity/category, location kind and exact ranges, discriminator,
+message keys/default text/argument values, related locations/messages, every
+fix/edit/expected/replacement byte, safety/reasons/consents, skipped reasons and
+messages, directive issues, workspace cross findings/dependencies/coded issues.
+Compare strings by UTF-8 bytes where appropriate: canonical `String` equality
+can hide composed/decomposed spelling changes. Use stable serialization or
+explicit field comparisons; do not rely on process-random `Hasher` output.
+
+Required cases:
+
+- Empty/small documents, one rule, recommended/native/compatibility, no runnable
+  rules and missing context; worker count must not introduce unsupported facts.
+- Equal-offset/tied findings and different rule completion orders.
+- Finding caps 0/1/small/default, many suppressed candidates, a limit reached in
+  the middle of a rule, partial emission followed by unsupported syntax, competing
+  earlier/later errors and deterministic accepted-prefix behavior.
+- Native/markdownlint disable/enable scopes, capture/restore, line/next-line/file
+  suppression, malformed directives and unused-suppression deferral/usage.
+- Fix policies all/safe/none, multi-edit proposals, stale expectations, overlap
+  handling and workspace-related index rebasing.
+- Cancellation before preparation, during shared facts, during workers, while
+  merge/backpressure waits, after early failure and during fallback; no deadlocks.
+- Unicode expansions (`İ`, sigma, Kelvin), composed/decomposed accents, astral
+  characters, invalid UTF-8, BOM/CRLF, entity/escape changes and provenance barriers.
+- Custom/opaque nodes, footnote traversal, reordered but valid flat node storage,
+  equal source offsets and extensions with callbacks that must remain serial.
+- Concurrent calls on separate documents with independent contexts/configurations;
+  no state leakage. Stress outstanding work/memory caps and nested caller use.
+
+Core code must satisfy Swift's real `Sendable` checks. A declaration using
+`@unchecked Sendable` is not a solution to a mutable facts/data race.
+
+## 11. Measurement and commands
+
+Run commands from the Git root. These are recipes, not instructions to rerun
+all expensive checks immediately. Select checks appropriate to the current step.
+
+```sh
+git status --short --branch
+gh pr view 89 --json state,headRefName,headRefOid,mergeCommit
+gh run view 50335116125 --json status,conclusion,headSha,jobs
+swift --version
+swift test -j 4
+swift test -c release -j 4
+swift build --package-path Tools -c release --product ReleaseLintBenchmarks -j 4
+swift build --package-path Tools -c release --product BenchmarkTool -j 4
+```
+
+Prioritize frozen `native-prose.analysis.1000000` and
+`native-prose.composed.1000000`, then their 100 KB counterparts. Controls:
+`markdownlint.analysis.1000000`, `native-code.composed.100000`, recommended and
+small/empty/off cases as affected. A concurrency threshold needs representative
+small-document checks; startup overhead must not spoil already passing paths.
+
+Use the existing selected-case protocol:
+`GMSETZER_RELEASE_CASE=<case>` and
+`GMSETZER_RELEASE_INVENTORY=<new ignored output path>` with BenchmarkTool
+`--command run --format markdown --grouping benchmark --no-progress`,
+`--targets ReleaseLintBenchmarks`, the matching
+`--benchmark-executable-paths`, `--time-units microseconds` (nanoseconds for off
+controls), and an escaped case filter. Read the existing helper scripts rather
+than inventing a different workload. Use fresh processes, unchanged warmup and
+limits, paired/alternating order and three repetitions at least for the final
+comparison. Preserve raw output and verify the full frozen inventory every time.
+Record source/dirty state, executable/contract hashes, flags, toolchain, hardware,
+effective dependency pins, worker count and memory collection method.
+
+Builds, test runs, CPU sampling and counter instrumentation must end before timed
+comparisons. Counted/profiling variants are not acceptance binaries. Keep a
+control to detect host drift and do not claim a precise causal percentage from
+one pair. Do not compare standalone probes using different allocator/counter
+instrumentation as if they were BenchmarkTool acceptance timings.
+
+Guarded list-only driver (no sampling):
+
+```sh
+swift run --package-path Tools/SetzerTools -c release setzer-tools lint-release-acceptance \
+  --tool Tools/.build/release/BenchmarkTool \
+  --binary Tools/.build/release/ReleaseLintBenchmarks \
+  --output .artifacts/parallel-lint/list
+```
+
+Do not add `--run` without the required fresh exact-source approval. After source
+changes, use `build-docs --output-dir ...` and `check-api --graph-dir .../symbolgraph`
+through `setzer-tools`; see the CI workflow for authoritative commands. CI is
+manual/reusable, **not automatically triggered by PRs or main pushes**:
+
+```sh
+gh workflow run ci.yml --ref <approved-pushed-task-branch> -f development_tools=true
+```
+
+## 12. PowerG5 and evidence recovery
+
+Use SSH alias `PowerG5`; resolve/inspect it normally, retain host-key verification,
+and wrap commands in `bash -lc` because its login shell is fish. Do not hard-code
+connection addresses or identity/key paths into project files. If unreachable,
+report it; do not create an alternate VM/container. Recheck availability in the
+new session even though it was dedicated during these runs.
+
+GNU `/usr/bin/time` and `perf` were unavailable. Do not assume either exists or
+install them without authorization. The existing Python 3.14 and `resource`
+module were used instead: a **fresh wrapper process per measurement** collects
+`resource.getrusage(RUSAGE_CHILDREN).ru_maxrss` in Linux KiB after the driver
+and waited descendants exit. This is process/descendant high water, not summed
+concurrent RSS. Consider whether aggregate worker memory needs an additional
+collection method, particularly with child processes; in-process threads share
+one address space. Benchmark wall time comes from BenchmarkTool, not the wrapper.
+
+Four-core runs compiled with `-j 4`; no kernel/performance settings were changed.
+Avoid touching CPU governor, services or installed tools as an optimization.
+
+Local evidence locations (ignored, may not exist in a fresh clone):
+
+| Path | Contents / restart value |
+| --- | --- |
+| `.artifacts/powerg5-metric-statistics/` | Main dedicated-host job, source archives, `archives.json`, `summary.json`, downloaded `remote/` logs, manifests, `job.py`, fresh RSS wrapper `measure.py`, `summarize.py` |
+| `.artifacts/powerg5-metric-statistics/remote-root.txt` | Locator of the owned remote scratch directory; inspect this file rather than copying a connection path into the plan |
+| `.artifacts/powerg5-metric-statistics/remote/verification.json` | Verified source archives and equal effective dependency pins |
+| `.artifacts/prose-architecture-review/` | `review.md`, `rule-times.log`, `poll-counts.log`, phase logs, no-poll ceiling results/patches and current CI JSON |
+| `.artifacts/prose-architecture-review/restored-source-verification.json` | Proof the remote source files matched the transferred originals after investigation |
+| `.artifacts/lazy-metric-statistics/` | Value-type projection experiment, Mac host drift, rejected reference-object variant and identities |
+| `.artifacts/lint-message-rendering/` | Earlier three-change diagnostics, source/binary identity, Mac profiling and PR preparation |
+| `.artifacts/reuse-metric-projections/` | Rejected completed-metrics reuse prototype and paired results |
+
+The remote scratch workspace and build caches were intentionally retained for
+follow-up. They are temporary, not authoritative, and may disappear. The
+research subdirectory contains deliberately invalid/non-production diagnostic
+variants (especially no-poll). **Do not use a binary because its filename looks
+right.** Verify source restoration and executable identities before reuse.
+The investigation restored all transferred sources to `a805d3c` and rebuilt the
+normal release benchmark; the ordinary local checkout stayed clean. The probe
+executable itself can still be an old diagnostic artifact after restoring source;
+rebuild the requested product before treating any such executable as baseline.
+
+If local artifacts are absent, this plan and Development retain compact
+conclusions; they are not replacements for missing raw evidence. Recover from
+the owned remote workspace when possible or rebuild at the exact recorded
+revision. Do not fabricate receipts, silently claim reproduction, transfer
+credentials, or reconstruct old measurement numbers as synthetic tests.
+
+## 13. First deliverable and completion definition
+
+The first new-session deliverable is **P0–P2 plus a bounded P3 prototype**, with:
+
+- one concise dependency/ownership diagram and explicit callback/API decisions;
+- an unchanged serial oracle and exact full-output comparator;
+- measured old-serial / prepared-one-worker / two-worker / four-worker results;
+- preparation/merge/total timing, allocation and peak-memory evidence;
+- documented correctness, race, cancellation and limit behavior;
+- a keep/rework/reject decision based on measured end-to-end benefit, not a
+  theoretical core count or a collection of local microbenchmark wins.
+
+Then decide parser P4 from its own subphase evidence. Prefer one bounded
+architecture packet over several speculative optimization PRs. A successful
+prototype is not a 1.1 release: preserve the remaining WP25/WP26 gates and
+publication approvals. Update this plan and the handbook as actual results and
+source identities replace proposed work.
