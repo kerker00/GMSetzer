@@ -2118,6 +2118,41 @@ merge, repeat affected comparisons under stable host conditions and investigate
 any persistent composed regression. Raw variants, logs and identities stay in ignored
 `.artifacts/lazy-metric-statistics/`. Performance acceptance and WP26 remain open.
 
+
+**Native Linux follow-up, 18 December 2026, exact source `a805d3c`.**
+On the owner's existing dedicated CachyOS Linux x86_64 host (Core i5-6600K,
+32 GB RAM, Swift 6.4.3), all 654 library/spec tests pass in Debug and Release,
+including the protected CommonMark/GFM IDs. Source archives were verified against
+the transferred files after execution; effective development dependency pins
+match between baseline `b454992` and the refactoring. No code adaptation was
+needed for Linux.
+
+Six frozen cases were measured three times per revision in fresh processes,
+after all builds finished. The second repetition reversed before/after order.
+All 36 inventories match. These are medians of the three process p50s:
+
+| Scope | Baseline | Refactoring |
+| --- | ---: | ---: |
+| Native prose analysis, 100 KB | 35.750 ms | 35.521 ms |
+| Native prose analysis, 1 MB | 383.517 ms | 378.274 ms |
+| Native prose composed, 100 KB | 53.936 ms | 53.740 ms |
+| Native prose composed, 1 MB | 590.873 ms | 582.484 ms |
+| Native code composed, 100 KB | 12.173 ms | 12.190 ms |
+| Compatibility analysis control, 1 MB | 105.447 ms | 106.168 ms |
+
+Both 1 MB prose scopes are faster in all three pairs, with a modest observed
+improvement of about 1–2%; the Mac composed slowdown is not reproduced on this
+host. Rounded gross malloc requests fall from 1,703 K to 1,678 K for analysis
+and 1,998 K to 1,972 K for composed prose; the compatibility control stays at
+419 K and varies about 1% in time. The largest observed process/descendant RSS
+high water is 183.41 MiB. Linux memory is collected with Python's child resource
+usage because GNU time is unavailable; benchmark timing comes from the same
+BenchmarkTool metrics. These additional Linux comparisons do not substitute for
+the frozen M2 release-acceptance campaign or establish minimum Swift 6.2 CI.
+The original M2 time goals and final-source CI remain open. Raw archives, logs,
+source/binary verification, per-process results and SHA-256 manifest stay in
+ignored `.artifacts/powerg5-metric-statistics/`.
+
 **WP25d3c workspace preparation, 12 December 2026 (merged in PR #77 as `2c47a19`).**
 Branch `bench/lint-workspace-wp25d3c` starts at `a94c031`, retaining the preceding
 release-plan documentation commit above local `origin/main` (`4c79304`). This
