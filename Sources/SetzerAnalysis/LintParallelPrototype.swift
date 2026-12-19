@@ -92,7 +92,11 @@ extension LintAnalyzer {
                         guard !control.isCancelled() else { throw LintStop.cancelled }
                         if broadPrepared == nil {
                             let start = ContinuousClock.now
+#if GMSETZER_TEXT_FACTS_PROTOTYPE
+                            broadPrepared = await walk.recommended.preparePrototype(options: options)
+#else
                             broadPrepared = walk.recommended.preparePrototype()
+#endif
                             options.trace?("broad-preparation", start.duration(to: .now))
                         }
                         walk.recommended.seedPrototype(&broadPrepared!, jobs: jobs, isCancelled: control.isCancelled)

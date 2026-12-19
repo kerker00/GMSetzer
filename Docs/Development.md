@@ -1548,18 +1548,40 @@ Recorder-off/on diagnostic totals are 305 / 325 ms with four workers (about
 6.5% observer overhead), versus 354 / 366 ms serial. These system-allocator,
 testing-enabled diagnostic processes do not supersede the earlier 377 / 322-ms
 BenchmarkTool analysis results or establish another runtime improvement.
-`GMSETZER_ANALYSIS_PROBE` is absent from normal builds. **Next action:** design
-bounded, demanded shared text preparation across metrics and duplicate
-normalization, preserving provenance, error order, callbacks and retention
-bounds; establish which work is not already reused by the projection cache.
-Parallelizing the current 40-ms metric constructor alone is insufficient.
-No gain from this next pipeline has been measured or implemented yet. The
-200-ms targets, minimum Swift/OS, M2 and full 35-case release verdict remain open.
+`GMSETZER_ANALYSIS_PROBE` is absent from normal builds. The follow-up
+`GMSETZER_TEXT_FACTS_PROTOTYPE` now prepares three independent fact families
+with private cache owners under the existing global worker cap and constructs
+duplicate keys without split/join intermediates. An ineffective completed-metric
+lookup was removed: duplicate checking runs before full metrics in this profile.
+Projection-cache capacity, rule order, budgets and public serial behavior remain
+unchanged. A shared decoded-projection pipeline is still unimplemented.
+
+Its separately archived final source (`e8467c1d`, based on `d3c47f0`) has 42
+native BenchmarkTool processes over five frozen cases and 14 original full-report
+matches. With four workers, 1-MB analysis falls from **321.913 to 299.106 ms**
+(about 7.1% less wall time), composed service from **418.120 to 394.002 ms**
+(5.8%), and 100-KB prose composition from **40.731 to 38.535 ms** (5.4%). The
+additional code control is **9.716 to 9.331 ms**, with unchanged exact reports;
+its experimental host scope does not establish a public/M2 10-ms gate pass.
+Serial analysis and compatibility controls show only small variation; one
+worker remains slower than serial. No analysis-probe flag is in these binaries.
+Four-worker 1-MB composed peak high water is 342.86 MiB versus baseline
+339.77 MiB; the measured memory ceilings remain satisfied, without a general
+retention or release verdict. Keep this stage experimental. The 200-ms targets,
+minimum Swift/OS, M2, concurrent-request latency and full 35-case verdict remain
+open; parallelizing the measured metric constructor alone is insufficient.
 The diagnostic source passes 655 macOS Release library/spec tests; its corrected
 trace passes 25 focused native Linux Release tests, six repeated full original
 report comparisons and 15 macOS TSan tests. The flag-off probe build/smoke, 116
 `SetzerTools` tests, six DocC archives and 1,545-declaration frozen API check pass.
 The packet records exact archives, observer overhead and qualification limits.
+The final text-facts source separately passes 25 focused Linux Release tests,
+655 macOS Release library/spec tests and 15 macOS TSan tests. Two additional
+isolated TSan tests exercise one/two/four-worker admission without other suites
+occupying the global cap. Normal flag-off Debug tests (654), 116 repository-tool
+tests, six DocC archives and the API check pass for the initial packet; removal
+of the guarded lookup does not affect those flag-off paths. Full source, product,
+pin, frozen inventory and preserved-driver checks pass for the final native run.
 The 12 original measured time failures and fresh
 off-control precision qualification remain acceptance work.
 Recheck affected frozen cases after fixes; do not change inputs or approved ceilings

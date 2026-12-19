@@ -11,6 +11,9 @@ final class WorkspaceFacts {
     let receipts: [[UInt8]: LintLinkReceipt]
     let navigation: [LintDocumentKey: [LintNavigationEntry]]
     private var factCache: [LintDocumentKey: RecommendedFacts] = [:]
+#if GMSETZER_TEXT_FACTS_PROTOTYPE
+    var textFacts = false
+#endif
     private var linkCache: [LintDocumentKey: [(String, SourceRange)]] = [:]
     private var anchorCache: [LintDocumentKey: (values: Set<[UInt8]>, complete: Bool)] = [:]
     private var metadataCache: [LintDocumentKey: NativeMetadataView] = [:]
@@ -241,8 +244,19 @@ final class WorkspaceFacts {
                 let text = try view.metricProjection(index, isCancelled: control.isCancelled).text
                 bytes += text.utf8.count
                 guard bytes <= 1_000_000 else { throw LintUnsupportedSyntax(.workspaceParagraphProjectionLimit) }
+                let value: [UInt8]
+#if GMSETZER_TEXT_FACTS_PROTOTYPE
+                if textFacts {
+                    guard let key = MetricParagraphKey.normalized(text) else { continue }
+                    value = key
+                } else {
+                    if text.utf8.contains(0) { continue }
+                    value = Array(text.utf8.split(whereSeparator: { [UInt8(32), 9, 10, 13].contains($0) }).joined(separator: [32]))
+                }
+#else
                 if text.utf8.contains(0) { continue } // opaque inline barriers exclude the paragraph
-                let value = Array(text.utf8.split(whereSeparator: { [UInt8(32), 9, 10, 13].contains($0) }).joined(separator: [32]))
+                value = Array(text.utf8.split(whereSeparator: { [UInt8(32), 9, 10, 13].contains($0) }).joined(separator: [32]))
+#endif
                 if value.isEmpty { continue }
                 let range = view.document.nodes[index].range
                 try reserve(value.count)

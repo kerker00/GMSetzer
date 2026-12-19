@@ -1,10 +1,11 @@
 # Native analysis phase attribution
 
-Status: diagnostic implementation and first native measurement completed on
-19 December 2026 on `perf/parallel-lint-prototype`. This packet selects the next
-experiment; it does not introduce another runtime optimization or establish
-performance acceptance. The [parser experiment](parser-phases.md) retains its
-separate BenchmarkTool comparison and source identity.
+Status: phase attribution and a follow-up bounded fact-preparation experiment
+completed on 19 December 2026 on `perf/parallel-lint-prototype`. Both remain
+behind development flags; public defaults and performance acceptance are unchanged.
+The first sections record the diagnostic packet; the follow-up below records
+its separate source and measured runtime change. The [parser experiment](parser-phases.md)
+retains its own BenchmarkTool comparison and source identity.
 
 ## Scope and implementation
 
@@ -104,7 +105,7 @@ admission totals 1.907 ms across 9,848 attempts. These costs are nested in the
 intervals above and affected by timer/lock overhead. The 1-MB report contains
 9,739 findings. Small timer totals are not precise counterfactual savings.
 
-## Decision and next experiment
+## Decision after phase attribution
 
 Keep the original validation, suppression, fix filtering and report contracts.
 Removing a second validation or changing a sort cannot account for the roughly
@@ -126,8 +127,10 @@ timing and retained-memory bounds. Workers must own their mutable scratch;
 parent-side commits must keep original callbacks and cancellation behavior.
 Require complete original report comparisons, one/four-worker controls and a
 focused paired BenchmarkTool comparison **without the analysis probe flag**.
-Reject a candidate with no material whole-service gain. No speedup for this
-proposed pipeline has been measured, and it is not implemented by this packet.
+Reject a candidate with no material whole-service gain. The phase-attribution
+packet alone established no speedup for that proposed pipeline. The narrower
+follow-up below measures parallel common-fact preparation and duplicate-key
+construction; a shared decoded-projection pipeline remains unimplemented.
 
 ## Qualification and reproduction
 
@@ -165,4 +168,137 @@ swift test --package-path Tools -c release \
 Tools/.build/release/AnalysisPhaseProbe 1000000 verify 4 1 /tmp/new-analysis-verification
 Tools/.build/release/AnalysisPhaseProbe 1000000 baseline 4 5 /tmp/new-analysis-control
 Tools/.build/release/AnalysisPhaseProbe 1000000 phases 4 5 /tmp/new-analysis-profile
+```
+
+
+## Shared text facts experiment — 19 December 2026
+
+The follow-up implementation is gated by `GMSETZER_TEXT_FACTS_PROTOTYPE` and
+an internal `LintPrototypeOptions.textFacts` switch. Public synchronous execution
+and explicit arbitrary cancellation observers continue to use the original
+serial path. The default library build does not enable this experiment.
+
+Two measured costs motivated this packet:
+
+- Broad fact preparation previously computed all families serially. The new
+  preparation reserves at most three workers from the existing global four-worker
+  budget. Each task receives immutable structural/cache values and creates a
+  private `RecommendedFacts` owner. One family covers lines/code/lists/quotes,
+  another protected/text/prose/visible spans, and the third links/references/HTML.
+  The parent installs transferred values and constructs the immutable rule seed.
+  With two workers the parent computes the third family; one worker or denied
+  admission uses the original synchronous preparation. The families call no host
+  callbacks and throw no analysis errors. Original rule demand, metric preparation,
+  ordered commits, cancellation flags and channel bounds remain in force.
+- Workspace duplicate-key construction used split/join intermediates. It now
+  builds the same byte key directly, preserving the original policy and quotas.
+
+An initially implemented search in completed metric projections was removed.
+The frozen profile executes `cross-file-duplicate-content` before
+`forbidden-paragraph-starts`, the first consumer of full text metrics. The
+ordinary bounded projection cache is therefore populated in the opposite
+order: duplicate checking first, metric construction later. A lookup in completed
+metrics cannot avoid this profile's repeated projection work. Keeping a helper
+exercised only by an artificial reordered unit test would not advance the target.
+No projection-cache capacity or new node map is added. A future text-only
+workspace projection must preserve the original rejection/provenance checks,
+work limits and error precedence; it is not implemented here.
+
+Duplicate normalization also constructs its byte key in one UTF-8 pass rather
+than using split/join intermediates. It collapses only ASCII space, tab, LF and
+CR, trims these bytes at both ends, and excludes any paragraph with a NUL opaque
+barrier. It preserves every other byte, including Unicode spelling. Projection,
+paragraph, total-byte and workspace-retention quotas still apply at their
+original logical positions. Projection construction and its cancellation polls
+are unchanged; arbitrary observer callbacks select the unchanged serial path.
+
+The original cancellation test could wait forever for `workers-start` when
+another test suite occupied the global budget and the run completed serially.
+Concurrent text-facts tests exposed that existing assumption. The test now
+observes completion as well as worker start and retries admission at most five
+bounded attempts; it still requires an actual worker cancellation and the
+original two-second completion bound. The interrupted first test run is not
+counted as a pass.
+
+Source and measurement records stay in ignored `.artifacts/text-facts/`. The
+baseline archive is `104dc0211d7dacb935f2f664520e6cf84139d6b22350c3cf4bbfc5380a5abd50`
+(the source represented by `d3c47f0`, with analysis tracing compiled out). The
+first 311-file candidate archive is
+`fdbdc0f65eee125d8f2f9c11fa75c443d2fca48e964942fcf8860862345903d3`.
+Its complete 42-process comparison and 24 original full-report matches are
+retained as an intermediate experiment. After removing the ineffective lookup,
+the final 311-file source is archived separately under ignored
+`.artifacts/text-facts-final/`, SHA-256
+`e8467c1dd7930f5f8997e3fefb208d7aa09216f804b60c4edb004d92ff601f6b`.
+The final source receives its own qualification and paired timing processes;
+intermediate timings are not final-source evidence.
+Both native builds enable lint/snapshot/parser development flags and testing;
+only the candidate enables the text-facts flag. Neither enables the analysis
+probe. Source timestamps are refreshed before rebuilding, with original products
+preserved separately. Full reports and frozen inventories are verified in
+separate untimed processes; actual BenchmarkTool samples use one warm-up,
+five-second maximum duration, 10,000-iteration maximum and 180-second process
+limit. Exact source/product/pin/driver hashes accompany the raw evidence.
+
+The final source passes 25 focused Linux Release tests and 15 macOS TSan tests,
+plus two isolated text-facts TSan tests without cross-suite admission contention,
+including exact reports with the option off/on at one/two/four workers and equal
+arbitrary cancellation-observer call counts. Its 655 macOS Release library/spec
+tests pass. The first source also passes normal flag-off macOS Debug tests
+(654), 116 `SetzerTools` tests, six DocC archives and the 1,545-declaration API
+check; removing the guarded lookup does not change those flag-off code paths.
+Protected CommonMark/GFM expectations remain unchanged.
+
+The final 36-process comparison uses three alternating repetitions, with one- and
+four-worker analysis plus serial controls. Twelve final-source complete reports
+match the original independent hashes. A separate six-process code control adds
+two complete original-report matches, for 42 final comparison processes and 14
+matches overall. All frozen inventories, source, products, pins and the preserved
+driver remain unchanged. This is a focused
+affected-case comparison, not the full 35-case release campaign. No input, rule,
+syntax detail, completeness expectation, finding limit or numeric acceptance
+ceiling is changed.
+
+Final-source medians of the three process P50s, in milliseconds:
+
+| Frozen case | Workers | Baseline | Final | Observed change |
+| --- | ---: | ---: | ---: | --- |
+| `native-prose.analysis.1000000` | 0 | 377.750 | 377.225 | Control variation |
+| `native-prose.analysis.1000000` | 1 | 391.643 | 388.497 | 0.8% less |
+| `native-prose.analysis.1000000` | 4 | 321.913 | 299.106 | 7.1% less |
+| `native-prose.composed.1000000` | 4 | 418.120 | 394.002 | 5.8% less |
+| `native-prose.composed.100000` | 4 | 40.731 | 38.535 | 5.4% less |
+| `native-code.composed.100000` | 4 | 9.716 | 9.331 | 4.0% less |
+| `markdownlint.analysis.1000000` | 4 | 103.940 | 103.416 | Control variation |
+
+Four-worker 1-MB analysis improves by about **7.1%**, composed service by **5.8%**;
+100-KB composition improves by **5.4%**. The serial and compatibility differences
+are controls, not credited gains. The extra code control checks possible task
+overhead near the 10-ms boundary:
+9.716 / 9.331 ms with baseline/final peak high water 46.74 / 45.46 MiB. It stays
+below that number only in this experimental host scope, not as a public/M2 gate
+verdict. One worker remains slower than the public serial operation. No
+near-twofold result or 200-ms native target is established.
+
+Observed maximum process/descendant high water at 1 MB is 293.29 / 280.70 MiB
+for baseline/final four-worker analysis, and 339.77 / 342.86 MiB for composition.
+At 100 KB composition it is 83.08 / 84.13 MiB. These measured cases remain below
+their memory ceilings; the small composed RSS increase is not a claim of lower
+retention. Allocation traffic is recorded separately in the raw BenchmarkTool
+results and must not be confused with RSS. Concurrent-request latency, minimum
+Swift/OS, quiet M2 timing and the full release matrix remain unqualified here.
+
+**Decision:** retain the bounded preparation stage as an internal integration
+candidate. Do not retain the completed-metric lookup, raise cache limits or
+reorder rules to create a hit. Further text projection work must address the
+actual duplicate-before-metrics order. Production integration still needs the
+serial/parallel selection contract and affected final-source acceptance checks.
+
+```sh
+swift test --package-path Tools -c release \
+  -Xswiftc -DGMSETZER_PARSER_PROBE \
+  -Xswiftc -DGMSETZER_LINT_PROTOTYPE \
+  -Xswiftc -DGMSETZER_SNAPSHOT_PROTOTYPE \
+  -Xswiftc -DGMSETZER_TEXT_FACTS_PROTOTYPE \
+  --filter 'TextFactsPrototypeTests|ParallelLintPrototypeTests|LintReportSnapshotTests|ParserPhaseProbeTests'
 ```

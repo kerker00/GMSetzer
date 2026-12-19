@@ -137,17 +137,17 @@ final class RecommendedFacts {
         let indices: [Int]
         let parents: [Int]
         let byKind: [NodeKind: [Int]]
-        let lines: [LintLine]
-        let protectedRegions: LintProtectedRegions
-        let textSpans: [SourceRange]
-        let proseSpans: [SourceRange]
-        let visibleTextSpans: [SourceRange]
-        let code: LintCodeFacts
-        let lists: LintListFacts
-        let quotes: LintQuoteFacts
-        let links: LintLinkFacts
-        let references: LintReferenceFacts
-        let html: [LintHTMLElement]
+        let lines: [LintLine]?
+        let protectedRegions: LintProtectedRegions?
+        let textSpans: [SourceRange]?
+        let proseSpans: [SourceRange]?
+        let visibleTextSpans: [SourceRange]?
+        let code: LintCodeFacts?
+        let lists: LintListFacts?
+        let quotes: LintQuoteFacts?
+        let links: LintLinkFacts?
+        let references: LintReferenceFacts?
+        let html: [LintHTMLElement]?
         var metrics: Result<MetricFacts, any Error>?
         var sections: Result<MetricSectionFacts, any Error>?
         var projections: [Int: MetricText.Projection] = [:]
@@ -168,11 +168,73 @@ final class RecommendedFacts {
         let timer = AnalysisProbeTimer("facts-broad-preparation-inclusive")
         defer { timer.stop() }
 #endif
-        return .init(document: document, context: context, indices: indices, parents: parents, byKind: byKind,
+        let result = Prepared(document: document, context: context, indices: indices, parents: parents, byKind: byKind,
               lines: lines, protectedRegions: protectedRegions, textSpans: textSpans, proseSpans: proseSpans,
               visibleTextSpans: visibleTextSpans, code: code, lists: lists, quotes: quotes,
               links: linkSource, references: references, html: html)
+        return result
     }
+
+#if GMSETZER_TEXT_FACTS_PROTOTYPE
+    private enum PreparationPart: Sendable {
+        case geometry([LintLine], LintCodeFacts, LintListFacts, LintQuoteFacts)
+        case spans(LintProtectedRegions, [SourceRange], [SourceRange], [SourceRange])
+        case references(LintLinkFacts, LintReferenceFacts, [LintHTMLElement])
+    }
+
+    /// Private cache owners prepare independent families from immutable COW
+    /// seeds. The parent installs results after each task transfers its values.
+    func preparePrototype(options: LintPrototypeOptions) async -> Prepared {
+        guard options.textFacts, options.workers > 1 else { return preparePrototype() }
+        let requested = min(3, options.workers)
+        let reserved = LintRuleOutcome.availableWorkers.withLock { available -> Int in
+            guard available >= requested else { return 0 }
+            available -= requested; return requested
+        }
+        guard reserved > 0 else { return preparePrototype() }
+        defer { LintRuleOutcome.availableWorkers.withLock { $0 += reserved } }
+#if GMSETZER_ANALYSIS_PROBE
+        let timer = AnalysisProbeTimer("facts-broad-parallel-preparation-inclusive")
+        defer { timer.stop() }
+#endif
+        let seed = Prepared(document: document, context: context, indices: indices, parents: parents, byKind: byKind,
+            lines: lineStorage, protectedRegions: protectedRegionStorage,
+            textSpans: textSpanStorage, proseSpans: proseSpanStorage, visibleTextSpans: visibleTextStorage,
+            code: codeStorage, lists: listStorage, quotes: quoteStorage, links: linkStorage,
+            references: referenceStorage, html: htmlStorage)
+        await withTaskGroup(of: PreparationPart.self) { group in
+            for worker in 0..<reserved {
+                group.addTask {
+                    // Each lane transfers one immutable part. At most three
+                    // tasks exist, using the global worker cap.
+                    let facts = RecommendedFacts(prepared: seed)
+                    switch worker {
+                    case 0: return .geometry(facts.lines, facts.code, facts.lists, facts.quotes)
+                    case 1: return .spans(facts.protectedRegions, facts.textSpans, facts.proseSpans, facts.visibleTextSpans)
+                    default: return .references(facts.linkSource, facts.references, facts.html)
+                    }
+                }
+            }
+            // With two workers the third family remains parent-owned, sharing
+            // the same seed and not competing for another worker reservation.
+            if reserved == 2 {
+                linkStorage = linkSource; referenceStorage = references; htmlStorage = html
+            }
+            for await part in group {
+                switch part {
+                case let .geometry(lines, code, lists, quotes):
+                    lineStorage = lines; codeStorage = code; listStorage = lists; quoteStorage = quotes
+                case let .spans(protected, text, prose, visible):
+                    protectedRegionStorage = protected; textSpanStorage = text
+                    proseSpanStorage = prose; visibleTextStorage = visible
+                case let .references(links, references, html):
+                    linkStorage = links; referenceStorage = references; htmlStorage = html
+                }
+            }
+        }
+        return preparePrototype()
+    }
+#endif
 
     init(prepared: Prepared) {
         document = prepared.document; context = prepared.context

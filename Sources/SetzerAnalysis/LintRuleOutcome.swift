@@ -13,6 +13,9 @@ struct LintPrototypeOptions: Sendable {
     var broadRules = true
     var windowSize = 16
     var minimumParallelBytes = 32 << 10
+#if GMSETZER_TEXT_FACTS_PROTOTYPE
+    var textFacts = true
+#endif
     var trace: (@Sendable (String, Duration) -> Void)?
     func control(_ cancellation: LintPrototypeCancellation) -> LintRunControl {
         var control = LintRunControl()

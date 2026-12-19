@@ -65,6 +65,9 @@ extension LintWorkspaceAnalyzer {
         let workspace: WorkspaceFacts
         do { workspace = try WorkspaceFacts(snapshot, control: control) }
         catch LintStop.cancelled { return stopped(.cancelled, .cancelledDuringIndexing) }
+#if GMSETZER_TEXT_FACTS_PROTOTYPE
+        workspace.textFacts = options.textFacts
+#endif
 #if GMSETZER_ANALYSIS_PROBE
         indexingTimer.stop()
 #endif

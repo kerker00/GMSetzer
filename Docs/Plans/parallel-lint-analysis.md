@@ -7,6 +7,10 @@ integration. The broad window/streaming experiment now has separate native quali
 and 1/2/4-worker measurements: about 14.5% / 10.2% observed time reduction for
 1-MB analysis/composed, with higher memory and remaining one-worker overhead.
 Keep the mechanism experimental; rework before public integration.
+The follow-up common-fact preparation stage has a separate final-source native
+comparison: four-worker 1-MB analysis/composed service improves by about 7.1% /
+5.8%, with exact outputs preserved. The 200-ms targets remain open; see the
+[analysis packet](analysis-phases.md) for source, controls and memory limits.
 Historical checkpoints below retain their original observation dates.
 Prepared on 18 December 2026 for a new session. Project documentation is English;
 communicate with the owner in German. This file is the restart entry point.
@@ -1108,12 +1112,22 @@ report validation is only about 0.3 ms; the tracer adds about 6.5% to total wall
 time in this configuration. These diagnostics are not another measured runtime
 optimization and do not replace the earlier BenchmarkTool comparison.
 
-Next: design demanded shared text preparation across metric derivation and
-duplicate normalization, first identifying what the existing bounded projection
-cache already reuses. Define byte provenance, opaque barriers, demand timing,
-logical-order failures and memory bounds before implementing worker stages.
-Parallel metric construction alone cannot close the target. Require exact
-outputs and paired flag-off BenchmarkTool measurements for any candidate.
+The subsequent text-facts stage is now implemented and measured behind
+`GMSETZER_TEXT_FACTS_PROTOTYPE`. It prepares three independent common-fact
+families with private cache owners and the existing global cap, plus direct
+duplicate-key byte construction. Completed-metric lookup was removed because
+duplicate checking runs earlier in the actual logical order. The projection
+cache and all rule/budget contracts remain unchanged.
+
+Its final 42-process native comparison covers five frozen cases, 14 full original
+report matches and source/product/pin/inventory checks. Four-worker 1-MB analysis
+is **299.106 versus 321.913 ms**; composed service **394.002 versus 418.120 ms**.
+The packet records 100-KB prose/code and compatibility controls, a small composed
+RSS increase, 25 focused Linux tests, 655 macOS Release tests and 15 TSan tests.
+This is a further measured prototype gain, not acceptance of the open targets or
+the public synchronous path. A shared decoded-text projection pipeline is still
+unimplemented; its design must preserve byte provenance, opaque barriers, demand
+timing and logical-order failures. Parallel metrics alone cannot close the gap.
 Keep parser workers deferred; the measured inline kernel is six ms.
 
 ### P5 — Qualification and integration

@@ -138,19 +138,33 @@ struct ParallelLintPrototypeTests {
         #expect(sink.findings.count == 2)
     }
     @Test func taskCancellationDuringWorkersReturnsIncompleteWithinBound() async throws {
-        final class Started: Sendable { let value = Mutex(false) }
-        let started = Started(), document = MarkdownParser().parse(String(repeating: "the word word word.\n\n", count: 10_000))
+        final class State: Sendable { let value = Mutex((started: false, finished: false)) }
+        let document = MarkdownParser().parse(String(repeating: "the word word word.\n\n", count: 10_000))
         let config = configuration()
-        var settings = options(4)
-        settings.trace = { phase, _ in if phase == "workers-start" { started.value.withLock { $0 = true } } }
-        let immutableSettings = settings
-        let task = Task { try await LintAnalyzer.prototype(document, configuration: config, options: immutableSettings) }
-        while !started.value.withLock({ $0 }) { await Task.yield() }
-        let start = ContinuousClock.now
-        task.cancel()
-        let result = try await task.value
-        #expect(result.completeness == .cancelled)
-        #expect(start.duration(to: .now) < .seconds(2))
+        // Other suites share the worker cap. A serial admission fallback can
+        // finish without a workers-start event; retry it instead of spinning.
+        for _ in 0..<5 {
+            let state = State()
+            var settings = options(4)
+            settings.trace = { phase, _ in if phase == "workers-start" { state.value.withLock { $0.started = true } } }
+            let immutableSettings = settings
+            let task = Task {
+                defer { state.value.withLock { $0.finished = true } }
+                return try await LintAnalyzer.prototype(document, configuration: config, options: immutableSettings)
+            }
+            let deadline = ContinuousClock.now.advanced(by: .seconds(2))
+            while state.value.withLock({ !$0.started && !$0.finished }), ContinuousClock.now < deadline { await Task.yield() }
+            let started = state.value.withLock { $0.started }
+            let start = ContinuousClock.now
+            task.cancel()
+            let result = try await task.value
+            if started {
+                #expect(result.completeness == .cancelled)
+                #expect(start.duration(to: .now) < .seconds(2))
+                return
+            }
+        }
+        Issue.record("No worker admission in five bounded attempts")
     }
 
     @Test func broadNativeReportsPreserveFixesLimitsAndPrerequisites() async throws {
