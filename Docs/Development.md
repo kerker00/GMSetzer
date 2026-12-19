@@ -1534,10 +1534,32 @@ syntax details, exact outputs and numeric targets remain unchanged.
 
 **Decision:** retain the unchanged-snapshot lifecycle as the integration candidate;
 do not build parser workers for the measured six-ms kernel. It remains behind an
-internal flag with public defaults unchanged. **Next action:** profile analysis
-fact preparation and ordered validation/commit/report assembly, now the dominant
-remaining cost, before another architecture change. The 200-ms targets, minimum
-Swift/OS, M2 and full 35-case release verdict remain open.
+internal flag with public defaults unchanged. The subsequent
+[analysis-phase packet](Plans/analysis-phases.md) completes the attribution of
+fact preparation, rule execution and ordered validation/commit/report assembly.
+Its 36 native processes (180 samples) have six complete original-report matches.
+At 1 MB with four workers, inclusive intervals are about 34 ms for broad fact
+preparation, 40 ms for metrics, 24 ms for workspace duplicates, 157 ms for the
+18 broad windows and 10 ms for final assembly. These nested intervals must not
+be added. Final report validation is about 0.3 ms; removing safety checks or
+changing a sort cannot close the remaining target gap.
+
+Recorder-off/on diagnostic totals are 305 / 325 ms with four workers (about
+6.5% observer overhead), versus 354 / 366 ms serial. These system-allocator,
+testing-enabled diagnostic processes do not supersede the earlier 377 / 322-ms
+BenchmarkTool analysis results or establish another runtime improvement.
+`GMSETZER_ANALYSIS_PROBE` is absent from normal builds. **Next action:** design
+bounded, demanded shared text preparation across metrics and duplicate
+normalization, preserving provenance, error order, callbacks and retention
+bounds; establish which work is not already reused by the projection cache.
+Parallelizing the current 40-ms metric constructor alone is insufficient.
+No gain from this next pipeline has been measured or implemented yet. The
+200-ms targets, minimum Swift/OS, M2 and full 35-case release verdict remain open.
+The diagnostic source passes 655 macOS Release library/spec tests; its corrected
+trace passes 25 focused native Linux Release tests, six repeated full original
+report comparisons and 15 macOS TSan tests. The flag-off probe build/smoke, 116
+`SetzerTools` tests, six DocC archives and 1,545-declaration frozen API check pass.
+The packet records exact archives, observer overhead and qualification limits.
 The 12 original measured time failures and fresh
 off-control precision qualification remain acceptance work.
 Recheck affected frozen cases after fixes; do not change inputs or approved ceilings

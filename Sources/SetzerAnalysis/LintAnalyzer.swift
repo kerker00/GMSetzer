@@ -146,6 +146,11 @@ public enum LintAnalyzer {
     static func run(_ document: Document, context: LintContext, configuration: LintConfiguration,
                     catalog: LintRuleCatalog, control: LintRunControl, workspace: WorkspaceFacts? = nil)
         throws -> (report: LintReport, cross: [LintWorkspaceFinding]) {
+#if GMSETZER_ANALYSIS_PROBE
+        let runTimer = AnalysisProbeTimer("document-total-inclusive")
+        defer { runTimer.stop() }
+        let setupTimer = AnalysisProbeTimer("rule-selection")
+#endif
         let enabled = configuration.effectiveRules(for: context.key)
         var skipped: [LintSkippedRule] = []
         var runnable: [(rule: any LintRule, setting: LintEffectiveRule)] = []
@@ -163,6 +168,9 @@ public enum LintAnalyzer {
             }
         }
 
+#if GMSETZER_ANALYSIS_PROBE
+        setupTimer.stop()
+#endif
         var completeness: LintCompleteness = skipped.isEmpty ? .complete : .incompleteContext
         var sink = LintSink(source: document.source, limit: control.findingLimit, isCancelled: control.isCancelled,
                             fixes: configuration.fixes)
@@ -171,6 +179,10 @@ public enum LintAnalyzer {
             let walk = LintWalk(document: document, context: context,
                                 enabled: Set(runnable.map(\.setting.id)), workspace: workspace)
             do {
+#if GMSETZER_ANALYSIS_PROBE
+                let directiveTimer = AnalysisProbeTimer("directives")
+                defer { directiveTimer.stop() }
+#endif
                 directives = try LintDirectives(walk: walk, policy: configuration.directives,
                                                catalog: catalog, control: control)
                 walk.directives = directives
@@ -189,6 +201,10 @@ public enum LintAnalyzer {
                     if setting.id == .unusedSuppression { unusedSuppressionStarted = true }
                     let before = sink.findings.count
                     defer { assertTranslated(sink.findings[before...], rule: rule, catalog: catalog) }
+#if GMSETZER_ANALYSIS_PROBE
+                    let ruleTimer = AnalysisProbeTimer("rule-inclusive", rule: setting.id.rawValue)
+                    defer { ruleTimer.stop() }
+#endif
                     try rule.check(walk, setting: setting, into: &sink)
                 } catch LintStop.cancelled {
                     completeness = .cancelled
@@ -211,6 +227,10 @@ public enum LintAnalyzer {
             }
         }
 
+#if GMSETZER_ANALYSIS_PROBE
+        let finalTimer = AnalysisProbeTimer("final-assembly-inclusive")
+        defer { finalTimer.stop() }
+#endif
         let ordered = order(sink.findings)
         let findings = ordered.map { sink.findings[$0] }.filter { catalog.descriptor(for: $0.rule)?.scope != .workspace }
         let cross = ordered.compactMap { index -> LintWorkspaceFinding? in
@@ -221,9 +241,15 @@ public enum LintAnalyzer {
                 related: sink.workspaceRelated[index] ?? [])
         }
         let configurationIdentity = configuration.identity
+#if GMSETZER_ANALYSIS_PROBE
+        let reportTimer = AnalysisProbeTimer("diagnostic-report-inclusive")
+#endif
         let diagnostics = try DiagnosticReport(source: document.source, provider: provider,
             providerVersion: version, dialect: context.dialect.identifier,
             configurationID: configurationIdentity, findings: findings.map(\.diagnostic))
+#if GMSETZER_ANALYSIS_PROBE
+        reportTimer.stop()
+#endif
         return (LintReport(source: document.source, configurationIdentity: configurationIdentity,
                           findings: findings, completeness: completeness,
                           skippedRules: skipped.sorted { $0.rule < $1.rule },
@@ -275,6 +301,10 @@ public enum LintAnalyzer {
     }
 
     static func order(_ findings: [LintFinding]) -> [Int] {
+#if GMSETZER_ANALYSIS_PROBE
+        let timer = AnalysisProbeTimer("lint-ordering")
+        defer { timer.stop() }
+#endif
         func key(_ location: DiagnosticLocation) -> (Int, Int, Int, Int) {
             switch location {
             case .document: (0, 0, 0, 0)
@@ -310,8 +340,14 @@ struct LintSink {
 #if GMSETZER_LINT_PROTOTYPE
     var recording: LintCandidateBudget?
 #endif
+#if GMSETZER_ANALYSIS_PROBE
+    private let phaseProbe: AnalysisPhaseTrace?
+#endif
     var workspaceRelated: [Int: [LintLocation]] = [:]
     init(source: [UInt8], limit: Int, isCancelled: @escaping @Sendable () -> Bool, fixes: LintFixOffer = .all) {
+#if GMSETZER_ANALYSIS_PROBE
+        self.phaseProbe = AnalysisPhaseTrace.current
+#endif
         self.source = source
         self.limit = limit
         self.isCancelled = isCancelled
@@ -319,9 +355,17 @@ struct LintSink {
     }
 
     mutating func emit(_ finding: LintFinding) throws {
+#if GMSETZER_ANALYSIS_PROBE
+        let emitTimer = AnalysisProbeTimer("sink-emit-inclusive", rule: finding.rule.rawValue, recorder: phaseProbe)
+        defer { emitTimer.stop() }
+#endif
         guard !isCancelled() else { throw LintStop.cancelled }
 #if GMSETZER_LINT_PROTOTYPE
         if var budget = recording {
+#if GMSETZER_ANALYSIS_PROBE
+            let timer = AnalysisProbeTimer("candidate-admission", rule: finding.rule.rawValue, recorder: phaseProbe)
+            defer { timer.stop() }
+#endif
             try budget.accept(finding)
             recording = budget
             findings.append(finding)
@@ -329,14 +373,33 @@ struct LintSink {
         }
 #endif
         // A directive must not conceal a malformed rule location or edit.
+#if GMSETZER_ANALYSIS_PROBE
+        do {
+            let timer = AnalysisProbeTimer("sink-validation", rule: finding.rule.rawValue, recorder: phaseProbe)
+            defer { timer.stop() }
+            try finding.diagnostic.validate(in: source)
+        }
+        let suppressed: Bool
+        do {
+            let timer = AnalysisProbeTimer("sink-suppression", rule: finding.rule.rawValue, recorder: phaseProbe)
+            defer { timer.stop() }
+            suppressed = directives?.suppresses(finding) == true
+        }
+        if suppressed { return }
+#else
         try finding.diagnostic.validate(in: source)
         if directives?.suppresses(finding) == true { return }
+#endif
         guard findings.count < limit else { throw LintStop.findingLimit }
         findings.append(try offered(finding))
     }
 
     /// The finding with only the fixes the configuration offers.
     private func offered(_ finding: LintFinding) throws -> LintFinding {
+#if GMSETZER_ANALYSIS_PROBE
+        let timer = AnalysisProbeTimer("sink-fix-offer", rule: finding.rule.rawValue, recorder: phaseProbe)
+        defer { timer.stop() }
+#endif
         let kept = finding.fixes.filter { fixes == .all || (fixes == .safe && $0.safety == .safe) }
         guard kept.count != finding.fixes.count else { return finding }
         let old = finding.diagnostic

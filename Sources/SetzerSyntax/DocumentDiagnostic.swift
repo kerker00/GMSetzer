@@ -195,9 +195,17 @@ public struct DiagnosticReport: Sendable {
     /// first), code and message key. Equal keys retain provider emission order.
     public init(source: [UInt8], provider: String, providerVersion: String, dialect: String,
                 configurationID: String, findings: [DocumentDiagnostic]) throws {
+#if GMSETZER_ANALYSIS_PROBE
+        let timer = AnalysisProbeTimer("report-validation")
+#endif
         guard !provider.isEmpty, !providerVersion.isEmpty, !dialect.isEmpty, !configurationID.isEmpty,
               findings.allSatisfy({ $0.provider == provider }) else { throw DiagnosticError.invalidIdentifier }
         for finding in findings { try finding.validate(in: source) }
+#if GMSETZER_ANALYSIS_PROBE
+        timer.stop()
+        let orderingTimer = AnalysisProbeTimer("report-ordering")
+        defer { orderingTimer.stop() }
+#endif
         func offset(_ finding: DocumentDiagnostic) -> Int {
             switch finding.location {
             case .document: -1

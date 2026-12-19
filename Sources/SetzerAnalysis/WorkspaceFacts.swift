@@ -128,6 +128,10 @@ final class WorkspaceFacts {
         catch let problem as LintUnsupportedSyntax { anchorFailures[key] = problem; throw problem }
     }
     private func computeAnchors(_ key: LintDocumentKey) throws -> (values: Set<[UInt8]>, complete: Bool) {
+#if GMSETZER_ANALYSIS_PROBE
+        let timer = AnalysisProbeTimer("workspace-anchors")
+        defer { timer.stop() }
+#endif
         if let value = anchorCache[key] { return value }
         let anchors = try LintHeadingAnchors(facts(key), policy: snapshot.slugPolicy, isCancelled: control.isCancelled, reserve: reserve)
         let result = (Set(anchors.entries.map { Array($0.utf8) }), anchors.complete)
@@ -170,6 +174,10 @@ final class WorkspaceFacts {
         catch let problem as LintUnsupportedSyntax { metadataFailures[key] = problem; throw problem }
     }
     private func computeMetadata(_ key: LintDocumentKey) throws -> NativeMetadataView {
+#if GMSETZER_ANALYSIS_PROBE
+        let timer = AnalysisProbeTimer("workspace-metadata")
+        defer { timer.stop() }
+#endif
         if let value = metadataCache[key] { return value }
         guard byKey[key]!.context.extensions.contains("frontmatter") else { throw LintUnsupportedSyntax(.missingWorkspaceFrontmatter, arguments: ["document": .string(key.rawValue)]) }
         try poll()
@@ -191,6 +199,10 @@ final class WorkspaceFacts {
         catch let problem as LintUnsupportedSyntax { uniqueFailures[key] = problem; throw problem }
     }
     private func computeUniqueValues(_ path: [String]) throws -> [[UInt8]: [LintLocation]] {
+#if GMSETZER_ANALYSIS_PROBE
+        let timer = AnalysisProbeTimer("workspace-unique-values")
+        defer { timer.stop() }
+#endif
         let key = path.map { Array($0.utf8) }
         if let value = uniqueCache[key] { return value }
         var values: [[UInt8]: [LintLocation]] = [:], bytes = 0
@@ -212,6 +224,10 @@ final class WorkspaceFacts {
         catch let problem as LintUnsupportedSyntax { paragraphFailure = problem; throw problem }
     }
     private func computeDuplicateParagraphs() throws -> [[UInt8]: [LintLocation]] {
+#if GMSETZER_ANALYSIS_PROBE
+        let timer = AnalysisProbeTimer("workspace-duplicate-paragraphs-inclusive")
+        defer { timer.stop() }
+#endif
         if let duplicateCache { return duplicateCache }
         var values: [[UInt8]: [LintLocation]] = [:], count = 0, bytes = 0
         for input in documents {

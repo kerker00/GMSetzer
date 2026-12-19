@@ -30,6 +30,10 @@ extension LintAnalyzer {
             return try run(document, context: context, configuration: configuration,
                 catalog: catalog, control: control, workspace: workspace)
         }
+#if GMSETZER_ANALYSIS_PROBE
+        let totalTimer = AnalysisProbeTimer("document-total-inclusive")
+        defer { totalTimer.stop() }
+#endif
         let enabled = configuration.effectiveRules(for: context.key)
         var skipped: [LintSkippedRule] = []
         var runnable: [(rule: any LintRule, setting: LintEffectiveRule)] = []
@@ -55,6 +59,10 @@ extension LintAnalyzer {
             let walk = LintWalk(document: document, context: context,
                                 enabled: Set(runnable.map(\.setting.id)), workspace: workspace)
             do {
+#if GMSETZER_ANALYSIS_PROBE
+                let timer = AnalysisProbeTimer("directives")
+                defer { timer.stop() }
+#endif
                 directives = try LintDirectives(walk: walk, policy: configuration.directives,
                                                catalog: catalog, control: control)
                 walk.directives = directives
@@ -92,6 +100,10 @@ extension LintAnalyzer {
                             let before = sink.findings.count
                             defer { assertTranslated(sink.findings[before...], rule: job.rule, catalog: catalog) }
                             do {
+#if GMSETZER_ANALYSIS_PROBE
+                                let timer = AnalysisProbeTimer("ordered-commit-inclusive", rule: job.setting.id.rawValue)
+                                defer { timer.stop() }
+#endif
                                 if page.outcome.overflow {
                                     try job.rule.check(walk, setting: job.setting, into: &sink)
                                 } else {
@@ -140,6 +152,10 @@ extension LintAnalyzer {
                     } else {
                         // Overflow is an uncommitted pure-kernel retry. The
                         // original finding quota and callback semantics apply.
+#if GMSETZER_ANALYSIS_PROBE
+                        let timer = AnalysisProbeTimer("serial-rule-inclusive", rule: setting.id.rawValue)
+                        defer { timer.stop() }
+#endif
                         try rule.check(walk, setting: setting, into: &sink)
                     }
                 } catch LintStop.cancelled {
@@ -163,6 +179,10 @@ extension LintAnalyzer {
             }
         }
 
+#if GMSETZER_ANALYSIS_PROBE
+        let finalTimer = AnalysisProbeTimer("final-assembly-inclusive")
+        defer { finalTimer.stop() }
+#endif
         let ordered = order(sink.findings)
         let findings = ordered.map { sink.findings[$0] }.filter { catalog.descriptor(for: $0.rule)?.scope != .workspace }
         let cross = ordered.compactMap { index -> LintWorkspaceFinding? in
@@ -173,9 +193,15 @@ extension LintAnalyzer {
                 related: sink.workspaceRelated[index] ?? [])
         }
         let configurationIdentity = configuration.identity
+#if GMSETZER_ANALYSIS_PROBE
+        let reportTimer = AnalysisProbeTimer("diagnostic-report-inclusive")
+#endif
         let diagnostics = try DiagnosticReport(source: document.source, provider: provider,
             providerVersion: version, dialect: context.dialect.identifier,
             configurationID: configurationIdentity, findings: findings.map(\.diagnostic))
+#if GMSETZER_ANALYSIS_PROBE
+        reportTimer.stop()
+#endif
         return (LintReport(source: document.source, configurationIdentity: configurationIdentity,
                           findings: findings, completeness: completeness,
                           skippedRules: skipped.sorted { $0.rule < $1.rule },

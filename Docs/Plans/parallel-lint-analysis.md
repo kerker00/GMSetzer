@@ -1099,8 +1099,22 @@ The combined effect relative to baseline serial is about 28.5%, with final
 parallel peak high water 355.05 MiB. Analysis-only remains about 322 ms.
 See [the parser packet](parser-phases.md#persistent-rebuild-and-final-decision--19-december-2026)
 for all five cases, controls, source scopes, allocations, memory and open gates.
-Next: attribute analysis preparation, ordered validation/commit and report
-assembly. Keep parser workers deferred; the measured inline kernel is six ms.
+The subsequent [analysis-phase packet](analysis-phases.md) completes that
+attribution with 36 native diagnostic processes, 180 samples and six full
+original-report matches. With four workers, 1-MB inclusive intervals are about
+34 ms broad fact preparation, 40 ms metrics, 24 ms workspace duplicates, 157 ms
+broad-window wall time and 10 ms final assembly. The intervals overlap. Final
+report validation is only about 0.3 ms; the tracer adds about 6.5% to total wall
+time in this configuration. These diagnostics are not another measured runtime
+optimization and do not replace the earlier BenchmarkTool comparison.
+
+Next: design demanded shared text preparation across metric derivation and
+duplicate normalization, first identifying what the existing bounded projection
+cache already reuses. Define byte provenance, opaque barriers, demand timing,
+logical-order failures and memory bounds before implementing worker stages.
+Parallel metric construction alone cannot close the target. Require exact
+outputs and paired flag-off BenchmarkTool measurements for any candidate.
+Keep parser workers deferred; the measured inline kernel is six ms.
 
 ### P5 — Qualification and integration
 

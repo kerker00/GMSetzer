@@ -77,6 +77,10 @@ enum LintBroadPrototype {
         guard job.streams else {
             let outcome: LintRuleOutcome
             do {
+#if GMSETZER_ANALYSIS_PROBE
+                let timer = AnalysisProbeTimer("rule-compute-inclusive", rule: job.setting.id.rawValue)
+                defer { timer.stop() }
+#endif
                 try job.rule.check(walk, setting: job.setting, into: &sink)
                 outcome = .init(findings: sink.findings, terminal: nil, overflow: false)
             } catch is LintCandidateBudget.Stop {
@@ -86,26 +90,48 @@ enum LintBroadPrototype {
             return
         }
         let facts = walk.recommended
+#if GMSETZER_ANALYSIS_PROBE
+        var streamTimer: AnalysisProbeTimer?
+        defer { streamTimer?.stop() }
+#endif
         do {
             // Exactly the prerequisite used by the original dispatcher.
             if job.rule.id == .flavorCompatibility { try job.rule.codeHTMLPrerequisites(facts, job.setting) }
             let values = job.nodes(facts), policy = RecommendedRule.FlavorPolicy(job.setting)
             var cursor = 0
+#if GMSETZER_ANALYSIS_PROBE
+            streamTimer = AnalysisProbeTimer("rule-stream-active-inclusive", rule: job.setting.id.rawValue)
+#endif
             while cursor < values.count {
                 do {
                     try job.item(values[cursor], facts: facts, policy: policy, sink: &sink)
                     cursor += 1
                 } catch is LintCandidateBudget.Stop {
                     if sink.findings.isEmpty {
+#if GMSETZER_ANALYSIS_PROBE
+                        streamTimer?.stop(); streamTimer = nil
+#endif
                         _ = await channel.send(.init(outcome: .init(findings: [], terminal: nil, overflow: false), finished: true, remainder: cursor))
                         return
                     }
+#if GMSETZER_ANALYSIS_PROBE
+                    streamTimer?.stop(); streamTimer = nil
+#endif
                     guard await channel.send(.init(outcome: .init(findings: sink.findings, terminal: nil, overflow: false), finished: false)) else { return }
                     sink = freshSink()
+#if GMSETZER_ANALYSIS_PROBE
+                    streamTimer = AnalysisProbeTimer("rule-stream-active-inclusive", rule: job.setting.id.rawValue)
+#endif
                 }
             }
+#if GMSETZER_ANALYSIS_PROBE
+            streamTimer?.stop(); streamTimer = nil
+#endif
             _ = await channel.send(.init(outcome: .init(findings: sink.findings, terminal: nil, overflow: false), finished: true))
         } catch {
+#if GMSETZER_ANALYSIS_PROBE
+            streamTimer?.stop(); streamTimer = nil
+#endif
             _ = await channel.send(.init(outcome: .init(findings: sink.findings, terminal: error, overflow: false), finished: true))
         }
     }
@@ -115,6 +141,10 @@ enum LintBroadPrototype {
     static func run(_ jobs: [LintBroadJob], prepared: RecommendedFacts.Prepared, options: LintPrototypeOptions,
                     isCancelled: @escaping @Sendable () -> Bool,
                     consume: (LintBroadJob, LintBroadPage) throws -> Void) async throws {
+#if GMSETZER_ANALYSIS_PROBE
+        let windowTimer = AnalysisProbeTimer("broad-window-wall-inclusive")
+        defer { windowTimer.stop() }
+#endif
         let requested = min(4, max(1, options.workers), jobs.count)
         let reserved = LintRuleOutcome.availableWorkers.withLock { available -> Int in
             guard available >= requested else { return 0 }

@@ -51,9 +51,15 @@ public enum LintWorkspaceAnalyzer {
             guard count <= 4096, count <= (16 << 20) - factBytes else { return stopped(.workspaceLimitReached, .factSpellingLimitReached) }
             factBytes += count
         }
+#if GMSETZER_ANALYSIS_PROBE
+        let indexingTimer = AnalysisProbeTimer("workspace-indexing")
+#endif
         let workspace: WorkspaceFacts
         do { workspace = try WorkspaceFacts(snapshot, control: control) }
         catch LintStop.cancelled { return stopped(.cancelled, .cancelledDuringIndexing) }
+#if GMSETZER_ANALYSIS_PROBE
+        indexingTimer.stop()
+#endif
         var reports: [LintDocumentReport] = [], cross: [LintWorkspaceFinding] = []
         var completeness: LintCompleteness = snapshot.isComplete ? .complete : .incompleteContext
         for input in workspace.documents {

@@ -107,6 +107,10 @@ final class RecommendedFacts {
     private let byKind: [NodeKind: [Int]]
 
     init(document: Document, context: LintContext) {
+#if GMSETZER_ANALYSIS_PROBE
+        let timer = AnalysisProbeTimer("facts-structural-index")
+        defer { timer.stop() }
+#endif
         self.document = document; self.context = context
         var result: [Int] = [], parents = Array(repeating: -1, count: document.nodes.count)
         var table: [NodeKind: [Int]] = [:]
@@ -160,7 +164,11 @@ final class RecommendedFacts {
     }
 
     func preparePrototype() -> Prepared {
-        .init(document: document, context: context, indices: indices, parents: parents, byKind: byKind,
+#if GMSETZER_ANALYSIS_PROBE
+        let timer = AnalysisProbeTimer("facts-broad-preparation-inclusive")
+        defer { timer.stop() }
+#endif
+        return .init(document: document, context: context, indices: indices, parents: parents, byKind: byKind,
               lines: lines, protectedRegions: protectedRegions, textSpans: textSpans, proseSpans: proseSpans,
               visibleTextSpans: visibleTextSpans, code: code, lists: lists, quotes: quotes,
               links: linkSource, references: references, html: html)
@@ -187,6 +195,10 @@ final class RecommendedFacts {
     private var proseSpanStorage: [SourceRange]?
     var protectedRegions: LintProtectedRegions {
         if let protectedRegionStorage { return protectedRegionStorage }
+#if GMSETZER_ANALYSIS_PROBE
+        let timer = AnalysisProbeTimer("facts-protected-regions")
+        defer { timer.stop() }
+#endif
         let all = document.nodes
         let regions = LintProtectedRegions(
             code: LintRanges((nodes(.codeBlock) + nodes(.code)).map { document.nodes[$0].range }),
@@ -204,6 +216,10 @@ final class RecommendedFacts {
     /// that a run split between nodes is still found.
     var textSpans: [SourceRange] {
         if let textSpanStorage { return textSpanStorage }
+#if GMSETZER_ANALYSIS_PROBE
+        let timer = AnalysisProbeTimer("facts-text-spans")
+        defer { timer.stop() }
+#endif
         let spans = LintSpans.merged(nodes(.text).flatMap { index -> [SourceRange] in
             let node = document.nodes[index]
             return node.sourceSegments.isEmpty ? [node.range] : node.sourceSegments
@@ -216,6 +232,10 @@ final class RecommendedFacts {
     /// whose visible text is a URL.
     var proseSpans: [SourceRange] {
         if let proseSpanStorage { return proseSpanStorage }
+#if GMSETZER_ANALYSIS_PROBE
+        let timer = AnalysisProbeTimer("facts-prose-spans")
+        defer { timer.stop() }
+#endif
         let source = document.source
         let spans = LintSpans.merged(nodes(.text).filter { index in
             var parent = parents[index]
@@ -252,6 +272,10 @@ final class RecommendedFacts {
     /// source spans preserves delimiter runs split among parser text nodes.
     var visibleTextSpans: [SourceRange] {
         if let visibleTextStorage { return visibleTextStorage }
+#if GMSETZER_ANALYSIS_PROBE
+        let timer = AnalysisProbeTimer("facts-visible-text-spans")
+        defer { timer.stop() }
+#endif
         let spans = LintSpans.merged(nodes(.text).flatMap { index -> [SourceRange] in
             var at = parents[index]
             while at > 0, document.nodes[at].data.role == .inline {
@@ -271,6 +295,10 @@ final class RecommendedFacts {
     private var lineStorage: [LintLine]?
     var lines: [LintLine] {
         if let lineStorage { return lineStorage }
+#if GMSETZER_ANALYSIS_PROBE
+        let timer = AnalysisProbeTimer("facts-lines")
+        defer { timer.stop() }
+#endif
         var result: [LintLine] = [], start = 0, offset = 0
         let bytes = document.source
         while offset < bytes.count {
@@ -312,6 +340,10 @@ final class RecommendedFacts {
     private var metricSectionStorage: Result<MetricSectionFacts, any Error>?
     func metricSections(isCancelled: @escaping @Sendable () -> Bool) throws -> MetricSectionFacts {
         if let metricSectionStorage { return try metricSectionStorage.get() }
+#if GMSETZER_ANALYSIS_PROBE
+        let timer = AnalysisProbeTimer("facts-sections")
+        defer { timer.stop() }
+#endif
         let result = Result { try MetricSectionFacts(self, isCancelled: isCancelled) }
         metricSectionStorage = result; return try result.get()
     }
@@ -323,6 +355,10 @@ final class RecommendedFacts {
 #if GMSETZER_LINT_PROTOTYPE
         let start = ContinuousClock.now
         defer { prototypeMetricPreparation += start.duration(to: .now) }
+#endif
+#if GMSETZER_ANALYSIS_PROBE
+        let timer = AnalysisProbeTimer("facts-metrics")
+        defer { timer.stop() }
 #endif
         let result = Result { try MetricFacts(self, isCancelled: isCancelled) }
         metricStorage = result; return try result.get()
@@ -342,23 +378,39 @@ final class RecommendedFacts {
     private var linkStorage: LintLinkFacts?
     var linkSource: LintLinkFacts {
         if let linkStorage { return linkStorage }
+#if GMSETZER_ANALYSIS_PROBE
+        let timer = AnalysisProbeTimer("facts-links")
+        defer { timer.stop() }
+#endif
         let value = LintLinkFacts(self); linkStorage = value; return value
     }
     private var codeStorage: LintCodeFacts?
     var code: LintCodeFacts {
         if let codeStorage { return codeStorage }
+#if GMSETZER_ANALYSIS_PROBE
+        let timer = AnalysisProbeTimer("facts-code")
+        defer { timer.stop() }
+#endif
         let value = LintCodeFacts(self); codeStorage = value; return value
     }
 
     private var quoteStorage: LintQuoteFacts?
     var quotes: LintQuoteFacts {
         if let quoteStorage { return quoteStorage }
+#if GMSETZER_ANALYSIS_PROBE
+        let timer = AnalysisProbeTimer("facts-quotes")
+        defer { timer.stop() }
+#endif
         let value = LintQuoteFacts(self); quoteStorage = value; return value
     }
 
     private var listStorage: LintListFacts?
     var lists: LintListFacts {
         if let listStorage { return listStorage }
+#if GMSETZER_ANALYSIS_PROBE
+        let timer = AnalysisProbeTimer("facts-lists")
+        defer { timer.stop() }
+#endif
         let value = LintListFacts(self); listStorage = value; return value
     }
 
@@ -376,12 +428,20 @@ final class RecommendedFacts {
 
     var references: LintReferenceFacts {
         if let referenceStorage { return referenceStorage }
+#if GMSETZER_ANALYSIS_PROBE
+        let timer = AnalysisProbeTimer("facts-references")
+        defer { timer.stop() }
+#endif
         let value = LintReferenceFacts(self); referenceStorage = value; return value
     }
 
     private var htmlStorage: [LintHTMLElement]?
     var html: [LintHTMLElement] {
         if let htmlStorage { return htmlStorage }
+#if GMSETZER_ANALYSIS_PROBE
+        let timer = AnalysisProbeTimer("facts-html")
+        defer { timer.stop() }
+#endif
         let value = LintHTMLFacts.elements(self); htmlStorage = value; return value
     }
 
