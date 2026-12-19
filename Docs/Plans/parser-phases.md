@@ -163,6 +163,9 @@ directory; elapsed measurement/source scopes remain separate.
 
 ## Final qualification and recovery checkpoint — 19 December 2026
 
+This records the pre-reboot observation; the persistent-rebuild section below
+supersedes the recovery status with a completed, independently recorded rerun.
+
 The complete four-transform source passes all 655 library/spec tests in Debug
 and Release on macOS, including protected 652/672 IDs; all 23 focused Release
 tests and 18 ThreadSanitizer tests pass without a reported race. Six final
@@ -179,22 +182,86 @@ Four transforms return their unchanged snapshot; zero are rejected. The callback
 work still executes. These live-read values are diagnostic observations, not a
 recovered final benchmark summary or a new exact-source release verdict.
 
-**Recovery remains open.** Last observed job stage was
-`M-2-native-code.composed.100000-candidate-0` at 22:59:37 UTC on 18 December.
-When work resumed on 19 December, the existing PowerG5 host timed out over SSH.
-The final 51-process BenchmarkTool comparison, full final JSON/log recovery and
-post-run source/product/pin verification must be retrieved before declaring its
-completion or quoting final whole-service/memory numbers. The local source is
-unchanged from its 305-file qualification receipt. The remote locator/job
-script and recovery state are preserved under ignored
-`.artifacts/parser-snapshot-final/`; no replacement host or environment was used.
-The completed intermediate 48-process results above retain their own source scope.
+## Persistent rebuild and final decision — 19 December 2026
 
-**Decision:** retain the general unchanged-snapshot mechanism as a prototype;
-P4's measured inline kernel does not justify parser workers. Complete evidence
-recovery before choosing final integration. The remaining large analysis cost,
-one-worker/allocator behavior, minimum Swift/OS, M2 and full 35-case release
-qualification remain open. No source push, PR, tag or publication has occurred.
+PowerG5 became reachable after reboot, but all four owned `/tmp` workspaces had
+been cleared. The unfinished retrieval cannot establish whether the old final
+51-process run completed. It is not counted as evidence. The locally retained
+three exact source archives, native pins and independently saved document/report
+hashes were used for a fresh paired comparison in an owned persistent home
+subdirectory. No new host, environment, tool installation or system setting was
+introduced. Raw source/build/sample/verification receipts and the locator live
+under ignored `.artifacts/parser-snapshot-reboot/`; these new samples are not
+pooled with the pre-reboot measurements.
+
+The baseline is the archived P4 source without snapshot recognition; the middle
+control has identity/footnote handling without the final math no-change return.
+Each stand is rebuilt with the same native dependency pins, Swift 6.4.3, kernel
+7.3.6-3-cachyos and jemalloc 5.4.0. Saved executables and per-variant malloc
+interposers retain their own hashes/library search paths. The original source
+and current final source remain reproducible from local archives; the final
+305-file input set matches local commit `8e79553`.
+
+All 655 Debug/Release library/spec tests and 23 focused Release tests pass on the
+fresh Linux build. Four complete parser/document/report comparisons and ten
+frozen report comparisons match the previously saved expected SHA-256 values;
+syntax-off semantic controls and all inventories pass. All 304 non-resolved
+inputs, dependency pins, candidate/control products and benchmark driver remain
+unchanged before/after. The successful run has 36 profiling processes / 180
+samples and **51 separate BenchmarkTool processes**, three alternating fresh
+processes per selected variant/case, one warmup, five-second/10,000-iteration
+limits and the original 180-second timeout. Hash receipts, complete raw process
+values and verification are recovered locally.
+
+| Frozen case, ms | Baseline serial | Baseline four-worker analysis | Middle four-worker | Final serial | Final four-worker analysis |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Native prose composed, 1 MB | 582.484 | 525.861 | 452.198 | 473.694 | 416.285 |
+| Native prose composed, 100 KB | 53.805 | — | — | 44.007 | 40.305 |
+| Native code composed, 100 KB | 12.182 | — | — | 10.494 | 9.757 |
+| Native prose analysis, 1 MB (control) | 379.585 | — | — | 377.225 | 321.913 |
+| Compatibility analysis, 1 MB (control) | 102.892 | — | — | 104.792 | 105.710 |
+
+For 1-MB composition the final snapshot lifecycle reduces serial service wall
+time by about **18.7%**; with the existing analysis workers the reduction against
+the corresponding baseline is about **20.8%**. The combined final four-worker
+path is about **28.5%** below the baseline serial service. These are observed
+paired diagnostic changes, not a near-twofold whole-service gain. The small
+compatibility movement (about 1.8–2.7%) still warns against interpreting tiny
+changes; the approximately 109-ms composed gain is materially larger. The
+analysis-only control shows no material serial marker-layout regression here.
+
+Composed allocation traffic falls from about 480 to 429 MB/operation serially,
+and 499 to 448 MB with workers, while request counts stay roughly 1.970 million
+and 2.108 million respectively. Serial 1-MB composed process/descendant high water
+is 178.52 MiB versus baseline 185.00 MiB; final four-worker peak is **355.05 MiB**
+versus baseline four-worker 342.64 MiB. Fresh Python wrappers measure Linux
+`RUSAGE_CHILDREN` high water, not summed process-tree RSS. The original 512-MiB
+case ceiling is not exceeded in this scope, but the complete memory matrix is
+not qualified. The parallel 100-KB native-code figure is below ten ms on this
+host; serial remains 10.494 ms. This neither qualifies M2 nor the frozen
+synchronous API through an async substitution.
+
+The final standalone/system-allocator profiles put ordinary 1-MB parsing at
+85.258 ms and the instrumented parse at 91.424 ms. Its fixed instrumentation now
+adds about 7.2%, so do not equate profile totals with BenchmarkTool. All four
+unchanged callbacks still execute (about 20.994 ms); redundant boundary-check
+work is zero for this input. Pre-/post-inline stages are about 5.681 / 15.288 ms;
+the actual inline kernel remains about 6.054 ms. Returned composed-output cleanup
+is about 5.190 ms. Nested intervals and medians must not be added as independent
+phases. Against the earlier approximately 192-ms ordinary parse, these separate
+profiles support the attribution to transform lifecycle; the paired whole-service
+benchmarks above establish its end-to-end effect.
+
+**Decision: keep the unchanged-snapshot lifecycle; do not introduce parser
+workers for this six-ms kernel.** It benefits the existing synchronous service
+shape as well as the analysis prototype, with exact public output parity in the
+checked scopes. It remains build-flagged pending integration/minimum-Swift/M2
+qualification. Public defaults are unchanged. The next substantial target is
+analysis (about 322 ms even with workers), especially fact preparation and
+ordered validation/commit/report assembly. Profile those costs before choosing
+another architecture change; avoid another parser/worker-count tuning round.
+The 200-ms native targets and full 35-case release verdict remain open. No
+source push, PR, tag or publication has occurred.
 
 ## Reproduction
 
@@ -214,6 +281,6 @@ and binary exports in a separate process. Build with enable-testing when using
 `swift build` directly with internal flags. The default unflagged tool supports
 ordinary public paths; instrumented modes require their explicit flag.
 
-The qualification and recovery checkpoint above distinguishes completed
-intermediate measurements from the final data still awaiting host recovery. No full 35-case release campaign, minimum-Swift/OS or
+The qualification and persistent-rebuild checkpoints above distinguish the
+completed source scopes and the pre-reboot run whose final data was lost. No full 35-case release campaign, minimum-Swift/OS or
 M2 device acceptance, source push, PR or publication is implied by these probes.

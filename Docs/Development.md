@@ -1514,18 +1514,30 @@ all original guards. The packet records its separate source and qualification.
 
 The completed intermediate snapshot packet has 48 focused BenchmarkTool
 processes: 1-MB composed serial/four-worker medians fall from 582.484 / 525.074
-to 511.181 / 453.509 ms, with identical frozen inventories and reports. The full
-four-transform follow-up passes 655 macOS Debug/Release tests, 23 focused tests
-and 18 TSan tests; final default DocC/API checks pass. Its Linux job passed
-qualification and entered the second measurement round, but PowerG5 was
-unreachable when work resumed on 19 December. Final result/log retrieval and
-post-run source/product/pin verification remain pending. The packet preserves
-source scopes, remote locators and recovery instructions; no final whole-service
-speedup or memory verdict is inferred from incomplete recovery.
+to 511.181 / 453.509 ms. The full four-transform source passes 655 Debug/Release
+tests on macOS/Linux, 23 focused tests and 18 macOS TSan tests; final default
+DocC/API checks pass. Its old final `/tmp` output was lost at the host reboot.
+The exact archived sources were rebuilt in a persistent directory on the same
+PowerG5 host; the new 51-process comparison and all source/product/pin/inventory/
+full-output checks are now recovered and pass. It is a distinct source/run scope.
 
-**Immediate next action:** recover and verify the completed remote job once
-PowerG5 is reachable, then assess integration and remaining analysis costs.
-Keep parser workers deferred; the observed kernel work is only six ms.
+The final 1-MB composed serial service is **473.694 ms versus 582.484 ms**
+baseline (about 18.7% less observed wall time); with the existing analysis workers,
+**416.285 versus 525.861 ms** (about 20.8%). Combined relative to baseline serial,
+the observed reduction is about 28.5%. Analysis-only control stays about 377 ms
+serial / 322 ms with workers; the snapshot layout shows no material serial
+analysis regression here. The five-case table, compatibility variation and
+allocator/phase limitations are in the parser packet. Serial composed allocation
+traffic falls from about 480 to 429 MB; final four-worker peak process/descendant
+high water is 355.05 MiB, versus baseline four-worker 342.64 MiB. All 168 rules,
+syntax details, exact outputs and numeric targets remain unchanged.
+
+**Decision:** retain the unchanged-snapshot lifecycle as the integration candidate;
+do not build parser workers for the measured six-ms kernel. It remains behind an
+internal flag with public defaults unchanged. **Next action:** profile analysis
+fact preparation and ordered validation/commit/report assembly, now the dominant
+remaining cost, before another architecture change. The 200-ms targets, minimum
+Swift/OS, M2 and full 35-case release verdict remain open.
 The 12 original measured time failures and fresh
 off-control precision qualification remain acceptance work.
 Recheck affected frozen cases after fixes; do not change inputs or approved ceilings

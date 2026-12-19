@@ -1090,11 +1090,17 @@ measurements are documented in that packet; parser workers are not introduced.
 The public defaults and release gates remain unchanged. The completed
 intermediate 48-process comparison reduces 1-MB composed serial/four-worker
 latency from 582.484 / 525.074 to 511.181 / 453.509 ms. The full four-transform
-source has 655 macOS Debug/Release tests, 23 focused tests and 18 TSan tests;
-its final Linux job reached the second measurement round, but post-run results
-and verification must be recovered after PowerG5 became unreachable on
-19 December. Do not treat final benchmarking as complete or infer its numbers.
-See the parser packet's recovery checkpoint and ignored `parser-snapshot-final` locator.
+source has 655 Debug/Release tests on macOS/Linux, 23 focused tests and 18 macOS
+TSan tests. A reboot cleared the old final run's temporary data; the archived
+sources were rebuilt in a persistent directory and its separate 51-process
+comparison is now fully recovered and verified. Baseline/final serial service
+is 582.484 / 473.694 ms; with the same analysis workers, 525.861 / 416.285 ms.
+The combined effect relative to baseline serial is about 28.5%, with final
+parallel peak high water 355.05 MiB. Analysis-only remains about 322 ms.
+See [the parser packet](parser-phases.md#persistent-rebuild-and-final-decision--19-december-2026)
+for all five cases, controls, source scopes, allocations, memory and open gates.
+Next: attribute analysis preparation, ordered validation/commit and report
+assembly. Keep parser workers deferred; the measured inline kernel is six ms.
 
 ### P5 — Qualification and integration
 
