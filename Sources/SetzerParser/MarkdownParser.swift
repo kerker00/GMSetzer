@@ -62,6 +62,9 @@ internal struct ActiveRule: Sendable {
 }
 
 internal struct BlockParser {
+#if GMSETZER_PARSER_PROBE
+    var phaseProbe: ParserPhaseTrace?
+#endif
     let source: [UInt8]
     /// One table for physical and projected lines. Line `i` is replaced by
     /// its projection only when the main loop reaches it, and the loop never

@@ -343,6 +343,13 @@ public struct ParseDiagnostic: Hashable, Sendable {
 
 /// Immutable, validated source snapshot and syntax tree. Root index is zero.
 public struct Document: Sendable {
+#if GMSETZER_SNAPSHOT_PROTOTYPE
+    // Only this type can invalidate the marker. Arrays/metadata have value
+    // semantics; every public construction validates and gets a fresh marker.
+    private final class SnapshotIdentity: Sendable {}
+    private var snapshotIdentity = SnapshotIdentity()
+    package func sameSnapshot(as other: Document) -> Bool { snapshotIdentity === other.snapshotIdentity }
+#endif
     /// Exact original UTF-8 bytes, including BOM, invalid sequences and line endings.
     public let source: [UInt8]
     /// Validated flat storage. Follow child/sibling links for tree order; array
@@ -478,6 +485,9 @@ public struct Document: Sendable {
     }
 
     private mutating func appendRuntimeIssue(_ identifier: String) {
+#if GMSETZER_SNAPSHOT_PROTOTYPE
+        snapshotIdentity = SnapshotIdentity()
+#endif
         diagnostics.append(ParseDiagnostic(.invalidExtensionResult(identifier), range: root.range))
     }
 
@@ -488,6 +498,9 @@ public struct Document: Sendable {
     /// The parser applies its profile's policy after transforms rebuilt the tree.
     package func with(renderingPolicy: RenderingPolicy) -> Document {
         var copy = self
+#if GMSETZER_SNAPSHOT_PROTOTYPE
+        if copy.renderingPolicy != renderingPolicy { copy.snapshotIdentity = SnapshotIdentity() }
+#endif
         copy.renderingPolicy = renderingPolicy
         return copy
     }

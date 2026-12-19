@@ -2,6 +2,19 @@ import GMSetzer
 import Testing
 
 struct TransformTests {
+#if GMSETZER_SNAPSHOT_PROTOTYPE
+    @Test func snapshotMarkerIsInvalidatedByEveryMetadataMutationAndConstruction() throws {
+        let a = MarkdownParser().parse("text")
+        #expect(a.sameSnapshot(as: a))
+        #expect(a.sameSnapshot(as: a.with(renderingPolicy: a.renderingPolicy)))
+        #expect(!a.sameSnapshot(as: a.with(renderingPolicy: .filtersDisallowedRawHTML)))
+        #expect(!a.sameSnapshot(as: a.reportingInvalidExtension("test")))
+        let rebuilt = try Document(source: a.source, nodes: a.nodes, diagnostics: a.diagnostics,
+            customLeafFallbacks: a.customLeafFallbacks, tokens: a.tokens, renderingPolicy: a.renderingPolicy)
+        #expect(!a.sameSnapshot(as: rebuilt))
+        #expect(a.nodes == rebuilt.nodes)
+    }
+#endif
     @Test func reorderedPlainParagraphStorageStillBecomesCanonical() throws {
         let reorder = BlockTransform("reorder") { document in
             let order = [0] + Array(document.nodes.indices.dropFirst().reversed())

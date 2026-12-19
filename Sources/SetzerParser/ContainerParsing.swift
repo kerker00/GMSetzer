@@ -75,6 +75,9 @@ extension BlockParser {
         // M1-D audit: callbacks are validated before mutation; append/import
         // preserves topology and source order. Keep full release validation:
         // a failed invariant must surface as a parser bug, never hidden recovery.
+#if GMSETZER_PARSER_PROBE
+        if let phaseProbe { return try! phaseProbe.measure(.blockBuildValidation) { try builder.build() } }
+#endif
         return try! builder.build()
     }
 

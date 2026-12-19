@@ -157,6 +157,9 @@ public enum Footnotes {
 
     private static func numbered(_ document: Document) throws -> Document {
         let index = Index(document)
+#if GMSETZER_SNAPSHOT_PROTOTYPE
+        guard !index.notes.isEmpty else { return document }
+#endif
         var nodes = document.nodes
         func update(_ position: Int, number: Int, occurrence: Int? = nil) {
             let node = nodes[position]

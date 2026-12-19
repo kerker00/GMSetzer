@@ -240,6 +240,9 @@ public struct Math: Hashable, Sendable {
                 for segment in segments { tokens?.append(SyntaxToken("math.content", range: segment, owner: index)) }
             }
         }
+#if GMSETZER_SNAPSHOT_PROTOTYPE
+        guard !converted.isEmpty else { return document }
+#endif
         // Retain existing core annotations verbatim; add namespaced aliases.
         if tokens != nil {
             for token in document.tokens ?? [] where converted.contains(token.owner) {

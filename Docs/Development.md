@@ -1502,11 +1502,30 @@ above retain their pre-correction source scope.
 Keep the mechanism experimental and rework before public integration; the
 200-ms native targets, near-twofold ambition and release acceptance remain open.
 
-**Immediate next action:** independently profile P4 block/inline/syntax services
-and attribute the remaining analysis preparation/commit/one-worker and memory
-costs before choosing production integration. The four-rule pilot's one-worker overhead is small, but its eligible
-work is only about 10% of total analysis; worker-count tuning cannot close the
-release blockers. Profile parser P4 separately before parser concurrency design.
+The [P4 parser-phase packet](Plans/parser-phases.md) now identifies a different
+bottleneck: at 1 MB, ordinary parsing is about 192 ms, the inline kernel only six
+ms, and pre-/post-inline transforms about 126 ms. Twenty-two focused Release
+tests pass on macOS, including complete snapshots for all 652/672 specification
+inputs and callback-order checks. The first 36-process diagnostic separates
+profiling from full-output export and records allocator/overhead limitations.
+A build-flagged unchanged-snapshot experiment targets repeated transform checks
+and an unchanged footnote rebuild; callbacks still run and changed results retain
+all original guards. The packet records its separate source and qualification.
+
+The completed intermediate snapshot packet has 48 focused BenchmarkTool
+processes: 1-MB composed serial/four-worker medians fall from 582.484 / 525.074
+to 511.181 / 453.509 ms, with identical frozen inventories and reports. The full
+four-transform follow-up passes 655 macOS Debug/Release tests, 23 focused tests
+and 18 TSan tests; final default DocC/API checks pass. Its Linux job passed
+qualification and entered the second measurement round, but PowerG5 was
+unreachable when work resumed on 19 December. Final result/log retrieval and
+post-run source/product/pin verification remain pending. The packet preserves
+source scopes, remote locators and recovery instructions; no final whole-service
+speedup or memory verdict is inferred from incomplete recovery.
+
+**Immediate next action:** recover and verify the completed remote job once
+PowerG5 is reachable, then assess integration and remaining analysis costs.
+Keep parser workers deferred; the observed kernel work is only six ms.
 The 12 original measured time failures and fresh
 off-control precision qualification remain acceptance work.
 Recheck affected frozen cases after fixes; do not change inputs or approved ceilings

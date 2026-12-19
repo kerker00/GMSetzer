@@ -1077,6 +1077,25 @@ Exit: a separate evidence-based decision for parser concurrency. Do not blindly
 parallelize the shared `InlineParser`/`DocumentBuilder`, or merge the independent
 old throughput branch as a substitute for this experiment.
 
+### P4 execution checkpoint — 18 December 2026
+
+The [parser-phase packet](parser-phases.md) now measures the unchanged native
+composed input. Initial 1-MB ordinary parsing is about 192 ms; the actual inline
+kernel is only six ms while pre-/post-inline transform handling is about 126 ms.
+The kernel-only concurrency opportunity cannot close the service budget.
+P4 therefore prototypes unchanged-snapshot recognition and avoids rebuilding an
+unchanged footnote/math results, while preserving all callbacks and full checks
+for changed results. Explicit full-document/report comparison and the focused
+measurements are documented in that packet; parser workers are not introduced.
+The public defaults and release gates remain unchanged. The completed
+intermediate 48-process comparison reduces 1-MB composed serial/four-worker
+latency from 582.484 / 525.074 to 511.181 / 453.509 ms. The full four-transform
+source has 655 macOS Debug/Release tests, 23 focused tests and 18 TSan tests;
+its final Linux job reached the second measurement round, but post-run results
+and verification must be recovered after PowerG5 became unreachable on
+19 December. Do not treat final benchmarking as complete or infer its numbers.
+See the parser packet's recovery checkpoint and ignored `parser-snapshot-final` locator.
+
 ### P5 — Qualification and integration
 
 - [ ] Complete focused equivalence, budget, cancellation and race tests below.
