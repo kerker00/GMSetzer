@@ -1785,6 +1785,12 @@ probe confirms the ownership issue. No suggested runtime edit is accepted;
 the tested small models are not qualified for independent Swift optimization.
 The [focused profile/local assistant packet](Plans/analysis-phases.md#focused-current-source-profile-and-local-assistant--20-december-2026)
 records diagnostic scope, model configuration, evidence and qualification limits.
+The owner subsequently discontinued the local AI experiment on 20 December.
+The expanded local-budget queue was stopped, its model server/processes were
+terminated and no model-proposed runtime change was applied. Installed tools
+and trial evidence are retained, but further local-model work is paused until
+the owner requests it again. Continue assistant-led optimization and use
+PowerG5 for builds/tests under the existing Mac-resource reservation.
 The 12 original measured time failures and fresh
 off-control precision qualification remain acceptance work.
 Recheck affected frozen cases after fixes; do not change inputs or approved ceilings

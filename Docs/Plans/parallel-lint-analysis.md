@@ -119,6 +119,10 @@ its completed Swift ownership reviews are incorrect and rejected. Technical
 operation is verified, but independent Swift optimization is not qualified;
 no model-proposed runtime edit is accepted. See the
 [focused packet](analysis-phases.md#focused-current-source-profile-and-local-assistant--20-december-2026).
+The owner has since stopped the local AI experiment. Its expanded-budget queue
+and model processes are stopped; no proposal is applied. Retain the tools/raw
+evidence and resume local-model work only on a new owner request. Continue
+assistant-led stream/commit investigation with builds/tests on PowerG5.
 Historical checkpoints below retain their original observation dates.
 Prepared on 18 December 2026 for a new session. Project documentation is English;
 communicate with the owner in German. This file is the restart entry point.

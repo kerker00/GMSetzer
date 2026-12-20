@@ -1443,3 +1443,22 @@ user-local installation, not in Git. Small local models are technically usable
 on this host, but these trials do **not** qualify either for independent Swift
 performance changes. Any future advisory output requires explicit review and
 measurement.
+
+
+### Expanded budget pilot stopped by the owner
+
+The owner first authorized more local compute time: the launcher gained a
+16,384-token context, up to 8192 output tokens, enabled Qwen3 thinking and an
+1800-second API timeout, retaining the earlier fast mode. A private local queue
+started prediction, trusted Swift-probe feedback and proposed-patch rounds for
+the two installed models. Three final response files completed; the owner then
+stopped the experiment during the coding model's first round. This is an
+interrupted advisory trial, not a completed quality or performance campaign.
+No model proposal is applied. Raw partial data and the stop receipt remain in
+ignored `.artifacts/local-agent-long/` and its native task directory.
+
+The task-owned worker and model server were stopped and the loopback model port
+was confirmed closed. Installed software and evidence are retained. The owner
+has paused further local-model work; do not restart it without a new request.
+Continue assistant-led runtime optimization, preserving the PowerG5-only build/
+test preference and all frozen performance/correctness contracts.
