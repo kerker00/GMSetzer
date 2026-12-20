@@ -1234,3 +1234,112 @@ open**, by about 35.5 ms analysis and 130.6 ms composition in this selected run.
 No public integration, minimum Swift/OS/device, concurrent-request acceptance or
 full 35-case release gate closes here. The SHA-256 manifest and full raw data
 remain outside Git.
+
+
+## Stream eligibility allocation experiment — 20 December 2026
+
+The completion-heading control exposed roughly 9 MB / 120 thousand extra gross
+allocations and about 8 ms overhead. A first, discarded trial forwarded concrete
+kernels to the original parent-page translation checker instead of obtaining an
+existential `job.rule`. Its 323-input archive is `48834d28`, with full raw source
+in ignored `.artifacts/typed-page-checks/`. The 59 focused native Release tests
+and 45 independent full-report comparisons pass. After 21 completed measurement
+processes, initial four-worker analysis still rounds to 288 MB / 1.747 million
+requests with headings either disabled or enabled. The trial is stopped rather
+than treated as a completed campaign or retained speed claim. The typed forwarding
+change is removed; the original parent checker is restored.
+
+The next source changes **only stream eligibility** against `b78a3a7`.
+`LintBroadJob.streams` still requires a RecommendedRule kernel and checks the same
+three IDs in the same order, but uses direct equality instead of constructing a
+three-element array on each getter call. The getter is reached by the per-item
+`streamRule` guard, including the flavor scan. Message checking, kernel bodies,
+logical commit, original serial retries, related workspace handling, pages,
+worker/window limits, cancellation and repeated getter calls remain unchanged.
+This isolates the allocation hypothesis without bundling another optimization.
+
+The 323-input source archive is
+`79aea35c1d4307ae01e1eff9883b27ef92289101cd328a442bfa4eb631af55d4`,
+based on `b78a3a7`. Raw source/product identities, reports, controls and logs live
+in ignored `.artifacts/stream-eligibility/`. The preserved heading binary controls
+for this one-file change; both binaries are measured with completion headings
+disabled/enabled. No new benchmark harness or feature flag is added.
+
+The owner requested **PowerG5-only builds, tests and measurements** for this
+packet, reserving the Mac for other work. Fresh macOS and TSan runs are deferred.
+The existing Linux Swift 6.4.3 host has no `docc` on its path; no installation or
+replacement execution environment is introduced. Fresh DocC/API checks are
+not established here; the preceding packet's macOS results remain historical.
+
+### Native comparison
+
+The existing PowerG5 host remains x86_64 CachyOS/Linux 7.3.6-3, Swift 6.4.3,
+four-core i5-6600K, with the same dependency pins. No analysis recorder is
+compiled into the measured products. Candidate benchmark/probe identities are
+`2512f81a` / `7bb9e54d`; preserved `b78a3a7` benchmark/probe identities are
+`b4a26b8d` / `b17f1b80`. The matching interposer remains `63ef370f` and retained
+direct BenchmarkTool driver `07dde4d1`. Source/product/pin/driver/inventory and
+control receipt checks pass after sampling. The 35-case contract stays
+`9aca8d6e`; no inputs or ceilings change.
+
+The campaign has **96 measurement processes**: five frozen cases, analysis
+workers 0/1/2/4 and the other four cases at four workers, old/new binaries each
+with headings off/on, and three repetitions in varied order. Messages and word
+counters are fixed on. Warmup one, maximum five seconds/10,000 iterations and
+180-second timeout remain unchanged. The table gives medians of three process
+wall-clock P50s in milliseconds. It compares current binaries in the same
+campaign; older packet medians are historical observations, not additive gains.
+
+| Frozen case | Workers | Previous off | Previous on | New off | New on |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| native prose analysis 1 MB | 0 | 375.390 | 375.390 | 377.225 | 377.487 |
+| native prose analysis 1 MB | 1 | 363.856 | 364.642 | 358.613 | 357.827 |
+| native prose analysis 1 MB | 2 | 271.319 | 261.358 | 265.814 | 257.950 |
+| native prose analysis 1 MB | 4 | 251.789 | 235.405 | 246.809 | **230.031** |
+| native prose composed 1 MB | 4 | 347.865 | 331.350 | 341.574 | **326.894** |
+| native prose composed 100 kB | 4 | 34.406 | 32.784 | 33.980 | 32.227 |
+| native code composed 100 kB | 4 | 8.913 | 8.462 | 8.823 | 8.380 |
+| compatibility analysis 1 MB | 4 | 104.333 | 106.037 | 104.399 | 104.071 |
+
+With headings on, four-worker 1-MB native prose uses **2.3% less analysis time /
+1.3% less composed time** than `b78a3a7` in this campaign. The one-worker route
+improves 1.9%, two workers 1.3%; this does not establish full restoration against
+the earlier word-only binary. The original synchronous worker-zero path does
+not execute the changed getter; its roughly 0.6% movement is a timing/codegen
+control. Compatibility also has no eligible native stream jobs, so its observed
+difference cannot be attributed to this change. Three repetitions do not
+establish general hardware or concurrent-load acceptance.
+
+The allocation comparison isolates the intended effect with headings off as
+well as on. Four-worker 1-MB analysis falls from approximately **288 MB /
+1.747 million requests** to **279 MB / 1.628 million**; composition from
+**405 MB / 2.042 million** to **396 MB / 1.922 million**. The repeated three-ID
+array accounts for nearly all the allocation increase observed in the heading
+packet. This does not imply every remaining dispatch cost is resolved. Peak RSS
+is mixed: analysis previous off/on is **276.87 / 291.48 MiB**, new off/on
+**297.55 / 270.63 MiB**; composition **366.28 / 346.90** versus
+**348.86 / 345.76 MiB**. Every measured peak remains under its unchanged
+512/256-MiB ceiling; do not generalize a universal peak-memory improvement.
+
+Qualification passes **63 focused Linux Release tests** (59 service checks plus
+four analysis-recorder/parallel-caller checks), **24 focused Linux Debug tests**
+(seven heading, four prepared-message and thirteen parallel tests), and the full
+Linux library/spec runs: **655 flagged Release / 654 normal Debug tests**.
+All protected 652 CommonMark and 672 GFM IDs remain unchanged. Three normal
+flag-off development-tool tests pass. All **45 complete reports** match
+independent original hashes, including actual worker/control checks. Final
+source/pin/driver/product identities also pass after the additional builds.
+No Mac builds or tests run for this packet; fresh TSan, DocC/API, minimum Swift
+and target-platform qualification remain deferred or open as stated above.
+
+**Decision:** retain the direct ID comparisons for the controlled allocation
+reduction and observed native latency benefit. The discarded typed parent-page
+change is absent from the final source. Next refresh focused four-worker
+analysis/composed phase attribution on this source before choosing another
+metrics, duplicate-preparation or broad-window optimization. Keep worker/window/
+page limits and the original serial API. Both **200-ms targets remain open**:
+this selected run is about 30.0 ms above the analysis target and 126.9 ms above
+the composed target. Full release, minimum Swift/OS/device and concurrent-request
+acceptance remain open. Raw reports are preserved in a compressed archive on
+PowerG5 and locally with SHA-256 manifests; only small metadata/logs are extracted
+on the Mac.

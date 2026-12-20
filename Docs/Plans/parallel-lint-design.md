@@ -217,7 +217,11 @@ parent commit keep their original bounds. `completionHeadings = false` retains
 the previous eligibility set in the same binary; public synchronous analysis
 is unchanged. See the [heading packet](analysis-phases.md#bounded-completion-heading-workers--20-december-2026)
 for qualification and measured controls. All original rules
-and configuration inputs stay enabled. `broadRules = false` retains the narrow
+and configuration inputs stay enabled. The follow-up stream eligibility getter
+compares its three original IDs directly, preserving the per-item guard without
+allocating a temporary array on every call; see the
+[stream packet](analysis-phases.md#stream-eligibility-allocation-experiment--20-december-2026).
+`broadRules = false` retains the narrow
 four-rule development route; the public synchronous analyzer stays serial.
 
 At the first eligible broad rule the coordinator snapshots common structural,

@@ -1748,6 +1748,25 @@ typed dispatch/parent-page bookkeeping before attributing the full switch gain.
 The [heading packet](Plans/analysis-phases.md#bounded-completion-heading-workers--20-december-2026)
 records all controls, sources, memory and qualification limits. Public defaults,
 the 200-ms targets and release acceptance remain open.
+A PowerG5-only follow-up isolates the repeated three-ID array in the per-item
+stream eligibility getter. A discarded typed parent-page trial did not remove
+the allocation increase. The retained one-file source (`79aea35c`, 323 inputs)
+uses the same three equality checks in the same order without constructing the
+array; all other paths and bounds stay unchanged. A 96-process native comparison
+uses old/new heading binaries each with headings off/on. With headings on,
+four-worker 1-MB analysis is **230.031 versus 235.405 ms**, composition **326.894
+versus 331.350 ms** (about 2.3% / 1.3% less time). Gross allocation traffic falls
+about 9 MB / 119–120 thousand requests per operation, with all measured RSS
+ceilings passing; peak memory is mixed. The
+[stream eligibility packet](Plans/analysis-phases.md#stream-eligibility-allocation-experiment--20-december-2026)
+records raw evidence and the initial rejection. Linux qualification passes
+63 focused Release and 24 focused Debug tests, 655 flagged Release / 654 normal
+Debug library/spec tests, three normal tool controls and 45 full-report hash
+matches, with source/product/pin/driver identities preserved. Fresh macOS,
+TSan, DocC/API runs are deferred under the owner's PowerG5-only request; DocC is
+not on that host's path. Next refresh focused four-worker phase attribution on
+the retained source. Public defaults, both 200-ms targets and release acceptance
+remain open.
 The 12 original measured time failures and fresh
 off-control precision qualification remain acceptance work.
 Recheck affected frozen cases after fixes; do not change inputs or approved ceilings

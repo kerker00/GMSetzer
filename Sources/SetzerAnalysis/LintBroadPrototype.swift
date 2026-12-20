@@ -63,7 +63,8 @@ struct LintBroadJob: Sendable {
     var needsMetrics: Bool { recommended?.prototypeNeedsMetrics(setting) == true }
     var streams: Bool {
         guard recommended != nil else { return false }
-        return [.lineContinuationBreak, .hardBreakSpaces, .flavorCompatibility].contains(setting.id)
+        return setting.id == .lineContinuationBreak || setting.id == .hardBreakSpaces
+            || setting.id == .flavorCompatibility
     }
     private var streamRule: RecommendedRule {
         guard streams, let rule = recommended else { preconditionFailure("Only audited single-item streams have cursors") }

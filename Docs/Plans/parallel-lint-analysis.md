@@ -94,6 +94,20 @@ measured peak-memory ceilings still pass. Retain the heading experiment and next
 isolate its representation/parent-page bookkeeping cost using the same three-way
 controls. Do not credit the full switch difference as net gain or declare either
 200-ms target passed. See the [heading packet](analysis-phases.md#bounded-completion-heading-workers--20-december-2026).
+The PowerG5-only follow-up isolates the per-item three-ID array in stream
+eligibility, after rejecting a typed parent-page trial for unchanged allocation
+traffic. Direct ID checks retain behavior and remove roughly 9 MB / 119–120
+thousand requests per 1-MB operation. In 96 native measured processes, old/new
+heading binaries each have headings off/on. Four-worker 1-MB analysis/composition
+with headings on is **230.031 / 326.894 ms**, against fresh preserved controls at
+**235.405 / 331.350 ms** (about 2.3% / 1.3% less time). All measured RSS ceilings
+pass; peak memory is mixed. Linux qualification passes 63 focused Release,
+24 focused Debug, 655 flagged Release / 654 normal Debug library/spec tests,
+three normal tool controls and 45 full-report matches. Fresh macOS/TSan/DocC/API
+runs are deferred under the owner's request; details are recorded in the
+[stream packet](analysis-phases.md#stream-eligibility-allocation-experiment--20-december-2026).
+Retain the direct checks and next refresh focused four-worker phase attribution
+before selecting another kernel/window change. The 200-ms targets remain open.
 Historical checkpoints below retain their original observation dates.
 Prepared on 18 December 2026 for a new session. Project documentation is English;
 communicate with the owner in German. This file is the restart entry point.
