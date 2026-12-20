@@ -11,12 +11,18 @@ struct PrototypeControlTests {
         #expect(try ReleaseLintWorkload.wordRepetitionOverride(nil) == nil)
         #expect(try ReleaseLintWorkload.wordRepetitionOverride("0") == false)
         #expect(try ReleaseLintWorkload.wordRepetitionOverride("1") == true)
+        #expect(try ReleaseLintWorkload.completionHeadingsOverride(nil) == nil)
+        #expect(try ReleaseLintWorkload.completionHeadingsOverride("0") == false)
+        #expect(try ReleaseLintWorkload.completionHeadingsOverride("1") == true)
         for value in ["", "true", "false", "01", " 1", "1 ", "2"] {
             #expect(throws: ReleaseLintWorkload.Failure.self) {
                 try ReleaseLintWorkload.preparedMessagesOverride(value)
             }
             #expect(throws: ReleaseLintWorkload.Failure.self) {
                 try ReleaseLintWorkload.wordRepetitionOverride(value)
+            }
+            #expect(throws: ReleaseLintWorkload.Failure.self) {
+                try ReleaseLintWorkload.completionHeadingsOverride(value)
             }
         }
     }
@@ -30,12 +36,22 @@ struct PrototypeControlTests {
                 #expect(throws: ReleaseLintWorkload.Failure.self) {
                     try ReleaseLintWorkload.make(id, wordRepetition: enabled)
                 }
+                #expect(throws: ReleaseLintWorkload.Failure.self) {
+                    try ReleaseLintWorkload.make(id, completionHeadings: enabled)
+                }
             }
         }
 #if !GMSETZER_PREPARED_MESSAGES_PROTOTYPE || !GMSETZER_LINT_PROTOTYPE
         for enabled in [false, true] {
             #expect(throws: ReleaseLintWorkload.Failure.self) {
                 try ReleaseLintWorkload.make("native-prose.analysis.100000", preparedMessages: enabled)
+            }
+        }
+#endif
+#if !GMSETZER_COMPLETION_HEADINGS_PROTOTYPE || !GMSETZER_LINT_PROTOTYPE
+        for enabled in [false, true] {
+            #expect(throws: ReleaseLintWorkload.Failure.self) {
+                try ReleaseLintWorkload.make("native-prose.analysis.100000", completionHeadings: enabled)
             }
         }
 #endif

@@ -1721,12 +1721,33 @@ measurements. Four-worker 1-MB recorder overhead is about 4.6% for analysis and
 they overlap and must not be added. Parsing remains about 86 ms in composition,
 with indices/outline about 3 ms combined. The
 [refresh packet](Plans/analysis-phases.md#current-source-phase-refresh--20-december-2026)
-records scope, observer cost, window membership and channel waits. Next prototype
-an explicit allowlist of six pure `CompletionRule` heading checks in the existing
-bounded pool; their current serial envelopes sum to about 17 ms, which is not
+records scope, observer cost, window membership and channel waits. That checkpoint
+selects an explicit allowlist of six pure `CompletionRule` heading checks in the
+existing bounded pool; their serial envelopes sum to about 17 ms, which is not
 predicted savings. Generated/project/custom/callback checks remain serial and
 all worker/window/page/error/cancellation limits stay fixed. No runtime gain,
 public integration/default change or release verdict is established by profiling.
+The following completion-heading packet now admits exactly those six audited
+native document-scope checks to the same pool, with unexpected related workspace
+state forcing an uncommitted serial retry. Its 323-input source archive
+(`d8707770`) passes 59 focused macOS/Linux Release tests, four additional macOS
+recorder/parallel-caller tests and 49 macOS TSan tests; macOS library/spec runs
+pass 655 flagged Release / 654 normal Debug, normal tool controls three,
+repository tools 116, six DocC catalogs and the frozen API check. Forty-five
+full reports retain original hashes. A three-way, 72-process native comparison
+uses unchanged frozen cases and the same new binary with the switch off/on,
+plus the preserved word-packet binary. Four-worker 1-MB analysis is **235.536 ms**
+and composition **330.564 ms**, against previous-binary **243.401 / 339.476 ms**:
+about **3.2% / 2.6% less net time**. The larger same-binary switch effect
+(6.5% / 4.8%) includes overhead introduced by the representation change: the
+disabled control is about 8.4 / 7.6 ms slower than the previous binary. Gross
+allocation traffic rises about 9 MB / 120 thousand requests per operation, and
+the one-worker native route regresses about 2.8%; peak RSS is mixed but all
+measured ceilings pass. Retain the allowlist experimentally and next isolate
+typed dispatch/parent-page bookkeeping before attributing the full switch gain.
+The [heading packet](Plans/analysis-phases.md#bounded-completion-heading-workers--20-december-2026)
+records all controls, sources, memory and qualification limits. Public defaults,
+the 200-ms targets and release acceptance remain open.
 The 12 original measured time failures and fresh
 off-control precision qualification remain acceptance work.
 Recheck affected frozen cases after fixes; do not change inputs or approved ceilings

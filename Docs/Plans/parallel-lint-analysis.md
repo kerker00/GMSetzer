@@ -67,8 +67,8 @@ is fixed on. Qualification includes 52 focused macOS/Linux Release tests,
 38 macOS TSan tests, 45 original reports and 48 measured processes. Original
 fold/cache/work limits and first-occurrence ranges remain; composed peak RSS
 rises from 357.83 to 374.36 MiB, within the measured ceiling. Retain the kernel
-experimentally, with its oracle selectable. Next refresh phase attribution on
-the current source; do not assume earlier intervals still locate the critical
+experimentally, with its oracle selectable. The next checkpoint refreshes phase
+attribution on that source; earlier intervals alone do not locate its critical
 path. See the [word packet](analysis-phases.md#bounded-word-repetition-counters--20-december-2026).
 The current-source phase refresh is complete: 56 focused macOS/Linux Release
 tests, 42 macOS TSan tests, 96 diagnostic processes/480 samples and 17 original
@@ -76,11 +76,24 @@ report/eight document matches. Current four-worker 1-MB inclusive intervals are
 about 23 ms metrics, 18 ms duplicates and 116 ms broad windows; final report
 validation is 0.24 ms. Composition still includes about 86 ms parsing. These are
 overlapping system-allocator diagnostics, not new service measurements; recorder
-overhead is about 4.6% / 5.2% for analysis/composition. Next prototype an explicit
-allowlist for the six pure `CompletionRule` heading checks in the same bounded
-pool, preserving callbacks, generated/project barriers and logical commit.
+overhead is about 4.6% / 5.2% for analysis/composition. That checkpoint selects an
+explicit allowlist for the six pure `CompletionRule` heading checks in the same
+bounded pool, preserving callbacks, generated/project barriers and logical commit.
 Their roughly 17-ms serial envelope is an opportunity to test, not predicted
 savings. See the [refresh packet](analysis-phases.md#current-source-phase-refresh--20-december-2026).
+The six-heading allowlist is now implemented behind its own prototype flag.
+Qualification passes 59 focused macOS/Linux Release tests, four further macOS
+recorder tests and 49 macOS TSan tests, plus macOS library/spec/docs/API checks.
+Forty-five full reports retain original hashes. In 72 native measured processes,
+four-worker 1-MB analysis/composition reaches **235.536 / 330.564 ms**, against
+the preserved previous binary at **243.401 / 339.476 ms** (net 3.2% / 2.6% less
+time). The same-binary switch effect is larger, 6.5% / 4.8%, because the new
+disabled route itself costs about 8.4 / 7.6 ms more. Gross allocation traffic
+rises about 9 MB / 120 thousand requests, and one worker regresses about 2.8%;
+measured peak-memory ceilings still pass. Retain the heading experiment and next
+isolate its representation/parent-page bookkeeping cost using the same three-way
+controls. Do not credit the full switch difference as net gain or declare either
+200-ms target passed. See the [heading packet](analysis-phases.md#bounded-completion-heading-workers--20-december-2026).
 Historical checkpoints below retain their original observation dates.
 Prepared on 18 December 2026 for a new session. Project documentation is English;
 communicate with the owner in German. This file is the restart entry point.

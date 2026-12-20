@@ -16,11 +16,13 @@ let benchmarks: @Sendable () -> Void = {
     }
     let prepared = try! ReleaseLintWorkload.preparedMessagesOverride(environment["GMSETZER_PROTOTYPE_PREPARED_MESSAGES"])
     let words = try! ReleaseLintWorkload.wordRepetitionOverride(environment["GMSETZER_PROTOTYPE_WORD_REPETITION"])
-    let operation = try! ReleaseLintWorkload.make(id, preparedMessages: prepared, wordRepetition: words)
+    let headings = try! ReleaseLintWorkload.completionHeadingsOverride(environment["GMSETZER_PROTOTYPE_COMPLETION_HEADINGS"])
+    let operation = try! ReleaseLintWorkload.make(id, preparedMessages: prepared, wordRepetition: words, completionHeadings: headings)
     let selected = prepared.map { $0 ? "1" : "0" } ?? "default"
     let selectedWords = words.map { $0 ? "1" : "0" } ?? "default"
+    let selectedHeadings = headings.map { $0 ? "1" : "0" } ?? "default"
     let settings = Benchmark.Configuration(metrics: [.wallClock, .mallocCountTotal, .mallocBytesCount],
-        tags: ["id": id, "workers": String(workers), "scope": "experimental-async", "preparedMessages": selected, "wordRepetition": selectedWords],
+        tags: ["id": id, "workers": String(workers), "scope": "experimental-async", "preparedMessages": selected, "wordRepetition": selectedWords, "completionHeadings": selectedHeadings],
         warmupIterations: 1, maxDuration: .seconds(5), maxIterations: 10_000)
     if let path = environment["GMSETZER_RELEASE_INVENTORY"] {
         try! JSONSerialization.data(withJSONObject: [operation.inventory], options: [.prettyPrinted, .sortedKeys])
@@ -28,7 +30,7 @@ let benchmarks: @Sendable () -> Void = {
     }
     if let path = environment["GMSETZER_PROTOTYPE_RECEIPT"] {
         try! JSONSerialization.data(withJSONObject: ["case": id, "workers": String(workers),
-            "preparedMessagesOverride": selected, "wordRepetitionOverride": selectedWords], options: [.prettyPrinted, .sortedKeys])
+            "preparedMessagesOverride": selected, "wordRepetitionOverride": selectedWords, "completionHeadingsOverride": selectedHeadings], options: [.prettyPrinted, .sortedKeys])
             .write(to: URL(fileURLWithPath: path), options: .atomic)
     }
     if workers == 0 {

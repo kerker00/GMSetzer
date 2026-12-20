@@ -80,13 +80,12 @@ extension LintAnalyzer {
             while position < ordered.count {
                 let (rule, setting) = ordered[position]
                 if options.broadRules, completeness != .cancelled, completeness != .directiveLimitReached,
-                   let kernel = rule as? RecommendedRule, kernel.isBroadPrototypeRule, setting.profile == .native {
-                    var jobs: [LintBroadJob] = []
+                   let first = LintBroadJob.select(rule, setting: setting, options: options) {
+                    var jobs = [first]
                     let window = min(16, max(1, options.windowSize))
-                    for entry in ordered[position..<min(position + window, ordered.count)] {
-                        guard let kernel = entry.rule as? RecommendedRule, kernel.isBroadPrototypeRule,
-                              entry.setting.profile == .native else { break }
-                        jobs.append(.init(rule: kernel, setting: entry.setting))
+                    for entry in ordered[(position + 1)..<min(position + window, ordered.count)] {
+                        guard let job = LintBroadJob.select(entry.rule, setting: entry.setting, options: options) else { break }
+                        jobs.append(job)
                     }
                     do {
                         guard !control.isCancelled() else { throw LintStop.cancelled }

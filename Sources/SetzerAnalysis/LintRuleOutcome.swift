@@ -33,6 +33,9 @@ struct LintPrototypeOptions: Sendable {
 #if GMSETZER_WORD_REPETITION_PROTOTYPE
     var wordRepetition = true
 #endif
+#if GMSETZER_COMPLETION_HEADINGS_PROTOTYPE
+    var completionHeadings = true
+#endif
     var trace: (@Sendable (String, Duration) -> Void)?
     func control(_ cancellation: LintPrototypeCancellation) -> LintRunControl {
         var control = LintRunControl()

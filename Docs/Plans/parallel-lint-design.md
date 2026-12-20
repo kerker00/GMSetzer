@@ -204,7 +204,19 @@ The next implementation (after `2f84965`, source receipt in ignored
 `.artifacts/parallel-lint/broad/archives.json`) expands the default internal
 prototype to native `RecommendedRule` implementations except front-matter
 rules, duplicate metadata keys and token-budget callbacks. Legacy, arbitrary
-custom rules, ProjectRule and CompletionRule remain serial. All original rules
+custom rules, ProjectRule and CompletionRule remain serial in that packet.
+The separately flagged 20 December heading experiment admits only six audited,
+actual document-scope `CompletionRule` implementations: filename title, first
+heading level, thematic-break adjacency, capitalization, inline formatting and
+heading-like paragraphs. It adds a typed job variant to the existing pool;
+all other completion/generated checks and arbitrary custom rules remain serial.
+An unexpected nonempty workspace-related side channel discards the whole
+uncommitted outcome and selects the original serial dispatcher, including when
+an error follows the side effect. Existing workers, windows, channels and logical
+parent commit keep their original bounds. `completionHeadings = false` retains
+the previous eligibility set in the same binary; public synchronous analysis
+is unchanged. See the [heading packet](analysis-phases.md#bounded-completion-heading-workers--20-december-2026)
+for qualification and measured controls. All original rules
 and configuration inputs stay enabled. `broadRules = false` retains the narrow
 four-rule development route; the public synchronous analyzer stays serial.
 

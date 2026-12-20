@@ -26,16 +26,79 @@ extension RecommendedRule {
 }
 
 struct LintBroadJob: Sendable {
-    let rule: RecommendedRule
+    private enum Kernel: Sendable {
+        case recommended(RecommendedRule)
+#if GMSETZER_COMPLETION_HEADINGS_PROTOTYPE
+        case completion(CompletionRule)
+#endif
+    }
+    private let kernel: Kernel
     let setting: LintEffectiveRule
-    var streams: Bool { rule.id == .lineContinuationBreak || rule.id == .hardBreakSpaces || rule.id == .flavorCompatibility }
+    init(rule: RecommendedRule, setting: LintEffectiveRule) { kernel = .recommended(rule); self.setting = setting }
+#if GMSETZER_COMPLETION_HEADINGS_PROTOTYPE
+    init(rule: CompletionRule, setting: LintEffectiveRule) { kernel = .completion(rule); self.setting = setting }
+#endif
+    var rule: any LintRule {
+        switch kernel {
+        case .recommended(let rule): rule
+#if GMSETZER_COMPLETION_HEADINGS_PROTOTYPE
+        case .completion(let rule): rule
+#endif
+        }
+    }
+    private var recommended: RecommendedRule? {
+        if case .recommended(let rule) = kernel { return rule }
+        return nil
+    }
+    static func select(_ rule: any LintRule, setting: LintEffectiveRule, options: LintPrototypeOptions) -> Self? {
+        guard setting.profile == .native else { return nil }
+        if let rule = rule as? RecommendedRule, rule.isBroadPrototypeRule { return .init(rule: rule, setting: setting) }
+#if GMSETZER_COMPLETION_HEADINGS_PROTOTYPE
+        if options.completionHeadings, let rule = rule as? CompletionRule, rule.isHeadingPrototypeRule {
+            return .init(rule: rule, setting: setting)
+        }
+#endif
+        return nil
+    }
+    var needsMetrics: Bool { recommended?.prototypeNeedsMetrics(setting) == true }
+    var streams: Bool {
+        guard recommended != nil else { return false }
+        return [.lineContinuationBreak, .hardBreakSpaces, .flavorCompatibility].contains(setting.id)
+    }
+    private var streamRule: RecommendedRule {
+        guard streams, let rule = recommended else { preconditionFailure("Only audited single-item streams have cursors") }
+        return rule
+    }
+#if GMSETZER_PREPARED_MESSAGES_PROTOTYPE
+    var streamMessages: LintPreparedRuleMessages? { streams ? LintPreparedRuleMessages(streamRule) : nil }
+#endif
+    func check(_ walk: LintWalk, options: LintPrototypeOptions, sink: inout LintSink) throws {
+        switch kernel {
+        case .recommended(let rule):
+#if GMSETZER_WORD_REPETITION_PROTOTYPE
+            if options.wordRepetition, rule.id == .wordRepetition, setting.profile == .native {
+                try rule.wordRepetitionPrototype(walk.recommended, setting, &sink)
+            } else { try rule.check(walk, setting: setting, into: &sink) }
+#else
+            try rule.check(walk, setting: setting, into: &sink)
+#endif
+#if GMSETZER_COMPLETION_HEADINGS_PROTOTYPE
+        case .completion(let rule):
+            options.trace?("completion-heading-worker:" + setting.id.rawValue, .zero)
+            try rule.check(walk, setting: setting, into: &sink)
+#endif
+        }
+    }
+    func prepareStream(_ facts: RecommendedFacts) throws {
+        if setting.id == .flavorCompatibility { try streamRule.codeHTMLPrerequisites(facts, setting) }
+    }
 
     func nodes(_ facts: RecommendedFacts) -> [Int] {
-        rule.id == .flavorCompatibility ? facts.indices : facts.nodes(rule.id == .hardBreakSpaces ? .hardBreak : .softBreak)
+        setting.id == .flavorCompatibility ? facts.indices : facts.nodes(setting.id == .hardBreakSpaces ? .hardBreak : .softBreak)
     }
     func item(_ index: Int, facts: RecommendedFacts, policy: RecommendedRule.FlavorPolicy, sink: inout LintSink) throws {
-        if rule.id == .flavorCompatibility { try rule.flavorItem(facts, setting, &sink, index: index, policy: policy) }
-        else { try rule.breakSpaceItem(facts, setting, &sink, index: index) }
+        if setting.id == .flavorCompatibility { try streamRule.flavorItem(facts, setting, &sink, index: index, policy: policy) }
+        else { try streamRule.breakSpaceItem(facts, setting, &sink, index: index) }
     }
     func remainder(from cursor: Int, facts: RecommendedFacts, sink: inout LintSink) throws {
         let values = nodes(facts), policy = RecommendedRule.FlavorPolicy(setting)
@@ -103,7 +166,7 @@ enum LintBroadPrototype {
         defer { producerTimer.stop() }
 #endif
 #if GMSETZER_PREPARED_MESSAGES_PROTOTYPE
-        let messages = options.preparedMessages && job.streams ? LintPreparedRuleMessages(job.rule) : nil
+        let messages = options.preparedMessages ? job.streamMessages : nil
 #endif
         func freshSink() -> LintSink {
             var sink = LintSink(source: walk.document.source, limit: 0, isCancelled: isCancelled)
@@ -115,25 +178,20 @@ enum LintBroadPrototype {
         }
         var sink = freshSink()
         guard job.streams else {
-            let outcome: LintRuleOutcome
+            var outcome: LintRuleOutcome
             do {
 #if GMSETZER_ANALYSIS_PROBE
                 let timer = AnalysisProbeTimer("rule-compute-inclusive", rule: job.setting.id.rawValue)
                 defer { timer.stop() }
 #endif
-#if GMSETZER_WORD_REPETITION_PROTOTYPE
-                if options.wordRepetition, job.rule.id == .wordRepetition, job.setting.profile == .native {
-                    try job.rule.wordRepetitionPrototype(walk.recommended, job.setting, &sink)
-                } else {
-                    try job.rule.check(walk, setting: job.setting, into: &sink)
-                }
-#else
-                try job.rule.check(walk, setting: job.setting, into: &sink)
-#endif
+                try job.check(walk, options: options, sink: &sink)
                 outcome = .init(findings: sink.findings, terminal: nil, overflow: false)
             } catch is LintCandidateBudget.Stop {
                 outcome = .init(findings: [], terminal: nil, overflow: true)
             } catch { outcome = .failed(error, sink: sink) }
+#if GMSETZER_COMPLETION_HEADINGS_PROTOTYPE
+            outcome = serialRetryIfRelated(outcome, sink: sink)
+#endif
             _ = await channel.send(.init(outcome: outcome, finished: true))
             return
         }
@@ -144,7 +202,7 @@ enum LintBroadPrototype {
 #endif
         do {
             // Exactly the prerequisite used by the original dispatcher.
-            if job.rule.id == .flavorCompatibility { try job.rule.codeHTMLPrerequisites(facts, job.setting) }
+            try job.prepareStream(facts)
             let values = job.nodes(facts), policy = RecommendedRule.FlavorPolicy(job.setting)
             var cursor = 0
 #if GMSETZER_ANALYSIS_PROBE

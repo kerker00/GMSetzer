@@ -22,7 +22,8 @@ let arguments = Array(CommandLine.arguments.dropFirst())
 guard arguments.count == 3, let workers = Int(arguments[1]), [0, 1, 2, 4].contains(workers) else { throw Failure.arguments }
 let prepared = try ReleaseLintWorkload.preparedMessagesOverride(ProcessInfo.processInfo.environment["GMSETZER_PROTOTYPE_PREPARED_MESSAGES"])
 let words = try ReleaseLintWorkload.wordRepetitionOverride(ProcessInfo.processInfo.environment["GMSETZER_PROTOTYPE_WORD_REPETITION"])
-let operation = try ReleaseLintWorkload.make(arguments[0], preparedMessages: prepared, wordRepetition: words)
+let headings = try ReleaseLintWorkload.completionHeadingsOverride(ProcessInfo.processInfo.environment["GMSETZER_PROTOTYPE_COMPLETION_HEADINGS"])
+let operation = try ReleaseLintWorkload.make(arguments[0], preparedMessages: prepared, wordRepetition: words, completionHeadings: headings)
 let output = URL(fileURLWithPath: arguments[2], isDirectory: true)
 try FileManager.default.createDirectory(at: output, withIntermediateDirectories: false)
 let oracle = try snapshot(operation.run())
@@ -44,5 +45,6 @@ try JSONSerialization.data(withJSONObject: phases.milliseconds(), options: [.pre
     .write(to: output.appendingPathComponent("phases.json"), options: .withoutOverwriting)
 try JSONSerialization.data(withJSONObject: ["case": arguments[0], "workers": String(workers),
     "preparedMessagesOverride": prepared.map { $0 ? "1" : "0" } ?? "default",
-    "wordRepetitionOverride": words.map { $0 ? "1" : "0" } ?? "default"], options: [.prettyPrinted, .sortedKeys])
+    "wordRepetitionOverride": words.map { $0 ? "1" : "0" } ?? "default",
+    "completionHeadingsOverride": headings.map { $0 ? "1" : "0" } ?? "default"], options: [.prettyPrinted, .sortedKeys])
     .write(to: output.appendingPathComponent("prototype-controls.json"), options: .withoutOverwriting)

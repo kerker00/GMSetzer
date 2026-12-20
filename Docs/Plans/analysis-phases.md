@@ -1089,8 +1089,8 @@ question, not a measured benefit from increasing the window bound.
 
 ### Next bounded experiment
 
-Six `CompletionRule` heading checks currently remain serial because the broad
-pilot accepts `RecommendedRule` only. Their serial envelopes sum to about 17 ms:
+At this profiling checkpoint, six `CompletionRule` heading checks remain serial
+because the broad pilot accepts `RecommendedRule` only. Their serial envelopes sum to about 17 ms:
 `heading-after-thematic-break` 9.115 ms, `heading-like-paragraph` 4.371 ms,
 `heading-capitalization` 3.543 ms, `heading-formatting` 0.325 ms and negligible
 filename/first-level checks. Source inspection of `RemainingHeadingRules.swift`
@@ -1122,3 +1122,115 @@ Tools/.build/release/AnalysisPhaseProbe 1000000 verify 4 1 .artifacts/phase-veri
 Tools/.build/release/AnalysisPhaseProbe 1000000 baseline 4 5 .artifacts/phase-baseline composed
 Tools/.build/release/AnalysisPhaseProbe 1000000 phases 4 5 .artifacts/phase-recorded composed
 ```
+
+
+## Bounded completion heading workers — 20 December 2026
+
+The next source adds `GMSETZER_COMPLETION_HEADINGS_PROTOTYPE` to the word
+packet's nine service flags. `LintBroadJob` now has typed RecommendedRule and
+CompletionRule variants; only actual native document-scope completion rules
+with these six IDs are newly eligible: `file-name-heading`, `first-heading-level`,
+`heading-after-thematic-break`, `heading-capitalization`, `heading-formatting`
+and `heading-like-paragraph`. Original rule bodies, source text, options and
+polls remain unchanged. Generated/project/custom/callback checks remain serial.
+The shared reservation still caps workers at four, each window at sixteen jobs,
+and speculative pages at 256 findings/64 KiB logical payload. Findings, limits,
+directives and errors commit in original logical order. Any unexpected related
+workspace state forces a wholly uncommitted serial retry; the transport cannot
+silently lose that state, including on an error path.
+
+The development tools capture strict `GMSETZER_PROTOTYPE_COMPLETION_HEADINGS=0|1`
+at startup. Absence preserves the internal flagged default; explicit controls
+fail when the feature is unavailable or the workload family cannot use it.
+`completionHeadingsOverride` joins the other controls in separate receipts and
+benchmark tags, without changing frozen case inventories. Separate probes record
+the resolved switch and actual `completion-heading-worker:<id>` execution;
+measured operations pass no trace. The public synchronous operation and worker
+zero retain the original serial path. `completionHeadings = false` retains
+previous rule eligibility in the same binary; a separately preserved word-packet
+binary controls for overhead introduced by the typed job representation.
+
+The 323-input archive is `d8707770fa5ee476c56b43b96fbff388b64ca86b55426213cb9d68660ffc346d`.
+Raw inputs, source/product identities, control receipts, full reports and logs
+remain in ignored `.artifacts/completion-headings/`. Seven deliberate tests
+cover positive findings for every allowed rule, Unicode/options, windows and
+page/finding caps, directives, terminal unsupported syntax, both million-byte
+projection limits, the workspace-side-channel retry, arbitrary cancellation
+observer poll order and the full frozen 1-MB native report across workers
+1/2/4 with the switch default/off/on. Qualification passes **59 focused Release
+tests on macOS and Linux**. Four existing analysis-recorder tests also pass on
+macOS with all eleven flags, including concurrent callers and named-window/page
+pairing. **49 macOS TSan tests** pass (45 service-flag checks plus those four
+recorder checks). macOS library/spec runs pass **655 flagged Release / 654 normal
+Debug** tests, with all protected 652 CommonMark and 672 GFM IDs unchanged.
+Three normal tool control tests, 116 repository-tool tests, six DocC archives
+and the frozen **1545-declaration/six-module** API check pass. Linux runs here
+are the 59 focused development-tool tests and full-output controls, not another
+complete library/spec matrix or minimum-Swift qualification.
+
+### Native service comparison
+
+The existing native x86_64 PowerG5 host runs Swift 6.4.3 on CachyOS/Linux
+7.3.6-3 with the unchanged four-core i5-6600K and dependency pins. No analysis
+recorder is compiled into measured binaries. The retained BenchmarkTool driver
+is `07dde4d1`; the candidate benchmark/probe products are `b4a26b8d` /
+`b17f1b80`, with matching malloc interposer `63ef370f`. The preserved word-packet
+benchmark `c43d733c` controls for the job representation change; its source is
+`542fd7f`. The service candidate is the 323-input archive above, based on the
+phase-refresh source `5f60ad9`, with five changed library inputs. Source, pins,
+products, driver, all frozen inventories and control receipts pass final identity
+checks. Forty-five complete reports match independent original hashes, and the
+probe verifies that only eligible native cases actually execute the six workers.
+
+The campaign uses **72 separate measurement processes**: five frozen cases,
+analysis workers 0/1/2/4 and the other four cases at four workers, three controls
+(old binary / new disabled / new enabled), and three repetitions in varied
+order. Prepared messages and word counters are fixed on. Worker zero always
+uses the untouched synchronous operation. Warmup one, five-second maximum,
+10,000-iteration maximum and 180-second process timeout remain fixed; the
+35-case contract stays `9aca8d6e`. Each number below is the median of three
+process wall-clock P50s in milliseconds, not a phase-timer result.
+
+| Frozen case | Workers | Previous binary | New disabled | New enabled |
+| --- | ---: | ---: | ---: | ---: |
+| native prose analysis 1 MB | 0 | 374.866 | 376.177 | 376.439 |
+| native prose analysis 1 MB | 1 | 354.157 | 365.429 | 364.118 |
+| native prose analysis 1 MB | 2 | 261.751 | 271.057 | 259.785 |
+| native prose analysis 1 MB | 4 | 243.401 | 251.789 | **235.536** |
+| native prose composed 1 MB | 4 | 339.476 | 347.079 | **330.564** |
+| native prose composed 100 kB | 4 | 33.587 | 34.374 | 33.047 |
+| native code composed 100 kB | 4 | 8.733 | 8.897 | 8.503 |
+| compatibility analysis 1 MB | 4 | 105.644 | 106.168 | 104.006 |
+
+For four-worker 1-MB native prose, the same-binary switch saves about **6.5% /
+4.8%** analysis/composed time. The honest net gain against the preserved previous
+binary is smaller: **3.2% / 2.6%**. The new disabled binary itself costs about
+8.4 / 7.6 ms more than the previous one. The one-worker native route regresses
+about 2.8%; two workers gain only 0.8%. Worker-zero movement is a timing/codegen
+control, not an algorithmic gain. Compatibility has no eligible completion jobs;
+its observed spread is a negative control and cannot be credited to heading
+parallelism. Three repetitions are engineering observations, not a general
+hardware/concurrent-load confidence claim.
+
+Gross allocation traffic exposes remaining overhead: four-worker 1-MB analysis
+rises from about **279 MB / 1.627 million requests** to **288 MB / 1.747 million**;
+composition rises from **396 MB / 1.922 million** to **405 MB / 2.042 million**.
+The disabled and enabled new routes have the same rounded allocation totals.
+Peak RSS is mixed: analysis previous/off/on is **302.00 / 282.19 / 293.84 MiB**;
+composition **393.25 / 356.32 / 352.37 MiB**. All measured process peaks remain
+below the corresponding unchanged 512/256-MiB ceilings. These are peak-memory
+observations, not an allocation or universal memory improvement.
+
+**Decision:** retain the six-rule allowlist experimentally for the measured
+net four-worker benefit, while keeping its off control and the original serial
+API. Next isolate and remove the representation/parent-page bookkeeping cost
+revealed by the disabled control before claiming the full switch gain. Audit
+typed dispatch, existential `job.rule` access at page commit/translation checks,
+and repeated stream getters; the current evidence does not establish which is
+responsible. Reuse the same bounded execution and three-way controls. Do not
+start by increasing worker/window/page limits. Metrics, duplicate preparation
+and parser attribution remain subsequent options. The **200-ms targets are still
+open**, by about 35.5 ms analysis and 130.6 ms composition in this selected run.
+No public integration, minimum Swift/OS/device, concurrent-request acceptance or
+full 35-case release gate closes here. The SHA-256 manifest and full raw data
+remain outside Git.

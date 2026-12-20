@@ -156,8 +156,8 @@ final class RecommendedFacts {
 
     func seedPrototype(_ prepared: inout Prepared, jobs: [LintBroadJob], isCancelled: @escaping @Sendable () -> Bool) {
         for job in jobs {
-            if job.rule.prototypeNeedsMetrics(job.setting) { _ = Result { try metrics(isCancelled: isCancelled) } }
-            if job.rule.id == .emptySection { _ = Result { try metricSections(isCancelled: isCancelled) } }
+            if job.needsMetrics { _ = Result { try metrics(isCancelled: isCancelled) } }
+            if job.setting.id == .emptySection { _ = Result { try metricSections(isCancelled: isCancelled) } }
         }
         prepared.metrics = metricStorage; prepared.sections = metricSectionStorage
         prepared.projections = metricTextStorage; prepared.projectionUnits = metricTextUnits
@@ -167,10 +167,10 @@ final class RecommendedFacts {
     func seedMetricPrototype(_ prepared: inout Prepared, jobs: [LintBroadJob], options: LintPrototypeOptions,
                              isCancelled: @escaping @Sendable () -> Bool) async {
         for job in jobs {
-            if job.rule.prototypeNeedsMetrics(job.setting) {
+            if job.needsMetrics {
                 _ = try? await metricsPrototype(options: options, isCancelled: isCancelled)
             }
-            if job.rule.id == .emptySection { _ = Result { try metricSections(isCancelled: isCancelled) } }
+            if job.setting.id == .emptySection { _ = Result { try metricSections(isCancelled: isCancelled) } }
         }
         prepared.metrics = metricStorage; prepared.sections = metricSectionStorage
         prepared.projections = metricTextStorage; prepared.projectionUnits = metricTextUnits

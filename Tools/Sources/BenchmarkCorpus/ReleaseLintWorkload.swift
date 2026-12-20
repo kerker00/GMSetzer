@@ -97,7 +97,12 @@ public enum ReleaseLintWorkload {
         try preparedMessagesOverride(value)
     }
 
-    public static func make(_ id: String, preparedMessages: Bool? = nil, wordRepetition: Bool? = nil) throws -> Case {
+    public static func completionHeadingsOverride(_ value: String?) throws -> Bool? {
+        try preparedMessagesOverride(value)
+    }
+
+    public static func make(_ id: String, preparedMessages: Bool? = nil, wordRepetition: Bool? = nil,
+                            completionHeadings: Bool? = nil) throws -> Case {
         guard identifiers.contains(id) else { throw Failure.unknownCase }
         let parts = id.split(separator: ".").map(String.init), count = Int(parts[2])!
 #if !GMSETZER_PREPARED_MESSAGES_PROTOTYPE || !GMSETZER_LINT_PROTOTYPE
@@ -106,12 +111,15 @@ public enum ReleaseLintWorkload {
 #if !GMSETZER_WORD_REPETITION_PROTOTYPE || !GMSETZER_LINT_PROTOTYPE
         guard wordRepetition == nil else { throw Failure.prototypeControlUnavailable }
 #endif
-        guard (preparedMessages == nil && wordRepetition == nil) || ["native-prose", "native-code", "markdownlint", "recommended"].contains(parts[0])
+        #if !GMSETZER_COMPLETION_HEADINGS_PROTOTYPE || !GMSETZER_LINT_PROTOTYPE
+        guard completionHeadings == nil else { throw Failure.prototypeControlUnavailable }
+#endif
+        guard (preparedMessages == nil && wordRepetition == nil && completionHeadings == nil) || ["native-prose", "native-code", "markdownlint", "recommended"].contains(parts[0])
         else { throw Failure.prototypeControlUnavailable }
         if parts[0] == "workspace" { return try workspace(count: count, id: id) }
         if parts[0] == "fix" { return try fix(count: count, phase: parts[1], id: id) }
         return try document(family: parts[0], composed: parts[1] == "composed", bytes: count, id: id,
-                            preparedMessages: preparedMessages, wordRepetition: wordRepetition)
+                            preparedMessages: preparedMessages, wordRepetition: wordRepetition, completionHeadings: completionHeadings)
     }
 
     private static func row(_ id: String, corpus: String, source: [UInt8], configuration: String,
@@ -134,7 +142,7 @@ public enum ReleaseLintWorkload {
     }
 
     private static func document(family: String, composed: Bool, bytes: Int, id: String,
-                                 preparedMessages: Bool?, wordRepetition: Bool?) throws -> Case {
+                                 preparedMessages: Bool?, wordRepetition: Bool?, completionHeadings: Bool?) throws -> Case {
         let native = family.hasPrefix("native-")
         let text: String, corpus: String
         switch family {
@@ -187,6 +195,10 @@ public enum ReleaseLintWorkload {
 #if GMSETZER_WORD_REPETITION_PROTOTYPE
             if let wordRepetition { options.wordRepetition = wordRepetition }
             trace?(options.wordRepetition ? "word-repetition:on" : "word-repetition:off", .zero)
+#endif
+#if GMSETZER_COMPLETION_HEADINGS_PROTOTYPE
+            if let completionHeadings { options.completionHeadings = completionHeadings }
+            trace?(options.completionHeadings ? "completion-headings:on" : "completion-headings:off", .zero)
 #endif
             let document = composed ? parser.parse(text) : parsed
             if !document.diagnostics.isEmpty { throw Failure.changedResult }
