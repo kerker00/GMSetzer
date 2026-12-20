@@ -24,6 +24,9 @@ struct LintPrototypeOptions: Sendable {
     var metricMinimumRoots = 1024
     var metricBatchSize = 256
 #endif
+#if GMSETZER_RULE_SCHEDULING_PROTOTYPE
+    var dynamicScheduling = true
+#endif
     var trace: (@Sendable (String, Duration) -> Void)?
     func control(_ cancellation: LintPrototypeCancellation) -> LintRunControl {
         var control = LintRunControl()

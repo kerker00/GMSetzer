@@ -29,6 +29,16 @@ Controls vary too; composed RSS and allocation traffic rise slightly. Keep this
 modest stage experimental and next attribute broad-rule/window critical-path
 costs. The 200-ms targets and existing acceptance gates remain open; see the
 [metric packet](analysis-phases.md#bounded-metric-derivation--20-december-2026).
+A separately flagged shared ascending rule queue now improves four-worker 1-MB
+analysis/composition to **271.057 / 368.050 ms**, versus remeasured `95304e8`
+at 286.786 / 383.779 ms (about 5.5% / 4.1% less observed time). The same sixteen-job
+window and four-worker global bound remain. Qualification includes 39 focused
+macOS/Linux Release tests, 29 macOS TSan tests, 20 original reports and 42 native
+measurement processes. Composed peak RSS rises from 353.39 to 380.21 MiB; measured
+ceilings still pass. Retain the queue experimentally, with strided scheduling
+selectable, and next target work inside expensive rules. The 200-ms targets and
+remaining release gates stay open; see the
+[scheduling packet](analysis-phases.md#shared-rule-scheduling-experiment--20-december-2026).
 Historical checkpoints below retain their original observation dates.
 Prepared on 18 December 2026 for a new session. Project documentation is English;
 communicate with the owner in German. This file is the restart entry point.

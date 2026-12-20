@@ -1627,6 +1627,26 @@ with no standalone latency PR or target-acceptance claim. The
 records bounds, controls and remaining gaps. Next attribute the broad-rule/window
 critical path; the 200-ms targets, minimum Swift/OS, quiet M2, concurrent requests
 and full 35-case verdict remain open.
+The next `GMSETZER_RULE_SCHEDULING_PROTOTYPE` replaces fixed strided job
+assignment with a shared ascending queue inside the same sixteen-job windows.
+It keeps four globally bounded workers, private caches, ordered page consumption
+and existing admission/overflow/cancellation behavior; strided scheduling remains
+selectable. The 316-file source archive (`5986f358`) passes 39 focused Release
+tests on macOS/Linux, 29 macOS TSan tests, 655 flagged Release and 654 normal
+Debug library/spec tests, 116 repository-tool tests, six DocC archives and the
+frozen API check. Its 42-process native comparison against remeasured `95304e8`
+has 20 full original-report matches and passing source/product/pin/driver/
+inventory checks. Four-worker 1-MB analysis is **271.057 versus 286.786 ms**,
+composition **368.050 versus 383.779 ms** (about 5.5% / 4.1% less observed time),
+with separated baseline/candidate P50 ranges across all three repetitions.
+Serial and compatibility controls vary upward by about 0.6% / 0.7%.
+Gross allocations remain effectively unchanged, while composed peak RSS rises
+from **353.39 to 380.21 MiB**. Measured memory ceilings still pass. Keep the
+queue experimental on the ongoing integration branch; no public default or
+release verdict changes. The
+[scheduling packet](Plans/analysis-phases.md#shared-rule-scheduling-experiment--20-december-2026)
+records exact scopes, memory tradeoffs and qualification gaps. Next target the
+work within expensive rules rather than further increasing scheduling breadth.
 The 12 original measured time failures and fresh
 off-control precision qualification remain acceptance work.
 Recheck affected frozen cases after fixes; do not change inputs or approved ceilings

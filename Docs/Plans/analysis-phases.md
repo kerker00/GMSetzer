@@ -554,3 +554,106 @@ swift test --package-path Tools -c release \
   -Xswiftc -DGMSETZER_METRIC_FACTS_PROTOTYPE \
   --filter MetricFactsPrototypeTests
 ```
+
+## Shared rule scheduling experiment — 20 December 2026
+
+The next candidate addresses possible idle time inside the existing broad-rule
+windows. Strided ownership makes a worker keep its assigned subsequence even
+when other workers have finished their own subsequences. A shared ascending
+queue could let those workers claim remaining jobs earlier. This is a scheduling
+hypothesis, not a measured explanation of the entire remaining latency gap.
+
+The archived candidate adds `GMSETZER_RULE_SCHEDULING_PROTOTYPE` and an internal
+`dynamicScheduling` switch. A private standard-library `Mutex` protects only
+the next job index. The same bounded worker tasks still own private `LintWalk`
+caches and execute the original rule/stream kernels. Every job is claimed once
+in ascending index order; the parent consumes channels in original logical
+order. The earliest unfinished job is therefore either already assigned or next
+to be assigned. Backpressure from a later job cannot prevent an earlier,
+unassigned job from reaching a worker. Cancellation closes all channels before
+joining the group, as before.
+
+The existing four-worker global reservation, sixteen-job window cap, one queued
+and one producer-owned page per job, 256-candidate / 64-KiB logical page limits,
+serial overflow/oversized-item continuation and parent-owned finding/directive
+quotas are unchanged. There is no task per rule, larger window or new rule order.
+The disable switch retains the strided assignment for direct comparisons.
+Public synchronous execution and explicit serial controls are unchanged.
+
+The 316-file candidate archive in ignored `.artifacts/rule-scheduling/` has
+SHA-256 `5986f35817830ff62787f918c495ce94447c04d0224b4b8ec734095014b6fd26`.
+Two focused tests compare full 1-MB native reports with both schedulers at
+one/two/four workers and exercise sixteen mixed paged/nonpaged jobs with tiny
+page budgets. They check that each logical job terminates exactly once, pages
+remain ordered and the global reservation is restored. The existing suites
+also cover early commit failure, backpressured cancellation, suppression,
+oversized items/messages, finding limits and serial fallback. Large suites run
+in separate processes to avoid competing for the admission needed by those
+tests.
+
+The candidate passes 39 focused Release tests on macOS ARM / Swift 6.4.2 and
+Linux x86_64 / Swift 6.4.3, plus 29 macOS TSan tests (two scheduling, six metric,
+six projection and fifteen existing concurrency tests). Local flagged Release
+library/spec tests pass 655, normal flag-off Debug tests 654, repository-tool
+tests 116, all six DocC archives and the frozen 1,545-declaration API check.
+The protected 652 CommonMark and 672 GFM IDs are unchanged. These checks cover
+correctness in the tested scopes, not a performance or minimum-Swift verdict.
+
+The native job preserves and remeasures the `95304e8` metric-stage products
+(archive `68da8294`) as its baseline. Both variants keep testing and the preceding
+six experiment flags; only the candidate adds rule scheduling. Neither enables
+the analysis recorder. It uses the same original driver, effective dependency
+pins, five frozen cases, serial/one/four-worker analysis controls and limits as
+the preceding job. Output export is separate from measurement.
+
+### Native result and decision
+
+The completed run has 20 full original-report matches and 42 alternating
+measurement processes, with passing final source, product, driver, dependency
+pin and frozen-inventory checks. The baseline is remeasured in this run. Values
+are medians of three process P50s; RSS is the maximum observed process/descendant
+high water.
+
+| Frozen case | Workers | Strided ms | Shared queue ms | Strided RSS MiB | Shared queue RSS MiB |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `native-prose.analysis.1000000` | 0 | 377.225 | 379.322 | 135.66 | 135.51 |
+| `native-prose.analysis.1000000` | 1 | 384.303 | 386.400 | 332.26 | 324.27 |
+| `native-prose.analysis.1000000` | 4 | 286.786 | 271.057 | 278.65 | 283.47 |
+| `native-prose.composed.1000000` | 4 | 383.779 | 368.050 | 353.39 | 380.21 |
+| `native-prose.composed.100000` | 4 | 37.487 | 36.241 | 84.56 | 84.64 |
+| `native-code.composed.100000` | 4 | 9.437 | 9.118 | 45.83 | 45.29 |
+| `markdownlint.analysis.1000000` | 4 | 106.299 | 107.020 | 75.14 | 74.62 |
+
+Observed four-worker 1-MB analysis/composition times decrease **5.5% / 4.1%**;
+100-KB prose/code composition decreases about 3.3% / 3.4%. All three 1-MB
+candidate P50s are below the respective baseline ranges: analysis
+270.795–272.630 versus 285.999–287.310 ms, composition 368.050 versus
+382.468–384.303 ms. Equal reported composed P50s do not imply identical
+individual samples. Unchanged serial/compatibility
+controls rise about 0.6% / 0.7%; one worker rises about 0.5%. These are service
+measurements, not isolated queue/CPU timings or a proof that every saved
+millisecond was waiting on strided ownership.
+
+Gross allocation traffic is effectively unchanged at the reported precision:
+about 295 MB / 1.745 million requests for four-worker 1-MB analysis and 412 MB /
+2.040 million requests for composition. Peak RSS nevertheless rises by about
+4.82 MiB for analysis and **26.82 MiB** for composition. Changed overlap and
+lifetime are a memory tradeoff; fewer retained bytes are not established. All
+measured 512-MiB / 256-MiB ceilings remain satisfied, without a general memory
+guarantee.
+
+**Decision:** retain the shared queue behind its separate experimental flag and
+keep strided scheduling selectable. This is a repeatable, bounded improvement
+within the ongoing integration branch, not another standalone optimization PR
+or production/default change. Analysis/composition still need about **71 / 168
+ms** removed to reach 200 ms on this host. Further queue/window tuning has no
+measured promise of closing that gap. Next target the actual work in expensive
+rules, especially word repetition and continuation-break generation, preserving
+their budgets and ordered emission rather than enlarging speculative windows.
+
+Raw source, complete reports, samples and identity checks are preserved under
+ignored `.artifacts/rule-scheduling/` and the persistent native task directory,
+with a SHA-256 manifest. Quiet M2, minimum Swift 6.2/OS, concurrent-request
+latency, native two-worker timing and the full 35-case release verdict remain
+open. The frozen inputs, numeric targets, public APIs and specification baselines
+are unchanged.

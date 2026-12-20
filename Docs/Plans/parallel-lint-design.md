@@ -221,6 +221,14 @@ The first broad packet (`46faef7`) uses four-job windows. The follow-up exposes
 an internal window setting, hard-clamped to 1...16 jobs, with 16 as its experimental
 default and the same maximum four workers. Workers consume logical
 strided queues, preserving the commit frontier even when later jobs are blocked.
+The 20 December `GMSETZER_RULE_SCHEDULING_PROTOTYPE` adds a separately flagged
+shared ascending queue, with strided assignment still selectable. Claims remain
+in logical order and each worker owns only one current job, keeping the commit
+frontier reachable under the same channel backpressure and window/global bounds.
+Its paired native comparison observes about 5.5% / 4.1% less 1-MB analysis/
+composed time, with higher composed peak RSS; see the
+[scheduling packet](analysis-phases.md#shared-rule-scheduling-experiment--20-december-2026)
+for exact sources, controls and open gates. Both mechanisms remain experimental.
 A process-wide reservation limits concurrent workers across callers; contention
 selects the serial path. Generic jobs use the original `check` dispatcher and
 one bounded whole-rule outcome. Their overflow is an entirely uncommitted serial

@@ -1,5 +1,23 @@
 #if GMSETZER_LINT_PROTOTYPE
 import SetzerSyntax
+#if GMSETZER_RULE_SCHEDULING_PROTOTYPE
+import Synchronization
+
+/// Ascending claims ensure the commit frontier is assigned before later jobs.
+/// A producer blocked on a later page cannot strand an unassigned earlier job.
+private final class LintBroadJobQueue: Sendable {
+    private let cursor = Mutex(0)
+    private let count: Int
+    init(count: Int) { self.count = count }
+    func take() -> Int? {
+        cursor.withLock { next in
+            guard next < count else { return nil }
+            let result = next; next += 1
+            return result
+        }
+    }
+}
+#endif
 
 extension RecommendedRule {
     private static let serialPrototypeIDs = Set(frontmatter.map { $0.descriptor.id })
@@ -136,8 +154,8 @@ enum LintBroadPrototype {
         }
     }
 
-    /// Logical strided queues prevent a blocked later page from occupying the
-    /// worker needed by the current commit frontier. No task per catalog rule.
+    /// Both strided queues and ascending shared claims keep the commit frontier
+    /// reachable under page backpressure. No task per catalog rule.
     static func run(_ jobs: [LintBroadJob], prepared: RecommendedFacts.Prepared, options: LintPrototypeOptions,
                     isCancelled: @escaping @Sendable () -> Bool,
                     consume: (LintBroadJob, LintBroadPage) throws -> Void) async throws {
@@ -157,6 +175,9 @@ enum LintBroadPrototype {
             return
         }
         let channels = jobs.map { _ in LintPageChannel() }, stop = LintPrototypeCancellation()
+#if GMSETZER_RULE_SCHEDULING_PROTOTYPE
+        let queue = LintBroadJobQueue(count: jobs.count)
+#endif
         let start = ContinuousClock.now
         options.trace?("workers-start", .zero)
         defer { options.trace?("broad-worker-wall", start.duration(to: .now)) }
@@ -164,7 +185,19 @@ enum LintBroadPrototype {
             for worker in 0..<reserved {
                 group.addTask {
                     let walk = LintWalk(prepared: prepared, enabled: Set(jobs.map(\.setting.id)))
-                    for i in stride(from: worker, to: jobs.count, by: reserved) {
+                    var position = worker
+                    while position < jobs.count {
+                        let i: Int
+#if GMSETZER_RULE_SCHEDULING_PROTOTYPE
+                        if options.dynamicScheduling {
+                            guard let claimed = queue.take() else { return }
+                            i = claimed
+                        } else {
+                            i = position; position += reserved
+                        }
+#else
+                        i = position; position += reserved
+#endif
                         if stop.isCancelled { return }
                         if options.schedulingSeed != 0 { await Task.yield() }
                         await produce(jobs[i], walk: walk, channel: channels[i], options: options,
