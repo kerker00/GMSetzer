@@ -1664,3 +1664,126 @@ Preserve complete arguments, explicit overrides, unknown/extra-argument fallback
 original rendering/localization, logical byte charges and full report checks.
 The observed 6-ms emission remainder is an opportunity, not predicted savings.
 Both 200-ms targets and the full exact-source release campaign remain open.
+
+## Bounded flavor-message preparation — 20 December 2026
+
+The next candidate extends the existing job-local prepared-message bundle with
+at most nine flavor feature/target messages. The target is fixed by the native
+effective setting (`commonmark` or `gfm`); the fixed features are table, tasklist,
+strikethrough, autolink, frontmatter, footnotes, math, alerts and callouts. Each
+variant uses the original template renderer once during job setup. No arbitrary
+argument or finding cache is introduced. Stream producers request the bundle
+with their setting under the existing prepared-message switch; the original
+emitter remains selectable and unchanged.
+
+A lookup requires exactly two string arguments, the configured target and a
+known feature. Extra arguments, other values/types, unknown features and target
+mismatches use the existing renderer. Explicit finding-message overrides remain
+authoritative, and localization still uses the original full arguments. Source
+locations, edits, fix metadata, validation, cancellation, serial retries and all
+logical page charges remain unchanged; shared storage does not discount payloads.
+Worker/window/page bounds and public APIs/defaults are unchanged. The cache exists
+only inside `GMSETZER_PREPARED_MESSAGES_PROTOTYPE` with the lint prototype.
+
+The 323-input archive, based on `662c61b`, is
+`92dc4c2737a0698d741e5bca38bc2ce93fa67871ac1017c89bf1932d5abb9d80`.
+Runtime changes are limited to `LintPreparedRuleMessages.swift` and the stream's
+bundle-construction call; one new test covers both targets, all nine features,
+unknown/extra/typed/mismatched arguments, Unicode, overrides, English/German
+localization and equivalent logical budget charges. Raw source, products,
+reports, controls and measurements live in ignored `.artifacts/flavor-messages/`.
+PowerG5-only qualification and paired service measurement determine retention.
+
+### Paired native observations
+
+The five frozen cases use the same x86_64 CachyOS/Swift 6.4.3 PowerG5 host,
+dependency pins and direct driver (`07dde4d1`). The retained `d54c57e` service
+products (`aeb2e5aa` benchmark) are preserved controls; the intervening `662c61b`
+diagnostic packet has no separate service measurement. Both measured binaries
+enable prepared messages, word counters and completion headings, with no analysis
+recorder. Forty-eight processes use three repetitions in varied order, one
+warmup, existing five-second/10,000-iteration limits and 180-second process caps.
+All inventories and five-field control receipts match. No input, timing/RSS
+ceiling or full 35-case release gate changes.
+
+| Scope | Workers | Preserved baseline | Prepared flavor variants | Observed time reduction |
+| --- | ---: | ---: | ---: | ---: |
+| native prose analysis 1 MB, serial control | 0 | 374.866 ms | 374.866 ms | 0.0% |
+| native prose analysis 1 MB | 1 | 354.419 ms | 347.341 ms | 2.0% |
+| native prose analysis 1 MB | 2 | 249.823 ms | 243.794 ms | 2.4% |
+| native prose analysis 1 MB | 4 | 225.837 ms | **219.677 ms** | **2.7%** |
+| native prose composed 1 MB | 4 | 321.651 ms | **315.884 ms** | **1.8%** |
+| native prose composed 100 KB | 4 | 32.047 ms | 31.408 ms | 2.0% |
+| native code composed 100 KB | 4 | 8.327 ms | 8.163 ms | 2.0% |
+| compatibility analysis 1 MB | 4 | 104.333 ms | 106.037 ms | −1.6% |
+
+Values are medians of three independent process p50s. All three four-worker
+candidate runs are faster than their paired baselines for both native 1-MB
+scopes. This remains a cross-binary comparison, not a same-binary ablation of
+only the new cache. The serial-control median agrees. Compatibility, where the
+cache is inactive, is slower in this packet and is rechecked separately below;
+do not describe the change as universally
+faster or attribute all cross-binary allocation differences to the cache.
+
+Gross four-worker 1-MB allocation traffic falls about 1 MB / 10 thousand requests:
+279 to 278 MB / 1.628 to 1.618 million requests analysis, 396 to 395 MB / 1.922 to
+1.912 million composed. Compatibility traffic rounds to 74 MB in both products,
+but requests change from 0.414 to 0.412 million without cache execution. Native
+code composition at 100 KB rises from 8.610 to 8.634 MB at displayed precision.
+Peak RSS is mixed: four-worker 1-MB analysis falls from 274.87 to 269.49 MiB,
+composition rises from 340.83 to 345.13 MiB. All measured 512-MiB/256-MiB ceilings
+pass; this is not a general memory-peak reduction.
+
+### Separate emission attribution
+
+Six further system-allocator batched diagnostic processes retain 30 samples,
+with two original full-report hashes and one composed-document hash matching.
+Against the preceding `c7d7eef0` profile, flavor emission minus sink admission
+falls from about **6.02 / 6.03 ms to 1.32 / 1.33 ms** analysis/composed. Active
+flavor intervals fall from 9.33 / 9.32 ms to 4.58 / 4.54 ms. Line-continuation
+emission minus sink remains about 7.15 / 7.24 ms. All samples preserve 7395
+line-continuation and 2448 flavor attempts over 100 / 15 active page intervals,
+supporting unchanged logical charges and boundary retries in this fixture.
+
+These are nested, instrumented intervals from separate binaries, not additive
+service stages or a same-binary cache ablation. The fixed nine-message setup
+precedes the active-stream interval but counts in producer/service time. The
+profile supports the intended emission hypothesis; do not credit its entire
+interval change as an independently isolated end-to-end gain.
+
+### Compatibility confirmation and qualification
+
+After all builds/tests stop, six further direct-driver processes recheck only
+the frozen compatibility case, with three alternating-order pairs and the same
+preserved products, pins, driver, limits, inventories and controls. Baseline /
+candidate median process p50 is **104.071 / 106.299 ms**, about **2.1% slower**.
+Individual pairs vary, including one reversal; the median regression repeats.
+Keep this result separate from the initial 48-process matrix instead of pooling
+it to rewrite that table. The cause on the inactive path is not isolated; a
+representation/code-generation effect is a hypothesis, not a measured cause.
+This remains a performance issue to resolve before integration.
+
+Linux qualification passes **65 focused Release / 18 focused Debug tests**,
+**655 flagged Release / 654 normal Debug library/spec tests** and three normal
+tool controls. Protected specification IDs are unchanged. Forty-five service
+and two diagnostic full reports match independent original hashes, as does one
+composed document. Source/pin/driver and both service product identities verify
+after builds/tests and after the compatibility recheck. Candidate benchmark /
+probe / interposer SHA-256 prefixes are `c8fd3b8c` / `e0ccf71c` / `f76e3b46`;
+the matching products are preserved before build-flag changes. The raw result
+archive SHA-256 is
+`14269fe8b2b02494bf019b41b08fe91e6c9769779c5d27eca0cdfced8d4f7c5d`;
+all **549 archived file hashes** verify locally. Only small metadata/logs are
+extracted on the Mac. No Mac build/test, local-model work, installation or new
+execution environment is used. Fresh macOS/TSan/DocC/API, minimum Swift/OS/device
+and concurrent-request acceptance remain deferred or open.
+
+**Decision:** retain the bounded cache experimentally for the reproducible native
+gain and measured emission reduction, with the compatibility cost explicitly
+open. Do not integrate it as a generally accepted speed improvement. Next isolate
+the inactive-path cost; a more compact immutable payload representation is a
+bounded candidate to measure. Line-continuation finding construction remains a
+separate measured opportunity, with all invariants/validation retained. Both
+**200-ms targets remain open**: this packet is about 19.7 ms above analysis and
+115.9 ms above composition. The full 35-case exact-source campaign still needs
+owner approval and does not run as part of this focused packet.

@@ -155,6 +155,25 @@ about 2.6 / 2.8 ms active remainder. Next test bounded job-local flavor feature/
 target message preparation, retaining original rendering, arguments, overrides,
 fallbacks and logical charges. Do not equate that 6-ms remainder with predicted
 savings. See the [batched stream packet](analysis-phases.md#batched-stream-cost-attribution--20-december-2026).
+Bounded flavor-message preparation is implemented under the existing message
+flag (at most nine variants per effective target). In 48 paired native processes,
+four-worker 1-MB analysis/composition is **219.677 / 315.884 ms**, against fresh
+preserved controls at **225.837 / 321.651 ms** (2.7% / 1.8% less observed time).
+The serial-control median agrees; the initial compatibility case regresses
+1.6%; a six-process recheck gives 104.071 / 106.299 ms (about 2.1% slower), with
+varying individual pairs. Six further diagnostic processes/30 samples
+reduce flavor emission excluding sink admission from about 6.0 to 1.3 ms without
+changing attempt/page counts. Full arguments, overrides, localization, original
+fallbacks and logical charges remain. See the
+[flavor-message packet](analysis-phases.md#bounded-flavor-message-preparation--20-december-2026).
+Qualification passes 65 focused Linux Release / 18 Debug, 655 flagged Release /
+654 normal Debug library/spec tests, three normal tool controls and 45 service /
+two diagnostic original full-report hashes plus one composed document. Final
+source/pin/driver/product identities and all 549 archived file hashes verify.
+Retain the cache experimentally, with its inactive compatibility cost open before
+integration. Next isolate that cost, testing a compact immutable message payload
+as a representation hypothesis. Both 200-ms targets and the full exact-source
+release campaign remain open; fresh macOS/TSan/DocC/API stays deferred.
 Historical checkpoints below retain their original observation dates.
 Prepared on 18 December 2026 for a new session. Project documentation is English;
 communicate with the owner in German. This file is the restart entry point.

@@ -8,14 +8,38 @@ struct LintPreparedRuleMessages: Sendable {
     let finding: DiagnosticMessage?
     let fix: DiagnosticMessage
     let review: DiagnosticMessage
+    private let flavorTarget: String?
+    private let flavorFindings: [String: DiagnosticMessage]
 
-    init(_ rule: RecommendedRule) {
+    init(_ rule: RecommendedRule, setting: LintEffectiveRule? = nil) {
         self.rule = rule.id
         finding = LintMessageTemplate.render(rule.finding.0, arguments: [:]).map {
             rule.message("finding", $0)
         }
         fix = rule.message("fix", "Apply the proposed source correction.")
         review = rule.message("review", "This edit can change meaning or structure and needs review.")
+        var target: String?
+        if rule.id == .flavorCompatibility, let setting, setting.id == rule.id, setting.profile == .native {
+            let value = setting.options.text("target")
+            if value == "commonmark" || value == "gfm" { target = value }
+        }
+        flavorTarget = target
+        var messages: [String: DiagnosticMessage] = [:]
+        if let target {
+            // Fixed nine-feature bound; never cache arbitrary findings or arguments.
+            for feature in ["table", "tasklist", "strikethrough", "autolink", "frontmatter", "footnotes", "math", "alerts", "callouts"] {
+                let arguments: [String: SyntaxValue] = ["feature": .string(feature), "target": .string(target)]
+                messages[feature] = rule.message("finding", LintMessageTemplate.render(rule.finding.0, arguments: arguments)!, arguments)
+            }
+        }
+        flavorFindings = messages
+    }
+
+    func flavorFinding(arguments: [String: SyntaxValue]) -> DiagnosticMessage? {
+        guard let flavorTarget, arguments.count == 2,
+              case .string(let target) = arguments["target"], target == flavorTarget,
+              case .string(let feature) = arguments["feature"] else { return nil }
+        return flavorFindings[feature]
     }
 }
 
@@ -29,6 +53,7 @@ extension RecommendedRule {
                       findingMessage: DiagnosticMessage?, additionalEdits: [SuggestedEdit]) throws {
         let base: DiagnosticMessage
         if arguments.isEmpty, let constant = prepared.finding { base = constant }
+        else if let constant = prepared.flavorFinding(arguments: arguments) { base = constant }
         else { base = message("finding", LintMessageTemplate.render(finding.0, arguments: arguments)!, arguments) }
         var fixes: [LintFixDescriptor] = []
         if let (edited, replacement, safety) = fix {

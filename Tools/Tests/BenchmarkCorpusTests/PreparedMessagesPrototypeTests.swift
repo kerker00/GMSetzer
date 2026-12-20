@@ -21,15 +21,54 @@ struct PreparedMessagesPrototypeTests {
             completeness: .complete, skippedRules: [], directiveIssues: [], diagnosticReport: report))
     }
     private func emitted(_ rule: RecommendedRule, bundle: LintPreparedRuleMessages?, arguments: [String: SyntaxValue],
-                         override: DiagnosticMessage?, safety: LintFixSafety?) throws -> LintSink {
+                         override: DiagnosticMessage?, safety: LintFixSafety?, effective: LintEffectiveRule? = nil) throws -> LintSink {
         var sink = LintSink(source: source, limit: 10, isCancelled: { false })
         sink.preparedRuleMessages = bundle
-        try rule.emit(.init(0, 2), setting: setting(rule.id), sink: &sink, arguments: arguments,
+        try rule.emit(.init(0, 2), setting: effective ?? setting(rule.id), sink: &sink, arguments: arguments,
             related: [.init(.source(.init(2, 3)))],
             fix: safety.map { (.init(0, 1), [UInt8(120)], $0) }, consent: [.reflow],
             findingMessage: override,
             additionalEdits: [SuggestedEdit(range: .init(4, 5), expected: [101], replacement: [121])])
         return sink
+    }
+
+    @Test func preparedFlavorVariantsKeepArgumentsOverridesLocalizationAndLogicalCharges() throws {
+        let r = rule(.flavorCompatibility)
+        for target in ["commonmark", "gfm"] {
+            let config = LintConfigurationCompiler.compile([.init(origin: "flavor-messages", assignments: [
+                .init(selector: r.id.rawValue, setting: .init(enabled: true, options: LintObject([("target", .string(target))])!))
+            ])]).configuration
+            let effective = config.effectiveRules(for: nil).first { $0.id == r.id }!
+            let prepared = LintPreparedRuleMessages(r, setting: effective)
+            #expect(prepared.flavorFinding(arguments: ["feature": .string("math"), "target": .string(target)]) != nil)
+            let features = ["table", "tasklist", "strikethrough", "autolink", "frontmatter", "footnotes", "math", "alerts", "callouts", "unknown-é e\u{301}"]
+            var cases = features.map { ["feature": SyntaxValue.string($0), "target": .string(target)] }
+            cases += [["feature": .string("math"), "target": .string(target), "extra": .string("é e\u{301}")],
+                      ["feature": .integer(7), "target": .string(target)],
+                      ["feature": .string("math"), "target": .integer(7)],
+                      ["feature": .string("math"), "target": .string(target == "gfm" ? "commonmark" : "gfm")]]
+            for arguments in cases {
+                for override in [nil, DiagnosticMessage("test.override", arguments: ["word": .string("é e\u{301}")], defaultText: "é e\u{301}")] {
+                    let old = try emitted(r, bundle: nil, arguments: arguments, override: override, safety: nil, effective: effective)
+                    let new = try emitted(r, bundle: prepared, arguments: arguments, override: override, safety: nil, effective: effective)
+                    #expect(try snapshot(old).firstDifference(from: snapshot(new)) == nil)
+                    for language in ["en", "de"] {
+                        #expect(LintMessages.text(for: old.findings[0].diagnostic.message, languageTag: language)
+                            == LintMessages.text(for: new.findings[0].diagnostic.message, languageTag: language))
+                    }
+                    for bytes in [0, 1, 128, 1024] {
+                        var a = LintCandidateBudget(remainingCount: 1, remainingBytes: bytes), b = a
+                        let acceptedA = (try? a.accept(old.findings[0])) != nil
+                        let acceptedB = (try? b.accept(new.findings[0])) != nil
+                        #expect(acceptedA == acceptedB)
+                        #expect(a.remainingCount == b.remainingCount && a.remainingBytes == b.remainingBytes)
+                    }
+                }
+            }
+            for arguments in [["feature": SyntaxValue.boolean(true), "target": .string(target)], ["target": .string(target)]] {
+                #expect(prepared.flavorFinding(arguments: arguments) == nil)
+            }
+        }
     }
 
     @Test func invariantParameterizedOverriddenAndMismatchedMessagesStayByteExact() throws {

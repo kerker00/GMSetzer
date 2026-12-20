@@ -1832,6 +1832,30 @@ Source/pin/driver/product identities and 91 archived file hashes verify. See the
 [batched stream packet](Plans/analysis-phases.md#batched-stream-cost-attribution--20-december-2026)
 for nested intervals, the corrected pre-timing reference-schema error and remaining
 platform/release gates. Both 200-ms targets remain open.
+The bounded flavor-message candidate (`92dc4c27`, 323 inputs) now prepares at
+most nine feature/target variants per native stream, using the original renderer
+and existing prepared-message switch. Unknown/extra/typed/mismatched arguments
+fall back; overrides, localization and logical charges remain intact. In 48
+paired native processes against preserved `d54c57e` service products, four-worker
+1-MB analysis is **219.677 versus 225.837 ms**, composed **315.884 versus 321.651
+ms** (2.7% / 1.8% less observed time). The serial-control medians agree; the
+initial compatibility median regresses 1.6%; six separate confirming processes
+give 104.071 / 106.299 ms (about 2.1% slower), with varying individual pairs.
+Gross native 1-MB traffic falls about 1 MB / 10 thousand requests, RSS is mixed
+and measured ceilings pass. Six separate diagnostic processes/30 samples reduce
+flavor emission excluding sink admission from about 6.0 to 1.3 ms, with identical
+attempt/page counts; that interval is not an additive service gain. See the
+[flavor-message packet](Plans/analysis-phases.md#bounded-flavor-message-preparation--20-december-2026)
+for the controls, follow-up, qualification and remaining acceptance gates.
+Linux checks pass 65 focused Release / 18 focused Debug, 655 flagged Release /
+654 normal Debug library/spec tests and three normal tool controls. Forty-five
+service plus two diagnostic reports and one composed document retain original
+hashes; all 549 archived file hashes and final identities verify. Retain the
+cache experimentally for the native gain; the inactive compatibility cost blocks
+general performance acceptance and needs isolation before integration. A compact
+immutable payload is the next bounded representation hypothesis. Both 200-ms
+targets remain open (about 19.7 / 115.9 ms over); fresh macOS/TSan/DocC/API and
+the full exact-source release campaign remain deferred or open.
 The 12 original measured time failures and fresh
 off-control precision qualification remain acceptance work.
 Recheck affected frozen cases after fixes; do not change inputs or approved ceilings

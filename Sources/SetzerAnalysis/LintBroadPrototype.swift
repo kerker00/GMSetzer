@@ -102,7 +102,7 @@ struct LintBroadStream: Sendable {
         self.rule = rule; self.setting = setting
     }
 #if GMSETZER_PREPARED_MESSAGES_PROTOTYPE
-    var messages: LintPreparedRuleMessages { LintPreparedRuleMessages(rule) }
+    var messages: LintPreparedRuleMessages { LintPreparedRuleMessages(rule, setting: setting) }
 #endif
     func prepare(_ facts: RecommendedFacts) throws {
         if setting.id == .flavorCompatibility { try rule.codeHTMLPrerequisites(facts, setting) }
