@@ -18,6 +18,17 @@ measurement processes. Allocation traffic falls about 11.6% / 8.5% for 1-MB
 analysis/composition, but wall time changes only about 1.0% / 0.5% and RAM peaks
 are mixed. Retain it as an experimental allocation candidate; the latency targets
 remain open. The analysis packet records exact sources and controls.
+The follow-up metric-derivation stage is now implemented and measured behind
+`GMSETZER_METRIC_FACTS_PROTOTYPE`: ordered parent projection/cache/budget work
+overlaps at most three pure lexical workers with batches capped at 256 roots.
+Its 37 focused Release tests pass on macOS/Linux, 27 macOS TSan tests pass, and
+42 native measurement processes preserve 20 full original reports. Compared
+with remeasured `0e43d44`, four-worker 1-MB analysis/composition is 286.261 /
+381.420 ms versus 295.698 / 394.527 ms (about 3.2% / 3.3% less observed time).
+Controls vary too; composed RSS and allocation traffic rise slightly. Keep this
+modest stage experimental and next attribute broad-rule/window critical-path
+costs. The 200-ms targets and existing acceptance gates remain open; see the
+[metric packet](analysis-phases.md#bounded-metric-derivation--20-december-2026).
 Historical checkpoints below retain their original observation dates.
 Prepared on 18 December 2026 for a new session. Project documentation is English;
 communicate with the owner in German. This file is the restart entry point.

@@ -19,6 +19,11 @@ struct LintPrototypeOptions: Sendable {
 #if GMSETZER_TEXT_PROJECTION_PROTOTYPE
     var textProjection = true
 #endif
+#if GMSETZER_METRIC_FACTS_PROTOTYPE
+    var metricFacts = true
+    var metricMinimumRoots = 1024
+    var metricBatchSize = 256
+#endif
     var trace: (@Sendable (String, Duration) -> Void)?
     func control(_ cancellation: LintPrototypeCancellation) -> LintRunControl {
         var control = LintRunControl()

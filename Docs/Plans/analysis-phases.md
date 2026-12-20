@@ -434,3 +434,123 @@ swift test --package-path Tools -c release \
   -Xswiftc -DGMSETZER_TEXT_PROJECTION_PROTOTYPE \
   --filter TextProjectionPrototypeTests
 ```
+
+## Bounded metric derivation — 20 December 2026
+
+`GMSETZER_METRIC_FACTS_PROTOTYPE` adds a separate experimental stage to broad
+rule-window preparation. The original synchronous `MetricFacts` constructor is
+unchanged and remains the oracle. The parent still traverses roots in source
+order, owns the mutable projection cache, performs the original cancellation
+polls and enforces the original 100,000-root / 1,000,000-byte limits. Only pure
+`MetricText` derivation (words, characters and sentences) crosses task boundaries.
+It consumes immutable projections; workers neither mutate facts nor call an
+observer. Sections and prefix word counts are assembled in original order.
+
+At least 1,024 paragraph/heading/table-cell roots and more than one requested
+worker are required. The stage reserves at most three workers from the existing
+global budget. Denied admission, smaller inputs, one worker or a disabled option
+use the original constructor. Each submitted batch contains at most 256 roots;
+at most the reserved number of submitted batches plus one producer batch are
+open. Completed blocks form the final output, with original projection limits
+bounding accepted text. This bounds intermediate jobs, not total process RSS.
+On error, the parent signals private worker cancellation and joins the group
+before releasing admission. Partial worker results never become cached success;
+the parent's original failure is cached. Workers do not independently truncate
+successful output when task cancellation arrives after the last original poll.
+
+This changes only metric seeding for the prototype's broad windows. Narrow
+rule-only execution, public synchronous calls and explicit serial controls
+retain the original path. It neither reorders rules nor shares mutable caches,
+raises budgets or changes public API/defaults.
+
+The 315-file source archive in ignored `.artifacts/metric-facts/` has SHA-256
+`68da82940fc008e46598a123be2c06559a547a105d6d9c60738b11b7ae083849`.
+Its six new tests compare exact UTF-8/scalar provenance, lexical values, sections
+and word-prefix queries across one/two/four workers and batch boundaries. They
+also compare cancellation poll order, cached failures, decoded/root limits,
+producer cancellation, small-input fallback and full 1-MB native reports with
+the stage enabled/disabled. They run separately from other suites that require
+exclusive access to the shared worker budget.
+
+On macOS ARM / Swift 6.4.2 (Darwin 27.2.0), all 37 focused Release tests pass
+(six metric, six projection and 25 existing regressions), as do 27 TSan tests
+(six metric, six projection and 15 existing concurrency tests). Flagged Release
+library/spec tests pass 655, normal flag-off Debug tests 654, `SetzerTools` 116,
+all six DocC archives and the frozen 1,545-declaration API check. The protected
+652 CommonMark and 672 GFM IDs remain unchanged. An initial compile error
+(throwing group body with a nonthrowing group) was corrected before the archived
+source; a sandbox-only compiler-cache access failure is preserved separately
+from the passing TSan rerun. Raw logs are not committed.
+
+The paired native job compares the preserved `0e43d44` projection products
+(archive `09ae2e8c`) with this stage added. It retains the same native host,
+Swift 6.4.3, effective pins, original driver, five frozen cases and benchmark
+limits from the preceding comparison. Both measured variants have testing and
+the parser/lint/snapshot/text-facts/text-projection flags; only the candidate
+adds the metric flag. Neither enables the analysis recorder. Original report
+export runs outside timing. No full-matrix, M2 or minimum-Swift qualification is
+implied by these focused checks.
+
+### Native result and decision
+
+The completed run has 37 focused Linux Release tests, 20 independent original
+full-report matches and 42 alternating measurement processes (three repetitions
+over five frozen cases). Final source, original/new products, effective pins,
+frozen inventories and preserved driver identities all pass. Values below are
+medians of three process P50s; RSS is the maximum observed process/descendant
+high water. The preserved baseline is measured again in this run, rather than
+substituting preceding-session results.
+
+| Frozen case | Workers | Baseline ms | Metric stage ms | Baseline RSS MiB | Metric stage RSS MiB |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `native-prose.analysis.1000000` | 0 | 378.012 | 377.225 | 135.41 | 135.46 |
+| `native-prose.analysis.1000000` | 1 | 387.449 | 384.565 | 319.66 | 302.60 |
+| `native-prose.analysis.1000000` | 4 | 295.698 | 286.261 | 288.39 | 287.32 |
+| `native-prose.composed.1000000` | 4 | 394.527 | 381.420 | 343.63 | 351.42 |
+| `native-prose.composed.100000` | 4 | 38.339 | 37.323 | 86.54 | 83.71 |
+| `native-code.composed.100000` | 4 | 9.429 | 9.462 | 45.48 | 45.21 |
+| `markdownlint.analysis.1000000` | 4 | 105.906 | 103.547 | 74.54 | 74.50 |
+
+Observed four-worker 1-MB analysis/composition times decrease about **3.2% /
+3.3%**; 100-KB prose composition decreases 2.7%. All three native 1-MB candidate
+P50s are below their baseline ranges (analysis 284.951–287.048 versus
+294.650–296.485 ms; composition 380.633–382.468 versus 392.167–394.527 ms).
+These are modest service changes. Unchanged controls also vary: serial analysis
+by −0.2%, one-worker by −0.7%, compatibility by −2.2%, and code by +0.4%.
+Consequently, do not attribute every observed millisecond exclusively to worker
+derivation or call this an isolated constructor speedup.
+
+Gross allocation bytes rise from about **290 to 295 MB** for four-worker 1-MB
+analysis and **407 to 412 MB** for composition. Corresponding request P50s rise
+from about 1.744 to 1.745 million and 2.038 to 2.039 million. The extra batches
+and ordered assembly trade allocation traffic for some overlap. Peak composed
+RSS rises about 7.79 MiB; other measured peaks are lower or effectively stable.
+All measured 512-MiB / 256-MiB ceilings remain satisfied. This is neither a
+retention reduction nor an absolute memory guarantee for arbitrary workloads.
+
+**Decision:** retain the bounded stage behind its experimental flag as a modest
+integration candidate, with the original constructor and disable option intact.
+Do not open another standalone latency PR on this result. Analysis still needs
+about 86 ms and composition about 181 ms removed to reach 200 ms on this host;
+public synchronous execution and release acceptance remain unqualified. The
+next investigation should attribute the remaining broad-rule/window critical
+path, especially word repetition, continuation streaming and ordered emission,
+before adding more worker stages. Parser workers and removal of final safety
+checks remain unsupported by the existing measurements.
+
+Full raw results and reports are preserved under ignored `.artifacts/metric-facts/`
+and the persistent native task directory, with a SHA-256 manifest. The ordinary
+Debug, focused Release and TSan checks above do not establish the minimum
+Swift 6.2/OS matrix, quiet M2 verdict, concurrent-request latency, native two-worker
+timings or the full 35-case release verdict. Those gates remain open.
+
+```sh
+swift test --package-path Tools -c release \
+  -Xswiftc -DGMSETZER_PARSER_PROBE \
+  -Xswiftc -DGMSETZER_LINT_PROTOTYPE \
+  -Xswiftc -DGMSETZER_SNAPSHOT_PROTOTYPE \
+  -Xswiftc -DGMSETZER_TEXT_FACTS_PROTOTYPE \
+  -Xswiftc -DGMSETZER_TEXT_PROJECTION_PROTOTYPE \
+  -Xswiftc -DGMSETZER_METRIC_FACTS_PROTOTYPE \
+  --filter MetricFactsPrototypeTests
+```

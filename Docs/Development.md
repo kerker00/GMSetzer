@@ -1604,6 +1604,29 @@ MiB, while one-worker analysis rises from 277.18 to 324.62 MiB. Keep the path
 experimental as an allocation candidate; do not claim a general retention gain,
 material latency improvement or release acceptance. Further time work must
 target metric derivation and rule execution rather than allocation traffic alone.
+The subsequent `GMSETZER_METRIC_FACTS_PROTOTYPE` pipelines parent-owned ordered
+projection/cache/quota work with pure lexical derivation in at most three
+workers. It requires at least 1,024 roots, caps batches at 256, preserves original
+poll/failure order and joins workers before publishing facts or releasing the
+global budget. Small inputs, one worker and denied admission use the original
+constructor; public synchronous behavior remains unchanged.
+Its 315-file source archive (`68da8294`) passes 37 focused Release tests on both
+macOS ARM / Swift 6.4.2 and native Linux x86_64 / Swift 6.4.3, 27 macOS TSan tests,
+655 flagged Release and 654 normal Debug library/spec tests, 116 repository-tool
+tests, six DocC archives and the frozen API check. The separate 42-process native
+comparison has 20 full original-report matches and passing source/product/pin/
+driver/inventory checks. Relative to remeasured `0e43d44` products, four-worker
+1-MB analysis is **286.261 versus 295.698 ms**, composed service **381.420 versus
+394.527 ms** (about 3.2% / 3.3% less observed time). Control variation includes
+a 2.2% compatibility improvement, so these service differences are not an
+isolated constructor speedup. Composed peak RSS rises from 343.63 to 351.42 MiB,
+and gross allocation traffic rises about 5 MB per 1-MB operation; measured memory
+ceilings remain satisfied. Retain the stage as a modest experimental candidate,
+with no standalone latency PR or target-acceptance claim. The
+[analysis packet](Plans/analysis-phases.md#bounded-metric-derivation--20-december-2026)
+records bounds, controls and remaining gaps. Next attribute the broad-rule/window
+critical path; the 200-ms targets, minimum Swift/OS, quiet M2, concurrent requests
+and full 35-case verdict remain open.
 The 12 original measured time failures and fresh
 off-control precision qualification remain acceptance work.
 Recheck affected frozen cases after fixes; do not change inputs or approved ceilings

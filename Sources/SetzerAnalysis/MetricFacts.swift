@@ -9,6 +9,18 @@ struct MetricFacts: Sendable {
     let sections: [Section]
     private let words: [Int]
 
+#if GMSETZER_METRIC_FACTS_PROTOTYPE
+    init(prototypeBlocks: [Block], structure: MetricSectionFacts) {
+        blocks = prototypeBlocks; sections = structure.sections
+        var prefix = [0]
+        prefix.reserveCapacity(prototypeBlocks.count + 1)
+        for block in prototypeBlocks {
+            prefix.append(prefix.last! + (block.kind == .heading ? 0 : block.text.words.count))
+        }
+        words = prefix
+    }
+#endif
+
     init(_ facts: RecommendedFacts, isCancelled: @escaping @Sendable () -> Bool) throws {
         let document = facts.document
         let roots = (facts.nodes(.paragraph) + facts.nodes(.heading) + facts.nodes(.tableCell)).sorted {

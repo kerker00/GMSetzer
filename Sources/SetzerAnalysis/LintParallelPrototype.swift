@@ -99,7 +99,11 @@ extension LintAnalyzer {
 #endif
                             options.trace?("broad-preparation", start.duration(to: .now))
                         }
+#if GMSETZER_METRIC_FACTS_PROTOTYPE
+                        await walk.recommended.seedMetricPrototype(&broadPrepared!, jobs: jobs, options: options, isCancelled: control.isCancelled)
+#else
                         walk.recommended.seedPrototype(&broadPrepared!, jobs: jobs, isCancelled: control.isCancelled)
+#endif
                         try await LintBroadPrototype.run(jobs, prepared: broadPrepared!, options: options, isCancelled: control.isCancelled) { job, page in
                             let before = sink.findings.count
                             defer { assertTranslated(sink.findings[before...], rule: job.rule, catalog: catalog) }

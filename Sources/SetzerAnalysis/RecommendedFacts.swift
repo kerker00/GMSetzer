@@ -163,6 +163,20 @@ final class RecommendedFacts {
         prepared.projections = metricTextStorage; prepared.projectionUnits = metricTextUnits
     }
 
+#if GMSETZER_METRIC_FACTS_PROTOTYPE
+    func seedMetricPrototype(_ prepared: inout Prepared, jobs: [LintBroadJob], options: LintPrototypeOptions,
+                             isCancelled: @escaping @Sendable () -> Bool) async {
+        for job in jobs {
+            if job.rule.prototypeNeedsMetrics(job.setting) {
+                _ = try? await metricsPrototype(options: options, isCancelled: isCancelled)
+            }
+            if job.rule.id == .emptySection { _ = Result { try metricSections(isCancelled: isCancelled) } }
+        }
+        prepared.metrics = metricStorage; prepared.sections = metricSectionStorage
+        prepared.projections = metricTextStorage; prepared.projectionUnits = metricTextUnits
+    }
+#endif
+
     func preparePrototype() -> Prepared {
 #if GMSETZER_ANALYSIS_PROBE
         let timer = AnalysisProbeTimer("facts-broad-preparation-inclusive")
@@ -437,6 +451,20 @@ final class RecommendedFacts {
         let result = Result { try MetricFacts(self, isCancelled: isCancelled) }
         metricStorage = result; return try result.get()
     }
+#if GMSETZER_METRIC_FACTS_PROTOTYPE && GMSETZER_LINT_PROTOTYPE
+    func metricsPrototype(options: LintPrototypeOptions,
+                          isCancelled: @escaping @Sendable () -> Bool) async throws -> MetricFacts {
+        if let metricStorage { return try metricStorage.get() }
+        guard options.metricFacts, options.workers > 1 else { return try metrics(isCancelled: isCancelled) }
+        let start = ContinuousClock.now
+        defer { prototypeMetricPreparation += start.duration(to: .now) }
+        let result: Result<MetricFacts, any Error>
+        do { result = .success(try await MetricFacts.preparePrototype(self, options: options, isCancelled: isCancelled)) }
+        catch { result = .failure(error) }
+        metricStorage = result
+        return try result.get()
+    }
+#endif
     private var metadataStorage: LintMetadataReadResult?
     private var metadataViewStorage: NativeMetadataView?
     func metadataView(_ metadata: LintMetadata?) -> NativeMetadataView {
