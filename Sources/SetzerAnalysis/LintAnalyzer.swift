@@ -339,6 +339,9 @@ struct LintSink {
     var directives: LintDirectives?
 #if GMSETZER_LINT_PROTOTYPE
     var recording: LintCandidateBudget?
+#if GMSETZER_PREPARED_MESSAGES_PROTOTYPE
+    var preparedRuleMessages: LintPreparedRuleMessages?
+#endif
 #endif
 #if GMSETZER_ANALYSIS_PROBE
     private let phaseProbe: AnalysisPhaseTrace?

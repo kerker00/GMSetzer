@@ -657,3 +657,128 @@ with a SHA-256 manifest. Quiet M2, minimum Swift 6.2/OS, concurrent-request
 latency, native two-worker timing and the full 35-case release verdict remain
 open. The frozen inputs, numeric targets, public APIs and specification baselines
 are unchanged.
+
+## Prepared stream messages experiment — 20 December 2026
+
+The next candidate addresses repeated message construction inside the existing
+continuation/hard-break/flavor streams. It does not change word repetition yet.
+`GMSETZER_PREPARED_MESSAGES_PROTOTYPE` and an internal `preparedMessages` switch
+enable one immutable message bundle per streamed rule job. It contains the
+default finding message only when the original renderer accepts empty arguments,
+plus the fixed correction title and review reason. Every fresh page sink reuses
+this same job-local bundle; there is no global cache or mutable shared state.
+
+The original `RecommendedRule.emit` remains intact as the oracle. Its prototype
+branch requires the bundle's rule ID to match. Parameterized or extra arguments
+use the original renderer and preserve the complete argument dictionary;
+explicit finding-message overrides still win. Every source range, expected and
+replacement byte, additional edit, related location, fix safety/consent,
+`SuggestedFix`, `DocumentDiagnostic` and sink admission remains per finding.
+The candidate does not remove any validation or cancellation poll. Logical page
+budgets charge complete message payloads on every candidate even when String
+storage is shared. Serial overflow retry and oversized-item continuation use
+the original parent sink without a prepared bundle.
+
+Only the three existing streams enable the bundle. Other worker rules, narrow
+paragraph execution, public synchronous calls and explicit serial controls
+retain the original emission path. Existing worker/window/page bounds and all
+finding/directive/work budgets remain unchanged. The separate prototype emitter
+intentionally preserves an independent oracle; any later integration must assess
+how to share construction primitives without weakening that comparison.
+
+The 318-file candidate archive in ignored `.artifacts/prepared-messages/` has
+SHA-256 `59d6eb0455db533e01223b5bfd7f392b5041f2ac98e83b20450cd429b26e0edd`.
+Four focused tests compare exact UTF-8 message/fix bytes for invariant,
+parameterized, overridden and mismatched bundles; validate unchanged logical
+page charges and rejection of invalid locations; exercise suppression, finding
+limits, zero/tiny pages and all fix-offer policies; and compare complete 1-MB
+native reports with preparation enabled/disabled at one/two/four workers.
+
+The candidate passes 43 focused Release tests on macOS ARM / Swift 6.4.2 and
+Linux x86_64 / Swift 6.4.3, plus 33 macOS TSan tests (four prepared-message, two
+scheduling, six metric, six projection and fifteen existing concurrency tests).
+Local flagged Release library/spec tests pass 655, normal flag-off Debug tests
+654, repository-tool tests 116, all six DocC archives and the frozen
+1,545-declaration API check. The protected 652 CommonMark and 672 GFM IDs remain
+unchanged. Large concurrency suites execute separately to avoid contention for
+the worker admission that their cancellation tests need.
+
+The native job preserves and remeasures the `dfeb7db` shared-queue products
+(archive `5986f358`) as baseline. Both variants retain testing and the preceding
+seven experiment flags; only the candidate adds prepared messages. Neither
+enables the analysis recorder. The original driver, effective pins, five frozen
+cases, serial/one/four-worker analysis controls and benchmark limits match the
+preceding job. Original output export remains outside measurement.
+
+### Native result and decision
+
+The completed run has 20 original full-report matches and 42 alternating
+measurement processes. Final source, original/new products, driver, dependency
+pins and frozen inventories pass their identity checks. The baseline is
+remeasured in this run. Values are medians of three process P50s; RSS is the
+maximum observed process/descendant high water.
+
+| Frozen case | Workers | Baseline ms | Prepared ms | Baseline RSS MiB | Prepared RSS MiB |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `native-prose.analysis.1000000` | 0 | 376.701 | 375.128 | 135.36 | 135.28 |
+| `native-prose.analysis.1000000` | 1 | 384.827 | 367.264 | 339.42 | 322.88 |
+| `native-prose.analysis.1000000` | 4 | 271.581 | 257.425 | 290.40 | 288.80 |
+| `native-prose.composed.1000000` | 4 | 368.050 | 353.894 | 351.48 | 348.35 |
+| `native-prose.composed.100000` | 4 | 36.307 | 35.193 | 85.67 | 84.16 |
+| `native-code.composed.100000` | 4 | 9.077 | 8.970 | 45.78 | 44.98 |
+| `markdownlint.analysis.1000000` | 4 | 104.399 | 106.430 | 74.04 | 74.79 |
+
+Observed four-worker 1-MB analysis/composition times decrease **5.2% / 3.8%**;
+100-KB prose/code composition decreases about 3.1% / 1.2%. Native 1-MB candidate
+P50 ranges remain below baseline across all three repetitions: analysis
+256.246–258.736 versus 270.008–272.368 ms, composition 351.535–353.894 versus
+366.739–368.574 ms. One-worker analysis decreases about 4.6%, but still has much
+higher peak RSS than serial; this is not a general worker-selection verdict.
+Serial median time decreases about 0.4%, with a wide candidate range of
+373.555–382.992 ms. Compatibility increases about 1.9%.
+
+The reported P50 gross allocation bytes/requests for four-worker 1-MB analysis
+fall from about **295 to 288 MB / 1.745 to 1.659 million**; composition from
+**412 to 405 MB / 2.040 to 1.954 million**. All three repetitions agree at that
+reporting precision. Allocation traffic is not retained storage. Measured native
+1-MB peaks are slightly lower, while compatibility is slightly higher; all
+measured 512-MiB / 256-MiB ceilings remain satisfied without a general memory
+guarantee.
+
+**Attribution limit:** even serial execution, where the prepared bundle is
+inactive and the original emitter runs, changes allocation traffic from about
+312 to 308 MB / 1.675 to 1.634 million requests. Compatibility requests change
+from 419,000 to 414,000 too. The added conditional path and sink layout can
+change generated code; this comparison does not isolate those effects from
+message sharing. Do not assign all observed savings to the cache. An enabled/
+disabled performance comparison within the same binary is still needed before
+making that causal claim or integrating this mechanism. Current enabled/
+disabled tests establish output equivalence, not isolated performance benefit.
+
+**Decision:** retain the bounded candidate behind its experimental flag, with
+the original emitter and disable option intact. The paired whole-service gain
+is repeatable, but source-level attribution remains open. Do not make a public
+default change or standalone optimization PR from this packet. Next isolate
+the message switch in one binary, then investigate the still-unchanged word
+repetition work. Analysis/composition still need about **57 / 154 ms** removed
+to reach 200 ms on this host. Quiet M2, minimum Swift 6.2/OS, concurrent-request
+latency, native two-worker timing and the full 35-case release verdict remain
+open. No frozen inputs, targets, APIs or specification baselines changed.
+
+Raw source, complete reports, samples and identity checks remain under ignored
+`.artifacts/prepared-messages/` and the persistent native task directory, with a
+SHA-256 manifest. Original parser/rule/safety work has not been removed to meet
+the numeric goals.
+
+```sh
+swift test --package-path Tools -c release \
+  -Xswiftc -DGMSETZER_PARSER_PROBE \
+  -Xswiftc -DGMSETZER_LINT_PROTOTYPE \
+  -Xswiftc -DGMSETZER_SNAPSHOT_PROTOTYPE \
+  -Xswiftc -DGMSETZER_TEXT_FACTS_PROTOTYPE \
+  -Xswiftc -DGMSETZER_TEXT_PROJECTION_PROTOTYPE \
+  -Xswiftc -DGMSETZER_METRIC_FACTS_PROTOTYPE \
+  -Xswiftc -DGMSETZER_RULE_SCHEDULING_PROTOTYPE \
+  -Xswiftc -DGMSETZER_PREPARED_MESSAGES_PROTOTYPE \
+  --filter PreparedMessagesPrototypeTests
+```

@@ -1647,6 +1647,27 @@ release verdict changes. The
 [scheduling packet](Plans/analysis-phases.md#shared-rule-scheduling-experiment--20-december-2026)
 records exact scopes, memory tradeoffs and qualification gaps. Next target the
 work within expensive rules rather than further increasing scheduling breadth.
+The subsequent `GMSETZER_PREPARED_MESSAGES_PROTOTYPE` prepares invariant
+finding/correction/review messages once per streamed rule job. Parameterized
+arguments and overrides remain exact; source edits, diagnostics, validation,
+cancellation and full logical payload charging still occur per finding. The
+original emitter, public synchronous path and prototype disable option remain.
+Its 318-file archive (`59d6eb04`) passes 43 focused macOS/Linux Release tests,
+33 macOS TSan tests, 655 flagged Release and 654 normal Debug library/spec tests,
+116 repository-tool tests, six DocC archives and the frozen API check. The
+42-process native comparison against remeasured `dfeb7db` has 20 original full
+report matches and passing source/product/pin/driver/inventory checks.
+Four-worker 1-MB analysis is **257.425 versus 271.581 ms**, composition **353.894
+versus 368.050 ms** (about 5.2% / 3.8% less observed time). Gross allocation traffic
+falls about 7 MB per operation and native peak RSS is slightly lower, with all
+measured memory ceilings satisfied. However, inactive serial/compatibility
+controls also change allocation counts, and compatibility median time rises
+about 1.9%. This is a whole-candidate gain; a same-binary enabled/disabled
+measurement must isolate the contribution of message sharing before integration.
+Retain it experimentally. The
+[message packet](Plans/analysis-phases.md#prepared-stream-messages-experiment--20-december-2026)
+records exact scopes and remaining gates. Next complete that attribution check,
+then target word repetition; the 200-ms targets and release verdict remain open.
 The 12 original measured time failures and fresh
 off-control precision qualification remain acceptance work.
 Recheck affected frozen cases after fixes; do not change inputs or approved ceilings

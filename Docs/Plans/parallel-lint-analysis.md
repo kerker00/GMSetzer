@@ -39,6 +39,17 @@ ceilings still pass. Retain the queue experimentally, with strided scheduling
 selectable, and next target work inside expensive rules. The 200-ms targets and
 remaining release gates stay open; see the
 [scheduling packet](analysis-phases.md#shared-rule-scheduling-experiment--20-december-2026).
+The next prepared-message experiment reaches **257.425 / 353.894 ms** for
+four-worker 1-MB analysis/composition, against remeasured `dfeb7db` at 271.581 /
+368.050 ms (about 5.2% / 3.8% less observed time). It shares only job-local
+invariant stream messages; original edits, validation and logical quotas remain.
+Qualification includes 43 focused macOS/Linux Release tests, 33 macOS TSan tests,
+20 original reports and 42 native measurement processes. Inactive controls also
+change allocations, so a same-binary enabled/disabled measurement is the next
+attribution step before integration; word repetition is still unchanged.
+Retain the candidate behind its separate flag. The 200-ms targets and remaining
+gates stay open; see the
+[message packet](analysis-phases.md#prepared-stream-messages-experiment--20-december-2026).
 Historical checkpoints below retain their original observation dates.
 Prepared on 18 December 2026 for a new session. Project documentation is English;
 communicate with the owner in German. This file is the restart entry point.

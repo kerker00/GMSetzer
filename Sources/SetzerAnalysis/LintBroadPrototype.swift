@@ -86,9 +86,15 @@ actor LintPageChannel {
 enum LintBroadPrototype {
     static func produce(_ job: LintBroadJob, walk: LintWalk, channel: LintPageChannel,
                         options: LintPrototypeOptions, isCancelled: @escaping @Sendable () -> Bool) async {
+#if GMSETZER_PREPARED_MESSAGES_PROTOTYPE
+        let messages = options.preparedMessages && job.streams ? LintPreparedRuleMessages(job.rule) : nil
+#endif
         func freshSink() -> LintSink {
             var sink = LintSink(source: walk.document.source, limit: 0, isCancelled: isCancelled)
             sink.recording = .init(remainingCount: max(0, options.candidateLimit), remainingBytes: max(0, options.candidateBytes))
+#if GMSETZER_PREPARED_MESSAGES_PROTOTYPE
+            sink.preparedRuleMessages = messages
+#endif
             return sink
         }
         var sink = freshSink()

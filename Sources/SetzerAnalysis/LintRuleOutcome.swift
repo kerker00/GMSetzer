@@ -27,6 +27,9 @@ struct LintPrototypeOptions: Sendable {
 #if GMSETZER_RULE_SCHEDULING_PROTOTYPE
     var dynamicScheduling = true
 #endif
+#if GMSETZER_PREPARED_MESSAGES_PROTOTYPE
+    var preparedMessages = true
+#endif
     var trace: (@Sendable (String, Duration) -> Void)?
     func control(_ cancellation: LintPrototypeCancellation) -> LintRunControl {
         var control = LintRunControl()
