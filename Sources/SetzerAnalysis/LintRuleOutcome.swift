@@ -30,6 +30,9 @@ struct LintPrototypeOptions: Sendable {
 #if GMSETZER_PREPARED_MESSAGES_PROTOTYPE
     var preparedMessages = true
 #endif
+#if GMSETZER_WORD_REPETITION_PROTOTYPE
+    var wordRepetition = true
+#endif
     var trace: (@Sendable (String, Duration) -> Void)?
     func control(_ cancellation: LintPrototypeCancellation) -> LintRunControl {
         var control = LintRunControl()

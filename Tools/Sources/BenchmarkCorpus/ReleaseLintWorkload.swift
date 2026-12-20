@@ -93,18 +93,25 @@ public enum ReleaseLintWorkload {
         }
     }
 
-    public static func make(_ id: String, preparedMessages: Bool? = nil) throws -> Case {
+    public static func wordRepetitionOverride(_ value: String?) throws -> Bool? {
+        try preparedMessagesOverride(value)
+    }
+
+    public static func make(_ id: String, preparedMessages: Bool? = nil, wordRepetition: Bool? = nil) throws -> Case {
         guard identifiers.contains(id) else { throw Failure.unknownCase }
         let parts = id.split(separator: ".").map(String.init), count = Int(parts[2])!
 #if !GMSETZER_PREPARED_MESSAGES_PROTOTYPE || !GMSETZER_LINT_PROTOTYPE
         guard preparedMessages == nil else { throw Failure.prototypeControlUnavailable }
 #endif
-        guard preparedMessages == nil || ["native-prose", "native-code", "markdownlint", "recommended"].contains(parts[0])
+#if !GMSETZER_WORD_REPETITION_PROTOTYPE || !GMSETZER_LINT_PROTOTYPE
+        guard wordRepetition == nil else { throw Failure.prototypeControlUnavailable }
+#endif
+        guard (preparedMessages == nil && wordRepetition == nil) || ["native-prose", "native-code", "markdownlint", "recommended"].contains(parts[0])
         else { throw Failure.prototypeControlUnavailable }
         if parts[0] == "workspace" { return try workspace(count: count, id: id) }
         if parts[0] == "fix" { return try fix(count: count, phase: parts[1], id: id) }
         return try document(family: parts[0], composed: parts[1] == "composed", bytes: count, id: id,
-                            preparedMessages: preparedMessages)
+                            preparedMessages: preparedMessages, wordRepetition: wordRepetition)
     }
 
     private static func row(_ id: String, corpus: String, source: [UInt8], configuration: String,
@@ -127,7 +134,7 @@ public enum ReleaseLintWorkload {
     }
 
     private static func document(family: String, composed: Bool, bytes: Int, id: String,
-                                 preparedMessages: Bool?) throws -> Case {
+                                 preparedMessages: Bool?, wordRepetition: Bool?) throws -> Case {
         let native = family.hasPrefix("native-")
         let text: String, corpus: String
         switch family {
@@ -176,6 +183,10 @@ public enum ReleaseLintWorkload {
 #if GMSETZER_PREPARED_MESSAGES_PROTOTYPE
             if let preparedMessages { options.preparedMessages = preparedMessages }
             trace?(options.preparedMessages ? "prepared-messages:on" : "prepared-messages:off", .zero)
+#endif
+#if GMSETZER_WORD_REPETITION_PROTOTYPE
+            if let wordRepetition { options.wordRepetition = wordRepetition }
+            trace?(options.wordRepetition ? "word-repetition:on" : "word-repetition:off", .zero)
 #endif
             let document = composed ? parser.parse(text) : parsed
             if !document.diagnostics.isEmpty { throw Failure.changedResult }

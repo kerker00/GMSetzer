@@ -105,7 +105,15 @@ enum LintBroadPrototype {
                 let timer = AnalysisProbeTimer("rule-compute-inclusive", rule: job.setting.id.rawValue)
                 defer { timer.stop() }
 #endif
+#if GMSETZER_WORD_REPETITION_PROTOTYPE
+                if options.wordRepetition, job.rule.id == .wordRepetition, job.setting.profile == .native {
+                    try job.rule.wordRepetitionPrototype(walk.recommended, job.setting, &sink)
+                } else {
+                    try job.rule.check(walk, setting: job.setting, into: &sink)
+                }
+#else
                 try job.rule.check(walk, setting: job.setting, into: &sink)
+#endif
                 outcome = .init(findings: sink.findings, terminal: nil, overflow: false)
             } catch is LintCandidateBudget.Stop {
                 outcome = .init(findings: [], terminal: nil, overflow: true)

@@ -862,3 +862,120 @@ can be reproduced in two new output directories:
 GMSETZER_PROTOTYPE_PREPARED_MESSAGES=0 Tools/.build/release/ParallelLintProbe native-prose.analysis.1000000 4 .artifacts/probe-messages-off
 GMSETZER_PROTOTYPE_PREPARED_MESSAGES=1 Tools/.build/release/ParallelLintProbe native-prose.analysis.1000000 4 .artifacts/probe-messages-on
 ```
+
+## Bounded word-repetition counters — 20 December 2026
+
+`GMSETZER_WORD_REPETITION_PROTOTYPE` adds a separately selectable kernel for
+native word repetition in broad windows. The original `paragraphMetrics` kernel
+remains the oracle; public synchronous execution, explicit serial controls,
+narrow paragraph execution and uncommitted serial overflow retry retain it.
+The new entry preserves the original foreign-grammar prerequisite and demands
+metrics before validating ignore patterns, in the same order as the dispatcher.
+
+The private per-rule cache retains raw UTF-8 spelling equality and the existing
+256-entry / 16,384-folded-scalar / 4,096-byte-per-spelling admission bounds. It
+memoizes eligible word classification and interns admitted, nonignored scalar
+folds into at most 256 numeric IDs. Scalar buffers are shared through immutable
+COW values. Per-ID counters use paragraph generations rather than allocating a
+fresh dictionary for common words in every paragraph. Unknown/unadmitted folds
+use the original scalar-key counting model. If an uncached spelling occurs
+before a later admitted spelling with the same fold, its count and first range
+move into the ID counter; long Kelvin-sign / ASCII-k spellings exercise this case.
+IDs and counters are additional bounded metadata, not a raised projection quota.
+
+Every paragraph/word budget step and cancellation poll stays in its original
+position. Ignore matching, grapheme minimum length, scalar lowercasing,
+paragraph-local counts, original word spelling in messages and related first
+occurrences remain unchanged. No tasks, larger windows or shared mutable caches
+are introduced. Cache hits may skip pure repeated classification, never a poll.
+
+The development tools add strict `GMSETZER_PROTOTYPE_WORD_REPETITION=0|1`
+selection and a separate receipt field. The native job uses one measured
+executable/interposer for off/on, with message preparation explicitly on in
+both variants. Serial and compatibility remain negative controls; default
+selection is checked separately. Neither timed mode enables the analysis recorder.
+
+The 321-file candidate archive in ignored `.artifacts/word-repetition/` has
+SHA-256 `c1089f337256f3705c6bcf1dfd021bf4e03f4b91873e6f23884cc40c44f3e4bb`.
+Five focused tests compare Unicode/ignore behavior, cache closure, paragraph
+generations and late interning with original first ranges; verify cancellation
+poll order, finding prefixes, the 257-pattern rejection and the actual original
+two-million-step failure; check tool routing; and compare complete 1-MB native
+reports at one/two/four workers with the kernel enabled/disabled.
+
+Final local checks pass 52 focused Release tests, 38 TSan tests, 655 flagged
+Release and 654 normal Debug library/spec tests, three normal development-tool
+control tests, 116 repository-tool tests, six DocC archives and the frozen
+1,545-declaration API check on macOS ARM / Swift 6.4.2. The protected 652
+CommonMark and 672 GFM IDs remain unchanged. The final explicit limit assertions
+also pass after their initial oracle-only comparison was strengthened.
+
+### Native result and decision
+
+Native Linux x86_64 / Swift 6.4.3 passes all 52 focused Release tests. The
+same-binary off/on comparison has 45 original full-report matches, 48 alternating
+measurement processes and verified requested/resolved controls. The message
+switch is fixed on. Source, both measured products, preserved earlier products,
+driver, effective pins and frozen inventories pass final checks. Nine prototype
+flags are enabled; the analysis recorder is absent. Limits and the five cases
+match the message ablation. Values below are medians of three process P50s; RSS
+is maximum observed process/descendant high water.
+
+| Frozen case | Workers | Original kernel ms | ID kernel ms | Original RSS MiB | ID RSS MiB |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `native-prose.analysis.1000000` | 0 | 374.866 | 375.652 | 135.05 | 135.51 |
+| `native-prose.analysis.1000000` | 1 | 370.409 | 356.254 | 330.18 | 327.34 |
+| `native-prose.analysis.1000000` | 2 | 277.873 | 261.489 | 269.84 | 270.34 |
+| `native-prose.analysis.1000000` | 4 | 257.294 | 242.745 | 286.31 | 282.56 |
+| `native-prose.composed.1000000` | 4 | 353.894 | 337.904 | 357.83 | 374.36 |
+| `native-prose.composed.100000` | 4 | 35.193 | 33.686 | 84.03 | 85.32 |
+| `native-code.composed.100000` | 4 | 8.954 | 8.700 | 45.55 | 44.98 |
+| `markdownlint.analysis.1000000` | 4 | 104.661 | 105.972 | 74.50 | 74.77 |
+
+The isolated kernel switch reduces four-worker 1-MB analysis/composition times
+about **5.7% / 4.5%**. All three native candidate P50s are below the original
+ranges: analysis 242.221–243.794 versus 256.639–257.556 ms; composition
+337.379–340.525 versus 353.370–354.681 ms. Two-worker analysis improves about
+5.9%, one worker 3.8%, and 100-KB prose/code composition about 4.3% / 2.8%.
+Serial/compatibility median variation is about +0.2% / +1.3%; neither activates
+this kernel. This is a whole-service switch comparison, not an isolated timing
+of the old 27-ms word-repetition diagnostic interval.
+
+Reported four-worker P50 gross allocation traffic falls about **288 to 279 MB /
+1.659 to 1.627 million requests** for 1-MB analysis and **405 to 396 MB / 1.954 to
+1.922 million** for composition. The serial/compatibility allocation controls
+agree at reported precision. Peak RAM is mixed: composed high water rises about
+16.53 MiB, analysis falls about 3.75 MiB. All measured 512-MiB / 256-MiB ceilings
+remain satisfied. Gross allocations and RSS do not establish lower retention.
+
+**Decision:** retain the bounded ID kernel behind its experimental flag, with
+the original implementation and disable switch intact. In this same binary,
+the complete experimental four-worker analysis pipeline is about **35.4% less
+wall time** than its public serial control (242.745 versus 375.652 ms); that
+combined comparison is not the isolated word-kernel gain and does not apply to
+composition. No percentages from separate packets are added. Analysis/composition
+still need about **43 / 138 ms** removed to reach 200 ms on this host. Next
+refresh phase attribution on the current source before choosing another
+architecture change. Public integration/defaults, quiet M2, minimum Swift 6.2/OS,
+concurrent-request latency and the full 35-case release verdict remain open.
+
+Raw source, complete reports, samples and control/product receipts are preserved
+under ignored `.artifacts/word-repetition/` and the persistent native task
+directory with a SHA-256 manifest. `GMSETZER_PROTOTYPE_WORD_REPETITION=0|1`
+selects the tool override, requiring the word/lint build flags. An absent value
+keeps the existing prototype default; unavailable/unsupported controls fail.
+The frozen inventories, budgets, rule IDs and public API are unchanged.
+
+```sh
+swift test --package-path Tools -c release \
+  -Xswiftc -DGMSETZER_PARSER_PROBE \
+  -Xswiftc -DGMSETZER_LINT_PROTOTYPE \
+  -Xswiftc -DGMSETZER_SNAPSHOT_PROTOTYPE \
+  -Xswiftc -DGMSETZER_TEXT_FACTS_PROTOTYPE \
+  -Xswiftc -DGMSETZER_TEXT_PROJECTION_PROTOTYPE \
+  -Xswiftc -DGMSETZER_METRIC_FACTS_PROTOTYPE \
+  -Xswiftc -DGMSETZER_RULE_SCHEDULING_PROTOTYPE \
+  -Xswiftc -DGMSETZER_PREPARED_MESSAGES_PROTOTYPE \
+  -Xswiftc -DGMSETZER_WORD_REPETITION_PROTOTYPE \
+  --filter WordRepetitionPrototypeTests
+```

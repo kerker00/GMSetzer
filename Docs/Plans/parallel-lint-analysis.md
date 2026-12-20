@@ -60,6 +60,16 @@ cross-binary allocation change. Two-worker timing is covered in this focused
 packet. Retain message preparation experimentally and next address word
 repetition; see the
 [ablation packet](analysis-phases.md#same-binary-message-ablation--20-december-2026).
+A separately flagged bounded word-ID counter now reaches **242.745 / 337.904
+ms** for four-worker 1-MB analysis/composition, against its same-binary original
+kernel at 257.294 / 353.894 ms (about 5.7% / 4.5% less time). Message preparation
+is fixed on. Qualification includes 52 focused macOS/Linux Release tests,
+38 macOS TSan tests, 45 original reports and 48 measured processes. Original
+fold/cache/work limits and first-occurrence ranges remain; composed peak RSS
+rises from 357.83 to 374.36 MiB, within the measured ceiling. Retain the kernel
+experimentally, with its oracle selectable. Next refresh phase attribution on
+the current source; do not assume earlier intervals still locate the critical
+path. See the [word packet](analysis-phases.md#bounded-word-repetition-counters--20-december-2026).
 Historical checkpoints below retain their original observation dates.
 Prepared on 18 December 2026 for a new session. Project documentation is English;
 communicate with the owner in German. This file is the restart entry point.

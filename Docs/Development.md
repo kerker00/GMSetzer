@@ -1686,6 +1686,25 @@ mixed and within measured ceilings. Retain the mechanism experimentally and
 next target word repetition. The
 [ablation packet](Plans/analysis-phases.md#same-binary-message-ablation--20-december-2026)
 records exact controls, results and remaining M2/minimum-Swift/release gates.
+The next `GMSETZER_WORD_REPETITION_PROTOTYPE` reuses paragraph-generation
+counters for at most 256 interned scalar word IDs, retaining the original raw
+spelling/scalar cache bounds and a scalar-key fallback. Late interning transfers
+prior counts/first ranges; minimum length, ignore semantics, budget polls,
+finding prefixes and original messages remain exact. The original kernel stays
+selectable. The 321-file source archive (`c1089f33`) passes 52 focused Release
+tests on macOS/Linux, 38 macOS TSan tests, 655 flagged Release and 654 normal
+Debug library/spec tests, three flag-off tool control tests, 116 repository-tool
+tests, six DocC archives and the frozen API check. The same-binary comparison
+has 45 full original-report matches and 48 measured processes with verified
+controls and source/product/pin/driver/inventory identities. With messages fixed
+on, four-worker 1-MB analysis is **242.745 versus 257.294 ms**, composition
+**337.904 versus 353.894 ms** (about 5.7% / 4.5% less observed time). Gross
+allocations fall about 9 MB and 32 thousand requests per operation. Composed
+peak RSS rises **357.83 to 374.36 MiB**; all measured memory ceilings still pass.
+Keep the kernel experimental. The
+[word packet](Plans/analysis-phases.md#bounded-word-repetition-counters--20-december-2026)
+records bounds, controls and open gates. Refresh current-source phase attribution
+next; the 200-ms targets and release acceptance remain open.
 The 12 original measured time failures and fresh
 off-control precision qualification remain acceptance work.
 Recheck affected frozen cases after fixes; do not change inputs or approved ceilings
