@@ -4525,6 +4525,31 @@ unsupported custom content has a defined fallback; edits cannot silently reuse
 stale positions. A normalising writer is not advertised as lossless preservation
 of original spelling, whitespace or comments.
 
+### HTML input — proposed after 1.3
+
+**Status:** proposal by the owner (20 December 2026); not scheduled.
+
+**Goal:** read HTML into a validated document tree, so callers can turn HTML
+into Markdown with the 1.3 writer. Typical uses are pasted rich text, clipped
+web pages and HTML files, including HTML that GMSetzer itself rendered.
+
+- A tolerant reader for the subset Markdown can express: headings, paragraphs,
+  emphasis, links, images, lists, block quotes, code, tables and the selected
+  extensions. Other elements degrade to their text content or are dropped,
+  under an explicit, documented policy.
+- Scripts, styles, event attributes and other active content never reach the
+  tree. URL schemes follow the same safety policy as HTML output.
+- Pure Swift without Foundation, building on Linux, like the core. Entity and
+  character-reference tables reuse the existing generated HTML data.
+- Optional source ranges into the HTML input, so a caller can point back to
+  the origin of a node.
+
+**Done when:** HTML rendered by GMSetzer reads back to an equivalent tree for
+the declared subset (render/read/render tests); malformed and hostile inputs
+terminate under work budgets without unsafe output; unsupported elements
+follow the documented fallback. Reading foreign HTML is a best-effort
+conversion, not a lossless round trip.
+
 ### 1.4 and later — reusable document extensions
 
 **Goal:** add further document structures only for demonstrated use cases.
@@ -4555,6 +4580,7 @@ not a public contract. All implementation and tests must be independently author
 | Next | Definition lists and additional opt-in math delimiters | Preserve CommonMark/GFM defaults and exact provenance |
 | Next | Full-document plaintext, shared output contracts, terminal output and CLI | Reuse one tree; keep filesystem/terminal interaction in separate tools |
 | Next | Versioned structured export, source maps and additional native analysis | Do not promise stable internal layout or persistent node identities |
+| Next | HTML input reader (HTML to tree, Markdown through the writer) | Requires the 1.3 writer; tolerant subset reader without active content; see [HTML input](#html-input--proposed-after-13) |
 | Separate products | Attributed text, math, highlighting and diagram adapters | Keep Foundation/UI/engines/resource loading outside the portable core |
 | Investigation | Incremental parsing, input streaming and event output | Require invalidation/finalisation and ownership designs first |
 
