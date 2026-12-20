@@ -66,13 +66,11 @@ struct LintBroadJob: Sendable {
         return setting.id == .lineContinuationBreak || setting.id == .hardBreakSpaces
             || setting.id == .flavorCompatibility
     }
-    private var streamRule: RecommendedRule {
-        guard streams, let rule = recommended else { preconditionFailure("Only audited single-item streams have cursors") }
-        return rule
+    /// Resolve the audited concrete kernel once, outside the per-node loop.
+    var stream: LintBroadStream? {
+        guard streams, let rule = recommended else { return nil }
+        return LintBroadStream(rule: rule, setting: setting)
     }
-#if GMSETZER_PREPARED_MESSAGES_PROTOTYPE
-    var streamMessages: LintPreparedRuleMessages? { streams ? LintPreparedRuleMessages(streamRule) : nil }
-#endif
     func check(_ walk: LintWalk, options: LintPrototypeOptions, sink: inout LintSink) throws {
         switch kernel {
         case .recommended(let rule):
@@ -90,16 +88,31 @@ struct LintBroadJob: Sendable {
 #endif
         }
     }
-    func prepareStream(_ facts: RecommendedFacts) throws {
-        if setting.id == .flavorCompatibility { try streamRule.codeHTMLPrerequisites(facts, setting) }
+    func remainder(from cursor: Int, facts: RecommendedFacts, sink: inout LintSink) throws {
+        guard let stream else { preconditionFailure("Only audited single-item streams have cursors") }
+        try stream.remainder(from: cursor, facts: facts, sink: &sink)
     }
+}
 
+/// Private per-job values. No enum/existential kernel lookup for every node.
+struct LintBroadStream: Sendable {
+    private let rule: RecommendedRule
+    private let setting: LintEffectiveRule
+    fileprivate init(rule: RecommendedRule, setting: LintEffectiveRule) {
+        self.rule = rule; self.setting = setting
+    }
+#if GMSETZER_PREPARED_MESSAGES_PROTOTYPE
+    var messages: LintPreparedRuleMessages { LintPreparedRuleMessages(rule) }
+#endif
+    func prepare(_ facts: RecommendedFacts) throws {
+        if setting.id == .flavorCompatibility { try rule.codeHTMLPrerequisites(facts, setting) }
+    }
     func nodes(_ facts: RecommendedFacts) -> [Int] {
         setting.id == .flavorCompatibility ? facts.indices : facts.nodes(setting.id == .hardBreakSpaces ? .hardBreak : .softBreak)
     }
     func item(_ index: Int, facts: RecommendedFacts, policy: RecommendedRule.FlavorPolicy, sink: inout LintSink) throws {
-        if setting.id == .flavorCompatibility { try streamRule.flavorItem(facts, setting, &sink, index: index, policy: policy) }
-        else { try streamRule.breakSpaceItem(facts, setting, &sink, index: index) }
+        if setting.id == .flavorCompatibility { try rule.flavorItem(facts, setting, &sink, index: index, policy: policy) }
+        else { try rule.breakSpaceItem(facts, setting, &sink, index: index) }
     }
     func remainder(from cursor: Int, facts: RecommendedFacts, sink: inout LintSink) throws {
         let values = nodes(facts), policy = RecommendedRule.FlavorPolicy(setting)
@@ -166,8 +179,9 @@ enum LintBroadPrototype {
         let producerTimer = AnalysisProbeTimer("rule-producer-wall-inclusive", rule: job.setting.id.rawValue)
         defer { producerTimer.stop() }
 #endif
+        let stream = job.stream
 #if GMSETZER_PREPARED_MESSAGES_PROTOTYPE
-        let messages = options.preparedMessages ? job.streamMessages : nil
+        let messages = options.preparedMessages ? stream?.messages : nil
 #endif
         func freshSink() -> LintSink {
             var sink = LintSink(source: walk.document.source, limit: 0, isCancelled: isCancelled)
@@ -178,7 +192,7 @@ enum LintBroadPrototype {
             return sink
         }
         var sink = freshSink()
-        guard job.streams else {
+        guard let stream else {
             var outcome: LintRuleOutcome
             do {
 #if GMSETZER_ANALYSIS_PROBE
@@ -203,15 +217,15 @@ enum LintBroadPrototype {
 #endif
         do {
             // Exactly the prerequisite used by the original dispatcher.
-            try job.prepareStream(facts)
-            let values = job.nodes(facts), policy = RecommendedRule.FlavorPolicy(job.setting)
+            try stream.prepare(facts)
+            let values = stream.nodes(facts), policy = RecommendedRule.FlavorPolicy(job.setting)
             var cursor = 0
 #if GMSETZER_ANALYSIS_PROBE
             streamTimer = AnalysisProbeTimer("rule-stream-active-inclusive", rule: job.setting.id.rawValue)
 #endif
             while cursor < values.count {
                 do {
-                    try job.item(values[cursor], facts: facts, policy: policy, sink: &sink)
+                    try stream.item(values[cursor], facts: facts, policy: policy, sink: &sink)
                     cursor += 1
                 } catch is LintCandidateBudget.Stop {
                     if sink.findings.isEmpty {

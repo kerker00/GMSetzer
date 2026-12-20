@@ -105,7 +105,13 @@ extension LintAnalyzer {
 #endif
                         try await LintBroadPrototype.run(jobs, prepared: broadPrepared!, options: options, isCancelled: control.isCancelled) { job, page in
                             let before = sink.findings.count
-                            defer { assertTranslated(sink.findings[before...], rule: job.rule, catalog: catalog) }
+                            defer {
+#if GMSETZER_ANALYSIS_PROBE
+                                let timer = AnalysisProbeTimer("page-translation-check-inclusive", rule: job.setting.id.rawValue)
+                                defer { timer.stop() }
+#endif
+                                assertTranslated(sink.findings[before...], rule: job.rule, catalog: catalog)
+                            }
                             do {
 #if GMSETZER_ANALYSIS_PROBE
                                 let timer = AnalysisProbeTimer("ordered-commit-inclusive", rule: job.setting.id.rawValue)

@@ -92,6 +92,12 @@ struct AnalysisPhaseProbeTests {
             #expect(result.counts["channel-send-inclusive:" + id] == result.counts["channel-receive-inclusive:" + id])
         }
         #expect(result.counts["facts-metrics"] == 1)
+        let commits = result.counts.filter { $0.key.hasPrefix("ordered-commit-inclusive:") }
+        #expect(!commits.isEmpty)
+        for (key, count) in commits {
+            let id = String(key.dropFirst("ordered-commit-inclusive:".count))
+            #expect(result.counts["page-translation-check-inclusive:" + id] == count)
+        }
     }
 }
 #endif

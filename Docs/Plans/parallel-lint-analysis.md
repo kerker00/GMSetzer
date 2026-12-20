@@ -123,6 +123,29 @@ The owner has since stopped the local AI experiment. Its expanded-budget queue
 and model processes are stopped; no proposal is applied. Retain the tools/raw
 evidence and resume local-model work only on a new owner request. Continue
 assistant-led stream/commit investigation with builds/tests on PowerG5.
+The next focused page-cost diagnostic is complete: 24 Linux Release tests,
+654 normal Debug library/spec tests and 12 processes/60 samples preserve two
+original reports and one composed document. The previously unmeasured per-page
+translation check totals about **2.4 ms** per sample; finding validation and
+suppression each remain below 1 ms. These overlapping recorder intervals do not
+replace service timings. Preserve the checks and test resolving the audited
+concrete stream kernel once per producer, outside the node loop. See the
+[parent-page packet](analysis-phases.md#parent-page-cost-attribution--20-december-2026).
+The concrete per-stream candidate is implemented and its 48-process native
+comparison observes four-worker 1-MB analysis/composition at **225.968 / 321.913
+ms**, against fresh preserved `d4abb301` controls at **230.949 / 325.583 ms**
+(about 2.2% / 1.1% less time). The untouched serial control improves 0.8%, so
+do not attribute the entire cross-binary difference to dispatch. Gross 1-MB
+allocations are effectively unchanged, RSS is mixed and all measured ceilings
+pass. Both 200-ms targets remain open. See the
+[concrete-stream packet](analysis-phases.md#concrete-per-stream-kernels--20-december-2026).
+Qualification passes 63 focused Linux Release / 17 Debug tests, 655 flagged
+Release / 654 normal Debug library/spec tests and 45 original full-report
+matches; three normal tool controls and final source/product/archive checks also
+pass. Retain the representation experimentally. Next isolate stream traversal
+and diagnostic/fix construction with lower-overhead attribution; the existing
+per-finding recorder sums do not establish that split. Fresh macOS/TSan/DocC/API
+checks remain deferred under the PowerG5-only preference.
 Historical checkpoints below retain their original observation dates.
 Prepared on 18 December 2026 for a new session. Project documentation is English;
 communicate with the owner in German. This file is the restart entry point.

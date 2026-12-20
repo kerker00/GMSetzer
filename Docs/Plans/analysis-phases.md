@@ -1462,3 +1462,125 @@ was confirmed closed. Installed software and evidence are retained. The owner
 has paused further local-model work; do not restart it without a new request.
 Continue assistant-led runtime optimization, preserving the PowerG5-only build/
 test preference and all frozen performance/correctness contracts.
+
+## Parent-page cost attribution — 20 December 2026
+
+The next PowerG5-only diagnostic adds a recorder interval around the existing
+per-page translation check, which executes after the ordered-commit interval.
+The check itself is unchanged; the timer is absent without
+`GMSETZER_ANALYSIS_PROBE`. The recorder test now verifies one translation-check
+interval for each ordered page commit. The 323-input source archive is
+`9850f5bd0b89f3b81108769aa69432121b02d645153b5c29cd92333f569b9a51`;
+raw receipts and hashes are retained in ignored `.artifacts/page-costs/`.
+
+Four recorder, thirteen parallel-prototype and seven heading tests pass in
+Linux Release, as do all 654 normal Debug library/spec tests. Twelve diagnostic
+processes retain 60 samples, with two original full-report hashes and one
+composed-document hash matching. Source, pins, driver and preserved service
+product identities pass. The local model server remains stopped.
+
+| Median per-sample summed inclusive intervals | Analysis 1 MB | Composed 1 MB |
+| --- | ---: | ---: |
+| ordered page commit | 19.87 ms | 19.39 ms |
+| page translation check | 2.40 ms | 2.41 ms |
+| finding validation | 0.39 ms | 0.41 ms |
+| fix offering | 1.22 ms | 1.17 ms |
+
+These intervals overlap other work. Existing per-finding timers also incur
+recorder synchronization overhead, so subtracting their sums does not isolate
+the remaining emission cost. System-allocator until-return medians with the
+recorder off/on are 215.707 / 229.030 ms analysis and 302.076 / 321.359 ms
+composed. They are diagnostic observations, not replacement service timings.
+The translation check is a modest part of the parent path; validation and
+suppression are smaller still. Preserve those safeguards and next test resolving
+the concrete audited stream kernel once per producer, outside its node loop.
+
+## Concrete per-stream kernels — 20 December 2026
+
+The next candidate resolves `RecommendedRule` and its effective setting once
+into a private per-stream value. The three audited IDs remain line continuation,
+hard-break spaces and flavor compatibility. Their node loops now call the
+concrete rule directly, avoiding repeated enum/optional extraction and
+eligibility checks. The prerequisite, rule bodies, prepared messages, cursors,
+logical budgets, cancellation, page channels, ordered commit and original serial
+retries remain unchanged. No public API, dependency, worker/window/page limit or
+new feature flag is introduced. This remains inside the existing lint prototype.
+
+The 323-input archive is
+`dd20fcb55fa18df570b56f7bee9103d92220924a650229787b0fec18786e8f79`,
+based on `622adba` plus the preceding diagnostic changes. Only
+`LintBroadPrototype.swift` changes against that diagnostic source. Ignored
+`.artifacts/concrete-stream/` preserves source/product identities, raw reports,
+measurements and SHA-256 receipts. An initial job fails its baseline-product
+preflight because it selects an older product directory; it stops before
+source extraction or measurements. The corrected job verifies the preserved
+`d4abb301` products before proceeding. No failed preflight is counted as a run.
+
+### Paired native service comparison
+
+PowerG5 remains the same four-core x86_64 CachyOS/Swift 6.4.3 host with unchanged
+pins and the stable direct benchmark driver (`07dde4d1`). Both binaries enable
+prepared messages, bounded word counters and completion headings. The baseline
+is the preserved `d4abb301` service binary, not a rebuilt or reinterpreted
+control. No analysis recorder is compiled into either measured product.
+The unchanged frozen five-case matrix uses three repetitions and varied order,
+one warmup, the existing five-second/10,000-iteration limits and 180-second
+per-process timeout. Forty-eight processes have verified inventories and
+five-field control receipts. Full 35-case release sampling is not run.
+
+| Scope | Workers | Preserved baseline | Concrete streams | Observed time reduction |
+| --- | ---: | ---: | ---: | ---: |
+| native prose analysis 1 MB, serial control | 0 | 378.274 ms | 375.128 ms | 0.8% |
+| native prose analysis 1 MB | 1 | 358.875 ms | 354.419 ms | 1.2% |
+| native prose analysis 1 MB | 2 | 254.018 ms | 250.216 ms | 1.5% |
+| native prose analysis 1 MB | 4 | 230.949 ms | **225.968 ms** | **2.2%** |
+| native prose composed 1 MB | 4 | 325.583 ms | **321.913 ms** | **1.1%** |
+| native prose composed 100 KB | 4 | 32.408 ms | 31.867 ms | 1.7% |
+| native code composed 100 KB | 4 | 8.397 ms | 8.344 ms | 0.6% |
+| compatibility analysis 1 MB | 4 | 104.202 ms | 104.595 ms | −0.4% |
+
+Values are medians of three independent process p50s. All three candidate
+four-worker 1-MB runs are faster than their paired baseline runs, but this is
+a cross-binary comparison. The untouched serial control also improves about
+0.8%, so the entire difference is not established dispatch-only savings.
+Compatibility changes slightly in the opposite direction. Do not combine this
+packet's percentages with historical medians as if they were one experiment.
+
+Gross 1-MB four-worker allocation traffic remains about 279 MB / 1.628 million
+requests analysis and 396 MB / 1.922 million composed at displayed precision;
+this is not another allocation reduction. Native-prose composition at 100 KB
+rounds from 40 to 41 MB; native-code composition rises from 8.577 to 8.610 MB.
+Maximum observed four-worker 1-MB RSS falls from 276.69 to 270.76 MiB analysis
+and 353.40 to 342.16 MiB composed, while two-worker analysis rises from 265.25
+to 280.20 MiB. All measured 512-MiB/256-MiB ceilings pass; do not claim a
+general peak-memory reduction.
+
+### Qualification and decision
+
+Linux qualification passes **63 focused Release tests** (59 runtime/control
+tests plus four recorder tests) and **17 focused Debug tests**. Forty-five
+complete reports match independent original hashes across default and explicit
+heading controls with 0/1/2/4 workers. Actual eligible heading-worker IDs,
+prepared-message/word controls and frozen inventories are verified, preserving
+fallback, error, cancellation, suppression and fix behavior. No local-model
+process runs during the campaign, and no model-proposed change is used.
+Regular library/spec tests also pass: **655 flagged Release / 654 normal
+Debug**, with protected CommonMark/GFM example IDs unchanged. All three normal
+tool controls pass. Final source/pin/driver and both preserved product identities
+pass after the additional builds. Candidate benchmark/probe/interposer SHA-256
+prefixes are `aeb2e5aa` / `61eef66e` / `32c71857`; their matching products are
+preserved before changing build flags. The result archive SHA-256 is
+`9c72bb9018c9ce8ee3edacc7f7623296469526df47900ad8869b786ef6bb6f97`;
+all 495 archived file hashes verify locally, including the 45 original reports.
+Only small metadata/logs are extracted on the Mac; no Mac build or test runs.
+
+**Decision:** retain the concrete per-stream representation as a small
+experimental latency improvement, with unchanged safety and scheduling bounds.
+It closes neither 200-ms target: this packet remains about 26.0 ms above the
+analysis target and 121.9 ms above the composed target. Next distinguish stream
+traversal from diagnostic/fix construction with lower-overhead attribution
+before choosing another kernel change. Per-finding recorder sums alone are
+insufficient. Keep the public serial API and all release contracts unchanged.
+Fresh macOS/TSan/DocC/API, minimum Swift/OS/device and concurrent-request checks
+remain deferred or open; this PowerG5-only packet does not establish full
+release acceptance. A full 35-case campaign still needs exact-source approval.

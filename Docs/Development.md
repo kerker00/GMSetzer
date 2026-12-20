@@ -1791,6 +1791,31 @@ terminated and no model-proposed runtime change was applied. Installed tools
 and trial evidence are retained, but further local-model work is paused until
 the owner requests it again. Continue assistant-led optimization and use
 PowerG5 for builds/tests under the existing Mac-resource reservation.
+The next PowerG5 diagnostic (`9850f5bd`, 323 source inputs) separately records
+the existing per-page translation check: median per-sample summed inclusive
+time is about **2.4 ms**, outside the roughly 19–20 ms ordered-commit interval.
+Finding validation and suppression each account for less than 1 ms; these
+overlapping, instrumented intervals do not justify weakening safeguards.
+Twenty-four focused Release tests, 654 normal Debug library/spec tests and
+12 diagnostic processes/60 samples pass, preserving two full reports and one
+composed document against original hashes. The timer disappears without the
+recorder flag. See the [parent-page attribution packet](Plans/analysis-phases.md#parent-page-cost-attribution--20-december-2026).
+The next runtime trial (`dd20fcb5`, 323 inputs) resolves each audited concrete
+stream kernel once per producer, outside the node loop. Its 48-process native
+comparison against preserved `d4abb301` products observes four-worker 1-MB
+analysis **225.968 versus 230.949 ms**, composition **321.913 versus 325.583 ms**
+(about 2.2% / 1.1% less time). The unchanged serial control improves 0.8%, so
+the whole cross-binary difference is not established dispatch-only savings.
+Gross 1-MB allocation traffic is effectively unchanged; RSS is mixed and all
+measured ceilings pass. The [concrete-stream packet](Plans/analysis-phases.md#concrete-per-stream-kernels--20-december-2026)
+records controls and memory details. Linux qualification passes 63 focused
+Release / 17 focused Debug tests, 655 flagged Release / 654 normal Debug
+library/spec tests, three normal tool controls and 45 full original report hashes.
+Source/pin/driver/product identities and all 495 archived file hashes verify.
+Retain the representation
+experimentally; next separate stream traversal from diagnostic/fix construction
+using lower-overhead attribution. Both 200-ms targets and full release
+acceptance remain open; fresh macOS/TSan/DocC/API checks remain deferred.
 The 12 original measured time failures and fresh
 off-control precision qualification remain acceptance work.
 Recheck affected frozen cases after fixes; do not change inputs or approved ceilings
