@@ -782,3 +782,83 @@ swift test --package-path Tools -c release \
   -Xswiftc -DGMSETZER_PREPARED_MESSAGES_PROTOTYPE \
   --filter PreparedMessagesPrototypeTests
 ```
+
+## Same-binary message ablation — 20 December 2026
+
+The follow-up closes the message-switch attribution question for the measured
+scope. Library sources, root manifest and library/spec fixtures are byte-identical
+to `168dd8b`. Only development tools change. `ReleaseLintWorkload.make` accepts
+an optional prepared-message override; `ParallelLintBenchmarks` and
+`ParallelLintProbe` read `GMSETZER_PROTOTYPE_PREPARED_MESSAGES=0|1` before running
+operations. Absence preserves the existing default. Invalid values, missing
+build support and unsupported case families fail rather than silently ignoring
+the request. The frozen inventory is unchanged; requested controls have separate
+receipts. Probe traces verify the resolved option. Timed runs pass no trace.
+
+One copied executable and interposer serve both settings without rebuilding.
+Each measurement receipt records the selected control, workers and exact product/
+driver hashes. Final source/product/pin/driver checks pass. The original driver,
+five frozen cases, warm-up, sample limits and timeout remain unchanged, with all
+eight prototype flags and no analysis recorder. Serial execution and compatibility
+are negative controls. Original reports are exported outside timing.
+
+The 319-file archive in ignored `.artifacts/message-ablation/` has SHA-256
+`4e35aff5b53d2afbb17884b14f2d0db6cf2463ef90d437bf561abad92eeb1e33`.
+Local tool tests pass four each in flagged Release/Debug and three in normal
+Debug; repository-tool tests pass 116, six DocC archives and the frozen
+1,545-declaration API check pass. The unchanged library retains `168dd8b`'s
+qualification; no new library/TSan run is claimed. Native Linux Release passes
+47 focused tests. Forty-five original full-report hashes match (five cases,
+off/on at zero/one/two/four workers plus default at four). All 48 alternating
+measurement processes have verified control receipts and identical measured
+products. Values below are medians of three process P50s; RSS is the maximum
+observed process/descendant high water.
+
+| Frozen case | Workers | Off ms | On ms | Off RSS MiB | On RSS MiB |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `native-prose.analysis.1000000` | 0 | 375.652 | 376.701 | 135.06 | 133.83 |
+| `native-prose.analysis.1000000` | 1 | 382.206 | 370.409 | 323.21 | 323.98 |
+| `native-prose.analysis.1000000` | 2 | 287.572 | 277.610 | 273.26 | 265.11 |
+| `native-prose.analysis.1000000` | 4 | 271.057 | 258.081 | 284.73 | 286.68 |
+| `native-prose.composed.1000000` | 4 | 367.002 | 354.157 | 362.59 | 363.75 |
+| `native-prose.composed.100000` | 4 | 36.471 | 35.127 | 83.64 | 83.62 |
+| `native-code.composed.100000` | 4 | 9.232 | 9.060 | 44.49 | 45.22 |
+| `markdownlint.analysis.1000000` | 4 | 106.299 | 106.103 | 74.07 | 74.95 |
+
+The isolated switch reduces four-worker 1-MB analysis/composition time about
+**4.8% / 3.5%**, with separated off/on P50 ranges in all three repetitions.
+Two-worker analysis improves about 3.5%, one worker 3.1%, and 100-KB prose/code
+composition about 3.7% / 1.9%. Serial/compatibility median variation is about
++0.3% / −0.2%. The first off/one-worker P50 is 397.148 ms; it remains in the raw
+data and summary rather than being discarded.
+
+P50 gross allocation traffic falls about **292 to 288 MB / 1.704 to 1.659 million
+requests** for four-worker analysis and **409 to 405 MB / 1.998 to 1.954 million**
+for composition. Serial controls agree at 308 MB / 1.634 million requests;
+compatibility at 74 MB / 414,000. Message sharing therefore explains a repeatable
+service benefit and some allocation savings, but not all of the earlier
+cross-binary allocation change. Do not equate that earlier whole-candidate gain
+with this isolated switch result. Peak memory is mixed, with slightly higher
+four-worker native peaks; all measured 512-MiB / 256-MiB ceilings remain satisfied.
+Neither allocation traffic nor these peaks establish general retention behavior.
+
+**Decision:** retain the experimental message preparation. Its measured benefit
+survives the same-binary comparison. Next address the unchanged word-repetition
+kernel; no public selection/default or release verdict changes. Two-worker
+timing is now covered for these selected cases, not the full matrix. Quiet M2,
+minimum Swift 6.2/OS, concurrent-request latency and the full 35-case release
+verdict remain open. Raw logs, reports, receipts and the SHA-256 manifest stay
+outside Git. An early local extraction before transfer completion was replaced
+by extraction of the complete archive and verification of all 45 original hashes.
+
+For builds containing both lint/prepared-message flags, pass
+`GMSETZER_PROTOTYPE_PREPARED_MESSAGES=0` or `1` to the benchmark or probe.
+`GMSETZER_PROTOTYPE_RECEIPT` optionally names the benchmark control-receipt file;
+the probe always writes `prototype-controls.json` separately from its frozen
+inventory. With the full preceding flag set built, a correctness-only comparison
+can be reproduced in two new output directories:
+
+```sh
+GMSETZER_PROTOTYPE_PREPARED_MESSAGES=0 Tools/.build/release/ParallelLintProbe native-prose.analysis.1000000 4 .artifacts/probe-messages-off
+GMSETZER_PROTOTYPE_PREPARED_MESSAGES=1 Tools/.build/release/ParallelLintProbe native-prose.analysis.1000000 4 .artifacts/probe-messages-on
+```

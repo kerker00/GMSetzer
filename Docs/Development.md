@@ -1668,6 +1668,24 @@ Retain it experimentally. The
 [message packet](Plans/analysis-phases.md#prepared-stream-messages-experiment--20-december-2026)
 records exact scopes and remaining gates. Next complete that attribution check,
 then target word repetition; the 200-ms targets and release verdict remain open.
+The subsequent tools-only same-binary comparison now confirms the message-switch
+benefit: four-worker 1-MB analysis is **258.081 versus 271.057 ms**, composition
+**354.157 versus 367.002 ms** (about 4.8% / 3.5% less observed time). One executable
+and interposer serve both settings, with verified per-process control receipts.
+The strict `GMSETZER_PROTOTYPE_PREPARED_MESSAGES=0|1` input is read before timed
+operations; no runtime library source, manifest, frozen input or budget changes.
+The 319-file archive (`4e35aff5`) passes 47 native Release tests, 45 original
+full-report matches and 48 alternating measurement processes, now including two
+workers. Local tool tests pass four each in flagged Release/Debug and three in
+normal Debug, plus 116 repository-tool tests, six DocC archives and the API check.
+The unchanged library reuses `168dd8b`'s qualification. Serial/compatibility
+allocation controls agree exactly at reported precision; active four-worker
+operations save about 4 MB and 44–45 thousand requests. This confirms part of
+the earlier allocation change, not all cross-binary differences. Peak RAM remains
+mixed and within measured ceilings. Retain the mechanism experimentally and
+next target word repetition. The
+[ablation packet](Plans/analysis-phases.md#same-binary-message-ablation--20-december-2026)
+records exact controls, results and remaining M2/minimum-Swift/release gates.
 The 12 original measured time failures and fresh
 off-control precision qualification remain acceptance work.
 Recheck affected frozen cases after fixes; do not change inputs or approved ceilings

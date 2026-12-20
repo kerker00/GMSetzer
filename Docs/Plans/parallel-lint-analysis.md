@@ -50,6 +50,16 @@ attribution step before integration; word repetition is still unchanged.
 Retain the candidate behind its separate flag. The 200-ms targets and remaining
 gates stay open; see the
 [message packet](analysis-phases.md#prepared-stream-messages-experiment--20-december-2026).
+The same-binary message ablation is now complete: 47 native Release tests,
+45 original full-report matches and 48 measured processes with verified controls
+and identical products. Off/on four-worker 1-MB analysis is **271.057 / 258.081
+ms**, composition **367.002 / 354.157 ms** (about 4.8% / 3.5% less time).
+Serial/compatibility allocation controls agree; active operations save about
+4 MB and 44–45 thousand requests, explaining only part of the preceding
+cross-binary allocation change. Two-worker timing is covered in this focused
+packet. Retain message preparation experimentally and next address word
+repetition; see the
+[ablation packet](analysis-phases.md#same-binary-message-ablation--20-december-2026).
 Historical checkpoints below retain their original observation dates.
 Prepared on 18 December 2026 for a new session. Project documentation is English;
 communicate with the owner in German. This file is the restart entry point.

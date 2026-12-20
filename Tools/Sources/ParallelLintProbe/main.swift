@@ -20,7 +20,8 @@ private final class Phases: Sendable {
 
 let arguments = Array(CommandLine.arguments.dropFirst())
 guard arguments.count == 3, let workers = Int(arguments[1]), [0, 1, 2, 4].contains(workers) else { throw Failure.arguments }
-let operation = try ReleaseLintWorkload.make(arguments[0])
+let prepared = try ReleaseLintWorkload.preparedMessagesOverride(ProcessInfo.processInfo.environment["GMSETZER_PROTOTYPE_PREPARED_MESSAGES"])
+let operation = try ReleaseLintWorkload.make(arguments[0], preparedMessages: prepared)
 let output = URL(fileURLWithPath: arguments[2], isDirectory: true)
 try FileManager.default.createDirectory(at: output, withIntermediateDirectories: false)
 let oracle = try snapshot(operation.run())
@@ -40,3 +41,6 @@ try JSONSerialization.data(withJSONObject: [operation.inventory], options: [.pre
     .write(to: output.appendingPathComponent("inventory.json"), options: .withoutOverwriting)
 try JSONSerialization.data(withJSONObject: phases.milliseconds(), options: [.prettyPrinted, .sortedKeys])
     .write(to: output.appendingPathComponent("phases.json"), options: .withoutOverwriting)
+try JSONSerialization.data(withJSONObject: ["case": arguments[0], "workers": String(workers),
+    "preparedMessagesOverride": prepared.map { $0 ? "1" : "0" } ?? "default"], options: [.prettyPrinted, .sortedKeys])
+    .write(to: output.appendingPathComponent("prototype-controls.json"), options: .withoutOverwriting)

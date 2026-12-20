@@ -14,12 +14,19 @@ let benchmarks: @Sendable () -> Void = {
     guard let workers = environment["GMSETZER_PROTOTYPE_WORKERS"].flatMap(Int.init), [0, 1, 2, 4].contains(workers) else {
         fatalError("Select GMSETZER_PROTOTYPE_WORKERS=0|1|2|4")
     }
-    let operation = try! ReleaseLintWorkload.make(id)
+    let prepared = try! ReleaseLintWorkload.preparedMessagesOverride(environment["GMSETZER_PROTOTYPE_PREPARED_MESSAGES"])
+    let operation = try! ReleaseLintWorkload.make(id, preparedMessages: prepared)
+    let selected = prepared.map { $0 ? "1" : "0" } ?? "default"
     let settings = Benchmark.Configuration(metrics: [.wallClock, .mallocCountTotal, .mallocBytesCount],
-        tags: ["id": id, "workers": String(workers), "scope": "experimental-async"],
+        tags: ["id": id, "workers": String(workers), "scope": "experimental-async", "preparedMessages": selected],
         warmupIterations: 1, maxDuration: .seconds(5), maxIterations: 10_000)
     if let path = environment["GMSETZER_RELEASE_INVENTORY"] {
         try! JSONSerialization.data(withJSONObject: [operation.inventory], options: [.prettyPrinted, .sortedKeys])
+            .write(to: URL(fileURLWithPath: path), options: .atomic)
+    }
+    if let path = environment["GMSETZER_PROTOTYPE_RECEIPT"] {
+        try! JSONSerialization.data(withJSONObject: ["case": id, "workers": String(workers),
+            "preparedMessagesOverride": selected], options: [.prettyPrinted, .sortedKeys])
             .write(to: URL(fileURLWithPath: path), options: .atomic)
     }
     if workers == 0 {

@@ -6,7 +6,10 @@ import Foundation
 
 /// Release-acceptance operations only. No library defaults or old inputs change.
 public enum ReleaseLintWorkload {
-    public enum Failure: Error { case unknownCase, configuration, incomplete, changedResult }
+    public enum Failure: Error {
+        case unknownCase, configuration, incomplete, changedResult
+        case invalidPrototypeControl, prototypeControlUnavailable
+    }
     public enum Output: Sendable {
         case analysis(LintReport)
         case workspace(WorkspaceLintReport)
@@ -80,12 +83,28 @@ public enum ReleaseLintWorkload {
         return text
     }
 
-    public static func make(_ id: String) throws -> Case {
+    /// Strict development-tool input; no environment access occurs in a timed operation.
+    public static func preparedMessagesOverride(_ value: String?) throws -> Bool? {
+        switch value {
+        case nil: nil
+        case "0": false
+        case "1": true
+        default: throw Failure.invalidPrototypeControl
+        }
+    }
+
+    public static func make(_ id: String, preparedMessages: Bool? = nil) throws -> Case {
         guard identifiers.contains(id) else { throw Failure.unknownCase }
         let parts = id.split(separator: ".").map(String.init), count = Int(parts[2])!
+#if !GMSETZER_PREPARED_MESSAGES_PROTOTYPE || !GMSETZER_LINT_PROTOTYPE
+        guard preparedMessages == nil else { throw Failure.prototypeControlUnavailable }
+#endif
+        guard preparedMessages == nil || ["native-prose", "native-code", "markdownlint", "recommended"].contains(parts[0])
+        else { throw Failure.prototypeControlUnavailable }
         if parts[0] == "workspace" { return try workspace(count: count, id: id) }
         if parts[0] == "fix" { return try fix(count: count, phase: parts[1], id: id) }
-        return try document(family: parts[0], composed: parts[1] == "composed", bytes: count, id: id)
+        return try document(family: parts[0], composed: parts[1] == "composed", bytes: count, id: id,
+                            preparedMessages: preparedMessages)
     }
 
     private static func row(_ id: String, corpus: String, source: [UInt8], configuration: String,
@@ -107,7 +126,8 @@ public enum ReleaseLintWorkload {
               isComplete: true, navigation: [])
     }
 
-    private static func document(family: String, composed: Bool, bytes: Int, id: String) throws -> Case {
+    private static func document(family: String, composed: Bool, bytes: Int, id: String,
+                                 preparedMessages: Bool?) throws -> Case {
         let native = family.hasPrefix("native-")
         let text: String, corpus: String
         switch family {
@@ -153,6 +173,10 @@ public enum ReleaseLintWorkload {
 #if GMSETZER_LINT_PROTOTYPE
         prototype = { workers, trace in
             var options = LintPrototypeOptions(workers: workers); options.trace = trace
+#if GMSETZER_PREPARED_MESSAGES_PROTOTYPE
+            if let preparedMessages { options.preparedMessages = preparedMessages }
+            trace?(options.preparedMessages ? "prepared-messages:on" : "prepared-messages:off", .zero)
+#endif
             let document = composed ? parser.parse(text) : parsed
             if !document.diagnostics.isEmpty { throw Failure.changedResult }
             let positions = composed ? SourceIndex(document) : nil
