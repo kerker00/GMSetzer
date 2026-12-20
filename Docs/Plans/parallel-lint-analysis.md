@@ -108,6 +108,17 @@ runs are deferred under the owner's request; details are recorded in the
 [stream packet](analysis-phases.md#stream-eligibility-allocation-experiment--20-december-2026).
 Retain the direct checks and next refresh focused four-worker phase attribution
 before selecting another kernel/window change. The 200-ms targets remain open.
+The focused PowerG5 refresh on `d4abb301` is complete: four probe tests,
+12 diagnostic processes/60 samples, two report and one document hash matches.
+Broad windows remain about 123 ms (136 jobs, 15 windows, 249 paired pages),
+metrics 23–26 ms, duplicates 17 ms and parsing 86.6 ms. These are overlapping
+system-allocator until-return diagnostics, with about 7.4% / 4.9% recorder
+overhead, and do not replace service timings. Next isolate stream emission and
+parent commit costs. A fully local assistant with 7B/8B models is installed;
+its completed Swift ownership reviews are incorrect and rejected. Technical
+operation is verified, but independent Swift optimization is not qualified;
+no model-proposed runtime edit is accepted. See the
+[focused packet](analysis-phases.md#focused-current-source-profile-and-local-assistant--20-december-2026).
 Historical checkpoints below retain their original observation dates.
 Prepared on 18 December 2026 for a new session. Project documentation is English;
 communicate with the owner in German. This file is the restart entry point.

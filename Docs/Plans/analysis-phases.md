@@ -1343,3 +1343,103 @@ the composed target. Full release, minimum Swift/OS/device and concurrent-reques
 acceptance remain open. Raw reports are preserved in a compressed archive on
 PowerG5 and locally with SHA-256 manifests; only small metadata/logs are extracted
 on the Mac.
+
+
+## Focused current-source profile and local assistant — 20 December 2026
+
+The retained `d4abb301` runtime (323-input archive `79aea35c`) is profiled on
+PowerG5 only, without library/tool source changes. The focused matrix covers
+native-prose 1 MB, four workers, analysis/composed scopes, recorder off/on and
+three repetitions: **12 processes / 60 retained samples**, each after one
+warmup. Four recorder/parallel-caller tests pass. Both complete reports and the
+composed document match independent original hashes. Source, pins, preserved
+service products, diagnostic product and driver identities pass. Raw data and
+SHA-256 receipts are in ignored `.artifacts/focused-phases/`. A copied completion
+metadata field incorrectly says 480 retained samples; the sample files establish
+60 and `qualification.json` records that correction. Original metadata remains
+in the raw archive. No recorded timings or samples are rewritten.
+
+This is the existing system-allocator until-return diagnostic, with the eleven
+prototype/recorder flags. It excludes returned-output destruction from the
+operation timer and uses no malloc interposer. It **does not replace 230.031 /
+326.894 ms service measurements** or establish another runtime gain.
+
+| Diagnostic scope | Recorder off | Recorder on | Observer overhead |
+| --- | ---: | ---: | ---: |
+| analysis 1 MB, four workers | 215.924 ms | 231.861 ms | 7.4% |
+| composed 1 MB, four workers | 303.608 ms | 318.558 ms | 4.9% |
+
+Median returned-output destruction is about 2.33 ms analysis and 4.55 ms
+composed with the recorder off, measured separately. Unrecorded composition
+includes about 86.58 ms parsing and 3.04 ms combined indices/outline.
+
+Recorded inclusive intervals remain overlapping: structural indexing about
+12 ms, common parallel facts 16 ms, metrics **23–26 ms**, duplicate preparation
+17 ms, directives 7.8 ms, broad windows **123 ms**, final assembly 8.7–8.8 ms
+and report validation 0.23 ms. They must not be added as independent stages.
+The current pool has **136 jobs / 15 windows / 249 paired pages**. Median sums
+computed per recorded sample are about 98–99 ms parent receive, 19–20 ms ordered
+commit and 3.2 ms producer send, also overlapping computation. Receive duration
+is not established scheduling overhead.
+
+In composition the longest window begins at `indentation-character` (22.47 ms),
+followed by `final-definition` (14.96 ms), `top-level-list-indent` (13.52 ms) and
+`space-in-code-span` (13.43 ms). The final-definition window includes the flavor
+stream and first-heading-level among twelve jobs. Largest active/computation
+intervals include line continuation 19.06 ms, flavor compatibility 14.58 ms,
+word repetition 12.09 ms, heading-after-thematic-break 9.22 ms and paragraph
+blank lines 8.29 ms. This favors investigating stream work and parent commit,
+with metrics/preparation as another bounded target. Before changing scheduling
+or validation, isolate the relevant subcost and preserve all current invariants.
+No larger worker/window/page limits are justified here.
+
+### Fully local assistant trial
+
+The owner explicitly requested a fully local open-model experiment on PowerG5.
+Read-only inventory identifies a four-core i5-6600K, 32 GB RAM and a Radeon RX 480
+with **8 GiB VRAM**, working RADV Vulkan/Mesa. The user-local installation uses
+**Aider 0.86.0**, **Ollama 0.40.25** (official archive SHA-256 verified) and the
+open Apache-2.0 **Qwen3-8B** model, with an 8192-token context. No system service,
+container, driver, shell profile or project runtime dependency is introduced.
+The local server binds to `127.0.0.1:11435`; no cloud model/account is configured.
+The launcher `gmsetzer-local-aider` defaults to ask/dry-run, disables Git commits,
+automatic lint/tests, shell suggestions, URL detection and analytics, and stops
+its own model server on exit. Inference must not run during performance tests.
+Installation/model activity starts only after the focused profile completes.
+
+Short native GPU smoke tests measure about **15.5–16.4 output tokens/s** and
+**6.41 GB GPU allocation**. These numbers exclude much of model/prompt loading
+and do not establish large-project coding quality. A native-adapter attempt
+consumes its 768-token cap and leaves an incomplete answer. The installed
+adapter places `think` inside options, so the final configuration uses Ollama's
+local OpenAI-compatible endpoint with explicit `reasoning_effort: none` and a
+1024-token output cap. The protocol name does not select a cloud service.
+
+The local analysis task supplies only two metric source copies and a small
+profile extract. It asks for two bounded hypotheses, preserves cancellation,
+parent cache/quota/error ordering, reserved workers, 256-item batches and ordered
+complete results, and forbids edits/commands. The completed brainstorming
+response is too generic to adopt. A focused ownership counter-review completes
+through the installed launcher in about 32 seconds, but incorrectly asserts
+that clearing a shared Swift Array necessarily reuses its buffer. A repeated
+review with local thinking enabled completes in about 66 seconds and wrongly
+calls `pending` uniquely owned despite the retained `input` alias. Both are
+rejected. A second open Apache-2.0 model, **Qwen2.5-Coder-7B**, completes the same
+question in about 18 seconds but also makes incorrect aliasing/allocation claims.
+No model-proposed runtime change is accepted.
+
+An independent small Swift probe on PowerG5 verifies that `removeAll` with
+capacity retention keeps storage for the unique case but changes storage for
+the shared case while the captured input remains unchanged. This is a functional
+ownership check, not an allocation-count/performance benchmark. It supports the
+rejection of the model claims, not a new metric optimization.
+
+Both models remain installed; `GMSETZER_LOCAL_MODEL=qwen2.5-coder:7b` selects
+the coding model in the same bounded launcher. The local source copies and
+original archived source inputs remain unchanged, and the task-owned model
+servers are stopped after the trials. Raw installation, model, speed, task and
+source-integrity receipts remain in ignored `.artifacts/local-agent/` and the
+user-local installation, not in Git. Small local models are technically usable
+on this host, but these trials do **not** qualify either for independent Swift
+performance changes. Any future advisory output requires explicit review and
+measurement.

@@ -1767,6 +1767,24 @@ TSan, DocC/API runs are deferred under the owner's PowerG5-only request; DocC is
 not on that host's path. Next refresh focused four-worker phase attribution on
 the retained source. Public defaults, both 200-ms targets and release acceptance
 remain open.
+The focused attribution refresh on retained `d4abb301` completes on PowerG5:
+four recorder tests, 12 diagnostic processes/60 samples, two original reports
+and one full document hash match. It uses the system allocator and until-return
+scope, with observer overhead about 7.4% analysis / 4.9% composed; it does not
+replace service timings or prove another runtime gain. Current broad windows
+remain about 123 ms across 136 jobs/15 windows/249 paired pages; metrics are
+23–26 ms, duplicate preparation 17 ms and composed parsing about 86.6 ms.
+Receive/commit spans overlap computation and are not established scheduling
+cost. Next isolate stream emission and parent commit, retaining all bounds.
+A user-authorized, fully local Aider/Ollama/Qwen3-8B experiment is installed on
+PowerG5, with a loopback-only model API, bounded read-only tasks and model teardown
+before performance tests. Short GPU smoke tests yield about 16 output tokens/s;
+generic and ownership-review suggestions from Qwen3-8B and Qwen2.5-Coder-7B
+are rejected, including a Qwen3 thinking-mode repeat. A separate native Swift
+probe confirms the ownership issue. No suggested runtime edit is accepted;
+the tested small models are not qualified for independent Swift optimization.
+The [focused profile/local assistant packet](Plans/analysis-phases.md#focused-current-source-profile-and-local-assistant--20-december-2026)
+records diagnostic scope, model configuration, evidence and qualification limits.
 The 12 original measured time failures and fresh
 off-control precision qualification remain acceptance work.
 Recheck affected frozen cases after fixes; do not change inputs or approved ceilings
