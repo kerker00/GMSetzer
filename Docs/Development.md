@@ -1705,6 +1705,28 @@ Keep the kernel experimental. The
 [word packet](Plans/analysis-phases.md#bounded-word-repetition-counters--20-december-2026)
 records bounds, controls and open gates. Refresh current-source phase attribution
 next; the 200-ms targets and release acceptance remain open.
+The current-source phase refresh is now complete. It fixes missing parallel
+metric timing, identifies individual windows/membership and measures producer/
+channel spans; `AnalysisPhaseProbe` now covers the full composed scope while
+retaining old calls. The 321-input archive (`5f9e1fbe`) passes 56 focused
+macOS/Linux Release tests, 42 macOS TSan tests, 655 flagged Release and 654 normal
+Debug library/spec tests, three normal tool control tests, CLI smoke checks,
+116 repository-tool tests, six DocC archives and the API check. The native job
+has 96 diagnostic processes/480 samples, 17 original report and eight document
+hash matches, with source/product/pin/driver identities preserved. These
+system-allocator until-return diagnostics do not replace the pinned service
+measurements. Four-worker 1-MB recorder overhead is about 4.6% for analysis and
+5.2% for composition. Current inclusive intervals are about 23 ms metrics,
+18 ms duplicates, 116 ms broad windows and 0.24 ms final report validation;
+they overlap and must not be added. Parsing remains about 86 ms in composition,
+with indices/outline about 3 ms combined. The
+[refresh packet](Plans/analysis-phases.md#current-source-phase-refresh--20-december-2026)
+records scope, observer cost, window membership and channel waits. Next prototype
+an explicit allowlist of six pure `CompletionRule` heading checks in the existing
+bounded pool; their current serial envelopes sum to about 17 ms, which is not
+predicted savings. Generated/project/custom/callback checks remain serial and
+all worker/window/page/error/cancellation limits stay fixed. No runtime gain,
+public integration/default change or release verdict is established by profiling.
 The 12 original measured time failures and fresh
 off-control precision qualification remain acceptance work.
 Recheck affected frozen cases after fixes; do not change inputs or approved ceilings

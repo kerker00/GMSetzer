@@ -5,6 +5,7 @@ import Testing
 import Synchronization
 @testable import SetzerAnalysis
 
+@Suite(.serialized)
 struct AnalysisPhaseProbeTests {
     @Test func phaseScopesPreserveCompleteReportsAndSeparateConcurrentCalls() async throws {
         let parser = try NativeLintWorkload.parser()
@@ -44,6 +45,53 @@ struct AnalysisPhaseProbeTests {
         #expect(measured.counts["report-validation"] == 1)
         let again = try LintAnalysisProbe.measure { try LintAnalyzer.analyze(doc, configuration:config) }
         #expect(again.counts == measured.counts)
+    }
+
+#if GMSETZER_METRIC_FACTS_PROTOTYPE
+    @Test func metricPreparationRecordsOnceAcrossFallbacksFailuresAndCacheHits() async throws {
+        let doc = MarkdownParser().parse("word word.\n\nnext paragraph.\n")
+        for workers in [1, 2, 4] {
+            for enabled in [false, true] {
+                for cancelled in [false, true] {
+                    let facts = RecommendedFacts(document: doc, context: .init())
+                    var options = LintPrototypeOptions(workers: workers)
+                    options.metricFacts = enabled; options.metricMinimumRoots = 1
+                    let result = await LintAnalysisProbe.measureAsync {
+                        let first = try? await facts.metricsPrototype(options: options, isCancelled: { cancelled })
+                        let second = try? await facts.metricsPrototype(options: options, isCancelled: { cancelled })
+                        return first != nil && second != nil
+                    }
+                    #expect(result.value == !cancelled)
+                    #expect(result.counts["facts-metrics"] == 1)
+                }
+            }
+        }
+    }
+#endif
+
+    @Test func namedWindowsAndChannelsPreserveReportsAndPairSuccessfulPages() async throws {
+        let doc = try NativeLintWorkload.parser().parse(NativeLintWorkload.document(minimumBytes: 100_000))
+        let input = NativeLintWorkload.snapshot(doc), config = NativeLintWorkload.configuration().configuration
+        let expected = LintReportSnapshot(try LintWorkspaceAnalyzer.analyze(input, configuration: config))
+        let result = try await LintAnalysisProbe.measureAsync {
+            try await LintWorkspaceAnalyzer.prototype(input, configuration: config, options: LintPrototypeOptions(workers: 4))
+        }
+        #expect(expected.firstDifference(from: .init(result.value)) == nil)
+        let windows = result.counts.filter { $0.key.hasPrefix("broad-window-first-rule-wall-inclusive:") }
+        #expect(!windows.isEmpty)
+        #expect(windows.values.reduce(0, +) == result.counts["broad-window-wall-inclusive"])
+        let producers = result.counts.filter { $0.key.hasPrefix("rule-producer-wall-inclusive:") }
+        #expect(!producers.isEmpty)
+        let members = result.counts.filter { $0.key.hasPrefix("window-member:") }
+        #expect(members.count == producers.count)
+        #expect(members.values.allSatisfy { $0 == 1 })
+        for (key, count) in producers {
+            let id = String(key.dropFirst("rule-producer-wall-inclusive:".count))
+            #expect(count == 1)
+            #expect((result.counts["channel-send-inclusive:" + id] ?? 0) > 0)
+            #expect(result.counts["channel-send-inclusive:" + id] == result.counts["channel-receive-inclusive:" + id])
+        }
+        #expect(result.counts["facts-metrics"] == 1)
     }
 }
 #endif

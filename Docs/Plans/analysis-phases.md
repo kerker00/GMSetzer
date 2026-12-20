@@ -6,6 +6,9 @@ behind development flags; public defaults and performance acceptance are unchang
 The first sections record the diagnostic packet; the follow-up below records
 its separate source and measured runtime change. The [parser experiment](parser-phases.md)
 retains its own BenchmarkTool comparison and source identity.
+The [current-source refresh](#current-source-phase-refresh--20-december-2026)
+below supersedes the initial phase attribution for choosing the next experiment;
+its diagnostic timings do not replace the pinned service measurements.
 
 ## Scope and implementation
 
@@ -978,4 +981,144 @@ swift test --package-path Tools -c release \
   -Xswiftc -DGMSETZER_PREPARED_MESSAGES_PROTOTYPE \
   -Xswiftc -DGMSETZER_WORD_REPETITION_PROTOTYPE \
   --filter WordRepetitionPrototypeTests
+```
+
+## Current-source phase refresh — 20 December 2026
+
+This refresh profiles the complete `542fd7f` experimental pipeline, including
+shared scheduling, prepared messages and word-ID counters. It is attribution,
+not another runtime optimization. The source archive has 321 inputs, SHA-256
+`5f9e1fbefa1394078973f7874f05f7e8ee3430bb1230d8d57e108cdb0cc1f060`,
+under ignored `.artifacts/current-phases/`. Normal service behavior and all
+frozen inputs/targets remain unchanged.
+
+`GMSETZER_ANALYSIS_PROBE` now records the metric constructor used by the parallel
+preparation stage. Cached success/failure returns do not start a timer; synchronous
+fallback uses its existing timer, preventing double counts. Named windows and
+zero-duration membership counters identify each bounded rule group. Producer
+wall envelopes and channel send/receive spans separate computation from
+backpressure. Channel spans start inside the actor and exclude initial actor-
+ingress scheduling. They can overlap other work and are not additive savings.
+The recorder still holds only identifiers, counts and durations.
+
+`AnalysisPhaseProbe` adds optional `analysis|composed` scope and two-worker
+selection while retaining old five-argument calls. Composition times parsing,
+source index, document index, outline and analysis, retaining the complete
+returned payload until explicit destruction. Both modes use coarse envelope
+timers; only `phases` enables nested recording. Full report/document encoders run
+only in separate verification processes. Analysis samples retain the old
+`returnedReportDestructionMs` alias; the general field is now
+`returnedOutputDestructionMs`.
+
+Local checks pass 56 focused Release tests, 42 TSan tests, 655 flagged Release
+and 654 normal Debug library/spec tests, three normal tool control tests, 116
+repository-tool tests, six DocC archives and the frozen 1,545-declaration API
+check on macOS ARM / Swift 6.4.2. CLI smoke tests cover old arguments, both
+scopes, flag-off serial operation and independent original hashes. Native Linux
+x86_64 / Swift 6.4.3 passes all 56 focused Release tests, 17 original full-report
+matches and eight full document matches. Source/product/pin/driver identities
+pass final checks; prior BenchmarkTool products remain unchanged.
+
+The native job runs 96 separate diagnostic processes: two sizes, two scopes,
+zero/one/two/four workers, recorder absent/present, three alternating repetitions,
+one warm-up and five retained samples each (480 samples). All ten build flags
+include the analysis recorder; there is no malloc interposer or `LD_PRELOAD`.
+These are system-allocator, testing-enabled **until-return** timings; returned
+payload destruction is separate. They do not replace the recorder-free,
+interposer-based 242.745 / 337.904-ms service comparison from the word packet.
+
+### Envelope and observer cost
+
+Values are medians of 15 samples per row, in milliseconds.
+
+| Scope, nominal bytes | Workers | Recorder absent | Recorder present | Absent/present destruction |
+| --- | ---: | ---: | ---: | ---: |
+| Analysis, 1 MB | 0 | 349.977 | 360.043 | 3.177 / 3.194 |
+| Analysis, 1 MB | 1 | 335.016 | 348.245 | 2.230 / 2.241 |
+| Analysis, 1 MB | 2 | 245.080 | 256.972 | 2.277 / 2.304 |
+| Analysis, 1 MB | 4 | 232.123 | 242.758 | 2.328 / 2.329 |
+| Composed, 1 MB | 0 | 438.351 | 446.235 | 5.179 / 5.179 |
+| Composed, 1 MB | 1 | 424.151 | 439.445 | 4.564 / 4.565 |
+| Composed, 1 MB | 2 | 334.489 | 349.539 | 4.514 / 4.519 |
+| Composed, 1 MB | 4 | 314.944 | 331.330 | 4.584 / 4.559 |
+| Analysis, 100 KB | 4 | 24.277 | 26.710 | — |
+| Composed, 100 KB | 4 | 33.055 | 34.910 | — |
+
+At 1 MB, four-worker recorder overhead is about 4.6% for analysis and 5.2% for
+composition. It varies by scope/worker count; do not subtract a universal
+percentage from individual intervals. Recorder-off four-worker composition has
+about 85.99 ms parsing, 0.79 ms source indexing, 1.32 ms document indexing,
+0.93 ms outline and 226.06 ms analysis. Independently summarized medians need
+not sum exactly to the until-return median. Index/outline work cannot account
+for the remaining composed target gap. This refresh does not establish a new
+parser-kernel concurrency opportunity.
+
+### Current analysis critical path
+
+Selected recorder-on, four-worker 1-MB intervals are inclusive elapsed time:
+
+| Interval | Analysis ms | Composed analysis ms |
+| --- | ---: | ---: |
+| Structural index | 12.367 | 12.200 |
+| Parallel common-fact preparation | 15.866 | 15.905 |
+| Metrics, including projection/derivation/sections | 23.412 | 23.952 |
+| Workspace paragraph duplicates | 17.855 | 17.605 |
+| Directives | 7.998 | 7.898 |
+| All broad windows | 116.498 | 116.459 |
+| Word repetition computation | 12.030 | 11.944 |
+| Active continuation-break computation | 19.053 | 19.227 |
+| Final assembly | 9.224 | 8.813 |
+| Final report validation | 0.239 | 0.243 |
+
+Intervals overlap/nest and must not be added. In the analysis trace, 130 producer
+jobs occupy 18 bounded windows; 243 sends match 243 receives. Parent receive
+spans sum to about 91 ms per sample and ordered commits about 20 ms; producer
+send spans sum to about 3 ms, with overlap across producers. Large receive spans
+include waiting for actual rule computation, not just queue overhead. Increasing
+page capacity or removing validation is not supported by this evidence.
+
+The longest window, starting at `indentation-character`, has 16 jobs and about
+22.616 ms wall time. Its continuation producer spans 22.310 ms, with 19.053 ms
+active computation, 15.691 ms overlapping parent commit and 2.986 ms send span.
+These cannot be summed into a larger serial cost. Other long windows start at
+`space-in-code-span` (13.686 ms), `top-level-list-indent` (13.403 ms),
+`first-line-heading` (12.072 ms), `blank-line-in-blockquote` (10.539 ms) and
+`list-marker-space` (9.993 ms). Window membership also identifies one contiguous
+43-rule eligible run split into 16/16/11 jobs; that split is a future scheduling
+question, not a measured benefit from increasing the window bound.
+
+### Next bounded experiment
+
+Six `CompletionRule` heading checks currently remain serial because the broad
+pilot accepts `RecommendedRule` only. Their serial envelopes sum to about 17 ms:
+`heading-after-thematic-break` 9.115 ms, `heading-like-paragraph` 4.371 ms,
+`heading-capitalization` 3.543 ms, `heading-formatting` 0.325 ms and negligible
+filename/first-level checks. Source inspection of `RemainingHeadingRules.swift`
+shows private fact reads, immutable context values and sink cancellation;
+these six checks call no host callbacks and do not currently use the workspace-
+related side channel. This is eligibility evidence, not a parallel speedup.
+
+**Decision:** next prototype an explicit allowlist for those six document-scope
+heading checks in the existing bounded pool. Keep generated/project/custom/
+callback rules serial, retain four globally reserved workers, sixteen jobs,
+existing pages and logical commit order. Unexpected workspace-related state
+must force an entirely uncommitted serial retry, preventing silent loss of
+related peers if implementations evolve. Require positive heading findings,
+Unicode/options, projection/pattern limits, directives, finding caps, cancellation,
+whole-report equivalence and same-binary off/on timing before retention.
+Do not treat the 17-ms envelope as predicted savings or start by enlarging
+windows/removing safeguards. Metrics/projection and duplicate preparation remain
+subsequent attribution targets. No public defaults, minimum Swift/OS/M2,
+concurrent-request or full 35-case release gate closes here. Raw results,
+independent hashes and the SHA-256 manifest remain outside Git.
+
+For a focused reproduction, build with the word packet's nine flags plus
+`-Xswiftc -DGMSETZER_ANALYSIS_PROBE` and run `AnalysisPhaseProbeTests`. Then use
+new output directories; omit the last argument for the original analysis-only
+calling convention:
+
+```sh
+Tools/.build/release/AnalysisPhaseProbe 1000000 verify 4 1 .artifacts/phase-verify composed
+Tools/.build/release/AnalysisPhaseProbe 1000000 baseline 4 5 .artifacts/phase-baseline composed
+Tools/.build/release/AnalysisPhaseProbe 1000000 phases 4 5 .artifacts/phase-recorded composed
 ```

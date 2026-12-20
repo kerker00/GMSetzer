@@ -456,6 +456,10 @@ final class RecommendedFacts {
                           isCancelled: @escaping @Sendable () -> Bool) async throws -> MetricFacts {
         if let metricStorage { return try metricStorage.get() }
         guard options.metricFacts, options.workers > 1 else { return try metrics(isCancelled: isCancelled) }
+#if GMSETZER_ANALYSIS_PROBE
+        let timer = AnalysisProbeTimer("facts-metrics")
+        defer { timer.stop() }
+#endif
         let start = ContinuousClock.now
         defer { prototypeMetricPreparation += start.duration(to: .now) }
         let result: Result<MetricFacts, any Error>

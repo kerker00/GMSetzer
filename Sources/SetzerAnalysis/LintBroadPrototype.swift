@@ -52,12 +52,20 @@ struct LintBroadPage: Sendable {
 }
 
 actor LintPageChannel {
+#if GMSETZER_ANALYSIS_PROBE
+    private let rule: String
+    init(rule: String = "") { self.rule = rule }
+#endif
     private var queued: LintBroadPage?
     private var receiver: CheckedContinuation<LintBroadPage?, Never>?
     private var sender: CheckedContinuation<Bool, Never>?
     private var closed = false
 
     func send(_ page: LintBroadPage) async -> Bool {
+#if GMSETZER_ANALYSIS_PROBE
+        let timer = AnalysisProbeTimer("channel-send-inclusive", rule: rule)
+        defer { timer.stop() }
+#endif
         if closed { return false }
         if queued != nil {
             let proceed = await withCheckedContinuation { sender = $0 }
@@ -68,6 +76,10 @@ actor LintPageChannel {
         return true
     }
     func receive() async -> LintBroadPage? {
+#if GMSETZER_ANALYSIS_PROBE
+        let timer = AnalysisProbeTimer("channel-receive-inclusive", rule: rule)
+        defer { timer.stop() }
+#endif
         if let queued {
             self.queued = nil
             let sender = sender; self.sender = nil; sender?.resume(returning: true)
@@ -86,6 +98,10 @@ actor LintPageChannel {
 enum LintBroadPrototype {
     static func produce(_ job: LintBroadJob, walk: LintWalk, channel: LintPageChannel,
                         options: LintPrototypeOptions, isCancelled: @escaping @Sendable () -> Bool) async {
+#if GMSETZER_ANALYSIS_PROBE
+        let producerTimer = AnalysisProbeTimer("rule-producer-wall-inclusive", rule: job.setting.id.rawValue)
+        defer { producerTimer.stop() }
+#endif
 #if GMSETZER_PREPARED_MESSAGES_PROTOTYPE
         let messages = options.preparedMessages && job.streams ? LintPreparedRuleMessages(job.rule) : nil
 #endif
@@ -176,6 +192,12 @@ enum LintBroadPrototype {
 #if GMSETZER_ANALYSIS_PROBE
         let windowTimer = AnalysisProbeTimer("broad-window-wall-inclusive")
         defer { windowTimer.stop() }
+        let firstRule = jobs.first?.setting.id.rawValue ?? ""
+        let namedWindowTimer = AnalysisProbeTimer("broad-window-first-rule-wall-inclusive", rule: firstRule)
+        defer { namedWindowTimer.stop() }
+        if let trace = AnalysisPhaseTrace.current {
+            for job in jobs { trace.record("window-member:" + firstRule, rule: job.setting.id.rawValue, duration: .zero) }
+        }
 #endif
         let requested = min(4, max(1, options.workers), jobs.count)
         let reserved = LintRuleOutcome.availableWorkers.withLock { available -> Int in
@@ -188,7 +210,12 @@ enum LintBroadPrototype {
             for job in jobs { try consume(job, .init(outcome: .init(findings: [], terminal: nil, overflow: true), finished: true)) }
             return
         }
-        let channels = jobs.map { _ in LintPageChannel() }, stop = LintPrototypeCancellation()
+#if GMSETZER_ANALYSIS_PROBE
+        let channels = jobs.map { LintPageChannel(rule: $0.setting.id.rawValue) }
+#else
+        let channels = jobs.map { _ in LintPageChannel() }
+#endif
+        let stop = LintPrototypeCancellation()
 #if GMSETZER_RULE_SCHEDULING_PROTOTYPE
         let queue = LintBroadJobQueue(count: jobs.count)
 #endif
