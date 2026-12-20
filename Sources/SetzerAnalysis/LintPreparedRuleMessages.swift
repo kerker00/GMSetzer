@@ -32,14 +32,25 @@ extension RecommendedRule {
         else { base = message("finding", LintMessageTemplate.render(finding.0, arguments: arguments)!, arguments) }
         var fixes: [LintFixDescriptor] = []
         if let (edited, replacement, safety) = fix {
+#if GMSETZER_ANALYSIS_PROBE
+            let start = sink.streamProbe == nil ? nil : ContinuousClock.now
+            defer { sink.streamProbe?.fix.record(since: start) }
+#endif
             let proposal = try SuggestedFix(message: prepared.fix,
                 edits: [SuggestedEdit(range: edited, expected: Array(sink.source[edited.lowerBound..<edited.upperBound]), replacement: replacement)] + additionalEdits)
             fixes = [LintFixDescriptor(fix: proposal, safety: safety,
                 reason: safety == .reviewRequired ? prepared.review : nil, consent: consent)]
         }
-        let diagnostic = try DocumentDiagnostic(provider: LintAnalyzer.provider, code: id.rawValue,
+        let diagnostic: DocumentDiagnostic
+        do {
+#if GMSETZER_ANALYSIS_PROBE
+            let start = sink.streamProbe == nil ? nil : ContinuousClock.now
+            defer { sink.streamProbe?.diagnostic.record(since: start) }
+#endif
+            diagnostic = try DocumentDiagnostic(provider: LintAnalyzer.provider, code: id.rawValue,
             category: category.diagnosticCategory, severity: setting.severity,
             message: findingMessage ?? base, location: .source(range), related: related, fixes: fixes.map(\.fix))
+        }
         try sink.emit(LintFinding(rule: id, diagnostic: diagnostic, fixes: fixes))
     }
 }

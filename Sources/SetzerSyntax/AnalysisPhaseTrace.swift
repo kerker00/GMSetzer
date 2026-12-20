@@ -14,12 +14,13 @@ package final class AnalysisPhaseTrace: Sendable {
         package var count = 0
     }
     private let storage = Mutex<[Key: Measurement]>([:])
-    package init() {}
-    package func record(_ phase: String, rule: String, duration: Duration) {
+    package let batchedStreamFindings: Bool
+    package init(batchedStreamFindings: Bool = false) { self.batchedStreamFindings = batchedStreamFindings }
+    package func record(_ phase: String, rule: String, duration: Duration, count: Int = 1) {
         storage.withLock { values in
             let key = Key(phase: phase, rule: rule)
             values[key, default: .init()].duration += duration
-            values[key, default: .init()].count += 1
+            values[key, default: .init()].count += count
         }
     }
     package func snapshot() -> [Key: Measurement] { storage.withLock { $0 } }

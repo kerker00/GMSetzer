@@ -1816,6 +1816,22 @@ Retain the representation
 experimentally; next separate stream traversal from diagnostic/fix construction
 using lower-overhead attribution. Both 200-ms targets and full release
 acceptance remain open; fresh macOS/TSan/DocC/API checks remain deferred.
+The follow-up batched stream diagnostic (`c7d7eef0`, 323 inputs) reduces observed
+recorder overhead from 6.9% to 1.5% analysis and 5.5% to 1.0% composed, using
+18 native processes/90 samples. These system-allocator until-return diagnostics
+do not replace service timings. Local scalar counters flush once per stream;
+no per-node clock or shared per-finding recorder lock is added. Line-continuation
+and flavor emission, excluding sink admission, account for about **7.1 / 6.0 ms**;
+active work outside emission is about 2.6 / 2.8 ms and includes argument/page/probe
+work. This favors investigating message/finding construction. Next test bounded
+job-local preparation of repeated flavor feature/target messages, preserving the
+original renderer, arguments, overrides and quotas; savings are not established.
+Qualification passes 29 focused Linux Release / five Debug tests, 654 normal
+Debug library/spec tests, four original reports and two composed documents.
+Source/pin/driver/product identities and 91 archived file hashes verify. See the
+[batched stream packet](Plans/analysis-phases.md#batched-stream-cost-attribution--20-december-2026)
+for nested intervals, the corrected pre-timing reference-schema error and remaining
+platform/release gates. Both 200-ms targets remain open.
 The 12 original measured time failures and fresh
 off-control precision qualification remain acceptance work.
 Recheck affected frozen cases after fixes; do not change inputs or approved ceilings

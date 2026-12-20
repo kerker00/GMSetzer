@@ -146,6 +146,15 @@ pass. Retain the representation experimentally. Next isolate stream traversal
 and diagnostic/fix construction with lower-overhead attribution; the existing
 per-finding recorder sums do not establish that split. Fresh macOS/TSan/DocC/API
 checks remain deferred under the PowerG5-only preference.
+The next batched stream diagnostic is complete on PowerG5: 29 focused Release /
+five Debug tests, 654 normal Debug library/spec tests, 18 processes/90 samples,
+four original report and two document matches. Recorder overhead drops to about
+1.5% / 1.0%; service timings remain 225.968 / 321.913 ms. Emission excluding sink
+admission accounts for roughly 7.1 ms line continuation and 6.0 ms flavor, versus
+about 2.6 / 2.8 ms active remainder. Next test bounded job-local flavor feature/
+target message preparation, retaining original rendering, arguments, overrides,
+fallbacks and logical charges. Do not equate that 6-ms remainder with predicted
+savings. See the [batched stream packet](analysis-phases.md#batched-stream-cost-attribution--20-december-2026).
 Historical checkpoints below retain their original observation dates.
 Prepared on 18 December 2026 for a new session. Project documentation is English;
 communicate with the owner in German. This file is the restart entry point.

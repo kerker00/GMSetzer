@@ -22,10 +22,35 @@ enum LintAnalysisProbe {
         let value = try AnalysisPhaseTrace.$current.withValue(trace) { try operation() }
         return output(value, trace: trace)
     }
-    static func measureAsync<T: Sendable>(_ operation: () async throws -> T) async rethrows -> Output<T> {
-        let trace = AnalysisPhaseTrace()
+    static func measureAsync<T: Sendable>(batchedStreams: Bool = false, _ operation: () async throws -> T) async rethrows -> Output<T> {
+        let trace = AnalysisPhaseTrace(batchedStreamFindings: batchedStreams)
         let value = try await AnalysisPhaseTrace.$current.withValue(trace) { try await operation() }
         return output(value, trace: trace)
+    }
+}
+
+/// Worker-local scalar counters, flushed once per audited stream producer.
+/// No per-node clock, shared lock, finding payload or mutable fact is retained.
+struct LintStreamProbe {
+    struct Interval {
+        var duration: Duration = .zero
+        var count = 0
+        mutating func record(since start: ContinuousClock.Instant?) {
+            guard let start else { return }
+            duration += start.duration(to: .now); count += 1
+        }
+        mutating func add(_ other: Self) { duration += other.duration; count += other.count }
+    }
+    var emission = Interval(), sink = Interval(), fix = Interval(), diagnostic = Interval()
+    mutating func add(_ other: Self) {
+        emission.add(other.emission); sink.add(other.sink); fix.add(other.fix); diagnostic.add(other.diagnostic)
+    }
+    func flush(rule: String) {
+        guard let trace = AnalysisPhaseTrace.current else { return }
+        for (phase, interval) in [("stream-emit-inclusive", emission), ("stream-sink-inclusive", sink),
+                                  ("stream-fix-build", fix), ("stream-diagnostic-build", diagnostic)] {
+            trace.record(phase, rule: rule, duration: interval.duration, count: interval.count)
+        }
     }
 }
 #endif

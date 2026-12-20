@@ -1584,3 +1584,83 @@ insufficient. Keep the public serial API and all release contracts unchanged.
 Fresh macOS/TSan/DocC/API, minimum Swift/OS/device and concurrent-request checks
 remain deferred or open; this PowerG5-only packet does not establish full
 release acceptance. A full 35-case campaign still needs exact-source approval.
+
+## Batched stream cost attribution — 20 December 2026
+
+The next diagnostic adds `AnalysisPhaseProbe` modes `streams` and
+`verify-streams`, retaining existing arguments/modes. A task-local option
+disables the old per-finding recorder intervals throughout that explicit scope.
+Only audited stream producers receive local scalar duration/count accumulators
+for emission, sink admission, prepared-fix construction and prepared-diagnostic
+construction. Pages accumulate locally; each producer flushes four totals once,
+including failed attempts and uncommitted remainder exits. No per-node clock,
+shared mutable facts, finding payload or extra worker is introduced. Ordinary
+phase mode retains its old counters. All new library instrumentation is guarded
+by `GMSETZER_ANALYSIS_PROBE`; public APIs, rule semantics, original emission,
+validation, cancellation, limits and service controls remain unchanged.
+
+The 323-input source archive, based on `d54c57e`, is
+`c7d7eef0aaef7e0e9575ff8e2570b67bc433c81dcc35b885e8b99f1929e01b5b`.
+Ignored `.artifacts/stream-costs/` retains source/product identities and raw
+receipts. An initial hash check stops before timing because the orchestration
+selects the service rather than diagnostic golden-reference schema. The reference
+is corrected; source, tested product and all 29 focused Release test results are
+reverified before resuming. No runtime source or measurement is rewritten.
+
+### Native observations
+
+The same PowerG5 x86_64 CachyOS/Swift 6.4.3 host runs three repetitions of
+analysis/composed 1 MB, four workers, recorder off/ordinary phases/batched streams:
+**18 processes / 90 retained samples**, each after one warmup. These are
+system-allocator until-return diagnostics, excluding returned-output destruction,
+with eleven existing prototype/recorder flags and no malloc interposer.
+They **do not replace 225.968 / 321.913 ms service timings** or establish a new
+runtime speed gain.
+
+| Scope | Recorder off | Ordinary phases | Batched streams | Ordinary / batched overhead |
+| --- | ---: | ---: | ---: | ---: |
+| analysis 1 MB | 215.522 ms | 230.479 ms | 218.775 ms | 6.9% / 1.5% |
+| composed 1 MB | 301.830 ms | 318.329 ms | 304.705 ms | 5.5% / 1.0% |
+
+The following are medians of aggregate intervals per sample in batched mode,
+shown as analysis / composed. Intervals nest and must not be added as stages.
+
+| Interval | Line continuation | Flavor compatibility |
+| --- | ---: | ---: |
+| active stream | 11.48 / 11.53 ms | 9.33 / 9.32 ms |
+| emission inclusive | 8.86 / 8.84 ms | 6.59 / 6.58 ms |
+| sink admission inclusive | 1.75 / 1.77 ms | 0.53 / 0.54 ms |
+| prepared fix construction | 2.00 / 2.01 ms | 0 / 0 ms |
+| prepared diagnostic construction | 0.88 / 0.91 ms | 0.16 / 0.16 ms |
+
+Median **per-sample differences** leave about 2.56 / 2.66 ms line-continuation
+and 2.77 / 2.74 ms flavor active work outside emission. That remainder includes
+argument preparation, page handling and probe overhead; it is not pure traversal.
+Emission minus sink is about **7.14 / 7.13 ms** and **6.02 / 6.03 ms**, respectively.
+It includes message construction, finding initialization/invariants and other
+unseparated work, not just template rendering. The samples count 7395 and 2448
+emission/admission/diagnostic attempts, including boundary retries, over 100 and
+15 active page intervals. Hard-break spaces emits nothing in this fixture;
+its near-zero interval does not establish general performance for that rule.
+
+### Qualification and next action
+
+All **29 focused Linux Release / five Debug tests** pass, including the new
+small-page/zero-byte-remainder test and mixed concurrent recorder modes. Normal
+Debug library/spec tests pass **654**, preserving protected specification IDs.
+Both recorder variants match four complete original reports and two composed
+documents; inventories, pins, driver, source and preserved service products pass.
+The result archive SHA-256 is
+`4746fd3209cd848861c8255220bd07c50588432d351486c82d15b73b890a5b5e`;
+all 91 archived file hashes verify locally. No Mac build/test or local-model work
+runs. Fresh flagged library Release, macOS/TSan/DocC/API, minimum Swift/OS/device
+and concurrent-request acceptance are not established by this diagnostic packet.
+
+Retain the batched diagnostic and target emission before changing node traversal
+or scheduling. A concrete next experiment is bounded, job-local preparation of
+the flavor rule's repeated feature/target messages under the existing prepared-
+message flag. The current path rerenders its parameterized template per attempt.
+Preserve complete arguments, explicit overrides, unknown/extra-argument fallback,
+original rendering/localization, logical byte charges and full report checks.
+The observed 6-ms emission remainder is an opportunity, not predicted savings.
+Both 200-ms targets and the full exact-source release campaign remain open.

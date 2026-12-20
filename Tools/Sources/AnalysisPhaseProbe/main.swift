@@ -56,11 +56,11 @@ private func execute(_ input: LintWorkspaceSnapshot, parser: MarkdownParser, tex
                   positions: positions, tree: tree, outline: outline), coarse)
 }
 private func run(_ input: LintWorkspaceSnapshot, parser: MarkdownParser, text: String, configuration: LintConfiguration,
-                 workers: Int, traced: Bool, scope: String) async throws -> Sample {
+                 workers: Int, traced: Bool, scope: String, batchedStreams: Bool = false) async throws -> Sample {
     let value: (Payload, [String: Double]), durations: [String: Double], counts: [String: Int]
     if traced {
 #if GMSETZER_ANALYSIS_PROBE
-        let result = try await LintAnalysisProbe.measureAsync {
+        let result = try await LintAnalysisProbe.measureAsync(batchedStreams: batchedStreams) {
             try await execute(input, parser: parser, text: text, configuration: configuration, workers: workers, scope: scope)
         }
         value = result.value; durations = result.durations.mapValues(ms); counts = result.counts
@@ -79,7 +79,7 @@ private func run(_ input: LintWorkspaceSnapshot, parser: MarkdownParser, text: S
 
 let args = Array(CommandLine.arguments.dropFirst())
 guard [5, 6].contains(args.count), let size = Int(args[0]), [100_000,1_000_000].contains(size),
-      ["verify","baseline","phases"].contains(args[1]), let workers = Int(args[2]), [0,1,2,4].contains(workers),
+      ["verify","verify-streams","baseline","phases","streams"].contains(args[1]), let workers = Int(args[2]), [0,1,2,4].contains(workers),
       let iterations = Int(args[3]), (1...10).contains(iterations) else { throw Failure.arguments }
 let scope = args.count == 6 ? args[5] : "analysis"
 guard ["analysis", "composed"].contains(scope) else { throw Failure.arguments }
@@ -88,9 +88,10 @@ try FileManager.default.createDirectory(at: output, withIntermediateDirectories:
 let parser = try NativeLintWorkload.parser(), text = NativeLintWorkload.document(minimumBytes: size)
 let document = parser.parse(text)
 let workspace = NativeLintWorkload.snapshot(document), configuration = NativeLintWorkload.configuration().configuration
-if mode == "verify" {
+if mode == "verify" || mode == "verify-streams" {
     let a = try await run(workspace, parser: parser, text: text, configuration: configuration, workers: 0, traced: false, scope: scope)
-    let b = try await run(workspace, parser: parser, text: text, configuration: configuration, workers: workers, traced: true, scope: scope)
+    let b = try await run(workspace, parser: parser, text: text, configuration: configuration, workers: workers,
+                          traced: true, scope: scope, batchedStreams: mode == "verify-streams")
     let expected = LintReportSnapshot(a.holder.payload!.report), actual = LintReportSnapshot(b.holder.payload!.report)
     if let difference = expected.firstDifference(from: actual) { throw Failure.different(difference) }
     let frozen = try ReleaseLintWorkload.make("native-prose.\(scope).\(size)")
@@ -114,7 +115,7 @@ if mode == "verify" {
     for i in 0...iterations {
         let start = ContinuousClock.now
         let result = try await run(workspace, parser: parser, text: text, configuration: configuration,
-                                   workers: workers, traced: mode == "phases", scope: scope)
+                                   workers: workers, traced: mode != "baseline", scope: scope, batchedStreams: mode == "streams")
         let total = ms(start.duration(to: .now))
         let findings = result.holder.payload!.report.documents[0].report.findings.count
         let release = ContinuousClock.now; result.holder.clear()

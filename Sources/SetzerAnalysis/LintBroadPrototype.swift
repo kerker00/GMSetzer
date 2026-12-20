@@ -189,9 +189,19 @@ enum LintBroadPrototype {
 #if GMSETZER_PREPARED_MESSAGES_PROTOTYPE
             sink.preparedRuleMessages = messages
 #endif
+#if GMSETZER_ANALYSIS_PROBE
+            if stream != nil, AnalysisPhaseTrace.current?.batchedStreamFindings == true { sink.streamProbe = .init() }
+#endif
             return sink
         }
         var sink = freshSink()
+#if GMSETZER_ANALYSIS_PROBE
+        var streamTotals: LintStreamProbe? = sink.streamProbe == nil ? nil : .init()
+        defer {
+            if let page = sink.streamProbe { streamTotals?.add(page) }
+            streamTotals?.flush(rule: job.setting.id.rawValue)
+        }
+#endif
         guard let stream else {
             var outcome: LintRuleOutcome
             do {
@@ -239,6 +249,9 @@ enum LintBroadPrototype {
                     streamTimer?.stop(); streamTimer = nil
 #endif
                     guard await channel.send(.init(outcome: .init(findings: sink.findings, terminal: nil, overflow: false), finished: false)) else { return }
+#if GMSETZER_ANALYSIS_PROBE
+                    if let page = sink.streamProbe { streamTotals?.add(page) }
+#endif
                     sink = freshSink()
 #if GMSETZER_ANALYSIS_PROBE
                     streamTimer = AnalysisProbeTimer("rule-stream-active-inclusive", rule: job.setting.id.rawValue)

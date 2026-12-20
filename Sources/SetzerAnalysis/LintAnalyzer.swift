@@ -345,11 +345,13 @@ struct LintSink {
 #endif
 #if GMSETZER_ANALYSIS_PROBE
     private let phaseProbe: AnalysisPhaseTrace?
+    var streamProbe: LintStreamProbe?
 #endif
     var workspaceRelated: [Int: [LintLocation]] = [:]
     init(source: [UInt8], limit: Int, isCancelled: @escaping @Sendable () -> Bool, fixes: LintFixOffer = .all) {
 #if GMSETZER_ANALYSIS_PROBE
-        self.phaseProbe = AnalysisPhaseTrace.current
+        let trace = AnalysisPhaseTrace.current
+        self.phaseProbe = trace?.batchedStreamFindings == true ? nil : trace
 #endif
         self.source = source
         self.limit = limit
@@ -359,6 +361,8 @@ struct LintSink {
 
     mutating func emit(_ finding: LintFinding) throws {
 #if GMSETZER_ANALYSIS_PROBE
+        let streamStart = streamProbe == nil ? nil : ContinuousClock.now
+        defer { streamProbe?.sink.record(since: streamStart) }
         let emitTimer = AnalysisProbeTimer("sink-emit-inclusive", rule: finding.rule.rawValue, recorder: phaseProbe)
         defer { emitTimer.stop() }
 #endif

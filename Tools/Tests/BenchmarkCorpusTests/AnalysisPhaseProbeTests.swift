@@ -7,6 +7,32 @@ import Synchronization
 
 @Suite(.serialized)
 struct AnalysisPhaseProbeTests {
+    @Test func batchedStreamCountersPreservePagesAndUncommittedRemainders() async throws {
+        let doc = try NativeLintWorkload.parser().parse(NativeLintWorkload.document(minimumBytes: 100_000))
+        let input = NativeLintWorkload.snapshot(doc), config = NativeLintWorkload.configuration().configuration
+        let expected = LintReportSnapshot(try LintWorkspaceAnalyzer.analyze(input, configuration: config))
+        for bytes in [65_536, 0] {
+            var options = LintPrototypeOptions(workers: 4)
+            options.candidateLimit = 2; options.candidateBytes = bytes
+            let result = try await LintAnalysisProbe.measureAsync(batchedStreams: true) {
+                try await LintWorkspaceAnalyzer.prototype(input, configuration: config, options: options)
+            }
+            #expect(expected.firstDifference(from: .init(result.value)) == nil)
+            #expect(!result.counts.keys.contains { $0.hasPrefix("sink-emit-inclusive:") })
+            let emissions = result.counts.filter { $0.key.hasPrefix("stream-emit-inclusive:") }
+            #expect(emissions.values.reduce(0, +) > 0)
+            for (key, count) in emissions {
+                let id = String(key.dropFirst("stream-emit-inclusive:".count))
+                #expect(result.counts["stream-sink-inclusive:" + id] == count)
+#if GMSETZER_PREPARED_MESSAGES_PROTOTYPE
+                #expect(result.counts["stream-diagnostic-build:" + id] == count)
+                #expect((result.counts["stream-fix-build:" + id] ?? 0) <= count)
+#endif
+            }
+        }
+        let plain = try await LintWorkspaceAnalyzer.prototype(input, configuration: config, options: LintPrototypeOptions(workers: 4))
+        #expect(expected.firstDifference(from: .init(plain)) == nil)
+    }
     @Test func phaseScopesPreserveCompleteReportsAndSeparateConcurrentCalls() async throws {
         let parser = try NativeLintWorkload.parser()
         let documents = (0..<8).map { parser.parse(NativeLintWorkload.document(minimumBytes: 1024) + "\n## Added \($0)\n\nwords words.\n") }
@@ -15,7 +41,7 @@ struct AnalysisPhaseProbeTests {
         try await withThrowingTaskGroup(of: (Int, WorkspaceLintReport, [String:Int]).self) { group in
             for i in documents.indices {
                 group.addTask {
-                    let result = try await LintAnalysisProbe.measureAsync {
+                    let result = try await LintAnalysisProbe.measureAsync(batchedStreams: i.isMultiple(of: 2)) {
                         try await LintWorkspaceAnalyzer.prototype(NativeLintWorkload.snapshot(documents[i]), configuration: config,
                             options: LintPrototypeOptions(workers: 4, minimumParallelBytes: i.isMultiple(of: 2) ? 0 : Int.max))
                     }
@@ -27,6 +53,8 @@ struct AnalysisPhaseProbeTests {
                 #expect(counts["workspace-indexing"] == 1)
                 #expect(counts["document-total-inclusive"] == 1)
                 #expect(counts["report-validation"] == 1)
+                if i.isMultiple(of: 2) { #expect(!counts.keys.contains { $0.hasPrefix("sink-emit-inclusive:") }) }
+                else { #expect(!counts.keys.contains { $0.hasPrefix("stream-emit-inclusive:") }) }
             }
         }
     }
