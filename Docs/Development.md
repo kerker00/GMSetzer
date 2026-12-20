@@ -1591,9 +1591,19 @@ The [analysis packet](Plans/analysis-phases.md) records the exact source, local
 qualification and prepared comparison. Local checks pass: six new and 25 existing
 focused Release tests, six new and 15 existing TSan tests, 655 flagged Release and
 654 normal Debug library/spec tests, 116 repository-tool tests, six DocC archives
-and the unchanged 1,545-declaration API. PowerG5 is currently unreachable by SSH;
-native qualification and timings for this projector are pending. The preceding
-299 / 394-ms figures must not be attributed to this unmeasured experiment.
+and the unchanged 1,545-declaration API. Its completed PowerG5 comparison now has
+31 Linux Release tests, 20 original full-report matches, 42 measurement processes
+and passing final source/product/pin/driver checks at exact `0e43d44`.
+Four-worker 1-MB analysis is **295.961 versus 298.844 ms**, composition **391.643
+versus 393.740 ms**: only about 1.0% / 0.5% less observed wall time, with small
+variation in unchanged controls. This does not materially close the time gap.
+Allocation traffic falls from about **328 to 290 MB** for analysis (11.6%) and
+**445 to 407 MB** for composition (8.5%), consistently across the three process
+repetitions. Peak RAM is mixed: composed high water falls from 378.12 to 337.16
+MiB, while one-worker analysis rises from 277.18 to 324.62 MiB. Keep the path
+experimental as an allocation candidate; do not claim a general retention gain,
+material latency improvement or release acceptance. Further time work must
+target metric derivation and rule execution rather than allocation traffic alone.
 The 12 original measured time failures and fresh
 off-control precision qualification remain acceptance work.
 Recheck affected frozen cases after fixes; do not change inputs or approved ceilings

@@ -12,8 +12,12 @@ comparison: four-worker 1-MB analysis/composed service improves by about 7.1% /
 5.8%, with exact outputs preserved. The 200-ms targets remain open; see the
 [analysis packet](analysis-phases.md) for source, controls and memory limits.
 As of 20 December, a text-only duplicate projector is implemented and locally
-qualified behind a separate flag (31 focused Release / 21 TSan tests). Native comparison is pending because
-PowerG5 is unreachable by SSH; no additional speedup is claimed for that source.
+qualified behind a separate flag (31 focused Release / 21 TSan tests). Its native
+comparison is complete: 31 Linux tests, 20 original full-report matches and 42
+measurement processes. Allocation traffic falls about 11.6% / 8.5% for 1-MB
+analysis/composition, but wall time changes only about 1.0% / 0.5% and RAM peaks
+are mixed. Retain it as an experimental allocation candidate; the latency targets
+remain open. The analysis packet records exact sources and controls.
 Historical checkpoints below retain their original observation dates.
 Prepared on 18 December 2026 for a new session. Project documentation is English;
 communicate with the owner in German. This file is the restart entry point.

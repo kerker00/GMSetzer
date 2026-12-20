@@ -307,9 +307,11 @@ swift test --package-path Tools -c release \
 ## Text-only duplicate projection — 20 December 2026
 
 Status: implemented behind `GMSETZER_TEXT_PROJECTION_PROTOTYPE`; local correctness
-qualification is complete on macOS ARM / Swift 6.4.2 (Darwin 27.2.0). Native comparison is blocked by SSH timeouts to the
-existing PowerG5 host. No Linux build, new timing or speedup is claimed for this
-source. The preceding 299.106 / 394.002-ms results still belong to `2c81d2d`'s
+qualification is complete on macOS ARM / Swift 6.4.2 (Darwin 27.2.0). The existing
+PowerG5 host is online again and the native comparison is complete.
+It establishes substantially lower allocation traffic, but no material latency
+improvement; details and controls are below. The preceding 299.106 / 394.002-ms
+results still belong to `2c81d2d`'s
 separate source and run, not to this new projector.
 
 `WorkspaceFacts` enables the new path only through the internal prototype option
@@ -354,21 +356,74 @@ positive workspace fixture checks related peers and finding limits after cache
 closure. Final local checks pass: six projection and 25 existing focused Release
 tests, six projection and 15 existing TSan tests, 655 flagged Release library/spec
 tests, 654 normal flag-off Debug tests, 116 `SetzerTools` tests, six DocC archives
-and the frozen 1,545-declaration API check. The projection suite runs separately from worker-admission regression
+and the frozen 1,545-declaration API check. The projection suite runs separately
+from worker-admission regression
 tests, so its larger report comparisons cannot occupy the shared worker budget
 while another suite waits to exercise cancellation.
 
 A native driver is prepared in ignored `.artifacts/text-projection/job.py` and
 `launch.py`. It checks the preserved `2c81d2d` products, exact toolchain, source
 and effective dependency pins before changing the existing task-owned source
-scratch. It plans separate projection/regression tests, 20 complete original
-report comparisons and 42 alternating measurement processes over the same five
-frozen cases, with serial/one/four-worker analysis controls. Neither measured
-binary enables `GMSETZER_ANALYSIS_PROBE`. No transfer or native job has started
-while SSH is unavailable. Correctness alone is not a decision to integrate this
-path into production: first require a material measured service/allocation gain
-with unchanged outputs and budgets. Existing release/minimum Swift/OS/M2 gates
-remain open.
+scratch. The completed run has six projection and 25 regression Release tests,
+20 complete
+original-report matches and 42 alternating measurement processes over the same
+five frozen cases, with serial/one/four-worker analysis controls. Neither measured
+binary enables `GMSETZER_ANALYSIS_PROBE`. The native job started only after the
+existing host was brought online and all preflight checks passed. The exact
+source, effective pins, original products, new products and preserved
+driver pass their final identity checks. Existing release/minimum Swift/OS/M2
+gates remain open.
+
+### Native result and decision
+
+This compares `0e43d44` (archive `09ae2e8c`) with the preserved `2c81d2d`
+products (archive `e8467c1d`), on the existing four-core x86_64 PowerG5 / Swift
+6.4.3. Both retain parser/lint/snapshot/text-facts flags and testing; only the
+candidate enables text projection. One warm-up, five-second maximum duration,
+10,000-iteration maximum and 180-second process timeout remain unchanged.
+Full-output export is separate from measurement. Values are medians of the
+three process P50s; RSS is the maximum observed process/descendant high water.
+
+| Frozen case | Workers | Baseline ms | Projection ms | Baseline RSS MiB | Projection RSS MiB |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `native-prose.analysis.1000000` | 0 | 376.963 | 378.798 | 135.62 | 135.71 |
+| `native-prose.analysis.1000000` | 1 | 387.187 | 385.090 | 277.18 | 324.62 |
+| `native-prose.analysis.1000000` | 4 | 298.844 | 295.961 | 291.33 | 292.60 |
+| `native-prose.composed.1000000` | 4 | 393.740 | 391.643 | 378.12 | 337.16 |
+| `native-prose.composed.100000` | 4 | 38.273 | 38.470 | 85.29 | 84.84 |
+| `native-code.composed.100000` | 4 | 9.347 | 9.429 | 45.02 | 45.38 |
+| `markdownlint.analysis.1000000` | 4 | 106.299 | 105.972 | 74.64 | 74.48 |
+
+Observed time differences are small: about **1.0%** less for four-worker 1-MB
+analysis and **0.5%** less for composition. Small increases occur in unchanged
+100-KB/code/serial controls too. Do not present this as a material latency win,
+an improved 200-ms verdict or a solution to the one-worker penalty.
+
+Allocation traffic changes much more consistently. Across all three process
+repetitions, the BenchmarkTool P50 allocation-byte values (M units) are:
+
+| 1-MB operation | Baseline | Projection | Reduction |
+| --- | ---: | ---: | ---: |
+| One-worker analysis | 320 | 282 | 11.9% |
+| Four-worker analysis | 328 | 290 | 11.6% |
+| Four-worker composition | 445 | 407 | 8.5% |
+
+Four-worker analysis allocation requests fall from about 1.779 million to
+1.744 million. These are gross allocations, not retained storage or peak RAM.
+RSS is mixed: four-worker composition falls from 378.12 to 337.16 MiB, but
+one-worker analysis rises from 277.18 to 324.62 MiB and four-worker analysis is
+slightly higher. All measured memory ceilings remain satisfied; no general
+retention improvement is established. Raw source, environment, samples,
+inventories, complete outputs and identity checks are preserved under ignored
+`.artifacts/text-projection/` with a SHA-256 manifest.
+
+**Decision:** retain the path behind its experimental flag as a measured
+allocation-traffic candidate. Do not integrate it on a latency claim or make a
+standalone time-optimization PR from these sub-percent service differences.
+The next substantial latency work must target computation/critical-path costs
+in metric derivation and rule execution, rather than assuming fewer allocation
+bytes will close the service gap. Public defaults, the 200-ms targets and the
+remaining qualification gates are unchanged.
 
 ```sh
 swift test --package-path Tools -c release \
