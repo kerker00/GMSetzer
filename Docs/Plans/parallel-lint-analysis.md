@@ -11,6 +11,9 @@ The follow-up common-fact preparation stage has a separate final-source native
 comparison: four-worker 1-MB analysis/composed service improves by about 7.1% /
 5.8%, with exact outputs preserved. The 200-ms targets remain open; see the
 [analysis packet](analysis-phases.md) for source, controls and memory limits.
+As of 20 December, a text-only duplicate projector is implemented and locally
+qualified behind a separate flag (31 focused Release / 21 TSan tests). Native comparison is pending because
+PowerG5 is unreachable by SSH; no additional speedup is claimed for that source.
 Historical checkpoints below retain their original observation dates.
 Prepared on 18 December 2026 for a new session. Project documentation is English;
 communicate with the owner in German. This file is the restart entry point.

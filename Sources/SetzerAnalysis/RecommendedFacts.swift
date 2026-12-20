@@ -385,6 +385,18 @@ final class RecommendedFacts {
     // Admission bounds affect caching only; a full cache never skips analysis.
     private var metricTextStorage: [Int: MetricText.Projection] = [:]
     private var metricTextUnits = 0
+#if GMSETZER_TEXT_PROJECTION_PROTOTYPE
+    func metricDuplicateText(_ node: Int, isCancelled: @Sendable () -> Bool) throws -> String {
+        // Keep the original cache admission/warming path. Only a cache closed
+        // by its entry cap can skip allocation of a full projection on a miss.
+        guard metricTextStorage.count >= 4096 else {
+            return try metricProjection(node, isCancelled: isCancelled).text
+        }
+        if isCancelled() { throw LintStop.cancelled }
+        if let value = metricTextStorage[node] { return value.text }
+        return try MetricText.projectDuplicateText(self, node: node, isCancelled: isCancelled)
+    }
+#endif
     func metricText(_ node: Int, isCancelled: @Sendable () -> Bool) throws -> MetricText {
         MetricText(try metricProjection(node, isCancelled: isCancelled))
     }

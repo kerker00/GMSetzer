@@ -68,6 +68,9 @@ extension LintWorkspaceAnalyzer {
 #if GMSETZER_TEXT_FACTS_PROTOTYPE
         workspace.textFacts = options.textFacts
 #endif
+#if GMSETZER_TEXT_PROJECTION_PROTOTYPE
+        workspace.textProjection = options.textProjection
+#endif
 #if GMSETZER_ANALYSIS_PROBE
         indexingTimer.stop()
 #endif

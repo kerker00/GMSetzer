@@ -302,3 +302,80 @@ swift test --package-path Tools -c release \
   -Xswiftc -DGMSETZER_TEXT_FACTS_PROTOTYPE \
   --filter 'TextFactsPrototypeTests|ParallelLintPrototypeTests|LintReportSnapshotTests|ParserPhaseProbeTests'
 ```
+
+
+## Text-only duplicate projection — 20 December 2026
+
+Status: implemented behind `GMSETZER_TEXT_PROJECTION_PROTOTYPE`; local correctness
+qualification is complete on macOS ARM / Swift 6.4.2 (Darwin 27.2.0). Native comparison is blocked by SSH timeouts to the
+existing PowerG5 host. No Linux build, new timing or speedup is claimed for this
+source. The preceding 299.106 / 394.002-ms results still belong to `2c81d2d`'s
+separate source and run, not to this new projector.
+
+`WorkspaceFacts` enables the new path only through the internal prototype option
+`textProjection`. Public synchronous execution and explicit serial-control
+callbacks retain the original path. `RecommendedFacts.metricDuplicateText`
+continues using the original full-unit projection while its cache has fewer than
+4,096 entries. Once the entry cap closes admission, it preserves cache hits and
+uses a text-only projector on misses. It deliberately does not treat an exhausted
+unit budget as closed admission: an empty projection could still be admitted by
+the original policy. Cache warming, entry/unit limits and later metric consumers
+therefore remain unchanged.
+
+The original `MetricText.project` stays untouched as the independent oracle.
+The prototype preserves its traversal, opaque/image/autolink barriers, break
+spelling, append budgets and cancellation calls. Exact contiguous UTF-8 leaves
+copy bytes directly. Their first scalar's bounds are checked against the previous
+unit; their last scalar's bounds become the next comparison boundary. Byte
+equality with valid `String` UTF-8 proves interior scalar ranges increase.
+Changed spellings and non-contiguous segments retain the original scalar mapping
+walk without retaining a full unit array. Invalid provenance is accumulated and
+rejected only after traversal, so later cancellation or an append limit retains
+its original precedence. No barrier short-circuit skips these checks.
+
+The complete original implementation is intentionally retained rather than
+silently refactored into the new path. A production integration needs a measured
+benefit and a decision about sharing mapping primitives without weakening the
+oracle, callbacks or error precedence. This packet does not reorder rules,
+precompute future metrics, raise budgets or enlarge the cache.
+
+The 313-file final source is archived in ignored `.artifacts/text-projection/`,
+SHA-256 `09ae2e8ccff77f5a53841209dac423bec7fb4ed58a4ba89e340cb3e73bf88c8e`.
+The initial five-test packet (`904c6a56`) is preserved separately; the final packet
+adds a positive two-document duplicate/finding-limit fixture without changing
+runtime code. Failed/interrupted checks remain in raw evidence and are not
+counted as passes.
+
+The focused tests compare exact UTF-8 output and rejection/cancellation results,
+including all 1,324 specification roots and their paragraphs, Unicode spellings,
+entities, invalid UTF-8, discontiguous/mid-scalar segments, opaque barriers,
+cache warming/misses beyond 4,096 entries and full native 1-MB reports. The
+positive workspace fixture checks related peers and finding limits after cache
+closure. Final local checks pass: six projection and 25 existing focused Release
+tests, six projection and 15 existing TSan tests, 655 flagged Release library/spec
+tests, 654 normal flag-off Debug tests, 116 `SetzerTools` tests, six DocC archives
+and the frozen 1,545-declaration API check. The projection suite runs separately from worker-admission regression
+tests, so its larger report comparisons cannot occupy the shared worker budget
+while another suite waits to exercise cancellation.
+
+A native driver is prepared in ignored `.artifacts/text-projection/job.py` and
+`launch.py`. It checks the preserved `2c81d2d` products, exact toolchain, source
+and effective dependency pins before changing the existing task-owned source
+scratch. It plans separate projection/regression tests, 20 complete original
+report comparisons and 42 alternating measurement processes over the same five
+frozen cases, with serial/one/four-worker analysis controls. Neither measured
+binary enables `GMSETZER_ANALYSIS_PROBE`. No transfer or native job has started
+while SSH is unavailable. Correctness alone is not a decision to integrate this
+path into production: first require a material measured service/allocation gain
+with unchanged outputs and budgets. Existing release/minimum Swift/OS/M2 gates
+remain open.
+
+```sh
+swift test --package-path Tools -c release \
+  -Xswiftc -DGMSETZER_PARSER_PROBE \
+  -Xswiftc -DGMSETZER_LINT_PROTOTYPE \
+  -Xswiftc -DGMSETZER_SNAPSHOT_PROTOTYPE \
+  -Xswiftc -DGMSETZER_TEXT_FACTS_PROTOTYPE \
+  -Xswiftc -DGMSETZER_TEXT_PROJECTION_PROTOTYPE \
+  --filter TextProjectionPrototypeTests
+```

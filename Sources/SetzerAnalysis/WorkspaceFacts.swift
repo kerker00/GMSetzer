@@ -14,6 +14,9 @@ final class WorkspaceFacts {
 #if GMSETZER_TEXT_FACTS_PROTOTYPE
     var textFacts = false
 #endif
+#if GMSETZER_TEXT_PROJECTION_PROTOTYPE
+    var textProjection = false
+#endif
     private var linkCache: [LintDocumentKey: [(String, SourceRange)]] = [:]
     private var anchorCache: [LintDocumentKey: (values: Set<[UInt8]>, complete: Bool)] = [:]
     private var metadataCache: [LintDocumentKey: NativeMetadataView] = [:]
@@ -241,7 +244,13 @@ final class WorkspaceFacts {
                 try poll()
                 count += 1
                 guard count <= 100_000 else { throw LintUnsupportedSyntax(.workspaceParagraphLimit) }
-                let text = try view.metricProjection(index, isCancelled: control.isCancelled).text
+                let text: String
+#if GMSETZER_TEXT_PROJECTION_PROTOTYPE
+                if textProjection { text = try view.metricDuplicateText(index, isCancelled: control.isCancelled) }
+                else { text = try view.metricProjection(index, isCancelled: control.isCancelled).text }
+#else
+                text = try view.metricProjection(index, isCancelled: control.isCancelled).text
+#endif
                 bytes += text.utf8.count
                 guard bytes <= 1_000_000 else { throw LintUnsupportedSyntax(.workspaceParagraphProjectionLimit) }
                 let value: [UInt8]

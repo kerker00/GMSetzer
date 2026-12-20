@@ -1582,6 +1582,18 @@ occupying the global cap. Normal flag-off Debug tests (654), 116 repository-tool
 tests, six DocC archives and the API check pass for the initial packet; removal
 of the guarded lookup does not affect those flag-off paths. Full source, product,
 pin, frozen inventory and preserved-driver checks pass for the final native run.
+The next text-only duplicate-projector experiment is implemented behind
+`GMSETZER_TEXT_PROJECTION_PROTOTYPE`. It keeps the original cache-warming path
+and skips full scalar-unit storage only on misses after the 4,096-entry cap.
+It preserves the original mapping checks, deferred provenance rejection, budgets
+and cancellation calls; the old projector remains the independent oracle.
+The [analysis packet](Plans/analysis-phases.md) records the exact source, local
+qualification and prepared comparison. Local checks pass: six new and 25 existing
+focused Release tests, six new and 15 existing TSan tests, 655 flagged Release and
+654 normal Debug library/spec tests, 116 repository-tool tests, six DocC archives
+and the unchanged 1,545-declaration API. PowerG5 is currently unreachable by SSH;
+native qualification and timings for this projector are pending. The preceding
+299 / 394-ms figures must not be attributed to this unmeasured experiment.
 The 12 original measured time failures and fresh
 off-control precision qualification remain acceptance work.
 Recheck affected frozen cases after fixes; do not change inputs or approved ceilings
