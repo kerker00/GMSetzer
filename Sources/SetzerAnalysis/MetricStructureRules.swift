@@ -155,14 +155,10 @@ extension RecommendedRule {
         var budget = MetricBudget(isCancelled: sink.isCancelled)
         var prefix = [0]
         for line in lines { prefix.append(prefix.last! + (LintListFacts.blank(facts, line) ? 1 : 0)) }
-        var siblings: [Int: [Int]] = [:]
-        for paragraph in facts.nodes(.paragraph) {
-            let parent = facts.parents[paragraph]
-            if siblings[parent] == nil { siblings[parent] = document.children(of: parent) }
-        }
-        var seen = Set<[Int]>()
-        for parent in siblings.keys.sorted() {
-            let values = siblings[parent]!
+        // Each validated sibling pair belongs to one parent, visited once.
+        var parents = Set<Int>()
+        for paragraph in facts.nodes(.paragraph) { parents.insert(facts.parents[paragraph]) }
+        for parent in parents.sorted() {
             var ancestor = parent, inList = false
             while ancestor > 0 {
                 try budget.step()
@@ -170,12 +166,13 @@ extension RecommendedRule {
                 ancestor = facts.parents[ancestor]
             }
             if inList && !setting.options.flag("list_items") { continue }
-            for index in values.indices.dropFirst() {
+            var previous = document.nodes[parent].firstChild
+            while let priorIndex = previous, let nextIndex = document.nodes[priorIndex].nextSibling {
+                previous = nextIndex
                 guard !sink.isCancelled() else { throw LintStop.cancelled }
-                let prior = document.nodes[values[index - 1]], next = document.nodes[values[index]]
+                let prior = document.nodes[priorIndex], next = document.nodes[nextIndex]
                 guard prior.kind == .paragraph || next.kind == .paragraph,
-                      prior.kind != NodeKind("frontmatter.block"), next.kind != NodeKind("frontmatter.block"),
-                      seen.insert([values[index - 1], values[index]]).inserted else { continue }
+                      prior.kind != NodeKind("frontmatter.block"), next.kind != NodeKind("frontmatter.block") else { continue }
                 let a = metricLineIndex(facts, max(prior.range.lowerBound, prior.range.upperBound - 1)) + 1
                 let b = metricLineIndex(facts, next.range.lowerBound)
                 guard b >= a else { continue }

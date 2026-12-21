@@ -40,7 +40,9 @@ struct LintListFacts: Sendable {
             }
             var items: [LintListItem] = [], multiline = false
             if case .list(let attributes) = document.nodes[list].data { multiline = !attributes.isTight }
-            for child in document.children(of: list) {
+            var nextItem = document.nodes[list].firstChild
+            while let child = nextItem {
+                nextItem = document.nodes[child].nextSibling
                 let node = document.nodes[child], line = facts.line(containing: node.range.lowerBound)
                 let prefix = node.range.lowerBound == 0 && source.starts(with: [0xEF, 0xBB, 0xBF]) ? 3 : node.range.lowerBound
                 var at = prefix
@@ -62,9 +64,8 @@ struct LintListFacts: Sendable {
                     column: Self.column(source, line: line, to: start), number: number))
                 // A loose list, wrapped paragraph, nested list, fence or second paragraph
                 // makes the whole list use its *_multi marker-spacing setting.
-                let children = document.children(of: child)
-                if children.count > 1 { multiline = true }
-                if let block = children.first {
+                if let block = document.nodes[child].firstChild {
+                    if document.nodes[block].nextSibling != nil { multiline = true }
                     let end = document.nodes[block].range.upperBound
                     if end > line.next { multiline = true }
                 }

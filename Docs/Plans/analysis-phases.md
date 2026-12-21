@@ -2353,3 +2353,80 @@ The result archive SHA-256 is
 all 101 archived file hashes verify locally, including the source restoration,
 function-byte comparison and final tests. Raw candidate/retained source archives,
 logs, scripts, reports and disassembly remain ignored. No Mac builds/tests run.
+
+
+## Child-index allocation at lint callers — 21 December 2026
+
+Retained after qualification against `0aa3109` (325 inputs, source archive
+`599ad44e`). Earlier CPU samples identify list checkbox/indentation facts,
+paragraph boundaries, reference protection and table-line construction among
+child-array callers. Those older overlapping shares form the hypothesis, not a
+predicted saving. The rejected borrowed-link helper is not repeated.
+
+Five private analysis implementations now follow validated first-child/sibling
+links where callers only need the first child, a second-child check, or a single
+forward pass. Paragraph boundaries keep sorted unique parents but no longer
+store per-parent child arrays or allocate a two-index array for every seen pair:
+each pair belongs to exactly one visited parent in a validated tree. Ancestor
+budget steps, pair cancellation checks, source geometry and finding/fix order
+remain. Reference protection retains last-child-first stack order, skips
+code/HTML/custom descendants, and reuses a local stack across eligible groups;
+no cache survives construction. Public validation, signatures, dependencies,
+worker/page/payload limits and frozen inputs stay unchanged. These private
+changes apply in normal and prototype builds; both have correctness evidence.
+
+Two deliberate regression tests use reversed flat storage with remapped valid
+links/token owners, compare findings/fixes/completeness and inspect ordered table
+lines. Independent counts cover checkbox casing, single versus multi-block
+empty items, duplicate markers and paragraph adjacency. Cross-group reference
+fixtures preserve nested reference images and code protection without leaking
+scratch into later groups. The first new fixture mistakenly selected paragraph
+word-count instead of blank-line spacing and failed its independent count.
+Correct only that selector before any service timing; preserve initial source,
+archive and logs. No runtime change or benchmark sample is hidden by the fix.
+
+Qualified candidate archive SHA-256:
+`abb80ad3a4045e94dd3003a6de8e31ddd4c20143676e44e731c1e4fbaa6e4d05`
+(326 inputs). Both service products are freshly built on PowerG5 / Linux x86_64 /
+Swift 6.4.3 with the same ten flags; matching interposers and source/pin/driver/
+private-product identities verify before/after. The corrected 31 focused
+prototype Debug rule tests pass. Focused tools pass 29 Release / 18 Debug tests,
+five analysis-recorder tests and three normal default controls. Full normal
+Release and Debug each pass 666 library/spec tests (653 + 13), protecting all
+652 CommonMark and 672 GFM IDs. Six pilot and fifty main full reports match their
+independently frozen original hashes, including worker/headings variants.
+
+Six pilot processes support extending to the 54-process focused matrix. Its
+three independent comparison processes per arm/cell observe:
+
+| 1-MB service, four requested workers | Baseline (ms) | Candidate (ms) | Median change |
+| --- | ---: | ---: | ---: |
+| Native analysis | 214.434 | 211.550 | −1.35% |
+| Native composed | 308.543 | 303.563 | −1.61% |
+| Compatibility analysis | 103.285 | 101.057 | −2.16% |
+
+All three pairs improve in each of these cells. Native analysis at 0/1/2 workers
+changes 370.672 → 360.448, 342.360 → 332.661 and 238.813 → 236.716 ms.
+Small native prose/code composition changes 31.228 → 31.113 /
+8.348 → 8.290 ms. All eight cell medians fall; 23 of 24 main pairs improve,
+with one opposite small-prose pair. Small differences may include run variation;
+do not claim a universal speedup. Six identical-executable compatibility A/A
+controls have group medians 101.057 / 101.450 ms. The cohort does not establish
+repair of the older compatibility cost attribution or a default parallel API.
+
+Rounded allocation counts are stable across the three main processes:
+native analysis 1,618K → 1,489K (about 8% fewer), composition
+1,907K → 1,778K, compatibility 412K → 372K. These are allocation counts,
+not peak resident memory or an attribution to one edit. All frozen focused RSS
+ceilings pass; the largest observed cell is 396.7 MiB under its 512-MiB ceiling.
+Neither native 200-ms target is closed, and no budget/input/known 5-MB boundary
+changes.
+
+**Retain the complete caller-allocation cohort.** The 60 unprofiled processes
+include six pilot processes and 54 qualification processes (six A/A plus 48
+comparisons). Result archive SHA-256:
+`2a2569a9fc626af6a26417696776117934e89aba93f9f2d24beaf076a8b7687b`;
+all 623 archived file hashes verify locally, including all 56 original reports.
+Raw work stays under ignored `.artifacts/lint-sibling-arrays/`. No Mac builds/
+tests, minimum-Swift, TSan, DocC/API, device/concurrent-request or full release
+acceptance is inferred. Production adoption, merge and publication remain open.

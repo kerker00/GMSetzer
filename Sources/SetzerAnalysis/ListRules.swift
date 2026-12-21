@@ -264,25 +264,27 @@ extension RecommendedRule {
 
     private func checkboxAndEmpty(_ facts: RecommendedFacts, _ item: LintListItem, _ setting: LintEffectiveRule,
                                   _ sink: inout LintSink, firstCheck: inout UInt8?) throws {
-        let source = facts.document.source, children = facts.document.children(of: item.node)
+        let source = facts.document.source, firstChild = facts.document.nodes[item.node].firstChild
         // A wide marker gap can start indented code instead of task text.
-        let box = children.first.flatMap { first in
+        let box = firstChild.flatMap { first in
             facts.document.nodes[first].kind == .paragraph
                 ? Self.checkbox(source, at: item.gap.upperBound, end: item.line.end) : nil
         }
         if id == .emptyListItem {
-            let onlyBox = box.map { range in
-                source[range.upperBound..<item.line.end].allSatisfy(HeadingATX.space)
-                    && children.count == 1 && facts.document.nodes[children[0]].kind == .paragraph
-                    && facts.document.nodes[children[0]].range.upperBound <= item.line.next
-            } ?? false
-            if children.isEmpty || onlyBox { try emit(item.marker, setting: setting, sink: &sink) }
+            let onlyBox: Bool
+            if let box, let first = firstChild {
+                onlyBox = source[box.upperBound..<item.line.end].allSatisfy(HeadingATX.space)
+                    && facts.document.nodes[first].nextSibling == nil
+                    && facts.document.nodes[first].kind == .paragraph
+                    && facts.document.nodes[first].range.upperBound <= item.line.next
+            } else { onlyBox = false }
+            if firstChild == nil || onlyBox { try emit(item.marker, setting: setting, sink: &sink) }
             return
         }
         if id == .duplicateListMarkers {
-            if let nested = children.first, facts.document.nodes[nested].kind == .list,
+            if let nested = firstChild, facts.document.nodes[nested].kind == .list,
                facts.line(containing: facts.document.nodes[nested].range.lowerBound).start == item.line.start,
-               let inner = facts.document.children(of: nested).first {
+               let inner = facts.document.nodes[nested].firstChild {
                 let from = facts.document.nodes[inner].range.lowerBound
                 var end = from
                 while end < item.line.end, !HeadingATX.space(source[end]) { end += 1 }
@@ -325,7 +327,10 @@ extension RecommendedRule {
     private func contentIndent(_ facts: RecommendedFacts, _ item: LintListItem, _ setting: LintEffectiveRule, _ sink: inout LintSink) throws {
         let source = facts.document.source
         let expected = LintListFacts.column(source, line: item.line, to: item.gap.upperBound)
-        for block in facts.document.children(of: item.node) where facts.document.nodes[block].kind == .paragraph {
+        var nextBlock = facts.document.nodes[item.node].firstChild
+        while let block = nextBlock {
+            nextBlock = facts.document.nodes[block].nextSibling
+            guard facts.document.nodes[block].kind == .paragraph else { continue }
             for segment in facts.document.nodes[block].sourceSegments {
                 guard !sink.isCancelled() else { throw LintStop.cancelled }
                 let line = facts.line(containing: segment.lowerBound)

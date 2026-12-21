@@ -286,6 +286,18 @@ matching baseline. Earlier service/50-report evidence keeps its stage 2 source
 scope. Retain the per-leaf prescan; any new block classification needs separate
 measured justification. Existing native 200-ms, resource, publication and
 full-campaign approval constraints remain.
+The subsequent [lint caller-allocation cohort](analysis-phases.md#child-index-allocation-at-lint-callers--21-december-2026)
+is retained: normal Linux Release/Debug each pass 666 tests, 31 focused
+prototype Debug tests, 29 Release / 18 Debug tool tests, five recorder tests and
+three default controls pass. All 56 original reports match. Sixty unprofiled
+processes observe four-worker native analysis/composition at
+214.434 → 211.550 / 308.543 → 303.563 ms and compatibility at
+103.285 → 101.057 ms. All eight medians fall; 23/24 pairs improve, with one
+opposite small-prose pair. Native-analysis allocations fall about 8%; no
+universal gain or completed acceptance is claimed. All frozen RSS ceilings and
+623 archive hashes verify. Source is `abb80ad3` (326 inputs); preserve the
+pre-timing test-selector correction. Both 200-ms targets and the deferred
+platform/adoption/release gates remain open.
 Historical checkpoints below retain their original observation dates.
 Prepared on 18 December 2026 for a new session. Project documentation is English;
 communicate with the owner in German. This file is the restart entry point.

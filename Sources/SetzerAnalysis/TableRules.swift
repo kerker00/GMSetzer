@@ -90,8 +90,8 @@ extension RecommendedRule {
     }
 
     static func tableLines(_ facts: RecommendedFacts, table: Int) -> [LintTableLine] {
-        let source = facts.document.source, rows = facts.document.children(of: table)
-        guard let header = rows.first else { return [] }
+        let source = facts.document.source
+        guard let header = facts.document.nodes[table].firstChild else { return [] }
         func make(_ node: Int?, _ line: LintLine, from: Int, indent: Int?) -> LintTableLine {
             var start = from, end = line.end
             while start < end, HeadingATX.space(source[start]) { start += 1 }
@@ -111,7 +111,9 @@ extension RecommendedRule {
             let indent = source[line.start..<line.end].starts(with: prefix) ? line.start + prefix.count : nil
             result.append(make(nil, line, from: indent ?? from, indent: indent))
         }
-        for row in rows.dropFirst() {
+        var nextRow = facts.document.nodes[header].nextSibling
+        while let row = nextRow {
+            nextRow = facts.document.nodes[row].nextSibling
             let start = facts.document.nodes[row].range.lowerBound
             result.append(make(row, facts.line(containing: start), from: start, indent: start))
         }

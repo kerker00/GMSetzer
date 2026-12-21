@@ -1986,6 +1986,22 @@ fifty-report checks retain their stage 2 source scope. Keep the per-leaf trigger
 scan: current instrumented intervals are about 0.9 ms for mixed CommonMark and
 3.2 ms for GFM/native parsing, with no established benefit from another block
 scan. The 200-ms native service and fresh platform/release gates remain open.
+The subsequent [lint caller-allocation cohort](Plans/analysis-phases.md#child-index-allocation-at-lint-callers--21-december-2026)
+is retained after fresh Linux qualification. Five private implementations avoid
+temporary child arrays and redundant sibling-pair storage while preserving
+validated order, reference protection, budgets, cancellation and outputs. The
+changes apply in normal and prototype builds: normal Release/Debug each pass
+666 library/spec tests, 31 focused prototype Debug tests, 29 Release / 18 Debug
+tool tests, five analysis-recorder tests and three default controls pass.
+All 56 original reports match. A 60-process packet observes four-worker native
+1-MB analysis 214.434 → 211.550 ms, composition 308.543 → 303.563 ms and
+compatibility 103.285 → 101.057 ms. All eight main medians fall; 23/24 pairs
+improve, with one opposite small-prose pair. Native-analysis allocations fall
+about 1,618K → 1,489K; do not infer universal gains, peak-RSS savings or repair
+of the older compatibility attribution. All RSS ceilings and 623 archive hashes
+verify. The source archive is `abb80ad3` (326 inputs); the linked record retains
+full source/result identities and the pre-timing test-selector correction.
+Both 200-ms targets and the deferred platform/adoption/release gates remain open.
 This does not authorize a merge, publication or full acceptance campaign. Consuming-editor UI work stays outside
 this release path.
 
