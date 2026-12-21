@@ -1,9 +1,11 @@
 # Parallel lint analysis: implementation plan and session handoff
 
-**Release priority, 21 December:** follow the
-[1.1 delivery checkpoint](release-1.1-readiness.md). Close the current bounded
-index trial, then prioritize production integration and exact-source acceptance;
-do not continue opening speculative optimization packets automatically.
+**Owner release decision, 21 December:** further optimization and production
+integration of this prototype are deferred. Prepare 1.1 with the existing
+synchronous public path and explicit performance limitations, following the
+[release decision](release-1.1-readiness.md). Experiments and measurements below
+remain historical evidence. The supported 1.1 execution path stays synchronous;
+its release does not depend on another optimization packet.
 
 Status: P0 baseline recorded; PR #89 merged as `68b2109`. An internal
 build-flagged P1–P3 pilot is implemented on `perf/parallel-lint-prototype`.
@@ -326,8 +328,8 @@ match. Sixty unprofiled processes observe four-worker native analysis/compositio
 99.549 → 92.537 ms. All eight cell medians and 24/24 pairs improve; all RSS
 ceilings and 617 archive hashes verify. Custom/footnote opacity, private fact
 ownership and bounds remain unchanged. Both 200-ms targets and adoption/platform/
-full-release gates remain open. Next prioritize the production execution boundary
-and exact-source acceptance under the [1.1 checkpoint](release-1.1-readiness.md).
+full-release gates remain open. The later owner decision defers further production execution changes and
+performance acceptance; prioritize [1.1 release preparation](release-1.1-readiness.md).
 Historical checkpoints below retain their original observation dates.
 Prepared on 18 December 2026 for a new session. Project documentation is English;
 communicate with the owner in German. This file is the restart entry point.

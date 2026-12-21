@@ -26,8 +26,14 @@ visionOS 2; Linux is supported. The package has no runtime dependencies.
 Debian 13 on Raspberry Pi 5); see the [native build record](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/Release/1.0.0.md#native-platform-builds-after-publication-23-november-2026).
 GMSetzer `1.0.0` is published as the first stable source release and is
 available through SwiftPM.
-The examples below describe the 1.0 API. The [release checklist](Development.md#release-checklist)
-distinguishes tagging from release publication.
+The basic examples below use the 1.0 API; the lint sections describe the
+prepared 1.1 source. **1.1.0 is in release preparation, not published yet**;
+see its [release notes](Releases/1.1.0.md) and
+[release decision](Plans/release-1.1-readiness.md). It retains synchronous public
+execution and documents unmet performance targets and partial large-prose
+reports. Internal parallel prototypes are not a supported API.
+The [release checklist](Development.md#release-checklist) distinguishes tagging
+from release publication.
 
 Depend on the tagged 1.x series:
 

@@ -54,6 +54,26 @@ raw logs stay in ignored `.artifacts/cleanup`.
 
 ## Current state
 
+**Release decision, 21 December 2026:** the owner ended the optimization campaign
+and chose to prepare **1.1.0 with the existing synchronous implementation**.
+Further async/four-worker production integration and performance-target closure
+are deferred. Unmet/unqualified performance objectives are explicit release
+limitations, not a passed acceptance verdict; budgets and frozen inputs stay
+unchanged. Correctness, resource bounds, protected IDs, source compatibility and
+final-source platform/DocC/API checks remain required. Runtime identity and
+[1.1 notes](Releases/1.1.0.md) are prepared; published version remains 1.0.0.
+The [release decision and current order](Plans/release-1.1-readiness.md) supersede
+earlier optimization/adoption prerequisites below. Historical receipts retain
+their original source/configuration scope.
+
+Fresh release-identity validation on PowerG5 / Linux x86_64 / Swift 6.4.3 passes
+668 normal Debug/Release tests each, four release-version tool tests and the
+actual `v1.1.0` identity/notes preflight. Source capsule `06a8239e` (360 inputs)
+changes only the central runtime version string relative to `7a5e462`; all 14
+result-archive hashes verify. The linked decision retains full identities and
+remaining exact-source CI/platform/API/DocC/consumer checks. No fresh benchmarks
+or Mac builds ran for this preparation.
+
 [PR #77](https://github.com/kerker00/GMSetzer/pull/77) merged on
 13 December 2026 as `2c47a19`. WP25d3c workspace inputs, WP25d3d fix workloads, footnote paragraph support, structural section facts,
 bounded schema/section heading text and the two final review corrections are
@@ -1374,11 +1394,12 @@ Keep the remaining work compact and source-scoped:
 
 #### Remaining path to 1.1.0
 
-The owner's 21 December [release-focus checkpoint](Plans/release-1.1-readiness.md)
-sets the current priority: close the already running structural-index trial,
-then production integration and exact-source acceptance before release
-preparation. Do not start further speculative optimization packets automatically.
-Prototype measurements do not establish production-path performance.
+The owner's final 21 December [release decision](Plans/release-1.1-readiness.md)
+ends further optimization and parallel integration for 1.1. Prepare the existing
+synchronous implementation with explicit performance exceptions, then final-source
+correctness/platform checks and the publication checklist. The original sequence
+below remains historical context; its performance/adoption prerequisite is
+superseded, not recorded as passed.
 
 Plan prepared on 11 December 2026 after PR #76 merged as `1e40457`.
 The 168 native rules and separate 53-rule markdownlint compatibility profile
@@ -4130,8 +4151,9 @@ checklist. No intermediate 0.7 tag is required; new syntax stays outside 1.0.
 **Owner direction, 4 December 2026:** make GMSetzer the common native analysis
 engine; complete this library milestone before resuming the consuming editor's
 feature work. Vale is excluded for now. This section is the implementation plan,
-not a claim that 1.1 exists. Released identity remains 1.0.0 until release
-preparation. Baseline: `origin/main` `819e7d8`; the separate, unmerged
+not a claim that 1.1 is published. Source identity is now prepared as 1.1.0;
+published identity remains 1.0.0 until the separately approved release.
+Baseline: `origin/main` `819e7d8`; the separate, unmerged
 `feature/parser-throughput` work is preserved and is not an implicit prerequisite.
 
 The former 1.1 proposal for new wikilink/attribute grammar moves to the following
@@ -4917,6 +4939,13 @@ naming the rule and option. The public additions are additive and checked by the
 API check. Consumer UI acceptance remains outside this repository.
 
 #### Acceptance gates and retained evidence
+
+**21 December release exception:** the owner chose release preparation with
+unmet/unqualified performance objectives documented as known limitations.
+L11-G06 latency/full-campaign closure and parallel production adoption no longer
+block 1.1 preparation. This does not mark them passed or waive resource bounds,
+correctness, compatibility or the remaining final-source checks. Preserve the
+original targets and evidence; see the [decision](Plans/release-1.1-readiness.md).
 
 | Gate | Mandatory result before 1.1 release |
 | --- | --- |

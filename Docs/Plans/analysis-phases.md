@@ -1,5 +1,10 @@
 # Native analysis phase attribution
 
+**Owner decision, 21 December:** the optimization campaign is finished for 1.1.
+Defer further experiments and parallel production integration. Follow the
+[release decision](release-1.1-readiness.md); the packets below retain their
+historical scope and do not establish shipped synchronous-path timings.
+
 Status: phase attribution and a follow-up bounded fact-preparation experiment
 completed on 19 December 2026 on `perf/parallel-lint-prototype`. Both remain
 behind development flags; public defaults and performance acceptance are unchanged.

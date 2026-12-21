@@ -1,62 +1,89 @@
-# 1.1 release focus — 21 December 2026
+# 1.1 release decision and readiness — 21 December 2026
 
-Owner direction: finish 1.1 soon. Close the current bounded structural-index
-trial, then stop opening speculative optimization packets. New syntax, agent
-tools and later parser features remain outside this release. This ordering
-does not waive a mandatory gate, change a budget or authorize publication.
+## Owner decision
 
-## Verified checkpoint
+After the optimization campaign, the owner explicitly chose to stop pursuing
+further performance improvements and focus on releasing the existing implementation.
+This supersedes the earlier same-day delivery order at
+[`7a5e462`](https://github.com/kerker00/GMSetzer/blob/7a5e462ce790903b91b3869e980401ea15cddc8e/Docs/Plans/release-1.1-readiness.md).
 
-- Published: **1.0.0**, released 23 November. `v1.1.0-beta.1` is an existing
-  owner tag, not a passed stable release. Do not move it.
-- Main: `6faef61`; active work: `perf/parallel-lint-prototype`, checkpoint before
-  the index trial at `ef7783f`. At that point main has five commits absent from the
-  branch (descriptive roadmaps/CLI naming); the branch has 36 absent from main.
-  Reconcile those descriptions before submitting the implementation.
-- Latest successful [CI run 50335116125](https://github.com/kerker00/GMSetzer/actions/runs/50335116125)
-  covers `3fd7bbc`, **not** the current runtime. No open PR was returned by the
-  GitHub query. The failed beta-tag release run does not qualify 1.1.
-- `ef7783f` has PowerG5 / Swift 6.4.3 Debug and Release evidence: 666 tests
-  each, protected 652 CommonMark / 672 GFM IDs, and 56 original full-report
-  matches in focused prototype qualification. See the
-  [analysis packet](analysis-phases.md#current-source-node-metadata-profile-and-read-trial--21-december-2026).
-- Its four-worker prototype medians are **208.404 ms analysis / 301.203 ms
-  composed** at 1 MB. Both 200-ms targets remain open. The public synchronous
-  path remains serial; these results do not qualify that production path.
-- Root manifest still has six library products and no external runtime
-  dependencies; source scan finds no Foundation import, forced cast, TODO,
-  unchecked Sendable or nonisolated-unsafe declaration. This scan is not a
-  concurrency proof. Notices and protected baselines remain unchanged.
-- Current-source Mac/minimum-Swift, TSan, DocC/API, Apple-target and independent
-  consumer checks are pending. Existing older receipts keep their own scope.
-  Swift Package Index listing/build state could not be verified in this check.
+Prepare **1.1.0 using the existing synchronous public execution path**. Keep
+qualified normal-build parser/analysis improvements. Defer production integration
+of the internal async/four-worker prototype and further optimization experiments.
+New syntax, agent tooling and later parser features remain outside 1.1.
 
-The bounded index trial subsequently completes and is **retained**: source
-`6d1887c4`, 668 normal Release/Debug tests each, 56 original reports, 60 focused
-measurement processes. Four-worker 1-MB analysis/composition is now
-**203.031 / 294.650 ms**. Both 200-ms targets and the production-adoption gate
-remain open; see the [qualified packet](analysis-phases.md#shared-structural-index-trial--21-december-2026).
-The first delivery item below is complete; item 2 is next.
+Accept unmet/unqualified performance objectives as **documented release
+limitations**, rather than requiring further optimization or another full
+benchmark campaign before preparation. This is an explicit release exception,
+not a passed performance gate. Preserve numerical budgets, fixtures, raw
+receipts and failed/unqualified verdicts unchanged. In particular:
 
-## Delivery order
+- The first full 35-case campaign at `5a13620` had 20 passes, 12 latency failures
+  and three unqualified off controls. It does not qualify the current source.
+- The latest focused four-worker prototype at `7a5e462` observes
+  203.031 / 294.650 ms for 1-MB native analysis/composition. Both 200-ms targets
+  remain unmet. Those figures do not describe the shipped synchronous path.
+- The previously accepted native-prose 5-MB boundary remains incomplete, never
+  a full-input pass. Callers must inspect completeness and skipped reasons.
+- No fresh full 35-case, quiet-M2 or concurrent-request performance acceptance
+  is claimed. Deferred performance work retains those outstanding questions.
 
-| Priority | Bounded deliverable | Exit condition |
+Resource bounds, validation, cancellation, deterministic results, protected
+specification IDs and source compatibility remain required. Do not waive a
+correctness, safety or API regression under this performance exception.
+
+## Release scope and evidence
+
+The prepared source reports `GMSetzerVersion.current == "1.1.0"`; the published
+release remains **1.0.0** until separately approved tagging/publication.
+[1.1 notes](../Releases/1.1.0.md) describe the included 168 native rule IDs,
+three legacy rules, 53-rule compatibility profile, settings, workspace checks
+and advisory fix planning/fix-all.
+
+Before the identity bump, `7a5e462` has PowerG5 / Swift 6.4.3 Debug and Release
+668-test passes each, all 652 CommonMark / 672 GFM IDs protected, and focused
+prototype evidence with 56 original reports, 60 measurement processes and 617
+verified archived file hashes. See the [qualified index packet](analysis-phases.md#shared-structural-index-trial--21-december-2026).
+The version bump intentionally changes result-provider identity; older report
+hashes remain historical rather than expectations for the new version.
+
+Latest successful [CI run 50335116125](https://github.com/kerker00/GMSetzer/actions/runs/50335116125)
+covers `3fd7bbc`, not this release source. Older Apple-build, independent-client
+and Swift Package Index observations retain their original scope. The existing
+owner beta tag is preserved and does not establish stable-release qualification.
+
+The prepared `1.1.0` identity now passes fresh PowerG5 / Linux x86_64 /
+Swift 6.4.3 normal Release and Debug suites: **668 tests each** (655 + 13).
+All protected specification IDs remain required and pass. Four release-version
+tool tests pass, and the actual `release-version v1.1.0` preflight confirms
+matching source identity/final notes. Only the central version string changes
+runtime source relative to `7a5e462`; no parallel integration or optimization
+was added. Source capsule SHA-256 (360 inputs):
+`06a8239e413ef1ee39258c9e940c6c84bedb1b1f3494d8d0d175658f98dae72e`.
+Result archive SHA-256:
+`57eb00caf353a6036f55b046de49c9fae0fe7db4f588d0821bed68cdd670f73d`;
+all 14 archived file hashes verify locally under ignored
+`.artifacts/release-1.1-preparation/`. Source/pin checks verify before/after.
+No benchmarks, local Mac builds or minimum-Swift/DocC/API checks ran in this
+packet. Delivery item 1 is complete; submission and final-source CI are next.
+
+## Remaining delivery order
+
+| Order | Work | Exit condition |
 | --- | --- | --- |
-| 1 | Finish the already frozen index-reuse candidate. | Retain only after meaningful measured benefit, original-output equivalence and focused qualification; otherwise discard. Do not automatically start another micro-optimization. |
-| 2 | Resolve and implement the production execution boundary. Preserve the synchronous API; review whether bounded execution can run under it or needs an explicit additive API. Audit callback ordering, cancellation, private facts, global worker reservations, nested/concurrent calls, overflow and serial fallback. | Reviewable production path with documented behavior, exact serial-oracle comparisons and focused race/cancellation tests. No Task/semaphore bridge on a cooperative executor. Do not substitute the async prototype in a frozen production benchmark and call the old API accepted. |
-| 3 | Qualify that production source against the frozen performance contract. | Fresh affected-case evidence first; then obtain approval for the exact-source full 35-case campaign and record every pass/fail, including the unresolved off-control precision checks. Keep the approved native-prose 5-MB boundary explicit as incomplete, never a full-input pass. Linux evidence does not replace the required quiet-M2 comparison. |
-| 4 | Refresh final-source compatibility/platform evidence. | Minimum Swift 6.2 macOS/Linux Debug/Release, protected IDs, affected tools, six warnings-as-errors DocC catalogs, frozen additive API check, applicable TSan, declared Apple builds and an independent anonymous-HTTPS consumer. Keep consumer UI/device evidence in its consuming repository. |
-| 5 | Prepare and merge 1.1 release material. | Reconcile L11-G01–G08, runtime identity `1.1.0`, final notes, examples, limitations and notices. Owner merges; exact merged-source CI passes. |
-| 6 | Tag, verify draft and publish through the existing checklist. | Separate exact-commit tag approval, tagged checks, exact-version consumer/source-archive verification, then separate publication approval. |
+| 1 | Prepare runtime identity, final notes, consumer examples and explicit limitations. | Source-only reviewable changes, normal Linux tests and existing release-version preflight. No performance campaign or new API integration. |
+| 2 | Reconcile main's documentation and submit the release preparation. | Current task branch remains checked out. Owner reviews and merges the PR; push/PR require their normal approval. |
+| 3 | Qualify the exact merged source. | Passing minimum Swift 6.2 macOS/Linux Debug/Release, affected tools, six warnings-as-errors DocC catalogs and frozen API check; refresh applicable declared Apple-target and independent-consumer checks. Reconcile L11-G01–G08 with this explicit G06 performance exception. |
+| 4 | Authorize the exact version/commit tag. | Owner approves immutable `v1.1.0` only after correctness/platform checks; never move existing tags. |
+| 5 | Verify tagged checks and the draft. | Exact-version anonymous-HTTPS consumer, automatic source ZIP/tar.gz, matching notes/target and no binary assets. |
+| 6 | Publish after separate owner approval. | Record the immutable identity, checks, known performance limitations and actual Index state. |
 
 No local Mac builds are authorized in the present session. Use PowerG5 for
-the authorized Linux checks; arrange the Mac/M2 acceptance lane when available.
-Do not open a replacement host, VM or container to bypass that constraint.
-If the production source still misses mandatory budgets, report the specific
-remaining failure and seek an explicit scope decision before another bounded
-correction. Urgency alone is not acceptance.
+existing authorized Linux checks and the existing CI lane for macOS/minimum
+Swift/DocC/API. Arrange any remaining Apple-target check without starting an
+unapproved local build or replacement execution environment. Consumer UI/device
+behavior belongs in the consuming repository.
 
-This is the delivery priority overlay; the detailed
-[parallel execution contracts](parallel-lint-analysis.md#execution-api-decision),
-[WP25/WP26 sequence](../Development.md#remaining-path-to-110), and
-[release checklist](../Development.md#release-checklist) remain authoritative.
+Follow the [release checklist](../Development.md#release-checklist). This release
+decision authorizes preparation; it does not authorize a push, PR, tag or public
+release by itself. The owner merges and controls publication.
