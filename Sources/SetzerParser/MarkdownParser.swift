@@ -44,9 +44,19 @@ public struct MarkdownParser: Sendable {
     /// Keeps original bytes, including malformed UTF-8. Literals use Swift's
     /// UTF-8 replacement decoding; NUL becomes U+FFFD. A leading UTF-8 BOM is
     /// ignored as syntax, but remains in the source and its original offsets.
+    // Only the built-in core path can hide its block draft from callbacks.
+    internal var usesCoreDraft: Bool {
+        profile == .commonMark && registry.custom.isEmpty && resolvedTransforms.isEmpty
+            && resolvedInlineRules.isEmpty && registry.renderingPolicy.isEmpty
+    }
+
     public func parse(bytes: [UInt8]) -> Document {
         var parser = BlockParser(source: bytes, registry: registry, limits: limits,
                                  collectSyntaxDetails: collectSyntaxDetails)
+        if usesCoreDraft {
+            parser.deferText = true
+            return applyTransforms(to: parseInlines(parser.parseDraft()), afterInlines: true)
+        }
         let document = applyTransforms(to: parseInlines(applyTransforms(to: parser.parse())), afterInlines: true)
         let policy = registry.renderingPolicy
         return policy.isEmpty ? document : document.with(renderingPolicy: policy)
@@ -66,6 +76,7 @@ internal struct BlockParser {
     var phaseProbe: ParserPhaseTrace?
 #endif
     let source: [UInt8]
+    var deferText = false
     /// One table for physical and projected lines. Line `i` is replaced by
     /// its projection only when the main loop reaches it, and the loop never
     /// revisits a line, so every later entry is still the physical line.
@@ -123,7 +134,7 @@ internal struct BlockParser {
     }
 
     mutating func appendText(_ range: SourceRange, to parent: Int) {
-        if !range.isEmpty { append(.text(decode(range)), range: range, segments: .one(range), to: parent) }
+        if !range.isEmpty { append(.text(deferText ? "" : decode(range)), range: range, segments: .one(range), to: parent) }
     }
 
     static func scanLines(_ bytes: [UInt8]) -> [SourceLine] {

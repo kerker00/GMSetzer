@@ -27,7 +27,7 @@ host; no Mac builds/tests are authorized at this checkpoint.
 | Fixed emphasis working storage | Fifteen slots with a bounded marker/flanking/residue key | Retained in stage 1 from own `dbb9803` / `11d0273`; explicit bounds precondition retained |
 | Compact links and builder child indices | Preserve every optional link value and public read-only access | Retained in stage 1; optional-value/equality/rejection fixtures and 128 → 112-byte stride verified |
 | Smaller initial inline reservation | Keep amortized growth for large leaves | Retained in stage 1 from own `3c2171c`; both ordinary and instrumented loops updated |
-| Internal block draft and canonical reuse | Can avoid an intermediate public snapshot without weakening the final check | Next: adapt own `4861a6d` / `11d0273`, retaining validated callback fallbacks |
+| Internal block draft and canonical reuse | Can avoid an intermediate public snapshot without weakening the final check | Retained stage 2 from own `4861a6d` / `11d0273`, retaining validated callback fallbacks |
 | Remove duplicate tree validation | Only safe through that private handoff | Combine with the draft; never remove public `Document` validation |
 | Eliminate a redundant trigger scan | Block recognition does not necessarily inspect every text byte | Reprofile after draft integration; fuse useful information rather than blindly deleting a scan |
 | Validate UTF-8 once then decode unchecked | Whole-source validity alone does not establish a safe portable unchecked Swift string constructor or all derived-buffer invariants | Preserve replacement decoding; reconsider only with a supported implementation and independent evidence |
@@ -100,9 +100,11 @@ race and full release acceptance retain their separate open scope.
 
 ## Stage 2: private draft and validated boundaries
 
-Prepared separately while stage 1 is frozen; not yet active. Adapt the own draft
-implementation to the current token arena and both parser/probe loops. Only the
-built-in CommonMark path without custom block rules, pre-inline transforms or
+Retained on the task branch after stage 1 commit `00c55a3` and fresh
+Linux qualification on PowerG5 / Swift 6.4.3 / x86_64. The 325-input source archive is
+`b2d7aaac1973c8bc7fe804071b46317a7d429473fe94e4a19feec3048ce5a87b`.
+The own draft implementation is adapted to the current token arena and both
+parser/probe loops. Only the built-in CommonMark path without custom block rules, pre-inline transforms or
 inline-rule callbacks may defer block-text decoding and avoid publishing an
 intermediate `Document`. A complete check still precedes every returned snapshot
 and any post-inline callback. Other selected callbacks keep the validated route.
@@ -114,6 +116,55 @@ ordinary inline rebuild a true no-op. Preserve token owners and canonicalization
 after legal reordered transforms. New tests must reject invalid final drafts and
 check decoded, validated documents on both callback boundaries. Do not remove
 UTF-8 repair or general array checks as part of this stage.
+
+Five targeted throughput regressions and full normal Linux Release/Debug each
+pass (651 library + 13 specification/corpus tests per configuration). All 32
+complete document snapshots and 32 HTML outputs match stage 1 byte for byte;
+Node stride remains 112 bytes. Flagged Release passes 665 library/spec tests,
+normal Debug repeats 664; focused tools pass 29 Release / 18 Debug tests,
+five parser-recorder and five analysis-recorder tests. The parser recorder
+preserves complete ordinary/instrumented snapshots for all 1,324 specification
+inputs. Protected example IDs remain 652 CommonMark and 672 GFM. Fifty original
+full-report hashes match; matching interposers and source/pin/driver/private
+product hashes verify before/after.
+
+The first 24 normal parser processes observe CommonMark 100-kB medians
+3.021 → 2.728 ms and 1-MB 34.931 → 30.441 ms (9.7% / 12.9% lower);
+GFM 100-kB 3.654 → 3.713 ms and 1-MB 44.794 → 44.073 ms. Six small GFM
+A/A controls plus six additional paired processes confirm a small cost:
+repeat medians 3.666 → 3.693 ms, pooled six-pair medians 3.658 → 3.703 ms,
+all six pairs slower. Keep this explicit 0.045-ms / 1.23% tradeoff. Rounded
+CommonMark 1-MB allocation counts fall about 38K → 31K; these are allocation
+counts, not peak resident memory or an attribution to one substep.
+
+The 54-process flagged matrix observes native four-worker 1-MB analysis
+216.793 → 214.303 ms and composition 308.806 → 305.922 ms. Analysis at
+0/1/2 workers is 369.361 → 369.623, 342.622 → 342.884 and
+240.255 → 239.337 ms. Small prose/code composition is
+31.425 → 31.277 / 8.274 → 8.159 ms. Compatibility analysis is slightly
+slower, 103.219 → 103.940 ms; its six A/A controls range
+102.236–103.678 ms. Do not claim a universal gain, causal improvement to
+analysis-only code, repair of the old compatibility attribution, or closed
+200-ms targets. All focused service RSS ceilings pass (largest observed cell
+398.1 MiB, under its 512-MiB ceiling). Normal parser registration has a different
+RSS scope and does not establish those service ceilings.
+
+**Retain stage 2 with the documented small-case tradeoffs.** The 90-process
+packet has 24 initial normal parser processes, 54 service processes and 12 GFM
+checks. Raw evidence stays under ignored `.artifacts/parser-techniques-draft/`.
+Result archive SHA-256:
+`d5dc88c28a4ba57eda724559da5b4f2ce8005b95bcb898f8626a65b1c72950d4`;
+all 789 archived file hashes verify locally. No Mac build/test runs.
+
+A separate 20-observation instrumented diagnostic covers mixed CommonMark/GFM,
+plain CommonMark and native prose (five observations each), preserving complete
+ordinary/probed snapshots. Median trigger-scan intervals are 0.881 / 2.992 /
+0 / 3.128 ms; mixed parse-inclusive intervals are 31.949 / 44.496 ms and native
+86.815 ms. These include recorder overhead and are not acceptance timings;
+inclusive intervals must not be added. The new broad canonical-tree check also
+precedes trigger rejection. First move that pure, cheaper rejection ahead of
+canonical-order traversal and code-info inspection, then measure fresh binaries.
+Do not add another whole-source/block scan solely to eliminate the inline scan.
 
 ## Remaining gates
 

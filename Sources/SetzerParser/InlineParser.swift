@@ -8,12 +8,20 @@ internal struct InlineInput: Sendable {
     var pieces: [Piece] = []
 
     init(_ document: Document, children: [Int]) {
+        self.init(ParserDraft(document), children: children)
+    }
+
+    init(_ document: ParserDraft, children: [Int]) {
         reset(to: document, children: children)
     }
 
     /// Reuse this leaf's projection storage. Retained callback snapshots still
     /// own their value through COW and must never observe the next leaf.
     mutating func reset(to document: Document, children: [Int]) {
+        reset(to: ParserDraft(document), children: children)
+    }
+
+    mutating func reset(to document: ParserDraft, children: [Int]) {
         bytes.removeAll(keepingCapacity: true)
         pieces.removeAll(keepingCapacity: true)
         var byteCount = 0
@@ -254,6 +262,10 @@ internal struct InlineParser {
     /// Reuse per-leaf controller storage inside this parse. Result nodes retain
     /// their own value storage; no scratch handles survive into the next leaf.
     mutating func reset(to document: Document, children: [Int]) {
+        reset(to: ParserDraft(document), children: children)
+    }
+
+    mutating func reset(to document: ParserDraft, children: [Int]) {
         // Release our second byte-buffer owner before refilling the projection.
         // The emission phase borrows `input` directly rather than keeping a
         // separate local snapshot alive across leaves.

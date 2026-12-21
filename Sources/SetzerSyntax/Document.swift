@@ -282,9 +282,9 @@ public struct Node: Hashable, Sendable {
     package let segments: SourceSegments
     /// Contributing original-byte content spans; may exclude container prefixes.
     public var sourceSegments: [SourceRange] { segments.array }
-    /// First child's index in the owning document, or nil for a leaf.
     private var firstChildIndex: Int
     private var nextSiblingIndex: Int
+    /// First child's index in the owning document, or nil for a leaf.
     public var firstChild: Int? { linkPresence & 1 == 0 ? nil : firstChildIndex }
     /// Next sibling in tree order, or nil at the end of the sibling chain.
     public var nextSibling: Int? { linkPresence & 2 == 0 ? nil : nextSiblingIndex }
@@ -627,5 +627,66 @@ public struct DocumentBuilder: Sendable {
     public func build() throws -> Document {
         try Document(source: source, nodes: nodes, diagnostics: diagnostics, customLeafFallbacks: customLeafFallbacks,
                      tokens: tokens, renderingPolicy: renderingPolicy)
+    }
+}
+
+/// Package-private parser handoff. A validated view stays immutable; replacing
+/// its nodes deliberately drops the snapshot and requires full build validation.
+package struct ParserDraft {
+    package let validatedSnapshot: Document?
+    package let source: [UInt8]
+    package let nodes: [Node]
+    package let diagnostics: [ParseDiagnostic]
+    package let customLeafFallbacks: [Int: String]
+    package let tokens: [SyntaxToken]?
+    package let renderingPolicy: RenderingPolicy
+    package let deferredText: Bool
+
+    package init(_ document: Document) {
+        validatedSnapshot = document
+        source = document.source; nodes = document.nodes
+        diagnostics = document.diagnostics; customLeafFallbacks = document.customLeafFallbacks
+        tokens = document.tokens; renderingPolicy = document.renderingPolicy
+        deferredText = false
+    }
+
+    fileprivate init(source: [UInt8], nodes: [Node], diagnostics: [ParseDiagnostic],
+                     customLeafFallbacks: [Int: String], tokens: [SyntaxToken]?,
+                     renderingPolicy: RenderingPolicy, deferredText: Bool) {
+        validatedSnapshot = nil
+        self.source = source; self.nodes = nodes; self.diagnostics = diagnostics
+        self.customLeafFallbacks = customLeafFallbacks; self.tokens = tokens
+        self.renderingPolicy = renderingPolicy; self.deferredText = deferredText
+    }
+
+    package func replacingNodes(_ nodes: [Node]) -> ParserDraft {
+        ParserDraft(source: source, nodes: nodes, diagnostics: diagnostics,
+                    customLeafFallbacks: customLeafFallbacks, tokens: tokens,
+                    renderingPolicy: renderingPolicy, deferredText: false)
+    }
+
+    package func children(of index: Int) -> [Int] {
+        var result: [Int] = []; children(of: index, into: &result); return result
+    }
+
+    package func children(of index: Int, into result: inout [Int]) {
+        precondition(nodes.indices.contains(index), "node index belongs to this parser draft")
+        result.removeAll(keepingCapacity: true)
+        var child = nodes[index].firstChild
+        while let current = child { result.append(current); child = nodes[current].nextSibling }
+    }
+
+    package func build() throws -> Document {
+        try Document(source: source, nodes: nodes, diagnostics: diagnostics,
+                     customLeafFallbacks: customLeafFallbacks, tokens: tokens, renderingPolicy: renderingPolicy)
+    }
+}
+
+extension DocumentBuilder {
+    /// A draft is not exposed as a Document until full build validation.
+    package func parserDraft(deferredText: Bool = false) -> ParserDraft {
+        ParserDraft(source: source, nodes: nodes, diagnostics: diagnostics,
+                    customLeafFallbacks: customLeafFallbacks, tokens: tokens,
+                    renderingPolicy: renderingPolicy, deferredText: deferredText)
     }
 }

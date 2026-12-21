@@ -72,10 +72,18 @@ extension MarkdownParser {
             BlockParser(source: bytes, registry: registry, limits: limits, collectSyntaxDetails: collectSyntaxDetails)
         }
         parser.phaseProbe = probe
-        var document = probe.measure(.blockTotalInclusive) { parser.parse() }
-        probe.counts["block-nodes"] = document.nodes.count
-        document = probe.measure(.preInlineTransforms) { applyTransformsProbed(to: document, probe: probe) }
-        document = probe.measure(.inlineTotalInclusive) { parseInlinesProbed(document, probe: probe) }
+        var document: Document
+        if usesCoreDraft {
+            parser.deferText = true
+            let draft = probe.measure(.blockTotalInclusive) { parser.parseDraft() }
+            probe.counts["block-nodes"] = draft.nodes.count
+            document = probe.measure(.inlineTotalInclusive) { parseInlinesProbed(draft, probe: probe) }
+        } else {
+            document = probe.measure(.blockTotalInclusive) { parser.parse() }
+            probe.counts["block-nodes"] = document.nodes.count
+            document = probe.measure(.preInlineTransforms) { applyTransformsProbed(to: document, probe: probe) }
+            document = probe.measure(.inlineTotalInclusive) { parseInlinesProbed(document, probe: probe) }
+        }
         document = probe.measure(.postInlineTransforms) { applyTransformsProbed(to: document, afterInlines: true, probe: probe) }
         let policy = registry.renderingPolicy
         document = probe.measure(.renderingPolicy) { policy.isEmpty ? document : document.with(renderingPolicy: policy) }

@@ -48,6 +48,14 @@ internal struct OpenLeaf {
 
 extension BlockParser {
     mutating func parse() -> Document {
+        let draft = parseDraft()
+#if GMSETZER_PARSER_PROBE
+        if let phaseProbe { return try! phaseProbe.measure(.blockBuildValidation) { try draft.build() } }
+#endif
+        return try! draft.build()
+    }
+
+    mutating func parseDraft() -> ParserDraft {
         var index = 0
         while index < lines.count {
             let matched = matchOpenContainers(at: index)
@@ -72,13 +80,10 @@ extension BlockParser {
         }
         finishLeaf()
         closeContainers(to: 0)
-        // M1-D audit: callbacks are validated before mutation; append/import
-        // preserves topology and source order. Keep full release validation:
-        // a failed invariant must surface as a parser bug, never hidden recovery.
-#if GMSETZER_PARSER_PROBE
-        if let phaseProbe { return try! phaseProbe.measure(.blockBuildValidation) { try builder.build() } }
-#endif
-        return try! builder.build()
+        // Package-private handoff only. parse() and final inline emission
+        // still validate completely before any Document can escape to callers
+        // or callbacks; this draft is never a public snapshot.
+        return builder.parserDraft(deferredText: deferText)
     }
 
     /// Project the current physical line through the still-open containers.

@@ -1966,7 +1966,16 @@ reports. Node stride falls 128 → 112 bytes; normal CommonMark 1-MB medians
 218.497 → 215.089 / 313.262 → 308.019 ms. The repeated 100-kB code service
 costs about 0.150 ms (1.82%) more and remains under its 10-ms ceiling; do not
 claim no regressions. All 882 archive hashes verify across 102 focused processes.
-The private draft is prepared next, not yet active. This does not authorize a
+The private-draft stage is retained after Linux qualification: 664 normal
+Release/Debug and 665 flagged Release library/spec tests, 64 exact parser/HTML
+comparisons, 50 original reports and both five-test recorder suites pass.
+CommonMark 1-MB medians fall 34.931 → 30.441 ms (12.9%); native four-worker
+analysis/composition observe 216.793 → 214.303 / 308.806 → 305.922 ms.
+The repeated small GFM parser costs 0.045 ms (1.23%) more; compatibility analysis
+is slightly slower at 103.219 → 103.940 ms. Keep these tradeoffs explicit.
+All 789 archive hashes verify across 90 focused processes; source and result
+identities plus a separate instrumented diagnostic are in the integration plan.
+Next reorder the new pure reuse guards to avoid unnecessary canonical scans. This does not authorize a
 merge, publication or full acceptance campaign. Consuming-editor UI work stays outside
 this release path.
 

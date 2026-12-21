@@ -1,5 +1,7 @@
 import GMSetzer
 import Testing
+import SetzerSyntax
+import Synchronization
 
 struct ThroughputEquivalenceTests {
     @Test func packedLinksPreserveEveryOptionalValue() throws {
@@ -42,4 +44,44 @@ struct ThroughputEquivalenceTests {
             }
         }
     }
+
+    @Test func parserDraftStillChecksEveryFinalTree() throws {
+        var builder = DocumentBuilder(source: [97])
+        try builder.append(.paragraph, range: SourceRange(0, 2))
+        #expect(throws: DocumentError.invalidRange(node: 1)) { try builder.parserDraft().build() }
+        #expect(throws: DocumentError.invalidRange(node: 1)) { try builder.build() }
+    }
+
+    @Test func modifiedDraftCannotReuseItsPreviouslyValidatedSnapshot() throws {
+        let document = MarkdownParser().parse("x\n")
+        let draft = ParserDraft(document).replacingNodes([
+            Node(data: .paragraph, range: SourceRange(0, document.source.count)),
+        ])
+        #expect(draft.validatedSnapshot == nil)
+        #expect(throws: DocumentError.invalidRoot) { try draft.build() }
+    }
+
+    @Test func extensionBoundariesKeepValidatedDecodedSnapshots() throws {
+        let seen = Mutex<[String]>([])
+        let observe: @Sendable (Document) throws -> Document = { document in
+            _ = try Document(source: document.source, nodes: document.nodes, diagnostics: document.diagnostics,
+                             customLeafFallbacks: document.customLeafFallbacks, tokens: document.tokens,
+                             renderingPolicy: document.renderingPolicy)
+            let text = document.nodes.compactMap { node -> String? in
+                if case .text(let value) = node.data { return value }
+                return nil
+            }.joined()
+            seen.withLock { $0.append(text) }
+            return document
+        }
+        let implementation = MarkdownExtension("throughput", nodeKinds: [],
+            transforms: [BlockTransform("before") { try observe($0) }],
+            postInlineTransforms: [BlockTransform("after") { try observe($0) }])
+        let parser = try MarkdownParser(profile: Profile(name: "callback-equivalence", extensions: [.init("throughput")]),
+                                       extensions: [implementation], collectSyntaxDetails: true).validated()
+        let document = parser.parse("*é*\n")
+        #expect(seen.withLock { $0 } == ["*é*", "é"])
+        #expect(HTMLRenderer.conformance.render(document) == "<p><em>é</em></p>\n")
+    }
+
 }

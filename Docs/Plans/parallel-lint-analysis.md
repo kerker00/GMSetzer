@@ -270,7 +270,13 @@ Release tests, 64 exact parser/HTML comparisons and 50 original reports. A
 native four-worker analysis/composition at 218.497 → 215.089 /
 313.262 → 308.019 ms. Repeated small-code cost is +0.150 ms (1.82%), below its
 10-ms ceiling; no universal gain or completed acceptance is claimed. All 882
-archive hashes verify. The next private-draft stage is prepared separately. Existing resource, publication and
+archive hashes verify. The private-draft stage is retained after fresh Linux qualification: 664 normal
+Release/Debug / 665 flagged Release tests, 64 exact parser/HTML comparisons,
+50 original reports and both recorder suites pass. CommonMark 1 MB improves
+34.931 → 30.441 ms; native four-worker composition observes
+308.806 → 305.922 ms. Small GFM parsing costs 0.045 ms (1.23%) more and
+compatibility analysis observes 103.219 → 103.940 ms. All 789 result hashes
+verify across 90 focused processes. Next reorder the new pure reuse guards. Existing resource, publication and
 full-campaign approval constraints remain.
 Historical checkpoints below retain their original observation dates.
 Prepared on 18 December 2026 for a new session. Project documentation is English;
