@@ -78,6 +78,14 @@ packet. Delivery item 1 is complete; submission and final-source CI are next.
 | 5 | Verify tagged checks and the draft. | Exact-version anonymous-HTTPS consumer, automatic source ZIP/tar.gz, matching notes/target and no binary assets. |
 | 6 | Publish after separate owner approval. | Record the immutable identity, checks, known performance limitations and actual Index state. |
 
+The existing CI now offers `apple_targets=true` for seven SDK deployment builds
+and `release_consumer=true` for an independent anonymous-HTTPS consumer on the
+existing macOS/Linux test lanes. The client comes from our own WP25c source,
+uses only public APIs and verifies the dependency's exact revision/origin. On a
+stable release tag it resolves the exact package version and gates draft creation.
+These checks require passing execution; workflow preparation alone is not evidence.
+The additional PowerG5 client attempt did not start because the host was unreachable.
+
 No local Mac builds are authorized in the present session. Use PowerG5 for
 existing authorized Linux checks and the existing CI lane for macOS/minimum
 Swift/DocC/API. Arrange any remaining Apple-target check without starting an

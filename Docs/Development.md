@@ -74,6 +74,20 @@ result-archive hashes verify. The linked decision retains full identities and
 remaining exact-source CI/platform/API/DocC/consumer checks. No fresh benchmarks
 or Mac builds ran for this preparation.
 
+Release CI now has an optional `apple_targets=true` job on the existing
+Intel/Xcode 26.2 runner. It repeats the seven historical WP25b deployment triples
+using installed SDKs, separate scratch/cache paths and the umbrella target's
+six modules. It performs builds only, with no simulator/device startup or SDK
+installation. Default CI triggers/inputs remain unchanged; passing execution
+must be recorded before claiming fresh Apple-target qualification.
+The optional `release_consumer=true` input also refreshes the independent
+public-HTTPS client on the existing library macOS/Linux lanes (seven own WP25c
+API groups, Debug/Release, isolated dependency paths and disabled credentials).
+Branch runs pin their exact revision. Tagged release checks enable it with an
+exact-version requirement, verify checkout identity/origin, and gate draft
+creation. PowerG5 was unreachable when the additional client was attempted;
+no alternate local host or VM was created. Fresh CI results remain pending.
+
 [PR #77](https://github.com/kerker00/GMSetzer/pull/77) merged on
 13 December 2026 as `2c47a19`. WP25d3c workspace inputs, WP25d3d fix workloads, footnote paragraph support, structural section facts,
 bounded schema/section heading text and the two final review corrections are
@@ -4089,7 +4103,7 @@ Follow each explicit confirmation at its corresponding step.
 1. Prepare `Docs/Releases/<version>.md` and the matching
    `GMSetzerVersion.current`. Review the source-compatibility policy and baseline,
    limitations, platform evidence, examples and notices. Merge the preparation
-   PR, then run CI manually on `main` (`gh workflow run ci.yml --ref main`) and
+   PR, then run CI manually on `main` (`gh workflow run ci.yml --ref main -f development_tools=true -f apple_targets=true -f release_consumer=true`) and
    require it to pass before tagging. The release workflow reruns CI for the tag.
 2. After owner confirmation of the exact merged commit/version, fetch `main`,
    check a clean checkout and create/push an annotated immutable `vMAJOR.MINOR.PATCH`

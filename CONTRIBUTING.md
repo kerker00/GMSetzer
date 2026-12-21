@@ -39,6 +39,18 @@ checkout may be required. Preserve historical validation records as history.
    unchanged runtime sources are qualified, use `-f documentation_only=true`.
    This mode takes precedence over the development-tool inputs. Documentation
    uses the same Intel/Xcode 26.2 image to avoid ARM runner allocation failures.
+   For release qualification, add `-f apple_targets=true` to build all seven
+   declared macOS/iOS/visionOS architecture/device/simulator variants with the
+   existing Xcode 26.2 SDKs. This independent optional job builds all six library
+   modules at the deployment floors; it runs no device or simulator and installs
+   no SDK. Include it with `development_tools=true` for the final release source.
+   Add `-f release_consumer=true` to run the independent public-HTTPS consumer
+   in Debug/Release on the existing library macOS/Linux lanes. Manual branch
+   runs pin the exact checked-out revision; the release workflow enables this
+   check for stable tags and requires the exact package version instead.
+   Its seven public-API groups come from the retained own WP25c consumer;
+   dependency/cache/configuration paths are separate from the source checkout,
+   and Git credentials plus SwiftPM netrc/keychain lookups are disabled.
 4. Follow [feature-docs](.claude/skills/feature-docs/SKILL.md) to update the
    affected documentation with the implementation, including milestone,
    contract and validation changes.
