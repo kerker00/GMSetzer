@@ -201,6 +201,14 @@ Release tests pass on the restored `f37627f` runtime, retaining only the control
 assertions and documentation. All 533 archived file hashes verify. No Mac builds/
 tests run. Next target actual native finding-construction cost, preserving every
 validation/invariant; the compact-layout hypothesis is rejected as a latency fix.
+Finding-construction attribution now passes 23 focused Linux Release / five
+Debug tests, 654 normal Debug library/spec tests and two original report/one
+document hashes. Twelve processes/60 samples locate about 1.4 ms in the unchanged
+line-continuation finding initializer and 0.4 ms in message selection, leaving
+3.3–3.4 ms unassigned within emission. The whole old 7-ms envelope is not
+constructor cost. Next test an immutable reference for the entire prepared
+bundle, preserving all invariants; residual time is not predicted savings.
+See the [finding-construction packet](analysis-phases.md#finding-construction-attribution--21-december-2026).
 Historical checkpoints below retain their original observation dates.
 Prepared on 18 December 2026 for a new session. Project documentation is English;
 communicate with the owner in German. This file is the restart entry point.

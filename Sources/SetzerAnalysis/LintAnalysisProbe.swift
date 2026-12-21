@@ -42,13 +42,16 @@ struct LintStreamProbe {
         mutating func add(_ other: Self) { duration += other.duration; count += other.count }
     }
     var emission = Interval(), sink = Interval(), fix = Interval(), diagnostic = Interval()
+    var message = Interval(), finding = Interval()
     mutating func add(_ other: Self) {
         emission.add(other.emission); sink.add(other.sink); fix.add(other.fix); diagnostic.add(other.diagnostic)
+        message.add(other.message); finding.add(other.finding)
     }
     func flush(rule: String) {
         guard let trace = AnalysisPhaseTrace.current else { return }
         for (phase, interval) in [("stream-emit-inclusive", emission), ("stream-sink-inclusive", sink),
-                                  ("stream-fix-build", fix), ("stream-diagnostic-build", diagnostic)] {
+                                  ("stream-fix-build", fix), ("stream-diagnostic-build", diagnostic),
+                                  ("stream-message-select", message), ("stream-finding-build", finding)] {
             trace.record(phase, rule: rule, duration: interval.duration, count: interval.count)
         }
     }

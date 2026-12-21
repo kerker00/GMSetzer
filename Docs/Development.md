@@ -1891,6 +1891,18 @@ restoration; all runtime sources match `f37627f`. The retained source archive is
 `d620e6d4`, with the control-test addition only. All 533 result-archive file hashes
 and final identities verify; rebuilt binary identity is explicitly not assumed.
 Fresh macOS/TSan/DocC/API and the full release campaign remain deferred or open.
+The next finding-construction diagnostic (`6bde4999`, 323 inputs) separates
+prepared-message selection and the unchanged `LintFinding` initializer behind
+the analysis flag. In 12 native processes/60 samples, line-continuation finding
+construction accounts for about **1.4 ms**, message selection 0.4 ms, fix
+construction 2.1 ms and diagnostic construction 0.9 ms; 3.3–3.4 ms remains
+unassigned within emission. Those nested, instrumented intervals do not establish
+copy costs or replace service timings. Recorder overhead is about 1.5% / 1.6%.
+Qualification passes 23 focused Linux Release / five Debug tests, 654 normal
+Debug library/spec tests, two original reports and one composed document; all
+63 archive hashes verify. See the [finding-construction packet](Plans/analysis-phases.md#finding-construction-attribution--21-december-2026).
+Next measure a whole-bundle immutable reference as an ownership hypothesis,
+without changing constructor invariants, validation or logical payload charges.
 The 12 original measured time failures and fresh
 off-control precision qualification remain acceptance work.
 Recheck affected frozen cases after fixes; do not change inputs or approved ceilings

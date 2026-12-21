@@ -26,6 +26,8 @@ struct AnalysisPhaseProbeTests {
                 #expect(result.counts["stream-sink-inclusive:" + id] == count)
 #if GMSETZER_PREPARED_MESSAGES_PROTOTYPE
                 #expect(result.counts["stream-diagnostic-build:" + id] == count)
+                #expect(result.counts["stream-message-select:" + id] == count)
+                #expect(result.counts["stream-finding-build:" + id] == count)
                 #expect((result.counts["stream-fix-build:" + id] ?? 0) <= count)
 #endif
             }

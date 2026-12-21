@@ -1987,3 +1987,61 @@ extracted on the Mac; no Mac build or test runs. No model work, installation or
 new execution environment is used. Fresh macOS/TSan/DocC/API, minimum Swift/OS/
 device checks and concurrent-request acceptance remain deferred or open.
 The full 35-case exact-source release campaign is not run.
+
+## Finding-construction attribution — 21 December 2026
+
+The retained inline cache remains unchanged. This next diagnostic adds batched
+scalar intervals for prepared-message selection and `LintFinding` construction,
+including its existing rule-ID/fix-alignment preconditions. Sink admission stays
+separate. No invariant, validation, cancellation check, budget or emitter path is
+removed. The counters flush once per stream alongside the existing intervals.
+
+The 323-input archive, based on `4ee55bc`, is
+`6bde499930eb8d8f4cdc9b6eb08dbd13b69363c0c3968e817aaa79e5c3035630`.
+Only two analysis-probe library files and the recorder test change. A textual
+projection under the ten service flags with the analysis recorder disabled is
+identical to the retained source; it is a source check, not compiler/binary
+identity. The original constructor and preconditions are untouched. Linux
+`perf` is not on the host's command path; no installation or system setting change
+is made. PowerG5 runs the focused qualification and system-allocator diagnostic,
+with raw evidence retained in ignored `.artifacts/finding-costs/`.
+
+Twelve system-allocator processes retain 60 samples (three repetitions,
+analysis/composed 1 MB, four workers, recorder off/batched streams). Until-return
+medians are 212.623 / 215.833 ms analysis and 297.765 / 302.427 ms composed,
+about 1.5% / 1.6% recorder overhead. They exclude returned-output destruction
+and do not replace service timings. Nested per-sample intervals give:
+
+| Line-continuation interval | Analysis | Composed |
+| --- | ---: | ---: |
+| emission inclusive | 10.02 ms | 10.02 ms |
+| sink admission | 1.76 ms | 1.73 ms |
+| fix construction | 2.15 ms | 2.16 ms |
+| diagnostic construction | 0.90 ms | 0.93 ms |
+| prepared-message selection | 0.39 ms | 0.39 ms |
+| finding constructor, including invariants | 1.43 ms | 1.40 ms |
+
+Differences are computed per sample before taking the median. Emission minus
+these measured inner intervals leaves **3.32 / 3.38 ms** unassigned. This
+includes entry/exit, value ownership, bundle extraction, cleanup and probe
+bookkeeping; it is not established copy or constructor cost. All 7395
+line-continuation and 2448 flavor attempts retain paired counters. Flavor's
+finding-construction interval is only about 0.18 ms. The constructor therefore
+does not explain the old entire 7-ms emission-minus-sink envelope.
+
+Qualification passes 23 focused Linux Release / five Debug recorder tests and
+654 normal Debug library/spec tests, two original full-report hashes and one
+composed-document hash. Source/pin/driver and preserved service-product identities
+pass. The result archive SHA-256 is
+`024916d06fd1ef2246a68fdf1ee0b4e9037ff5d82f21d98f7664d36d7bcb0a52`;
+all 63 archived file hashes verify locally. No Mac build/test or new service
+benchmark runs. Fresh flagged library Release, TSan/DocC/API/minimum-platform
+and full release acceptance remain open or deferred.
+
+Retain the diagnostic counters. A next bounded ownership hypothesis is to make
+the entire immutable prepared-message bundle a job-local reference, reducing
+field-wise value ownership at the emitter boundary. That is a different scope
+from the rejected flavor-only payload: it includes common finding/fix/review
+messages. The residual is not predicted savings. Test and measure the tradeoff
+of fixed per-stream allocation/reference ownership before retaining the change;
+preserve every finding invariant and original renderer/fallback.
