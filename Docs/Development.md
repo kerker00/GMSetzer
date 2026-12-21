@@ -267,7 +267,7 @@ The current acceptance state distinguishes code, execution and publication:
 | References (WP24) | Merged in #68 (`7eb9ed6`), validated source `27f1277`: all seven frozen programmes executed; all 53 markdownlint rules/options have a separate tested profile. Explicit native-profile boundaries and oracle errors remain in the retained receipts. |
 | Portability/performance (WP25) | Current macOS/Linux lanes are recorded with this packet. Minimum Swift 6.2, declared Apple target builds, an independent exact-revision client and measured all-rule costs are not established by these local tests. Older WP10 timings do not validate the current all-rule source; its full-document 5 MB timing gate is still open. |
 | Compatibility/docs | Protected 652 CommonMark/672 GFM IDs and the frozen 1.0 API remain intact; six DocC catalogs pass. Runtime manifest, licences and notices are unchanged; library Sources have no Foundation imports or new runtime dependencies. |
-| CI/release | Latest successful CI verified on 11 December is [run 48781174188](https://github.com/kerker00/GMSetzer/actions/runs/48781174188) at `305e856`, not the final release source. Published runtime remains v1.0.0; WP26 identity, notes, merged-source CI, independent exact-version validation and owner tag/publication approval remain outstanding. |
+| CI/release | Latest successful CI verified on 21 December is [run 50335116125](https://github.com/kerker00/GMSetzer/actions/runs/50335116125) at `3fd7bbc`, not the current prototype branch or final release source. Published runtime remains v1.0.0; WP26 identity, notes, merged-source CI, independent exact-version validation and owner tag/publication approval remain outstanding. See the [1.1 priority checkpoint](Plans/release-1.1-readiness.md). |
 | Package Index | The [public listing](https://swiftpackageindex.com/kerker00/GMSetzer) exists for v1.0.0/main; the page observed on 11 December says last updated 25 November. It establishes no build/doc evidence for the current unpublished 1.1 source. No submission or listing change was made. |
 
 WP23 and WP24 are merged; #68 (`7eb9ed6`) includes the owner-selected 53-rule
@@ -1374,6 +1374,12 @@ Keep the remaining work compact and source-scoped:
 
 #### Remaining path to 1.1.0
 
+The owner's 21 December [release-focus checkpoint](Plans/release-1.1-readiness.md)
+sets the current priority: close the already running structural-index trial,
+then production integration and exact-source acceptance before release
+preparation. Do not start further speculative optimization packets automatically.
+Prototype measurements do not establish production-path performance.
+
 Plan prepared on 11 December 2026 after PR #76 merged as `1e40457`.
 The 168 native rules and separate 53-rule markdownlint compatibility profile
 are implemented. This plan closes remaining qualification and publication work;
@@ -2021,6 +2027,20 @@ Bounds, validation, public APIs and dependencies stay unchanged. No general
 allocation/peak-RSS saving, post-change CPU profile, default parallel adoption
 or repaired compatibility acceptance is inferred. Both 200-ms targets and
 fresh platform/full release gates remain open.
+The final bounded [shared-index trial](Plans/analysis-phases.md#shared-structural-index-trial--21-december-2026)
+is retained: reuse demanded recommended facts while preserving opaque custom/
+footnote views and the legacy/custom-only lazy path. Source `6d1887c4` (326
+inputs, two runtime files plus two tests) passes 668 normal Release/Debug tests
+per configuration, 64 focused prototype Debug tests, 29 Release / 18 Debug tool
+tests, five recorder tests and three normal default controls. All 56 original
+reports match. Sixty unprofiled processes observe four-worker native 1-MB
+analysis 208.273 → 203.031 ms, composition 301.990 → 294.650 ms and
+compatibility 99.549 → 92.537 ms; all eight cell medians and 24/24 pairs improve.
+All RSS ceilings pass (maximum 400.8 MiB); all 617 result-archive hashes verify.
+The linked packet retains full source/archive identities. Both native 200-ms
+and current platform/adoption/full-release gates remain open. The
+[1.1 focus checkpoint](Plans/release-1.1-readiness.md) now puts production
+integration and exact-source acceptance ahead of further speculative experiments.
 This does not authorize a merge, publication or full acceptance campaign. Consuming-editor UI work stays outside
 this release path.
 

@@ -2525,3 +2525,66 @@ all 627 archived file hashes verify locally under ignored
 proofs and all 56 original reports. No Mac builds/tests, minimum-Swift, TSan,
 DocC/API, device/concurrent-request or full release acceptance is inferred.
 Merge, production adoption and publication remain open.
+
+## Shared structural index trial — 21 December 2026
+
+The final bounded optimization before the
+[1.1 delivery checkpoint](release-1.1-readiness.md) reuses the already demanded
+RecommendedFacts structural index for LintWalk queries. Previously directive
+discovery built a second by-kind traversal before recommended-rule facts built
+their own parent/index tables. Select reuse only when a runnable recommended
+rule is present or the walk already owns recommended/prepared facts. Keep the
+minimal lazy traversal for legacy/custom-only runs.
+
+The views have different custom-subtree contracts: recommended facts enter
+footnote definitions, while directive/legacy queries keep every custom body
+opaque. Filter footnote descendants through the existing parent table, memoize
+ancestor results within a kind query, and cache the resulting opaque view.
+Unknown custom bodies already remain opaque in both views. No new global
+cache, prepared-snapshot layout, public API, quota, cancellation observer,
+dependency or input/budget change is introduced. Existing workspace/worker fact
+owners remain private.
+
+Baseline: `ef7783f`, source archive
+`ff96a9b58e9cf68042013ddcbb97cccf190e098cd2e6e68a6780d86227b64373`.
+Candidate archive:
+`6d1887c4785bb5de763ad60dc73977f494b692960c9cbf95d6f1514f9f7c0d9c`
+(326 inputs; two runtime files and two tests in one existing test file changed).
+Independent small tests cover nested footnotes/unknown custom bodies, repeated
+kind queries and a footnote-body comment that must not suppress a later root
+finding. The 64 focused prototype Debug tests and six original pilot reports
+pass on PowerG5 / Swift 6.4.3. Complete focused qualification also passes:
+29 Release / 18 Debug tool tests, five analysis-recorder tests, three normal
+default controls and normal Release/Debug each **668 tests** (655 + 13).
+All 652 CommonMark and 672 GFM IDs remain protected. Fifty-six full reports
+match independently frozen original hashes across worker/headings variants.
+Source/pins/driver/private-product checks and matching interposer hashes verify
+before/after. Raw evidence stays under ignored `.artifacts/shared-structure-index/`.
+
+The focused measurement matrix is complete: six pilot processes plus 54
+qualification processes (six A/A controls, 48 comparisons). Three independent
+comparison processes per arm/cell observe:
+
+| 1-MB service, four requested workers | Baseline (ms) | Candidate (ms) | Median change |
+| --- | ---: | ---: | ---: |
+| Native analysis | 208.273 | 203.031 | −2.52% |
+| Native composed | 301.990 | 294.650 | −2.43% |
+| Compatibility analysis | 99.549 | 92.537 | −7.04% |
+
+Native analysis at 0/1/2 workers is 356.778 → 351.797,
+330.301 → 323.748 and 234.750 → 227.803 ms. Small native prose/code
+composition is 30.802 → 30.179 / 8.262 → 8.102 ms. All eight cell medians
+and all 24 corresponding pairs improve in this packet. Compatibility A/A group
+medians are 99.484 / 99.353 ms (range 99.156–99.615 ms). All measured RSS ceilings
+pass; maximum observed high water is 400.8 MiB, below the applicable 512-MiB
+ceiling. This does not establish a general memory saving or close either
+native 200-ms target.
+
+**Retain the bounded index-reuse candidate.** Result archive SHA-256:
+`e74287db08defcdac0f9e3afa67ffd0c91848ead3d3df3da6955db1e6a0aa056`;
+all 617 archived file hashes verify locally, including both source capsules and
+all 56 original reports. This closes the last speculative optimization packet
+before production-integration/acceptance work. No current Mac/minimum-Swift,
+TSan, DocC/API, Apple-target, independent-client, concurrent-request or full
+35-case release acceptance is inferred. Public synchronous execution remains
+serial; prototype adoption, merge and publication remain open.

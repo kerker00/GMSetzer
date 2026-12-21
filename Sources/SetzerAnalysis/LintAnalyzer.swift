@@ -177,7 +177,8 @@ public enum LintAnalyzer {
         var directives: LintDirectives?
         if !runnable.isEmpty {
             let walk = LintWalk(document: document, context: context,
-                                enabled: Set(runnable.map(\.setting.id)), workspace: workspace)
+                                enabled: Set(runnable.map(\.setting.id)), workspace: workspace,
+                                preferRecommendedIndex: runnable.contains { $0.rule is RecommendedRule })
             do {
 #if GMSETZER_ANALYSIS_PROBE
                 let directiveTimer = AnalysisProbeTimer("directives")
@@ -426,6 +427,7 @@ final class LintWalk {
     let workspace: WorkspaceFacts?
     var directives: LintDirectives?
     private var recommendedStorage: RecommendedFacts?
+    private let preferRecommendedIndex: Bool
 
     var recommended: RecommendedFacts {
         if let recommendedStorage { return recommendedStorage }
@@ -435,11 +437,13 @@ final class LintWalk {
         return value
     }
 
-    init(document: Document, context: LintContext, enabled: Set<LintRuleID>, workspace: WorkspaceFacts? = nil) {
+    init(document: Document, context: LintContext, enabled: Set<LintRuleID>, workspace: WorkspaceFacts? = nil,
+         preferRecommendedIndex: Bool = false) {
         self.document = document
         self.context = context
         self.enabled = enabled
         self.workspace = workspace
+        self.preferRecommendedIndex = preferRecommendedIndex
     }
 
 #if GMSETZER_LINT_PROTOTYPE
@@ -454,6 +458,32 @@ final class LintWalk {
     /// Node indices of `kind` in source preorder. Custom subtrees are opaque:
     /// the custom node itself is listed, its content is not.
     func nodes(of kind: NodeKind) -> [Int] {
+        if let cached = nodesByKind?[kind] { return cached }
+        if preferRecommendedIndex || recommendedStorage != nil {
+            let facts = recommended
+            var values = facts.nodes(kind)
+            if !facts.nodes(NodeKind("footnotes.definition")).isEmpty {
+                // Recommended facts enter footnote bodies; directive views do
+                // not. Other custom subtrees are already opaque in both views.
+                var hiddenParents: [Int: Bool] = [:], path: [Int] = []
+                values = values.filter { index in
+                    path.removeAll(keepingCapacity: true)
+                    var parent = facts.parents[index], hidden = false
+                    while parent > 0 {
+                        if let cached = hiddenParents[parent] { hidden = cached; break }
+                        if document.nodeKind(at: parent) == NodeKind("footnotes.definition") {
+                            hidden = true; hiddenParents[parent] = true; break
+                        }
+                        path.append(parent); parent = facts.parents[parent]
+                    }
+                    for ancestor in path { hiddenParents[ancestor] = hidden }
+                    return !hidden
+                }
+            }
+            if nodesByKind == nil { nodesByKind = [:] }
+            nodesByKind?[kind] = values
+            return values
+        }
         if nodesByKind == nil {
             var table: [NodeKind: [Int]] = [:]
             for index in DocumentTraversal(document, includeCustomContent: false) {

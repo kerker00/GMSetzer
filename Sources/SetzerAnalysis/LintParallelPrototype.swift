@@ -57,7 +57,8 @@ extension LintAnalyzer {
         var directives: LintDirectives?
         if !runnable.isEmpty {
             let walk = LintWalk(document: document, context: context,
-                                enabled: Set(runnable.map(\.setting.id)), workspace: workspace)
+                                enabled: Set(runnable.map(\.setting.id)), workspace: workspace,
+                                preferRecommendedIndex: runnable.contains { $0.rule is RecommendedRule })
             do {
 #if GMSETZER_ANALYSIS_PROBE
                 let timer = AnalysisProbeTimer("directives")

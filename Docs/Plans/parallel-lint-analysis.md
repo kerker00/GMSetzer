@@ -1,5 +1,10 @@
 # Parallel lint analysis: implementation plan and session handoff
 
+**Release priority, 21 December:** follow the
+[1.1 delivery checkpoint](release-1.1-readiness.md). Close the current bounded
+index trial, then prioritize production integration and exact-source acceptance;
+do not continue opening speculative optimization packets automatically.
+
 Status: P0 baseline recorded; PR #89 merged as `68b2109`. An internal
 build-flagged P1–P3 pilot is implemented on `perf/parallel-lint-prototype`.
 The initial four-rule measurements require broader coverage before production
@@ -312,6 +317,17 @@ medians fall; 22/24 pairs improve, with two opposite tiny code-heavy pairs.
 All frozen RSS ceilings and 627 archive hashes verify. Source is `ff96a9b5`
 (326 inputs). No universal gain, fresh post-change CPU attribution or closed
 200-ms/platform/adoption/release gate is claimed.
+The final bounded [shared-index trial](analysis-phases.md#shared-structural-index-trial--21-december-2026)
+is retained: source `6d1887c4` (326 inputs), 668 normal Release/Debug tests per
+configuration, 64 focused prototype Debug tests, 29 Release / 18 Debug tool
+tests, five recorder tests and three default controls. All 56 original reports
+match. Sixty unprofiled processes observe four-worker native analysis/composition
+208.273 → 203.031 / 301.990 → 294.650 ms and compatibility
+99.549 → 92.537 ms. All eight cell medians and 24/24 pairs improve; all RSS
+ceilings and 617 archive hashes verify. Custom/footnote opacity, private fact
+ownership and bounds remain unchanged. Both 200-ms targets and adoption/platform/
+full-release gates remain open. Next prioritize the production execution boundary
+and exact-source acceptance under the [1.1 checkpoint](release-1.1-readiness.md).
 Historical checkpoints below retain their original observation dates.
 Prepared on 18 December 2026 for a new session. Project documentation is English;
 communicate with the owner in German. This file is the restart entry point.
