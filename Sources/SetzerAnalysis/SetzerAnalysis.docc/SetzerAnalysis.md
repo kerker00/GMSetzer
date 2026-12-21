@@ -6,7 +6,7 @@ Analyze an existing Markdown snapshot using explicit native rules.
 
 No rule is enabled by default. `NativeAnalyzer` supplies the three stable
 1.0 rules for heading-level jumps, duplicate headings and trailing whitespace.
-The additive `LintAnalyzer` catalogue is in development for 1.1 and also
+The additive `LintAnalyzer` catalogue is available in 1.1 and also
 supports typed metadata, compiled native document schemas, structure checks,
 literal terminology rules and deterministic text metrics.
 `LintWorkspaceAnalyzer` jointly checks supplied parses, resource facts, explicit
@@ -33,7 +33,7 @@ Applications can use the stable key/argument catalogue for other translations.
 
 ## Topics
 
-### Workspace analysis (in development for 1.1)
+### Workspace analysis (1.1)
 - ``LintWorkspaceAnalyzer``
 - ``LintWorkspaceSnapshot``
 - ``LintWorkspaceDocument``
@@ -60,7 +60,7 @@ Applications can use the stable key/argument catalogue for other translations.
 - ``NativeAnalysisError``
 - ``NativeAnalysisMessages``
 
-### GMSetzer Lint catalogue (in development for 1.1)
+### GMSetzer Lint catalogue (1.1)
 - ``LintRuleCatalog``
 - ``LintRuleID``
 - ``LintRuleDescriptor``
@@ -81,7 +81,7 @@ Applications can use the stable key/argument catalogue for other translations.
 - ``LintSelectorResolution``
 - ``LintSelectorStatus``
 
-### GMSetzer Lint analysis (in development for 1.1)
+### GMSetzer Lint analysis (1.1)
 - ``LintAnalyzer``
 - ``LintReport``
 - ``LintFinding``
@@ -99,7 +99,7 @@ Applications can use the stable key/argument catalogue for other translations.
 - ``LintFixConsent``
 - ``LintMessages``
 
-### GMSetzer Lint configuration (in development for 1.1)
+### GMSetzer Lint configuration (1.1)
 - ``LintConfigurationReader``
 - ``LintConfigurationSource``
 - ``LintConfigurationFormat``
@@ -124,7 +124,7 @@ Applications can use the stable key/argument catalogue for other translations.
 - ``LintRuleDifference``
 - ``LintResetTarget``
 
-### Native metadata and schemas (in development for 1.1)
+### Native metadata and schemas (1.1)
 - ``LintMetadataReader``
 - ``LintMetadataReadResult``
 - ``LintMetadata``
@@ -140,7 +140,7 @@ Applications can use the stable key/argument catalogue for other translations.
 - ``LintSchemaReadResult``
 - ``LintSchemaValidationResult``
 
-### Batch fix planning (in development for 1.1)
+### Batch fix planning (1.1)
 - ``LintFixPlanner``
 - ``LintFixPolicy``
 - ``LintFixSelection``

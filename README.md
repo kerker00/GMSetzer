@@ -10,7 +10,7 @@
 
 A pure Swift Markdown toolkit with CommonMark and GitHub Flavored Markdown
 parsing, HTML rendering, optional extensions and exact source positions.
-The prepared 1.1 release adds configurable native Markdown linting.
+GMSetzer 1.1 adds configurable native Markdown linting.
 The library has no runtime dependencies and supports Linux.
 
 Developed by **Markus Müller** with assistance from **Claude (Anthropic)**
@@ -37,9 +37,9 @@ Raw HTML is escaped by default, HTML comments are omitted, and dangerous URL
 schemes are neutralised. Allowing raw HTML is explicit; it does not sanitise
 HTML supplied by your own renderer hooks.
 
-## GMSetzer Lint — 1.1 release preparation
+## GMSetzer Lint — 1.1
 
-The prepared catalogue implements **all 168 planned native rule IDs**, plus
+The 1.1 catalogue implements **all 168 planned native rule IDs**, plus
 three legacy rules. Rules are opt-in and analyze existing parses or explicitly
 supplied workspace snapshots. The library never discovers files, makes network
 requests or executes build commands.
@@ -73,7 +73,7 @@ separately; fixes remain native advisory proposals. The six other reference
 catalogues provide feature coverage and explicit native-profile boundaries,
 without claiming complete foreign configuration or behavior parity.
 
-With the prepared 1.1 source (the stable 1.1 tag is not published yet):
+With the 1.1 API:
 
 ```swift
 import GMSetzer
@@ -85,9 +85,9 @@ let configuration = LintConfigurationCompiler.compile([
 let report = try LintAnalyzer.analyze(document, configuration: configuration)
 ```
 
-**1.1.0 is in release preparation; the published stable release remains 1.0.0.**
-The [prepared release notes](Docs/Releases/1.1.0.md) describe its features and
-known limitations. The owner chose to finish the optimization campaign and
+This source implements the 1.1 API. See [published releases](https://github.com/kerker00/GMSetzer/releases)
+for available versions. The [1.1 release notes](Docs/Releases/1.1.0.md) describe
+its features and known limitations. The owner chose to finish the optimization campaign and
 release the existing synchronous implementation. Internal async/four-worker
 experiments are excluded from the supported API and default execution path.
 
@@ -174,17 +174,16 @@ released yet; see the [1.2 plan](Docs/Development.md#12--tools-for-ai-agents-and
 
 ## Installation
 
-The first stable source release is **[GMSetzer 1.0.0](https://github.com/kerker00/GMSetzer/releases/tag/v1.0.0)**.
-Use Swift Package Manager:
+Use Swift Package Manager once the `1.1.0` tag is available:
 
 ```swift
-.package(url: "https://github.com/kerker00/GMSetzer.git", from: "1.0.0")
+.package(url: "https://github.com/kerker00/GMSetzer.git", from: "1.1.0")
 ```
 
 Add `.product(name: "GMSetzer", package: "GMSetzer")` to your target, or choose
 one of the five lower-level products. GitHub provides automatic source ZIP and
 tar.gz downloads; no registry or binary assets are required.
-See the [release notes](Docs/Releases/1.0.0.md),
+See the [1.1 release notes](Docs/Releases/1.1.0.md),
 [executed release checks](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/Release/1.0.0.md),
 [API contract](Docs/README.md#source-compatibility) and
 [development roadmap](Docs/Development.md#roadmap).

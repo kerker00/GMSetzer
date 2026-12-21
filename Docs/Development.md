@@ -98,6 +98,12 @@ consumers. No external package, Foundation import, API or numeric logic is added
 The original failure is retained in CI run `50920458278`; independent-client
 and final-source checks must pass after this manifest correction.
 
+Release documentation now names the implemented 1.1 API without development
+labels in the two affected DocC catalogs. Installation examples require the
+1.1 tag and link to actual published versions without claiming publication
+before it occurs. These Markdown-only changes receive a separate documentation/
+API check; the functional/SDK run remains bound to corrected code `3fdb0a6`.
+
 [PR #77](https://github.com/kerker00/GMSetzer/pull/77) merged on
 13 December 2026 as `2c47a19`. WP25d3c workspace inputs, WP25d3d fix workloads, footnote paragraph support, structural section facts,
 bounded schema/section heading text and the two final review corrections are
