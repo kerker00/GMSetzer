@@ -4506,7 +4506,7 @@ live in separate projects.
 
 | Item | Scope | Builds on |
 | --- | --- | --- |
-| Command-line front end | Lives in the separate `GMSetzerCLI` project (executable `setzer`, owner decision 21 December 2026). This stage supplies the library services it needs; files, terminal and argument handling stay there. | Parser, HTML renderer, linting and fix planner |
+| Command-line front end | Lives in the separate `GMSetzerCLI` project (executable `mdsetzer`, owner decision 21 December 2026). This stage supplies the library services it needs; files, terminal and argument handling stay there. | Parser, HTML renderer, linting and fix planner |
 | Section addressing | Outline entries carry an identifier and source range; a caller requests one section (heading text, path or index) and gets exactly its source slice. | Heading outline and source ranges |
 | Structure-aware chunking | Split at heading and block boundaries into pieces of at most N tokens; never inside code blocks, tables or list items unless a single block exceeds the limit (reported explicitly). Each chunk carries its heading path and source range. Token counts come from a caller-supplied tokenizer or the existing opt-in byte estimate. | Outline, block tree, lint token counting |
 | Versioned JSON output | Documented, versioned JSON for outlines, chunks, findings and fixes; SARIF for findings as an option. No promise of stable internal tree layout or persistent node identities. | Portable findings and fixes |
