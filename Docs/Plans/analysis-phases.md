@@ -1787,3 +1787,203 @@ separate measured opportunity, with all invariants/validation retained. Both
 **200-ms targets remain open**: this packet is about 19.7 ms above analysis and
 115.9 ms above composition. The full 35-case exact-source campaign still needs
 owner approval and does not run as part of this focused packet.
+
+## Compact flavor payload draft — 21 December 2026
+
+This describes the earlier source-only checkpoint. Subsequent native qualification
+below rejects its runtime representation; the retained runtime returns to
+`f37627f`, with the added compatibility-control assertions kept.
+
+At the owner's request, this next step prepares source only: **no PowerG5
+access, builds, tests or measurements**. The draft is based on `f37627f` and
+changes only `LintPreparedRuleMessages.swift` in the runtime sources. It is not
+qualified and does not replace the preceding measured baseline or resolve its
+compatibility regression.
+The frozen 323-input archive is
+`898b57427ce77159a6f4c618ec38bc6b7d6376532a8bfc77e6ad9bb4925fca1c`;
+source and static-review receipts remain in ignored `.artifacts/compact-flavor/`.
+
+The bundle now holds one optional reference to a private, final, compiler-checked
+`Sendable` payload, replacing its inline optional target and message dictionary.
+The payload has only immutable `let` fields and is constructed only for the
+same eligible native flavor setting as before. The nine-entry renderer loop,
+target selection, argument/type/target checks, fallback behavior and emitter
+remain the same. No shared mutable cache, new worker, unchecked conformance,
+public API or change to logical charges is introduced.
+
+The hypothesis is that reducing the inline bundle state could reduce costs when
+the bundle is carried in `LintSink`, including paths that never use the flavor
+cache. Actual type layout and generated code have **not** been measured. Active
+flavor jobs introduce a reference object, with possible allocation and ownership
+costs that could offset any benefit. Source inspection alone does not establish
+a smaller stack frame, functional equivalence or faster execution. Text checks
+confirm that the renderer loop, target selection and emitter are byte-identical
+to the baseline; no Swift compilation or execution validates the draft yet.
+
+When builds/tests are permitted again, run the existing prepared-message tests
+(all targets/features, arguments, overrides, localization, charges and full
+reports), parallel fallback/cancellation tests and recorder checks. Measure type
+layout separately from functional assertions. For timing, use one approved
+environment and the same frozen inputs/flags/driver to compare diagnostic bridge
+`662c61b`, inline cache `f37627f` and this compact draft. Keep measured `d54c57e`
+as the earlier reference, rather than conflating the bridge with the cache change.
+The preserved PowerG5 executables apply
+only when that host is explicitly allowed again; another platform needs its own
+matched builds and baseline. Recheck compatibility alongside native prose before
+broader qualification. Existing 200-ms targets and release gates remain open.
+
+### Offline audit of the inactive compatibility path
+
+Source tracing and the existing archived receipts narrow the hypothesis without
+executing Swift. `ReleaseLintWorkload` builds the compatibility case from the
+markdownlint preset; its 53 effective rules retain the `.markdownlint` profile.
+`LintBroadJob.select` rejects that profile, and the paragraph-worker route also
+requires `.native`. The only library assignment to `preparedRuleMessages` is in
+the native stream producer. The compatibility sink therefore keeps that field
+`nil`; its calls to `RecommendedRule.emit` take the original emitter branch.
+
+All nine archived candidate compatibility-control receipts agree with this route:
+their phase files have option markers and total time, with no worker-start,
+broad-preparation or broad-worker-wall markers. `prepared-messages:on` records
+the selected option, not cache execution. The inventory records one final
+finding, which is not itself an emission counter. The existing control test now
+has source assertions for the absence of native worker markers on compatibility
+inputs; the added assertions have **not** been built or run.
+
+The historical service comparison spans `d54c57e` to `f37627f`, crossing the
+diagnostic-only `662c61b` checkpoint. A textual projection of its six changed
+library files under the ten measured service flags (analysis recorder off)
+leaves one source difference: the additional diagnostic-construction `do` scope
+in `emitPrepared`. That helper is inactive here, but source inspection cannot
+exclude compiler/inlining/code-placement effects. The projection is not compiler
+output and does not prove a runtime effect. Preserve the bridge as a control in
+the eventual comparison, rather than assigning the slowdown solely to bundle
+size or repeated cache lookups.
+
+The six existing paired compatibility measurements have four slower candidate
+pairs, one equal pair and one faster pair. Their main and confirmation medians
+remain separate; no new timings or statistical significance are claimed. The
+stored logs contain wall time and malloc metrics, not instruction counts or a
+call trace. The compact reference representation remains one candidate, with
+its active allocation/ownership tradeoff still unmeasured.
+
+Before a future timing comparison, use an A/A control with the same executable
+for both labels to characterize process/order variation. Then compare `662c61b`,
+`f37627f` and the compact candidate in matched builds, first on compatibility and
+native-prose analysis, before broader qualification. Both the unchanged source
+inputs and archived metadata checks are recorded in ignored
+`.artifacts/compact-flavor/inactive-path-audit.json`. This offline work adds no
+builds, test execution, benchmark runs or PowerG5 access.
+
+## Compact flavor payload: native qualification — 21 December 2026
+
+The owner subsequently reauthorizes PowerG5 execution. The prepared compact
+source remains the 323-input `898b5742` archive; no further runtime change is
+bundled with qualification. The existing x86_64 host still reports Linux
+7.3.6-3-cachyos and Swift 6.4.3. Mac builds/tests remain excluded, and the local
+model experiment stays stopped.
+
+This focused comparison rebuilds diagnostic bridge `662c61b` (`c7d7eef0`), inline
+cache `f37627f` (`92dc4c27`) and the compact candidate with identical ten service
+flags, testing enabled and matching dependency pins. Preserved `d54c57e` service
+products are the fourth reference. A separate small executable reads the actual
+bundle/optional-bundle/sink type layouts from each matched build; it does not
+instrument the timed services or establish stack-frame/code-generation costs.
+The first attempt stops before timing because the helper expects object files
+in a different SwiftPM backend layout. The corrected helper supports the host's
+existing flat object/module product layout; source inputs are unchanged and
+the initial failure/control-test log is preserved.
+
+The planned timing packet first uses six A/A processes with the same inline
+executable for both labels. Then 36 processes cover four versions, three
+repetitions and three frozen four-worker cases: native-prose analysis/composed
+1 MB and compatibility analysis 1 MB. Existing warmup/iteration/duration limits,
+inventories, control receipts, driver and RSS ceilings stay fixed. Smaller and
+1/2-worker cases have report checks, not fresh timing qualification in this
+packet. This is not the full 35-case release campaign. Raw evidence is retained
+in ignored `.artifacts/compact-qualification/`.
+
+### Observed type layout
+
+| Matched source | Bundle size / stride | Optional bundle | Sink size / stride |
+| --- | ---: | ---: | ---: |
+| diagnostic bridge `662c61b` | 136 / 136 B | 136 B | 232 / 232 B |
+| inline cache `f37627f` | 160 / 160 B | 160 B | 256 / 256 B |
+| compact reference payload | 144 / 144 B | 144 B | 240 / 240 B |
+
+All three types have 8-byte alignment on this x86_64 Release build, with the ten
+service flags and no analysis recorder. The compact draft recovers 16 bytes of
+the added inline storage, but remains 8 bytes larger than the pre-cache bridge.
+This establishes type layout only, not a 16-byte stack-frame reduction or a
+latency cause. The active reference payload still has allocation/ownership costs.
+
+### A/A and binary controls
+
+Six compatibility processes execute the same freshly rebuilt inline benchmark
+and matching interposer for both A/B labels. Process p50 ranges from 104.268 to
+106.955 ms; label medians are **106.627 / 106.234 ms**, a difference of about
+0.4%, with paired A-minus-B differences of 1.769 / 0.721 / 0.262 ms. This
+demonstrates within-binary variation at a relevant scale, not that the earlier
+regression is necessarily noise or that any representation is equivalent.
+
+The three fresh builds share byte-identical interposer `a819e077`. The rebuilt
+inline probe matches the preserved inline probe, but its benchmark/interposer
+hashes differ from the preserved pair; full receipts retain both identities.
+The older `d54c57e` executable uses its original matching interposer. Treat that
+preserved pair as a historical reference, rather than attributing its entire
+difference from fresh builds solely to the cache. Primary representation
+comparisons use the matched fresh bridge/inline/compact products.
+
+### Native timing result and decision
+
+| Frozen 1-MB scope, four requested workers | Preserved `d54c57e` | Fresh bridge | Fresh inline cache | Compact draft |
+| --- | ---: | ---: | ---: | ---: |
+| native prose analysis | 226.361 ms | 227.148 ms | **219.939 ms** | 222.036 ms |
+| native prose composed | 321.389 ms | 323.486 ms | **315.884 ms** | 316.408 ms |
+| compatibility analysis | 105.710 ms | 104.595 ms | 106.365 ms | 106.037 ms |
+
+Values are medians of three independent process p50s; A/A values stay separate.
+Against the matched inline cache, the compact draft is about **1.0% slower** in
+native analysis (all three paired runs are slower) and 0.2% slower composed.
+Compatibility improves only about 0.3%, below the A/A label-median difference.
+The smaller type layout therefore does not demonstrate a useful latency fix.
+Neither the remaining bridge/inline difference nor the earlier regression is
+causally resolved by this packet. Do not equate A/A variation with proof that
+all compatibility cost is noise.
+
+**Decision:** discard the compact runtime representation and restore
+`LintPreparedRuleMessages.swift` byte-for-byte from `f37627f`. Keep the added
+compatibility assertions in `PrototypeControlTests`; their purpose is to prevent
+option markers being mistaken for native worker execution. The rejected source,
+type-layout probe and full raw results remain archived. No speed improvement
+or repaired compatibility acceptance is claimed for the retained source. Both
+200-ms targets and the broader performance gates remain open.
+
+### Qualification and retained source
+
+The rejected trial passes **34 focused Linux Release / 18 focused Debug tests**,
+**655 flagged Release / 654 normal Debug library/spec tests** and three normal
+tool controls. Inline and bridge reference builds each pass three further
+control tests. The initial control log duplicated during the helper correction
+is retained as evidence, not counted as additional coverage. All **54 complete
+reports** retain independent original hashes, including 45 compact-candidate
+default/explicit-control comparisons across the five frozen cases and 0/1/2/4
+requested workers. Source/pins, driver and all preserved timed products verify.
+
+After sampling and trial checks, the runtime file is restored on both owner
+checkout and PowerG5. The retained 323-input archive is
+`d620e6d4dbdaed67ba0b0c125bbbde52baae9ef3e6189b945d0e031623655986`;
+all runtime source hashes equal `f37627f`. Eight final Release tests run against
+this restored source (prepared messages plus prototype controls) and pass,
+including the new no-native-worker assertions. This restoration does not claim
+a fresh timing improvement. Its rebuilt probe matches the inline probe, but
+benchmark/interposer hashes differ again; receipts explicitly distinguish source
+equality from binary identity. Timed private products remain unchanged.
+
+The complete raw result archive SHA-256 is
+`dd5e68f867313050e28644dbb23a84d945f164f304a07dcbfd481732d7d0c07a`;
+all **533 archived file hashes** verify locally. Only small metadata/logs are
+extracted on the Mac; no Mac build or test runs. No model work, installation or
+new execution environment is used. Fresh macOS/TSan/DocC/API, minimum Swift/OS/
+device checks and concurrent-request acceptance remain deferred or open.
+The full 35-case exact-source release campaign is not run.

@@ -1856,6 +1856,41 @@ general performance acceptance and needs isolation before integration. A compact
 immutable payload is the next bounded representation hypothesis. Both 200-ms
 targets remain open (about 19.7 / 115.9 ms over); fresh macOS/TSan/DocC/API and
 the full exact-source release campaign remain deferred or open.
+A compact-payload **source-only draft** was prepared on 21 December, based on
+`f37627f`, replacing inline target/dictionary fields with an optional immutable
+reference. At that checkpoint the owner excluded PowerG5 access and builds/tests;
+layout, correctness and timing were unverified. Subsequent native qualification
+below rejects that runtime representation. The [compact-payload record](Plans/analysis-phases.md#compact-flavor-payload-draft--21-december-2026)
+retains the source-only checkpoint and its validation plan.
+An offline source/receipt audit confirms the compatibility route never selects
+the native stream producer; option-on markers do not establish cache execution.
+The control test has prepared, unexecuted assertions that compatibility runs
+show no native worker markers. The old/new service comparison also crosses the
+`662c61b` diagnostic checkpoint, so the pending matched comparison now includes
+that bridge and an A/A control. Bundle layout, code generation and run variance
+remain hypotheses; no new timing or functional qualification is established.
+The owner then reauthorizes PowerG5 execution. Matched Release type layouts show
+the compact candidate reduces the inline-cache bundle/sink from 160/256 to
+144/240 bytes, versus 136/232 bytes in bridge `662c61b`. A 42-process packet
+includes six identical-executable A/A controls and a four-version comparison of
+native analysis/composed and compatibility, all at 1 MB/four requested workers.
+Fresh inline-cache versus compact medians are **219.939 / 222.036 ms analysis**,
+**315.884 / 316.408 ms composed**, and **106.365 / 106.037 ms compatibility**.
+The small compatibility difference is below the A/A group-median difference
+(0.4%); smaller types do not establish a useful latency fix. **Discard the
+compact runtime change and restore `f37627f` byte-for-byte**, retaining the new
+compatibility-control assertions. The [native qualification packet](Plans/analysis-phases.md#compact-flavor-payload-native-qualification--21-december-2026)
+records layout, binary/interposer differences, A/A variation and full receipts.
+No additional speed gain, repaired compatibility gate or 200-ms acceptance is
+claimed. The native emission/finding-construction path remains an opportunity
+for a separately measured change preserving all validation.
+The rejected trial passes 34 focused Linux Release / 18 Debug tests, 655 flagged
+Release / 654 normal Debug library/spec tests, three normal tool controls and
+54 original full-report hashes. Eight final Release tests pass after runtime
+restoration; all runtime sources match `f37627f`. The retained source archive is
+`d620e6d4`, with the control-test addition only. All 533 result-archive file hashes
+and final identities verify; rebuilt binary identity is explicitly not assumed.
+Fresh macOS/TSan/DocC/API and the full release campaign remain deferred or open.
 The 12 original measured time failures and fresh
 off-control precision qualification remain acceptance work.
 Recheck affected frozen cases after fixes; do not change inputs or approved ceilings

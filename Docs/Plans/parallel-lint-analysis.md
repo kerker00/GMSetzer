@@ -174,6 +174,33 @@ Retain the cache experimentally, with its inactive compatibility cost open befor
 integration. Next isolate that cost, testing a compact immutable message payload
 as a representation hypothesis. Both 200-ms targets and the full exact-source
 release campaign remain open; fresh macOS/TSan/DocC/API stays deferred.
+On 21 December the owner requests source preparation only, without PowerG5 or
+builds/tests. A compact flavor-payload draft replaces the bundle's inline
+target/dictionary fields with one optional immutable `Sendable` reference.
+Only one runtime file changes against `f37627f`; layout, correctness and timing
+remain unverified, and the previous compatibility issue stays open. Next perform
+the documented functional checks and a matched three-source timing comparison
+when execution is permitted. See the [compact draft](analysis-phases.md#compact-flavor-payload-draft--21-december-2026).
+The subsequent offline audit confirms compatibility rules do not enter native
+stream workers; archived on-markers only select options. Source assertions for
+the inactive worker route are prepared in the existing control test, unexecuted.
+The future comparison must include diagnostic bridge `662c61b` and an A/A control
+to separate cache representation from other code-generation/run effects. No
+builds, tests, new measurements or PowerG5 access are performed in this step.
+PowerG5 execution is subsequently reauthorized. The compact draft is functionally
+checked but **rejected**: bundle/sink sizes fall by 16 bytes, while matched native
+analysis rises from 219.939 to 222.036 ms and composition from 315.884 to 316.408
+ms. Compatibility changes only 106.365 to 106.037 ms, below the A/A label-median
+difference. Runtime is restored to `f37627f`; retain the added control assertions.
+The 42-process packet and 54 original report matches do not establish the cause
+of the compatibility cost or close either 200-ms target. See the
+[native qualification](analysis-phases.md#compact-flavor-payload-native-qualification--21-december-2026).
+Trial checks pass 34 focused Linux Release / 18 Debug, 655 flagged Release /
+654 normal Debug library/spec tests and three normal tool controls. Eight final
+Release tests pass on the restored `f37627f` runtime, retaining only the control
+assertions and documentation. All 533 archived file hashes verify. No Mac builds/
+tests run. Next target actual native finding-construction cost, preserving every
+validation/invariant; the compact-layout hypothesis is rejected as a latency fix.
 Historical checkpoints below retain their original observation dates.
 Prepared on 18 December 2026 for a new session. Project documentation is English;
 communicate with the owner in German. This file is the restart entry point.

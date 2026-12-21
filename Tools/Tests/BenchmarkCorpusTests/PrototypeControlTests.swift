@@ -88,6 +88,12 @@ struct PrototypeControlTests {
                     let selected = enabled ?? true
                     #expect(phases.withLock { $0.filter { $0 == (selected ? "prepared-messages:on" : "prepared-messages:off") }.count } == 1)
                     #expect(phases.withLock { !$0.contains(selected ? "prepared-messages:off" : "prepared-messages:on") })
+                    if id.hasPrefix("markdownlint.") {
+                        // Option markers do not establish native worker execution.
+                        #expect(phases.withLock { !$0.contains("workers-start") })
+                        #expect(phases.withLock { !$0.contains("broad-preparation") })
+                        #expect(phases.withLock { !$0.contains("broad-worker-wall") })
+                    }
                 }
             }
         }
