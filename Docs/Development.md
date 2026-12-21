@@ -1901,8 +1901,17 @@ copy costs or replace service timings. Recorder overhead is about 1.5% / 1.6%.
 Qualification passes 23 focused Linux Release / five Debug tests, 654 normal
 Debug library/spec tests, two original reports and one composed document; all
 63 archive hashes verify. See the [finding-construction packet](Plans/analysis-phases.md#finding-construction-attribution--21-december-2026).
-Next measure a whole-bundle immutable reference as an ownership hypothesis,
-without changing constructor invariants, validation or logical payload charges.
+The whole-bundle reference experiment (`818c85ea`, 323 inputs) is subsequently
+**rejected**: matched four-worker native analysis rises 219.939 → 221.512 ms,
+composition 315.359 → 315.884 ms; none of eight service medians improves.
+54 native processes include six A/A controls, and 50 full reports match original
+hashes. Trial qualification passes 34 focused Release / 18 Debug, 655 flagged
+Release / 654 normal Debug library/spec tests and three normal tool controls.
+All 565 archived file hashes verify. Local/native source is restored to the
+qualified `c6d6e9e` inputs; keep analysis-only counters. No Mac builds/tests run.
+Smaller type layout and lower instrumented residual do not establish service
+savings; seek actual service CPU attribution before another ownership variant.
+See the [whole-bundle experiment](Plans/analysis-phases.md#whole-prepared-message-reference-experiment--21-december-2026).
 The 12 original measured time failures and fresh
 off-control precision qualification remain acceptance work.
 Recheck affected frozen cases after fixes; do not change inputs or approved ceilings

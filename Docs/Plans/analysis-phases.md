@@ -2045,3 +2045,86 @@ from the rejected flavor-only payload: it includes common finding/fix/review
 messages. The residual is not predicted savings. Test and measure the tradeoff
 of fixed per-stream allocation/reference ownership before retaining the change;
 preserve every finding invariant and original renderer/fallback.
+
+## Whole prepared-message reference experiment — 21 December 2026
+
+The next candidate changes the entire `LintPreparedRuleMessages` bundle from a
+value struct to a final, compiler-checked `Sendable` reference type. All stored
+fields remain immutable `let` values; the constructor, nine-feature bound,
+lookup/rendering, explicit overrides and emitters are unchanged. This tests
+ownership at the emitter boundary, not the measured finding constructor.
+It introduces fixed per-stream reference-object/ownership costs while potentially
+avoiding field-wise ownership of common finding/fix/review messages on each call.
+Neither the unassigned interval nor type size is predicted latency savings.
+
+The source archive based on `c6d6e9e` is
+`818c85ea66dfad9eca12f8a4247d306b2bee7a51374ab905c52f3d9818591800`
+(323 inputs). Only the bundle type declaration changes against the measured
+diagnostic source `6bde4999`. The existing prototype flags still guard the type;
+no public API, validation, invariant, quota, cancellation or worker bound changes.
+Matched native builds, fixed controls and unchanged full reports determine
+retention. Raw evidence is retained in ignored `.artifacts/bundle-reference/`.
+
+Matched x86_64 Release layout probes observe the value bundle and its optional
+at 160 bytes, versus **8-byte references** for the candidate. The `LintSink`
+value shrinks from 256 to 104 bytes, all at 8-byte alignment. The 8-byte value
+does **not** include the referenced heap instance or allocator overhead. These
+are type-layout observations, not total-memory or stack-frame savings; timed
+service operations include candidate construction and ownership costs.
+
+Both service products are built on the same PowerG5 host/Swift 6.4.3 toolchain,
+with identical ten prototype flags, testing enabled, effective pins and matching
+interposer identity. Fifty full reports match independent original hashes
+(45 candidate default/explicit controls across all five frozen cases and 0/1/2/4
+requested workers, plus five baseline reports). Compatibility still has no
+native-worker markers. A/A uses six same-baseline-binary processes; label medians
+are 104.399 / 104.268 ms, with a 103.547–106.562 ms process-p50 range. This
+characterizes variability, not statistical significance or proof of equivalence.
+The paired five-case matrix retains existing caps, inventories and controls.
+
+
+The candidate is **rejected**. Across three paired processes per cell, no
+service median improves (milliseconds; median of process p50s):
+
+| Frozen case | Workers | Value baseline | Reference candidate |
+| --- | ---: | ---: | ---: |
+| native prose analysis 1 MB | 0 | 375.128 | 375.914 |
+| native prose analysis 1 MB | 1 | 348.389 | 348.652 |
+| native prose analysis 1 MB | 2 | 244.842 | 245.236 |
+| native prose analysis 1 MB | 4 | 219.939 | 221.512 |
+| native prose composed 1 MB | 4 | 315.359 | 315.884 |
+| native prose composed 100 kB | 4 | 31.261 | 31.506 |
+| native code composed 100 kB | 4 | 8.139 | 8.221 |
+| markdownlint analysis 1 MB | 4 | 105.382 | 106.430 |
+
+Four-worker native analysis is slower in all three pairs. Six A/A plus 48
+comparison processes retain the same five frozen inputs, caps, inventories,
+controls and direct driver. There is no accepted latency gain, nor an established
+cause of the compatibility difference. Neither 200-ms target is closed.
+
+Six additional analysis-probe processes (30 samples, system allocator, not
+acceptance timing) observe line-continuation emission at 9.40 / 9.29 ms for
+analysis / composition, finding construction at 1.51 / 1.48 ms and unassigned
+intervals at 2.50 / 2.53 ms. The latter is below the earlier instrumented struct
+observation, but the service experiment does not benefit. These separately run
+instrumented intervals do not establish ownership-only savings. All message,
+diagnostic, finding and sink counts remain paired: 7395 line-continuation and
+2448 flavor attempts; flavor has no fixes, hard-break has no attempts.
+
+The rejected source passes 34 focused Linux Release / 18 Debug tests,
+655 flagged Release / 654 normal Debug library/spec tests and three normal tool
+controls. CommonMark 652 and GFM 672 protected IDs remain passing. The 50 original
+report hashes verify locally as well as on the host. The final result archive
+SHA-256 is `778d868cdba187cd8629493cfeac19d2d7cbfb2b44e67c8b5af61f60b8945287`;
+all 565 archived file hashes verify locally, including the final restoration
+record. No Mac builds/tests run; fresh Mac/TSan/DocC/API/minimum-platform and the
+full release campaign remain deferred or open.
+
+The single runtime type change is restored locally and on PowerG5. All 323 local
+source inputs match committed `c6d6e9e` / archive `6bde4999` exactly; the native
+copy matches all 322 non-resolved inputs plus its separately verified unchanged
+native pins. Driver and preserved baseline/reference products remain unchanged.
+No extra rebuild is needed to establish identity with the already qualified
+retained inputs. Keep the finer analysis-only counters, not the reference type.
+Before another ownership/layout experiment, seek evidence locating actual
+service CPU cost; the unassigned probe interval alone is insufficient.

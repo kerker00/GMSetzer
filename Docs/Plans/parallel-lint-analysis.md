@@ -206,9 +206,17 @@ Debug tests, 654 normal Debug library/spec tests and two original report/one
 document hashes. Twelve processes/60 samples locate about 1.4 ms in the unchanged
 line-continuation finding initializer and 0.4 ms in message selection, leaving
 3.3–3.4 ms unassigned within emission. The whole old 7-ms envelope is not
-constructor cost. Next test an immutable reference for the entire prepared
-bundle, preserving all invariants; residual time is not predicted savings.
-See the [finding-construction packet](analysis-phases.md#finding-construction-attribution--21-december-2026).
+constructor cost. The subsequent whole-bundle immutable reference experiment
+is **rejected**: native analysis 219.939 → 221.512 ms, composition
+315.359 → 315.884 ms; none of eight service medians improves. Its 54 processes
+include six A/A controls; 50 reports match original hashes. Qualification passes
+34 focused Release / 18 Debug, 655 flagged Release / 654 normal Debug library/spec
+tests and three normal tool controls. All 565 archive hashes verify. Source is
+restored locally and on PowerG5 to qualified `c6d6e9e`; finer analysis-only
+counters remain. Both 200-ms targets and compatibility cost attribution remain
+open. Seek actual service CPU attribution before another ownership/layout trial.
+See the [finding-construction packet](analysis-phases.md#finding-construction-attribution--21-december-2026)
+and [rejected whole-bundle experiment](analysis-phases.md#whole-prepared-message-reference-experiment--21-december-2026).
 Historical checkpoints below retain their original observation dates.
 Prepared on 18 December 2026 for a new session. Project documentation is English;
 communicate with the owner in German. This file is the restart entry point.
