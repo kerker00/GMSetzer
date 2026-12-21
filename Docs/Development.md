@@ -1938,6 +1938,17 @@ Qualification passes 37 focused Linux Release / 21 Debug, 658 flagged Release /
 reports; all 686 archive hashes verify, with RSS ceilings preserved. No Mac
 builds/tests run; other deferred gates and both 200-ms targets remain open.
 Next investigate node-child access using its CPU callers. See the [borrowed lookup packet](Plans/analysis-phases.md#borrowed-line-table-lookup-trial--21-december-2026).
+The next borrowed child-link traversal pilot is **rejected**. A private node
+borrowing subscript does not change either traversal function's generated
+machine code; the baseline already reads the link fields efficiently. After a
+matching-interposer baseline rebuild, six pilot processes show no gain and six
+original reports match. No full matrix or broad suites run for this trial.
+All runtime sources return to `74f4494`; retain two topology/scratch regressions
+only (`3537a057`, 324 inputs). Three final Linux Debug document tests pass, and
+all 101 archive hashes plus source/pin/driver/product identities verify. Previous
+full-suite evidence keeps its original source/test-set scope. No Mac builds/tests
+run. Next investigate temporary child-index arrays in actual callers, with the
+same exact-output and service gates. See the [child-link pilot](Plans/analysis-phases.md#borrowed-child-link-traversal-pilot--21-december-2026).
 The 12 original measured time failures and fresh
 off-control precision qualification remain acceptance work.
 Recheck affected frozen cases after fixes; do not change inputs or approved ceilings

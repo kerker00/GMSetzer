@@ -241,6 +241,24 @@ All 686 archive hashes and final identities verify; RSS ceilings are preserved.
 No Mac builds/tests run. Both 200-ms targets and compatibility cost attribution
 remain open. Next inspect CPU-supported node-child access/callers; preserve all
 output, worker and acceptance constraints. See the [borrowed lookup packet](analysis-phases.md#borrowed-line-table-lookup-trial--21-december-2026).
+The shared child-link traversal borrowing pilot is subsequently **rejected**:
+both traversal functions already compile to identical machine bytes. A rebuilt
+baseline restores matching interposer identity before any timing; six processes
+provide no gain, six original reports match and all 101 archive hashes verify.
+Runtime sources match `74f4494` again on both hosts. Retain two topology/scratch
+tests only (`3537a057`, 324 inputs); three final Linux Debug document tests pass.
+No broad qualification or Mac builds/tests run for this rejected change. Previous
+full-suite evidence retains its original source/test-set scope. Next inspect
+temporary child-index arrays at the CPU-supported callers, rather than rewriting
+already optimized link reads. See the [child-link pilot](analysis-phases.md#borrowed-child-link-traversal-pilot--21-december-2026).
+
+Current remaining P0/release work: close the native 200-ms service targets;
+resolve compatibility cost attribution; qualify any final production adoption
+and the exact-source full acceptance campaign (separate approval); and complete
+fresh Mac/TSan/Swift-6.2/DocC/API, device and concurrent-request acceptance when
+resources permit. The approved native 5-MB limitation is not a passed full-input
+gate or a reason to alter frozen inputs/ceilings. Prototype commits remain branch
+work, not a published 1.1 release.
 Historical checkpoints below retain their original observation dates.
 Prepared on 18 December 2026 for a new session. Project documentation is English;
 communicate with the owner in German. This file is the restart entry point.

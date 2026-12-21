@@ -2287,3 +2287,69 @@ Raw measurements, source archives, scripts and disassembly stay under ignored
 record the paired calculations. Normal builds retain the original lookup path.
 No Mac builds/tests run; fresh Mac/TSan/DocC/API/minimum-platform and the full
 release campaign remain deferred or open.
+
+
+## Borrowed child-link traversal pilot — 21 December 2026
+
+The next bounded hypothesis targets `Document.children(of:into:)`, whose family
+appears in about 3.5% / 6.2% of the earlier native analysis/composed CPU cycles.
+Those inclusive shares are not predicted wall-time savings. A private borrowing
+node subscript, gated by the existing lint prototype flag, is used only for the
+first-child/next-sibling reads in that shared helper. Bounds checks, scratch
+clearing/reuse, sibling order, public signatures, node payloads and stored
+representation remain unchanged; normal source projection is verified identical.
+No new cache, pointers, dependency or relaxed validation is introduced.
+
+Two added document regressions use a validated tree whose sibling order differs
+from flat storage order, and check caller scratch reuse, leaves and owned result
+isolation. The trial source is
+`247bf36872b0eb2f18ddbe58cfd3edab5271229ae16df7aaf2c8c820eec0b1cc`
+(324 inputs), against qualified `74f4494` / source `2fe52295`. Its preserved
+baseline service products remain pinned. Three document tests, four tool
+controls, six original-report comparisons and six unprofiled pilot processes
+on PowerG5 gate further qualification. No result or retention is claimed yet;
+no Mac builds/tests run. Raw work stays in ignored `.artifacts/child-links/`.
+The three document tests and four tool controls pass. Before any report or
+latency run, the interposer identity guard rejects reuse of the older baseline
+products against the new build. No pilot timing is collected from that attempt.
+Preserve its identities and rebuild the exact baseline source with the same
+current settings; proceed only with identical interposer binaries in both arms.
+
+
+The matched baseline rebuild passes four auxiliary controls, after which both
+arms use the same interposer identity. Six original reports match locally and
+on the host. The unprofiled pilot (one process per arm/case, all 1 MB / four
+requested workers) observes 218.759 → 219.939 ms native analysis,
+313.262 → 315.097 ms native composed and 103.350 → 105.513 ms compatibility.
+This six-process pilot is not a robust estimate of a regression or its cause;
+it provides no gain to justify broader qualification.
+
+More decisively, both child-traversal functions have byte-identical generated
+machine code between matched products: 305 bytes for the scratch helper and
+314 bytes for its convenience wrapper. The baseline already reads the link
+fields without the hypothesized node-payload ownership copies here. The private
+borrowing subscript therefore does not produce the intended code improvement.
+**Reject the runtime trial** and do not run the prepared full matrix/suites for
+this ineffective change. Look instead at temporary child-index arrays in the
+actual callers, preserving traversal order and caller-owned scratch semantics.
+
+All runtime sources match qualified `74f4494` again locally and on PowerG5.
+Keep only the two topology/scratch regressions. Three final normal Linux Debug
+document tests pass on that retained runtime. Prior 658 flagged Release / 657
+normal Debug library/spec qualification remains attached to the original
+`74f4494` test set/runtime; no fresh full suite, minimum-Swift, TSan, Mac, DocC,
+API or full release acceptance is claimed for the expanded test set. Bounds,
+public API, dependencies, worker/page/cancellation and logical payload limits
+remain unchanged. Both 200-ms targets and compatibility cost attribution stay
+open; the native 5-MB boundary remains its separately approved known limitation.
+
+The retained source archive is
+`3537a0578ababce867f37c366ceab7babe3f471ceb40689ccc6bc87f1857660e`
+(324 inputs; only `DocumentTests.swift` changes against `74f4494`). Native checks
+match all 323 non-resolved inputs plus unchanged platform pins, driver and
+preserved product identities. All observed pilot RSS peaks stay below 512 MiB.
+The result archive SHA-256 is
+`febdef9ffab4ff59d97b53c704add28cbf8a7ffe1927af35bd119731364e823e`;
+all 101 archived file hashes verify locally, including the source restoration,
+function-byte comparison and final tests. Raw candidate/retained source archives,
+logs, scripts, reports and disassembly remain ignored. No Mac builds/tests run.
