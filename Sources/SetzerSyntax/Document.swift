@@ -274,6 +274,7 @@ package enum SourceSegments: Hashable, Sendable {
 public struct Node: Hashable, Sendable {
     /// Semantic payload that determines this node's kind and structural role.
     public let data: NodeData
+    private var linkPresence: UInt8
     /// Stable kind derived from the payload, including namespaced custom kinds.
     public var kind: NodeKind { data.kind }
     /// Complete original-byte span, including syntax delimiters and prefixes.
@@ -282,9 +283,18 @@ public struct Node: Hashable, Sendable {
     /// Contributing original-byte content spans; may exclude container prefixes.
     public var sourceSegments: [SourceRange] { segments.array }
     /// First child's index in the owning document, or nil for a leaf.
-    public internal(set) var firstChild: Int?
+    private var firstChildIndex: Int
+    private var nextSiblingIndex: Int
+    public var firstChild: Int? { linkPresence & 1 == 0 ? nil : firstChildIndex }
     /// Next sibling in tree order, or nil at the end of the sibling chain.
-    public internal(set) var nextSibling: Int?
+    public var nextSibling: Int? { linkPresence & 2 == 0 ? nil : nextSiblingIndex }
+
+    internal mutating func setFirstChild(_ index: Int) {
+        firstChildIndex = index; linkPresence |= 1
+    }
+    internal mutating func setNextSibling(_ index: Int) {
+        nextSiblingIndex = index; linkPresence |= 2
+    }
 
     /// Creates a node value. Topology, source ranges and payload invariants are
     /// checked when the value becomes part of a `Document`, not at this step.
@@ -300,8 +310,9 @@ public struct Node: Hashable, Sendable {
         self.data = data
         self.range = range
         self.segments = segments
-        self.firstChild = firstChild
-        self.nextSibling = nextSibling
+        self.firstChildIndex = firstChild ?? 0
+        self.nextSiblingIndex = nextSibling ?? 0
+        self.linkPresence = (firstChild == nil ? 0 : 1) | (nextSibling == nil ? 0 : 2)
     }
 }
 
@@ -532,7 +543,7 @@ public struct Document: Sendable {
 public struct DocumentBuilder: Sendable {
     private let source: [UInt8]
     private var nodes: [Node]
-    private var lastChildren: [Int?]
+    private var lastChildren: [Int]
     private var diagnostics: [ParseDiagnostic] = []
     private var customLeafFallbacks: [Int: String] = [:]
     private var tokens: [SyntaxToken]?
@@ -543,7 +554,7 @@ public struct DocumentBuilder: Sendable {
         self.tokens = collectSyntaxDetails ? [] : nil
         self.source = source
         self.nodes = [Node(data: .document, range: SourceRange(0, source.count))]
-        self.lastChildren = [nil]
+        self.lastChildren = [-1]
     }
 
     /// Capacity hint for parsers that can estimate the node count.
@@ -577,9 +588,9 @@ public struct DocumentBuilder: Sendable {
         guard parent >= 0 && parent < nodes.count else { throw DocumentError.invalidParent(parent) }
         let index = nodes.count
         nodes.append(Node(data: data, range: range, segments: segments))
-        lastChildren.append(nil)
-        if let last = lastChildren[parent] { nodes[last].nextSibling = index }
-        else { nodes[parent].firstChild = index }
+        lastChildren.append(-1)
+        if lastChildren[parent] >= 0 { nodes[lastChildren[parent]].setNextSibling(index) }
+        else { nodes[parent].setFirstChild(index) }
         lastChildren[parent] = index
         if let fallbackLiteral { customLeafFallbacks[index] = fallbackLiteral }
         return index

@@ -30,7 +30,8 @@ extension MarkdownParser {
         }
         let inlineRules = Dictionary(grouping: preparedRules, by: { $0.rule.trigger })
         var builder = DocumentBuilder(source: document.source, collectSyntaxDetails: document.tokens != nil)
-        builder.reserveCapacity(document.nodes.count * 3)
+        // Keep geometric growth for leaves that exceed the initial estimate.
+        builder.reserveCapacity(document.nodes.count * 2)
         for diagnostic in document.diagnostics { builder.report(diagnostic) }
         var mapped = [Int](repeating: -1, count: document.nodes.count)
         mapped[0] = 0
@@ -203,7 +204,8 @@ extension MarkdownParser {
         probe.record(.inlineReferenceAndRulePreparation, preparationStart.duration(to: .now))
         let setupStart = ContinuousClock.now
         var builder = DocumentBuilder(source: document.source, collectSyntaxDetails: document.tokens != nil)
-        builder.reserveCapacity(document.nodes.count * 3)
+        // Keep geometric growth for leaves that exceed the initial estimate.
+        builder.reserveCapacity(document.nodes.count * 2)
         for diagnostic in document.diagnostics { builder.report(diagnostic) }
         var mapped = [Int](repeating: -1, count: document.nodes.count)
         mapped[0] = 0

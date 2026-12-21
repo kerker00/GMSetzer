@@ -1954,8 +1954,21 @@ off-control precision qualification remain acceptance work.
 Recheck affected frozen cases after fixes; do not change inputs or approved ceilings
 to manufacture a pass. The native-prose 5 MB bound is now an explicitly approved
 known limitation, not a passed full-input gate. Performance acceptance and WP26
-remain open. The parser-throughput branch and consuming-editor UI work stay
-outside this release path.
+remain open. On 21 December the owner authorizes selective integration of the
+existing parser-throughput work and assessment of the supplied cmark-techniques
+note. The [parser integration plan](Plans/parser-techniques.md) records staged
+source ports, preserved validation/API contracts and fresh Linux qualification;
+old M2 estimates are not new acceptance evidence. The first bounded-storage
+cohort is retained after Linux qualification: 661 normal Release/Debug and
+662 flagged Release tests, 64 complete parser/HTML comparisons and 50 original
+reports. Node stride falls 128 → 112 bytes; normal CommonMark 1-MB medians
+36.340 → 34.963 ms, native four-worker analysis/composition
+218.497 → 215.089 / 313.262 → 308.019 ms. The repeated 100-kB code service
+costs about 0.150 ms (1.82%) more and remains under its 10-ms ceiling; do not
+claim no regressions. All 882 archive hashes verify across 102 focused processes.
+The private draft is prepared next, not yet active. This does not authorize a
+merge, publication or full acceptance campaign. Consuming-editor UI work stays outside
+this release path.
 
 **Release performance acceptance packet, 15 December 2026 (merged).**
 [PR #80](https://github.com/kerker00/GMSetzer/pull/80) merged as `515b576`; its

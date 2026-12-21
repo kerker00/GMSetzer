@@ -1,0 +1,123 @@
+# Parser techniques: integration and qualification
+
+## Scope and evidence
+
+Owner authorization, 21 December 2026: review the supplied
+`GMSetzer-cmark-Techniken.md` and implement useful recommendations step by step.
+That note reports older M2 observations, not current Linux measurements or
+additive savings. The preserved `feature/parser-throughput` branch has eight
+commits beyond its merge base and is 230 commits behind the locally recorded
+`origin/main`. Its execution artifacts must not be merged into the current tree.
+Port this repository's own source changes selectively onto the active task
+branch. Do not copy implementation from cmark or another parser. The owner
+retains merge/publication decisions.
+
+Keep the public 1.x API, invalid-UTF-8/NUL repair, source ranges/segments, tokens,
+diagnostics, callback behavior and protected 652 CommonMark / 672 GFM IDs.
+Publicly supplied trees and snapshots exposed to callbacks remain validated;
+every returned parser tree must have passed complete validation. No external
+runtime dependency or Foundation enters the core. PowerG5 is the validation
+host; no Mac builds/tests are authorized at this checkpoint.
+
+## Ordered decisions
+
+| Recommendation | Current assessment | Action |
+| --- | --- | --- |
+| Integrate the existing throughput work | Useful own implementation; old branch needs adaptation | Port source/test changes in qualified stages, excluding execution archives |
+| Fixed emphasis working storage | Fifteen slots with a bounded marker/flanking/residue key | Retained in stage 1 from own `dbb9803` / `11d0273`; explicit bounds precondition retained |
+| Compact links and builder child indices | Preserve every optional link value and public read-only access | Retained in stage 1; optional-value/equality/rejection fixtures and 128 → 112-byte stride verified |
+| Smaller initial inline reservation | Keep amortized growth for large leaves | Retained in stage 1 from own `3c2171c`; both ordinary and instrumented loops updated |
+| Internal block draft and canonical reuse | Can avoid an intermediate public snapshot without weakening the final check | Next: adapt own `4861a6d` / `11d0273`, retaining validated callback fallbacks |
+| Remove duplicate tree validation | Only safe through that private handoff | Combine with the draft; never remove public `Document` validation |
+| Eliminate a redundant trigger scan | Block recognition does not necessarily inspect every text byte | Reprofile after draft integration; fuse useful information rather than blindly deleting a scan |
+| Validate UTF-8 once then decode unchecked | Whole-source validity alone does not establish a safe portable unchecked Swift string constructor or all derived-buffer invariants | Preserve replacement decoding; reconsider only with a supported implementation and independent evidence |
+| 256-entry classification | Current byte sets already cover 256 values; a larger lookup table is not automatically faster | Avoid duplicating existing classification without a demonstrated hotspot |
+| Unchecked hot-loop indexing | Not needed for the initial integration | Keep checks; require separate focused evidence and fuzzing before reconsideration |
+| Input-slice public text payloads | Changes `NodeData.text(String)` semantics/API | Defer to an explicit 2.0 API decision |
+| Generated scanners, copied line buffers, per-node classes | No demonstrated need; clash with current representation/tooling advantages | Do not adopt |
+
+## Stage 1: bounded storage
+
+The prepared cohort ports fixed delimiter scratch, packed link presence and
+indices, compact private builder last-child slots, and a twofold rather than
+threefold initial inline-tree reservation. Geometric reserve growth remains.
+No parsing rule, tree-validation entry point or frozen benchmark input changes.
+Both inline loops use the same capacity choice. New regression fixtures cover
+nil/negative/extreme link values and complete core/fallback snapshots, including
+malformed UTF-8, NUL, CRLF and syntax collection.
+
+Linux correctness, full snapshots, normal parser timings and the existing
+focused lint-service receipts must qualify the cohort before retention. Record
+whole-cohort results; do not attribute a combined gain to an individual change.
+Current status: normal Linux Release and Debug each pass 661 library/spec tests,
+including the two added throughput regressions. All 32 complete document
+snapshots and 32 HTML outputs match the current baseline across both grammars,
+syntax on/off, mixed inputs, malformed UTF-8/NUL and structural fixtures.
+Node stride falls from 128 to 112 bytes (size 121 to 112, alignment eight).
+
+Twenty-four unprofiled normal parser processes (three per arm/case) observe
+CommonMark 100-kB medians 3.119 → 3.019 ms and 1-MB 36.340 → 34.963 ms;
+GFM 100-kB 3.758 → 3.656 ms and 1-MB 45.056 → 44.859 ms. These are current
+Linux cohort measurements, not a C comparison or attribution to one substep.
+Flagged qualification also passes: 662 Release / 661 normal Debug library/spec
+tests, 29 focused Release / 18 Debug tool tests, five parser-probe and five
+analysis-recorder tests, and 50 independently frozen full-report hashes. The
+ordinary 661-test Release/Debug runs above are separate normal builds. Protected
+652 CommonMark and 672 GFM IDs remain unchanged.
+
+The initial matched service matrix has six A/A plus 48 comparison processes.
+Four-worker native 1-MB analysis medians change 218.497 → 215.089 ms;
+composition 313.262 → 308.019 ms. Compatibility changes
+105.382 → 103.219 ms; this does not establish repair of its older cross-binary
+cost or satisfy the full acceptance campaign. At 0/1/2 workers native analysis
+changes 371.982 → 368.837, 347.865 → 343.409 and 243.139 → 239.862 ms.
+
+Because initial 100-kB service cells look slower, twelve native A/A controls and
+twelve additional paired processes recheck those cells after all tests finish.
+The prose repeat medians are 31.490 → 31.326 ms; its six-pair pooled medians
+are both 31.441 ms, with mixed signs. The code repeat is
+8.192 → 8.323 ms; all six code pairs are slower, with a median paired cost
+of 0.150 ms (1.82%). Keep this explicit tradeoff: the small code service remains
+under its existing 10-ms ceiling, while measured normal parsers and large
+native services benefit. Do not claim a universal speedup or no regressions.
+No inputs, quotas, validation rules or ceilings change.
+
+**Retain stage 1 as a complete storage cohort.** The 102-process packet contains
+24 normal parser processes, 54 initial flagged service processes and 24 small-case
+checks. It is not a full release campaign. An execution-script directory collision
+after the 50 reports is corrected before any service timing begins; prior tests
+and reports remain retained. Matching interposers and source/pin/driver/private
+product hashes verify before/after. All observed focused service RSS ceilings pass.
+
+The qualified source archive is
+`72cfe4b589c0fee7a18e633d0aeda74b1b090486e53767b3cbe42e857e5539ef`
+(325 inputs). Result archive SHA-256:
+`7fdd7bfb5b4fccb4e33db0b20100bf205de13192e88b783dcbb36a91b8ab07f0`;
+all 882 archived file hashes verify locally, including 64 exact parser/HTML
+comparisons and 50 original reports. Raw evidence stays under ignored
+`.artifacts/parser-techniques/`. No Mac builds/tests run; API/DocC/minimum-Swift/
+race and full release acceptance retain their separate open scope.
+
+## Stage 2: private draft and validated boundaries
+
+Prepared separately while stage 1 is frozen; not yet active. Adapt the own draft
+implementation to the current token arena and both parser/probe loops. Only the
+built-in CommonMark path without custom block rules, pre-inline transforms or
+inline-rule callbacks may defer block-text decoding and avoid publishing an
+intermediate `Document`. A complete check still precedes every returned snapshot
+and any post-inline callback. Other selected callbacks keep the validated route.
+
+The draft is immutable. Replacing nodes drops any previously validated snapshot;
+`build()` always performs complete validation. Reuse an existing validated tree
+only when its node order, rendering policy and code-info/text contents make the
+ordinary inline rebuild a true no-op. Preserve token owners and canonicalization
+after legal reordered transforms. New tests must reject invalid final drafts and
+check decoded, validated documents on both callback boundaries. Do not remove
+UTF-8 repair or general array checks as part of this stage.
+
+## Remaining gates
+
+The note's claimed percentages and C ratios are not acceptance predictions.
+Fresh platform/minimum-Swift/API/DocC/race and full exact-source release gates
+retain their original scope and approval requirements. Do not raise ceilings,
+change fixtures or treat parser-only timings as composed-service acceptance.

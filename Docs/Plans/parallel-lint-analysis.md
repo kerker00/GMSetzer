@@ -259,6 +259,19 @@ fresh Mac/TSan/Swift-6.2/DocC/API, device and concurrent-request acceptance when
 resources permit. The approved native 5-MB limitation is not a passed full-input
 gate or a reason to alter frozen inputs/ceilings. Prototype commits remain branch
 work, not a published 1.1 release.
+The owner's subsequent parser-techniques request explicitly broadens the next
+source work beyond lint-only optimization. Follow the [parser integration plan](parser-techniques.md):
+selectively port the existing own throughput work, preserve public/final and
+callback validation, qualify new source on PowerG5, and keep old M2 estimates
+separate from current composed-service results. The first bounded-storage cohort
+is retained: 128 → 112-byte Node stride, 661 normal Release/Debug and 662 flagged
+Release tests, 64 exact parser/HTML comparisons and 50 original reports. A
+102-process packet measures normal CommonMark 1 MB at 36.340 → 34.963 ms;
+native four-worker analysis/composition at 218.497 → 215.089 /
+313.262 → 308.019 ms. Repeated small-code cost is +0.150 ms (1.82%), below its
+10-ms ceiling; no universal gain or completed acceptance is claimed. All 882
+archive hashes verify. The next private-draft stage is prepared separately. Existing resource, publication and
+full-campaign approval constraints remain.
 Historical checkpoints below retain their original observation dates.
 Prepared on 18 December 2026 for a new session. Project documentation is English;
 communicate with the owner in German. This file is the restart entry point.
