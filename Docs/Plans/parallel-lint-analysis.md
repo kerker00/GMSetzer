@@ -229,6 +229,18 @@ source/pins/driver/products remain unchanged. No builds or test-suite reruns;
 no Mac builds/tests.
 Next investigate bounded line-table ownership/access, then exact outputs and
 unprofiled service benefit. See the [CPU-sampling packet](analysis-phases.md#native-service-cpu-sampling--21-december-2026).
+The bounded borrowed line-table lookup is now retained behind the existing
+lint prototype flag (`2fe52295`, 324 inputs); default lookup source is unchanged.
+Warm generated code skips the owned getter/release. Six pairs per native 1-MB
+service / four workers give median paired changes of −1.38 / −1.97 ms
+(about 0.6%), with five improving pairs each. The 78-process packet includes
+18 A/A controls; mixed pairs and noise limit attribution. Qualification passes
+37 focused Release / 21 Debug, 658 flagged Release / 657 normal Debug
+library/spec tests, three normal tool controls and 50 original report hashes.
+All 686 archive hashes and final identities verify; RSS ceilings are preserved.
+No Mac builds/tests run. Both 200-ms targets and compatibility cost attribution
+remain open. Next inspect CPU-supported node-child access/callers; preserve all
+output, worker and acceptance constraints. See the [borrowed lookup packet](analysis-phases.md#borrowed-line-table-lookup-trial--21-december-2026).
 Historical checkpoints below retain their original observation dates.
 Prepared on 18 December 2026 for a new session. Project documentation is English;
 communicate with the owner in German. This file is the restart entry point.

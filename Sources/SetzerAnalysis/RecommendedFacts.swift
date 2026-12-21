@@ -369,6 +369,16 @@ final class RecommendedFacts {
     }
 
     private var lineStorage: [LintLine]?
+#if GMSETZER_LINT_PROTOTYPE
+    /// Borrow the already materialized table for a lookup, without returning
+    /// an owned array from the general-purpose lines getter on every query.
+    private var lookupLines: [LintLine] {
+        _read {
+            if lineStorage == nil { _ = lines }
+            yield lineStorage!
+        }
+    }
+#endif
     var lines: [LintLine] {
         if let lineStorage { return lineStorage }
 #if GMSETZER_ANALYSIS_PROBE
@@ -568,7 +578,11 @@ final class RecommendedFacts {
         String(decoding: document.source[range.lowerBound..<range.upperBound], as: UTF8.self)
     }
     func line(containing offset: Int) -> LintLine {
+#if GMSETZER_LINT_PROTOTYPE
+        let values = lookupLines
+#else
         let values = lines
+#endif
         var low = 0, high = values.count
         while low < high {
             let mid = (low + high) / 2

@@ -1925,6 +1925,19 @@ predicted wall-time savings. Three original reports and all 157 archive hashes
 verify. No source changes, builds, test reruns or Mac builds/tests; both 200-ms
 targets remain open. Next investigate repeated line-table ownership/access with
 exact output and unprofiled service qualification. See the [CPU-sampling packet](Plans/analysis-phases.md#native-service-cpu-sampling--21-december-2026).
+The subsequent borrowed line-table lookup (`2fe52295`, 324 inputs) is retained
+behind `GMSETZER_LINT_PROTOTYPE`; normal builds keep the original path. It
+borrows the existing cache for binary search, preserving cold materialization,
+offsets and bounds, with no new cache or public API. Warm Release code bypasses
+the owned getter and its release. Across six native four-worker pairs, analysis
+and composition improve in five pairs each; median paired differences are
+−1.38 / −1.97 ms (about 0.6%). The 78-process packet includes 18 A/A controls;
+noise and opposite pairs preclude a precise causal or universal speedup claim.
+Qualification passes 37 focused Linux Release / 21 Debug, 658 flagged Release /
+657 normal Debug library/spec tests, three normal tool controls and 50 original
+reports; all 686 archive hashes verify, with RSS ceilings preserved. No Mac
+builds/tests run; other deferred gates and both 200-ms targets remain open.
+Next investigate node-child access using its CPU callers. See the [borrowed lookup packet](Plans/analysis-phases.md#borrowed-line-table-lookup-trial--21-december-2026).
 The 12 original measured time failures and fresh
 off-control precision qualification remain acceptance work.
 Recheck affected frozen cases after fixes; do not change inputs or approved ceilings

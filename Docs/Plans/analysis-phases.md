@@ -2206,3 +2206,84 @@ all 157 archived file hashes verify locally. Next test a bounded way to reduce
 repeated line-table ownership/access, preserving offsets, line endings, lazy
 preparation, cancellation and all report semantics; retain it only after exact
 output comparison and unprofiled service measurements.
+
+
+## Borrowed line-table lookup trial — 21 December 2026
+
+The CPU samples place `RecommendedFacts.line(containing:)` at roughly 4–5% of
+native process cycles, spread across table, paragraph-indent, list and boundary
+rules. The candidate adds a private borrowing `_read` accessor for the existing
+optional line table, used only by the binary-search lookup and only with
+`GMSETZER_LINT_PROTOTYPE`. Cold lookup still materializes through the unchanged
+`lines` getter; byte ranges, CR/LF/CRLF handling, final empty-line behavior and
+lookup comparison/clamping stay unchanged. No new cache, pointer access,
+reference representation, dependency, public API or callback is introduced.
+Worker-local ownership and prepared COW facts remain unchanged. The nonprototype
+source path is verified identical after removing the guarded candidate blocks.
+A borrowed accessor permits ownership optimization; it does not prove that the
+compiler removes a retain/release or establish useful latency savings.
+
+Three independent expected-offset tests cover mixed endings and UTF-8 bytes,
+empty/unterminated documents, boundary/out-of-range queries and isolation from
+owned array views and other documents. The trial archive is
+`2fe52295f06109c7c07392cba13aad8d41ec0479f1b5e694105ef64ef459ac62`
+(324 inputs), compared with the qualified `c6d6e9e` / `6bde4999` baseline.
+Raw inputs and work remain in ignored `.artifacts/line-lookup/`. Linux
+qualification passes 37 focused Release / 21 Debug tests, 658 flagged Release /
+657 normal Debug library/spec tests and three normal tool controls. Fifty full
+reports match independent original hashes, including 45 candidate worker/control
+combinations. The first six A/A plus 48 paired-case processes are complete.
+Three-process median native four-worker analysis changes 219.283 → 218.104 ms;
+composition 314.573 → 313.262 ms. Each has a pair in the opposite direction.
+This small initial result needs focused repeatability checks before retention.
+
+The matched Release disassembly confirms that a warm candidate lookup branches
+past the `lines` getter and its `swift_release`; the baseline calls the getter
+unconditionally and releases its owned array after the search. Cold candidate
+lookup still uses that getter. This establishes the intended generated-code
+change for these Swift 6.4.3 products, not a universal optimizer guarantee or
+causal attribution of every cross-binary timing difference.
+
+Twelve additional native A/A controls and twelve paired processes for the two
+1-MB services complete after all functional qualification has finished. Inputs,
+binaries, matching interposer, controls and caps remain unchanged. The entire
+packet has **78 unprofiled processes: 18 A/A controls and 60 comparisons**.
+The additional A/A analysis label medians are both 219.677 ms; composed labels
+are 315.097 / 316.408 ms. Their process-p50 ranges overlap the measured effect;
+A/A is variability evidence, not a significance test. Initial compatibility A/A
+label medians differ by 2.097 ms, so the small compatibility candidate difference
+cannot establish repair of its earlier cross-binary cost.
+
+| Native 1-MB service, four workers | Initial baseline / candidate medians | Repeat baseline / candidate medians | Median paired delta over six pairs |
+| --- | ---: | ---: | ---: |
+| analysis | 219.283 / 218.104 ms | 220.201 / 218.235 ms | −1.38 ms (−0.63%) |
+| composed | 314.573 / 313.262 ms | 315.884 / 313.786 ms | −1.97 ms (−0.62%) |
+
+Five of six pairs improve for each native service, including all three additional
+pairs. The initial remaining medians are 31.392 → 31.130 ms for native prose
+composition at 100 kB, 8.155 → 8.163 ms for native code composition at 100 kB,
+and 104.399 → 103.547 ms for compatibility at 1 MB. Native analysis at zero/one/
+two workers changes 376.439 → 373.555, 347.603 → 347.079 and
+243.270 → 243.663 ms. This is a small directional benefit in the measured
+native four-worker services, with mixed individual pairs and meaningful noise;
+no universal speedup, formal statistical significance or precise ownership-only
+wall-time attribution is claimed. All observed RSS ceilings pass (512 MiB at
+1 MB, 256 MiB at 100 kB).
+
+**Retain the private borrowing lookup behind the existing lint prototype flag**,
+with the three offset regressions. Its warm generated path changes as intended
+and the small native service benefit repeats; the 200-ms goals and compatibility
+cost attribution remain open. No new cache or representation experiment is
+retained. Before another broad ownership change, follow the CPU evidence for
+node-child access and its actual callers, with the same exact-output and
+unprofiled service gates.
+
+Source/pin/driver/private-product checks pass after both cohorts. All 324 local
+inputs still match the frozen candidate. Fifty original report hashes and all
+686 archived file hashes verify locally. Archive SHA-256:
+`53c58274e087b1e285cba849e0572f5a66d14c8fe8192b1a80320fb60525456b`.
+Raw measurements, source archives, scripts and disassembly stay under ignored
+`.artifacts/line-lookup/`; local derived summaries and their SHA-256 manifest
+record the paired calculations. Normal builds retain the original lookup path.
+No Mac builds/tests run; fresh Mac/TSan/DocC/API/minimum-platform and the full
+release campaign remain deferred or open.
