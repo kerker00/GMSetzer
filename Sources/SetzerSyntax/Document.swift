@@ -366,6 +366,14 @@ public struct Document: Sendable {
     /// Validated flat storage. Follow child/sibling links for tree order; array
     /// indices are snapshot-local and are not a persistent document identity.
     public let nodes: [Node]
+    // Keep scalar inspection in the syntax module so callers need not own a
+    // whole Node and its payload merely to read its metadata. Array indexing
+    // retains the same bounds checks; no unchecked storage is exposed.
+    package func nodeKind(at index: Int) -> NodeKind { nodes[index].kind }
+    package func nodeRange(at index: Int) -> SourceRange { nodes[index].range }
+    package func firstChild(of index: Int) -> Int? { nodes[index].firstChild }
+    package func nextSibling(of index: Int) -> Int? { nodes[index].nextSibling }
+
     /// Source-located runtime/depth findings accumulated while parsing/transformation.
     public private(set) var diagnostics: [ParseDiagnostic]
     /// nil means syntax collection was disabled; [] is a collected empty table.

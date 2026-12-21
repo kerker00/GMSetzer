@@ -14,7 +14,7 @@ enum LintHTMLFacts {
         var result: [LintHTMLElement] = []
         var raw: String?
         let nodes = (facts.nodes(.htmlBlock) + facts.nodes(.htmlInline)).sorted {
-            facts.document.nodes[$0].range.lowerBound < facts.document.nodes[$1].range.lowerBound
+            facts.document.nodeRange(at: $0).lowerBound < facts.document.nodeRange(at: $1).lowerBound
         }
         for node in nodes {
             if case .htmlBlock(let block) = facts.document.nodes[node].data,

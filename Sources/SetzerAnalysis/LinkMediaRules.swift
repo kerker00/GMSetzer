@@ -5,7 +5,7 @@ extension RecommendedRule {
         let source = facts.document.source
         let includesDefinitions = [.linkTitleStyle, .linkDestinationWhitespace, .linkConfusables].contains(id)
         let values = (facts.linkSource.media + (includesDefinitions ? facts.linkSource.definitions : [])).sorted {
-            facts.document.nodes[$0.node].range.lowerBound < facts.document.nodes[$1.node].range.lowerBound
+            facts.document.nodeRange(at: $0.node).lowerBound < facts.document.nodeRange(at: $1.node).lowerBound
         }
         let labels = id == .referenceLikeURL ? Set(facts.references.definitions.map(\.label)) : []
         let confusables = id == .linkConfusables ? setting.options.strings("characters") : []

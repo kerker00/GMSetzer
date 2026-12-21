@@ -49,7 +49,7 @@ struct FootnoteParagraphGeometry {
         var nodes: [Int] = [], ancestor = facts.parents[paragraph], footnote = false
         while ancestor > 0 {
             try budget.step()
-            let kind = facts.document.nodes[ancestor].kind
+            let kind = facts.document.nodeKind(at: ancestor)
             if kind == NodeKind("footnotes.definition") { footnote = true }
             if kind == NodeKind("footnotes.definition") || kind == .listItem || kind == .taskListItem || kind == .blockQuote {
                 nodes.append(ancestor)

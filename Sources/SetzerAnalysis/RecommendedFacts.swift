@@ -123,7 +123,7 @@ final class RecommendedFacts {
             if case .custom = node.data, node.kind != NodeKind("footnotes.definition") { continue }
             let start = pending.count
             var child = node.firstChild
-            while let next = child { pending.append((next, index)); child = document.nodes[next].nextSibling }
+            while let next = child { pending.append((next, index)); child = document.nextSibling(of: next) }
             pending[start...].reverse()
         }
         indices = result; self.parents = parents; byKind = table
@@ -277,8 +277,8 @@ final class RecommendedFacts {
 #endif
         let all = document.nodes
         let regions = LintProtectedRegions(
-            code: LintRanges((nodes(.codeBlock) + nodes(.code)).map { document.nodes[$0].range }),
-            html: LintRanges((nodes(.htmlBlock) + nodes(.htmlInline)).map { document.nodes[$0].range }),
+            code: LintRanges((nodes(.codeBlock) + nodes(.code)).map { document.nodeRange(at: $0) }),
+            html: LintRanges((nodes(.htmlBlock) + nodes(.htmlInline)).map { document.nodeRange(at: $0) }),
             opaque: LintRanges(indices.compactMap { index -> SourceRange? in
                 let node = all[index]
                 if case .custom = node.data, node.kind != NodeKind("footnotes.definition") { return node.range }
@@ -355,8 +355,8 @@ final class RecommendedFacts {
         let spans = LintSpans.merged(nodes(.text).flatMap { index -> [SourceRange] in
             var at = parents[index]
             while at > 0, document.nodes[at].data.role == .inline {
-                if document.nodes[at].kind == .link {
-                    let start = document.nodes[at].range.lowerBound
+                if document.nodeKind(at: at) == .link {
+                    let start = document.nodeRange(at: at).lowerBound
                     if start >= document.source.count || document.source[start] != 91 { return [] }
                 }
                 at = parents[at]

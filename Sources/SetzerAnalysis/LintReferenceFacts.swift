@@ -46,9 +46,9 @@ struct LintReferenceFacts: Sendable {
             let projection = LintProjection(document, node: group), bytes = projection.bytes
             var protected: [Int: Int] = [:], resolved: [Int: Int] = [:]
             pending.removeAll(keepingCapacity: true)
-            var nextChild = document.nodes[group].firstChild
+            var nextChild = document.firstChild(of: group)
             while let child = nextChild {
-                pending.append(child); nextChild = document.nodes[child].nextSibling
+                pending.append(child); nextChild = document.nextSibling(of: child)
             }
             while let child = pending.popLast() {
                 let value = document.nodes[child]
@@ -72,7 +72,7 @@ struct LintReferenceFacts: Sendable {
                 // walk, including reference images inside outer inline links.
                 var nextChild = value.firstChild
                 while let descendant = nextChild {
-                    pending.append(descendant); nextChild = document.nodes[descendant].nextSibling
+                    pending.append(descendant); nextChild = document.nextSibling(of: descendant)
                 }
             }
             // Preserve protection's precedence at equal starts. The scan only

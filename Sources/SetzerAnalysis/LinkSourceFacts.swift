@@ -106,9 +106,9 @@ struct LintLinkFacts: Sendable {
     let media: [LintLinkSource]
     let definitions: [LintLinkSource]
     init(_ facts: RecommendedFacts) {
-        media = (facts.nodes(.link) + facts.nodes(.image)).sorted { facts.document.nodes[$0].range.lowerBound < facts.document.nodes[$1].range.lowerBound }
+        media = (facts.nodes(.link) + facts.nodes(.image)).sorted { facts.document.nodeRange(at: $0).lowerBound < facts.document.nodeRange(at: $1).lowerBound }
             .map { LintLinkSource(facts, node: $0) }
-        definitions = facts.nodes(.referenceDefinition).sorted { facts.document.nodes[$0].range.lowerBound < facts.document.nodes[$1].range.lowerBound }
+        definitions = facts.nodes(.referenceDefinition).sorted { facts.document.nodeRange(at: $0).lowerBound < facts.document.nodeRange(at: $1).lowerBound }
             .map { LintLinkSource(facts, node: $0, definition: true) }
     }
 }

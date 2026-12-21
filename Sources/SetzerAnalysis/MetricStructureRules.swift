@@ -46,7 +46,7 @@ extension RecommendedRule {
                 for cell in facts.document.children(of: row) {
                     guard !sink.isCancelled() else { throw LintStop.cancelled }
                     let count = facts.text(cell).count
-                    if count > maximum { try emit(facts.document.nodes[cell].range, setting: setting, sink: &sink,
+                    if count > maximum { try emit(facts.document.nodeRange(at: cell), setting: setting, sink: &sink,
                                                  arguments: ["actual": .integer(count), "maximum": .integer(maximum), "unit": .string("cell-graphemes")]) }
                 }
             }
@@ -62,7 +62,7 @@ extension RecommendedRule {
         for section in sections.sections {
             try budget.step()
             if !sections.hasContent(section, subsections: subsections) {
-                try emit(facts.document.nodes[section.heading].range, setting: setting, sink: &sink,
+                try emit(facts.document.nodeRange(at: section.heading), setting: setting, sink: &sink,
                          arguments: ["section": .string(section.title)])
             }
         }
@@ -136,7 +136,7 @@ extension RecommendedRule {
                 try budget.step()
                 let at = MetricFacts.lowerBound(values, blocks.lowerBound)
                 if at == values.count || values[at] >= blocks.upperBound {
-                    try emit(facts.document.nodes[section.heading].range, setting: setting, sink: &sink,
+                    try emit(facts.document.nodeRange(at: section.heading), setting: setting, sink: &sink,
                              arguments: ["section": .string(section.title), "required": .string(index < required.count ? required[index] : patterns[index - required.count])])
                 }
             }
@@ -162,12 +162,12 @@ extension RecommendedRule {
             var ancestor = parent, inList = false
             while ancestor > 0 {
                 try budget.step()
-                if document.nodes[ancestor].kind == .listItem || document.nodes[ancestor].kind == .taskListItem { inList = true }
+                if document.nodeKind(at: ancestor) == .listItem || document.nodeKind(at: ancestor) == .taskListItem { inList = true }
                 ancestor = facts.parents[ancestor]
             }
             if inList && !setting.options.flag("list_items") { continue }
-            var previous = document.nodes[parent].firstChild
-            while let priorIndex = previous, let nextIndex = document.nodes[priorIndex].nextSibling {
+            var previous = document.firstChild(of: parent)
+            while let priorIndex = previous, let nextIndex = document.nextSibling(of: priorIndex) {
                 previous = nextIndex
                 guard !sink.isCancelled() else { throw LintStop.cancelled }
                 let prior = document.nodes[priorIndex], next = document.nodes[nextIndex]
@@ -217,7 +217,7 @@ extension RecommendedRule {
             var ancestor = facts.parents[paragraph], baseline = 0
             while ancestor > 0 {
                 try budget.step()
-                if document.nodes[ancestor].kind == .listItem || document.nodes[ancestor].kind == .taskListItem {
+                if document.nodeKind(at: ancestor) == .listItem || document.nodeKind(at: ancestor) == .taskListItem {
                     if let cached = baselines[ancestor] { baseline = cached; break }
                     let item = document.nodes[ancestor], line = facts.line(containing: item.range.lowerBound)
                     var at = item.range.lowerBound == 0 && source.starts(with: [0xEF, 0xBB, 0xBF]) ? 3 : item.range.lowerBound

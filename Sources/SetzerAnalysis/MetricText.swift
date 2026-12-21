@@ -172,7 +172,7 @@ struct MetricText: Sendable {
                 default:
                     let start = pending.count
                     var child = value.firstChild
-                    while let item = child { pending.append(item); child = document.nodes[item].nextSibling }
+                    while let item = child { pending.append(item); child = document.nextSibling(of: item) }
                     pending[start...].reverse()
                 }
             }

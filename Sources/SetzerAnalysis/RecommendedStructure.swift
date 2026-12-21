@@ -42,15 +42,15 @@ extension RecommendedRule {
 
     func trailing(_ facts: RecommendedFacts, _ setting: LintEffectiveRule, _ sink: inout LintSink) throws {
         let source = facts.document.source
-        let code = LintRanges(facts.nodes(.codeBlock).map { facts.document.nodes[$0].range })
-        let html = LintRanges((facts.nodes(.htmlBlock) + facts.nodes(.htmlInline)).map { facts.document.nodes[$0].range })
+        let code = LintRanges(facts.nodes(.codeBlock).map { facts.document.nodeRange(at: $0) })
+        let html = LintRanges((facts.nodes(.htmlBlock) + facts.nodes(.htmlInline)).map { facts.document.nodeRange(at: $0) })
         let opaque = LintRanges(facts.indices.compactMap { index -> SourceRange? in
             let node = facts.document.nodes[index]
             if case .custom = node.data, node.kind != NodeKind("footnotes.definition") { return node.range }
             return nil
         })
-        let lists = LintRanges((facts.nodes(.listItem) + facts.nodes(.taskListItem)).map { facts.document.nodes[$0].range })
-        let hardBreaks = LintRanges(facts.nodes(.hardBreak).map { facts.document.nodes[$0].range })
+        let lists = LintRanges((facts.nodes(.listItem) + facts.nodes(.taskListItem)).map { facts.document.nodeRange(at: $0) })
+        let hardBreaks = LintRanges(facts.nodes(.hardBreak).map { facts.document.nodeRange(at: $0) })
         let permitted = setting.options.integer("br_spaces")
         for line in facts.lines {
             guard !sink.isCancelled() else { throw LintStop.cancelled }

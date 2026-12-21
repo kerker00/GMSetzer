@@ -20,7 +20,7 @@ struct LintHeadingAnchors {
             if let id = element.attributes["id"] { try append(id) }
             if element.name == "a", let name = element.attributes["name"] { try append(name) }
         }
-        for index in facts.nodes(.heading) where !excluding.intersects(facts.document.nodes[index].range) {
+        for index in facts.nodes(.heading) where !excluding.intersects(facts.document.nodeRange(at: index)) {
             if isCancelled() { throw LintStop.cancelled }
             let title = facts.text(index)
             let base = policy.slug(title)

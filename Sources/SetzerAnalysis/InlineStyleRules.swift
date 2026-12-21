@@ -121,7 +121,7 @@ extension RecommendedRule {
         var first: [UInt8]?
         for index in facts.nodes(kind) {
             guard !sink.isCancelled() else { throw LintStop.cancelled }
-            let range = facts.document.nodes[index].range
+            let range = facts.document.nodeRange(at: index)
             let width = kind == .strong ? 2 : kind == .emphasis ? 1 : (range.count >= 4 && source[range.lowerBound + 1] == 126 ? 2 : 1)
             guard range.count >= width * 2 else { continue }
             let open = SourceRange(range.lowerBound, range.lowerBound + width), close = SourceRange(range.upperBound - width, range.upperBound)
@@ -196,7 +196,7 @@ extension RecommendedRule {
     func breakSpaceItem(_ facts: RecommendedFacts, _ setting: LintEffectiveRule, _ sink: inout LintSink, index: Int) throws {
         guard !sink.isCancelled() else { throw LintStop.cancelled }
         let source = facts.document.source
-        let range = facts.document.nodes[index].range, line = facts.line(containing: range.lowerBound)
+        let range = facts.document.nodeRange(at: index), line = facts.line(containing: range.lowerBound)
         if id == .hardBreakSpaces {
             let spaces = SourceRange(range.lowerBound, line.end), wanted = setting.options.integer("spaces")
             guard spaces.count > wanted, source[spaces.lowerBound..<spaces.upperBound].allSatisfy({ $0 == 32 }) else { return }
@@ -205,7 +205,7 @@ extension RecommendedRule {
         } else {
             var ancestor = facts.parents[index]
             while ancestor > 0, facts.document.nodes[ancestor].data.role == .inline { ancestor = facts.parents[ancestor] }
-            guard ancestor > 0, facts.document.nodes[ancestor].kind == .paragraph else { return }
+            guard ancestor > 0, facts.document.nodeKind(at: ancestor) == .paragraph else { return }
             var start = line.end
             while start > line.start, HeadingATX.space(source[start - 1]) { start -= 1 }
             let gap = SourceRange(start, line.end)
@@ -253,10 +253,10 @@ extension RecommendedRule {
             guard case .text(let text) = facts.document.nodes[index].data else { continue }
             var at = facts.parents[index], marked = false
             while at > 0, facts.document.nodes[at].data.role == .inline {
-                if [.emphasis, .strong].contains(facts.document.nodes[at].kind) { marked = true }
+                if [.emphasis, .strong].contains(facts.document.nodeKind(at: at)) { marked = true }
                 at = facts.parents[at]
             }
-            guard at > 0, facts.document.nodes[at].kind == .paragraph else { continue }
+            guard at > 0, facts.document.nodeKind(at: at) == .paragraph else { continue }
             var count = 0
             for scalar in text.unicodeScalars {
                 let value = scalar.value
@@ -272,7 +272,7 @@ extension RecommendedRule {
             guard !sink.isCancelled() else { throw LintStop.cancelled }
             let value = metrics[paragraph]!, threshold = value.total / 100 * limit + value.total % 100 * limit / 100
             if value.total >= setting.options.integer("minimum_characters"), value.marked > threshold {
-                try emit(facts.document.nodes[paragraph].range, setting: setting, sink: &sink,
+                try emit(facts.document.nodeRange(at: paragraph), setting: setting, sink: &sink,
                          arguments: ["emphasized": .integer(value.marked), "total": .integer(value.total), "maximum": .integer(limit)])
             }
         }

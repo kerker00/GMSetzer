@@ -457,7 +457,7 @@ final class LintWalk {
         if nodesByKind == nil {
             var table: [NodeKind: [Int]] = [:]
             for index in DocumentTraversal(document, includeCustomContent: false) {
-                table[document.nodes[index].kind, default: []].append(index)
+                table[document.nodeKind(at: index), default: []].append(index)
             }
             nodesByKind = table
         }

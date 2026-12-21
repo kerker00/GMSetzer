@@ -2430,3 +2430,98 @@ all 623 archived file hashes verify locally, including all 56 original reports.
 Raw work stays under ignored `.artifacts/lint-sibling-arrays/`. No Mac builds/
 tests, minimum-Swift, TSan, DocC/API, device/concurrent-request or full release
 acceptance is inferred. Production adoption, merge and publication remain open.
+
+
+## Current-source node metadata profile and read trial — 21 December 2026
+
+A fresh CPU packet qualifies profiling source `48fe3a2` / archive `abb80ad3`
+(326 inputs), using its preserved qualified service products and matching
+interposer. No source transfer/build, tests, installation, kernel change or Mac
+execution is needed for sampling. Nine user-only `cycles:u` captures (199 Hz,
+16-KiB DWARF stacks) cover the same three 1-MB services, three repeats, four
+requested workers. Three original reports and source/pin/driver/private-product
+identities verify. All 155 result-archive file hashes verify locally; archive
+SHA-256:
+`75f1369214154e9529f01f83bb423b400d8af3c52edd1e4955e901baa61392e0`.
+Raw captures and the local analysis recipe stay under ignored
+`.artifacts/cpu-profile-current/`.
+
+The selected benchmark PIDs contain 14,552 samples with zero reported losses.
+Median stack depths are 15–16; one single-frame sample, 3.8–6.7% unresolved
+leaf cycles and async/unwind/root boundaries limit attribution. Inspect the
+benchmark PIDs rather than folding driver/startup processes into rule cost.
+Median CPU shares across three repeats are:
+
+| Service | retain/release self | owned Node-array getter self | children family inclusive |
+| --- | ---: | ---: | ---: |
+| Native analysis | 15.12% | 6.29% | 0.86% |
+| Native composed | 14.88% | 5.95% | 3.32% |
+| Compatibility analysis | 11.97% | 6.97% | 1.99% |
+
+These are CPU shares, not predicted wall-time savings. Historical child-family
+profiles span intervening changes; they are not a paired attribution to the last
+caller cohort. The remaining composed child work includes footnote scans.
+Node-array element copying is spread across many scalar-read callers, while
+full payload reads and finding/projection ownership also remain. Do not retry
+the unchanged earlier child-link borrowing helper or rejected message layouts.
+
+The retained metadata-read cohort adds four package-private Document readers for
+kind, source range, first child and next sibling. Their ordinary checked array
+indexing stays inside SetzerSyntax; no unsafe pointer, unchecked index, storage
+change, public API or relaxed validation is introduced. Mechanically replace
+142 matching scalar-only expressions across 40 analysis files, preserving each
+receiver/index expression and all control flow. Leave full Node/payload reads
+and nested index expressions untouched. A script verifies each resulting
+analysis file equals exactly that transformation of the baseline; every other
+source input remains unchanged apart from the four Syntax readers.
+
+Candidate archive SHA-256:
+`ff96a9b58e9cf68042013ddcbb97cccf190e098cd2e6e68a6780d86227b64373`
+(326 inputs, 41 runtime files changed). Fresh matching service products, the
+existing focused controls, code-generation inspection, six pilot reports/processes and the complete focused qualification
+now pass. Range/link helper code contains direct field loads, explicit negative
+and upper-bound checks and traps; no owned Node-array getter or
+`swift_retain`/`swift_release` entry calls appear in these scalar helpers.
+Returning a custom kind still owns its name as required. No test mirroring a
+trivial getter is added: existing noncanonical sibling, reference, list, metric,
+arbitrary-byte and full-suite fixtures qualify behavior.
+
+The 34 focused prototype Debug tests pass, along with 29 Release / 18 Debug tool
+tests, five analysis-recorder tests and three normal default controls. Normal
+Release and Debug each pass 666 library/spec tests (653 + 13), keeping all
+652 CommonMark and 672 GFM IDs protected. Fifty-six full reports match the
+independently frozen original hashes, including worker/headings variants.
+Source/pin/driver/private-product checks and equal interposer hashes verify
+before/after. The unchanged helper outputs and every bound are retained; no
+validation, cancellation, quota, dependency or public 1.x API changes.
+
+Three independent unprofiled comparison processes per arm/cell observe:
+
+| 1-MB service, four requested workers | Baseline (ms) | Candidate (ms) | Median change |
+| --- | ---: | ---: | ---: |
+| Native analysis | 210.895 | 208.404 | −1.18% |
+| Native composed | 304.087 | 301.203 | −0.95% |
+| Compatibility analysis | 101.122 | 99.418 | −1.69% |
+
+All three pairs improve in these cells. Native analysis at 0/1/2 workers is
+360.448 → 357.040, 332.136 → 330.039 and 236.978 → 233.701 ms.
+Small native prose composition is 31.212 → 30.769 ms; code composition is
+8.229 → 8.225 ms, effectively unchanged within run variation, with two opposite
+pairs. All eight cell medians fall, but only 22/24 pairs improve; do not claim a
+universal gain. Six compatibility A/A controls have group medians
+100.991 / 100.925 ms (range 99.090–101.384 ms). The current-source CPU packet
+above precedes this candidate; no fresh post-change CPU attribution or repaired
+historical compatibility/default-adoption gate is claimed.
+
+**Retain the complete checked metadata-read cohort.** Sixty unprofiled processes
+include six pilot processes and the 54-process matrix (six A/A plus 48
+comparisons). All focused RSS ceilings pass; largest observed cell is 377.5 MiB,
+below its 512-MiB ceiling. Reduced copying does not establish a general peak-RSS
+or allocation-count saving. Neither native 200-ms target is closed.
+Result archive SHA-256:
+`af34fd642898a1e3069e5eacbd3a26d6783885c3c031a40c1b575650e72da924`;
+all 627 archived file hashes verify locally under ignored
+`.artifacts/node-scalar-reads/`, including the transformation/codegen/bounds
+proofs and all 56 original reports. No Mac builds/tests, minimum-Swift, TSan,
+DocC/API, device/concurrent-request or full release acceptance is inferred.
+Merge, production adoption and publication remain open.

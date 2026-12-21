@@ -298,6 +298,20 @@ universal gain or completed acceptance is claimed. All frozen RSS ceilings and
 623 archive hashes verify. Source is `abb80ad3` (326 inputs); preserve the
 pre-timing test-selector correction. Both 200-ms targets and the deferred
 platform/adoption/release gates remain open.
+The next [current-source profile/read trial](analysis-phases.md#current-source-node-metadata-profile-and-read-trial--21-december-2026)
+profiles `48fe3a2`: 14,552 selected benchmark samples, no reported loss, three
+original matching reports and 155 verified archive hashes. Owned Node-array
+getters remain a 6–7% self-cost family in that pre-change source. The checked
+metadata-read cohort is retained after transformation/codegen/bounds checks,
+666 normal Release/Debug tests per configuration, 34 focused prototype Debug
+tests, 29 Release / 18 Debug tool tests, five recorder tests and three default
+controls. All 56 original reports match. Sixty unprofiled processes observe
+four-worker native analysis/composition 210.895 → 208.404 /
+304.087 → 301.203 ms and compatibility 101.122 → 99.418 ms. All eight
+medians fall; 22/24 pairs improve, with two opposite tiny code-heavy pairs.
+All frozen RSS ceilings and 627 archive hashes verify. Source is `ff96a9b5`
+(326 inputs). No universal gain, fresh post-change CPU attribution or closed
+200-ms/platform/adoption/release gate is claimed.
 Historical checkpoints below retain their original observation dates.
 Prepared on 18 December 2026 for a new session. Project documentation is English;
 communicate with the owner in German. This file is the restart entry point.

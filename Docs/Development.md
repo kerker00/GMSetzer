@@ -2002,6 +2002,25 @@ of the older compatibility attribution. All RSS ceilings and 623 archive hashes
 verify. The source archive is `abb80ad3` (326 inputs); the linked record retains
 full source/result identities and the pre-timing test-selector correction.
 Both 200-ms targets and the deferred platform/adoption/release gates remain open.
+A [fresh current-source CPU packet](Plans/analysis-phases.md#current-source-node-metadata-profile-and-read-trial--21-december-2026)
+at `48fe3a2` contains 14,552 selected-PID samples, zero reported losses and
+three original matching reports; all 155 archive hashes verify. Node-array
+getter self shares remain about 6–7%, retain/release 12–15%, with unresolved
+leaf/unwind limits and no predicted wall-time saving. The subsequent checked
+package-private metadata-read cohort is retained: four Syntax readers replace
+142 scalar-only accesses in 40 analysis files, with exact transformation and
+field-load/bounds proofs. Normal Release/Debug each pass 666 tests, 34 focused
+prototype Debug tests, 29 Release / 18 Debug tool tests, five recorder tests and
+three default controls pass; all 56 original reports match. A fresh 60-process
+packet observes four-worker native 1-MB analysis 210.895 → 208.404 ms,
+composition 304.087 → 301.203 ms and compatibility 101.122 → 99.418 ms.
+All eight medians fall, 22/24 pairs improve; the tiny code-heavy difference is
+within run variation. All frozen RSS ceilings and 627 archive hashes verify.
+Source is `ff96a9b5` (326 inputs), against profiled `48fe3a2` / `abb80ad3`.
+Bounds, validation, public APIs and dependencies stay unchanged. No general
+allocation/peak-RSS saving, post-change CPU profile, default parallel adoption
+or repaired compatibility acceptance is inferred. Both 200-ms targets and
+fresh platform/full release gates remain open.
 This does not authorize a merge, publication or full acceptance campaign. Consuming-editor UI work stays outside
 this release path.
 

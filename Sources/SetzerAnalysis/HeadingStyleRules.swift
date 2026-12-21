@@ -280,7 +280,7 @@ extension RecommendedRule {
             // Escapes and references decode to different text: not plain data.
             guard !text.isEmpty, Array(text.utf8) == Array(source[first..<contiguous]) else { continue }
             if let final = text.unicodeScalars.last, marks.contains(final) { continue }
-            try emit(document.nodes[emphasis].range, setting: setting, sink: &sink, arguments: ["text": .string(text)])
+            try emit(document.nodeRange(at: emphasis), setting: setting, sink: &sink, arguments: ["text": .string(text)])
         }
     }
 }

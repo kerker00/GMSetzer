@@ -7,8 +7,8 @@ extension RecommendedRule {
         var afterDefinitions: [Int: Int] = [:]
         if id == .finalDefinition {
             for value in facts.linkSource.definitions.reversed() {
-                if let next = facts.document.nodes[value.node].nextSibling {
-                    afterDefinitions[value.node] = facts.document.nodes[next].kind == .referenceDefinition ? afterDefinitions[next] : next
+                if let next = facts.document.nextSibling(of: value.node) {
+                    afterDefinitions[value.node] = facts.document.nodeKind(at: next) == .referenceDefinition ? afterDefinitions[next] : next
                 }
             }
         }
@@ -39,7 +39,7 @@ extension RecommendedRule {
                 }
                 byNode[value.node] = label
             case .finalDefinition:
-                if let next = afterDefinitions[value.node], facts.document.nodes[next].kind != .heading { try emit(range, setting: setting, sink: &sink) }
+                if let next = afterDefinitions[value.node], facts.document.nodeKind(at: next) != .heading { try emit(range, setting: setting, sink: &sink) }
             default: break
             }
         }

@@ -30,9 +30,9 @@ extension RecommendedRule {
             }
         case .tocDirectiveLiteral:
             let tokens = Set(setting.options.strings("directives").map(Self.asciiLowercased))
-            let excluded = LintRanges((facts.nodes(.code) + facts.nodes(.link) + facts.nodes(.image) + facts.nodes(.htmlInline)).map { document.nodes[$0].range }
+            let excluded = LintRanges((facts.nodes(.code) + facts.nodes(.link) + facts.nodes(.image) + facts.nodes(.htmlInline)).map { document.nodeRange(at: $0) }
                 + facts.indices.compactMap { index -> SourceRange? in
-                    if case .custom = document.nodes[index].data { return document.nodes[index].range }
+                    if case .custom = document.nodes[index].data { return document.nodeRange(at: index) }
                     return nil
                 })
             for index in facts.nodes(.paragraph) {
@@ -91,7 +91,7 @@ extension RecommendedRule {
         if id == .inlineHTML {
             let allowed = Set(setting.options.strings("allowed_elements").map(Self.asciiLowercased))
             let tableAllowed = Set(setting.options.strings("table_allowed_elements").map(Self.asciiLowercased))
-            let tables = LintRanges(facts.nodes(.table).map { facts.document.nodes[$0].range })
+            let tables = LintRanges(facts.nodes(.table).map { facts.document.nodeRange(at: $0) })
             for element in setting.profile == .markdownlint ? LintHTMLFacts.elements(facts, protectingRawText: false) : facts.html {
                 guard !sink.isCancelled() else { throw LintStop.cancelled }
                 if allowed.contains(element.name) || (tables.contains(element.range) && tableAllowed.contains(element.name)) { continue }

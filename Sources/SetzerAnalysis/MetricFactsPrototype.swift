@@ -30,7 +30,7 @@ extension MetricFacts {
 
         let document = facts.document
         let roots = (facts.nodes(.paragraph) + facts.nodes(.heading) + facts.nodes(.tableCell)).sorted {
-            let a = document.nodes[$0].range.lowerBound, b = document.nodes[$1].range.lowerBound
+            let a = document.nodeRange(at: $0).lowerBound, b = document.nodeRange(at: $1).lowerBound
             return a == b ? $0 < $1 : a < b
         }
         guard roots.count <= 100_000 else { throw LintUnsupportedSyntax(.metricBlockLimit) }

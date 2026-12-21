@@ -53,14 +53,14 @@ extension CompletionRule {
                             try workspace.poll()
                             guard workspace.byKey[input] != nil else { throw LintUnsupportedSyntax(.missingCatalogParse, arguments: ["document": .string(input.rawValue)]) }
                             let source = workspace.facts(input), excluded = try source.generatedRegions(isCancelled: sink.isCancelled).ranges
-                            guard let heading = source.nodes(.heading).first(where: { source.parents[$0] == 0 && !excluded.intersects(source.document.nodes[$0].range) }) else {
+                            guard let heading = source.nodes(.heading).first(where: { source.parents[$0] == 0 && !excluded.intersects(source.document.nodeRange(at: $0)) }) else {
                                 throw LintUnsupportedSyntax(.missingCatalogTitle, arguments: ["document": .string(input.rawValue)])
                             }
                             let title = try Self.generatedLabel(source.text(heading))
                             let line = "- [" + title + "](" + (try Self.relativeDestination(from: key, to: input)) + ")"
                             bytes += line.utf8.count + ending.count
                             guard bytes <= 1_000_000 else { throw LintUnsupportedSyntax(.catalogOutputLimit) }
-                            lines.append(line); related.append(.init(document: input, location: .source(source.document.nodes[heading].range)))
+                            lines.append(line); related.append(.init(document: input, location: .source(source.document.nodeRange(at: heading))))
                         }
                         expected = Self.generatedLines(lines, ending: ending)
                     } else if kind == .include {
@@ -112,7 +112,7 @@ extension CompletionRule {
         guard anchors.complete else { throw LintUnsupportedSyntax(.declinedTocSlug) }
         let minimum = setting.options.integer("minimum_level"), maximum = setting.options.integer("maximum_level")
         var lines: [String] = [], bytes = 0
-        for index in facts.nodes(.heading) where !declared.ranges.intersects(facts.document.nodes[index].range) {
+        for index in facts.nodes(.heading) where !declared.ranges.intersects(facts.document.nodeRange(at: index)) {
             if isCancelled() { throw LintStop.cancelled }
             guard case .heading(let level) = facts.document.nodes[index].data, level >= minimum && level <= maximum else { continue }
             guard let slug = anchors.headings[index], !slug.isEmpty else { throw LintUnsupportedSyntax(.emptyTocSlug) }

@@ -267,7 +267,7 @@ final class WorkspaceFacts {
                 value = Array(text.utf8.split(whereSeparator: { [UInt8(32), 9, 10, 13].contains($0) }).joined(separator: [32]))
 #endif
                 if value.isEmpty { continue }
-                let range = view.document.nodes[index].range
+                let range = view.document.nodeRange(at: index)
                 try reserve(value.count)
                 paragraphs.append((value, range))
                 // Two distinct documents suffice to find an external peer in

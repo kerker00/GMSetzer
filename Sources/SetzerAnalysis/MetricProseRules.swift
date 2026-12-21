@@ -32,7 +32,7 @@ extension RecommendedRule {
         guard !patterns.isEmpty else { return }
         let whole = id == .properNames || setting.options.flag("whole_words")
         if id == .termOccurrence { try metricOccurrences(facts, metrics, matcher, setting, &sink, &budget); return }
-        let links = LintRanges(facts.nodes(.link).map { facts.document.nodes[$0].range })
+        let links = LintRanges(facts.nodes(.link).map { facts.document.nodeRange(at: $0) })
         func check(_ text: MetricText, paragraph: Bool, proposals: Bool = true) throws {
             if id == .forbiddenParagraphStarts && !paragraph { return }
             let matches = try matcher.matches(text, wholeWords: whole, budget: &budget)
@@ -62,7 +62,7 @@ extension RecommendedRule {
             if setting.options.flag("html_elements") { extra += facts.nodes(.htmlInline) + facts.nodes(.htmlBlock) }
             for node in extra {
                 let text = try MetricText.build(facts, node: node, raw: true, isCancelled: sink.isCancelled)
-                let kind = facts.document.nodes[node].kind
+                let kind = facts.document.nodeKind(at: node)
                 try check(text, paragraph: false, proposals: kind != .htmlInline && kind != .htmlBlock)
             }
         }
@@ -84,7 +84,7 @@ extension RecommendedRule {
         let scopes: [(Range<Int>, SourceRange)]
         switch setting.options.text("scope") {
         case "paragraph": scopes = metrics.blocks.enumerated().filter { $0.element.kind == .paragraph }.map { ($0.offset..<($0.offset + 1), $0.element.range) }
-        case "section": scopes = metrics.sections.map { (metrics.blockRange($0), facts.document.nodes[$0.heading].range) }
+        case "section": scopes = metrics.sections.map { (metrics.blockRange($0), facts.document.nodeRange(at: $0.heading)) }
         default: scopes = [(0..<metrics.blocks.count, SourceRange(0, facts.document.source.count))]
         }
         for (scope, range) in scopes {

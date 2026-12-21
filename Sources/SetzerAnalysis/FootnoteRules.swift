@@ -48,7 +48,7 @@ extension RecommendedRule {
 
     /// The definition's `[^label]:` marker.
     private static func definitionMarker(_ facts: RecommendedFacts, _ node: Int) -> SourceRange {
-        let source = facts.document.source, start = facts.document.nodes[node].range.lowerBound
+        let source = facts.document.source, start = facts.document.nodeRange(at: node).lowerBound
         let end = facts.line(containing: start).end
         var at = start + 2
         while at + 1 < end {
@@ -85,7 +85,7 @@ extension RecommendedRule {
                 guard let label = Self.label(facts, reference), !label.isEmpty, label.utf8.allSatisfy({ (48...57).contains($0) }) else { continue }
                 count += 1
                 if label != String(count) {
-                    try emit(facts.document.nodes[reference].range, setting: setting, sink: &sink,
+                    try emit(facts.document.nodeRange(at: reference), setting: setting, sink: &sink,
                              arguments: ["label": .string(label), "expected": .integer(count)])
                 }
             }
@@ -93,14 +93,14 @@ extension RecommendedRule {
             let punctuation: Set<UInt8> = [46, 44, 59, 58, 33, 63]
             var starts: [Int: Int] = [:]
             for reference in references {
-                let range = facts.document.nodes[reference].range
+                let range = facts.document.nodeRange(at: reference)
                 guard !range.isEmpty else {
                     throw LintUnsupportedSyntax(.emptyFootnoteReferenceRange)
                 }
                 starts[range.upperBound] = range.lowerBound
             }
             for reference in references {
-                let range = facts.document.nodes[reference].range
+                let range = facts.document.nodeRange(at: reference)
                 guard range.upperBound < source.count, punctuation.contains(source[range.upperBound]) else { continue }
                 var stop = range.upperBound
                 while stop < source.count, punctuation.contains(source[stop]) { stop += 1 }

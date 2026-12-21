@@ -13,11 +13,11 @@ extension CompletionRule {
                 if let first, case .heading(let level) = facts.document.nodes[first].data,
                    level == setting.options.integer("level"),
                    Self.titleWords(facts.text(first), separators: false, sensitive: setting.options.flag("match_case")) == expected { return }
-                try emit(first.map { .source(facts.document.nodes[$0].range) } ?? .document,
+                try emit(first.map { .source(facts.document.nodeRange(at: $0)) } ?? .document,
                          String(decoding: expected, as: UTF8.self), setting: setting, sink: &sink)
             } else if let first, case .heading(let level) = facts.document.nodes[first].data {
                 if level != setting.options.integer("level") {
-                    try emit(.source(facts.document.nodes[first].range), String(setting.options.integer("level")), setting: setting, sink: &sink)
+                    try emit(.source(facts.document.nodeRange(at: first)), String(setting.options.integer("level")), setting: setting, sink: &sink)
                 }
             } else if setting.options.flag("required") { try emit(.document, String(setting.options.integer("level")), setting: setting, sink: &sink) }
         case .headingAfterThematicBreak:
@@ -25,8 +25,8 @@ extension CompletionRule {
             for index in facts.indices {
                 if sink.isCancelled() { throw LintStop.cancelled }
                 let parent = facts.parents[index]
-                if facts.document.nodes[index].kind == .heading, let before = previous[parent], facts.document.nodes[before].kind == .thematicBreak {
-                    try emit(.source(facts.document.nodes[index].range), facts.text(index), setting: setting, sink: &sink)
+                if facts.document.nodeKind(at: index) == .heading, let before = previous[parent], facts.document.nodeKind(at: before) == .thematicBreak {
+                    try emit(.source(facts.document.nodeRange(at: index)), facts.text(index), setting: setting, sink: &sink)
                 }
                 previous[parent] = index
             }
@@ -105,7 +105,7 @@ extension CompletionRule {
                     }
                 }
             }
-            if invalid { try emit(.source(facts.document.nodes[index].range), style, setting: setting, sink: &sink) }
+            if invalid { try emit(.source(facts.document.nodeRange(at: index)), style, setting: setting, sink: &sink) }
         }
     }
 }

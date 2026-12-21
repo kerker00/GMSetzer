@@ -3,7 +3,7 @@ import SetzerSyntax
 extension RecommendedRule {
     func literalLinks(_ facts: RecommendedFacts, _ setting: LintEffectiveRule, _ sink: inout LintSink) throws {
         let source = facts.document.source
-        let parsed = LintRanges(facts.linkSource.media.map { facts.document.nodes[$0.node].range })
+        let parsed = LintRanges(facts.linkSource.media.map { facts.document.nodeRange(at: $0.node) })
         var references: LintRanges?
         func inReference(_ range: SourceRange) -> Bool {
             if let references { return references.intersects(range) }
@@ -29,7 +29,7 @@ extension RecommendedRule {
             : #"(?i)(?:https?://|www\.)[^\s<>\[\]\x22\x27]+|[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9](?:[a-z0-9.-]*\.[a-z]{2,})"#
         var regex: Regex<AnyRegexOutput>?
         let spans = setting.profile == .markdownlint && id == .reversedLink
-            ? LintSpans.merged(facts.visibleTextSpans + facts.linkSource.media.filter { $0.style == "shortcut" }.map { facts.document.nodes[$0.node].range })
+            ? LintSpans.merged(facts.visibleTextSpans + facts.linkSource.media.filter { $0.style == "shortcut" }.map { facts.document.nodeRange(at: $0.node) })
             : facts.visibleTextSpans
         for span in spans {
             guard !sink.isCancelled() else { throw LintStop.cancelled }

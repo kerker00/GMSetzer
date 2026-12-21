@@ -31,7 +31,7 @@ struct LintListFacts: Sendable {
         for list in facts.nodes(.list) {
             var depth = 0, bullets = true, inFootnote = false, ancestor = facts.parents[list]
             while ancestor > 0 {
-                if document.nodes[ancestor].kind == NodeKind("footnotes.definition") { inFootnote = true }
+                if document.nodeKind(at: ancestor) == NodeKind("footnotes.definition") { inFootnote = true }
                 if case .list(let attributes) = document.nodes[ancestor].data {
                     depth += 1
                     if case .ordered = attributes.style { bullets = false }
@@ -40,9 +40,9 @@ struct LintListFacts: Sendable {
             }
             var items: [LintListItem] = [], multiline = false
             if case .list(let attributes) = document.nodes[list].data { multiline = !attributes.isTight }
-            var nextItem = document.nodes[list].firstChild
+            var nextItem = document.firstChild(of: list)
             while let child = nextItem {
-                nextItem = document.nodes[child].nextSibling
+                nextItem = document.nextSibling(of: child)
                 let node = document.nodes[child], line = facts.line(containing: node.range.lowerBound)
                 let prefix = node.range.lowerBound == 0 && source.starts(with: [0xEF, 0xBB, 0xBF]) ? 3 : node.range.lowerBound
                 var at = prefix
@@ -64,9 +64,9 @@ struct LintListFacts: Sendable {
                     column: Self.column(source, line: line, to: start), number: number))
                 // A loose list, wrapped paragraph, nested list, fence or second paragraph
                 // makes the whole list use its *_multi marker-spacing setting.
-                if let block = document.nodes[child].firstChild {
-                    if document.nodes[block].nextSibling != nil { multiline = true }
-                    let end = document.nodes[block].range.upperBound
+                if let block = document.firstChild(of: child) {
+                    if document.nextSibling(of: block) != nil { multiline = true }
+                    let end = document.nodeRange(at: block).upperBound
                     if end > line.next { multiline = true }
                 }
             }

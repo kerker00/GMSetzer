@@ -22,7 +22,7 @@ struct MetricSectionFacts: Sendable {
         // that ceiling even though paragraphs/table cells are no longer roots.
         guard candidates.count <= 100_000 else { throw LintUnsupportedSyntax(.metricBlockLimit) }
         let headings = candidates.sorted {
-            let a = document.nodes[$0].range.lowerBound, b = document.nodes[$1].range.lowerBound
+            let a = document.nodeRange(at: $0).lowerBound, b = document.nodeRange(at: $1).lowerBound
             return a == b ? $0 < $1 : a < b
         }
         var budget = MetricBudget(isCancelled: isCancelled)

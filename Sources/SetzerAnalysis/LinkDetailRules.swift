@@ -93,7 +93,7 @@ extension RecommendedRule {
             var first: [[UInt8]: SourceRange] = [:]
             for index in facts.nodes(.heading) {
                 guard !sink.isCancelled() else { throw LintStop.cancelled }
-                let key = Array(Self.slug(facts.text(index)).utf8), range = facts.document.nodes[index].range
+                let key = Array(Self.slug(facts.text(index)).utf8), range = facts.document.nodeRange(at: index)
                 if let original = first[key] { try emit(range, setting: setting, sink: &sink, related: [.init(.source(original))]) }
                 else { first[key] = range }
             }
