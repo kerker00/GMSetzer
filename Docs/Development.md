@@ -1912,6 +1912,19 @@ qualified `c6d6e9e` inputs; keep analysis-only counters. No Mac builds/tests run
 Smaller type layout and lower instrumented residual do not establish service
 savings; seek actual service CPU attribution before another ownership variant.
 See the [whole-bundle experiment](Plans/analysis-phases.md#whole-prepared-message-reference-experiment--21-december-2026).
+Native CPU sampling is now complete on unchanged `c6d6e9e` / `6bde4999` inputs:
+nine user-only `cycles:u` captures (199 Hz, 16-KiB DWARF stacks), three frozen
+1-MB services, three repeats, four requested workers. The owner installs only
+`perf`/`libpfm`; kernel settings and Swift toolchain stay unchanged. Selected
+benchmark PIDs provide 14,642 samples, zero reported losses; 5.2–6.6% unresolved
+leaf cycles and async/unwind/startup boundaries limit attribution. Native
+analysis/composed medians put `swift_retain` + `swift_release` self shares near
+17%, line lookup inclusive shares at 4.75% / 4.22%, and the deduplicated
+`Document.children` family at 3.51% / 6.17%. These overlapping CPU shares are not
+predicted wall-time savings. Three original reports and all 157 archive hashes
+verify. No source changes, builds, test reruns or Mac builds/tests; both 200-ms
+targets remain open. Next investigate repeated line-table ownership/access with
+exact output and unprofiled service qualification. See the [CPU-sampling packet](Plans/analysis-phases.md#native-service-cpu-sampling--21-december-2026).
 The 12 original measured time failures and fresh
 off-control precision qualification remain acceptance work.
 Recheck affected frozen cases after fixes; do not change inputs or approved ceilings

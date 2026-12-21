@@ -217,6 +217,18 @@ counters remain. Both 200-ms targets and compatibility cost attribution remain
 open. Seek actual service CPU attribution before another ownership/layout trial.
 See the [finding-construction packet](analysis-phases.md#finding-construction-attribution--21-december-2026)
 and [rejected whole-bundle experiment](analysis-phases.md#whole-prepared-message-reference-experiment--21-december-2026).
+Native service CPU sampling subsequently completes on unchanged `c6d6e9e`:
+nine user-only captures of three frozen 1-MB services / four requested workers,
+using owner-installed `perf`/`libpfm`. All 14,642 selected benchmark samples have
+multi-frame stacks; zero losses are reported, with 5.2–6.6% unresolved leaf
+cycles and finite/async unwind limits. Native analysis/composed show about 17%
+self cycles in retain/release and 4.75% / 4.22% inclusive line lookup. These are
+overlapping process CPU shares, including startup/warmup/cleanup, not predicted
+latency savings. Three original report hashes and all 157 archive hashes verify;
+source/pins/driver/products remain unchanged. No builds or test-suite reruns;
+no Mac builds/tests.
+Next investigate bounded line-table ownership/access, then exact outputs and
+unprofiled service benefit. See the [CPU-sampling packet](analysis-phases.md#native-service-cpu-sampling--21-december-2026).
 Historical checkpoints below retain their original observation dates.
 Prepared on 18 December 2026 for a new session. Project documentation is English;
 communicate with the owner in German. This file is the restart entry point.

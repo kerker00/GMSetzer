@@ -2128,3 +2128,81 @@ No extra rebuild is needed to establish identity with the already qualified
 retained inputs. Keep the finer analysis-only counters, not the reference type.
 Before another ownership/layout experiment, seek evidence locating actual
 service CPU cost; the unassigned probe interval alone is insufficient.
+
+
+## Native service CPU sampling — 21 December 2026
+
+The owner authorizes installing `perf` and `libpfm` on PowerG5. The first
+repository install fails with stale mirror 404s; the exact `perf 7.3.6-1` package
+is fetched from the official Arch archive, matches the existing repository
+SHA-256 and is installed by the owner alongside cached `libpfm 4.14.1-1.1`.
+No database refresh, system upgrade, VM/container, service or kernel-setting
+change is performed. Swift remains 6.4.3 / x86_64 / Linux 7.3.6-3-cachyos.
+
+Nine captures use the retained `c6d6e9e` source archive `6bde4999` (323 inputs):
+three repeats each of native prose analysis, native prose composed and
+markdownlint analysis, all 1 MB / four requested workers. The preserved baseline
+products from the whole-bundle trial retain their recorded identities, ten
+prototype flags and matching interposer. `GMSETZER_ANALYSIS_PROBE` is off.
+The pinned direct driver, fixed inventories, prototype receipts, one warmup,
+five-second/10,000-iteration cap and 180-second process timeout remain unchanged.
+Profiles are diagnostics, not acceptance timings or a new latency comparison.
+
+`perf stat cycles:u` succeeds, but initial recording without explicit user-only
+callchains is denied. A fresh smoke test and all nine retained captures succeed
+with `--user-callchains -e cycles:u -F 199 --call-graph dwarf,16384`; no elevated
+profiling privileges or sysctl workaround is used. Initial failed evidence is
+kept separately. All sampling finishes before postprocessing.
+
+Each recording includes the driver and two launches of the benchmark executable.
+Mapping records identify the benchmark PIDs. The dominant benchmark PID accounts
+for 94.8–97.1% of the two benchmark launches' period-weighted cycles; the smaller
+launch and driver are excluded from the following calculation. The selected PID
+still includes startup, corpus/document preparation, warmup and output cleanup,
+not solely the benchmark's timed region. The analysis case therefore contains
+some parser samples. Do not equate these shares to pure analysis latency.
+
+All 14,642 selected samples have nonempty multi-frame callchains, with median
+15–16 frames and maxima 39–80. All nine recordings report zero lost samples.
+Unresolved leaf addresses account for 5.2–6.6% of selected cycles, overwhelmingly
+in libc. Async stack boundaries, optimized/inlined frames and the finite 16-KiB
+unwind budget limit attribution; nonempty stacks do not prove complete unwinding.
+No additional debuginfo packages are installed.
+
+Local calculation uses each sample's recorded period and the selected PID's
+cycle total, rather than the whole-recording denominator shown by `perf report`.
+For an inclusive function family, count each sample once even if both an
+inlined helper and its wrapper occur. Inclusive and self shares overlap and
+must not be added as potential savings. Medians across three captures:
+
+| Selected benchmark CPU-cycle share | Native analysis | Native composed | markdownlint analysis |
+| --- | ---: | ---: | ---: |
+| `swift_retain` + `swift_release`, self | 17.01% | 16.76% | 11.95% |
+| `RecommendedFacts.line(containing:)`, inclusive | 4.75% | 4.22% | 4.02% |
+| `Document.children` family, inclusive union | 3.51% | 6.17% | 3.53% |
+| unresolved leaf addresses | 5.43% | 5.56% | 5.97% |
+
+A specialized `Array<Node>` element getter is another prominent self-cost site.
+These observations support a bounded investigation of repeated line-table and
+node-child access/ownership. They do not establish that any particular retain
+or release is redundant, or that removing an allocation yields these percentages
+as wall-time savings. Compatibility has a different rule mix, with link and
+quote-fact work prominent; these profiles do not establish the cause of the old
+cross-binary compatibility delta. Both 200-ms targets remain open.
+
+All three original full-report hashes match locally and on the host. Source,
+native pins, driver and preserved product identities verify before/after; all
+323 local and committed source inputs remain exactly `c6d6e9e`. No runtime or
+test changes, builds, new test-suite runs or Mac builds/tests are made. Prior
+functional qualification retains its original scope; fresh Mac/TSan/DocC/API/
+minimum-platform and the full release campaign remain open or deferred.
+
+Ignored `.artifacts/cpu-profile/` retains raw `perf.data`, symbol/stack reports,
+PID mapping/period records, reproducible scripts and the local weighted
+calculation with its derived SHA-256 manifest. The complete native profile
+archive SHA-256 is
+`4404d88f4251f6e111e3e244e65049ad725c3a42781b7bdfdc9ac5d187bdfd97`;
+all 157 archived file hashes verify locally. Next test a bounded way to reduce
+repeated line-table ownership/access, preserving offsets, line endings, lazy
+preparation, cancellation and all report semantics; retain it only after exact
+output comparison and unprofiled service measurements.
