@@ -88,6 +88,16 @@ exact-version requirement, verify checkout identity/origin, and gate draft
 creation. PowerG5 was unreachable when the additional client was attempted;
 no alternate local host or VM was created. Fresh CI results remain pending.
 
+**Release blocker found by the independent client, 22 December:** the Linux
+Swift 6.2 client at `64a059b` compiles all six modules but fails to link standard
+numeric conversion/rounding calls (`round`, `rint`, `trunc`, `ceil`, `floor`) in
+analysis configuration/metadata code. Root library/spec and tool tests pass;
+their test frameworks mask the missing system link requirement. Declare
+Linux-only `libm` linking on SetzerAnalysis so SwiftPM propagates it to real
+consumers. No external package, Foundation import, API or numeric logic is added.
+The original failure is retained in CI run `50920458278`; independent-client
+and final-source checks must pass after this manifest correction.
+
 [PR #77](https://github.com/kerker00/GMSetzer/pull/77) merged on
 13 December 2026 as `2c47a19`. WP25d3c workspace inputs, WP25d3d fix workloads, footnote paragraph support, structural section facts,
 bounded schema/section heading text and the two final review corrections are

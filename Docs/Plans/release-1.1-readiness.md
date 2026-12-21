@@ -85,6 +85,11 @@ uses only public APIs and verifies the dependency's exact revision/origin. On a
 stable release tag it resolves the exact package version and gates draft creation.
 These checks require passing execution; workflow preparation alone is not evidence.
 The additional PowerG5 client attempt did not start because the host was unreachable.
+The CI client at `64a059b` then exposed a Linux link failure in standard numeric
+operations, despite passing root library/tool tests. The manifest now declares
+Linux-only system `libm` linking for SetzerAnalysis; numeric behavior and public
+APIs are unchanged. Keep the failed run `50920458278` as evidence and require a
+passing independent client on the corrected source before proceeding.
 
 No local Mac builds are authorized in the present session. Use PowerG5 for
 existing authorized Linux checks and the existing CI lane for macOS/minimum
