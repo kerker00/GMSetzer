@@ -119,13 +119,14 @@ extension MarkdownParser {
 
     private func canReuseInlineTree(_ document: ParserDraft, gfm: GFMInlineTriggers) -> Bool {
         guard resolvedInlineRules.isEmpty, document.renderingPolicy.isEmpty,
+              !needsInlineParsing(document.nodes.indices, document: document,
+                                  triggers: ByteSet(), hasRules: false, gfm: gfm),
               hasCanonicalNodeOrder(document),
               !document.nodes.contains(where: { node in
                   guard case .codeBlock(let info?, _) = node.data else { return false }
                   return info.utf8.contains(92) || info.utf8.contains(38) || info.utf8.contains(0)
               }) else { return false }
-        return !needsInlineParsing(document.nodes.indices, document: document,
-                                   triggers: ByteSet(), hasRules: false, gfm: gfm)
+        return true
     }
 
     private func materializedPlainDraft(_ document: ParserDraft) -> ParserDraft {

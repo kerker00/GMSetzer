@@ -41,15 +41,15 @@ public struct MarkdownParser: Sendable {
     /// runtime findings are returned in the document's diagnostics.
     public func parse(_ text: String) -> Document { parse(bytes: Array(text.utf8)) }
 
-    /// Keeps original bytes, including malformed UTF-8. Literals use Swift's
-    /// UTF-8 replacement decoding; NUL becomes U+FFFD. A leading UTF-8 BOM is
-    /// ignored as syntax, but remains in the source and its original offsets.
     // Only the built-in core path can hide its block draft from callbacks.
     internal var usesCoreDraft: Bool {
         profile == .commonMark && registry.custom.isEmpty && resolvedTransforms.isEmpty
             && resolvedInlineRules.isEmpty && registry.renderingPolicy.isEmpty
     }
 
+    /// Keeps original bytes, including malformed UTF-8. Literals use Swift's
+    /// UTF-8 replacement decoding; NUL becomes U+FFFD. A leading UTF-8 BOM is
+    /// ignored as syntax, but remains in the source and its original offsets.
     public func parse(bytes: [UInt8]) -> Document {
         var parser = BlockParser(source: bytes, registry: registry, limits: limits,
                                  collectSyntaxDetails: collectSyntaxDetails)

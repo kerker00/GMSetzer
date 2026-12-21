@@ -276,7 +276,15 @@ Release/Debug / 665 flagged Release tests, 64 exact parser/HTML comparisons,
 34.931 → 30.441 ms; native four-worker composition observes
 308.806 → 305.922 ms. Small GFM parsing costs 0.045 ms (1.23%) more and
 compatibility analysis observes 103.219 → 103.940 ms. All 789 result hashes
-verify across 90 focused processes. Next reorder the new pure reuse guards. Existing resource, publication and
+verify across 90 focused processes. The following pure guard-order/comment
+correction passes 664 normal Release/Debug tests, 64 complete output comparisons
+and nine flagged parser-recorder/control tests. Twenty-four fresh normal parser
+processes observe CommonMark 1 MB 30.556 → 30.130 ms, GFM 100 kB
+3.705 → 3.633 ms and GFM 1 MB 44.040 → 43.221 ms; all twelve pairs improve.
+All 220 archive hashes verify after the pre-timing interposer refusal and fresh
+matching baseline. Earlier service/50-report evidence keeps its stage 2 source
+scope. Retain the per-leaf prescan; any new block classification needs separate
+measured justification. Existing native 200-ms, resource, publication and
 full-campaign approval constraints remain.
 Historical checkpoints below retain their original observation dates.
 Prepared on 18 December 2026 for a new session. Project documentation is English;

@@ -1975,8 +1975,18 @@ The repeated small GFM parser costs 0.045 ms (1.23%) more; compatibility analysi
 is slightly slower at 103.219 → 103.940 ms. Keep these tradeoffs explicit.
 All 789 archive hashes verify across 90 focused processes; source and result
 identities plus a separate instrumented diagnostic are in the integration plan.
-Next reorder the new pure reuse guards to avoid unnecessary canonical scans. This does not authorize a
-merge, publication or full acceptance campaign. Consuming-editor UI work stays outside
+The subsequent pure guard-order/comment correction also passes 664 normal
+Release/Debug tests, 64 complete output comparisons and nine flagged
+parser-recorder/control tests. Twenty-four fresh normal parser processes observe
+CommonMark 1 MB 30.556 → 30.130 ms, GFM 100 kB 3.705 → 3.633 ms and
+GFM 1 MB 44.040 → 43.221 ms; all twelve matched pairs improve. The initial
+interposer mismatch stops before any timing; a fresh matching baseline qualifies
+the comparison. All 220 archive hashes verify. Earlier service timings and
+fifty-report checks retain their stage 2 source scope. Keep the per-leaf trigger
+scan: current instrumented intervals are about 0.9 ms for mixed CommonMark and
+3.2 ms for GFM/native parsing, with no established benefit from another block
+scan. The 200-ms native service and fresh platform/release gates remain open.
+This does not authorize a merge, publication or full acceptance campaign. Consuming-editor UI work stays outside
 this release path.
 
 **Release performance acceptance packet, 15 December 2026 (merged).**

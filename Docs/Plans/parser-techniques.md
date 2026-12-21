@@ -28,8 +28,8 @@ host; no Mac builds/tests are authorized at this checkpoint.
 | Compact links and builder child indices | Preserve every optional link value and public read-only access | Retained in stage 1; optional-value/equality/rejection fixtures and 128 → 112-byte stride verified |
 | Smaller initial inline reservation | Keep amortized growth for large leaves | Retained in stage 1 from own `3c2171c`; both ordinary and instrumented loops updated |
 | Internal block draft and canonical reuse | Can avoid an intermediate public snapshot without weakening the final check | Retained stage 2 from own `4861a6d` / `11d0273`, retaining validated callback fallbacks |
-| Remove duplicate tree validation | Only safe through that private handoff | Combine with the draft; never remove public `Document` validation |
-| Eliminate a redundant trigger scan | Block recognition does not necessarily inspect every text byte | Reprofile after draft integration; fuse useful information rather than blindly deleting a scan |
+| Remove duplicate tree validation | Only safe through that private handoff | Retained for the pure-core handoff; public `Document` validation and callback boundaries stay intact |
+| Eliminate a redundant trigger scan | Block recognition does not necessarily inspect every text byte | Reprofiled: retain the plain-text prescan; stage 3 avoids extra canonical/code-info scans before trigger rejection |
 | Validate UTF-8 once then decode unchecked | Whole-source validity alone does not establish a safe portable unchecked Swift string constructor or all derived-buffer invariants | Preserve replacement decoding; reconsider only with a supported implementation and independent evidence |
 | 256-entry classification | Current byte sets already cover 256 values; a larger lookup table is not automatically faster | Avoid duplicating existing classification without a demonstrated hotspot |
 | Unchecked hot-loop indexing | Not needed for the initial integration | Keep checks; require separate focused evidence and fuzzing before reconsideration |
@@ -165,6 +165,63 @@ inclusive intervals must not be added. The new broad canonical-tree check also
 precedes trigger rejection. First move that pure, cheaper rejection ahead of
 canonical-order traversal and code-info inspection, then measure fresh binaries.
 Do not add another whole-source/block scan solely to eliminate the inline scan.
+
+## Stage 3: reject inline work before canonical scans
+
+Retained after stage 2 commit `d48c174`. Move only the pure trigger
+predicate ahead of canonical-order traversal and code-info inspection in the
+shared reuse helper; leave rule/policy guards first. Every predicate, decoding
+operation and final validation remains. The ordinary and probed loops share
+this helper. A comment-only correction reattaches the existing UTF-8 contract
+to public `parse(bytes:)` rather than the intervening private property.
+
+The 325-input source archive is
+`599ad44ee974f8c297668cf82d0b688df6f436fbef22daabba9dc1760fe636f9`.
+Compare fresh normal candidate products against a fresh stage 2 baseline,
+with matching interposers and source/pin/driver hashes. Initial reuse of the
+preserved baseline is rejected before any benchmark process starts because
+the interposer hash differs. Preserve that attempt and rebuild the baseline
+with the same normal configuration; retained candidate products remain pinned. Complete normal Release/Debug each pass 664 tests; all 64 baseline parser/HTML
+outputs match. All three default tool tests pass in each arm. Nine flagged parser-recorder/control tests pass, including complete
+ordinary/instrumented snapshots for all 1,324 specification inputs. The same
+20-observation diagnostic also passes. No full service timing/report matrix is repeated
+for this pure guard-order/comment correction; stage 2 retains its own scope.
+Do not claim universal gains for arbitrarily reordered callback snapshots or
+substitute instrumented intervals for normal acceptance timings.
+
+Twenty-four normal benchmark processes compare the corrected source with the
+fresh stage 2 baseline, with three independent processes per arm/case:
+
+| Normal parser | Stage 2 baseline (ms) | Guard correction (ms) | Median change |
+| --- | ---: | ---: | ---: |
+| CommonMark 100 kB | 2.748 | 2.718 | −1.1% |
+| CommonMark 1 MB | 30.556 | 30.130 | −1.4% |
+| GFM 100 kB | 3.705 | 3.633 | −1.9% |
+| GFM 1 MB | 44.040 | 43.221 | −1.9% |
+
+All twelve matched pairs improve. These are fresh within-stage comparisons;
+do not add stage percentages or claim a new C comparison. The small GFM
+tradeoff from stage 2 prompted this correction; its current baseline comparison
+now improves. Service timings and fifty-report verification still refer to the
+stage 2 source, not a fresh service campaign on this correction.
+
+Instrumented mixed CommonMark/GFM preparation medians are 0.339 / 0.423 ms;
+trigger-scan medians remain 0.909 / 3.166 ms, and native prose 3.228 ms.
+Retain the per-leaf prescan and plain-tree fast path. Whole-block trigger
+classification needs a separate design and measured benefit; block recognition
+does not already inspect every text byte. Plain instrumented parse-inclusive
+median is 1.581 ms, versus the earlier separate 1.485-ms observation; no matched
+normal plain-text campaign or universal performance improvement is established.
+Inclusive recorder intervals include overhead and must not be added.
+
+Source/pin/driver/private-product checks pass before/after, including a final
+check after the flagged controls. Both normal products use the same interposer.
+Result archive SHA-256:
+`935b2521c26f1beefbb1e4ccf2e19c52be3f43a9d5ed9883d0743797c84a7dae`;
+all 220 archived file hashes verify locally under ignored
+`.artifacts/parser-reuse-guards/`. Preserve the initial stopped attempt and
+refresh receipt; no timing was taken with mismatched interposers. No Mac build,
+minimum-Swift/API/DocC/race or full release acceptance is inferred.
 
 ## Remaining gates
 
