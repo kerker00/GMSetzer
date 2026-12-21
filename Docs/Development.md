@@ -5133,7 +5133,47 @@ WP16 (now C 37, E 15; 25 moved entries); the markdownlint alias acceptance is a
 separate package WP09a after WP11b and before WP09. Fix parity stays a separate
 evidence dimension and does not block executable aliases.
 
-### 1.2 — additional writing syntax
+### 1.2 — tools for AI agents and automation
+
+**Status:** planned by the owner (21 December 2026), after the 1.1 linting
+release and before new syntax. Not a claim that any of it exists.
+
+**Goal:** let coding agents, scripts and host applications use GMSetzer
+without writing Swift: read only the part of a document they need, split
+documents for model context windows, and check generated Markdown. The core
+stays dependency-free and Linux-capable; command-line and server front ends
+live in separate projects.
+
+| Item | Scope | Builds on |
+| --- | --- | --- |
+| Command-line front end | Lives in the separate `GMSetzerCLI` project (executable `mdsetzer`, owner decision 21 December 2026). This stage supplies the library services it needs; files, terminal and argument handling stay there. | Parser, HTML renderer, linting and fix planner |
+| Section addressing | Outline entries carry an identifier and source range; a caller requests one section (heading text, path or index) and gets exactly its source slice. | Heading outline and source ranges |
+| Structure-aware chunking | Split at heading and block boundaries into pieces of at most N tokens; never inside code blocks, tables or list items unless a single block exceeds the limit (reported explicitly). Each chunk carries its heading path and source range. Token counts come from a caller-supplied tokenizer or the existing opt-in byte estimate. | Outline, block tree, lint token counting |
+| Versioned JSON output | Documented, versioned JSON for outlines, chunks, findings and fixes; SARIF for findings as an option. No promise of stable internal tree layout or persistent node identities. | Portable findings and fixes |
+| "Generated text" lint preset | Preset for model-written Markdown: unclosed fences, broken tables, unresolved links/fragments, leftover placeholders, heading-level jumps. Mostly existing rules; new rules only where a gap is shown. | 1.1 rule catalogue and workspace checks |
+| Agent-instruction preset | Front matter schema and link checks for agent instruction and skill files (required `name`/`description`, length, dead links). | Front matter schemas, workspace links |
+| Compact extraction | Plain text or condensed Markdown for prompts; extract code blocks by language, links or tables only. | Plain-text node queries |
+| MCP server (outside the library) | Exposes outline, section, chunk and lint as tools for agent hosts, read-only first; edits only through the fix planner. Planned with the command-line front end so the library gains no dependency. | JSON output |
+
+**Done when:** every service has documented JSON with a schema version and
+golden tests on macOS and Linux; chunking never splits a protected block
+silently and its byte ranges reassemble the source exactly; presets are
+documented with their rule lists; front ends resolve the library from a
+tagged release only.
+
+**Later in this direction (not part of 1.2):** structural edits ("insert into
+the list under heading X", "replace section Y") belong with the Markdown writer
+and transformation helpers in 1.4. Rendering Markdown that is still being
+streamed by a model (open fences, partial tables) belongs to the input-streaming
+investigation below. Section-level comparison of two versions remains a later
+candidate.
+
+**Apple platform integration** (on-device language models, Writing Tools,
+App Intents, NaturalLanguage, Translation, Vision) stays outside GMSetzer.
+Consuming applications build it on the outline, chunk and range services
+above; the first consumer plan is Setzkit's.
+
+### 1.3 — additional writing syntax
 
 **Goal:** add a focused set of opt-in authoring constructs. The former 1.1 wikilink, explicit heading-ID/class and caller-controlled link-resolution proposal moves here after the native-lint milestone. Preserve its escaping, nesting, unresolved-target, duplicate-ID, safe-HTML and full/grouped rendering contracts; grammar remains independently opt-in.
 
@@ -5148,7 +5188,7 @@ inside code, links, math and custom rules remains protected. Typography defines
 language policy and does not silently alter strict CommonMark/GFM literals.
 Select a bounded subset for each actual release rather than coupling all candidates.
 
-### 1.3 — tree processing and Markdown output
+### 1.4 — tree processing and Markdown output
 
 **Goal:** make structured document inspection and transformation convenient,
 and allow callers to generate normalised Markdown from a validated tree.
@@ -5165,7 +5205,32 @@ unsupported custom content has a defined fallback; edits cannot silently reuse
 stale positions. A normalising writer is not advertised as lossless preservation
 of original spelling, whitespace or comments.
 
-### 1.4 and later — reusable document extensions
+### HTML input — proposed after 1.4
+
+**Status:** proposal by the owner (20 December 2026); not scheduled.
+
+**Goal:** read HTML into a validated document tree, so callers can turn HTML
+into Markdown with the 1.4 writer. Typical uses are pasted rich text, clipped
+web pages and HTML files, including HTML that GMSetzer itself rendered.
+
+- A tolerant reader for the subset Markdown can express: headings, paragraphs,
+  emphasis, links, images, lists, block quotes, code, tables and the selected
+  extensions. Other elements degrade to their text content or are dropped,
+  under an explicit, documented policy.
+- Scripts, styles, event attributes and other active content never reach the
+  tree. URL schemes follow the same safety policy as HTML output.
+- Pure Swift without Foundation, building on Linux, like the core. Entity and
+  character-reference tables reuse the existing generated HTML data.
+- Optional source ranges into the HTML input, so a caller can point back to
+  the origin of a node.
+
+**Done when:** HTML rendered by GMSetzer reads back to an equivalent tree for
+the declared subset (render/read/render tests); malformed and hostile inputs
+terminate under work budgets without unsafe output; unsupported elements
+follow the documented fallback. Reading foreign HTML is a best-effort
+conversion, not a lossless round trip.
+
+### 1.5 and later — reusable document extensions
 
 **Goal:** add further document structures only for demonstrated use cases.
 
@@ -5193,8 +5258,9 @@ not a public contract. All implementation and tests must be independently author
 | First | Heading links/slugs and safe Markdown attributes | Separate content links from existing source anchors; sanitize attribute selection |
 | First | Deterministic size/work budgets and parse checkpoints | Add compatible opt-in APIs; arbitrary callbacks remain a trust boundary |
 | Next | Definition lists and additional opt-in math delimiters | Preserve CommonMark/GFM defaults and exact provenance |
-| Next | Full-document plaintext, shared output contracts, terminal output and CLI | Reuse one tree; keep filesystem/terminal interaction in separate tools |
-| Next | Versioned structured export, source maps and additional native analysis | Do not promise stable internal layout or persistent node identities |
+| Planned (1.2) | Full-document plaintext, shared output contracts, terminal output and CLI | Reuse one tree; keep filesystem/terminal interaction in separate tools; see [1.2](#12--tools-for-ai-agents-and-automation) |
+| Planned (1.2) / Next | Versioned structured export (1.2), source maps and additional native analysis | Do not promise stable internal layout or persistent node identities |
+| Next | HTML input reader (HTML to tree, Markdown through the writer) | Requires the 1.4 writer; tolerant subset reader without active content; see [HTML input](#html-input--proposed-after-14) |
 | Separate products | Attributed text, math, highlighting and diagram adapters | Keep Foundation/UI/engines/resource loading outside the portable core |
 | Investigation | Incremental parsing, input streaming and event output | Require invalidation/finalisation and ownership designs first |
 

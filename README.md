@@ -163,6 +163,15 @@ output; this is not input streaming. Giant blocks remain indivisible, raw HTML
 and document-order hooks can require a whole-document fallback, and no general
 peak-memory reduction is established. See the [API and limits](Docs/README.md#progressive-html).
 
+## Planned: tools for AI agents — 1.2
+
+After linting, 1.2 is planned to make GMSetzer usable from agents and scripts
+without writing Swift: reading single sections by heading, structure-aware
+chunking under a token limit, versioned JSON output, and lint presets for
+model-written Markdown and agent instruction files. A separate command-line
+project builds on these services. The library itself stays dependency-free. Nothing of this is
+released yet; see the [1.2 plan](Docs/Development.md#12--tools-for-ai-agents-and-automation).
+
 ## Installation
 
 The first stable source release is **[GMSetzer 1.0.0](https://github.com/kerker00/GMSetzer/releases/tag/v1.0.0)**.
