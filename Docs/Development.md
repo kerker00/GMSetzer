@@ -4063,7 +4063,11 @@ remain source review, protected tests and release-review responsibilities.
 ## Performance measurements
 
 The release README is now a compact entry with a quickstart, feature matrix
-and scoped parser timings. The complete historical M7 comparison remains in
+and scoped parser timings. Its performance section shows the historical M7
+GMSetzer / cmark-gfm / swift-markdown comparison before the newer Linux table.
+The roughly 11× swift-markdown ratio belongs only to that historical setup;
+different default options and tree construction make it contextual, and the
+C core remains faster. The complete comparison remains in
 [the timing summary](Performance/1.1.0.md#historical-m7-comparison-on-apple-m2),
 with its original numbers, conditions and immutable source links. This is a
 Markdown-only layout change, not new speed or release-acceptance evidence.

@@ -99,6 +99,26 @@ See [rules and options](Docs/README.md#analysis-and-suggested-fixes),
 
 ## Performance
 
+### Parser comparison — Apple M2
+
+In this recorded setup, GMSetzer parses about **11× as fast as swift-markdown**;
+the **cmark-gfm C core remains faster**.
+
+| Input | GMSetzer CommonMark | cmark-gfm C core | swift-markdown |
+| --- | ---: | ---: | ---: |
+| 100 KB | **2.13 ms** | 1.68 ms | 24.41 ms |
+| 1 MB | **23.13 ms** | 18.76 ms | 249.82 ms |
+
+**Historical snapshot: 22 November 2026**, Apple M2 / macOS 27.0.1 /
+Swift 6.4.2, Release, GMSetzer source `f2e0a0e`. Median parse times for the
+same `mixed-v1` inputs (100,284 / 1,000,100 UTF-8 bytes), including parser/tree
+construction and teardown, excluding HTML. GMSetzer and C retain source positions;
+GMSetzer syntax tokens are off. `swift-markdown` has different default options
+and includes its Swift tree, so this is a contextual comparison. These are
+**not final 1.1 timings**. See [conditions, raw results and control checks](Docs/Performance/1.1.0.md#historical-m7-comparison-on-apple-m2).
+
+### Latest parser snapshot — Linux
+
 Latest normal Release parser snapshot: **21 December / Linux x86_64 /
 i5-6600K / Swift 6.4.3**, source `0aa3109`, `mixed-v1` input. Source positions
 are on; optional syntax tokens are off.
@@ -112,8 +132,9 @@ Medians across three independent processes per case, including parser/tree
 construction, validation and teardown. These predate the final tag; HTML,
 indexes and linting are outside the table. **The final public synchronous lint
 service is not freshly timed, and performance targets are not all met.**
-Private four-worker results and the historical Apple-M2/C comparison have their
-own scopes in the [full timing summary](Docs/Performance/1.1.0.md).
+Private four-worker results have their own scope in the
+[full timing summary](Docs/Performance/1.1.0.md). The Linux rows and the older
+Apple-M2 comparison use different hosts and sources; do not combine their timings.
 
 ## Limits and safety
 
