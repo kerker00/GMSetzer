@@ -72,8 +72,27 @@ shared ownership/completeness/limit contracts, dependencies and acceptance.
 packages into main as `0cf761ec03c9cad7b6d02faf696d03c992780e00`; see the
 [public contracts](DocumentServices.md). The merge tree exactly matches reviewed
 head `37b6e40`. Both completed WP12/plan branch tips are contained and removed
-locally/remotely; the normal checkout is on main. Runtime identity remains
-1.1.0 and 1.2 is not published. JSON/terminal/MCP contracts remain with consumers.
+locally/remotely. The next `release/1.2-preparation` task branch is active in
+the normal checkout, with runtime identity prepared as 1.2.0; 1.2 is not
+published. JSON/terminal/MCP contracts remain with consumers.
+
+### 1.2 release preparation — branch qualified, awaiting merge
+
+The owner requested the next step after merging WP12. The
+`release/1.2-preparation` branch prepares central runtime/parser/provider
+identity **1.2.0**, [versioned notes](Releases/1.2.0.md) and the
+[release record](Validation/Release/1.2.0.md). This is source preparation,
+not a tag or publication claim; latest published stable remains 1.1.0.
+Except for the central version string, WP12 Swift code and its API/behavior
+are unchanged. Earlier implementation receipts below retain their original
+1.1-identity scope. Fresh checks at `f198377` pass: local macOS/PowerG5
+Debug/Release each 687 tests; version preflight; six DocC catalogs and frozen API
+at 1,711 declarations. [CI51097979685](https://github.com/kerker00/GMSetzer/actions/runs/51097979685)
+succeeds with minimum-Swift macOS/Linux Debug/Release, 116 tool tests per OS,
+eight independent public-API groups per OS/mode and all seven Apple deployment
+variants. [The record](Validation/Release/1.2.0.md) retains source/manifest and
+verified archive hashes. Final acceptance prose does not change those qualified
+inputs; exact merged-main and tagged checks still follow the release checklist.
 
 <a id="wp12--portable-document-services-feature-branch"></a>
 
@@ -87,9 +106,10 @@ documented in [DocumentServices](DocumentServices.md). Nineteen own
 fixtures cover exact root sections/preamble, container refusal, owner-bound
 selections, provenance/metrics, shuffled storage traversal, typed queries,
 custom opacity, stop/cancellation, limits/coverage and protected byte partitions.
-All 145 published 1.1 Swift source files, dependency/manifest and protected
-specification baselines remain byte-identical. Runtime identity remains 1.1.0;
-these additions are unreleased 1.2 work.
+At the qualified WP12 implementation checkpoint, all 145 published 1.1 Swift
+source files, dependency/manifest and protected baselines remain byte-identical,
+with runtime identity 1.1.0. Release preparation now changes only the central
+version string to 1.2.0; the evidence below keeps its original source scope.
 
 | Qualification | Actual scope/result |
 | --- | --- |
@@ -5436,18 +5456,19 @@ external dialect feature.
 
 ### Feature expansion priorities after the 1.0 release
 
-A first static API/feature review identifies these additive candidates. This is
-planning, not delivered functionality or a benchmark result. Proposed names are
-not a public contract. All implementation and tests must be independently authored.
+A first static API/feature review identified these additive candidates. The
+status column distinguishes merged WP12 services from future proposals; it is
+not a benchmark result or publication claim. Proposed future names are not a
+public contract. All implementation and tests must be independently authored.
 
 | Priority | Candidate | Boundary |
 | --- | --- | --- |
-| Scheduled (1.2) | Typed traversal, document summary and link/image queries | WP12.2/3 extend existing snapshot queries; support subtree skipping and early stop |
+| Merged (1.2) / Next | Typed traversal and link/image queries; additional summary adapters separately | WP12.2/3 supply text metrics and typed queries with subtree skipping and early stop; consumer summaries remain adapters |
 | Later (1.4) | Validated transformation helpers and Markdown writer | Define source/token invalidation and normalized round trips before implementation |
 | Later (1.3) | Heading links/slugs and safe Markdown attributes | Separate content links from existing source anchors; sanitize attribute selection |
-| Scheduled (1.2) / Next | Deterministic service size/work budgets; parser checkpoints separately | Bound all four 1.2 services; parser checkpoint design remains separate and callbacks remain a trust boundary |
+| Merged (1.2) / Next | Deterministic service size/work budgets; parser checkpoints separately | All four WP12 services are bounded; parser checkpoint design remains separate and callbacks remain a trust boundary |
 | Next | Definition lists and additional opt-in math delimiters | Preserve CommonMark/GFM defaults and exact provenance |
-| Scheduled (1.2) | Public sections, source-mapped text/metrics, typed traversal/queries and protected source partitions | Four ordered packages; see [release plan](Plans/release-1.2-document-services.md) |
+| Merged (1.2), not published | Public sections, source-mapped text/metrics, typed traversal/queries and protected source partitions | All four packages merged via PR #96; see [release plan](Plans/release-1.2-document-services.md) |
 | Next | Additional renderer source maps and consumer-neutral analysis beyond WP12.1–4 | 1.2 already covers text/source provenance; further analysis needs a demonstrated gap |
 | Separate product: GMSetzerCLI | Agent commands, versioned structured output, terminal output, context packing, presets and MCP | CLI-owned contracts and milestones; new Markdown semantics still belong in the library first |
 | Next | HTML input reader (HTML to tree, Markdown through the writer) | Requires the 1.4 writer; tolerant subset reader without active content; see [HTML input](#html-input--proposed-after-14) |

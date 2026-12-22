@@ -51,7 +51,7 @@ checkout may be required. Preserve historical validation records as history.
    in Debug/Release on the existing library macOS/Linux lanes. Manual branch
    runs pin the exact checked-out revision; the release workflow enables this
    check for stable tags and requires the exact package version instead.
-   Its seven public-API groups come from the retained own WP25c consumer;
+   Its eight public-API groups extend the retained own WP25c consumer with WP12 services;
    dependency/cache/configuration paths are separate from the source checkout,
    and Git credentials plus SwiftPM netrc/keychain lookups are disabled.
 4. Follow [feature-docs](.claude/skills/feature-docs/SKILL.md) to update the

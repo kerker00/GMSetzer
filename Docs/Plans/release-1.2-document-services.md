@@ -3,8 +3,9 @@
 **Status: all four packages merged via PR #96 (`0cf761e`); release preparation remains open.** GMSetzer 1.1.0
 is published at immutable commit `1a9c3697663a9c71aaeefa0ee63ca9ded2b21004`.
 Version 1.2 is the next library release. The four read-only service packages are implemented in source;
-see [public contracts](../DocumentServices.md). They are not in a published tag. Keep runtime
-identity at 1.1.0 until the later release-preparation package.
+see [public contracts](../DocumentServices.md). They are not in a published tag. Runtime
+identity is now prepared as 1.2.0 on `release/1.2-preparation`; stable publication
+remains 1.1.0. See the [release record](../Validation/Release/1.2.0.md).
 
 ## Goal and delivery order
 
