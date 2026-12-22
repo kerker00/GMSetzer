@@ -24,14 +24,14 @@ runtime package dependencies, with support for Apple platforms and Linux.
 Developed by **Markus Müller** with assistance from **Claude (Anthropic)**
 and **Codex (OpenAI)**.
 
-This source implements the **1.1 API**. See [published releases](https://github.com/kerker00/GMSetzer/releases)
-for available versions and the [1.1 notes](Docs/Releases/1.1.0.md) for scope and limits.
+**GMSetzer 1.1.0 is published.** See the [stable release](https://github.com/kerker00/GMSetzer/releases/tag/v1.1.0)
+and [1.1 notes](Docs/Releases/1.1.0.md) for scope and documented limits.
 
 ## Quickstart
 
 ### Installation
 
-Use Swift Package Manager once the `1.1.0` tag is available:
+Use Swift Package Manager with the published `1.1.0` release:
 
 ```swift
 .package(url: "https://github.com/kerker00/GMSetzer.git", from: "1.1.0")
@@ -155,11 +155,18 @@ and the [release decision](Docs/Plans/release-1.1-readiness.md).
 [Package guide](Docs/README.md) · [1.1 release notes](Docs/Releases/1.1.0.md) ·
 [Release checks](Docs/Validation/Release/1.1.0.md) · [Development and roadmap](Docs/Development.md)
 
-### Planned: tools for AI agents — 1.2
+### Next: GMSetzer 1.2 — portable document services
 
-Section reading, structure-aware chunking, versioned JSON output, lint presets
-for model-written Markdown and a separate `mdsetzer` command-line project are
-planned after linting. See the [1.2 plan](Docs/Development.md#12--tools-for-ai-agents-and-automation).
+The next release is planned in four ordered packages: public sections and
+source selections; source-mapped text projections and metrics; traversal and
+typed queries; protected source partitions. See the
+[1.2 release plan](Docs/Plans/release-1.2-document-services.md) for contracts,
+acceptance and exclusions. The WP12 feature branch implements these additions;
+see [public contracts](Docs/DocumentServices.md). They are not yet published.
+
+The separate GMSetzerCLI project (`mdsetzer`) owns terminal commands, selectors,
+versioned JSON output, context packing, agent presets and MCP. GMSetzer supplies
+consumer-neutral Markdown APIs; CLI and library versions remain independent.
 
 ## Development
 

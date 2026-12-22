@@ -1,5 +1,18 @@
 # 1.1 release decision and readiness — 21 December 2026
 
+## Delivery completed — 22 December 2026
+
+[GMSetzer 1.1.0](https://github.com/kerker00/GMSetzer/releases/tag/v1.1.0) is
+published stable, source only, at immutable `1a9c369`. Main CI51007802628 and
+tagged Release51012738259 pass; the exact-version consumers, notes, zero
+uploaded assets and both source archives are verified. See the completed
+[release record](../Validation/Release/1.1.0.md). The owner authorized publication
+on 22 December. The next release is the four-package
+[1.2 document-services plan](release-1.2-document-services.md).
+
+The decisions and former remaining-delivery order below are retained as history;
+the completed release record supersedes their pending publication status.
+
 ## Owner decision
 
 After the optimization campaign, the owner explicitly chose to stop pursuing

@@ -31,6 +31,26 @@ fix values are advisory and never apply edits or access a text view.
 - ``UTF16Range``
 - ``DocumentIndex``
 
+### Read-only document services (unreleased 1.2)
+- ``DocumentServices``
+- ``DocumentSelection``
+- ``DocumentNodeHandle``
+- ``DocumentServiceResult``
+- ``DocumentServiceControl``
+- ``DocumentServiceCoverage``
+- ``DocumentSections``
+- ``DocumentSection``
+- ``DocumentTextPolicy``
+- ``DocumentTextProjection``
+- ``DocumentVisit``
+- ``DocumentVisitAction``
+- ``DocumentBlock``
+- ``DocumentLink``
+- ``DocumentImage``
+- ``DocumentTask``
+- ``DocumentTable``
+- ``DocumentPartition``
+
 ### Findings and fixes
 - ``DiagnosticReport``
 - ``SuggestedEdit``

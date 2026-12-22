@@ -19,6 +19,14 @@ provides task guides and individual symbol references.
 - [Analysis and suggested fixes](#analysis-and-suggested-fixes)
 - [Native message catalogue](#native-message-catalogue)
 
+## Read-only document services — unreleased 1.2
+
+The WP12 branch adds owned source selections, public root-section extraction,
+source-mapped text/metrics, typed traversal/queries and protected source
+partitions. See [the full contracts](DocumentServices.md), including the explicit
+container-section refusal, opaque-content policies, completeness and limits.
+These APIs are not in the published 1.1.0 tag; examples below keep their 1.1 scope.
+
 ## Installation and quick start
 
 Requires Swift 6.2+, with declared deployment minimums macOS 15, iOS 18 and
@@ -33,8 +41,10 @@ unmet performance targets and partial large-prose reports are documented.
 Internal parallel prototypes are not a supported API.
 The [release checklist](Development.md#release-checklist) distinguishes tagging
 from release publication.
+The [1.2 document-services plan](Plans/release-1.2-document-services.md) tracks
+unreleased scope; the examples below continue to describe the published 1.1 API.
 
-Once the 1.1.0 tag is available, depend on the tagged 1.x series:
+GMSetzer 1.1.0 is published; depend on the tagged 1.x series:
 
 ```swift
 .package(url: "https://github.com/kerker00/GMSetzer.git", from: "1.1.0")

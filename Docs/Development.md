@@ -54,6 +54,71 @@ raw logs stay in ignored `.artifacts/cleanup`.
 
 ## Current state
 
+**Published, 22 December 2026:** [GMSetzer 1.1.0](https://github.com/kerker00/GMSetzer/releases/tag/v1.1.0)
+is the latest stable source-only release. Annotated tag `v1.1.0` points to
+`1a9c3697663a9c71aaeefa0ee63ca9ded2b21004`. Exact-source main CI51007802628
+and tagged Release51012738259 pass; independent anonymous-HTTPS exact-version
+consumers pass on macOS/Linux in Debug/Release. Both automatic source archives
+match all 442 tagged files; no binary assets are uploaded. See the completed
+[release record](Validation/Release/1.1.0.md). Existing performance limitations
+remain explicit; publication does not turn them into passed budgets.
+
+**Next release: 1.2 — portable document services.** The owner approved four
+ordered packages: sections/source selections; public text projections/metrics;
+traversal/typed queries; protected source partitions. The
+[detailed release plan](Plans/release-1.2-document-services.md) fixes scope,
+shared ownership/completeness/limit contracts, dependencies and acceptance.
+WP12 now implements all four packages on `feat/document-services`; see
+[public contracts](DocumentServices.md). Integrated source-branch acceptance passes and WP12 is ready for review;
+no runtime identity bump or 1.2 publication is implied. JSON/terminal/MCP contracts remain with
+consumers.
+
+### WP12 — portable document services (feature branch)
+
+Implementation `6627747` on `feat/document-services` adds the four service
+families documented in [DocumentServices](DocumentServices.md). Nineteen own
+fixtures cover exact root sections/preamble, container refusal, owner-bound
+selections, provenance/metrics, shuffled storage traversal, typed queries,
+custom opacity, stop/cancellation, limits/coverage and protected byte partitions.
+All 145 published 1.1 Swift source files, dependency/manifest and protected
+specification baselines remain byte-identical. Runtime identity remains 1.1.0;
+these additions are unreleased 1.2 work.
+
+| Qualification | Actual scope/result |
+| --- | --- |
+| Local macOS arm64, Apple Swift 6.4.2 | Debug and Release each pass 687 tests (674 + 13 corpus tests); six warnings-as-errors DocC catalogs and frozen API check pass at 1,711 declarations. |
+| PowerG5 Linux x86_64, Swift 6.4.3 | Debug and Release each pass 687 tests; all 652 CommonMark and 672 GFM IDs protected. |
+| Initial minimum-Swift [CI51080879698](https://github.com/kerker00/GMSetzer/actions/runs/51080879698), `6627747` | Linux library/tools and eight-group anonymous-HTTPS consumer pass in Debug/Release; six DocC/API catalogs pass. macOS library Debug/Release and tools pass, but its consumer step is cancelled at the existing 20-minute overall job limit. Overall run remains cancelled, not a pass. |
+| Apple targets in CI51080879698 | All six modules build in Release for macOS15 ARM64/x86_64, iOS18 ARM64 device and ARM64/x86_64 simulator, visionOS2 ARM64 device/simulator: seven variants. Build proof only, not minimum-OS/device runtime proof. |
+| Timeout correction / [CI51086187039](https://github.com/kerker00/GMSetzer/actions/runs/51086187039), `d4ebdf3` | All three executed jobs pass: macOS Intel/Linux Swift 6.2 Debug/Release each pass 687 library/spec tests and 116 tool tests; each OS/mode passes eight independent anonymous-HTTPS public-API groups. Six DocC/API catalogs pass at 1,711 declarations. Only the test-job timeout changes (20 to 30 minutes); code, commands, platforms and baselines are unchanged. Apple builds are not repeated because their qualified source/job inputs are unchanged. |
+
+The 280-file PowerG5 source subset excludes Git data and credentials. Its final
+sorted compact path-to-SHA256 manifest digest is
+`a1fd0ed112d67422e988c35b46fdb55c15c83749743376d910603d0e2085ec23`.
+The two DocC catalog links were synchronized after tests; every Swift/test input
+is unchanged and the final remote inventory verifies. Original cancelled-run
+logs/metadata/annotations are retained in a readback-verified archive, SHA-256
+`176d8b97ef47fc521801c257997111b768ef9d2eeb102e2200afdae358741949`.
+The successful retry archive has SHA-256
+`a10c8df1f8c91b31a9188d78046876db84d6c67f0686aa4b0232c85598cd1584`;
+all four original file hashes verify independently by archive readback. The
+original cancelled archive remains unchanged. Final acceptance prose does not
+change any qualified Swift source, test, manifest, consumer or CI input.
+Raw results/manifests remain ignored under `.artifacts/wp12-document-services/`.
+
+Static review covers all new production APIs, ownership and bounded allocation,
+UTF-8/source provenance, table/query payloads, completeness/stop handling,
+partition coverage and documentation. No material implementation finding remains.
+Root containers are conservatively atomic partitions; nested-container section
+extraction is explicitly unsupported rather than an enclosing-span approximation.
+No new benchmark/performance verdict, Linux aarch64/minimum-OS runtime claim,
+version bump, tag or 1.2 publication follows. Final merged-main release checks
+remain the later WP12.R gate.
+
+The following release-preparation checkpoints are historical and retain their
+original source, platform and pending-at-the-time scopes. The publication
+checkpoint above supersedes their delivery/publication status.
+
 **Release CI capacity correction, 22 December:** the merged-main retry
 [CI51000731695](https://github.com/kerker00/GMSetzer/actions/runs/51000731695)
 at `8790651` could not acquire the macOS ARM library runner after multiple
@@ -4260,9 +4325,10 @@ checklist. No intermediate 0.7 tag is required; new syntax stays outside 1.0.
 
 **Owner direction, 4 December 2026:** make GMSetzer the common native analysis
 engine; complete this library milestone before resuming the consuming editor's
-feature work. Vale is excluded for now. This section is the implementation plan,
-not a claim that 1.1 is published. Source identity is now prepared as 1.1.0;
-published identity remains 1.0.0 until the separately approved release.
+feature work. Vale is excluded for now. Version 1.1.0 is now published as a
+stable source release; see the [release record](Validation/Release/1.1.0.md).
+The implementation plan and historical checkpoints below retain their original
+evidence scope and documented performance limitations.
 Baseline: `origin/main` `819e7d8`; the separate, unmerged
 `feature/parser-throughput` work is preserved and is not an implicit prerequisite.
 
@@ -5243,45 +5309,50 @@ WP16 (now C 37, E 15; 25 moved entries); the markdownlint alias acceptance is a
 separate package WP09a after WP11b and before WP09. Fix parity stays a separate
 evidence dimension and does not block executable aliases.
 
-### 1.2 — tools for AI agents and automation
+<a id="12--tools-for-ai-agents-and-automation"></a>
 
-**Status:** planned by the owner (21 December 2026), after the 1.1 linting
-release and before new syntax. Not a claim that any of it exists.
+### 1.2 — portable document services
 
-**Goal:** let coding agents, scripts and host applications use GMSetzer
-without writing Swift: read only the part of a document they need, split
-documents for model context windows, and check generated Markdown. The core
-stays dependency-free and Linux-capable; command-line and server front ends
-live in separate projects.
+**Status:** next library release; four-package scope approved by the owner on
+22 December 2026 after publishing 1.1.0. WP12 APIs are implemented on the feature
+branch, with integrated source-branch acceptance passed; see [contracts](DocumentServices.md).
+The [detailed plan](Plans/release-1.2-document-services.md) defines delivery order,
+architecture, per-package acceptance and the integrated release gate.
 
-| Item | Scope | Builds on |
+| Order | Package | Library deliverable |
 | --- | --- | --- |
-| Command-line front end | Lives in the separate `GMSetzerCLI` project (executable `mdsetzer`, owner decision 21 December 2026). This stage supplies the library services it needs; files, terminal and argument handling stay there. | Parser, HTML renderer, linting and fix planner |
-| Section addressing | Outline entries carry an identifier and source range; a caller requests one section (heading text, path or index) and gets exactly its source slice. | Heading outline and source ranges |
-| Structure-aware chunking | Split at heading and block boundaries into pieces of at most N tokens; never inside code blocks, tables or list items unless a single block exceeds the limit (reported explicitly). Each chunk carries its heading path and source range. Token counts come from a caller-supplied tokenizer or the existing opt-in byte estimate. | Outline, block tree, lint token counting |
-| Versioned JSON output | Documented, versioned JSON for outlines, chunks, findings and fixes; SARIF for findings as an option. No promise of stable internal tree layout or persistent node identities. | Portable findings and fixes |
-| "Generated text" lint preset | Preset for model-written Markdown: unclosed fences, broken tables, unresolved links/fragments, leftover placeholders, heading-level jumps. Mostly existing rules; new rules only where a gap is shown. | 1.1 rule catalogue and workspace checks |
-| Agent-instruction preset | Front matter schema and link checks for agent instruction and skill files (required `name`/`description`, length, dead links). | Front matter schemas, workspace links |
-| Compact extraction | Plain text or condensed Markdown for prompts; extract code blocks by language, links or tables only. | Plain-text node queries |
-| MCP server (outside the library) | Exposes outline, section, chunk and lint as tools for agent hosts, read-only first; edits only through the fix planner. Planned with the command-line front end so the library gains no dependency. | JSON output |
+| 1 | WP12.1 — sections and shared contracts | Public section relationships, heading/body ownership and exact original-source selections; shared result/provenance/limit conventions |
+| 2 | WP12.2 — text projections and metrics | Policy-defined text with original-source mapping and public document/section/subtree metrics, reusing reviewed internal lint services |
+| 3 | WP12.3 — traversal and typed queries | Source-ordered traversal, subtree control and typed block/link/image/task/table results suitable for consumer-defined structured output |
+| 4 | WP12.4 — protected source partitions | Deterministic complete byte partitions, protected block boundaries and explicit oversized/unsupported cases |
 
-**Done when:** every service has documented JSON with a schema version and
-golden tests on macOS and Linux; chunking never splits a protected block
-silently and its byte ranges reassemble the source exactly; presets are
-documented with their rule lists; front ends resolve the library from a
-tagged release only.
+**Common contract:** immutable document ownership, exact original byte ranges
+and ordered segments, explicit generated text, completeness/limits/cancellation,
+additive 1.x APIs, no Foundation/runtime dependencies and macOS/Linux acceptance.
+Preserve existing lint/HTML/fix semantics and every protected specification ID.
+Do not publish private lint caches or freeze internal AST storage as an output
+format. Existing internal metrics/section facts are implementation inputs, not
+an automatically valid extraction API.
 
-**Later in this direction (not part of 1.2):** structural edits ("insert into
-the list under heading X", "replace section Y") belong with the Markdown writer
-and transformation helpers in 1.4. Rendering Markdown that is still being
-streamed by a model (open fences, partial tables) belongs to the input-streaming
-investigation below. Section-level comparison of two versions remains a later
-candidate.
+**GMSetzerCLI and other adapters own:** selectors and snapshot-scoped output IDs;
+JSON/JSONL envelopes/schema versions and SARIF; tokenizer/model integration,
+context ranking/packing, agent presets and MCP; configuration discovery,
+filesystem/process/terminal access and exit codes. The library supplies typed
+Markdown facts and source provenance. CLI milestones and versions remain
+independent, and shipping consumers adopt tested tagged library releases.
 
-**Apple platform integration** (on-device language models, Writing Tools,
-App Intents, NaturalLanguage, Translation, Vision) stays outside GMSetzer.
-Consuming applications build it on the outline, chunk and range services
-above; the first consumer plan is Setzkit's.
+**Done when:** all four packages and public examples are accepted; source
+partitions reassemble every original byte exactly once; protected blocks are
+never silently cut; limits do not masquerade as complete results; six DocC
+catalogs, the frozen/source-compatible API guards, protected corpora,
+macOS/Linux Debug/Release, independent consumers and declared Apple-target
+builds pass for the exact release source. Release publication needs separate
+owner approval. No sibling consumer checkout is needed to build or test.
+
+**Later:** new syntax remains in 1.3; Markdown writing/transformations in 1.4.
+Source-splice editing still needs an independent reparse/stale-source contract.
+Streaming/incremental parsing and parallel-lint production integration are not
+part of this release. Apple UI/model-provider integrations remain in consumers.
 
 ### 1.3 — additional writing syntax
 
@@ -5303,8 +5374,8 @@ Select a bounded subset for each actual release rather than coupling all candida
 **Goal:** make structured document inspection and transformation convenient,
 and allow callers to generate normalised Markdown from a validated tree.
 
-- Public traversal/visitor conveniences with clear subtree skipping and
-  source-order semantics, where the 1.0 API review identifies a need.
+- Build on the read-only traversal/query contracts delivered in 1.2 when
+  adding transformation visitors; do not defer WP12.3 read APIs to the writer.
 - Explicit transformation helpers that preserve tree validity and make source/
   token ownership after edits unambiguous.
 - A Markdown writer with configurable markers, fences and wrapping, plus an
@@ -5363,13 +5434,14 @@ not a public contract. All implementation and tests must be independently author
 
 | Priority | Candidate | Boundary |
 | --- | --- | --- |
-| First | Typed traversal, document summary and link/image queries | Extend existing snapshot queries; support subtree skipping and early stop |
-| First | Validated transformation helpers and Markdown writer | Define source/token invalidation and normalized round trips before implementation |
-| First | Heading links/slugs and safe Markdown attributes | Separate content links from existing source anchors; sanitize attribute selection |
-| First | Deterministic size/work budgets and parse checkpoints | Add compatible opt-in APIs; arbitrary callbacks remain a trust boundary |
+| Scheduled (1.2) | Typed traversal, document summary and link/image queries | WP12.2/3 extend existing snapshot queries; support subtree skipping and early stop |
+| Later (1.4) | Validated transformation helpers and Markdown writer | Define source/token invalidation and normalized round trips before implementation |
+| Later (1.3) | Heading links/slugs and safe Markdown attributes | Separate content links from existing source anchors; sanitize attribute selection |
+| Scheduled (1.2) / Next | Deterministic service size/work budgets; parser checkpoints separately | Bound all four 1.2 services; parser checkpoint design remains separate and callbacks remain a trust boundary |
 | Next | Definition lists and additional opt-in math delimiters | Preserve CommonMark/GFM defaults and exact provenance |
-| Planned (1.2) | Full-document plaintext, shared output contracts, terminal output and CLI | Reuse one tree; keep filesystem/terminal interaction in separate tools; see [1.2](#12--tools-for-ai-agents-and-automation) |
-| Planned (1.2) / Next | Versioned structured export (1.2), source maps and additional native analysis | Do not promise stable internal layout or persistent node identities |
+| Scheduled (1.2) | Public sections, source-mapped text/metrics, typed traversal/queries and protected source partitions | Four ordered packages; see [release plan](Plans/release-1.2-document-services.md) |
+| Next | Additional renderer source maps and consumer-neutral analysis beyond WP12.1–4 | 1.2 already covers text/source provenance; further analysis needs a demonstrated gap |
+| Separate product: GMSetzerCLI | Agent commands, versioned structured output, terminal output, context packing, presets and MCP | CLI-owned contracts and milestones; new Markdown semantics still belong in the library first |
 | Next | HTML input reader (HTML to tree, Markdown through the writer) | Requires the 1.4 writer; tolerant subset reader without active content; see [HTML input](#html-input--proposed-after-14) |
 | Separate products | Attributed text, math, highlighting and diagram adapters | Keep Foundation/UI/engines/resource loading outside the portable core |
 | Investigation | Incremental parsing, input streaming and event output | Require invalidation/finalisation and ownership designs first |

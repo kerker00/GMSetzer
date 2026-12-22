@@ -5,7 +5,7 @@ import SetzerExtensions
 import SetzerHTML
 import SetzerAnalysis
 
-// Own WP25c public-API consumer, refreshed for 1.1. Preconditions stay active in Release.
+// Own WP25c public-API consumer, extended with WP12 read services. Preconditions stay active in Release.
 precondition(CommandLine.arguments.count == 2)
 precondition(GMSetzerVersion.current == CommandLine.arguments[1])
 let parser = SetzerParser.MarkdownParser(collectSyntaxDetails: true)
@@ -111,4 +111,28 @@ let missing = try LintWorkspaceAnalyzer.analyze(.init(documents: [index], isComp
 precondition(missing.crossDocumentFindings.count == 1)
 print("PASS workspace dependency and missing-target analysis")
 
-print("GMSetzer independent HTTPS consumer passed: 7 public API groups; runtime version \(GMSetzerVersion.current)")
+// WP12 read-only services exercise only public symbols in an independent package.
+let serviceDocument = MarkdownParser(profile: .gfm).parse("# Services\n\n[x](/target)\n\n- [x] done\n\n| a |\n| - |\n| b |\n")
+let services = DocumentServices(serviceDocument)
+let sectionReport = services.sections()
+precondition(sectionReport.isComplete && sectionReport.value?.sections.count == 1)
+let sectionSource = services.source(of: sectionReport.value!.sections[0], includeHeading: false)
+precondition(sectionSource.isComplete)
+let projection = services.text(in: sectionSource.value!, policy: .prose)
+precondition(projection.isComplete)
+let publicMetrics = DocumentMetrics.measure(projection.value!)
+precondition(publicMetrics.isComplete && publicMetrics.value!.words >= 3)
+precondition(services.links().value?.first?.destination == "/target")
+precondition(services.tasks().value?.first?.isChecked == true)
+precondition(services.tables().value?.first?.rows.count == 2)
+let partitions = services.partitions(maximumBytes: 16)
+precondition(partitions.isComplete)
+let reassembled = partitions.value!.flatMap { services.bytes(in: $0.source).value! }
+precondition(reassembled == serviceDocument.source)
+var entered = 0
+let walked = services.walk { event in if event.isEntering { entered += 1 }; return .descend }
+precondition(walked.isComplete && entered > 1)
+precondition(DocumentServices(serviceDocument).bytes(in: services.wholeSource).status == .invalidSelection)
+print("PASS public sections, projections/metrics, typed queries, traversal and exact source partitions")
+
+print("GMSetzer independent HTTPS consumer passed: 8 public API groups; runtime version \(GMSetzerVersion.current)")
