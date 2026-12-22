@@ -3,7 +3,9 @@
 These additive services merged into main via [PR #96](https://github.com/kerker00/GMSetzer/pull/96)
 at `0cf761e`; they are not in the published 1.1.0 tag. They use the six existing library modules, no Foundation or runtime
 packages. Parse once and retain an immutable `DocumentServices` view. Existing
-parser/HTML/lint/fix defaults and runtime identity remain unchanged.
+parser/HTML/lint/fix defaults remain unchanged. The separate release-preparation
+branch now prepares runtime/provider identity 1.2.0; latest published stable
+remains 1.1.0. See the [1.2 release record](Validation/Release/1.2.0.md).
 
 ```swift
 import GMSetzer

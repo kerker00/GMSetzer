@@ -152,6 +152,6 @@ Applications can use the stable key/argument catalogue for other translations.
 - ``LintFixPlanError``
 - ``LintFixPlanErrorCode``
 
-### Public projection metrics (unreleased 1.2)
+### Public projection metrics (1.2)
 
 - ``DocumentMetrics``

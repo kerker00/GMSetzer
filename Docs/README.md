@@ -25,7 +25,10 @@ WP12, merged into main via PR #96, adds owned source selections, public root-sec
 source-mapped text/metrics, typed traversal/queries and protected source
 partitions. See [the full contracts](DocumentServices.md), including the explicit
 container-section refusal, opaque-content policies, completeness and limits.
-These APIs are not in the published 1.1.0 tag; examples below keep their 1.1 scope.
+These APIs are not in the published 1.1.0 tag. The release-preparation source
+reports 1.2.0; see [1.2 notes](Releases/1.2.0.md) and its
+[preparation record](Validation/Release/1.2.0.md). Existing examples below use
+preserved 1.1 APIs; stable installation still names the published 1.1.0 tag.
 
 ## Installation and quick start
 
