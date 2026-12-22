@@ -57,6 +57,7 @@ let package = Package(
         .executableTarget(name: "ParserComparisonProbe", dependencies: [
             "BenchmarkCorpus", .product(name: "GMSetzer", package: "GMSetzer"),
             .product(name: "cmark-gfm", package: "swift-cmark"),
+            .product(name: "Markdown", package: "swift-markdown"),
         ]),
         // Deterministic Markdown documents of a given size.
         .target(name: "BenchmarkCorpus", dependencies: [.product(name: "GMSetzer", package: "GMSetzer")]),

@@ -4062,26 +4062,45 @@ remain source review, protected tests and release-review responsibilities.
 
 ## Performance measurements
 
-The release README is now a compact entry with a quickstart, feature matrix
-and scoped parser timings. Its performance section shows the historical M7
-GMSetzer / cmark-gfm / swift-markdown comparison before the newer Linux table.
-The roughly 11× swift-markdown ratio belongs only to that historical setup;
-different default options and tree construction make it contextual, and the
-C core remains faster. The complete comparison remains in
-[the timing summary](Performance/1.1.0.md#historical-m7-comparison-on-apple-m2),
-with its original numbers, conditions and immutable source links. This is a
-Markdown-only layout change, not new speed or release-acceptance evidence.
+The owner requested and authorized a fresh **GMSetzer 1.1.0** comparison on
+PowerG5 on 22 December. Source `26bcc6e` preserves all library sources and the
+root manifest from the prepared main release candidate. Isolated Tools adapters
+add markdown-it-py, markdown-it, marked and contextual swift-markdown alongside
+GMSetzer, cmark-gfm, MD4C and pulldown-cmark. No optimization or public API change
+is included; the active branch is `perf/current-parser-comparison`.
 
-The [1.1 timing summary](Performance/1.1.0.md) is the compact release-facing
-entry: normal Linux parser snapshots, separately labelled private service
-experiments, historical M2/C context and explicit missing final synchronous-
-service evidence. The [package README](../README.md#performance) includes the
-latest normal parser table and keeps the older M7 comparison visibly historical.
-Every row retains its measured source/runtime identity; neither table claims
-fresh final-tag timings. Read the
-[inline-input report](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/M7/inline-input-2026-11-22.md#completion),
-[README control check](https://github.com/kerker00/GMSetzer/blob/418882ff66357ce17e968d389b62d77296d665db/Docs/Benchmarks.md#readme-control-check-23-november-2026)
-and [historical measurement ledger](https://github.com/kerker00/GMSetzer/blob/418882ff66357ce17e968d389b62d77296d665db/Docs/Benchmarks.md) for exact scopes.
+The Linux x86_64 i5-6600K / 32-GB run uses Swift6.4.3, Rust1.100.0, GCC16.2.1,
+Python3.14.10 and Node26.13.1. Native Release builds pass; six HTML preflight
+regression tests pass locally and remotely. Seven parsers match structural HTML
+for all three identical `mixed-v1` inputs (21 checks); default swift-markdown
+outputs differ and remain retained/contextual, with no HTML timing row.
+Eight rotated batch processes per case yield **45 cases / 360 samples**, with
+startup/I/O excluded. Source (387 inputs), dependencies (123 hashes), runtime
+and executable identities verify before/after. Verified archive SHA-256:
+`a3cc41b2cd593b687ad557b6a013713f23c8955ea3f6e23caf6f83d758a85e29`;
+92 archived file hashes verify independently by readback. Raw data stays ignored
+under `.artifacts/current-parser-comparison/`.
+
+At 1 MB, median parse times are GMSetzer **29.526 ms**, cmark **19.945 ms**,
+swift-markdown **115.334 ms**, MD4C **4.650 ms**, pulldown-cmark **6.872 ms**,
+markdown-it **91.273 ms**, marked **115.139 ms**, markdown-it-py **1064.418 ms**.
+The current scoped swift-markdown ratio is about **3.9×**, not the old M2 ratio.
+Callback/event/token/AST work and managed-runtime lifetimes differ; this is one
+corpus, not universal service parity or a general language ranking.
+
+The [README](../README.md#performance) shows the current comparison. The
+[full timing summary](Performance/1.1.0.md#current-gmsetzer-11-cross-language-comparison--22-december)
+retains all sizes, HTML rows, sample ranges, exact options and provenance.
+The older M7 Apple-M2 comparison remains only as
+[historical evidence](Performance/1.1.0.md#historical-m7-comparison-on-apple-m2),
+with original numbers and immutable links. Different sources/hosts/harnesses
+must not be combined into speedup claims.
+
+No local Mac build/benchmark, fresh public synchronous-lint timing, full 35-case
+lint campaign or new M2 acceptance is claimed. Minimum-Swift/macOS checks of the
+new Tools adapters remain separate; existing merged-library CI does not qualify
+those added adapters. The owner withheld tag creation; no tag or release is
+authorized by this measurement. Original performance exceptions remain in place.
 
 Compare matching CommonMark/GFM profiles over identical actual bytes with source
 positions on for GMSetzer and C, including equivalent parse/tree teardown.
