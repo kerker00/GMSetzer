@@ -1,11 +1,11 @@
 # GMSetzer 1.2 — portable document services
 
-**Status: all four packages merged via PR #96 (`0cf761e`); release preparation remains open.** GMSetzer 1.1.0
-is published at immutable commit `1a9c3697663a9c71aaeefa0ee63ca9ded2b21004`.
-Version 1.2 is the next library release. The four read-only service packages are implemented in source;
-see [public contracts](../DocumentServices.md). They are not in a published tag. Runtime
-identity 1.2.0 is merged into main via PR #98; stable publication
-remains 1.1.0. See the [release record](../Validation/Release/1.2.0.md).
+**Status: completed and published as [1.2.0](https://github.com/kerker00/GMSetzer/releases/tag/v1.2.0).** All four service
+packages merged via PR #96 (`0cf761e`), release preparation via PR #98 (`051b520`).
+The immutable tag targets `9cd541449527af17720237d28c733f2f258e5f3e` after full main and tagged qualification.
+See [public contracts](../DocumentServices.md) and the
+[release record](../Validation/Release/1.2.0.md). The previous 1.1.0 tag remains
+unchanged at `1a9c3697663a9c71aaeefa0ee63ca9ded2b21004`.
 
 ## Goal and delivery order
 
@@ -206,9 +206,7 @@ or new optimization campaign is included. Additional lint rules require a
 separate demonstrated gap; agent presets and terminal commands live outside
 this library. The library version and CLI milestones remain independent.
 
-**Next action:** WP12.R release preparation and exact merged-main qualification.
-[PR #96](https://github.com/kerker00/GMSetzer/pull/96) and its plan PR #95 are
-merged; implementation acceptance is complete. See the
-[actual results](../Development.md#wp12--portable-document-services-feature-branch).
-Runtime identity bump, immutable tagging and 1.2 publication remain later
-explicit release steps under the normal owner-controlled checklist.
+**Completed:** WP12.1–4 and WP12.R, including exact merged-main qualification,
+immutable tagging and owner-authorized publication. Consumers can now adopt the
+tested 1.2.0 tag and implement their own selectors, structured output and CLI
+adapters. The library version and CLI milestones remain independent.

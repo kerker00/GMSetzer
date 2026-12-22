@@ -24,17 +24,17 @@ runtime package dependencies, with support for Apple platforms and Linux.
 Developed by **Markus Müller** with assistance from **Claude (Anthropic)**
 and **Codex (OpenAI)**.
 
-**GMSetzer 1.1.0 is published.** See the [stable release](https://github.com/kerker00/GMSetzer/releases/tag/v1.1.0)
-and [1.1 notes](Docs/Releases/1.1.0.md) for scope and documented limits.
+**GMSetzer 1.2.0 is published.** See the [stable release](https://github.com/kerker00/GMSetzer/releases/tag/v1.2.0)
+and [1.2 notes](Docs/Releases/1.2.0.md) for scope and documented limits.
 
 ## Quickstart
 
 ### Installation
 
-Use Swift Package Manager with the published `1.1.0` release:
+Use Swift Package Manager with the published `1.2.0` release:
 
 ```swift
-.package(url: "https://github.com/kerker00/GMSetzer.git", from: "1.1.0")
+.package(url: "https://github.com/kerker00/GMSetzer.git", from: "1.2.0")
 ```
 
 Add `.product(name: "GMSetzer", package: "GMSetzer")` to your target.
@@ -53,10 +53,10 @@ let html = HTMLRenderer().render(document)
 | --- | --- |
 | Swift | 6.2 or later |
 | Apple deployment floors | macOS 15 · iOS 18 · visionOS 2 |
-| Linux | Current 1.1 qualification on x86_64; [1.0 also verified aarch64](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/Release/1.0.0.md#native-platform-builds-after-publication-23-november-2026) |
+| Linux | Current 1.2 qualification on x86_64; [1.0 also verified aarch64](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/Release/1.0.0.md#native-platform-builds-after-publication-23-november-2026) |
 
 Declared deployment floors and SDK builds are separate from minimum-OS/device
-runtime proof. See the [release checks](Docs/Validation/Release/1.1.0.md) and
+runtime proof. See the [release checks](Docs/Validation/Release/1.2.0.md) and
 [1.x source-compatibility policy](Docs/README.md#source-compatibility).
 
 ## Features
@@ -140,7 +140,7 @@ targets are not all met.** These parser results do not close those release gaps.
   neutralised. Raw-HTML opt-ins and hook output are caller trust boundaries.
 - Native linting of large prose can reach finding/work limits, including the documented
   5-MB boundary. Check completeness and skipped-rule reasons; fixes stay advisory.
-- Public 1.1 analysis is synchronous. Internal async/four-worker experiments
+- Public analysis is synchronous. Internal async/four-worker experiments
   remain outside the supported API and default path.
 
 ### Progressive HTML
@@ -152,21 +152,20 @@ and the [release decision](Docs/Plans/release-1.1-readiness.md).
 
 ## Documentation
 
-[Package guide](Docs/README.md) · [1.1 release notes](Docs/Releases/1.1.0.md) ·
-[Release checks](Docs/Validation/Release/1.1.0.md) · [Development and roadmap](Docs/Development.md)
+[Package guide](Docs/README.md) · [1.2 release notes](Docs/Releases/1.2.0.md) ·
+[Release checks](Docs/Validation/Release/1.2.0.md) · [Development and roadmap](Docs/Development.md)
 
-### Next: GMSetzer 1.2 — portable document services
+### GMSetzer 1.2 — portable document services
 
-The next release is planned in four ordered packages: public sections and
+The published release includes four service families: public sections and
 source selections; source-mapped text projections and metrics; traversal and
 typed queries; protected source partitions. See the
 [1.2 release plan](Docs/Plans/release-1.2-document-services.md) for contracts,
 acceptance and exclusions. [PR #96](https://github.com/kerker00/GMSetzer/pull/96)
 merged all four packages into main; see [public contracts](Docs/DocumentServices.md).
-They are not yet in a published release. Release preparation merged via [PR #98](https://github.com/kerker00/GMSetzer/pull/98);
-main now reports version 1.2.0; see [1.2 notes](Docs/Releases/1.2.0.md) and
-[preparation checks](Docs/Validation/Release/1.2.0.md). Stable installation above
-continues to use the published 1.1.0 release.
+They are available in the published 1.2.0 tag after release-preparation
+[PR #98](https://github.com/kerker00/GMSetzer/pull/98). See
+[1.2 notes](Docs/Releases/1.2.0.md) and [release checks](Docs/Validation/Release/1.2.0.md).
 
 The separate GMSetzerCLI project (`mdsetzer`) owns terminal commands, selectors,
 versioned JSON output, context packing, agent presets and MCP. GMSetzer supplies

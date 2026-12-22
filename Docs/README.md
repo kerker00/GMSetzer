@@ -19,15 +19,15 @@ provides task guides and individual symbol references.
 - [Analysis and suggested fixes](#analysis-and-suggested-fixes)
 - [Native message catalogue](#native-message-catalogue)
 
-## Read-only document services — unreleased 1.2
+## Read-only document services — 1.2
 
 WP12, merged into main via PR #96, adds owned source selections, public root-section extraction,
 source-mapped text/metrics, typed traversal/queries and protected source
 partitions. See [the full contracts](DocumentServices.md), including the explicit
 container-section refusal, opaque-content policies, completeness and limits.
-These APIs are not in the published 1.1.0 tag. Main reports 1.2.0 after release-preparation PR #98; see [1.2 notes](Releases/1.2.0.md) and its
-[preparation record](Validation/Release/1.2.0.md). Existing examples below use
-preserved 1.1 APIs; stable installation still names the published 1.1.0 tag.
+These APIs are in the published 1.2.0 tag. See [1.2 notes](Releases/1.2.0.md)
+and the [release record](Validation/Release/1.2.0.md). Existing examples below
+continue to use preserved 1.x APIs.
 
 ## Installation and quick start
 
@@ -36,20 +36,20 @@ visionOS 2; Linux is supported. The package has no runtime dependencies.
 `1.0.0` builds natively on Linux x86_64 and aarch64 (Ubuntu 24.04, CachyOS,
 Debian 13 on Raspberry Pi 5); see the [native build record](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/Release/1.0.0.md#native-platform-builds-after-publication-23-november-2026).
 GMSetzer `1.0.0` was the first stable source release. This guide describes the
-1.1 API and its preserved 1.x contracts; see [published releases](https://github.com/kerker00/GMSetzer/releases)
-for available versions, the [1.1 notes](Releases/1.1.0.md), and the
+1.2 API and its preserved 1.x contracts; see [published releases](https://github.com/kerker00/GMSetzer/releases)
+for available versions, the [1.2 notes](Releases/1.2.0.md), and the
 [release decision](Plans/release-1.1-readiness.md). Public execution is synchronous;
 unmet performance targets and partial large-prose reports are documented.
 Internal parallel prototypes are not a supported API.
 The [release checklist](Development.md#release-checklist) distinguishes tagging
 from release publication.
-The [1.2 document-services plan](Plans/release-1.2-document-services.md) tracks
-unreleased scope; the examples below continue to describe the published 1.1 API.
+The [1.2 document-services plan](Plans/release-1.2-document-services.md) records
+the delivered scope; examples below also retain the existing 1.x contracts.
 
-GMSetzer 1.1.0 is published; depend on the tagged 1.x series:
+GMSetzer 1.2.0 is published; depend on the tagged 1.x series:
 
 ```swift
-.package(url: "https://github.com/kerker00/GMSetzer.git", from: "1.1.0")
+.package(url: "https://github.com/kerker00/GMSetzer.git", from: "1.2.0")
 ```
 
 Select `.product(name: "GMSetzer", package: "GMSetzer")` for the umbrella

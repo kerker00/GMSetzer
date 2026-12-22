@@ -54,47 +54,39 @@ raw logs stay in ignored `.artifacts/cleanup`.
 
 ## Current state
 
-**Published, 22 December 2026:** [GMSetzer 1.1.0](https://github.com/kerker00/GMSetzer/releases/tag/v1.1.0)
-is the latest stable source-only release. Annotated tag `v1.1.0` points to
+**Published, 22 December 2026:** [GMSetzer 1.2.0](https://github.com/kerker00/GMSetzer/releases/tag/v1.2.0)
+is the latest stable source-only release, published at `2026-12-22T17:50:04Z`.
+Annotated tag `v1.2.0` targets `9cd541449527af17720237d28c733f2f258e5f3e`; tag object
+`0555f62b5788a837c0764cab81cb4d9854da48ae`. All four WP12 service families and release preparation are merged
+through PRs #96/#98. The normal checkout is on main; the contained preparation
+branch is removed locally/remotely. Existing unrelated branches are preserved.
+
+Full merged-main [CI51115917878](https://github.com/kerker00/GMSetzer/actions/runs/51115917878)
+and tagged [Release51121624309](https://github.com/kerker00/GMSetzer/actions/runs/51121624309)
+succeed on the exact release commit. Minimum-Swift macOS/Linux Debug/Release
+pass 687 library/spec tests each, 116 repository-tool tests per OS and eight
+independent public-API groups per OS/mode. Main additionally qualifies development
+tools/listing without benchmark sampling and all seven Apple deployment variants.
+Six DocC catalogs and the frozen API guard pass at 1,711 declarations. Tagged
+consumers resolve exact package version 1.2.0 over anonymous HTTPS; both automatic
+source archives match all 458 tagged files, and no binary assets are uploaded.
+See [release notes](Releases/1.2.0.md), [public contracts](DocumentServices.md)
+and the [completed record](Validation/Release/1.2.0.md) for verified archives,
+source identities and explicit limits. SDK builds do not prove minimum-OS/device
+runtime behavior; no fresh Linux aarch64 or performance-budget acceptance is
+inferred. The first tagged DocC attempt exceeded its 15-minute limit; the unchanged
+selective retry passes in 4m11s. Its original cancelled status and missing-log
+scope are retained in the record. Historical WP12/1.1 evidence below retains
+its original source scope.
+
+**Previous release, 22 December 2026:** [GMSetzer 1.1.0](https://github.com/kerker00/GMSetzer/releases/tag/v1.1.0)
+was the previous stable source-only release. Annotated tag `v1.1.0` points to
 `1a9c3697663a9c71aaeefa0ee63ca9ded2b21004`. Exact-source main CI51007802628
 and tagged Release51012738259 pass; independent anonymous-HTTPS exact-version
 consumers pass on macOS/Linux in Debug/Release. Both automatic source archives
 match all 442 tagged files; no binary assets are uploaded. See the completed
 [release record](Validation/Release/1.1.0.md). Existing performance limitations
 remain explicit; publication does not turn them into passed budgets.
-
-**Next release: 1.2 — portable document services.** The owner approved four
-ordered packages: sections/source selections; public text projections/metrics;
-traversal/typed queries; protected source partitions. The
-[detailed release plan](Plans/release-1.2-document-services.md) fixes scope,
-shared ownership/completeness/limit contracts, dependencies and acceptance.
-[PR #96](https://github.com/kerker00/GMSetzer/pull/96) merged all four WP12
-packages into main as `0cf761ec03c9cad7b6d02faf696d03c992780e00`; see the
-[public contracts](DocumentServices.md). The merge tree exactly matches reviewed
-head `37b6e40`. Both completed WP12/plan branch tips are contained and removed
-locally/remotely. [PR #98](https://github.com/kerker00/GMSetzer/pull/98) merged
-release preparation as `051b52062a811d9d07acdf6c35ede4b02a167416`, whose tree
-matches reviewed head `012c384` exactly. The normal checkout is back on main;
-runtime identity is 1.2.0, not yet published. JSON/terminal/MCP contracts remain
-with consumers.
-
-### 1.2 release preparation — merged, publication authorized
-
-The owner merged preparation PR #98 and authorized release publication on
-22 December 2026. Main now contains central runtime/parser/provider
-identity **1.2.0**, [versioned notes](Releases/1.2.0.md) and the
-[release record](Validation/Release/1.2.0.md). This is source preparation,
-not yet a tag or publication claim; latest published stable remains 1.1.0.
-Except for the central version string, WP12 Swift code and its API/behavior
-are unchanged. Earlier implementation receipts below retain their original
-1.1-identity scope. Fresh checks at `f198377` pass: local macOS/PowerG5
-Debug/Release each 687 tests; version preflight; six DocC catalogs and frozen API
-at 1,711 declarations. [CI51097979685](https://github.com/kerker00/GMSetzer/actions/runs/51097979685)
-succeeds with minimum-Swift macOS/Linux Debug/Release, 116 tool tests per OS,
-eight independent public-API groups per OS/mode and all seven Apple deployment
-variants. [The record](Validation/Release/1.2.0.md) retains source/manifest and
-verified archive hashes. Final acceptance prose does not change those qualified
-inputs; exact merged-main and tagged checks still follow the release checklist.
 
 <a id="wp12--portable-document-services-feature-branch"></a>
 
@@ -4286,6 +4278,13 @@ constant-memory or minimum-device latency claim follows from them.
 
 ## Release checklist
 
+The owner requested a faster release process after 1.2 publication. The
+[efficiency work package](Plans/release-pipeline-efficiency.md) records measured
+job/step costs and proposes reusing complete exact-commit main qualification,
+followed by dedicated exact-version clients and release metadata/source checks.
+It is planned, not implemented; the current checklist below remains in force
+until its replacement is reviewed in a separate workflow PR.
+
 The owner merges. Existing source-preparation and push/PR authorization does
 not create authorization for tags, release publication or Index submission.
 Follow each explicit confirmation at its corresponding step.
@@ -5342,10 +5341,11 @@ evidence dimension and does not block executable aliases.
 
 ### 1.2 — portable document services
 
-**Status:** next library release; four-package scope approved by the owner on
+**Status:** published as 1.2.0; four-package scope approved by the owner on
 22 December 2026 after publishing 1.1.0. All WP12 APIs are merged via PR #96
-(`0cf761e`), with implementation/platform qualification recorded above. Final
-release preparation remains open; see [contracts](DocumentServices.md).
+(`0cf761e`), with implementation/platform qualification recorded above. Release
+1.2.0 is now published; see [contracts](DocumentServices.md) and the
+[release record](Validation/Release/1.2.0.md).
 The [detailed plan](Plans/release-1.2-document-services.md) defines delivery order,
 architecture, per-package acceptance and the integrated release gate.
 
@@ -5465,12 +5465,12 @@ public contract. All implementation and tests must be independently authored.
 
 | Priority | Candidate | Boundary |
 | --- | --- | --- |
-| Merged (1.2) / Next | Typed traversal and link/image queries; additional summary adapters separately | WP12.2/3 supply text metrics and typed queries with subtree skipping and early stop; consumer summaries remain adapters |
+| Published (1.2) / Next | Typed traversal and link/image queries; additional summary adapters separately | WP12.2/3 supply text metrics and typed queries with subtree skipping and early stop; consumer summaries remain adapters |
 | Later (1.4) | Validated transformation helpers and Markdown writer | Define source/token invalidation and normalized round trips before implementation |
 | Later (1.3) | Heading links/slugs and safe Markdown attributes | Separate content links from existing source anchors; sanitize attribute selection |
-| Merged (1.2) / Next | Deterministic service size/work budgets; parser checkpoints separately | All four WP12 services are bounded; parser checkpoint design remains separate and callbacks remain a trust boundary |
+| Published (1.2) / Next | Deterministic service size/work budgets; parser checkpoints separately | All four WP12 services are bounded; parser checkpoint design remains separate and callbacks remain a trust boundary |
 | Next | Definition lists and additional opt-in math delimiters | Preserve CommonMark/GFM defaults and exact provenance |
-| Merged (1.2), not published | Public sections, source-mapped text/metrics, typed traversal/queries and protected source partitions | All four packages merged via PR #96; see [release plan](Plans/release-1.2-document-services.md) |
+| Published (1.2) | Public sections, source-mapped text/metrics, typed traversal/queries and protected source partitions | All four packages merged via PR #96; see [release plan](Plans/release-1.2-document-services.md) |
 | Next | Additional renderer source maps and consumer-neutral analysis beyond WP12.1–4 | 1.2 already covers text/source provenance; further analysis needs a demonstrated gap |
 | Separate product: GMSetzerCLI | Agent commands, versioned structured output, terminal output, context packing, presets and MCP | CLI-owned contracts and milestones; new Markdown semantics still belong in the library first |
 | Next | HTML input reader (HTML to tree, Markdown through the writer) | Requires the 1.4 writer; tolerant subset reader without active content; see [HTML input](#html-input--proposed-after-14) |

@@ -1,11 +1,11 @@
-# Read-only document services (WP12, unreleased 1.2)
+# Read-only document services (WP12, 1.2)
 
 These additive services merged into main via [PR #96](https://github.com/kerker00/GMSetzer/pull/96)
-at `0cf761e`; they are not in the published 1.1.0 tag. They use the six existing library modules, no Foundation or runtime
+at `0cf761e` and are available in the published 1.2.0 tag. They use the six existing library modules, no Foundation or runtime
 packages. Parse once and retain an immutable `DocumentServices` view. Existing
 parser/HTML/lint/fix defaults remain unchanged. Release-preparation PR #98
 merged runtime/provider identity 1.2.0 into main; latest published stable
-remains 1.1.0. See the [1.2 release record](Validation/Release/1.2.0.md).
+is 1.2.0. See the [1.2 release record](Validation/Release/1.2.0.md).
 
 ```swift
 import GMSetzer
@@ -259,5 +259,6 @@ readback-verified archives; details and hashes are in the
 [WP12 acceptance record](Development.md#wp12--portable-document-services-feature-branch).
 These results qualify the reviewed implementation. Merge `0cf761e` has the
 same tree as final reviewed head `37b6e40`; no new test run is inferred from
-merging or documentation reconciliation. Final release preparation, merged-main
-qualification and 1.2 tagging/publication remain separate.
+merging or documentation reconciliation. Final merged-main qualification,
+tagged checks and actual 1.2 publication are recorded separately in the
+[release record](Validation/Release/1.2.0.md).
