@@ -163,8 +163,8 @@ typed queries; protected source partitions. See the
 [1.2 release plan](Docs/Plans/release-1.2-document-services.md) for contracts,
 acceptance and exclusions. [PR #96](https://github.com/kerker00/GMSetzer/pull/96)
 merged all four packages into main; see [public contracts](Docs/DocumentServices.md).
-They are not yet in a published release. The release-preparation branch now
-prepares version 1.2.0; see [1.2 notes](Docs/Releases/1.2.0.md) and
+They are not yet in a published release. Release preparation merged via [PR #98](https://github.com/kerker00/GMSetzer/pull/98);
+main now reports version 1.2.0; see [1.2 notes](Docs/Releases/1.2.0.md) and
 [preparation checks](Docs/Validation/Release/1.2.0.md). Stable installation above
 continues to use the published 1.1.0 release.
 

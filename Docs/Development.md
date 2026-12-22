@@ -72,17 +72,19 @@ shared ownership/completeness/limit contracts, dependencies and acceptance.
 packages into main as `0cf761ec03c9cad7b6d02faf696d03c992780e00`; see the
 [public contracts](DocumentServices.md). The merge tree exactly matches reviewed
 head `37b6e40`. Both completed WP12/plan branch tips are contained and removed
-locally/remotely. The next `release/1.2-preparation` task branch is active in
-the normal checkout, with runtime identity prepared as 1.2.0; 1.2 is not
-published. JSON/terminal/MCP contracts remain with consumers.
+locally/remotely. [PR #98](https://github.com/kerker00/GMSetzer/pull/98) merged
+release preparation as `051b52062a811d9d07acdf6c35ede4b02a167416`, whose tree
+matches reviewed head `012c384` exactly. The normal checkout is back on main;
+runtime identity is 1.2.0, not yet published. JSON/terminal/MCP contracts remain
+with consumers.
 
-### 1.2 release preparation — branch qualified, awaiting merge
+### 1.2 release preparation — merged, publication authorized
 
-The owner requested the next step after merging WP12. The
-`release/1.2-preparation` branch prepares central runtime/parser/provider
+The owner merged preparation PR #98 and authorized release publication on
+22 December 2026. Main now contains central runtime/parser/provider
 identity **1.2.0**, [versioned notes](Releases/1.2.0.md) and the
 [release record](Validation/Release/1.2.0.md). This is source preparation,
-not a tag or publication claim; latest published stable remains 1.1.0.
+not yet a tag or publication claim; latest published stable remains 1.1.0.
 Except for the central version string, WP12 Swift code and its API/behavior
 are unchanged. Earlier implementation receipts below retain their original
 1.1-identity scope. Fresh checks at `f198377` pass: local macOS/PowerG5
