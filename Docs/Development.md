@@ -76,7 +76,7 @@ locally/remotely. The next `release/1.2-preparation` task branch is active in
 the normal checkout, with runtime identity prepared as 1.2.0; 1.2 is not
 published. JSON/terminal/MCP contracts remain with consumers.
 
-### 1.2 release preparation — in progress
+### 1.2 release preparation — branch qualified, awaiting merge
 
 The owner requested the next step after merging WP12. The
 `release/1.2-preparation` branch prepares central runtime/parser/provider
@@ -85,8 +85,14 @@ identity **1.2.0**, [versioned notes](Releases/1.2.0.md) and the
 not a tag or publication claim; latest published stable remains 1.1.0.
 Except for the central version string, WP12 Swift code and its API/behavior
 are unchanged. Earlier implementation receipts below retain their original
-1.1-identity scope. Fresh release-identity qualification is recorded separately;
-final merged-main and tagged checks still follow the release checklist.
+1.1-identity scope. Fresh checks at `f198377` pass: local macOS/PowerG5
+Debug/Release each 687 tests; version preflight; six DocC catalogs and frozen API
+at 1,711 declarations. [CI51097979685](https://github.com/kerker00/GMSetzer/actions/runs/51097979685)
+succeeds with minimum-Swift macOS/Linux Debug/Release, 116 tool tests per OS,
+eight independent public-API groups per OS/mode and all seven Apple deployment
+variants. [The record](Validation/Release/1.2.0.md) retains source/manifest and
+verified archive hashes. Final acceptance prose does not change those qualified
+inputs; exact merged-main and tagged checks still follow the release checklist.
 
 <a id="wp12--portable-document-services-feature-branch"></a>
 
