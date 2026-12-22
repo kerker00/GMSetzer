@@ -2,6 +2,7 @@ import BenchmarkCorpus
 import Dispatch
 import Foundation
 import GMSetzer
+import Markdown
 import cmark_gfm
 #if canImport(Glibc)
 import Glibc
@@ -19,6 +20,13 @@ func operation(_ name: String, mode: String, text: String, emit: Bool = false) t
         let document = MarkdownParser().parse(text)
         if mode == "parse" { return (document.nodes.count, nil) }
         let html = HTMLRenderer.conformance.render(document)
+        return (html.utf8.count, emit ? html : nil)
+    }
+    if name == "swift-markdown" {
+        // Contextual app comparison: preserve the existing benchmark's defaults.
+        let document = Markdown.Document(parsing: text)
+        if mode == "parse" { return (document.childCount + 1, nil) }
+        let html = HTMLFormatter.format(document)
         return (html.utf8.count, emit ? html : nil)
     }
     guard name == "cmark" else { throw ProbeError(message: "Unknown parser") }

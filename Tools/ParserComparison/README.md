@@ -1,5 +1,46 @@
 # Optional native parser comparison
 
+## Current cross-language refresh
+
+`cross-language.py` extends the optional comparison with the original
+`python-probe.py` (markdown-it-py) and `javascript-probe.cjs` (markdown-it and
+marked) public-API adapters. `ParserComparisonProbe` also accepts
+`swift-markdown`, preserving that parser's existing default configuration.
+Root library sources and runtime dependencies are unchanged.
+
+The runner consumes a JSON `parsers` map of names to command arrays, plus an
+optional `parse_only` list of contextual parsers. It records all original HTML,
+verifies structural output before timing, and refuses unexpected mismatches.
+`swift-markdown` is contextual/parse-only: default extensions and its Swift tree
+differ from CommonMark. A mismatch is retained, never silently normalized away.
+HTML timing rows require matching output. This does not establish full-spec
+conformance or equal AST/event/source-position services across languages.
+
+Use the committed lockfiles/pins for C, Rust and Swift; record exact Python and
+JavaScript versions and task-local dependency locks in the build receipt.
+JavaScript dependencies resolve via `COMPARISON_NODE_ROOT`, never a global
+installation. Each process loads its input and configures its parser before
+three warmups and an internal monotonic timer. Python and JavaScript reuse
+configured parser objects, return token counts for parsing, and include normal
+runtime garbage collection when it occurs; these runtimes need not reclaim all
+results before the timer ends. Native adapters destroy their results within the
+loop. No equal-allocation, retained-memory or peak-RSS claim follows.
+
+The runner calibrates approximately 200 ms per batch and runs eight independent
+batch processes per case, rotating parser order each round. Report the median
+per-operation batch time and retain all samples/ranges. With eight parsers,
+eight rotations put each parser in every order position once. Input generation,
+process startup, imports and file I/O are outside the timing; parse and fresh
+parse-plus-HTML remain separate. Only run the full series with owner approval.
+
+```sh
+python3 Tools/ParserComparison/test_cross_language.py
+python3 Tools/ParserComparison/cross-language.py --config "$CONFIG" \
+  --corpus "$CORPUS" --output "$OUTPUT" --run-all
+```
+
+## Existing native comparison
+
 This development-only comparison adds MD4C (C, MIT) and pulldown-cmark (Rust,
 MIT) beside GMSetzer and the existing pinned cmark-gfm. No external parser is
 added to the library or its root package. `sources.json` pins the MD4C source

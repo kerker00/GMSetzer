@@ -4062,6 +4062,17 @@ remain source review, protected tests and release-review responsibilities.
 
 ## Performance measurements
 
+The owner requested a fresh PowerG5 cross-language comparison on 22 December,
+before approving any 1.1 tag. The active `perf/current-parser-comparison` branch
+extends the existing isolated development adapters with markdown-it-py,
+markdown-it, marked and a contextual swift-markdown row alongside GMSetzer,
+cmark-gfm, MD4C and pulldown-cmark. The new runner requires output preflight,
+retains differing contextual outputs, rotates execution order and separates
+parse from parse-plus-HTML. Initial local validation passes six deliberate HTML
+preflight tests; current-source remote builds and timings remain pending.
+The owner authorizes this PowerG5 measurement and task-local JavaScript
+dependencies, with no global installs or local Mac builds. No tag is authorized.
+
 The release README is now a compact entry with a quickstart, feature matrix
 and scoped parser timings. Its performance section shows the historical M7
 GMSetzer / cmark-gfm / swift-markdown comparison before the newer Linux table.
