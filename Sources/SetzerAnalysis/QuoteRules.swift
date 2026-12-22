@@ -2,7 +2,7 @@ import SetzerSyntax
 
 /// One source-prefix scan per physical line, bounded by the quote ancestors in
 /// the existing tree. A literal `>` in quote-contained code is never an owner.
-struct LintQuoteFacts {
+struct LintQuoteFacts: Sendable {
     let markers: [[SourceRange]]
     let depths: [Int]
     let previous: [Int: Int]
@@ -12,17 +12,17 @@ struct LintQuoteFacts {
         let source = facts.document.source, lines = facts.lines
         var changes = Array(repeating: 0, count: lines.count + 1), previous: [Int: Int] = [:], footnote = false
         for index in facts.indices {
-            if let next = facts.document.nodes[index].nextSibling { previous[next] = index }
+            if let next = facts.document.nextSibling(of: index) { previous[next] = index }
         }
         for quote in facts.nodes(.blockQuote) {
-            let range = facts.document.nodes[quote].range
+            let range = facts.document.nodeRange(at: quote)
             let first = Self.lineIndex(lines, range.lowerBound), last = Self.lineIndex(lines, max(range.lowerBound, range.upperBound - 1))
             // Count active quote intervals without retaining an ancestor array
             // for every lazy line: storage stays linear in document size.
             changes[first] += 1; changes[last + 1] -= 1
             var ancestor = facts.parents[quote]
             while ancestor > 0 {
-                if facts.document.nodes[ancestor].kind == NodeKind("footnotes.definition") { footnote = true }
+                if facts.document.nodeKind(at: ancestor) == NodeKind("footnotes.definition") { footnote = true }
                 ancestor = facts.parents[ancestor]
             }
         }
@@ -32,7 +32,7 @@ struct LintQuoteFacts {
         var starts: [Int: Int] = [:]
         if markdownlint {
             for quote in facts.nodes(.blockQuote) {
-                let offset = facts.document.nodes[quote].range.lowerBound
+                let offset = facts.document.nodeRange(at: quote).lowerBound
                 let line = Self.lineIndex(lines, offset)
                 starts[line] = min(starts[line] ?? offset, offset)
             }
@@ -88,9 +88,9 @@ extension RecommendedRule {
             for quote in facts.nodes(.blockQuote) {
                 if setting.profile == .markdownlint && Self.hasAncestor(facts, quote, kinds: [.blockQuote]) { continue }
                 guard !sink.isCancelled() else { throw LintStop.cancelled }
-                guard let next = facts.document.nodes[quote].nextSibling, facts.document.nodes[next].kind == .blockQuote else { continue }
+                guard let next = facts.document.nextSibling(of: quote), facts.document.nodeKind(at: next) == .blockQuote else { continue }
                 var line = Self.quoteLastLine(facts, quote).next
-                let end = facts.line(containing: facts.document.nodes[next].range.lowerBound).start
+                let end = facts.line(containing: facts.document.nodeRange(at: next).lowerBound).start
                 while line < end {
                     guard !sink.isCancelled() else { throw LintStop.cancelled }
                     let value = facts.line(containing: line)
@@ -105,7 +105,7 @@ extension RecommendedRule {
                 if id == .blankLinesAroundBlockquotes {
                     var at = facts.parents[index], nested = false
                     while at > 0 {
-                        if facts.document.nodes[at].kind == .blockQuote { nested = true; break }
+                        if facts.document.nodeKind(at: at) == .blockQuote { nested = true; break }
                         at = facts.parents[at]
                     }
                     if nested { continue }
@@ -121,7 +121,7 @@ extension RecommendedRule {
         let items = facts.lists.groups.flatMap(\.items)
         let openings = Set(items.map { $0.line.start })
         let continuations = LintRanges(items.compactMap { item -> SourceRange? in
-            let end = facts.document.nodes[item.node].range.upperBound
+            let end = facts.document.nodeRange(at: item.node).upperBound
             return end > item.line.next ? SourceRange(item.line.next, end) : nil
         })
         let quotes = setting.profile == .markdownlint ? LintQuoteFacts(facts, markdownlint: true) : facts.quotes
@@ -155,7 +155,7 @@ extension RecommendedRule {
     }
 
     private static func quoteLastLine(_ facts: RecommendedFacts, _ index: Int) -> LintLine {
-        let range = facts.document.nodes[index].range
+        let range = facts.document.nodeRange(at: index)
         var line = facts.line(containing: max(range.lowerBound, range.upperBound - 1))
         while line.start > range.lowerBound, LintListFacts.blank(facts, line) { line = facts.line(containing: line.start - 1) }
         return line
@@ -164,7 +164,7 @@ extension RecommendedRule {
     private func blockBoundaries(_ facts: RecommendedFacts, _ index: Int, _ setting: LintEffectiveRule, _ sink: inout LintSink) throws {
         let node = facts.document.nodes[index]
         let first = facts.line(containing: node.range.lowerBound), last = Self.quoteLastLine(facts, index)
-        if let previous = facts.quotes.previous[index], facts.document.nodes[previous].kind != NodeKind("frontmatter.block"), first.start > 0,
+        if let previous = facts.quotes.previous[index], facts.document.nodeKind(at: previous) != NodeKind("frontmatter.block"), first.start > 0,
            !LintListFacts.blank(facts, facts.line(containing: first.start - 1)) {
             try emit(SourceRange(node.range.lowerBound, first.end), setting: setting, sink: &sink)
         }

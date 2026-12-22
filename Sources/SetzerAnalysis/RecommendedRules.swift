@@ -149,6 +149,17 @@ struct RecommendedRule: LintRule {
               arguments: [String: SyntaxValue] = [:], related: [RelatedDiagnosticLocation] = [],
               fix: (SourceRange, [UInt8], LintFixSafety)? = nil, consent: Set<LintFixConsent> = [],
               findingMessage: DiagnosticMessage? = nil, additionalEdits: [SuggestedEdit] = []) throws {
+#if GMSETZER_ANALYSIS_PROBE
+        let streamStart = sink.streamProbe == nil ? nil : ContinuousClock.now
+        defer { sink.streamProbe?.emission.record(since: streamStart) }
+#endif
+#if GMSETZER_PREPARED_MESSAGES_PROTOTYPE && GMSETZER_LINT_PROTOTYPE
+        if let prepared = sink.preparedRuleMessages, prepared.rule == id {
+            try emitPrepared(prepared, range, setting: setting, sink: &sink, arguments: arguments,
+                related: related, fix: fix, consent: consent, findingMessage: findingMessage, additionalEdits: additionalEdits)
+            return
+        }
+#endif
         let text = LintMessageTemplate.render(finding.0, arguments: arguments)!
         var fixes: [LintFixDescriptor] = []
         if let (edited, replacement, safety) = fix {

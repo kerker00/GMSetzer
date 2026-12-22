@@ -274,6 +274,7 @@ package enum SourceSegments: Hashable, Sendable {
 public struct Node: Hashable, Sendable {
     /// Semantic payload that determines this node's kind and structural role.
     public let data: NodeData
+    private var linkPresence: UInt8
     /// Stable kind derived from the payload, including namespaced custom kinds.
     public var kind: NodeKind { data.kind }
     /// Complete original-byte span, including syntax delimiters and prefixes.
@@ -281,10 +282,19 @@ public struct Node: Hashable, Sendable {
     package let segments: SourceSegments
     /// Contributing original-byte content spans; may exclude container prefixes.
     public var sourceSegments: [SourceRange] { segments.array }
+    private var firstChildIndex: Int
+    private var nextSiblingIndex: Int
     /// First child's index in the owning document, or nil for a leaf.
-    public internal(set) var firstChild: Int?
+    public var firstChild: Int? { linkPresence & 1 == 0 ? nil : firstChildIndex }
     /// Next sibling in tree order, or nil at the end of the sibling chain.
-    public internal(set) var nextSibling: Int?
+    public var nextSibling: Int? { linkPresence & 2 == 0 ? nil : nextSiblingIndex }
+
+    internal mutating func setFirstChild(_ index: Int) {
+        firstChildIndex = index; linkPresence |= 1
+    }
+    internal mutating func setNextSibling(_ index: Int) {
+        nextSiblingIndex = index; linkPresence |= 2
+    }
 
     /// Creates a node value. Topology, source ranges and payload invariants are
     /// checked when the value becomes part of a `Document`, not at this step.
@@ -300,8 +310,9 @@ public struct Node: Hashable, Sendable {
         self.data = data
         self.range = range
         self.segments = segments
-        self.firstChild = firstChild
-        self.nextSibling = nextSibling
+        self.firstChildIndex = firstChild ?? 0
+        self.nextSiblingIndex = nextSibling ?? 0
+        self.linkPresence = (firstChild == nil ? 0 : 1) | (nextSibling == nil ? 0 : 2)
     }
 }
 
@@ -343,11 +354,26 @@ public struct ParseDiagnostic: Hashable, Sendable {
 
 /// Immutable, validated source snapshot and syntax tree. Root index is zero.
 public struct Document: Sendable {
+#if GMSETZER_SNAPSHOT_PROTOTYPE
+    // Only this type can invalidate the marker. Arrays/metadata have value
+    // semantics; every public construction validates and gets a fresh marker.
+    private final class SnapshotIdentity: Sendable {}
+    private var snapshotIdentity = SnapshotIdentity()
+    package func sameSnapshot(as other: Document) -> Bool { snapshotIdentity === other.snapshotIdentity }
+#endif
     /// Exact original UTF-8 bytes, including BOM, invalid sequences and line endings.
     public let source: [UInt8]
     /// Validated flat storage. Follow child/sibling links for tree order; array
     /// indices are snapshot-local and are not a persistent document identity.
     public let nodes: [Node]
+    // Keep scalar inspection in the syntax module so callers need not own a
+    // whole Node and its payload merely to read its metadata. Array indexing
+    // retains the same bounds checks; no unchecked storage is exposed.
+    package func nodeKind(at index: Int) -> NodeKind { nodes[index].kind }
+    package func nodeRange(at index: Int) -> SourceRange { nodes[index].range }
+    package func firstChild(of index: Int) -> Int? { nodes[index].firstChild }
+    package func nextSibling(of index: Int) -> Int? { nodes[index].nextSibling }
+
     /// Source-located runtime/depth findings accumulated while parsing/transformation.
     public private(set) var diagnostics: [ParseDiagnostic]
     /// nil means syntax collection was disabled; [] is a collected empty table.
@@ -478,6 +504,9 @@ public struct Document: Sendable {
     }
 
     private mutating func appendRuntimeIssue(_ identifier: String) {
+#if GMSETZER_SNAPSHOT_PROTOTYPE
+        snapshotIdentity = SnapshotIdentity()
+#endif
         diagnostics.append(ParseDiagnostic(.invalidExtensionResult(identifier), range: root.range))
     }
 
@@ -488,6 +517,9 @@ public struct Document: Sendable {
     /// The parser applies its profile's policy after transforms rebuilt the tree.
     package func with(renderingPolicy: RenderingPolicy) -> Document {
         var copy = self
+#if GMSETZER_SNAPSHOT_PROTOTYPE
+        if copy.renderingPolicy != renderingPolicy { copy.snapshotIdentity = SnapshotIdentity() }
+#endif
         copy.renderingPolicy = renderingPolicy
         return copy
     }
@@ -519,7 +551,7 @@ public struct Document: Sendable {
 public struct DocumentBuilder: Sendable {
     private let source: [UInt8]
     private var nodes: [Node]
-    private var lastChildren: [Int?]
+    private var lastChildren: [Int]
     private var diagnostics: [ParseDiagnostic] = []
     private var customLeafFallbacks: [Int: String] = [:]
     private var tokens: [SyntaxToken]?
@@ -530,7 +562,7 @@ public struct DocumentBuilder: Sendable {
         self.tokens = collectSyntaxDetails ? [] : nil
         self.source = source
         self.nodes = [Node(data: .document, range: SourceRange(0, source.count))]
-        self.lastChildren = [nil]
+        self.lastChildren = [-1]
     }
 
     /// Capacity hint for parsers that can estimate the node count.
@@ -564,9 +596,9 @@ public struct DocumentBuilder: Sendable {
         guard parent >= 0 && parent < nodes.count else { throw DocumentError.invalidParent(parent) }
         let index = nodes.count
         nodes.append(Node(data: data, range: range, segments: segments))
-        lastChildren.append(nil)
-        if let last = lastChildren[parent] { nodes[last].nextSibling = index }
-        else { nodes[parent].firstChild = index }
+        lastChildren.append(-1)
+        if lastChildren[parent] >= 0 { nodes[lastChildren[parent]].setNextSibling(index) }
+        else { nodes[parent].setFirstChild(index) }
         lastChildren[parent] = index
         if let fallbackLiteral { customLeafFallbacks[index] = fallbackLiteral }
         return index
@@ -603,5 +635,66 @@ public struct DocumentBuilder: Sendable {
     public func build() throws -> Document {
         try Document(source: source, nodes: nodes, diagnostics: diagnostics, customLeafFallbacks: customLeafFallbacks,
                      tokens: tokens, renderingPolicy: renderingPolicy)
+    }
+}
+
+/// Package-private parser handoff. A validated view stays immutable; replacing
+/// its nodes deliberately drops the snapshot and requires full build validation.
+package struct ParserDraft {
+    package let validatedSnapshot: Document?
+    package let source: [UInt8]
+    package let nodes: [Node]
+    package let diagnostics: [ParseDiagnostic]
+    package let customLeafFallbacks: [Int: String]
+    package let tokens: [SyntaxToken]?
+    package let renderingPolicy: RenderingPolicy
+    package let deferredText: Bool
+
+    package init(_ document: Document) {
+        validatedSnapshot = document
+        source = document.source; nodes = document.nodes
+        diagnostics = document.diagnostics; customLeafFallbacks = document.customLeafFallbacks
+        tokens = document.tokens; renderingPolicy = document.renderingPolicy
+        deferredText = false
+    }
+
+    fileprivate init(source: [UInt8], nodes: [Node], diagnostics: [ParseDiagnostic],
+                     customLeafFallbacks: [Int: String], tokens: [SyntaxToken]?,
+                     renderingPolicy: RenderingPolicy, deferredText: Bool) {
+        validatedSnapshot = nil
+        self.source = source; self.nodes = nodes; self.diagnostics = diagnostics
+        self.customLeafFallbacks = customLeafFallbacks; self.tokens = tokens
+        self.renderingPolicy = renderingPolicy; self.deferredText = deferredText
+    }
+
+    package func replacingNodes(_ nodes: [Node]) -> ParserDraft {
+        ParserDraft(source: source, nodes: nodes, diagnostics: diagnostics,
+                    customLeafFallbacks: customLeafFallbacks, tokens: tokens,
+                    renderingPolicy: renderingPolicy, deferredText: false)
+    }
+
+    package func children(of index: Int) -> [Int] {
+        var result: [Int] = []; children(of: index, into: &result); return result
+    }
+
+    package func children(of index: Int, into result: inout [Int]) {
+        precondition(nodes.indices.contains(index), "node index belongs to this parser draft")
+        result.removeAll(keepingCapacity: true)
+        var child = nodes[index].firstChild
+        while let current = child { result.append(current); child = nodes[current].nextSibling }
+    }
+
+    package func build() throws -> Document {
+        try Document(source: source, nodes: nodes, diagnostics: diagnostics,
+                     customLeafFallbacks: customLeafFallbacks, tokens: tokens, renderingPolicy: renderingPolicy)
+    }
+}
+
+extension DocumentBuilder {
+    /// A draft is not exposed as a Document until full build validation.
+    package func parserDraft(deferredText: Bool = false) -> ParserDraft {
+        ParserDraft(source: source, nodes: nodes, diagnostics: diagnostics,
+                    customLeafFallbacks: customLeafFallbacks, tokens: tokens,
+                    renderingPolicy: renderingPolicy, deferredText: deferredText)
     }
 }

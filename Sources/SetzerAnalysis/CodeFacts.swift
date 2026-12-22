@@ -1,6 +1,6 @@
 import SetzerSyntax
 
-struct LintCodeBlock {
+struct LintCodeBlock: Sendable {
     let node: Int
     let opening: SourceRange?
     let closing: SourceRange?
@@ -14,7 +14,7 @@ struct LintCodeBlock {
 /// Shared source-spelling facts. Body segments distinguish a projected fence
 /// from indented code whose first literal line happens to contain backticks,
 /// including partly consumed tabs. No syntax-token collection is required.
-struct LintCodeFacts {
+struct LintCodeFacts: Sendable {
     let blocks: [LintCodeBlock]
     let foreignInfo: Bool
 

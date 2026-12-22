@@ -48,7 +48,7 @@ input snapshot; direct plan application remains atomic.
 - ``FootnotesHTMLRenderer``
 - ``AdmonitionHTML``
 
-### Parse-owning lint and bounded fix-all (in development for 1.1)
+### Parse-owning lint and bounded fix-all (1.1)
 - ``MarkdownLint``
 - ``MarkdownLintError``
 - ``LintFixAllResult``

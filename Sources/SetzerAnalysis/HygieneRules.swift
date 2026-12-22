@@ -218,8 +218,8 @@ extension RecommendedRule {
         for index in facts.nodes(.softBreak) {
             guard !sink.isCancelled() else { throw LintStop.cancelled }
             let node = facts.document.nodes[index]
-            guard let next = node.nextSibling, facts.document.nodes[next].kind == .text else { continue }
-            let following = facts.document.nodes[next].range.lowerBound
+            guard let next = node.nextSibling, facts.document.nodeKind(at: next) == .text else { continue }
+            let following = facts.document.nodeRange(at: next).lowerBound
             var end = node.range.lowerBound
             while end > 0, source[end - 1] == 32 || source[end - 1] == 9 { end -= 1 }
             let hyphen: Int
@@ -392,7 +392,7 @@ extension RecommendedRule {
         var openers: [Int] = []
         for index in facts.nodes(.htmlBlock) {
             guard case .htmlBlock(let block) = facts.document.nodes[index].data, block.kind == .comment else { continue }
-            let range = facts.document.nodes[index].range
+            let range = facts.document.nodeRange(at: index)
             guard let start = Self.find(opener, in: source, from: range.lowerBound, to: range.upperBound) else { continue }
             // `<!-->` and `<!--->` close themselves: the closer may reuse the opener's dashes.
             if Self.find(closer, in: source, from: start + 2, to: range.upperBound) == nil { openers.append(start) }

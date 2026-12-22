@@ -8,12 +8,20 @@ internal struct InlineInput: Sendable {
     var pieces: [Piece] = []
 
     init(_ document: Document, children: [Int]) {
+        self.init(ParserDraft(document), children: children)
+    }
+
+    init(_ document: ParserDraft, children: [Int]) {
         reset(to: document, children: children)
     }
 
     /// Reuse this leaf's projection storage. Retained callback snapshots still
     /// own their value through COW and must never observe the next leaf.
     mutating func reset(to document: Document, children: [Int]) {
+        reset(to: ParserDraft(document), children: children)
+    }
+
+    mutating func reset(to document: ParserDraft, children: [Int]) {
         bytes.removeAll(keepingCapacity: true)
         pieces.removeAll(keepingCapacity: true)
         var byteCount = 0
@@ -254,6 +262,10 @@ internal struct InlineParser {
     /// Reuse per-leaf controller storage inside this parse. Result nodes retain
     /// their own value storage; no scratch handles survive into the next leaf.
     mutating func reset(to document: Document, children: [Int]) {
+        reset(to: ParserDraft(document), children: children)
+    }
+
+    mutating func reset(to document: ParserDraft, children: [Int]) {
         // Release our second byte-buffer owner before refilling the projection.
         // The emission phase borrows `input` directly rather than keeping a
         // separate local snapshot alive across leaves.
@@ -405,62 +417,66 @@ internal struct InlineParser {
     mutating func emphasis(bottom: Int = 0) {
         // Separate lower bounds for each marker, closer flanking, and residue.
         // Entries 12...14 are GFM strikethrough, keyed by width like cmark-gfm.
-        var bottoms = [Int](repeating: bottom - 1, count: 15)
-        var current: Int? = lastDelimiter
-        var firstRelevant: Int?
-        while let i = current, i >= bottom { firstRelevant = i; current = delimiters[i].previous }
-        current = firstRelevant
-        while let closer = current {
-            let c = delimiters[closer]
-            if !c.canClose { current = c.next; continue }
-            let key = c.marker == 126 ? 12 + c.originalWidth % 3
-                : (c.marker == 42 ? 0 : 6) + (c.canOpen ? 3 : 0) + c.originalWidth % 3
+        guard let tail = lastDelimiter, tail >= bottom else { return }
+        withUnsafeTemporaryAllocation(of: Int.self, capacity: 15) { bottoms in
+            bottoms.initialize(repeating: bottom - 1)
+            var current: Int? = lastDelimiter
+            var firstRelevant: Int?
+            while let i = current, i >= bottom { firstRelevant = i; current = delimiters[i].previous }
+            current = firstRelevant
+            while let closer = current {
+                let c = delimiters[closer]
+                if !c.canClose { current = c.next; continue }
+                let key = c.marker == 126 ? 12 + c.originalWidth % 3
+                    : (c.marker == 42 ? 0 : 6) + (c.canOpen ? 3 : 0) + c.originalWidth % 3
+                precondition(key >= 0 && key < 15, "delimiter lower-bound slot belongs to its fixed table")
             var candidate = c.previous
-            var found: Int?
-            while let opener = candidate, opener >= bottom, opener > bottoms[key] {
-                let o = delimiters[opener]
-                if o.marker == c.marker && o.canOpen &&
-                    (!(c.canOpen || o.canClose) || (o.originalWidth + c.originalWidth) % 3 != 0 ||
-                     (o.originalWidth % 3 == 0 && c.originalWidth % 3 == 0)) {
-                    found = opener; break
+                var found: Int?
+                while let opener = candidate, opener >= bottom, opener > bottoms[key] {
+                    let o = delimiters[opener]
+                    if o.marker == c.marker && o.canOpen &&
+                        (!(c.canOpen || o.canClose) || (o.originalWidth + c.originalWidth) % 3 != 0 ||
+                         (o.originalWidth % 3 == 0 && c.originalWidth % 3 == 0)) {
+                        found = opener; break
+                    }
+                    candidate = o.previous
                 }
-                candidate = o.previous
+                guard let opener = found else {
+                    bottoms[key] = c.previous ?? (bottom - 1)
+                    current = c.next
+                    if !c.canOpen { removeDelimiter(closer) }
+                    continue
+                }
+                if c.marker == 126 {
+                    strikethrough(opener: opener, closer: closer)
+                    current = c.next
+                    continue
+                }
+                let openItem = delimiters[opener].item
+                let closeItem = c.item
+                let width = min(items[openItem].end - items[openItem].start,
+                                items[closeItem].end - items[closeItem].start) >= 2 ? 2 : 1
+                let start = items[openItem].end - width
+                let end = items[closeItem].start + width
+                let container = wrap(width == 2 ? .strong : .emphasis, opener: openItem, closer: closeItem, start: start, end: end)
+                token(container, "core.emphasis.open", start, start + width)
+                token(container, "core.emphasis.close", end - width, end)
+                items[openItem].end -= width
+                items[closeItem].start += width
+                // Materialize residual delimiter spelling once, at emission. Rebuilding
+                // a shrinking long run after every pair would be quadratic.
+                items[openItem].data = .text("")
+                items[closeItem].data = .text("")
+                var between = delimiters[closer].previous
+                while let i = between, i != opener { between = delimiters[i].previous; removeDelimiter(i) }
+                if items[openItem].start == items[openItem].end { unlink(openItem); removeDelimiter(opener) }
+                if items[closeItem].start == items[closeItem].end {
+                    current = delimiters[closer].next
+                    unlink(closeItem); removeDelimiter(closer)
+                }
             }
-            guard let opener = found else {
-                bottoms[key] = c.previous ?? (bottom - 1)
-                current = c.next
-                if !c.canOpen { removeDelimiter(closer) }
-                continue
-            }
-            if c.marker == 126 {
-                strikethrough(opener: opener, closer: closer)
-                current = c.next
-                continue
-            }
-            let openItem = delimiters[opener].item
-            let closeItem = c.item
-            let width = min(items[openItem].end - items[openItem].start,
-                            items[closeItem].end - items[closeItem].start) >= 2 ? 2 : 1
-            let start = items[openItem].end - width
-            let end = items[closeItem].start + width
-            let container = wrap(width == 2 ? .strong : .emphasis, opener: openItem, closer: closeItem, start: start, end: end)
-            token(container, "core.emphasis.open", start, start + width)
-            token(container, "core.emphasis.close", end - width, end)
-            items[openItem].end -= width
-            items[closeItem].start += width
-            // Materialize residual delimiter spelling once, at emission. Rebuilding
-            // a shrinking long run after every pair would be quadratic.
-            items[openItem].data = .text("")
-            items[closeItem].data = .text("")
-            var between = delimiters[closer].previous
-            while let i = between, i != opener { between = delimiters[i].previous; removeDelimiter(i) }
-            if items[openItem].start == items[openItem].end { unlink(openItem); removeDelimiter(opener) }
-            if items[closeItem].start == items[closeItem].end {
-                current = delimiters[closer].next
-                unlink(closeItem); removeDelimiter(closer)
-            }
+            while let i = self.lastDelimiter, i >= bottom { removeDelimiter(i) }
         }
-        while let i = lastDelimiter, i >= bottom { removeDelimiter(i) }
     }
 
     /// GFM strikethrough (ported from cmark-gfm `strikethrough.c`, BSD-2; see NOTICE):

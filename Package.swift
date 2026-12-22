@@ -34,7 +34,10 @@ let package = Package(
         .target(name: "SetzerExtensions", dependencies: ["SetzerParser", "SetzerSyntax"], swiftSettings: strict),
         // HTML renderer with block anchors and safe defaults.
         .target(name: "SetzerHTML", dependencies: ["SetzerSyntax"], swiftSettings: strict),
-        .target(name: "SetzerAnalysis", dependencies: ["SetzerSyntax"], swiftSettings: strict),
+        // Standard Swift numeric conversions/rounding need libm when a Linux
+        // consumer links analysis without a test framework supplying it.
+        .target(name: "SetzerAnalysis", dependencies: ["SetzerSyntax"], swiftSettings: strict,
+                linkerSettings: [.linkedLibrary("m", .when(platforms: [.linux]))]),
         // Convenience module re-exporting the above.
         .target(name: "GMSetzer", dependencies: ["SetzerSyntax", "SetzerParser", "SetzerExtensions", "SetzerHTML", "SetzerAnalysis"], swiftSettings: strict),
 

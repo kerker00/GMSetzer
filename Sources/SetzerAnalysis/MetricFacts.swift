@@ -2,17 +2,29 @@ import SetzerSyntax
 
 /// A bounded shared prose/outline pass. Prefix sums and binary searches make
 /// section queries independent of nested section depth and body size.
-struct MetricFacts {
-    struct Block { let node: Int; let range: SourceRange; let kind: NodeKind; let text: MetricText }
+struct MetricFacts: Sendable {
+    struct Block: Sendable { let node: Int; let range: SourceRange; let kind: NodeKind; let text: MetricText }
     typealias Section = MetricSectionFacts.Section
     let blocks: [Block]
     let sections: [Section]
     private let words: [Int]
 
+#if GMSETZER_METRIC_FACTS_PROTOTYPE
+    init(prototypeBlocks: [Block], structure: MetricSectionFacts) {
+        blocks = prototypeBlocks; sections = structure.sections
+        var prefix = [0]
+        prefix.reserveCapacity(prototypeBlocks.count + 1)
+        for block in prototypeBlocks {
+            prefix.append(prefix.last! + (block.kind == .heading ? 0 : block.text.words.count))
+        }
+        words = prefix
+    }
+#endif
+
     init(_ facts: RecommendedFacts, isCancelled: @escaping @Sendable () -> Bool) throws {
         let document = facts.document
         let roots = (facts.nodes(.paragraph) + facts.nodes(.heading) + facts.nodes(.tableCell)).sorted {
-            let a = document.nodes[$0].range.lowerBound, b = document.nodes[$1].range.lowerBound
+            let a = document.nodeRange(at: $0).lowerBound, b = document.nodeRange(at: $1).lowerBound
             return a == b ? $0 < $1 : a < b
         }
         guard roots.count <= 100_000 else { throw LintUnsupportedSyntax(.metricBlockLimit) }

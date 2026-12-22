@@ -75,7 +75,7 @@ extension RecommendedRule {
         let source = facts.document.source, protected = facts.protectedRegions
         // This document-wide index is independent of the current heading.
         let code = setting.profile == .markdownlint
-            ? LintRanges(facts.nodes(.codeBlock).map { facts.document.nodes[$0].range }) : protected.code
+            ? LintRanges(facts.nodes(.codeBlock).map { facts.document.nodeRange(at: $0) }) : protected.code
         for line in facts.contentLines {
             guard !sink.isCancelled() else { throw LintStop.cancelled }
             let start = line.start == 0 && source.starts(with: [0xEF, 0xBB, 0xBF]) ? 3 : line.start
@@ -158,7 +158,7 @@ extension RecommendedRule {
             return at == line.end
         }
         let first = setting.options.flag("include_front_matter") ? 0
-            : facts.nodes(NodeKind("frontmatter.block")).first.map { facts.document.nodes[$0].range.upperBound } ?? 0
+            : facts.nodes(NodeKind("frontmatter.block")).first.map { facts.document.nodeRange(at: $0).upperBound } ?? 0
         // Prefix counts make checks independent of configured counts, even Int.max.
         var above = Array(repeating: 0, count: lines.count), below = above
         for i in lines.indices {

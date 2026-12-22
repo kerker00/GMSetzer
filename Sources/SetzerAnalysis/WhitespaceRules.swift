@@ -83,10 +83,10 @@ extension RecommendedRule {
         let ignored = Set(setting.options.strings("ignore_code_languages").map(Self.asciiLowercased))
         let skippedCode = LintRanges(facts.nodes(.codeBlock).compactMap { index -> SourceRange? in
             guard case .codeBlock(let info, _) = facts.document.nodes[index].data else { return nil }
-            if !setting.options.flag("code_blocks") { return facts.document.nodes[index].range }
+            if !setting.options.flag("code_blocks") { return facts.document.nodeRange(at: index) }
             let language = info.map { Self.asciiLowercased(String($0.prefix { $0 != " " && $0 != "\t" })) }
-            return language.map(ignored.contains) == true ? facts.document.nodes[index].range : nil
-        } + (setting.options.flag("code_blocks") ? [] : facts.nodes(.code).map { facts.document.nodes[$0].range }))
+            return language.map(ignored.contains) == true ? facts.document.nodeRange(at: index) : nil
+        } + (setting.options.flag("code_blocks") ? [] : facts.nodes(.code).map { facts.document.nodeRange(at: $0) }))
         let width = setting.options.integer("spaces_per_tab")
         let text = LintRanges(facts.textSpans)
         var offset = 0
@@ -239,7 +239,7 @@ extension RecommendedRule {
 }
 
 /// Ranges that whitespace rules treat specially.
-struct LintProtectedRegions {
+struct LintProtectedRegions: Sendable {
     let code: LintRanges
     let html: LintRanges
     let opaque: LintRanges

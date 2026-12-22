@@ -2,14 +2,14 @@ import SetzerSyntax
 
 /// Lexical reference candidates over already parsed, eligible inline source.
 /// This does not invoke a parser or change the tree's interpretation.
-struct LintReferenceFacts {
-    struct Definition {
+struct LintReferenceFacts: Sendable {
+    struct Definition: Sendable {
         let node: Int
         let label: ReferenceLabel
         let spelling: String
         let duplicate: Bool
     }
-    struct Candidate {
+    struct Candidate: Sendable {
         let label: ReferenceLabel
         let spelling: String
         let range: SourceRange
@@ -38,13 +38,18 @@ struct LintReferenceFacts {
             }
         }
         let groups = facts.nodes(.paragraph) + facts.nodes(.heading) + facts.nodes(.tableCell)
+        var pending: [Int] = []
         for group in groups {
             let node = document.nodes[group]
             let segments = node.sourceSegments.isEmpty ? [node.range] : node.sourceSegments
             guard segments.contains(where: { document.source[$0.lowerBound..<$0.upperBound].contains(91) }) else { continue }
             let projection = LintProjection(document, node: group), bytes = projection.bytes
             var protected: [Int: Int] = [:], resolved: [Int: Int] = [:]
-            var pending = document.children(of: group)
+            pending.removeAll(keepingCapacity: true)
+            var nextChild = document.firstChild(of: group)
+            while let child = nextChild {
+                pending.append(child); nextChild = document.nextSibling(of: child)
+            }
             while let child = pending.popLast() {
                 let value = document.nodes[child]
                 guard let start = projection.logical(value.range.lowerBound),
@@ -52,6 +57,7 @@ struct LintReferenceFacts {
                 switch value.data {
                 case .code, .htmlInline, .custom:
                     protected[start] = max(protected[start] ?? start, end)
+                    continue
                 case .link, .image:
                     resolved[start] = max(resolved[start] ?? start, end)
                     if !known.isEmpty, value.range.count > 0, document.source[value.range.upperBound - 1] == 93,
@@ -60,10 +66,13 @@ struct LintReferenceFacts {
                         if markdownlint && !known.contains(key) { resolved[start] = nil }
                         else { used.insert(key) }
                     }
-                    // An outer inline link may contain a reference image.
-                    // Protect the outer spelling while retaining the image's use.
-                    pending.append(contentsOf: document.children(of: child))
-                default: pending.append(contentsOf: document.children(of: child))
+                default: break
+                }
+                // Push in sibling order to retain the original last-child-first
+                // walk, including reference images inside outer inline links.
+                var nextChild = value.firstChild
+                while let descendant = nextChild {
+                    pending.append(descendant); nextChild = document.nextSibling(of: descendant)
                 }
             }
             // Preserve protection's precedence at equal starts. The scan only

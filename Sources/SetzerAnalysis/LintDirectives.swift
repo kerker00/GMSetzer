@@ -67,7 +67,7 @@ final class LintDirectives {
         var count = 0
         var foreignComments: [(range: SourceRange, command: String, selectors: [String])] = []
         let nodes = (walk.nodes(of: .htmlBlock) + walk.nodes(of: .htmlInline)).sorted {
-            walk.document.nodes[$0].range.lowerBound < walk.document.nodes[$1].range.lowerBound
+            walk.document.nodeRange(at: $0).lowerBound < walk.document.nodeRange(at: $1).lowerBound
         }
         for index in nodes {
             guard !control.isCancelled() else { throw LintStop.cancelled }

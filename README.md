@@ -10,7 +10,7 @@
 
 A pure Swift Markdown toolkit with CommonMark and GitHub Flavored Markdown
 parsing, HTML rendering, optional extensions and exact source positions.
-Configurable native Markdown linting is in development for 1.1.
+GMSetzer 1.1 adds configurable native Markdown linting.
 The library has no runtime dependencies and supports Linux.
 
 Developed by **Markus Müller** with assistance from **Claude (Anthropic)**
@@ -37,9 +37,9 @@ Raw HTML is escaped by default, HTML comments are omitted, and dangerous URL
 schemes are neutralised. Allowing raw HTML is explicit; it does not sanitise
 HTML supplied by your own renderer hooks.
 
-## GMSetzer Lint — 1.1 in development
+## GMSetzer Lint — 1.1
 
-The development catalogue implements **all 168 planned native rule IDs**, plus
+The 1.1 catalogue implements **all 168 planned native rule IDs**, plus
 three legacy rules. Rules are opt-in and analyze existing parses or explicitly
 supplied workspace snapshots. The library never discovers files, makes network
 requests or executes build commands.
@@ -73,7 +73,7 @@ separately; fixes remain native advisory proposals. The six other reference
 catalogues provide feature coverage and explicit native-profile boundaries,
 without claiming complete foreign configuration or behavior parity.
 
-With a development revision containing the 1.1 API:
+With the 1.1 API:
 
 ```swift
 import GMSetzer
@@ -85,72 +85,22 @@ let configuration = LintConfigurationCompiler.compile([
 let report = try LintAnalyzer.analyze(document, configuration: configuration)
 ```
 
-The latest optimization merged in [PR #89](https://github.com/kerker00/GMSetzer/pull/89)
-as `68b2109`, retaining runtime source `a805d3c`. Local macOS ARM / Swift 6.4.2
-and Linux x86_64 / Swift 6.4.3 validation passes **654 library/spec tests in Debug and Release**, including all
-652 protected CommonMark and 672 GFM examples, plus 29 development-tool Release
-tests, six DocC archives, the frozen 1.0 API check (1,545 declarations) and all
-35 guarded release-case listings without sampling.
+This source implements the 1.1 API. See [published releases](https://github.com/kerker00/GMSetzer/releases)
+for available versions. The [1.1 release notes](Docs/Releases/1.1.0.md) describe
+its features and known limitations. The owner chose to finish the optimization campaign and
+release the existing synchronous implementation. Internal async/four-worker
+experiments are excluded from the supported API and default execution path.
 
-All five jobs in its [minimum-Swift CI](https://github.com/kerker00/GMSetzer/actions/runs/50335116125)
-passed at exact source `3fd7bbc`: library Debug/Release on macOS ARM and Linux,
-development and maintenance tools on Intel macOS and Linux, and DocC/API.
-This provides current-source macOS/Linux correctness qualification; measured
-performance acceptance remains open.
+Performance targets are not all met. Large native prose can reach finding/work
+limits and return partial results; always check completeness and skipped-rule
+reasons. Historical failed/unqualified benchmarks remain recorded. Prototype
+measurements do not describe the shipped synchronous path, and no fixed
+latency or full performance-acceptance pass is promised. See the
+[release decision and remaining checks](Docs/Plans/release-1.1-readiness.md).
 
-The first approved campaign completed all 105 repetitions and exposed latency
-failures and rounded disabled-control timings. Focused corrections have merged
-through PR #89, but measured performance acceptance remains open
-([results and remaining release steps](Docs/Development.md#remaining-path-to-110)).
-
-The separate
-[WP24 evidence](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/reference-acceptance/validation.json) retains
-all seven reference runs at their recorded source and the 53-rule compatibility profile.
-
-Seven Apple-target Release builds also pass locally with Xcode 27.2 / Swift
-6.4.2 at the declared macOS 15, iOS 18 and visionOS 2 deployment floors.
-[Apple build evidence](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/platforms/wp25b-execution.json) covers
-all six modules on device/simulator and supported architecture variants; this
-step merged through PR #71 as `5d142ff` and does not establish minimum-OS
-runtime behavior.
-
-An [independent HTTPS SwiftPM client](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/platforms/wp25c-execution.json)
-also passes seven public API smoke groups in Debug and Release at exact public
-revision `5d142ff`, importing all six products. This WP25c evidence
-merged through PR #72 as `bec65bd`.
-
-Before 1.1 is ready, measured performance acceptance (WP25d) and release
-preparation (WP26) remain.
-[Performance input preparation](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/performance/wp25d1-preparation.json)
-now verifies complete recommended/GFM analysis through 5 MB on a separately
-named fixture. The [twelve-case measurement driver](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/performance/wp25d2-preparation.json)
-is also built and its input validation passes; it merged through PR #74 as
-`8b2683c`.
-The [native-default profile preflight](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/performance/wp25d3a-preparation.json)
-also classifies all 168 small-input setup cases and combined inputs: 100 KB and
-1 MB complete, 5 MB explicitly partial; this preparation merged through PR #75
-as `6bfc4ca`.
-A separate [code-heavy native candidate](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/performance/wp25d3b-preparation.json)
-now completes analysis through 5 MB with all 168 native defaults and has its
-own validated three-case measurement driver. PR #76 merged as `1e40457`;
-reviewed adoption of this narrow scope remains pending;
-the text-heavy limits remain.
-[PR #77](https://github.com/kerker00/GMSetzer/pull/77) merged as `2c47a19`, adding
-[footnote paragraph support](Docs/Development.md#footnote-paragraph-projection-correction),
-independent structural section facts, bounded heading-text preparation and
-workspace/fix preflights. The retained footnote input now completes; dedicated
-list/quote footnote boundaries remain separate. The same PR moves full execution
-archives out of the current repository tree while preserving active contracts
-and independent test fixtures.
-[PR #79](https://github.com/kerker00/GMSetzer/pull/79), merged as `3dd3149`, adds
-an explicit `.largeDocument` validation profile to the unreleased schema API:
-100,000 instance nodes, 1 MiB decoded data and 1,000,000 checks.
-It completes schema-only validation of the retained 5 MB prose input; the
-standard profile and that input's all-rule overload result are preserved.
-See the [schema profile contract](Docs/README.md#native-schema-subset).
-Timing measurements and the acceptance verdict remain pending. **The published release
-remains 1.0.0**, with three optional native
-analysis rules. See the [implementation status and release gates](Docs/Development.md#current-state).
+Correctness, source compatibility, platform checks, documentation and final
+release verification remain required. Earlier CI/platform receipts retain their
+recorded source scope and do not qualify the final 1.1 source automatically.
 
 The [package guide](Docs/README.md#analysis-and-suggested-fixes) documents
 all rule families, options, exclusions and fix policies, including
@@ -224,17 +174,16 @@ released yet; see the [1.2 plan](Docs/Development.md#12--tools-for-ai-agents-and
 
 ## Installation
 
-The first stable source release is **[GMSetzer 1.0.0](https://github.com/kerker00/GMSetzer/releases/tag/v1.0.0)**.
-Use Swift Package Manager:
+Use Swift Package Manager once the `1.1.0` tag is available:
 
 ```swift
-.package(url: "https://github.com/kerker00/GMSetzer.git", from: "1.0.0")
+.package(url: "https://github.com/kerker00/GMSetzer.git", from: "1.1.0")
 ```
 
 Add `.product(name: "GMSetzer", package: "GMSetzer")` to your target, or choose
 one of the five lower-level products. GitHub provides automatic source ZIP and
 tar.gz downloads; no registry or binary assets are required.
-See the [release notes](Docs/Releases/1.0.0.md),
+See the [1.1 release notes](Docs/Releases/1.1.0.md),
 [executed release checks](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/Release/1.0.0.md),
 [API contract](Docs/README.md#source-compatibility) and
 [development roadmap](Docs/Development.md#roadmap).

@@ -54,6 +54,56 @@ raw logs stay in ignored `.artifacts/cleanup`.
 
 ## Current state
 
+**Release decision, 21 December 2026:** the owner ended the optimization campaign
+and chose to prepare **1.1.0 with the existing synchronous implementation**.
+Further async/four-worker production integration and performance-target closure
+are deferred. Unmet/unqualified performance objectives are explicit release
+limitations, not a passed acceptance verdict; budgets and frozen inputs stay
+unchanged. Correctness, resource bounds, protected IDs, source compatibility and
+final-source platform/DocC/API checks remain required. Runtime identity and
+[1.1 notes](Releases/1.1.0.md) are prepared; published version remains 1.0.0.
+The [release decision and current order](Plans/release-1.1-readiness.md) supersede
+earlier optimization/adoption prerequisites below. Historical receipts retain
+their original source/configuration scope.
+
+Fresh release-identity validation on PowerG5 / Linux x86_64 / Swift 6.4.3 passes
+668 normal Debug/Release tests each, four release-version tool tests and the
+actual `v1.1.0` identity/notes preflight. Source capsule `06a8239e` (360 inputs)
+changes only the central runtime version string relative to `7a5e462`; all 14
+result-archive hashes verify. The linked decision retains full identities and
+remaining exact-source CI/platform/API/DocC/consumer checks. No fresh benchmarks
+or Mac builds ran for this preparation.
+
+Release CI now has an optional `apple_targets=true` job on the existing
+Intel/Xcode 26.2 runner. It repeats the seven historical WP25b deployment triples
+using installed SDKs, separate scratch/cache paths and the umbrella target's
+six modules. It performs builds only, with no simulator/device startup or SDK
+installation. Default CI triggers/inputs remain unchanged; passing execution
+must be recorded before claiming fresh Apple-target qualification.
+The optional `release_consumer=true` input also refreshes the independent
+public-HTTPS client on the existing library macOS/Linux lanes (seven own WP25c
+API groups, Debug/Release, isolated dependency paths and disabled credentials).
+Branch runs pin their exact revision. Tagged release checks enable it with an
+exact-version requirement, verify checkout identity/origin, and gate draft
+creation. PowerG5 was unreachable when the additional client was attempted;
+no alternate local host or VM was created. Fresh CI results remain pending.
+
+**Release blocker found by the independent client, 22 December:** the Linux
+Swift 6.2 client at `64a059b` compiles all six modules but fails to link standard
+numeric conversion/rounding calls (`round`, `rint`, `trunc`, `ceil`, `floor`) in
+analysis configuration/metadata code. Root library/spec and tool tests pass;
+their test frameworks mask the missing system link requirement. Declare
+Linux-only `libm` linking on SetzerAnalysis so SwiftPM propagates it to real
+consumers. No external package, Foundation import, API or numeric logic is added.
+The original failure is retained in CI run `50920458278`; independent-client
+and final-source checks must pass after this manifest correction.
+
+Release documentation now names the implemented 1.1 API without development
+labels in the two affected DocC catalogs. Installation examples require the
+1.1 tag and link to actual published versions without claiming publication
+before it occurs. These Markdown-only changes receive a separate documentation/
+API check; the functional/SDK run remains bound to corrected code `3fdb0a6`.
+
 [PR #77](https://github.com/kerker00/GMSetzer/pull/77) merged on
 13 December 2026 as `2c47a19`. WP25d3c workspace inputs, WP25d3d fix workloads, footnote paragraph support, structural section facts,
 bounded schema/section heading text and the two final review corrections are
@@ -267,7 +317,7 @@ The current acceptance state distinguishes code, execution and publication:
 | References (WP24) | Merged in #68 (`7eb9ed6`), validated source `27f1277`: all seven frozen programmes executed; all 53 markdownlint rules/options have a separate tested profile. Explicit native-profile boundaries and oracle errors remain in the retained receipts. |
 | Portability/performance (WP25) | Current macOS/Linux lanes are recorded with this packet. Minimum Swift 6.2, declared Apple target builds, an independent exact-revision client and measured all-rule costs are not established by these local tests. Older WP10 timings do not validate the current all-rule source; its full-document 5 MB timing gate is still open. |
 | Compatibility/docs | Protected 652 CommonMark/672 GFM IDs and the frozen 1.0 API remain intact; six DocC catalogs pass. Runtime manifest, licences and notices are unchanged; library Sources have no Foundation imports or new runtime dependencies. |
-| CI/release | Latest successful CI verified on 11 December is [run 48781174188](https://github.com/kerker00/GMSetzer/actions/runs/48781174188) at `305e856`, not the final release source. Published runtime remains v1.0.0; WP26 identity, notes, merged-source CI, independent exact-version validation and owner tag/publication approval remain outstanding. |
+| CI/release | Latest successful CI verified on 21 December is [run 50335116125](https://github.com/kerker00/GMSetzer/actions/runs/50335116125) at `3fd7bbc`, not the current prototype branch or final release source. Published runtime remains v1.0.0; WP26 identity, notes, merged-source CI, independent exact-version validation and owner tag/publication approval remain outstanding. See the [1.1 priority checkpoint](Plans/release-1.1-readiness.md). |
 | Package Index | The [public listing](https://swiftpackageindex.com/kerker00/GMSetzer) exists for v1.0.0/main; the page observed on 11 December says last updated 25 November. It establishes no build/doc evidence for the current unpublished 1.1 source. No submission or listing change was made. |
 
 WP23 and WP24 are merged; #68 (`7eb9ed6`) includes the owner-selected 53-rule
@@ -1374,6 +1424,13 @@ Keep the remaining work compact and source-scoped:
 
 #### Remaining path to 1.1.0
 
+The owner's final 21 December [release decision](Plans/release-1.1-readiness.md)
+ends further optimization and parallel integration for 1.1. Prepare the existing
+synchronous implementation with explicit performance exceptions, then final-source
+correctness/platform checks and the publication checklist. The original sequence
+below remains historical context; its performance/adoption prerequisite is
+superseded, not recorded as passed.
+
 Plan prepared on 11 December 2026 after PR #76 merged as `1e40457`.
 The 168 native rules and separate 53-rule markdownlint compatibility profile
 are implemented. This plan closes remaining qualification and publication work;
@@ -1404,7 +1461,13 @@ The next agreed architecture experiment (owner, 18 December 2026) is the
 immutable shared facts, isolated workers, deterministic results and measured
 1/2/4-worker execution. It records PR #89's successful exact-head CI, dedicated
 Linux evidence, rejected approaches and the remaining release constraints.
-Parallel execution has not yet been implemented. PR #89 merged on 18 December
+An internal parallel pilot has focused qualification and measurements on
+`perf/parallel-lint-prototype`; it is compiled only with the explicit
+`GMSETZER_LINT_PROTOTYPE` development flag. The public synchronous path remains
+serial. The [ownership audit](Plans/parallel-lint-design.md) records dependency,
+callback, cancellation, buffering and API decisions. The pilot decision is to
+retain the ownership proof and rework coverage before production integration: it
+does not establish a material whole-service gain. PR #89 merged on 18 December
 as `68b2109`; the merge retains the runtime/build inputs of the verified serial
 checkpoint below and all five successful CI jobs at `3fd7bbc`. The local handoff
 and P0 documentation commits have been carried forward explicitly.
@@ -1423,15 +1486,614 @@ pending merge/comparator gates; raw evidence stays in ignored
 `.artifacts/parallel-lint/p0/`. No runtime changes or new test-suite execution
 are part of this checkpoint.
 
-**Immediate next action:** finish P0's full-output comparator, then prepare
-immutable facts and the ordered one-worker coordinator before the
-bounded 2/4-worker experiment. The 12 original measured time failures and fresh
+The pilot at `a464319` (development inventory-export fix `152ef14`) passes 654
+library/spec tests in Debug and Release on macOS ARM / Swift 6.4.2 and native
+Linux x86_64 / Swift 6.4.3, plus 13 focused Release tests on each host. macOS
+also passes 34 normal development-tool Release tests, eight ThreadSanitizer
+concurrency tests without reported races, six DocC archives and the unchanged
+1,545-declaration API check. Thirty complete report comparisons against the
+original serial source match byte-for-byte; all 108 paired measurement processes
+match their frozen inventories. One failed initial export is archived separately.
+
+On dedicated PowerG5, Phase A's 1 MB native prose old-serial / prepared-one-worker
+medians are 376.701 / 377.750 ms analysis and 579.863 / 580.387 ms composed.
+Phase B's 1/2/4-worker medians are 378.536 / 367.526 / 365.691 ms analysis and
+582.484 / 573.571 / 570.425 ms composed. The observed four-worker deltas are
+about 3.4% / 2.1%, while a compatibility control without eligible kernels also
+moves about 2.4%; do not assign a precise causal speedup to the whole delta.
+The separate worker-phase probe falls from about 38 to 27 ms, but gross
+allocation traffic stays essentially unchanged. Largest sampled process/
+descendant RSS is 184.27 MiB; comparator exports run in separate processes.
+The [detailed pilot decision](Plans/parallel-lint-analysis.md#pilot-measurements-and-decision--18-december-2026)
+records all cases, phases, flags, memory scope and limitations. Raw evidence
+stays under ignored `.artifacts/parallel-lint/`. These are internal async
+experiments, not synchronous-API or M2 release acceptance. Minimum Swift 6.2 and
+production integration remain open; no production PR is proposed for this small
+effect.
+
+The follow-up `35d84b7` repairs a prerequisite bypass for declared foreign
+metric grammars in the internal direct-kernel path. It selects the serial oracle
+before preparation. All 14 focused Release tests pass on macOS/Linux, including
+72 grammar/limit/worker combinations; nine macOS ThreadSanitizer tests pass with
+no reported race. Twenty-four corrected-source reports match the original serial
+reports for all six diagnostic cases. A separate 36-process primary/control
+comparison succeeds with unchanged inventories and verified source/products/pins.
+Corrected old-serial / four-worker medians are 376.701 / 365.953 ms analysis and
+583.533 / 569.901 ms composed at 1 MB (about 2.9% / 2.3% observed changes).
+Largest sampled process/descendant RSS is 184.78 MiB. The
+[guard follow-up](Plans/parallel-lint-analysis.md#grammar-guard-follow-up--18-december-2026)
+keeps its flags, evidence scope and limitations separate from the initial data;
+raw evidence is in ignored `.artifacts/parallel-lint/guard/`. The decision remains
+to keep the ownership proof and rework coverage, not propose a production PR.
+Scheduling eligibility must preserve all original guards before fact preparation.
+Minimum Swift 6.2, broad qualification, public integration and M2 acceptance
+remain open.
+
+The [broad window/streaming experiment](Plans/parallel-lint-analysis.md#broad-windowstreaming-checkpoint--18-december-2026)
+now expands native RecommendedRule coverage with immutable common fact snapshots,
+private caches and bounded resumable pages for high-volume break/flavor rules.
+Its callback, metadata and workspace exclusions remain explicit; the public
+synchronous API and frozen configuration are unchanged. On macOS ARM / Swift
+6.4.2, 17 focused Release tests and 12 ThreadSanitizer tests pass; the flag-off
+Debug/Release suites each retain all 654 library/spec tests and protected example
+IDs. Linux passes the 17 focused Release tests and 24 full-output comparisons
+against the old serial reports. Six DocC archives and the 1,545-declaration API
+check pass. The first broad packet, `46faef7`, has 45 successful focused samples: 1-MB native
+analysis falls from 378.012 to 330.826 ms and composed from 580.387 to 532.677 ms
+with four workers. One-worker overhead is about 4.5% / 2.9%; largest observed
+process/descendant RSS rises to 360.59 MiB (old composed control 178.46 MiB).
+That is about 12.5% / 8.2% less observed wall time, still above both 200-ms native
+targets. The follow-up's hard-clamped 16-job windows retain four workers and pass the
+same 17 tests on both hosts, 12 macOS ThreadSanitizer tests and 24 original-output
+comparisons. Its separate 36-process comparison gives old/four-worker medians
+376.963 / 322.437 ms analysis and 580.387 / 521.142 ms composed: about 14.5% /
+10.2% less observed wall time. One-worker overhead remains 4.1% / 2.8%; peak
+sampled process/descendant RSS is 346.30 MiB versus old composed 180.84 MiB.
+All source/product/pin/inventory checks pass. The checkpoint retains exact
+source/archive identities, raw locations, controls and memory/phase limitations.
+A subsequent prototype-only correction adds admission for oversized terminal
+messages, with a large missing-lexicon regression: all 18 focused tests pass on
+macOS/Linux and 13 macOS ThreadSanitizer tests pass without a reported race.
+Separate source/test receipts preserve the measured products; the timing values
+above retain their pre-correction source scope.
+Keep the mechanism experimental and rework before public integration; the
+200-ms native targets, near-twofold ambition and release acceptance remain open.
+
+The [P4 parser-phase packet](Plans/parser-phases.md) now identifies a different
+bottleneck: at 1 MB, ordinary parsing is about 192 ms, the inline kernel only six
+ms, and pre-/post-inline transforms about 126 ms. Twenty-two focused Release
+tests pass on macOS, including complete snapshots for all 652/672 specification
+inputs and callback-order checks. The first 36-process diagnostic separates
+profiling from full-output export and records allocator/overhead limitations.
+A build-flagged unchanged-snapshot experiment targets repeated transform checks
+and an unchanged footnote rebuild; callbacks still run and changed results retain
+all original guards. The packet records its separate source and qualification.
+
+The completed intermediate snapshot packet has 48 focused BenchmarkTool
+processes: 1-MB composed serial/four-worker medians fall from 582.484 / 525.074
+to 511.181 / 453.509 ms. The full four-transform source passes 655 Debug/Release
+tests on macOS/Linux, 23 focused tests and 18 macOS TSan tests; final default
+DocC/API checks pass. Its old final `/tmp` output was lost at the host reboot.
+The exact archived sources were rebuilt in a persistent directory on the same
+PowerG5 host; the new 51-process comparison and all source/product/pin/inventory/
+full-output checks are now recovered and pass. It is a distinct source/run scope.
+
+The final 1-MB composed serial service is **473.694 ms versus 582.484 ms**
+baseline (about 18.7% less observed wall time); with the existing analysis workers,
+**416.285 versus 525.861 ms** (about 20.8%). Combined relative to baseline serial,
+the observed reduction is about 28.5%. Analysis-only control stays about 377 ms
+serial / 322 ms with workers; the snapshot layout shows no material serial
+analysis regression here. The five-case table, compatibility variation and
+allocator/phase limitations are in the parser packet. Serial composed allocation
+traffic falls from about 480 to 429 MB; final four-worker peak process/descendant
+high water is 355.05 MiB, versus baseline four-worker 342.64 MiB. All 168 rules,
+syntax details, exact outputs and numeric targets remain unchanged.
+
+**Decision:** retain the unchanged-snapshot lifecycle as the integration candidate;
+do not build parser workers for the measured six-ms kernel. It remains behind an
+internal flag with public defaults unchanged. The subsequent
+[analysis-phase packet](Plans/analysis-phases.md) completes the attribution of
+fact preparation, rule execution and ordered validation/commit/report assembly.
+Its 36 native processes (180 samples) have six complete original-report matches.
+At 1 MB with four workers, inclusive intervals are about 34 ms for broad fact
+preparation, 40 ms for metrics, 24 ms for workspace duplicates, 157 ms for the
+18 broad windows and 10 ms for final assembly. These nested intervals must not
+be added. Final report validation is about 0.3 ms; removing safety checks or
+changing a sort cannot close the remaining target gap.
+
+Recorder-off/on diagnostic totals are 305 / 325 ms with four workers (about
+6.5% observer overhead), versus 354 / 366 ms serial. These system-allocator,
+testing-enabled diagnostic processes do not supersede the earlier 377 / 322-ms
+BenchmarkTool analysis results or establish another runtime improvement.
+`GMSETZER_ANALYSIS_PROBE` is absent from normal builds. The follow-up
+`GMSETZER_TEXT_FACTS_PROTOTYPE` now prepares three independent fact families
+with private cache owners under the existing global worker cap and constructs
+duplicate keys without split/join intermediates. An ineffective completed-metric
+lookup was removed: duplicate checking runs before full metrics in this profile.
+Projection-cache capacity, rule order, budgets and public serial behavior remain
+unchanged. A shared decoded-projection pipeline is still unimplemented.
+
+Its separately archived final source (`e8467c1d`, based on `d3c47f0`) has 42
+native BenchmarkTool processes over five frozen cases and 14 original full-report
+matches. With four workers, 1-MB analysis falls from **321.913 to 299.106 ms**
+(about 7.1% less wall time), composed service from **418.120 to 394.002 ms**
+(5.8%), and 100-KB prose composition from **40.731 to 38.535 ms** (5.4%). The
+additional code control is **9.716 to 9.331 ms**, with unchanged exact reports;
+its experimental host scope does not establish a public/M2 10-ms gate pass.
+Serial analysis and compatibility controls show only small variation; one
+worker remains slower than serial. No analysis-probe flag is in these binaries.
+Four-worker 1-MB composed peak high water is 342.86 MiB versus baseline
+339.77 MiB; the measured memory ceilings remain satisfied, without a general
+retention or release verdict. Keep this stage experimental. The 200-ms targets,
+minimum Swift/OS, M2, concurrent-request latency and full 35-case verdict remain
+open; parallelizing the measured metric constructor alone is insufficient.
+The diagnostic source passes 655 macOS Release library/spec tests; its corrected
+trace passes 25 focused native Linux Release tests, six repeated full original
+report comparisons and 15 macOS TSan tests. The flag-off probe build/smoke, 116
+`SetzerTools` tests, six DocC archives and 1,545-declaration frozen API check pass.
+The packet records exact archives, observer overhead and qualification limits.
+The final text-facts source separately passes 25 focused Linux Release tests,
+655 macOS Release library/spec tests and 15 macOS TSan tests. Two additional
+isolated TSan tests exercise one/two/four-worker admission without other suites
+occupying the global cap. Normal flag-off Debug tests (654), 116 repository-tool
+tests, six DocC archives and the API check pass for the initial packet; removal
+of the guarded lookup does not affect those flag-off paths. Full source, product,
+pin, frozen inventory and preserved-driver checks pass for the final native run.
+The next text-only duplicate-projector experiment is implemented behind
+`GMSETZER_TEXT_PROJECTION_PROTOTYPE`. It keeps the original cache-warming path
+and skips full scalar-unit storage only on misses after the 4,096-entry cap.
+It preserves the original mapping checks, deferred provenance rejection, budgets
+and cancellation calls; the old projector remains the independent oracle.
+The [analysis packet](Plans/analysis-phases.md) records the exact source, local
+qualification and prepared comparison. Local checks pass: six new and 25 existing
+focused Release tests, six new and 15 existing TSan tests, 655 flagged Release and
+654 normal Debug library/spec tests, 116 repository-tool tests, six DocC archives
+and the unchanged 1,545-declaration API. Its completed PowerG5 comparison now has
+31 Linux Release tests, 20 original full-report matches, 42 measurement processes
+and passing final source/product/pin/driver checks at exact `0e43d44`.
+Four-worker 1-MB analysis is **295.961 versus 298.844 ms**, composition **391.643
+versus 393.740 ms**: only about 1.0% / 0.5% less observed wall time, with small
+variation in unchanged controls. This does not materially close the time gap.
+Allocation traffic falls from about **328 to 290 MB** for analysis (11.6%) and
+**445 to 407 MB** for composition (8.5%), consistently across the three process
+repetitions. Peak RAM is mixed: composed high water falls from 378.12 to 337.16
+MiB, while one-worker analysis rises from 277.18 to 324.62 MiB. Keep the path
+experimental as an allocation candidate; do not claim a general retention gain,
+material latency improvement or release acceptance. Further time work must
+target metric derivation and rule execution rather than allocation traffic alone.
+The subsequent `GMSETZER_METRIC_FACTS_PROTOTYPE` pipelines parent-owned ordered
+projection/cache/quota work with pure lexical derivation in at most three
+workers. It requires at least 1,024 roots, caps batches at 256, preserves original
+poll/failure order and joins workers before publishing facts or releasing the
+global budget. Small inputs, one worker and denied admission use the original
+constructor; public synchronous behavior remains unchanged.
+Its 315-file source archive (`68da8294`) passes 37 focused Release tests on both
+macOS ARM / Swift 6.4.2 and native Linux x86_64 / Swift 6.4.3, 27 macOS TSan tests,
+655 flagged Release and 654 normal Debug library/spec tests, 116 repository-tool
+tests, six DocC archives and the frozen API check. The separate 42-process native
+comparison has 20 full original-report matches and passing source/product/pin/
+driver/inventory checks. Relative to remeasured `0e43d44` products, four-worker
+1-MB analysis is **286.261 versus 295.698 ms**, composed service **381.420 versus
+394.527 ms** (about 3.2% / 3.3% less observed time). Control variation includes
+a 2.2% compatibility improvement, so these service differences are not an
+isolated constructor speedup. Composed peak RSS rises from 343.63 to 351.42 MiB,
+and gross allocation traffic rises about 5 MB per 1-MB operation; measured memory
+ceilings remain satisfied. Retain the stage as a modest experimental candidate,
+with no standalone latency PR or target-acceptance claim. The
+[analysis packet](Plans/analysis-phases.md#bounded-metric-derivation--20-december-2026)
+records bounds, controls and remaining gaps. Next attribute the broad-rule/window
+critical path; the 200-ms targets, minimum Swift/OS, quiet M2, concurrent requests
+and full 35-case verdict remain open.
+The next `GMSETZER_RULE_SCHEDULING_PROTOTYPE` replaces fixed strided job
+assignment with a shared ascending queue inside the same sixteen-job windows.
+It keeps four globally bounded workers, private caches, ordered page consumption
+and existing admission/overflow/cancellation behavior; strided scheduling remains
+selectable. The 316-file source archive (`5986f358`) passes 39 focused Release
+tests on macOS/Linux, 29 macOS TSan tests, 655 flagged Release and 654 normal
+Debug library/spec tests, 116 repository-tool tests, six DocC archives and the
+frozen API check. Its 42-process native comparison against remeasured `95304e8`
+has 20 full original-report matches and passing source/product/pin/driver/
+inventory checks. Four-worker 1-MB analysis is **271.057 versus 286.786 ms**,
+composition **368.050 versus 383.779 ms** (about 5.5% / 4.1% less observed time),
+with separated baseline/candidate P50 ranges across all three repetitions.
+Serial and compatibility controls vary upward by about 0.6% / 0.7%.
+Gross allocations remain effectively unchanged, while composed peak RSS rises
+from **353.39 to 380.21 MiB**. Measured memory ceilings still pass. Keep the
+queue experimental on the ongoing integration branch; no public default or
+release verdict changes. The
+[scheduling packet](Plans/analysis-phases.md#shared-rule-scheduling-experiment--20-december-2026)
+records exact scopes, memory tradeoffs and qualification gaps. Next target the
+work within expensive rules rather than further increasing scheduling breadth.
+The subsequent `GMSETZER_PREPARED_MESSAGES_PROTOTYPE` prepares invariant
+finding/correction/review messages once per streamed rule job. Parameterized
+arguments and overrides remain exact; source edits, diagnostics, validation,
+cancellation and full logical payload charging still occur per finding. The
+original emitter, public synchronous path and prototype disable option remain.
+Its 318-file archive (`59d6eb04`) passes 43 focused macOS/Linux Release tests,
+33 macOS TSan tests, 655 flagged Release and 654 normal Debug library/spec tests,
+116 repository-tool tests, six DocC archives and the frozen API check. The
+42-process native comparison against remeasured `dfeb7db` has 20 original full
+report matches and passing source/product/pin/driver/inventory checks.
+Four-worker 1-MB analysis is **257.425 versus 271.581 ms**, composition **353.894
+versus 368.050 ms** (about 5.2% / 3.8% less observed time). Gross allocation traffic
+falls about 7 MB per operation and native peak RSS is slightly lower, with all
+measured memory ceilings satisfied. However, inactive serial/compatibility
+controls also change allocation counts, and compatibility median time rises
+about 1.9%. This is a whole-candidate gain; a same-binary enabled/disabled
+measurement must isolate the contribution of message sharing before integration.
+Retain it experimentally. The
+[message packet](Plans/analysis-phases.md#prepared-stream-messages-experiment--20-december-2026)
+records exact scopes and remaining gates. Next complete that attribution check,
+then target word repetition; the 200-ms targets and release verdict remain open.
+The subsequent tools-only same-binary comparison now confirms the message-switch
+benefit: four-worker 1-MB analysis is **258.081 versus 271.057 ms**, composition
+**354.157 versus 367.002 ms** (about 4.8% / 3.5% less observed time). One executable
+and interposer serve both settings, with verified per-process control receipts.
+The strict `GMSETZER_PROTOTYPE_PREPARED_MESSAGES=0|1` input is read before timed
+operations; no runtime library source, manifest, frozen input or budget changes.
+The 319-file archive (`4e35aff5`) passes 47 native Release tests, 45 original
+full-report matches and 48 alternating measurement processes, now including two
+workers. Local tool tests pass four each in flagged Release/Debug and three in
+normal Debug, plus 116 repository-tool tests, six DocC archives and the API check.
+The unchanged library reuses `168dd8b`'s qualification. Serial/compatibility
+allocation controls agree exactly at reported precision; active four-worker
+operations save about 4 MB and 44–45 thousand requests. This confirms part of
+the earlier allocation change, not all cross-binary differences. Peak RAM remains
+mixed and within measured ceilings. Retain the mechanism experimentally and
+next target word repetition. The
+[ablation packet](Plans/analysis-phases.md#same-binary-message-ablation--20-december-2026)
+records exact controls, results and remaining M2/minimum-Swift/release gates.
+The next `GMSETZER_WORD_REPETITION_PROTOTYPE` reuses paragraph-generation
+counters for at most 256 interned scalar word IDs, retaining the original raw
+spelling/scalar cache bounds and a scalar-key fallback. Late interning transfers
+prior counts/first ranges; minimum length, ignore semantics, budget polls,
+finding prefixes and original messages remain exact. The original kernel stays
+selectable. The 321-file source archive (`c1089f33`) passes 52 focused Release
+tests on macOS/Linux, 38 macOS TSan tests, 655 flagged Release and 654 normal
+Debug library/spec tests, three flag-off tool control tests, 116 repository-tool
+tests, six DocC archives and the frozen API check. The same-binary comparison
+has 45 full original-report matches and 48 measured processes with verified
+controls and source/product/pin/driver/inventory identities. With messages fixed
+on, four-worker 1-MB analysis is **242.745 versus 257.294 ms**, composition
+**337.904 versus 353.894 ms** (about 5.7% / 4.5% less observed time). Gross
+allocations fall about 9 MB and 32 thousand requests per operation. Composed
+peak RSS rises **357.83 to 374.36 MiB**; all measured memory ceilings still pass.
+Keep the kernel experimental. The
+[word packet](Plans/analysis-phases.md#bounded-word-repetition-counters--20-december-2026)
+records bounds, controls and open gates. Refresh current-source phase attribution
+next; the 200-ms targets and release acceptance remain open.
+The current-source phase refresh is now complete. It fixes missing parallel
+metric timing, identifies individual windows/membership and measures producer/
+channel spans; `AnalysisPhaseProbe` now covers the full composed scope while
+retaining old calls. The 321-input archive (`5f9e1fbe`) passes 56 focused
+macOS/Linux Release tests, 42 macOS TSan tests, 655 flagged Release and 654 normal
+Debug library/spec tests, three normal tool control tests, CLI smoke checks,
+116 repository-tool tests, six DocC archives and the API check. The native job
+has 96 diagnostic processes/480 samples, 17 original report and eight document
+hash matches, with source/product/pin/driver identities preserved. These
+system-allocator until-return diagnostics do not replace the pinned service
+measurements. Four-worker 1-MB recorder overhead is about 4.6% for analysis and
+5.2% for composition. Current inclusive intervals are about 23 ms metrics,
+18 ms duplicates, 116 ms broad windows and 0.24 ms final report validation;
+they overlap and must not be added. Parsing remains about 86 ms in composition,
+with indices/outline about 3 ms combined. The
+[refresh packet](Plans/analysis-phases.md#current-source-phase-refresh--20-december-2026)
+records scope, observer cost, window membership and channel waits. That checkpoint
+selects an explicit allowlist of six pure `CompletionRule` heading checks in the
+existing bounded pool; their serial envelopes sum to about 17 ms, which is not
+predicted savings. Generated/project/custom/callback checks remain serial and
+all worker/window/page/error/cancellation limits stay fixed. No runtime gain,
+public integration/default change or release verdict is established by profiling.
+The following completion-heading packet now admits exactly those six audited
+native document-scope checks to the same pool, with unexpected related workspace
+state forcing an uncommitted serial retry. Its 323-input source archive
+(`d8707770`) passes 59 focused macOS/Linux Release tests, four additional macOS
+recorder/parallel-caller tests and 49 macOS TSan tests; macOS library/spec runs
+pass 655 flagged Release / 654 normal Debug, normal tool controls three,
+repository tools 116, six DocC catalogs and the frozen API check. Forty-five
+full reports retain original hashes. A three-way, 72-process native comparison
+uses unchanged frozen cases and the same new binary with the switch off/on,
+plus the preserved word-packet binary. Four-worker 1-MB analysis is **235.536 ms**
+and composition **330.564 ms**, against previous-binary **243.401 / 339.476 ms**:
+about **3.2% / 2.6% less net time**. The larger same-binary switch effect
+(6.5% / 4.8%) includes overhead introduced by the representation change: the
+disabled control is about 8.4 / 7.6 ms slower than the previous binary. Gross
+allocation traffic rises about 9 MB / 120 thousand requests per operation, and
+the one-worker native route regresses about 2.8%; peak RSS is mixed but all
+measured ceilings pass. Retain the allowlist experimentally and next isolate
+typed dispatch/parent-page bookkeeping before attributing the full switch gain.
+The [heading packet](Plans/analysis-phases.md#bounded-completion-heading-workers--20-december-2026)
+records all controls, sources, memory and qualification limits. Public defaults,
+the 200-ms targets and release acceptance remain open.
+A PowerG5-only follow-up isolates the repeated three-ID array in the per-item
+stream eligibility getter. A discarded typed parent-page trial did not remove
+the allocation increase. The retained one-file source (`79aea35c`, 323 inputs)
+uses the same three equality checks in the same order without constructing the
+array; all other paths and bounds stay unchanged. A 96-process native comparison
+uses old/new heading binaries each with headings off/on. With headings on,
+four-worker 1-MB analysis is **230.031 versus 235.405 ms**, composition **326.894
+versus 331.350 ms** (about 2.3% / 1.3% less time). Gross allocation traffic falls
+about 9 MB / 119–120 thousand requests per operation, with all measured RSS
+ceilings passing; peak memory is mixed. The
+[stream eligibility packet](Plans/analysis-phases.md#stream-eligibility-allocation-experiment--20-december-2026)
+records raw evidence and the initial rejection. Linux qualification passes
+63 focused Release and 24 focused Debug tests, 655 flagged Release / 654 normal
+Debug library/spec tests, three normal tool controls and 45 full-report hash
+matches, with source/product/pin/driver identities preserved. Fresh macOS,
+TSan, DocC/API runs are deferred under the owner's PowerG5-only request; DocC is
+not on that host's path. Next refresh focused four-worker phase attribution on
+the retained source. Public defaults, both 200-ms targets and release acceptance
+remain open.
+The focused attribution refresh on retained `d4abb301` completes on PowerG5:
+four recorder tests, 12 diagnostic processes/60 samples, two original reports
+and one full document hash match. It uses the system allocator and until-return
+scope, with observer overhead about 7.4% analysis / 4.9% composed; it does not
+replace service timings or prove another runtime gain. Current broad windows
+remain about 123 ms across 136 jobs/15 windows/249 paired pages; metrics are
+23–26 ms, duplicate preparation 17 ms and composed parsing about 86.6 ms.
+Receive/commit spans overlap computation and are not established scheduling
+cost. Next isolate stream emission and parent commit, retaining all bounds.
+A user-authorized, fully local Aider/Ollama/Qwen3-8B experiment is installed on
+PowerG5, with a loopback-only model API, bounded read-only tasks and model teardown
+before performance tests. Short GPU smoke tests yield about 16 output tokens/s;
+generic and ownership-review suggestions from Qwen3-8B and Qwen2.5-Coder-7B
+are rejected, including a Qwen3 thinking-mode repeat. A separate native Swift
+probe confirms the ownership issue. No suggested runtime edit is accepted;
+the tested small models are not qualified for independent Swift optimization.
+The [focused profile/local assistant packet](Plans/analysis-phases.md#focused-current-source-profile-and-local-assistant--20-december-2026)
+records diagnostic scope, model configuration, evidence and qualification limits.
+The owner subsequently discontinued the local AI experiment on 20 December.
+The expanded local-budget queue was stopped, its model server/processes were
+terminated and no model-proposed runtime change was applied. Installed tools
+and trial evidence are retained, but further local-model work is paused until
+the owner requests it again. Continue assistant-led optimization and use
+PowerG5 for builds/tests under the existing Mac-resource reservation.
+The next PowerG5 diagnostic (`9850f5bd`, 323 source inputs) separately records
+the existing per-page translation check: median per-sample summed inclusive
+time is about **2.4 ms**, outside the roughly 19–20 ms ordered-commit interval.
+Finding validation and suppression each account for less than 1 ms; these
+overlapping, instrumented intervals do not justify weakening safeguards.
+Twenty-four focused Release tests, 654 normal Debug library/spec tests and
+12 diagnostic processes/60 samples pass, preserving two full reports and one
+composed document against original hashes. The timer disappears without the
+recorder flag. See the [parent-page attribution packet](Plans/analysis-phases.md#parent-page-cost-attribution--20-december-2026).
+The next runtime trial (`dd20fcb5`, 323 inputs) resolves each audited concrete
+stream kernel once per producer, outside the node loop. Its 48-process native
+comparison against preserved `d4abb301` products observes four-worker 1-MB
+analysis **225.968 versus 230.949 ms**, composition **321.913 versus 325.583 ms**
+(about 2.2% / 1.1% less time). The unchanged serial control improves 0.8%, so
+the whole cross-binary difference is not established dispatch-only savings.
+Gross 1-MB allocation traffic is effectively unchanged; RSS is mixed and all
+measured ceilings pass. The [concrete-stream packet](Plans/analysis-phases.md#concrete-per-stream-kernels--20-december-2026)
+records controls and memory details. Linux qualification passes 63 focused
+Release / 17 focused Debug tests, 655 flagged Release / 654 normal Debug
+library/spec tests, three normal tool controls and 45 full original report hashes.
+Source/pin/driver/product identities and all 495 archived file hashes verify.
+Retain the representation
+experimentally; next separate stream traversal from diagnostic/fix construction
+using lower-overhead attribution. Both 200-ms targets and full release
+acceptance remain open; fresh macOS/TSan/DocC/API checks remain deferred.
+The follow-up batched stream diagnostic (`c7d7eef0`, 323 inputs) reduces observed
+recorder overhead from 6.9% to 1.5% analysis and 5.5% to 1.0% composed, using
+18 native processes/90 samples. These system-allocator until-return diagnostics
+do not replace service timings. Local scalar counters flush once per stream;
+no per-node clock or shared per-finding recorder lock is added. Line-continuation
+and flavor emission, excluding sink admission, account for about **7.1 / 6.0 ms**;
+active work outside emission is about 2.6 / 2.8 ms and includes argument/page/probe
+work. This favors investigating message/finding construction. Next test bounded
+job-local preparation of repeated flavor feature/target messages, preserving the
+original renderer, arguments, overrides and quotas; savings are not established.
+Qualification passes 29 focused Linux Release / five Debug tests, 654 normal
+Debug library/spec tests, four original reports and two composed documents.
+Source/pin/driver/product identities and 91 archived file hashes verify. See the
+[batched stream packet](Plans/analysis-phases.md#batched-stream-cost-attribution--20-december-2026)
+for nested intervals, the corrected pre-timing reference-schema error and remaining
+platform/release gates. Both 200-ms targets remain open.
+The bounded flavor-message candidate (`92dc4c27`, 323 inputs) now prepares at
+most nine feature/target variants per native stream, using the original renderer
+and existing prepared-message switch. Unknown/extra/typed/mismatched arguments
+fall back; overrides, localization and logical charges remain intact. In 48
+paired native processes against preserved `d54c57e` service products, four-worker
+1-MB analysis is **219.677 versus 225.837 ms**, composed **315.884 versus 321.651
+ms** (2.7% / 1.8% less observed time). The serial-control medians agree; the
+initial compatibility median regresses 1.6%; six separate confirming processes
+give 104.071 / 106.299 ms (about 2.1% slower), with varying individual pairs.
+Gross native 1-MB traffic falls about 1 MB / 10 thousand requests, RSS is mixed
+and measured ceilings pass. Six separate diagnostic processes/30 samples reduce
+flavor emission excluding sink admission from about 6.0 to 1.3 ms, with identical
+attempt/page counts; that interval is not an additive service gain. See the
+[flavor-message packet](Plans/analysis-phases.md#bounded-flavor-message-preparation--20-december-2026)
+for the controls, follow-up, qualification and remaining acceptance gates.
+Linux checks pass 65 focused Release / 18 focused Debug, 655 flagged Release /
+654 normal Debug library/spec tests and three normal tool controls. Forty-five
+service plus two diagnostic reports and one composed document retain original
+hashes; all 549 archived file hashes and final identities verify. Retain the
+cache experimentally for the native gain; the inactive compatibility cost blocks
+general performance acceptance and needs isolation before integration. A compact
+immutable payload is the next bounded representation hypothesis. Both 200-ms
+targets remain open (about 19.7 / 115.9 ms over); fresh macOS/TSan/DocC/API and
+the full exact-source release campaign remain deferred or open.
+A compact-payload **source-only draft** was prepared on 21 December, based on
+`f37627f`, replacing inline target/dictionary fields with an optional immutable
+reference. At that checkpoint the owner excluded PowerG5 access and builds/tests;
+layout, correctness and timing were unverified. Subsequent native qualification
+below rejects that runtime representation. The [compact-payload record](Plans/analysis-phases.md#compact-flavor-payload-draft--21-december-2026)
+retains the source-only checkpoint and its validation plan.
+An offline source/receipt audit confirms the compatibility route never selects
+the native stream producer; option-on markers do not establish cache execution.
+The control test has prepared, unexecuted assertions that compatibility runs
+show no native worker markers. The old/new service comparison also crosses the
+`662c61b` diagnostic checkpoint, so the pending matched comparison now includes
+that bridge and an A/A control. Bundle layout, code generation and run variance
+remain hypotheses; no new timing or functional qualification is established.
+The owner then reauthorizes PowerG5 execution. Matched Release type layouts show
+the compact candidate reduces the inline-cache bundle/sink from 160/256 to
+144/240 bytes, versus 136/232 bytes in bridge `662c61b`. A 42-process packet
+includes six identical-executable A/A controls and a four-version comparison of
+native analysis/composed and compatibility, all at 1 MB/four requested workers.
+Fresh inline-cache versus compact medians are **219.939 / 222.036 ms analysis**,
+**315.884 / 316.408 ms composed**, and **106.365 / 106.037 ms compatibility**.
+The small compatibility difference is below the A/A group-median difference
+(0.4%); smaller types do not establish a useful latency fix. **Discard the
+compact runtime change and restore `f37627f` byte-for-byte**, retaining the new
+compatibility-control assertions. The [native qualification packet](Plans/analysis-phases.md#compact-flavor-payload-native-qualification--21-december-2026)
+records layout, binary/interposer differences, A/A variation and full receipts.
+No additional speed gain, repaired compatibility gate or 200-ms acceptance is
+claimed. The native emission/finding-construction path remains an opportunity
+for a separately measured change preserving all validation.
+The rejected trial passes 34 focused Linux Release / 18 Debug tests, 655 flagged
+Release / 654 normal Debug library/spec tests, three normal tool controls and
+54 original full-report hashes. Eight final Release tests pass after runtime
+restoration; all runtime sources match `f37627f`. The retained source archive is
+`d620e6d4`, with the control-test addition only. All 533 result-archive file hashes
+and final identities verify; rebuilt binary identity is explicitly not assumed.
+Fresh macOS/TSan/DocC/API and the full release campaign remain deferred or open.
+The next finding-construction diagnostic (`6bde4999`, 323 inputs) separates
+prepared-message selection and the unchanged `LintFinding` initializer behind
+the analysis flag. In 12 native processes/60 samples, line-continuation finding
+construction accounts for about **1.4 ms**, message selection 0.4 ms, fix
+construction 2.1 ms and diagnostic construction 0.9 ms; 3.3–3.4 ms remains
+unassigned within emission. Those nested, instrumented intervals do not establish
+copy costs or replace service timings. Recorder overhead is about 1.5% / 1.6%.
+Qualification passes 23 focused Linux Release / five Debug tests, 654 normal
+Debug library/spec tests, two original reports and one composed document; all
+63 archive hashes verify. See the [finding-construction packet](Plans/analysis-phases.md#finding-construction-attribution--21-december-2026).
+The whole-bundle reference experiment (`818c85ea`, 323 inputs) is subsequently
+**rejected**: matched four-worker native analysis rises 219.939 → 221.512 ms,
+composition 315.359 → 315.884 ms; none of eight service medians improves.
+54 native processes include six A/A controls, and 50 full reports match original
+hashes. Trial qualification passes 34 focused Release / 18 Debug, 655 flagged
+Release / 654 normal Debug library/spec tests and three normal tool controls.
+All 565 archived file hashes verify. Local/native source is restored to the
+qualified `c6d6e9e` inputs; keep analysis-only counters. No Mac builds/tests run.
+Smaller type layout and lower instrumented residual do not establish service
+savings; seek actual service CPU attribution before another ownership variant.
+See the [whole-bundle experiment](Plans/analysis-phases.md#whole-prepared-message-reference-experiment--21-december-2026).
+Native CPU sampling is now complete on unchanged `c6d6e9e` / `6bde4999` inputs:
+nine user-only `cycles:u` captures (199 Hz, 16-KiB DWARF stacks), three frozen
+1-MB services, three repeats, four requested workers. The owner installs only
+`perf`/`libpfm`; kernel settings and Swift toolchain stay unchanged. Selected
+benchmark PIDs provide 14,642 samples, zero reported losses; 5.2–6.6% unresolved
+leaf cycles and async/unwind/startup boundaries limit attribution. Native
+analysis/composed medians put `swift_retain` + `swift_release` self shares near
+17%, line lookup inclusive shares at 4.75% / 4.22%, and the deduplicated
+`Document.children` family at 3.51% / 6.17%. These overlapping CPU shares are not
+predicted wall-time savings. Three original reports and all 157 archive hashes
+verify. No source changes, builds, test reruns or Mac builds/tests; both 200-ms
+targets remain open. Next investigate repeated line-table ownership/access with
+exact output and unprofiled service qualification. See the [CPU-sampling packet](Plans/analysis-phases.md#native-service-cpu-sampling--21-december-2026).
+The subsequent borrowed line-table lookup (`2fe52295`, 324 inputs) is retained
+behind `GMSETZER_LINT_PROTOTYPE`; normal builds keep the original path. It
+borrows the existing cache for binary search, preserving cold materialization,
+offsets and bounds, with no new cache or public API. Warm Release code bypasses
+the owned getter and its release. Across six native four-worker pairs, analysis
+and composition improve in five pairs each; median paired differences are
+−1.38 / −1.97 ms (about 0.6%). The 78-process packet includes 18 A/A controls;
+noise and opposite pairs preclude a precise causal or universal speedup claim.
+Qualification passes 37 focused Linux Release / 21 Debug, 658 flagged Release /
+657 normal Debug library/spec tests, three normal tool controls and 50 original
+reports; all 686 archive hashes verify, with RSS ceilings preserved. No Mac
+builds/tests run; other deferred gates and both 200-ms targets remain open.
+Next investigate node-child access using its CPU callers. See the [borrowed lookup packet](Plans/analysis-phases.md#borrowed-line-table-lookup-trial--21-december-2026).
+The next borrowed child-link traversal pilot is **rejected**. A private node
+borrowing subscript does not change either traversal function's generated
+machine code; the baseline already reads the link fields efficiently. After a
+matching-interposer baseline rebuild, six pilot processes show no gain and six
+original reports match. No full matrix or broad suites run for this trial.
+All runtime sources return to `74f4494`; retain two topology/scratch regressions
+only (`3537a057`, 324 inputs). Three final Linux Debug document tests pass, and
+all 101 archive hashes plus source/pin/driver/product identities verify. Previous
+full-suite evidence keeps its original source/test-set scope. No Mac builds/tests
+run. Next investigate temporary child-index arrays in actual callers, with the
+same exact-output and service gates. See the [child-link pilot](Plans/analysis-phases.md#borrowed-child-link-traversal-pilot--21-december-2026).
+The 12 original measured time failures and fresh
 off-control precision qualification remain acceptance work.
 Recheck affected frozen cases after fixes; do not change inputs or approved ceilings
 to manufacture a pass. The native-prose 5 MB bound is now an explicitly approved
 known limitation, not a passed full-input gate. Performance acceptance and WP26
-remain open. The parser-throughput branch and consuming-editor UI work stay
-outside this release path.
+remain open. On 21 December the owner authorizes selective integration of the
+existing parser-throughput work and assessment of the supplied cmark-techniques
+note. The [parser integration plan](Plans/parser-techniques.md) records staged
+source ports, preserved validation/API contracts and fresh Linux qualification;
+old M2 estimates are not new acceptance evidence. The first bounded-storage
+cohort is retained after Linux qualification: 661 normal Release/Debug and
+662 flagged Release tests, 64 complete parser/HTML comparisons and 50 original
+reports. Node stride falls 128 → 112 bytes; normal CommonMark 1-MB medians
+36.340 → 34.963 ms, native four-worker analysis/composition
+218.497 → 215.089 / 313.262 → 308.019 ms. The repeated 100-kB code service
+costs about 0.150 ms (1.82%) more and remains under its 10-ms ceiling; do not
+claim no regressions. All 882 archive hashes verify across 102 focused processes.
+The private-draft stage is retained after Linux qualification: 664 normal
+Release/Debug and 665 flagged Release library/spec tests, 64 exact parser/HTML
+comparisons, 50 original reports and both five-test recorder suites pass.
+CommonMark 1-MB medians fall 34.931 → 30.441 ms (12.9%); native four-worker
+analysis/composition observe 216.793 → 214.303 / 308.806 → 305.922 ms.
+The repeated small GFM parser costs 0.045 ms (1.23%) more; compatibility analysis
+is slightly slower at 103.219 → 103.940 ms. Keep these tradeoffs explicit.
+All 789 archive hashes verify across 90 focused processes; source and result
+identities plus a separate instrumented diagnostic are in the integration plan.
+The subsequent pure guard-order/comment correction also passes 664 normal
+Release/Debug tests, 64 complete output comparisons and nine flagged
+parser-recorder/control tests. Twenty-four fresh normal parser processes observe
+CommonMark 1 MB 30.556 → 30.130 ms, GFM 100 kB 3.705 → 3.633 ms and
+GFM 1 MB 44.040 → 43.221 ms; all twelve matched pairs improve. The initial
+interposer mismatch stops before any timing; a fresh matching baseline qualifies
+the comparison. All 220 archive hashes verify. Earlier service timings and
+fifty-report checks retain their stage 2 source scope. Keep the per-leaf trigger
+scan: current instrumented intervals are about 0.9 ms for mixed CommonMark and
+3.2 ms for GFM/native parsing, with no established benefit from another block
+scan. The 200-ms native service and fresh platform/release gates remain open.
+The subsequent [lint caller-allocation cohort](Plans/analysis-phases.md#child-index-allocation-at-lint-callers--21-december-2026)
+is retained after fresh Linux qualification. Five private implementations avoid
+temporary child arrays and redundant sibling-pair storage while preserving
+validated order, reference protection, budgets, cancellation and outputs. The
+changes apply in normal and prototype builds: normal Release/Debug each pass
+666 library/spec tests, 31 focused prototype Debug tests, 29 Release / 18 Debug
+tool tests, five analysis-recorder tests and three default controls pass.
+All 56 original reports match. A 60-process packet observes four-worker native
+1-MB analysis 214.434 → 211.550 ms, composition 308.543 → 303.563 ms and
+compatibility 103.285 → 101.057 ms. All eight main medians fall; 23/24 pairs
+improve, with one opposite small-prose pair. Native-analysis allocations fall
+about 1,618K → 1,489K; do not infer universal gains, peak-RSS savings or repair
+of the older compatibility attribution. All RSS ceilings and 623 archive hashes
+verify. The source archive is `abb80ad3` (326 inputs); the linked record retains
+full source/result identities and the pre-timing test-selector correction.
+Both 200-ms targets and the deferred platform/adoption/release gates remain open.
+A [fresh current-source CPU packet](Plans/analysis-phases.md#current-source-node-metadata-profile-and-read-trial--21-december-2026)
+at `48fe3a2` contains 14,552 selected-PID samples, zero reported losses and
+three original matching reports; all 155 archive hashes verify. Node-array
+getter self shares remain about 6–7%, retain/release 12–15%, with unresolved
+leaf/unwind limits and no predicted wall-time saving. The subsequent checked
+package-private metadata-read cohort is retained: four Syntax readers replace
+142 scalar-only accesses in 40 analysis files, with exact transformation and
+field-load/bounds proofs. Normal Release/Debug each pass 666 tests, 34 focused
+prototype Debug tests, 29 Release / 18 Debug tool tests, five recorder tests and
+three default controls pass; all 56 original reports match. A fresh 60-process
+packet observes four-worker native 1-MB analysis 210.895 → 208.404 ms,
+composition 304.087 → 301.203 ms and compatibility 101.122 → 99.418 ms.
+All eight medians fall, 22/24 pairs improve; the tiny code-heavy difference is
+within run variation. All frozen RSS ceilings and 627 archive hashes verify.
+Source is `ff96a9b5` (326 inputs), against profiled `48fe3a2` / `abb80ad3`.
+Bounds, validation, public APIs and dependencies stay unchanged. No general
+allocation/peak-RSS saving, post-change CPU profile, default parallel adoption
+or repaired compatibility acceptance is inferred. Both 200-ms targets and
+fresh platform/full release gates remain open.
+The final bounded [shared-index trial](Plans/analysis-phases.md#shared-structural-index-trial--21-december-2026)
+is retained: reuse demanded recommended facts while preserving opaque custom/
+footnote views and the legacy/custom-only lazy path. Source `6d1887c4` (326
+inputs, two runtime files plus two tests) passes 668 normal Release/Debug tests
+per configuration, 64 focused prototype Debug tests, 29 Release / 18 Debug tool
+tests, five recorder tests and three normal default controls. All 56 original
+reports match. Sixty unprofiled processes observe four-worker native 1-MB
+analysis 208.273 → 203.031 ms, composition 301.990 → 294.650 ms and
+compatibility 99.549 → 92.537 ms; all eight cell medians and 24/24 pairs improve.
+All RSS ceilings pass (maximum 400.8 MiB); all 617 result-archive hashes verify.
+The linked packet retains full source/archive identities. Both native 200-ms
+and current platform/adoption/full-release gates remain open. The
+[1.1 focus checkpoint](Plans/release-1.1-readiness.md) now puts production
+integration and exact-source acceptance ahead of further speculative experiments.
+This does not authorize a merge, publication or full acceptance campaign. Consuming-editor UI work stays outside
+this release path.
 
 **Release performance acceptance packet, 15 December 2026 (merged).**
 [PR #80](https://github.com/kerker00/GMSetzer/pull/80) merged as `515b576`; its
@@ -3457,7 +4119,7 @@ Follow each explicit confirmation at its corresponding step.
 1. Prepare `Docs/Releases/<version>.md` and the matching
    `GMSetzerVersion.current`. Review the source-compatibility policy and baseline,
    limitations, platform evidence, examples and notices. Merge the preparation
-   PR, then run CI manually on `main` (`gh workflow run ci.yml --ref main`) and
+   PR, then run CI manually on `main` (`gh workflow run ci.yml --ref main -f development_tools=true -f apple_targets=true -f release_consumer=true`) and
    require it to pass before tagging. The release workflow reruns CI for the tag.
 2. After owner confirmation of the exact merged commit/version, fetch `main`,
    check a clean checkout and create/push an annotated immutable `vMAJOR.MINOR.PATCH`
@@ -3519,8 +4181,9 @@ checklist. No intermediate 0.7 tag is required; new syntax stays outside 1.0.
 **Owner direction, 4 December 2026:** make GMSetzer the common native analysis
 engine; complete this library milestone before resuming the consuming editor's
 feature work. Vale is excluded for now. This section is the implementation plan,
-not a claim that 1.1 exists. Released identity remains 1.0.0 until release
-preparation. Baseline: `origin/main` `819e7d8`; the separate, unmerged
+not a claim that 1.1 is published. Source identity is now prepared as 1.1.0;
+published identity remains 1.0.0 until the separately approved release.
+Baseline: `origin/main` `819e7d8`; the separate, unmerged
 `feature/parser-throughput` work is preserved and is not an implicit prerequisite.
 
 The former 1.1 proposal for new wikilink/attribute grammar moves to the following
@@ -4306,6 +4969,13 @@ naming the rule and option. The public additions are additive and checked by the
 API check. Consumer UI acceptance remains outside this repository.
 
 #### Acceptance gates and retained evidence
+
+**21 December release exception:** the owner chose release preparation with
+unmet/unqualified performance objectives documented as known limitations.
+L11-G06 latency/full-campaign closure and parallel production adoption no longer
+block 1.1 preparation. This does not mark them passed or waive resource bounds,
+correctness, compatibility or the remaining final-source checks. Preserve the
+original targets and evidence; see the [decision](Plans/release-1.1-readiness.md).
 
 | Gate | Mandatory result before 1.1 release |
 | --- | --- |

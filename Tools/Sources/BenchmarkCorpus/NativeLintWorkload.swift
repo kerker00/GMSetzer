@@ -16,13 +16,13 @@ public enum NativeLintWorkload {
             .init(selector: $0.rawValue, setting: .init(enabled: true))
         })])
     }
-    public static func parser() throws -> MarkdownParser {
+    public static func parser(collectSyntaxDetails: Bool = true) throws -> MarkdownParser {
         let implementations = [FrontMatter.implementation, Footnotes.implementation,
                                Math.implementation, Alert.implementation, Callout.implementation]
         let profile = Profile(name: name, extensions: Profile.gfm.extensions
             + implementations.map { ExtensionConfiguration($0.identifier) })
         return try MarkdownParser(profile: profile, extensions: implementations,
-                                  collectSyntaxDetails: true).validated()
+                                  collectSyntaxDetails: collectSyntaxDetails).validated()
     }
     public static func context(for document: Document) -> LintContext {
         var context = LintContext()

@@ -6,7 +6,7 @@ public import SetzerSyntax
 public enum LintMetadataReader {
     public static func read(_ document: Document, limits: LintDataLimits = .init(),
                             isCancelled: @Sendable () -> Bool = { false }) -> LintMetadataReadResult {
-        let matches = document.nodes.indices.filter { document.nodes[$0].kind == NodeKind("frontmatter.block") }
+        let matches = document.nodes.indices.filter { document.nodeKind(at: $0) == NodeKind("frontmatter.block") }
         func failed(_ code: LintDataIssueCode, _ detail: String, _ range: SourceRange? = nil) -> LintMetadataReadResult {
             .init(isPresent: !matches.isEmpty, metadata: nil, issues: [.init(code, range: range, detail: detail)])
         }

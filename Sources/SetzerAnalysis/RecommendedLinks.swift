@@ -12,7 +12,7 @@ extension RecommendedRule {
     func links(_ facts: RecommendedFacts, _ setting: LintEffectiveRule, _ sink: inout LintSink) throws {
         if id == .imageAltText {
             for index in facts.nodes(.image) where facts.text(index).isEmpty {
-                try emit(facts.document.nodes[index].range, setting: setting, sink: &sink)
+                try emit(facts.document.nodeRange(at: index), setting: setting, sink: &sink)
             }
             for element in facts.html where element.name == "img" {
                 if element.attributes["aria-hidden"]?.lowercased() == "true" { continue }
@@ -79,7 +79,7 @@ extension RecommendedRule {
                     let raw = LintProjection(facts.document, node: index)
                     let spelling = Array(destination.utf8)
                     let children = facts.document.children(of: index)
-                    let contentEnd = children.last.map { facts.document.nodes[$0].range.upperBound } ?? node.range.lowerBound
+                    let contentEnd = children.last.map { facts.document.nodeRange(at: $0).upperBound } ?? node.range.lowerBound
                     if let start = Self.inlineDestination(spelling, in: raw.bytes, after: raw.logical(contentEnd) ?? 0) {
                         fix = (raw.range(start, start + spelling.count), Array(("#" + target.text).utf8), .reviewRequired)
                     }
@@ -107,7 +107,7 @@ extension RecommendedRule {
             default: return nil
             }
         }
-        return SourceRange(document.nodes[first].range.lowerBound, document.nodes[last].range.upperBound)
+        return SourceRange(document.nodeRange(at: first).lowerBound, document.nodeRange(at: last).upperBound)
     }
 
     /// Lowercased words of a link text: every scalar that is not a letter or

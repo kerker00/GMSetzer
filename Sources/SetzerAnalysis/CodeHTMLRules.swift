@@ -99,11 +99,7 @@ extension RecommendedRule {
 
     func codeHTML(_ facts: RecommendedFacts, _ setting: LintEffectiveRule, _ sink: inout LintSink) throws {
         guard Self.codeHTMLIDs.contains(id) else { return }
-        let selected = Set(facts.context.extensions.map(Self.asciiLowercased)).union([Self.asciiLowercased(facts.context.dialect.identifier)])
-        if let foreign = selected.intersection(Self.foreignGrammars).sorted().first {
-            throw LintUnsupportedSyntax(.foreignCodeGrammar, arguments: ["grammar": .string(foreign)])
-        }
-        if setting.profile != .markdownlint && facts.code.foreignInfo { throw LintUnsupportedSyntax(.bracedFenceInfo) }
+        try codeHTMLPrerequisites(facts, setting)
         switch id {
         case .codeBlockStyle, .codeFenceMarker, .fencedCodeLanguage, .unclosedCodeFence, .nestedCodeFence,
              .shellPromptWithoutOutput, .blankLinesAroundFences: try codeBlocks(facts, setting, &sink)
@@ -111,6 +107,14 @@ extension RecommendedRule {
         case .spaceInCodeSpan: try codeSpanSpaces(facts, setting, &sink)
         default: try extensionBoundaries(facts, setting, &sink)
         }
+    }
+
+    func codeHTMLPrerequisites(_ facts: RecommendedFacts, _ setting: LintEffectiveRule) throws {
+        let selected = Set(facts.context.extensions.map(Self.asciiLowercased)).union([Self.asciiLowercased(facts.context.dialect.identifier)])
+        if let foreign = selected.intersection(Self.foreignGrammars).sorted().first {
+            throw LintUnsupportedSyntax(.foreignCodeGrammar, arguments: ["grammar": .string(foreign)])
+        }
+        if setting.profile != .markdownlint && facts.code.foreignInfo { throw LintUnsupportedSyntax(.bracedFenceInfo) }
     }
 
     private func codeBlocks(_ facts: RecommendedFacts, _ setting: LintEffectiveRule, _ sink: inout LintSink) throws {
@@ -122,7 +126,7 @@ extension RecommendedRule {
             if id == .codeBlockStyle {
                 if firstStyle == nil { firstStyle = actual }
                 let expected = setting.options.text("style") == "consistent" ? firstStyle! : setting.options.text("style")
-                if expected != actual { try emit(SourceRange(facts.document.nodes[block.node].range.lowerBound, block.first.end), setting: setting, sink: &sink,
+                if expected != actual { try emit(SourceRange(facts.document.nodeRange(at: block.node).lowerBound, block.first.end), setting: setting, sink: &sink,
                     arguments: ["expected": .string(expected), "actual": .string(actual)]) }
                 continue
             }
@@ -161,7 +165,7 @@ extension RecommendedRule {
                 let style = setting.options.text("style"), expected: UInt8 = style == "backtick" ? 96 : style == "tilde" ? 126 : firstMarker!
                 if actual != expected { try fenceMarkerFix(facts, block, expected, setting, &sink) }
             case .nestedCodeFence:
-                var prefix = facts.document.nodes[block.node].range.lowerBound
+                var prefix = facts.document.nodeRange(at: block.node).lowerBound
                 if prefix == 0, source.starts(with: [0xEF, 0xBB, 0xBF]) { prefix = 3 }
                 let indentation = source[prefix..<opening.lowerBound]
                 // Body segments already remove the opening fence's indentation.
@@ -205,17 +209,17 @@ extension RecommendedRule {
 
     static func hasAncestor(_ facts: RecommendedFacts, _ node: Int, kinds: Set<NodeKind>) -> Bool {
         var at = facts.parents[node]
-        while at > 0 { if kinds.contains(facts.document.nodes[at].kind) { return true }; at = facts.parents[at] }
+        while at > 0 { if kinds.contains(facts.document.nodeKind(at: at)) { return true }; at = facts.parents[at] }
         return false
     }
 
     func codeBoundaries(_ facts: RecommendedFacts, node index: Int, first: LintLine, last: LintLine,
                         sink: inout LintSink, setting: LintEffectiveRule) throws {
-        if let previous = facts.quotes.previous[index], facts.document.nodes[previous].kind != NodeKind("frontmatter.block"), first.start > 0,
+        if let previous = facts.quotes.previous[index], facts.document.nodeKind(at: previous) != NodeKind("frontmatter.block"), first.start > 0,
            !LintListFacts.blank(facts, facts.line(containing: first.start - 1)) {
             try emit(first.range, setting: setting, sink: &sink)
         }
-        if facts.document.nodes[index].nextSibling != nil, last.next < facts.document.source.count,
+        if facts.document.nextSibling(of: index) != nil, last.next < facts.document.source.count,
            !LintListFacts.blank(facts, facts.line(containing: last.next)) {
             try emit(last.range, setting: setting, sink: &sink)
         }

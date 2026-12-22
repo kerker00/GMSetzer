@@ -90,8 +90,8 @@ extension RecommendedRule {
     }
 
     static func tableLines(_ facts: RecommendedFacts, table: Int) -> [LintTableLine] {
-        let source = facts.document.source, rows = facts.document.children(of: table)
-        guard let header = rows.first else { return [] }
+        let source = facts.document.source
+        guard let header = facts.document.firstChild(of: table) else { return [] }
         func make(_ node: Int?, _ line: LintLine, from: Int, indent: Int?) -> LintTableLine {
             var start = from, end = line.end
             while start < end, HeadingATX.space(source[start]) { start += 1 }
@@ -100,7 +100,7 @@ extension RecommendedRule {
             for offset in start..<end where source[offset] == 124 && (offset == start || source[offset - 1] != 92) { pipes.append(offset) }
             return LintTableLine(node: node, line: line, indent: indent, start: start, end: end, pipes: pipes)
         }
-        let headerStart = facts.document.nodes[header].range.lowerBound, headerLine = facts.line(containing: headerStart)
+        let headerStart = facts.document.nodeRange(at: header).lowerBound, headerLine = facts.line(containing: headerStart)
         var result = [make(header, headerLine, from: headerStart, indent: headerStart)]
         if headerLine.next < source.count {
             // The delimiter row has no node: its content is the line's suffix of
@@ -111,8 +111,10 @@ extension RecommendedRule {
             let indent = source[line.start..<line.end].starts(with: prefix) ? line.start + prefix.count : nil
             result.append(make(nil, line, from: indent ?? from, indent: indent))
         }
-        for row in rows.dropFirst() {
-            let start = facts.document.nodes[row].range.lowerBound
+        var nextRow = facts.document.nextSibling(of: header)
+        while let row = nextRow {
+            nextRow = facts.document.nextSibling(of: row)
+            let start = facts.document.nodeRange(at: row).lowerBound
             result.append(make(row, facts.line(containing: start), from: start, indent: start))
         }
         return result
@@ -175,7 +177,7 @@ extension RecommendedRule {
                     guard [NodeKind.emphasis, .strong, .strikethrough].contains(node.kind) else { continue }
                     var fix: (SourceRange, [UInt8], LintFixSafety)?
                     if let first = children.first, let last = children.last {
-                        let inner = SourceRange(facts.document.nodes[first].range.lowerBound, facts.document.nodes[last].range.upperBound)
+                        let inner = SourceRange(facts.document.nodeRange(at: first).lowerBound, facts.document.nodeRange(at: last).upperBound)
                         if inner.lowerBound >= node.range.lowerBound, inner.upperBound <= node.range.upperBound, inner != node.range {
                             fix = (node.range, Array(source[inner.lowerBound..<inner.upperBound]), .reviewRequired)
                         }

@@ -1,0 +1,102 @@
+# 1.1 release decision and readiness — 21 December 2026
+
+## Owner decision
+
+After the optimization campaign, the owner explicitly chose to stop pursuing
+further performance improvements and focus on releasing the existing implementation.
+This supersedes the earlier same-day delivery order at
+[`7a5e462`](https://github.com/kerker00/GMSetzer/blob/7a5e462ce790903b91b3869e980401ea15cddc8e/Docs/Plans/release-1.1-readiness.md).
+
+Prepare **1.1.0 using the existing synchronous public execution path**. Keep
+qualified normal-build parser/analysis improvements. Defer production integration
+of the internal async/four-worker prototype and further optimization experiments.
+New syntax, agent tooling and later parser features remain outside 1.1.
+
+Accept unmet/unqualified performance objectives as **documented release
+limitations**, rather than requiring further optimization or another full
+benchmark campaign before preparation. This is an explicit release exception,
+not a passed performance gate. Preserve numerical budgets, fixtures, raw
+receipts and failed/unqualified verdicts unchanged. In particular:
+
+- The first full 35-case campaign at `5a13620` had 20 passes, 12 latency failures
+  and three unqualified off controls. It does not qualify the current source.
+- The latest focused four-worker prototype at `7a5e462` observes
+  203.031 / 294.650 ms for 1-MB native analysis/composition. Both 200-ms targets
+  remain unmet. Those figures do not describe the shipped synchronous path.
+- The previously accepted native-prose 5-MB boundary remains incomplete, never
+  a full-input pass. Callers must inspect completeness and skipped reasons.
+- No fresh full 35-case, quiet-M2 or concurrent-request performance acceptance
+  is claimed. Deferred performance work retains those outstanding questions.
+
+Resource bounds, validation, cancellation, deterministic results, protected
+specification IDs and source compatibility remain required. Do not waive a
+correctness, safety or API regression under this performance exception.
+
+## Release scope and evidence
+
+The prepared source reports `GMSetzerVersion.current == "1.1.0"`; the published
+release remains **1.0.0** until separately approved tagging/publication.
+[1.1 notes](../Releases/1.1.0.md) describe the included 168 native rule IDs,
+three legacy rules, 53-rule compatibility profile, settings, workspace checks
+and advisory fix planning/fix-all.
+
+Before the identity bump, `7a5e462` has PowerG5 / Swift 6.4.3 Debug and Release
+668-test passes each, all 652 CommonMark / 672 GFM IDs protected, and focused
+prototype evidence with 56 original reports, 60 measurement processes and 617
+verified archived file hashes. See the [qualified index packet](analysis-phases.md#shared-structural-index-trial--21-december-2026).
+The version bump intentionally changes result-provider identity; older report
+hashes remain historical rather than expectations for the new version.
+
+Latest successful [CI run 50335116125](https://github.com/kerker00/GMSetzer/actions/runs/50335116125)
+covers `3fd7bbc`, not this release source. Older Apple-build, independent-client
+and Swift Package Index observations retain their original scope. The existing
+owner beta tag is preserved and does not establish stable-release qualification.
+
+The prepared `1.1.0` identity now passes fresh PowerG5 / Linux x86_64 /
+Swift 6.4.3 normal Release and Debug suites: **668 tests each** (655 + 13).
+All protected specification IDs remain required and pass. Four release-version
+tool tests pass, and the actual `release-version v1.1.0` preflight confirms
+matching source identity/final notes. Only the central version string changes
+runtime source relative to `7a5e462`; no parallel integration or optimization
+was added. Source capsule SHA-256 (360 inputs):
+`06a8239e413ef1ee39258c9e940c6c84bedb1b1f3494d8d0d175658f98dae72e`.
+Result archive SHA-256:
+`57eb00caf353a6036f55b046de49c9fae0fe7db4f588d0821bed68cdd670f73d`;
+all 14 archived file hashes verify locally under ignored
+`.artifacts/release-1.1-preparation/`. Source/pin checks verify before/after.
+No benchmarks, local Mac builds or minimum-Swift/DocC/API checks ran in this
+packet. Delivery item 1 is complete; submission and final-source CI are next.
+
+## Remaining delivery order
+
+| Order | Work | Exit condition |
+| --- | --- | --- |
+| 1 | Prepare runtime identity, final notes, consumer examples and explicit limitations. | Source-only reviewable changes, normal Linux tests and existing release-version preflight. No performance campaign or new API integration. |
+| 2 | Reconcile main's documentation and submit the release preparation. | Current task branch remains checked out. Owner reviews and merges the PR; push/PR require their normal approval. |
+| 3 | Qualify the exact merged source. | Passing minimum Swift 6.2 macOS/Linux Debug/Release, affected tools, six warnings-as-errors DocC catalogs and frozen API check; refresh applicable declared Apple-target and independent-consumer checks. Reconcile L11-G01–G08 with this explicit G06 performance exception. |
+| 4 | Authorize the exact version/commit tag. | Owner approves immutable `v1.1.0` only after correctness/platform checks; never move existing tags. |
+| 5 | Verify tagged checks and the draft. | Exact-version anonymous-HTTPS consumer, automatic source ZIP/tar.gz, matching notes/target and no binary assets. |
+| 6 | Publish after separate owner approval. | Record the immutable identity, checks, known performance limitations and actual Index state. |
+
+The existing CI now offers `apple_targets=true` for seven SDK deployment builds
+and `release_consumer=true` for an independent anonymous-HTTPS consumer on the
+existing macOS/Linux test lanes. The client comes from our own WP25c source,
+uses only public APIs and verifies the dependency's exact revision/origin. On a
+stable release tag it resolves the exact package version and gates draft creation.
+These checks require passing execution; workflow preparation alone is not evidence.
+The additional PowerG5 client attempt did not start because the host was unreachable.
+The CI client at `64a059b` then exposed a Linux link failure in standard numeric
+operations, despite passing root library/tool tests. The manifest now declares
+Linux-only system `libm` linking for SetzerAnalysis; numeric behavior and public
+APIs are unchanged. Keep the failed run `50920458278` as evidence and require a
+passing independent client on the corrected source before proceeding.
+
+No local Mac builds are authorized in the present session. Use PowerG5 for
+existing authorized Linux checks and the existing CI lane for macOS/minimum
+Swift/DocC/API. Arrange any remaining Apple-target check without starting an
+unapproved local build or replacement execution environment. Consumer UI/device
+behavior belongs in the consuming repository.
+
+Follow the [release checklist](../Development.md#release-checklist). This release
+decision authorizes preparation; it does not authorize a push, PR, tag or public
+release by itself. The owner merges and controls publication.

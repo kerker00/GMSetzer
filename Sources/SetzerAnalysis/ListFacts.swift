@@ -1,7 +1,7 @@
 import SetzerSyntax
 
 /// Source spelling of parsed list items. No syntax-token collection is required.
-struct LintListItem {
+struct LintListItem: Sendable {
     let node: Int
     let marker: SourceRange
     let gap: SourceRange
@@ -12,7 +12,7 @@ struct LintListItem {
     var ordered: Bool { number != nil }
 }
 
-struct LintListGroup {
+struct LintListGroup: Sendable {
     let node: Int
     let items: [LintListItem]
     let depth: Int
@@ -22,7 +22,7 @@ struct LintListGroup {
     let inFootnote: Bool
 }
 
-struct LintListFacts {
+struct LintListFacts: Sendable {
     let groups: [LintListGroup]
 
     init(_ facts: RecommendedFacts) {
@@ -31,7 +31,7 @@ struct LintListFacts {
         for list in facts.nodes(.list) {
             var depth = 0, bullets = true, inFootnote = false, ancestor = facts.parents[list]
             while ancestor > 0 {
-                if document.nodes[ancestor].kind == NodeKind("footnotes.definition") { inFootnote = true }
+                if document.nodeKind(at: ancestor) == NodeKind("footnotes.definition") { inFootnote = true }
                 if case .list(let attributes) = document.nodes[ancestor].data {
                     depth += 1
                     if case .ordered = attributes.style { bullets = false }
@@ -40,7 +40,9 @@ struct LintListFacts {
             }
             var items: [LintListItem] = [], multiline = false
             if case .list(let attributes) = document.nodes[list].data { multiline = !attributes.isTight }
-            for child in document.children(of: list) {
+            var nextItem = document.firstChild(of: list)
+            while let child = nextItem {
+                nextItem = document.nextSibling(of: child)
                 let node = document.nodes[child], line = facts.line(containing: node.range.lowerBound)
                 let prefix = node.range.lowerBound == 0 && source.starts(with: [0xEF, 0xBB, 0xBF]) ? 3 : node.range.lowerBound
                 var at = prefix
@@ -62,10 +64,9 @@ struct LintListFacts {
                     column: Self.column(source, line: line, to: start), number: number))
                 // A loose list, wrapped paragraph, nested list, fence or second paragraph
                 // makes the whole list use its *_multi marker-spacing setting.
-                let children = document.children(of: child)
-                if children.count > 1 { multiline = true }
-                if let block = children.first {
-                    let end = document.nodes[block].range.upperBound
+                if let block = document.firstChild(of: child) {
+                    if document.nextSibling(of: block) != nil { multiline = true }
+                    let end = document.nodeRange(at: block).upperBound
                     if end > line.next { multiline = true }
                 }
             }

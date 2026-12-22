@@ -2,8 +2,8 @@ import SetzerSyntax
 
 /// Section ranges and body presence do not require decoded paragraph text.
 /// Shared with prose metrics, but cached independently of projection failures.
-struct MetricSectionFacts {
-    struct Section {
+struct MetricSectionFacts: Sendable {
+    struct Section: Sendable {
         let heading: Int
         let level: Int
         let title: String
@@ -22,7 +22,7 @@ struct MetricSectionFacts {
         // that ceiling even though paragraphs/table cells are no longer roots.
         guard candidates.count <= 100_000 else { throw LintUnsupportedSyntax(.metricBlockLimit) }
         let headings = candidates.sorted {
-            let a = document.nodes[$0].range.lowerBound, b = document.nodes[$1].range.lowerBound
+            let a = document.nodeRange(at: $0).lowerBound, b = document.nodeRange(at: $1).lowerBound
             return a == b ? $0 < $1 : a < b
         }
         var budget = MetricBudget(isCancelled: isCancelled)

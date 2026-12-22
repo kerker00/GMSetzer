@@ -69,7 +69,7 @@ extension RecommendedRule {
             var result = Set<Int>()
             for kind in kinds {
                 for index in facts.nodes(kind) {
-                    let range = facts.document.nodes[index].range
+                    let range = facts.document.nodeRange(at: index)
                     let first = lineIndex(facts, range.lowerBound)
                     let last = lineIndex(facts, max(range.lowerBound, range.upperBound - 1))
                     result.formUnion(first...last)
@@ -121,7 +121,7 @@ extension RecommendedRule {
             let count = facts.text(index).count
             guard count > maximum else { continue }
             // The heading without its trailing line ending.
-            let range = facts.document.nodes[index].range
+            let range = facts.document.nodeRange(at: index)
             var end = range.upperBound
             let source = facts.document.source
             while end > range.lowerBound, source[end - 1] == 10 || source[end - 1] == 13 { end -= 1 }
@@ -140,16 +140,16 @@ extension RecommendedRule {
         // text with a destination, as markdownlint treats them.
         var ranges: [SourceRange] = []
         for index in facts.nodes(.link) + facts.nodes(.image) {
-            let range = document.nodes[index].range
+            let range = document.nodeRange(at: index)
             guard source[range.lowerBound] == 91 || source[range.lowerBound] == 33 else { continue }
             var owner = index
             if markdownlint {
                 var parent = facts.parents[index]
-                while parent > 0 && [.emphasis, .strong].contains(document.nodes[parent].kind) {
+                while parent > 0 && [.emphasis, .strong].contains(document.nodeKind(at: parent)) {
                     owner = parent; parent = facts.parents[parent]
                 }
             }
-            ranges.append(document.nodes[owner].range)
+            ranges.append(document.nodeRange(at: owner))
         }
         let links = LintRanges(ranges)
         guard !links.values.isEmpty else { return [] }

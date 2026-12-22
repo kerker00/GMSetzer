@@ -1,9 +1,15 @@
 import GMSetzer
 import Foundation
+#if GMSETZER_LINT_PROTOTYPE
+@testable import SetzerAnalysis
+#endif
 
 /// Release-acceptance operations only. No library defaults or old inputs change.
 public enum ReleaseLintWorkload {
-    public enum Failure: Error { case unknownCase, configuration, incomplete, changedResult }
+    public enum Failure: Error {
+        case unknownCase, configuration, incomplete, changedResult
+        case invalidPrototypeControl, prototypeControlUnavailable
+    }
     public enum Output: Sendable {
         case analysis(LintReport)
         case workspace(WorkspaceLintReport)
@@ -13,9 +19,16 @@ public enum ReleaseLintWorkload {
         case applied([LintDocumentKey?: [UInt8]])
         case fixed(LintFixAllResult)
     }
+    public typealias Trace = @Sendable (String, Duration) -> Void
+    public typealias PrototypeOperation = @Sendable (Int, Trace?) async throws -> Output
     public struct Case: Sendable {
         public let inventory: [String: String]
         public let run: @Sendable () throws -> Output
+        public let prototype: PrototypeOperation?
+        init(inventory: [String: String], run: @escaping @Sendable () throws -> Output,
+             prototype: PrototypeOperation? = nil) {
+            self.inventory = inventory; self.run = run; self.prototype = prototype
+        }
         public var id: String { inventory["id"]! }
         public var name: String { "GMSetzer release " + id }
     }
@@ -70,12 +83,43 @@ public enum ReleaseLintWorkload {
         return text
     }
 
-    public static func make(_ id: String) throws -> Case {
+    /// Strict development-tool input; no environment access occurs in a timed operation.
+    public static func preparedMessagesOverride(_ value: String?) throws -> Bool? {
+        switch value {
+        case nil: nil
+        case "0": false
+        case "1": true
+        default: throw Failure.invalidPrototypeControl
+        }
+    }
+
+    public static func wordRepetitionOverride(_ value: String?) throws -> Bool? {
+        try preparedMessagesOverride(value)
+    }
+
+    public static func completionHeadingsOverride(_ value: String?) throws -> Bool? {
+        try preparedMessagesOverride(value)
+    }
+
+    public static func make(_ id: String, preparedMessages: Bool? = nil, wordRepetition: Bool? = nil,
+                            completionHeadings: Bool? = nil) throws -> Case {
         guard identifiers.contains(id) else { throw Failure.unknownCase }
         let parts = id.split(separator: ".").map(String.init), count = Int(parts[2])!
+#if !GMSETZER_PREPARED_MESSAGES_PROTOTYPE || !GMSETZER_LINT_PROTOTYPE
+        guard preparedMessages == nil else { throw Failure.prototypeControlUnavailable }
+#endif
+#if !GMSETZER_WORD_REPETITION_PROTOTYPE || !GMSETZER_LINT_PROTOTYPE
+        guard wordRepetition == nil else { throw Failure.prototypeControlUnavailable }
+#endif
+        #if !GMSETZER_COMPLETION_HEADINGS_PROTOTYPE || !GMSETZER_LINT_PROTOTYPE
+        guard completionHeadings == nil else { throw Failure.prototypeControlUnavailable }
+#endif
+        guard (preparedMessages == nil && wordRepetition == nil && completionHeadings == nil) || ["native-prose", "native-code", "markdownlint", "recommended"].contains(parts[0])
+        else { throw Failure.prototypeControlUnavailable }
         if parts[0] == "workspace" { return try workspace(count: count, id: id) }
         if parts[0] == "fix" { return try fix(count: count, phase: parts[1], id: id) }
-        return try document(family: parts[0], composed: parts[1] == "composed", bytes: count, id: id)
+        return try document(family: parts[0], composed: parts[1] == "composed", bytes: count, id: id,
+                            preparedMessages: preparedMessages, wordRepetition: wordRepetition, completionHeadings: completionHeadings)
     }
 
     private static func row(_ id: String, corpus: String, source: [UInt8], configuration: String,
@@ -97,7 +141,8 @@ public enum ReleaseLintWorkload {
               isComplete: true, navigation: [])
     }
 
-    private static func document(family: String, composed: Bool, bytes: Int, id: String) throws -> Case {
+    private static func document(family: String, composed: Bool, bytes: Int, id: String,
+                                 preparedMessages: Bool?, wordRepetition: Bool?, completionHeadings: Bool?) throws -> Case {
         let native = family.hasPrefix("native-")
         let text: String, corpus: String
         switch family {
@@ -139,6 +184,46 @@ public enum ReleaseLintWorkload {
         inventory["syntaxDetails"] = String(native || composed)
         inventory["schemaValidationProfile"] = "standard"
         inventory["phase"] = composed ? "parse+syntax+positions+tree+outline+analysis" : "analysis-only"
+        let prototype: PrototypeOperation?
+#if GMSETZER_LINT_PROTOTYPE
+        prototype = { workers, trace in
+            var options = LintPrototypeOptions(workers: workers); options.trace = trace
+#if GMSETZER_PREPARED_MESSAGES_PROTOTYPE
+            if let preparedMessages { options.preparedMessages = preparedMessages }
+            trace?(options.preparedMessages ? "prepared-messages:on" : "prepared-messages:off", .zero)
+#endif
+#if GMSETZER_WORD_REPETITION_PROTOTYPE
+            if let wordRepetition { options.wordRepetition = wordRepetition }
+            trace?(options.wordRepetition ? "word-repetition:on" : "word-repetition:off", .zero)
+#endif
+#if GMSETZER_COMPLETION_HEADINGS_PROTOTYPE
+            if let completionHeadings { options.completionHeadings = completionHeadings }
+            trace?(options.completionHeadings ? "completion-headings:on" : "completion-headings:off", .zero)
+#endif
+            let document = composed ? parser.parse(text) : parsed
+            if !document.diagnostics.isEmpty { throw Failure.changedResult }
+            let positions = composed ? SourceIndex(document) : nil
+            let tree = composed ? DocumentIndex(document) : nil
+            let outline = tree?.outline()
+            if native {
+                let report = try await LintWorkspaceAnalyzer.prototype(composed ? snapshot(document, context: context) : prepared,
+                                                               configuration: configuration, options: options)
+                guard clean(report), report.documents[0].report.findings.count == expected else { throw Failure.changedResult }
+                if composed {
+                    return .composedWorkspace(document, positions!, tree!, outline!, report)
+                }
+                return .workspace(report)
+            }
+            let report = try await LintAnalyzer.prototype(document, context: context, configuration: configuration, options: options)
+            guard clean(report), report.findings.count == expected else { throw Failure.changedResult }
+            if composed {
+                return .composed(document, positions!, tree!, outline!, report)
+            }
+            return .analysis(report)
+        }
+#else
+        prototype = nil
+#endif
         return Case(inventory: inventory, run: {
             let document = composed ? parser.parse(text) : parsed
             if !document.diagnostics.isEmpty { throw Failure.changedResult }
@@ -160,7 +245,7 @@ public enum ReleaseLintWorkload {
                 return .composed(document, positions!, tree!, outline!, report)
             }
             return .analysis(report)
-        })
+        }, prototype: prototype)
     }
 
     private static func workspace(count: Int, id: String) throws -> Case {

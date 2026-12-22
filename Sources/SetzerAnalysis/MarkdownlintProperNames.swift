@@ -18,8 +18,8 @@ extension RecommendedRule {
         var spans = facts.nodes(.text).compactMap { node -> [SourceRange]? in
             var at = facts.parents[node]
             while at > 0 {
-                if document.nodes[at].kind == .link || document.nodes[at].kind == .image {
-                    let start = document.nodes[at].range.lowerBound
+                if document.nodeKind(at: at) == .link || document.nodeKind(at: at) == .image {
+                    let start = document.nodeRange(at: at).lowerBound
                     if source[start] != 91 && source[start] != 33 { return nil }
                 }
                 at = facts.parents[at]
@@ -28,11 +28,11 @@ extension RecommendedRule {
             return value.sourceSegments.isEmpty ? [value.range] : value.sourceSegments
         }.flatMap { $0 }
         if setting.options.flag("code_blocks") {
-            spans += facts.nodes(.code).map { document.nodes[$0].range }
+            spans += facts.nodes(.code).map { document.nodeRange(at: $0) }
             spans += facts.markdownlintCode.blocks.flatMap(\.content)
         }
         let html = facts.nodes(.htmlInline) + facts.nodes(.htmlBlock)
-        spans += html.map { document.nodes[$0].range }
+        spans += html.map { document.nodeRange(at: $0) }
         var excluded: [SourceRange] = []
         if !setting.options.flag("html_elements") {
             excluded += LintHTMLFacts.elements(facts, protectingRawText: false).map(\.range)

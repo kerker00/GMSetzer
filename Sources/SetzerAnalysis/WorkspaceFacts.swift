@@ -11,6 +11,12 @@ final class WorkspaceFacts {
     let receipts: [[UInt8]: LintLinkReceipt]
     let navigation: [LintDocumentKey: [LintNavigationEntry]]
     private var factCache: [LintDocumentKey: RecommendedFacts] = [:]
+#if GMSETZER_TEXT_FACTS_PROTOTYPE
+    var textFacts = false
+#endif
+#if GMSETZER_TEXT_PROJECTION_PROTOTYPE
+    var textProjection = false
+#endif
     private var linkCache: [LintDocumentKey: [(String, SourceRange)]] = [:]
     private var anchorCache: [LintDocumentKey: (values: Set<[UInt8]>, complete: Bool)] = [:]
     private var metadataCache: [LintDocumentKey: NativeMetadataView] = [:]
@@ -128,6 +134,10 @@ final class WorkspaceFacts {
         catch let problem as LintUnsupportedSyntax { anchorFailures[key] = problem; throw problem }
     }
     private func computeAnchors(_ key: LintDocumentKey) throws -> (values: Set<[UInt8]>, complete: Bool) {
+#if GMSETZER_ANALYSIS_PROBE
+        let timer = AnalysisProbeTimer("workspace-anchors")
+        defer { timer.stop() }
+#endif
         if let value = anchorCache[key] { return value }
         let anchors = try LintHeadingAnchors(facts(key), policy: snapshot.slugPolicy, isCancelled: control.isCancelled, reserve: reserve)
         let result = (Set(anchors.entries.map { Array($0.utf8) }), anchors.complete)
@@ -170,6 +180,10 @@ final class WorkspaceFacts {
         catch let problem as LintUnsupportedSyntax { metadataFailures[key] = problem; throw problem }
     }
     private func computeMetadata(_ key: LintDocumentKey) throws -> NativeMetadataView {
+#if GMSETZER_ANALYSIS_PROBE
+        let timer = AnalysisProbeTimer("workspace-metadata")
+        defer { timer.stop() }
+#endif
         if let value = metadataCache[key] { return value }
         guard byKey[key]!.context.extensions.contains("frontmatter") else { throw LintUnsupportedSyntax(.missingWorkspaceFrontmatter, arguments: ["document": .string(key.rawValue)]) }
         try poll()
@@ -191,6 +205,10 @@ final class WorkspaceFacts {
         catch let problem as LintUnsupportedSyntax { uniqueFailures[key] = problem; throw problem }
     }
     private func computeUniqueValues(_ path: [String]) throws -> [[UInt8]: [LintLocation]] {
+#if GMSETZER_ANALYSIS_PROBE
+        let timer = AnalysisProbeTimer("workspace-unique-values")
+        defer { timer.stop() }
+#endif
         let key = path.map { Array($0.utf8) }
         if let value = uniqueCache[key] { return value }
         var values: [[UInt8]: [LintLocation]] = [:], bytes = 0
@@ -212,6 +230,10 @@ final class WorkspaceFacts {
         catch let problem as LintUnsupportedSyntax { paragraphFailure = problem; throw problem }
     }
     private func computeDuplicateParagraphs() throws -> [[UInt8]: [LintLocation]] {
+#if GMSETZER_ANALYSIS_PROBE
+        let timer = AnalysisProbeTimer("workspace-duplicate-paragraphs-inclusive")
+        defer { timer.stop() }
+#endif
         if let duplicateCache { return duplicateCache }
         var values: [[UInt8]: [LintLocation]] = [:], count = 0, bytes = 0
         for input in documents {
@@ -222,13 +244,30 @@ final class WorkspaceFacts {
                 try poll()
                 count += 1
                 guard count <= 100_000 else { throw LintUnsupportedSyntax(.workspaceParagraphLimit) }
-                let text = try view.metricProjection(index, isCancelled: control.isCancelled).text
+                let text: String
+#if GMSETZER_TEXT_PROJECTION_PROTOTYPE
+                if textProjection { text = try view.metricDuplicateText(index, isCancelled: control.isCancelled) }
+                else { text = try view.metricProjection(index, isCancelled: control.isCancelled).text }
+#else
+                text = try view.metricProjection(index, isCancelled: control.isCancelled).text
+#endif
                 bytes += text.utf8.count
                 guard bytes <= 1_000_000 else { throw LintUnsupportedSyntax(.workspaceParagraphProjectionLimit) }
+                let value: [UInt8]
+#if GMSETZER_TEXT_FACTS_PROTOTYPE
+                if textFacts {
+                    guard let key = MetricParagraphKey.normalized(text) else { continue }
+                    value = key
+                } else {
+                    if text.utf8.contains(0) { continue }
+                    value = Array(text.utf8.split(whereSeparator: { [UInt8(32), 9, 10, 13].contains($0) }).joined(separator: [32]))
+                }
+#else
                 if text.utf8.contains(0) { continue } // opaque inline barriers exclude the paragraph
-                let value = Array(text.utf8.split(whereSeparator: { [UInt8(32), 9, 10, 13].contains($0) }).joined(separator: [32]))
+                value = Array(text.utf8.split(whereSeparator: { [UInt8(32), 9, 10, 13].contains($0) }).joined(separator: [32]))
+#endif
                 if value.isEmpty { continue }
-                let range = view.document.nodes[index].range
+                let range = view.document.nodeRange(at: index)
                 try reserve(value.count)
                 paragraphs.append((value, range))
                 // Two distinct documents suffice to find an external peer in

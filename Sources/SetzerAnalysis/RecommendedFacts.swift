@@ -15,7 +15,7 @@ struct LintUnsupportedSyntax: Error {
 }
 
 /// One projected AST content view with exact original-byte mapping.
-struct LintProjection {
+struct LintProjection: Sendable {
     let bytes: [UInt8]
     let segments: [SourceRange]
     let starts: [Int]
@@ -62,7 +62,7 @@ struct LintProjection {
     }
 }
 
-struct LintLine {
+struct LintLine: Sendable {
     let start: Int
     let end: Int
     let next: Int
@@ -71,7 +71,7 @@ struct LintLine {
 
 /// Prefix maxima give logarithmic containment/overlap queries, including
 /// nested ranges. The ranges are not merged or widened.
-struct LintRanges {
+struct LintRanges: Sendable {
     let values: [SourceRange]
     let ends: [Int]
     init(_ ranges: [SourceRange]) {
@@ -107,6 +107,10 @@ final class RecommendedFacts {
     private let byKind: [NodeKind: [Int]]
 
     init(document: Document, context: LintContext) {
+#if GMSETZER_ANALYSIS_PROBE
+        let timer = AnalysisProbeTimer("facts-structural-index")
+        defer { timer.stop() }
+#endif
         self.document = document; self.context = context
         var result: [Int] = [], parents = Array(repeating: -1, count: document.nodes.count)
         var table: [NodeKind: [Int]] = [:]
@@ -119,11 +123,145 @@ final class RecommendedFacts {
             if case .custom = node.data, node.kind != NodeKind("footnotes.definition") { continue }
             let start = pending.count
             var child = node.firstChild
-            while let next = child { pending.append((next, index)); child = document.nodes[next].nextSibling }
+            while let next = child { pending.append((next, index)); child = document.nextSibling(of: next) }
             pending[start...].reverse()
         }
         indices = result; self.parents = parents; byKind = table
     }
+
+#if GMSETZER_LINT_PROTOTYPE
+    /// Immutable COW views only. Workers create their own lazy cache owners.
+    struct Prepared: Sendable {
+        let document: Document
+        let context: LintContext
+        let indices: [Int]
+        let parents: [Int]
+        let byKind: [NodeKind: [Int]]
+        let lines: [LintLine]?
+        let protectedRegions: LintProtectedRegions?
+        let textSpans: [SourceRange]?
+        let proseSpans: [SourceRange]?
+        let visibleTextSpans: [SourceRange]?
+        let code: LintCodeFacts?
+        let lists: LintListFacts?
+        let quotes: LintQuoteFacts?
+        let links: LintLinkFacts?
+        let references: LintReferenceFacts?
+        let html: [LintHTMLElement]?
+        var metrics: Result<MetricFacts, any Error>?
+        var sections: Result<MetricSectionFacts, any Error>?
+        var projections: [Int: MetricText.Projection] = [:]
+        var projectionUnits = 0
+    }
+
+    func seedPrototype(_ prepared: inout Prepared, jobs: [LintBroadJob], isCancelled: @escaping @Sendable () -> Bool) {
+        for job in jobs {
+            if job.needsMetrics { _ = Result { try metrics(isCancelled: isCancelled) } }
+            if job.setting.id == .emptySection { _ = Result { try metricSections(isCancelled: isCancelled) } }
+        }
+        prepared.metrics = metricStorage; prepared.sections = metricSectionStorage
+        prepared.projections = metricTextStorage; prepared.projectionUnits = metricTextUnits
+    }
+
+#if GMSETZER_METRIC_FACTS_PROTOTYPE
+    func seedMetricPrototype(_ prepared: inout Prepared, jobs: [LintBroadJob], options: LintPrototypeOptions,
+                             isCancelled: @escaping @Sendable () -> Bool) async {
+        for job in jobs {
+            if job.needsMetrics {
+                _ = try? await metricsPrototype(options: options, isCancelled: isCancelled)
+            }
+            if job.setting.id == .emptySection { _ = Result { try metricSections(isCancelled: isCancelled) } }
+        }
+        prepared.metrics = metricStorage; prepared.sections = metricSectionStorage
+        prepared.projections = metricTextStorage; prepared.projectionUnits = metricTextUnits
+    }
+#endif
+
+    func preparePrototype() -> Prepared {
+#if GMSETZER_ANALYSIS_PROBE
+        let timer = AnalysisProbeTimer("facts-broad-preparation-inclusive")
+        defer { timer.stop() }
+#endif
+        let result = Prepared(document: document, context: context, indices: indices, parents: parents, byKind: byKind,
+              lines: lines, protectedRegions: protectedRegions, textSpans: textSpans, proseSpans: proseSpans,
+              visibleTextSpans: visibleTextSpans, code: code, lists: lists, quotes: quotes,
+              links: linkSource, references: references, html: html)
+        return result
+    }
+
+#if GMSETZER_TEXT_FACTS_PROTOTYPE
+    private enum PreparationPart: Sendable {
+        case geometry([LintLine], LintCodeFacts, LintListFacts, LintQuoteFacts)
+        case spans(LintProtectedRegions, [SourceRange], [SourceRange], [SourceRange])
+        case references(LintLinkFacts, LintReferenceFacts, [LintHTMLElement])
+    }
+
+    /// Private cache owners prepare independent families from immutable COW
+    /// seeds. The parent installs results after each task transfers its values.
+    func preparePrototype(options: LintPrototypeOptions) async -> Prepared {
+        guard options.textFacts, options.workers > 1 else { return preparePrototype() }
+        let requested = min(3, options.workers)
+        let reserved = LintRuleOutcome.availableWorkers.withLock { available -> Int in
+            guard available >= requested else { return 0 }
+            available -= requested; return requested
+        }
+        guard reserved > 0 else { return preparePrototype() }
+        defer { LintRuleOutcome.availableWorkers.withLock { $0 += reserved } }
+#if GMSETZER_ANALYSIS_PROBE
+        let timer = AnalysisProbeTimer("facts-broad-parallel-preparation-inclusive")
+        defer { timer.stop() }
+#endif
+        let seed = Prepared(document: document, context: context, indices: indices, parents: parents, byKind: byKind,
+            lines: lineStorage, protectedRegions: protectedRegionStorage,
+            textSpans: textSpanStorage, proseSpans: proseSpanStorage, visibleTextSpans: visibleTextStorage,
+            code: codeStorage, lists: listStorage, quotes: quoteStorage, links: linkStorage,
+            references: referenceStorage, html: htmlStorage)
+        await withTaskGroup(of: PreparationPart.self) { group in
+            for worker in 0..<reserved {
+                group.addTask {
+                    // Each lane transfers one immutable part. At most three
+                    // tasks exist, using the global worker cap.
+                    let facts = RecommendedFacts(prepared: seed)
+                    switch worker {
+                    case 0: return .geometry(facts.lines, facts.code, facts.lists, facts.quotes)
+                    case 1: return .spans(facts.protectedRegions, facts.textSpans, facts.proseSpans, facts.visibleTextSpans)
+                    default: return .references(facts.linkSource, facts.references, facts.html)
+                    }
+                }
+            }
+            // With two workers the third family remains parent-owned, sharing
+            // the same seed and not competing for another worker reservation.
+            if reserved == 2 {
+                linkStorage = linkSource; referenceStorage = references; htmlStorage = html
+            }
+            for await part in group {
+                switch part {
+                case let .geometry(lines, code, lists, quotes):
+                    lineStorage = lines; codeStorage = code; listStorage = lists; quoteStorage = quotes
+                case let .spans(protected, text, prose, visible):
+                    protectedRegionStorage = protected; textSpanStorage = text
+                    proseSpanStorage = prose; visibleTextStorage = visible
+                case let .references(links, references, html):
+                    linkStorage = links; referenceStorage = references; htmlStorage = html
+                }
+            }
+        }
+        return preparePrototype()
+    }
+#endif
+
+    init(prepared: Prepared) {
+        document = prepared.document; context = prepared.context
+        indices = prepared.indices; parents = prepared.parents; byKind = prepared.byKind
+        lineStorage = prepared.lines; protectedRegionStorage = prepared.protectedRegions
+        textSpanStorage = prepared.textSpans; proseSpanStorage = prepared.proseSpans
+        visibleTextStorage = prepared.visibleTextSpans; codeStorage = prepared.code
+        listStorage = prepared.lists; quoteStorage = prepared.quotes; linkStorage = prepared.links
+        referenceStorage = prepared.references; htmlStorage = prepared.html
+        metricStorage = prepared.metrics; metricSectionStorage = prepared.sections
+        metricTextStorage = prepared.projections; metricTextUnits = prepared.projectionUnits
+    }
+#endif
 
     func nodes(_ kind: NodeKind) -> [Int] { byKind[kind] ?? [] }
 
@@ -133,10 +271,14 @@ final class RecommendedFacts {
     private var proseSpanStorage: [SourceRange]?
     var protectedRegions: LintProtectedRegions {
         if let protectedRegionStorage { return protectedRegionStorage }
+#if GMSETZER_ANALYSIS_PROBE
+        let timer = AnalysisProbeTimer("facts-protected-regions")
+        defer { timer.stop() }
+#endif
         let all = document.nodes
         let regions = LintProtectedRegions(
-            code: LintRanges((nodes(.codeBlock) + nodes(.code)).map { document.nodes[$0].range }),
-            html: LintRanges((nodes(.htmlBlock) + nodes(.htmlInline)).map { document.nodes[$0].range }),
+            code: LintRanges((nodes(.codeBlock) + nodes(.code)).map { document.nodeRange(at: $0) }),
+            html: LintRanges((nodes(.htmlBlock) + nodes(.htmlInline)).map { document.nodeRange(at: $0) }),
             opaque: LintRanges(indices.compactMap { index -> SourceRange? in
                 let node = all[index]
                 if case .custom = node.data, node.kind != NodeKind("footnotes.definition") { return node.range }
@@ -150,6 +292,10 @@ final class RecommendedFacts {
     /// that a run split between nodes is still found.
     var textSpans: [SourceRange] {
         if let textSpanStorage { return textSpanStorage }
+#if GMSETZER_ANALYSIS_PROBE
+        let timer = AnalysisProbeTimer("facts-text-spans")
+        defer { timer.stop() }
+#endif
         let spans = LintSpans.merged(nodes(.text).flatMap { index -> [SourceRange] in
             let node = document.nodes[index]
             return node.sourceSegments.isEmpty ? [node.range] : node.sourceSegments
@@ -162,6 +308,10 @@ final class RecommendedFacts {
     /// whose visible text is a URL.
     var proseSpans: [SourceRange] {
         if let proseSpanStorage { return proseSpanStorage }
+#if GMSETZER_ANALYSIS_PROBE
+        let timer = AnalysisProbeTimer("facts-prose-spans")
+        defer { timer.stop() }
+#endif
         let source = document.source
         let spans = LintSpans.merged(nodes(.text).filter { index in
             var parent = parents[index]
@@ -198,11 +348,15 @@ final class RecommendedFacts {
     /// source spans preserves delimiter runs split among parser text nodes.
     var visibleTextSpans: [SourceRange] {
         if let visibleTextStorage { return visibleTextStorage }
+#if GMSETZER_ANALYSIS_PROBE
+        let timer = AnalysisProbeTimer("facts-visible-text-spans")
+        defer { timer.stop() }
+#endif
         let spans = LintSpans.merged(nodes(.text).flatMap { index -> [SourceRange] in
             var at = parents[index]
             while at > 0, document.nodes[at].data.role == .inline {
-                if document.nodes[at].kind == .link {
-                    let start = document.nodes[at].range.lowerBound
+                if document.nodeKind(at: at) == .link {
+                    let start = document.nodeRange(at: at).lowerBound
                     if start >= document.source.count || document.source[start] != 91 { return [] }
                 }
                 at = parents[at]
@@ -215,8 +369,22 @@ final class RecommendedFacts {
     }
 
     private var lineStorage: [LintLine]?
+#if GMSETZER_LINT_PROTOTYPE
+    /// Borrow the already materialized table for a lookup, without returning
+    /// an owned array from the general-purpose lines getter on every query.
+    private var lookupLines: [LintLine] {
+        _read {
+            if lineStorage == nil { _ = lines }
+            yield lineStorage!
+        }
+    }
+#endif
     var lines: [LintLine] {
         if let lineStorage { return lineStorage }
+#if GMSETZER_ANALYSIS_PROBE
+        let timer = AnalysisProbeTimer("facts-lines")
+        defer { timer.stop() }
+#endif
         var result: [LintLine] = [], start = 0, offset = 0
         let bytes = document.source
         while offset < bytes.count {
@@ -241,6 +409,18 @@ final class RecommendedFacts {
     // Admission bounds affect caching only; a full cache never skips analysis.
     private var metricTextStorage: [Int: MetricText.Projection] = [:]
     private var metricTextUnits = 0
+#if GMSETZER_TEXT_PROJECTION_PROTOTYPE
+    func metricDuplicateText(_ node: Int, isCancelled: @Sendable () -> Bool) throws -> String {
+        // Keep the original cache admission/warming path. Only a cache closed
+        // by its entry cap can skip allocation of a full projection on a miss.
+        guard metricTextStorage.count >= 4096 else {
+            return try metricProjection(node, isCancelled: isCancelled).text
+        }
+        if isCancelled() { throw LintStop.cancelled }
+        if let value = metricTextStorage[node] { return value.text }
+        return try MetricText.projectDuplicateText(self, node: node, isCancelled: isCancelled)
+    }
+#endif
     func metricText(_ node: Int, isCancelled: @Sendable () -> Bool) throws -> MetricText {
         MetricText(try metricProjection(node, isCancelled: isCancelled))
     }
@@ -258,14 +438,47 @@ final class RecommendedFacts {
     private var metricSectionStorage: Result<MetricSectionFacts, any Error>?
     func metricSections(isCancelled: @escaping @Sendable () -> Bool) throws -> MetricSectionFacts {
         if let metricSectionStorage { return try metricSectionStorage.get() }
+#if GMSETZER_ANALYSIS_PROBE
+        let timer = AnalysisProbeTimer("facts-sections")
+        defer { timer.stop() }
+#endif
         let result = Result { try MetricSectionFacts(self, isCancelled: isCancelled) }
         metricSectionStorage = result; return try result.get()
     }
+#if GMSETZER_LINT_PROTOTYPE
+    private(set) var prototypeMetricPreparation: Duration = .zero
+#endif
     func metrics(isCancelled: @escaping @Sendable () -> Bool) throws -> MetricFacts {
         if let metricStorage { return try metricStorage.get() }
+#if GMSETZER_LINT_PROTOTYPE
+        let start = ContinuousClock.now
+        defer { prototypeMetricPreparation += start.duration(to: .now) }
+#endif
+#if GMSETZER_ANALYSIS_PROBE
+        let timer = AnalysisProbeTimer("facts-metrics")
+        defer { timer.stop() }
+#endif
         let result = Result { try MetricFacts(self, isCancelled: isCancelled) }
         metricStorage = result; return try result.get()
     }
+#if GMSETZER_METRIC_FACTS_PROTOTYPE && GMSETZER_LINT_PROTOTYPE
+    func metricsPrototype(options: LintPrototypeOptions,
+                          isCancelled: @escaping @Sendable () -> Bool) async throws -> MetricFacts {
+        if let metricStorage { return try metricStorage.get() }
+        guard options.metricFacts, options.workers > 1 else { return try metrics(isCancelled: isCancelled) }
+#if GMSETZER_ANALYSIS_PROBE
+        let timer = AnalysisProbeTimer("facts-metrics")
+        defer { timer.stop() }
+#endif
+        let start = ContinuousClock.now
+        defer { prototypeMetricPreparation += start.duration(to: .now) }
+        let result: Result<MetricFacts, any Error>
+        do { result = .success(try await MetricFacts.preparePrototype(self, options: options, isCancelled: isCancelled)) }
+        catch { result = .failure(error) }
+        metricStorage = result
+        return try result.get()
+    }
+#endif
     private var metadataStorage: LintMetadataReadResult?
     private var metadataViewStorage: NativeMetadataView?
     func metadataView(_ metadata: LintMetadata?) -> NativeMetadataView {
@@ -281,23 +494,39 @@ final class RecommendedFacts {
     private var linkStorage: LintLinkFacts?
     var linkSource: LintLinkFacts {
         if let linkStorage { return linkStorage }
+#if GMSETZER_ANALYSIS_PROBE
+        let timer = AnalysisProbeTimer("facts-links")
+        defer { timer.stop() }
+#endif
         let value = LintLinkFacts(self); linkStorage = value; return value
     }
     private var codeStorage: LintCodeFacts?
     var code: LintCodeFacts {
         if let codeStorage { return codeStorage }
+#if GMSETZER_ANALYSIS_PROBE
+        let timer = AnalysisProbeTimer("facts-code")
+        defer { timer.stop() }
+#endif
         let value = LintCodeFacts(self); codeStorage = value; return value
     }
 
     private var quoteStorage: LintQuoteFacts?
     var quotes: LintQuoteFacts {
         if let quoteStorage { return quoteStorage }
+#if GMSETZER_ANALYSIS_PROBE
+        let timer = AnalysisProbeTimer("facts-quotes")
+        defer { timer.stop() }
+#endif
         let value = LintQuoteFacts(self); quoteStorage = value; return value
     }
 
     private var listStorage: LintListFacts?
     var lists: LintListFacts {
         if let listStorage { return listStorage }
+#if GMSETZER_ANALYSIS_PROBE
+        let timer = AnalysisProbeTimer("facts-lists")
+        defer { timer.stop() }
+#endif
         let value = LintListFacts(self); listStorage = value; return value
     }
 
@@ -315,12 +544,20 @@ final class RecommendedFacts {
 
     var references: LintReferenceFacts {
         if let referenceStorage { return referenceStorage }
+#if GMSETZER_ANALYSIS_PROBE
+        let timer = AnalysisProbeTimer("facts-references")
+        defer { timer.stop() }
+#endif
         let value = LintReferenceFacts(self); referenceStorage = value; return value
     }
 
     private var htmlStorage: [LintHTMLElement]?
     var html: [LintHTMLElement] {
         if let htmlStorage { return htmlStorage }
+#if GMSETZER_ANALYSIS_PROBE
+        let timer = AnalysisProbeTimer("facts-html")
+        defer { timer.stop() }
+#endif
         let value = LintHTMLFacts.elements(self); htmlStorage = value; return value
     }
 
@@ -341,7 +578,11 @@ final class RecommendedFacts {
         String(decoding: document.source[range.lowerBound..<range.upperBound], as: UTF8.self)
     }
     func line(containing offset: Int) -> LintLine {
+#if GMSETZER_LINT_PROTOTYPE
+        let values = lookupLines
+#else
         let values = lines
+#endif
         var low = 0, high = values.count
         while low < high {
             let mid = (low + high) / 2

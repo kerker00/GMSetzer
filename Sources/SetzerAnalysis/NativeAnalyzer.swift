@@ -121,7 +121,7 @@ public enum NativeAnalyzer {
             if configuration.rules.contains(.headingLevel) || configuration.rules.contains(.duplicateHeading) {
                 for index in DocumentTraversal(document, blocksOnly: true, includeCustomContent: false) {
                     guard case .heading(let level) = document.nodes[index].data else { continue }
-                    let range = document.nodes[index].range
+                    let range = document.nodeRange(at: index)
                     if configuration.rules.contains(.headingLevel), level > previousLevel + 1 {
                         try emit(.headingLevel, range: range,
                             message: NativeAnalysisMessages.headingLevel(maximumLevel: previousLevel + 1))

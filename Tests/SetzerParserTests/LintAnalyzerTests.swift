@@ -197,6 +197,44 @@ struct LintAnalyzerTests {
         #expect(opaque.nodes(of: NodeKind("test.box")).count == 1)
     }
 
+    @Test func sharedStructuralViewKeepsFootnotesAndUnknownContentOpaque() throws {
+        var builder = DocumentBuilder(source: Array("abcdefghijkl".utf8))
+        let boxKind = NodeKind("test.box"), noteKind = NodeKind("footnotes.definition")
+        let box = try builder.append(.custom(kind: boxKind, role: .block, attributes: [:]), range: SourceRange(0, 4))
+        try builder.append(.heading(level: 1), range: SourceRange(0, 1), to: box)
+        let hiddenNote = try builder.append(.custom(kind: noteKind, role: .block, attributes: [:]), range: SourceRange(1, 4), to: box)
+        try builder.append(.heading(level: 1), range: SourceRange(1, 4), to: hiddenNote)
+        let note = try builder.append(.custom(kind: noteKind, role: .block, attributes: [:]), range: SourceRange(4, 8))
+        let noteHeading = try builder.append(.heading(level: 1), range: SourceRange(4, 5), to: note)
+        let innerBox = try builder.append(.custom(kind: boxKind, role: .block, attributes: [:]), range: SourceRange(5, 8), to: note)
+        try builder.append(.heading(level: 1), range: SourceRange(5, 8), to: innerBox)
+        let heading = try builder.append(.heading(level: 1), range: SourceRange(8, 12))
+        let document = try builder.build()
+        let legacy = LintWalk(document: document, context: .init(), enabled: [])
+        let shared = LintWalk(document: document, context: .init(), enabled: [], preferRecommendedIndex: true)
+        #expect(shared.nodes(of: .heading) == [heading])
+        #expect(shared.nodes(of: noteKind) == [note])
+        #expect(shared.nodes(of: boxKind) == [box])
+        for kind in [NodeKind.document, .heading, boxKind, noteKind, .htmlBlock, .htmlInline] {
+            #expect(shared.nodes(of: kind) == legacy.nodes(of: kind))
+            // Repeated requests exercise the cached opaque view.
+            #expect(shared.nodes(of: kind) == legacy.nodes(of: kind))
+        }
+        #expect(shared.recommended.nodes(.heading) == [noteHeading, heading])
+    }
+
+    @Test func footnoteBodyCommentsStayOutsideDirectiveScopeWithSharedFacts() throws {
+        let source = "body [^n]\n\n[^n]: <!-- gmsetzer-disable gmsetzer.lint.trailing-spaces -->\n\nlast \t\n"
+        let document = lintParser(["footnotes"]).parse(source)
+        var context = LintContext(); context.extensions = ["footnotes"]; context.dialect = .gfm
+        let configuration = enable(["gmsetzer.lint.trailing-spaces"])
+        let report = try LintAnalyzer.analyze(document, context: context, configuration: configuration)
+        #expect(report.completeness == .complete)
+        #expect(report.directiveIssues.isEmpty)
+        #expect(report.findings.count == 1)
+        #expect(report.findings.first?.rule == .trailingSpaces)
+    }
+
     @Test func documentKeysAreNormalisedRelativePaths() {
         #expect(LintDocumentKey(path: "./docs//guide/./a.md")?.rawValue == "docs/guide/a.md")
         #expect(LintDocumentKey(path: "docs/a.md")?.fileName == "a.md")
