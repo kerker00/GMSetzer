@@ -161,7 +161,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-26, ubuntu-24.04]
+        # Use the same available Intel/Xcode image as docs and development tools.
+        # ARM hosted capacity can prevent a job from starting at all.
+        os: [macos-26-intel, ubuntu-24.04]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     steps:

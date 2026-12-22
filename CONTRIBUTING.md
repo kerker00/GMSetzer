@@ -34,7 +34,10 @@ checkout may be required. Preserve historical validation records as history.
    If the library sources already have current qualification, use
    `-f development_tools_only=true` to run just the development-tool matrix.
    It uses an Intel macOS runner with Xcode 26.2 and an Ubuntu runner; the
-   normal library tests retain their existing macOS ARM runner.
+   normal library tests also use Intel macOS with Xcode 26.2 to avoid ARM
+   hosted-runner allocation failures. The optional Apple-target matrix still
+   cross-builds every declared architecture; native Intel tests do not establish
+   ARM runtime behavior.
    To repeat only the six documentation builds and frozen API check after
    unchanged runtime sources are qualified, use `-f documentation_only=true`.
    This mode takes precedence over the development-tool inputs. Documentation
