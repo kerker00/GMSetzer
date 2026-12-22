@@ -165,7 +165,8 @@ jobs:
         # ARM hosted capacity can prevent a job from starting at all.
         os: [macos-26-intel, ubuntu-24.04]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 20
+    # Cold Debug/Release library + isolated consumer builds can exceed 20m on Intel.
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:

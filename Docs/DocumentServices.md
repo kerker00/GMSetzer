@@ -176,6 +176,40 @@ No raw storage index, synthesized Codable layout or `Hashable` output is part
 of that adapter contract. JSON encoders, transport framing and schema versions
 remain outside library targets.
 
+An adapter can use its platform JSON encoder without adding it to library targets.
+For example, given the `services` view above (this is an illustrative consumer
+schema, not a library or CLI wire-format promise):
+
+```swift
+import Foundation // consumer only; never needed by the library
+
+struct RangeJSON: Encodable {
+    let startByte: Int
+    let endByte: Int
+    init(_ range: SourceRange) {
+        startByte = range.lowerBound; endByte = range.upperBound
+    }
+}
+struct LinkJSON: Encodable {
+    let destination: String
+    let label: String
+    let ranges: [RangeJSON]
+    init(_ link: DocumentLink) {
+        destination = link.destination; label = link.label.text
+        ranges = link.source.ranges.map(RangeJSON.init)
+    }
+}
+struct LinksJSON: Encodable {
+    let schemaVersion = 1 // this adapter's format, independent of library version
+    let links: [LinkJSON]
+}
+let queriedLinks = services.links()
+if queriedLinks.isComplete, let links = queriedLinks.value {
+    let json = try JSONEncoder().encode(LinksJSON(links: links.map(LinkJSON.init)))
+    // Deliver json through the consumer's own output adapter.
+}
+```
+
 ## Exact source partitions
 
 `partitions(maximumBytes:)` greedily packs root blocks and inter-block gaps in
@@ -196,3 +230,18 @@ Partition metadata is bounded by node/entry/work limits; copying bytes is a
 separate bounded call. Context overlap, synthetic breadcrumbs, token counts,
 relevance ranking, final prompt budgets and multi-file packing remain consumer
 policies. These are source partitions, not a model-specific context packer.
+
+## Acceptance and CI execution budget
+
+Local macOS arm64 / Swift 6.4.2 and PowerG5 Linux x86_64 / Swift 6.4.3 pass
+687 tests in both Debug and Release, including all protected corpus IDs.
+The local six-catalog DocC build and frozen API check pass at 1,711 declarations;
+all 145 published 1.1 Swift source files remain byte-identical.
+
+Initial minimum-Swift CI51080879698 qualifies Linux, DocC/API and the macOS
+Debug/Release library/tool suites. Its macOS independent-consumer step hits the
+existing 20-minute overall job limit; no failing test assertion precedes it.
+The test-job budget is raised to 30 minutes for cold library and isolated
+consumer builds. Test commands, compiler/runner matrix, API/spec baselines and
+runtime code are unchanged. The final acceptance record distinguishes this
+cancelled attempt from the retry; cancellation is not a consumer pass.
