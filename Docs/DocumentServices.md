@@ -1,7 +1,7 @@
 # Read-only document services (WP12, unreleased 1.2)
 
-These additive services are implemented on the WP12 branch, not in the published
-1.1.0 tag. They use the six existing library modules, no Foundation or runtime
+These additive services merged into main via [PR #96](https://github.com/kerker00/GMSetzer/pull/96)
+at `0cf761e`; they are not in the published 1.1.0 tag. They use the six existing library modules, no Foundation or runtime
 packages. Parse once and retain an immutable `DocumentServices` view. Existing
 parser/HTML/lint/fix defaults and runtime identity remain unchanged.
 
@@ -255,5 +255,7 @@ variants pass separately in the original run at source-equivalent `6627747`;
 that run retains its cancelled overall status. Original and retry logs are
 readback-verified archives; details and hashes are in the
 [WP12 acceptance record](Development.md#wp12--portable-document-services-feature-branch).
-These are branch qualifications for review; the final merged-main release gate
-and 1.2 tagging/publication remain separate.
+These results qualify the reviewed implementation. Merge `0cf761e` has the
+same tree as final reviewed head `37b6e40`; no new test run is inferred from
+merging or documentation reconciliation. Final release preparation, merged-main
+qualification and 1.2 tagging/publication remain separate.

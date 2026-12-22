@@ -21,7 +21,7 @@ provides task guides and individual symbol references.
 
 ## Read-only document services — unreleased 1.2
 
-The WP12 branch adds owned source selections, public root-section extraction,
+WP12, merged into main via PR #96, adds owned source selections, public root-section extraction,
 source-mapped text/metrics, typed traversal/queries and protected source
 partitions. See [the full contracts](DocumentServices.md), including the explicit
 container-section refusal, opaque-content policies, completeness and limits.

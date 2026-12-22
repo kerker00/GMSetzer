@@ -161,8 +161,9 @@ The next release is planned in four ordered packages: public sections and
 source selections; source-mapped text projections and metrics; traversal and
 typed queries; protected source partitions. See the
 [1.2 release plan](Docs/Plans/release-1.2-document-services.md) for contracts,
-acceptance and exclusions. The WP12 feature branch implements these additions;
-see [public contracts](Docs/DocumentServices.md). They are not yet published.
+acceptance and exclusions. [PR #96](https://github.com/kerker00/GMSetzer/pull/96)
+merged all four packages into main; see [public contracts](Docs/DocumentServices.md).
+They are not yet in a published release.
 
 The separate GMSetzerCLI project (`mdsetzer`) owns terminal commands, selectors,
 versioned JSON output, context packing, agent presets and MCP. GMSetzer supplies
