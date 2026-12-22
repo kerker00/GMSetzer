@@ -4062,6 +4062,12 @@ remain source review, protected tests and release-review responsibilities.
 
 ## Performance measurements
 
+The release README is now a compact entry with a quickstart, feature matrix
+and scoped parser timings. The complete historical M7 comparison remains in
+[the timing summary](Performance/1.1.0.md#historical-m7-comparison-on-apple-m2),
+with its original numbers, conditions and immutable source links. This is a
+Markdown-only layout change, not new speed or release-acceptance evidence.
+
 The [1.1 timing summary](Performance/1.1.0.md) is the compact release-facing
 entry: normal Linux parser snapshots, separately labelled private service
 experiments, historical M2/C context and explicit missing final synchronous-
