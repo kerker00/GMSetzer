@@ -33,8 +33,10 @@ unmet performance targets and partial large-prose reports are documented.
 Internal parallel prototypes are not a supported API.
 The [release checklist](Development.md#release-checklist) distinguishes tagging
 from release publication.
+The [1.2 document-services plan](Plans/release-1.2-document-services.md) is
+future scope; the examples below continue to describe the published 1.1 API.
 
-Once the 1.1.0 tag is available, depend on the tagged 1.x series:
+GMSetzer 1.1.0 is published; depend on the tagged 1.x series:
 
 ```swift
 .package(url: "https://github.com/kerker00/GMSetzer.git", from: "1.1.0")
