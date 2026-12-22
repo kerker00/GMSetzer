@@ -67,7 +67,11 @@ image for the native macOS library/client lane, as already used by docs, tools
 and Apple cross-builds. Test commands, Swift floor, SDK matrix and production
 source stay unchanged. Intel runtime checks and ARM SDK builds keep separate
 scopes; earlier native ARM receipts retain their original source scope.
-Qualification and owner merge of this correction are pending.
+[PR #94](https://github.com/kerker00/GMSetzer/pull/94) is merged as `c4fbe40`,
+with the same tree as reviewed `1b75597`. Both contained branch tips were
+removed and the normal checkout is back on main. Final merged-source CI with
+development_tools, apple_targets and release_consumer enabled is the next
+qualification checkpoint; exact-commit tag approval follows only after success.
 
 **PR #93 merged, 22 December 2026:** `91e6679` contains the current 1.1
 cross-language parser comparison, README and release-note evidence. Its tree

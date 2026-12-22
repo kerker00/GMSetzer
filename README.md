@@ -102,7 +102,7 @@ See [rules and options](Docs/README.md#analysis-and-suggested-fixes),
 ### Current GMSetzer 1.1 comparison
 
 Measured **22 December 2026 on Linux x86_64 / Intel i5-6600K / 32 GB**,
-using the **GMSetzer 1.1.0 source** at `26bcc6e` (not yet tagged).
+using the **GMSetzer 1.1.0 source** at `26bcc6e`, before release tagging.
 Median parse times for identical `mixed-v1` inputs; lower is faster.
 
 | Parser | Language | 100 KB | 1 MB | 5 MB |
