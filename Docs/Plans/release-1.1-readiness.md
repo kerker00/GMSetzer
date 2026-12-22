@@ -37,13 +37,15 @@ correctness, safety or API regression under this performance exception.
 After withholding the tag, the owner requested a fresh cross-language comparison
 of **GMSetzer 1.1.0** on PowerG5 and authorized task-local JavaScript dependencies.
 This compares existing parsers without resuming optimization or changing the
-release exception. The `perf/current-parser-comparison` branch adds development
-adapters only; library sources and the root manifest remain identical to main.
+release exception. PR #93 adds development adapters only and is merged as
+`91e6679`; library sources and the root manifest remain unchanged.
 The [current results](../Performance/1.1.0.md#current-gmsetzer-11-cross-language-comparison--22-december)
 cover eight parsers, three sizes, 45 cases and 360 samples, with 21 matching HTML
 checks and a separately scoped swift-markdown row. Source/dependency identities
 and the 92-file result archive verify. No fresh synchronous-lint, full-budget or
-M2 acceptance follows, and tag creation remains explicitly withheld.
+M2 acceptance follows. The earlier tag proposal was withheld; the owner now
+requests completion after PR #93. A new exact merged-target tag approval is
+required after qualification.
 
 ## Release scope and evidence
 
@@ -55,8 +57,11 @@ source CI and final documentation/API checks pass; the compact
 Apple builds, both independent clients, counts and archive identities. Items1–2
 are complete. Subsequent full main [CI50983060639](https://github.com/kerker00/GMSetzer/actions/runs/50983060639)
 passes at `3dc5e37`, and documentation-only [CI50988414643](https://github.com/kerker00/GMSetzer/actions/runs/50988414643)
-passes at `605a28f`. The new benchmark adapters still need their own minimum-Swift
-qualification/merge; exact-commit tag approval and publication remain separate.
+passes at `605a28f`. PR #93 is now merged at `91e6679`. Its first branch CI
+passes four jobs; the unresponsive macOS development-tool job was cancelled at
+the owner's request. The owner requests a fresh full merged-main run, including
+all seven Apple variants. Require its success before proposing the exact tag
+target; publication remains separate.
 
 The prepared source reports `GMSetzerVersion.current == "1.1.0"`; the published
 release remains **1.0.0** until separately approved tagging/publication.

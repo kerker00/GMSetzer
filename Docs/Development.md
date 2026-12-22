@@ -54,6 +54,18 @@ raw logs stay in ignored `.artifacts/cleanup`.
 
 ## Current state
 
+**PR #93 merged, 22 December 2026:** `91e6679` contains the current 1.1
+cross-language parser comparison, README and release-note evidence. Its tree
+matches reviewed `bc42923`; checkout returns to main and the contained branch
+is removed. Branch CI50994957640 at `b5119c9` passes library/spec Debug/Release
+and independent HTTPS clients on macOS/Linux, Linux development tools and
+DocC/API. The unresponsive macOS development-tool job was cancelled at the
+owner's request, including force-cancellation; it is not qualified. The owner
+now requests another run to finish 1.1. The next checkpoint is full merged-main
+CI with development_tools, apple_targets and release_consumer enabled, followed
+by exact-version/commit tag approval and separate publication review. The tag
+and release have not been created; stable publication remains 1.0.0.
+
 **PR #92 merged, 22 December 2026:** `314f2eb` contains the prepared 1.1 source,
 Linux system-math linking correction and final documentation. Its tree matches
 reviewed `fb603ae`; the normal checkout is back on main. All six pre-merge CI
@@ -4067,7 +4079,8 @@ PowerG5 on 22 December. Source `26bcc6e` preserves all library sources and the
 root manifest from the prepared main release candidate. Isolated Tools adapters
 add markdown-it-py, markdown-it, marked and contextual swift-markdown alongside
 GMSetzer, cmark-gfm, MD4C and pulldown-cmark. No optimization or public API change
-is included; the active branch is `perf/current-parser-comparison`.
+is included. [PR #93](https://github.com/kerker00/GMSetzer/pull/93) merged these
+adapters and evidence as `91e6679`; the working checkout is back on main.
 
 The Linux x86_64 i5-6600K / 32-GB run uses Swift6.4.3, Rust1.100.0, GCC16.2.1,
 Python3.14.10 and Node26.13.1. Native Release builds pass; six HTML preflight
@@ -4099,8 +4112,11 @@ must not be combined into speedup claims.
 No local Mac build/benchmark, fresh public synchronous-lint timing, full 35-case
 lint campaign or new M2 acceptance is claimed. Minimum-Swift/macOS checks of the
 new Tools adapters remain separate; existing merged-library CI does not qualify
-those added adapters. The owner withheld tag creation; no tag or release is
-authorized by this measurement. Original performance exceptions remain in place.
+those added adapters. The first branch CI has four successful jobs and the
+owner-cancelled macOS Tools job; its source and partial evidence remain recorded
+in the release record. The owner subsequently requests merged-main
+requalification to finish 1.1. Exact merged-target tag approval and publication
+review remain separate; original performance exceptions stay in place.
 
 Compare matching CommonMark/GFM profiles over identical actual bytes with source
 positions on for GMSetzer and C, including equivalent parse/tree teardown.
