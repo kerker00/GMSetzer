@@ -54,6 +54,17 @@ raw logs stay in ignored `.artifacts/cleanup`.
 
 ## Current state
 
+**PR #92 merged, 22 December 2026:** `314f2eb` contains the prepared 1.1 source,
+Linux system-math linking correction and final documentation. Its tree matches
+reviewed `fb603ae`; the normal checkout is back on main. All six pre-merge CI
+jobs pass at unchanged runtime code `3fdb0a6`, and the final documentation/API
+run passes at `fb603ae`. The [1.1 release record](Validation/Release/1.1.0.md)
+binds sources, original archives and scope: 668 Debug/Release tests per OS,
+36 development / 116 maintenance tests per configuration, seven Apple builds,
+independent public-HTTPS clients on macOS/Linux, six DocC catalogs and the
+1,545-declaration API check. Final merged-source main CI and separate tag/
+publication approval remain. Published stable release is still 1.0.0.
+
 **Release decision, 21 December 2026:** the owner ended the optimization campaign
 and chose to prepare **1.1.0 with the existing synchronous implementation**.
 Further async/four-worker production integration and performance-target closure
@@ -86,7 +97,8 @@ API groups, Debug/Release, isolated dependency paths and disabled credentials).
 Branch runs pin their exact revision. Tagged release checks enable it with an
 exact-version requirement, verify checkout identity/origin, and gate draft
 creation. PowerG5 was unreachable when the additional client was attempted;
-no alternate local host or VM was created. Fresh CI results remain pending.
+no alternate local host or VM was created. The subsequent corrected-source CI
+and final documentation results pass as recorded above.
 
 **Release blocker found by the independent client, 22 December:** the Linux
 Swift 6.2 client at `64a059b` compiles all six modules but fails to link standard
@@ -317,7 +329,7 @@ The current acceptance state distinguishes code, execution and publication:
 | References (WP24) | Merged in #68 (`7eb9ed6`), validated source `27f1277`: all seven frozen programmes executed; all 53 markdownlint rules/options have a separate tested profile. Explicit native-profile boundaries and oracle errors remain in the retained receipts. |
 | Portability/performance (WP25) | Current macOS/Linux lanes are recorded with this packet. Minimum Swift 6.2, declared Apple target builds, an independent exact-revision client and measured all-rule costs are not established by these local tests. Older WP10 timings do not validate the current all-rule source; its full-document 5 MB timing gate is still open. |
 | Compatibility/docs | Protected 652 CommonMark/672 GFM IDs and the frozen 1.0 API remain intact; six DocC catalogs pass. Runtime manifest, licences and notices are unchanged; library Sources have no Foundation imports or new runtime dependencies. |
-| CI/release | Latest successful CI verified on 21 December is [run 50335116125](https://github.com/kerker00/GMSetzer/actions/runs/50335116125) at `3fd7bbc`, not the current prototype branch or final release source. Published runtime remains v1.0.0; WP26 identity, notes, merged-source CI, independent exact-version validation and owner tag/publication approval remain outstanding. See the [1.1 priority checkpoint](Plans/release-1.1-readiness.md). |
+| CI/release | PR #92 merged as `314f2eb`; full [run50922851319](https://github.com/kerker00/GMSetzer/actions/runs/50922851319) passes at corrected code `3fdb0a6`, final [DocC/API](https://github.com/kerker00/GMSetzer/actions/runs/50925305264) at Markdown-only `fb603ae`. Identity and notes are prepared. Main-source CI, exact-version/tag/draft verification and owner tag/publication approval remain; published stable version is 1.0.0. See the [release record](Validation/Release/1.1.0.md). |
 | Package Index | The [public listing](https://swiftpackageindex.com/kerker00/GMSetzer) exists for v1.0.0/main; the page observed on 11 December says last updated 25 November. It establishes no build/doc evidence for the current unpublished 1.1 source. No submission or listing change was made. |
 
 WP23 and WP24 are merged; #68 (`7eb9ed6`) includes the owner-selected 53-rule

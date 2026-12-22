@@ -34,6 +34,14 @@ correctness, safety or API regression under this performance exception.
 
 ## Release scope and evidence
 
+**Merged checkpoint, 22 December:** [PR #92](https://github.com/kerker00/GMSetzer/pull/92)
+is merged as `314f2eb`, with the same tree as reviewed `fb603ae`. Both branch
+tips are contained and removed; the normal checkout is on main. Full corrected-
+source CI and final documentation/API checks pass; the compact
+[release record](../Validation/Release/1.1.0.md) retains exact sources, all seven
+Apple builds, both independent clients, counts and archive identities. Items1–2
+are complete; final main CI, exact-commit tag approval and publication remain.
+
 The prepared source reports `GMSetzerVersion.current == "1.1.0"`; the published
 release remains **1.0.0** until separately approved tagging/publication.
 [1.1 notes](../Releases/1.1.0.md) describe the included 168 native rule IDs,
@@ -47,12 +55,12 @@ verified archived file hashes. See the [qualified index packet](analysis-phases.
 The version bump intentionally changes result-provider identity; older report
 hashes remain historical rather than expectations for the new version.
 
-Latest successful [CI run 50335116125](https://github.com/kerker00/GMSetzer/actions/runs/50335116125)
-covers `3fd7bbc`, not this release source. Older Apple-build, independent-client
+Before the current release checks, the latest verified [CI run 50335116125](https://github.com/kerker00/GMSetzer/actions/runs/50335116125)
+covered `3fd7bbc`, not this release source. Older Apple-build, independent-client
 and Swift Package Index observations retain their original scope. The existing
 owner beta tag is preserved and does not establish stable-release qualification.
 
-The prepared `1.1.0` identity now passes fresh PowerG5 / Linux x86_64 /
+The initial identity-only `1.1.0` packet passed PowerG5 / Linux x86_64 /
 Swift 6.4.3 normal Release and Debug suites: **668 tests each** (655 + 13).
 All protected specification IDs remain required and pass. Four release-version
 tool tests pass, and the actual `release-version v1.1.0` preflight confirms
@@ -65,7 +73,8 @@ Result archive SHA-256:
 all 14 archived file hashes verify locally under ignored
 `.artifacts/release-1.1-preparation/`. Source/pin checks verify before/after.
 No benchmarks, local Mac builds or minimum-Swift/DocC/API checks ran in this
-packet. Delivery item 1 is complete; submission and final-source CI are next.
+packet. This evidence predates the Linux manifest fix. The current merged
+checkpoint above supersedes its delivery status.
 
 ## Remaining delivery order
 
@@ -83,13 +92,14 @@ and `release_consumer=true` for an independent anonymous-HTTPS consumer on the
 existing macOS/Linux test lanes. The client comes from our own WP25c source,
 uses only public APIs and verifies the dependency's exact revision/origin. On a
 stable release tag it resolves the exact package version and gates draft creation.
-These checks require passing execution; workflow preparation alone is not evidence.
+Both branch checks now pass as linked above; final main execution is still required.
 The additional PowerG5 client attempt did not start because the host was unreachable.
 The CI client at `64a059b` then exposed a Linux link failure in standard numeric
 operations, despite passing root library/tool tests. The manifest now declares
 Linux-only system `libm` linking for SetzerAnalysis; numeric behavior and public
 APIs are unchanged. Keep the failed run `50920458278` as evidence and require a
-passing independent client on the corrected source before proceeding.
+passing independent client on the corrected source before proceeding. This is
+now satisfied in run50922851319 on both macOS/Linux and Debug/Release.
 
 No local Mac builds are authorized in the present session. Use PowerG5 for
 existing authorized Linux checks and the existing CI lane for macOS/minimum

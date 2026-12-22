@@ -7,6 +7,12 @@ synchronous public path and explicit performance limitations, following the
 remain historical evidence. The supported 1.1 execution path stays synchronous;
 its release does not depend on another optimization packet.
 
+**Merge, 22 December:** the work is in main through [PR #92](https://github.com/kerker00/GMSetzer/pull/92)
+(`314f2eb`); the former task branch is removed. All experimental worker controls
+remain unsupported/private and public execution stays synchronous. Follow the
+[1.1 release record](../Validation/Release/1.1.0.md) for completed qualification
+and remaining main/tag/publication gates. Dated packets below retain their scope.
+
 Status: P0 baseline recorded; PR #89 merged as `68b2109`. An internal
 build-flagged P1–P3 pilot is implemented on `perf/parallel-lint-prototype`.
 The initial four-rule measurements require broader coverage before production
