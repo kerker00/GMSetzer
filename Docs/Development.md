@@ -54,6 +54,21 @@ raw logs stay in ignored `.artifacts/cleanup`.
 
 ## Current state
 
+**Release CI capacity correction, 22 December:** the merged-main retry
+[CI51000731695](https://github.com/kerker00/GMSetzer/actions/runs/51000731695)
+at `8790651` could not acquire the macOS ARM library runner after multiple
+attempts. GitHub cancelled that job before any step/test started and explicitly
+reported ARM capacity constraints. This is not a library test failure or pass.
+All five other jobs pass, including macOS Tools (36/116 tests per mode) and all
+seven SDK builds. The earlier unresponsive Tools job therefore has a successful
+fresh qualification. Original logs and infrastructure annotations are archived.
+The `ci/release-macos-runner` correction selects the existing Intel/Xcode26.2
+image for the native macOS library/client lane, as already used by docs, tools
+and Apple cross-builds. Test commands, Swift floor, SDK matrix and production
+source stay unchanged. Intel runtime checks and ARM SDK builds keep separate
+scopes; earlier native ARM receipts retain their original source scope.
+Qualification and owner merge of this correction are pending.
+
 **PR #93 merged, 22 December 2026:** `91e6679` contains the current 1.1
 cross-language parser comparison, README and release-note evidence. Its tree
 matches reviewed `bc42923`; checkout returns to main and the contained branch

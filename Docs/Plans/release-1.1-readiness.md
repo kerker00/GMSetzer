@@ -49,6 +49,14 @@ required after qualification.
 
 ## Release scope and evidence
 
+The post-PR93 main retry at `8790651` (CI51000731695) reaches a separate
+infrastructure blocker: GitHub cannot acquire the hosted macOS ARM library
+runner and cancels that job without executing a step. The prepared
+`ci/release-macos-runner` fix uses the already established Intel/Xcode26.2 lane
+for native macOS library/client checks, retaining every command and all seven
+SDK builds. Require actual qualification and owner merge; this changes native
+CI architecture coverage, not library support, code or performance budgets.
+
 **Merged checkpoint, 22 December:** [PR #92](https://github.com/kerker00/GMSetzer/pull/92)
 is merged as `314f2eb`, with the same tree as reviewed `fb603ae`. Both branch
 tips are contained and removed; the normal checkout is on main. Full corrected-
