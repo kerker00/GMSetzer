@@ -68,8 +68,9 @@ ordered packages: sections/source selections; public text projections/metrics;
 traversal/typed queries; protected source partitions. The
 [detailed release plan](Plans/release-1.2-document-services.md) fixes scope,
 shared ownership/completeness/limit contracts, dependencies and acceptance.
-Next work is WP12.1 API/fixture design; no 1.2 implementation or version bump
-is included in this planning change. JSON/terminal/MCP contracts remain with
+WP12 now implements all four packages on `feat/document-services`; see
+[public contracts](DocumentServices.md). Integrated acceptance is in progress;
+no runtime identity bump or 1.2 publication is implied. JSON/terminal/MCP contracts remain with
 consumers.
 
 The following release-preparation checkpoints are historical and retain their
@@ -5271,7 +5272,8 @@ evidence dimension and does not block executable aliases.
 ### 1.2 — portable document services
 
 **Status:** next library release; four-package scope approved by the owner on
-22 December 2026 after publishing 1.1.0. Planned APIs are not implemented yet.
+22 December 2026 after publishing 1.1.0. WP12 APIs are implemented on the feature
+branch, with integrated acceptance in progress; see [contracts](DocumentServices.md).
 The [detailed plan](Plans/release-1.2-document-services.md) defines delivery order,
 architecture, per-package acceptance and the integrated release gate.
 

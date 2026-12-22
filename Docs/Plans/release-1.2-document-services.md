@@ -1,9 +1,9 @@
 # GMSetzer 1.2 — portable document services
 
-**Status: planned, owner-approved scope, 22 December 2026.** GMSetzer 1.1.0
+**Status: implemented on the WP12 feature branch; acceptance in progress.** GMSetzer 1.1.0
 is published at immutable commit `1a9c3697663a9c71aaeefa0ee63ca9ded2b21004`.
-Version 1.2 is the next library release. This document schedules design and
-implementation; it does not claim that the proposed APIs exist. Keep runtime
+Version 1.2 is the next library release. The four read-only service packages are implemented in source;
+see [public contracts](../DocumentServices.md). They are not in a published tag. Keep runtime
 identity at 1.1.0 until the later release-preparation package.
 
 ## Goal and delivery order
@@ -22,8 +22,10 @@ private lint behavior is not automatically an extraction contract.
 | 4 | WP12.4 — protected source partitions | Structural boundaries and deterministic byte partitions without silently splitting protected content | WP12.1–3 |
 | Gate | WP12.R — release qualification | Integrated 1.2 API/DocC/spec/platform/independent-consumer acceptance and release preparation | All four packages accepted |
 
-Each package has its own focused branch, implementation/documentation/tests,
-commit and PR against main. The owner merges. The task branch stays active in
+Owner direction, 22 December: complete WP12 as one reviewable feature branch
+and present one PR after integrated acceptance, retaining focused implementation
+commits and documentation. This supersedes the earlier per-package PR schedule.
+The owner merges. The task branch stays active in
 the normal checkout until merge; preserve unrelated work. Complete branch
 cleanup and documentation reconciliation after each confirmed merge. Tagging,
 publication, long tests and benchmarks follow existing authorization rules;
@@ -203,7 +205,6 @@ or new optimization campaign is included. Additional lint rules require a
 separate demonstrated gap; agent presets and terminal commands live outside
 this library. The library version and CLI milestones remain independent.
 
-**Next action:** design WP12.1's public section/selection/limit contracts and its
-expected-byte fixture table, review their compatibility with existing lint
-semantics, then implement the first package. The other three packages remain
-scheduled scope, not pre-emptive implementation in this planning change.
+**Next action:** finish integrated source-branch acceptance and review, then
+present the consolidated WP12 PR. Final merged-main release qualification,
+identity bump, tagging and 1.2 publication remain later explicit release steps.

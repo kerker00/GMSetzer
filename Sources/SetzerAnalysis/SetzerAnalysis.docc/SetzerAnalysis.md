@@ -151,3 +151,7 @@ Applications can use the stable key/argument catalogue for other translations.
 - ``LintFixSkipReason``
 - ``LintFixPlanError``
 - ``LintFixPlanErrorCode``
+
+### Public projection metrics (unreleased 1.2)
+
+- ``DocumentMetrics``
