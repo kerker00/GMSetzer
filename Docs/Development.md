@@ -4062,9 +4062,13 @@ remain source review, protected tests and release-review responsibilities.
 
 ## Performance measurements
 
-The [package README](../README.md#performance) gives a bounded M7 snapshot.
-Its rows retain their measured source/runtime identity and are not timings for
-the published 0.6.0 tag or fresh 1.0 results. Read the
+The [1.1 timing summary](Performance/1.1.0.md) is the compact release-facing
+entry: normal Linux parser snapshots, separately labelled private service
+experiments, historical M2/C context and explicit missing final synchronous-
+service evidence. The [package README](../README.md#performance) includes the
+latest normal parser table and keeps the older M7 comparison visibly historical.
+Every row retains its measured source/runtime identity; neither table claims
+fresh final-tag timings. Read the
 [inline-input report](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/M7/inline-input-2026-11-22.md#completion),
 [README control check](https://github.com/kerker00/GMSetzer/blob/418882ff66357ce17e968d389b62d77296d665db/Docs/Benchmarks.md#readme-control-check-23-november-2026)
 and [historical measurement ledger](https://github.com/kerker00/GMSetzer/blob/418882ff66357ce17e968d389b62d77296d665db/Docs/Benchmarks.md) for exact scopes.

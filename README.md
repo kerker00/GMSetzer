@@ -114,6 +114,27 @@ all rule families, options, exclusions and fix policies, including
 
 ## Performance
 
+The [1.1 timing summary](Docs/Performance/1.1.0.md) separates normal parser
+measurements from internal lint experiments and records sources, conditions,
+raw-archive identities and remaining limits. The latest normal Release parser
+snapshot is **21 December / Linux x86_64 / i5-6600K / Swift 6.4.3**, source
+`0aa3109`, on `mixed-v1`: source positions on, optional syntax tokens off:
+
+| Input | CommonMark | GFM |
+| --- | ---: | ---: |
+| 100 KB (100,284 bytes) | 2.72 ms | 3.63 ms |
+| 1 MB (1,000,100 bytes) | 30.13 ms | 43.22 ms |
+
+These are medians across three independent processes per case, including
+parser/tree construction, validation and teardown. They predate the final tag;
+HTML/indexes/linting are outside this table. **There is no fresh final-source
+latency measurement of 1.1's public synchronous lint service.** The private
+four-worker results (about 203/295 ms for 1-MB native analysis/composition)
+are experimental and do not describe the shipped path. Performance targets
+remain unmet/unqualified as documented in the summary.
+
+### Historical M7 comparison on Apple M2
+
 The **M7 measurement snapshot** (runtime `f2e0a0e`), measured on
 22 November 2026 on Apple M2 / macOS 27.0.1 / Swift 6.4.2 in Release mode,
 parses the same `mixed-v1` documents as follows.

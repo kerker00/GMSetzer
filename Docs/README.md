@@ -6,6 +6,7 @@ For requirements, architecture, roadmap, validation and publication, read
 provides task guides and individual symbol references.
 
 - [Installation and quick start](#installation-and-quick-start)
+- [Performance and measurement scope](#performance-and-measurement-scope)
 - [Source compatibility](#source-compatibility)
 - [Tree and source coordinates](#tree-and-source-coordinates)
 - [Position and tree queries](#position-and-tree-queries)
@@ -59,6 +60,15 @@ selected footnotes, alerts and callouts. Front matter keeps its escaped fallback
 unless a caller hook hides it; math stays opaque. The lower-level
 `MarkdownParser.parse` and `HTMLRenderer.render` APIs remain available.
 
+## Performance and measurement scope
+
+The [1.1 timing summary](Performance/1.1.0.md) gives the latest normal parser
+measurements with exact source/hardware/byte counts and separate experimental
+lint timings. The public lint API is synchronous; its final-source latency is
+not freshly measured. Private four-worker and historical Apple-M2 numbers
+retain their recorded scopes. Check completeness/skipped reasons on large
+inputs; correctness/platform/API CI is separate from performance acceptance.
+
 ## Source compatibility
 
 ### Supported surface
@@ -70,16 +80,12 @@ a runtime dependency, platform UI framework, file/network access or consumer
 checkout requirement. Swift 6.2 and the existing declared Apple deployment
 minimums (macOS 15, iOS 18, visionOS 2) are the declared 1.0 floor; Linux remains
 supported. Actual runtime/minimum-compiler evidence has its own recorded scope.
-The current 1.1 source also has [Apple target build evidence](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/platforms/wp25b-execution.json)
-for all six modules: macOS arm64/x86_64, iOS arm64 and simulator arm64/x86_64,
-and visionOS arm64 and simulator arm64, using SDKs 27.2 with the declared
-minimum deployment versions. WP25b merged through PR #71 as `5d142ff`; these
-cross-builds do not establish minimum-OS runtime or consumer UI behavior.
-A separate [independent consumer receipt](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/L11/platforms/wp25c-execution.json)
-records all six products resolved anonymously over HTTPS at public revision
-`5d142ff` and seven public API smoke groups passing in Debug/Release on macOS
-with Swift 6.4.2. WP25c merged through PR #72 as `bec65bd`; the revision is an
-unreleased development source, not a 1.1 release tag.
+The [1.1 release record](Validation/Release/1.1.0.md) now records all seven
+Apple deployment builds using installed Xcode 26.2 SDKs, plus independent
+public-HTTPS clients on macOS ARM and Linux x86_64 in Debug/Release with
+Swift 6.2. These are exact-revision/source proofs; exact-version/tag verification
+and minimum-OS/device/UI behavior retain their separate scopes. Earlier WP25b/
+WP25c receipts remain historical evidence at their original revisions.
 
 The frozen source API inventory is [API/1.0.0.json](API/1.0.0.json). The earlier candidate has identical declarations and is retained in the
 [pre-cleanup snapshot](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/API/1.0-candidate.json). Its 611 export records include 610 source-declared public symbols
