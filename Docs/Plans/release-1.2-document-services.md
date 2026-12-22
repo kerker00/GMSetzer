@@ -1,6 +1,6 @@
 # GMSetzer 1.2 — portable document services
 
-**Status: implemented on the WP12 feature branch; acceptance in progress.** GMSetzer 1.1.0
+**Status: all four packages implemented and source-branch qualified; ready for review.** GMSetzer 1.1.0
 is published at immutable commit `1a9c3697663a9c71aaeefa0ee63ca9ded2b21004`.
 Version 1.2 is the next library release. The four read-only service packages are implemented in source;
 see [public contracts](../DocumentServices.md). They are not in a published tag. Keep runtime
@@ -205,6 +205,6 @@ or new optimization campaign is included. Additional lint rules require a
 separate demonstrated gap; agent presets and terminal commands live outside
 this library. The library version and CLI milestones remain independent.
 
-**Next action:** finish integrated source-branch acceptance and review, then
-present the consolidated WP12 PR. Final merged-main release qualification,
+**Next action:** owner review/merge of the consolidated WP12 PR; source-branch
+acceptance is complete. See the [actual results](../Development.md#wp12--portable-document-services-feature-branch). Final merged-main release qualification,
 identity bump, tagging and 1.2 publication remain later explicit release steps.

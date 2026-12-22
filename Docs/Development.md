@@ -69,9 +69,51 @@ traversal/typed queries; protected source partitions. The
 [detailed release plan](Plans/release-1.2-document-services.md) fixes scope,
 shared ownership/completeness/limit contracts, dependencies and acceptance.
 WP12 now implements all four packages on `feat/document-services`; see
-[public contracts](DocumentServices.md). Integrated acceptance is in progress;
+[public contracts](DocumentServices.md). Integrated source-branch acceptance passes and WP12 is ready for review;
 no runtime identity bump or 1.2 publication is implied. JSON/terminal/MCP contracts remain with
 consumers.
+
+### WP12 — portable document services (feature branch)
+
+Implementation `6627747` on `feat/document-services` adds the four service
+families documented in [DocumentServices](DocumentServices.md). Nineteen own
+fixtures cover exact root sections/preamble, container refusal, owner-bound
+selections, provenance/metrics, shuffled storage traversal, typed queries,
+custom opacity, stop/cancellation, limits/coverage and protected byte partitions.
+All 145 published 1.1 Swift source files, dependency/manifest and protected
+specification baselines remain byte-identical. Runtime identity remains 1.1.0;
+these additions are unreleased 1.2 work.
+
+| Qualification | Actual scope/result |
+| --- | --- |
+| Local macOS arm64, Apple Swift 6.4.2 | Debug and Release each pass 687 tests (674 + 13 corpus tests); six warnings-as-errors DocC catalogs and frozen API check pass at 1,711 declarations. |
+| PowerG5 Linux x86_64, Swift 6.4.3 | Debug and Release each pass 687 tests; all 652 CommonMark and 672 GFM IDs protected. |
+| Initial minimum-Swift [CI51080879698](https://github.com/kerker00/GMSetzer/actions/runs/51080879698), `6627747` | Linux library/tools and eight-group anonymous-HTTPS consumer pass in Debug/Release; six DocC/API catalogs pass. macOS library Debug/Release and tools pass, but its consumer step is cancelled at the existing 20-minute overall job limit. Overall run remains cancelled, not a pass. |
+| Apple targets in CI51080879698 | All six modules build in Release for macOS15 ARM64/x86_64, iOS18 ARM64 device and ARM64/x86_64 simulator, visionOS2 ARM64 device/simulator: seven variants. Build proof only, not minimum-OS/device runtime proof. |
+| Timeout correction / [CI51086187039](https://github.com/kerker00/GMSetzer/actions/runs/51086187039), `d4ebdf3` | All three executed jobs pass: macOS Intel/Linux Swift 6.2 Debug/Release each pass 687 library/spec tests and 116 tool tests; each OS/mode passes eight independent anonymous-HTTPS public-API groups. Six DocC/API catalogs pass at 1,711 declarations. Only the test-job timeout changes (20 to 30 minutes); code, commands, platforms and baselines are unchanged. Apple builds are not repeated because their qualified source/job inputs are unchanged. |
+
+The 280-file PowerG5 source subset excludes Git data and credentials. Its final
+sorted compact path-to-SHA256 manifest digest is
+`a1fd0ed112d67422e988c35b46fdb55c15c83749743376d910603d0e2085ec23`.
+The two DocC catalog links were synchronized after tests; every Swift/test input
+is unchanged and the final remote inventory verifies. Original cancelled-run
+logs/metadata/annotations are retained in a readback-verified archive, SHA-256
+`176d8b97ef47fc521801c257997111b768ef9d2eeb102e2200afdae358741949`.
+The successful retry archive has SHA-256
+`a10c8df1f8c91b31a9188d78046876db84d6c67f0686aa4b0232c85598cd1584`;
+all four original file hashes verify independently by archive readback. The
+original cancelled archive remains unchanged. Final acceptance prose does not
+change any qualified Swift source, test, manifest, consumer or CI input.
+Raw results/manifests remain ignored under `.artifacts/wp12-document-services/`.
+
+Static review covers all new production APIs, ownership and bounded allocation,
+UTF-8/source provenance, table/query payloads, completeness/stop handling,
+partition coverage and documentation. No material implementation finding remains.
+Root containers are conservatively atomic partitions; nested-container section
+extraction is explicitly unsupported rather than an enclosing-span approximation.
+No new benchmark/performance verdict, Linux aarch64/minimum-OS runtime claim,
+version bump, tag or 1.2 publication follows. Final merged-main release checks
+remain the later WP12.R gate.
 
 The following release-preparation checkpoints are historical and retain their
 original source, platform and pending-at-the-time scopes. The publication
@@ -5273,7 +5315,7 @@ evidence dimension and does not block executable aliases.
 
 **Status:** next library release; four-package scope approved by the owner on
 22 December 2026 after publishing 1.1.0. WP12 APIs are implemented on the feature
-branch, with integrated acceptance in progress; see [contracts](DocumentServices.md).
+branch, with integrated source-branch acceptance passed; see [contracts](DocumentServices.md).
 The [detailed plan](Plans/release-1.2-document-services.md) defines delivery order,
 architecture, per-package acceptance and the integrated release gate.
 

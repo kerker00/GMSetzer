@@ -145,8 +145,9 @@ an explicit positive words-per-minute input. Invalid rates use
 Unicode properties and grapheme clustering use the selected Swift toolchain’s
 Unicode tables. Counts describe projected text, including its declared headings/separators,
 not Markdown source spelling. Existing lint projections/default exclusions and
-per-rule scopes are unchanged; a same-policy paragraph fixture proves counting
-agreement. Tokenizers, model budgets and linguistic/browser visibility claims
+per-rule scopes are unchanged; a paragraph fixture with matching exclusions
+proves native word/sentence agreement. Scalar/grapheme counts describe the
+actual public projection and its separators, not private lint barrier spelling. Tokenizers, model budgets and linguistic/browser visibility claims
 are outside this API.
 
 ## Traversal and typed queries
@@ -245,3 +246,14 @@ The test-job budget is raised to 30 minutes for cold library and isolated
 consumer builds. Test commands, compiler/runner matrix, API/spec baselines and
 runtime code are unchanged. The final acceptance record distinguishes this
 cancelled attempt from the retry; cancellation is not a consumer pass.
+
+The timeout-corrected [CI51086187039](https://github.com/kerker00/GMSetzer/actions/runs/51086187039)
+at `d4ebdf3` passes all three executed jobs: macOS/Linux Swift 6.2 Debug/Release
+687-test suites, 116 tool tests per OS, eight independent public-HTTPS API groups
+per OS/mode, and six DocC/API catalogs (1,711 declarations). The seven Apple SDK
+variants pass separately in the original run at source-equivalent `6627747`;
+that run retains its cancelled overall status. Original and retry logs are
+readback-verified archives; details and hashes are in the
+[WP12 acceptance record](Development.md#wp12--portable-document-services-feature-branch).
+These are branch qualifications for review; the final merged-main release gate
+and 1.2 tagging/publication remain separate.
