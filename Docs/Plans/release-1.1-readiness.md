@@ -32,6 +32,19 @@ Resource bounds, validation, cancellation, deterministic results, protected
 specification IDs and source compatibility remain required. Do not waive a
 correctness, safety or API regression under this performance exception.
 
+### Owner-requested parser comparison — 22 December
+
+After withholding the tag, the owner requested a fresh cross-language comparison
+of **GMSetzer 1.1.0** on PowerG5 and authorized task-local JavaScript dependencies.
+This compares existing parsers without resuming optimization or changing the
+release exception. The `perf/current-parser-comparison` branch adds development
+adapters only; library sources and the root manifest remain identical to main.
+The [current results](../Performance/1.1.0.md#current-gmsetzer-11-cross-language-comparison--22-december)
+cover eight parsers, three sizes, 45 cases and 360 samples, with 21 matching HTML
+checks and a separately scoped swift-markdown row. Source/dependency identities
+and the 92-file result archive verify. No fresh synchronous-lint, full-budget or
+M2 acceptance follows, and tag creation remains explicitly withheld.
+
 ## Release scope and evidence
 
 **Merged checkpoint, 22 December:** [PR #92](https://github.com/kerker00/GMSetzer/pull/92)
@@ -40,7 +53,10 @@ tips are contained and removed; the normal checkout is on main. Full corrected-
 source CI and final documentation/API checks pass; the compact
 [release record](../Validation/Release/1.1.0.md) retains exact sources, all seven
 Apple builds, both independent clients, counts and archive identities. Items1–2
-are complete; final main CI, exact-commit tag approval and publication remain.
+are complete. Subsequent full main [CI50983060639](https://github.com/kerker00/GMSetzer/actions/runs/50983060639)
+passes at `3dc5e37`, and documentation-only [CI50988414643](https://github.com/kerker00/GMSetzer/actions/runs/50988414643)
+passes at `605a28f`. The new benchmark adapters still need their own minimum-Swift
+qualification/merge; exact-commit tag approval and publication remain separate.
 
 The prepared source reports `GMSetzerVersion.current == "1.1.0"`; the published
 release remains **1.0.0** until separately approved tagging/publication.

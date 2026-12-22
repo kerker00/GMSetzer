@@ -19,17 +19,19 @@ conformance or equal AST/event/source-position services across languages.
 Use the committed lockfiles/pins for C, Rust and Swift; record exact Python and
 JavaScript versions and task-local dependency locks in the build receipt.
 JavaScript dependencies resolve via `COMPARISON_NODE_ROOT`, never a global
-installation. Each process loads its input and configures its parser before
-three warmups and an internal monotonic timer. Python and JavaScript reuse
-configured parser objects, return token counts for parsing, and include normal
+installation. Each process loads its input before three warmups and an internal
+monotonic timer. Native parser construction stays inside each operation.
+Python and JavaScript configure and reuse parser objects outside the timer,
+return token counts for parsing, and include normal
 runtime garbage collection when it occurs; these runtimes need not reclaim all
 results before the timer ends. Native adapters destroy their results within the
 loop. No equal-allocation, retained-memory or peak-RSS claim follows.
 
 The runner calibrates approximately 200 ms per batch and runs eight independent
 batch processes per case, rotating parser order each round. Report the median
-per-operation batch time and retain all samples/ranges. With eight parsers,
-eight rotations put each parser in every order position once. Input generation,
+per-operation batch time and retain all samples/ranges. In the eight-parser
+parse matrix, eight rotations put each parser in every order position once;
+HTML uses those rotations with contextual parse-only parsers omitted. Input generation,
 process startup, imports and file I/O are outside the timing; parse and fresh
 parse-plus-HTML remain separate. Only run the full series with owner approval.
 

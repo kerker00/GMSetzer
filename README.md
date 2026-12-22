@@ -99,42 +99,38 @@ See [rules and options](Docs/README.md#analysis-and-suggested-fixes),
 
 ## Performance
 
-### Parser comparison — Apple M2
+### Current GMSetzer 1.1 comparison
 
-In this recorded setup, GMSetzer parses about **11× as fast as swift-markdown**;
-the **cmark-gfm C core remains faster**.
+Measured **22 December 2026 on Linux x86_64 / Intel i5-6600K / 32 GB**,
+using the **GMSetzer 1.1.0 source** at `26bcc6e` (not yet tagged).
+Median parse times for identical `mixed-v1` inputs; lower is faster.
 
-| Input | GMSetzer CommonMark | cmark-gfm C core | swift-markdown |
-| --- | ---: | ---: | ---: |
-| 100 KB | **2.13 ms** | 1.68 ms | 24.41 ms |
-| 1 MB | **23.13 ms** | 18.76 ms | 249.82 ms |
+| Parser | Language | 100 KB | 1 MB | 5 MB |
+| --- | --- | ---: | ---: | ---: |
+| MD4C 0.6.0 ‡ | C | 0.47 ms | 4.65 ms | 23.19 ms |
+| pulldown-cmark 0.13.6 ‡ | Rust | 0.65 ms | 6.87 ms | 37.08 ms |
+| cmark-gfm (swift-cmark 0.9.0) | C | 1.66 ms | 19.94 ms | 113.35 ms |
+| **GMSetzer 1.1.0** | Swift | 2.65 ms | 29.53 ms | 152.14 ms |
+| markdown-it 15.2.0 | JavaScript | 8.96 ms | 91.27 ms | 546.67 ms |
+| marked 18.4.2 | JavaScript | 10.68 ms | 115.14 ms | 563.30 ms |
+| swift-markdown 0.9.0 † | Swift + C | 9.86 ms | 115.33 ms | 546.28 ms |
+| markdown-it-py 4.2.0 | Python | 102.34 ms | 1064.42 ms | 5675.33 ms |
 
-**Historical snapshot: 22 November 2026**, Apple M2 / macOS 27.0.1 /
-Swift 6.4.2, Release, GMSetzer source `f2e0a0e`. Median parse times for the
-same `mixed-v1` inputs (100,284 / 1,000,100 UTF-8 bytes), including parser/tree
-construction and teardown, excluding HTML. GMSetzer and C retain source positions;
-GMSetzer syntax tokens are off. `swift-markdown` has different default options
-and includes its Swift tree, so this is a contextual comparison. These are
-**not final 1.1 timings**. See [conditions, raw results and control checks](Docs/Performance/1.1.0.md#historical-m7-comparison-on-apple-m2).
+At 1 MB, GMSetzer is about **3.9× as fast as swift-markdown** in
+this setup. C and Rust lead the table; their services differ: ‡ MD4C consumes
+callbacks and pulldown-cmark consumes offset-bearing events, without GMSetzer's
+retained, validated, source-positioned AST. † swift-markdown uses its default
+extensions and Swift tree, so its row is contextual.
 
-### Latest parser snapshot — Linux
+Eight independent batch processes per case, three warmups per process, rotating
+parser order. Startup and file I/O are excluded. Swift 6.4.3 / Rust 1.100.0 /
+Python 3.14.10 / Node 26.13.1; native builds use Release optimization. Actual
+inputs are 100,284 / 1,000,100 / 5,000,500 UTF-8 bytes. GMSetzer uses CommonMark,
+source positions on and optional syntax tokens off. Parse rows exclude HTML,
+indexes and linting. See [HTML timings, ranges, options and evidence](Docs/Performance/1.1.0.md#current-gmsetzer-11-cross-language-comparison--22-december).
 
-Latest normal Release parser snapshot: **21 December / Linux x86_64 /
-i5-6600K / Swift 6.4.3**, source `0aa3109`, `mixed-v1` input. Source positions
-are on; optional syntax tokens are off.
-
-| Input | CommonMark | GFM |
-| --- | ---: | ---: |
-| 100 KB (100,284 bytes) | 2.72 ms | 3.63 ms |
-| 1 MB (1,000,100 bytes) | 30.13 ms | 43.22 ms |
-
-Medians across three independent processes per case, including parser/tree
-construction, validation and teardown. These predate the final tag; HTML,
-indexes and linting are outside the table. **The final public synchronous lint
-service is not freshly timed, and performance targets are not all met.**
-Private four-worker results have their own scope in the
-[full timing summary](Docs/Performance/1.1.0.md). The Linux rows and the older
-Apple-M2 comparison use different hosts and sources; do not combine their timings.
+**The public synchronous lint service is not freshly timed, and performance
+targets are not all met.** These parser results do not close those release gaps.
 
 ## Limits and safety
 
@@ -142,7 +138,7 @@ Apple-M2 comparison use different hosts and sources; do not combine their timing
   files, fetches network resources or executes builds.
 - Raw HTML is escaped by default, comments omitted and dangerous URL schemes
   neutralised. Raw-HTML opt-ins and hook output are caller trust boundaries.
-- Large native prose can reach finding/work limits, including the documented
+- Native linting of large prose can reach finding/work limits, including the documented
   5-MB boundary. Check completeness and skipped-rule reasons; fixes stay advisory.
 - Public 1.1 analysis is synchronous. Internal async/four-worker experiments
   remain outside the supported API and default path.
