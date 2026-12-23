@@ -54,10 +54,11 @@ raw logs stay in ignored `.artifacts/cleanup`.
 
 ## Current state
 
-### 1.4 — self-contained Markdown output (implementation branch)
+### 1.4 — self-contained Markdown output (merged, unreleased)
 
-Implemented and qualified on `feature/1.4-self-contained-markdown`, ready for
-owner review; not merged or published. Owned block subtree, section and heading-handle output
+Merged through [PR #101](https://github.com/kerker00/GMSetzer/pull/101) as
+`8d66c13`, qualified and prepared as the unpublished 1.4.0 candidate. Owned block
+subtree, section and heading-handle output
 includes bounded transitive/cyclic footnote dependencies. Explicit independent
 writer flags cover existing front matter, footnotes, math, alerts and callouts;
 matching reparsing verifies payloads and references. Source-free metadata is
@@ -5586,9 +5587,9 @@ Markdown source ranges. This prepares reuse without promising an OCR feature.
 section writer and writing coverage for existing front matter, footnotes, math,
 alerts and callouts. The [1.4 delivery plan](Plans/release-1.4-writer-completeness.md)
 defines four work packages, selection/dependency rules, matching reparse grammar,
-strict/refusal behavior and release gates. Implementation is on
-`feature/1.4-self-contained-markdown`, with integrated acceptance recorded in
-the plan; owner review, merge and release remain pending.
+strict/refusal behavior and release gates. Implementation merged through [PR #101](https://github.com/kerker00/GMSetzer/pull/101)
+as `8d66c13`, with integrated acceptance recorded in the plan. Exact-main
+release qualification, owner tag approval and publication remain pending.
 
 **Done when:** selected output is self-contained, resolves necessary reference/
 footnote dependencies deterministically and preserves its decoded meaning after

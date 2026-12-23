@@ -7,7 +7,8 @@ library product has only in-package dependencies, uses no Foundation and
 performs no file, process or network access.
 
 
-**Unreleased 1.4:** `feature/1.4-self-contained-markdown` adds owned subtree/
+**Unreleased 1.4:** [PR #101](https://github.com/kerker00/GMSetzer/pull/101),
+merged as `8d66c13`, adds owned subtree/
 section output and opt-in writing of existing front matter, footnotes, math,
 alerts and callouts. These additions are not in the published 1.3.0 tag.
 

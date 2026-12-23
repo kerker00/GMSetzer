@@ -1,10 +1,10 @@
 # GMSetzer 1.4 — self-contained Markdown output
 
-**Status: implemented and qualified on `feature/1.4-self-contained-markdown`;
-owner review/merge and release remain pending. Owner agreed sequence on
-23 December 2026.** The prerequisite
+**Status: implemented and qualified; merged through
+[PR #101](https://github.com/kerker00/GMSetzer/pull/101) as `8d66c13`. Release
+remains pending. Owner agreed sequence on 23 December 2026.** The prerequisite
 release-qualification reuse package merged through
-[PR #100](https://github.com/kerker00/GMSetzer/pull/100) as `3767540`. The implementation is isolated on the feature branch above.
+[PR #100](https://github.com/kerker00/GMSetzer/pull/100) as `3767540`. The implementation is on main; the contained feature branch is retired.
 Runtime identity is prepared as the
 unpublished 1.4.0 candidate; the latest published version remains 1.3.0.
 
@@ -92,7 +92,7 @@ stay in ignored `.artifacts/1.4/`.
 
 ## Remaining release gates
 
-The implementation is ready for owner review. Merge, complete exact-commit
+The implementation is merged. Complete exact-commit
 six-job main qualification (including development tools/listings), owner tag
 approval, exact-version tagged clients, source archives/draft metadata and owner
 publication approval remain. The published stable release is still 1.3.0.
