@@ -133,7 +133,9 @@ third-party callbacks. These flags enable existing grammars, not new syntax.
 | Alerts | Category and ordered body blocks | Malformed payloads or unrepresentable nesting |
 | Callouts | Type, fold, raw custom-title Markdown and its parsed children, ordered body | Invalid type/fold/title topology, multiline titles or inconsistent generated payloads |
 
-Text dollars are escaped when math is enabled. Digit text after inline math uses
+Text dollars use numeric entities when math is enabled, keeping them separate
+from adjacent math delimiters. Carets are escaped when footnotes are enabled, so
+ordinary link labels cannot become footnote references. Digit text after inline math uses
 an entity to avoid the existing closing-delimiter digit restriction; decoded
 text is unchanged. Code and raw HTML retain their existing literal treatment.
 Math fence width grows for payload collisions. Display and fenced math formats

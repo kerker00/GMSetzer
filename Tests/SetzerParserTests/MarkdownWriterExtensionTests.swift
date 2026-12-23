@@ -15,7 +15,7 @@ struct MarkdownWriterExtensionTests {
 
     @Test(arguments: [
         "---\ntitle: Test\n---\n\nBody.\n", "+++\r\nname = 'a'\r\n+++\r\n", "---\n---\n",
-        "Inline $x_1 + \\alpha$ and $y$.\n", "$x$&#50; and $a$&#48;\n", "$x$&#49;\u{FE0F}\n", "$$x+y$$\n", "$$\nx+y\n\n$$\n", "$$\n$$\n",
+        "Inline $x_1 + \\alpha$ and $y$.\n", "$x$&#50; and $a$&#48;\n", "&#36;$x$&#36;\n", "[\\^a](/target)\n\n[^a]: Note\n", "$x$&#49;\u{FE0F}\n", "$$x+y$$\n", "$$\nx+y\n\n$$\n", "$$\n$$\n",
         "~~~math\na ``` b\n~~~\n", "> $x$ and \\$ literal.\n",
         "> [!NOTE]\n> Text with *emphasis*.\n", "> [!WARNING]\n", "> [!custom]- A **title**\n> Content\n",
         "> [!note] Title\n> - First\n> + Second\n",
@@ -44,6 +44,41 @@ struct MarkdownWriterExtensionTests {
             return nil
         }
         #expect(actualMath == originalMath)
+    }
+
+    @Test func generatedInlineCombinationsKeepGrammarBoundaries() throws {
+        let parser = Self.parser(), writer = MarkdownWriter(options: .init(extensions: .all))
+        // Independent source-free combinations exercise delimiters across node
+        // boundaries, including text decoded from entities in parsed documents.
+        for a in 0..<6 { for b in 0..<6 { for c in 0..<6 {
+            let kinds = [a, b, c]
+            let adjacentMath = (a == 3 && b == 3) || (b == 3 && c == 3)
+            var builder = GeneratedDocumentBuilder()
+            let p = try builder.append(.paragraph)
+            for kind in kinds {
+                switch kind {
+                case 0: try builder.append(.text("$"), to: p)
+                case 1: try builder.append(.text("1"), to: p)
+                case 2: try builder.append(.text("^a"), to: p)
+                case 3: try builder.append(.custom(kind: Math.inlineKind, role: .inline,
+                    attributes: ["format": .string("inline"), "tex": .string("x")]), to: p)
+                case 4:
+                    let link = try builder.append(.link(destination: "/target", title: nil), to: p)
+                    try builder.append(.text("^a"), to: link)
+                default: try builder.append(.custom(kind: Footnotes.referenceKind, role: .inline,
+                    attributes: ["label": .string("a")]), to: p)
+                }
+            }
+            let note = try builder.append(.custom(kind: Footnotes.definitionKind, role: .block,
+                attributes: ["label": .string("a")]))
+            let body = try builder.append(.paragraph, to: note)
+            try builder.append(.text("Note"), to: body)
+            let document = try builder.build()
+            let result = writer.write(document)
+            if adjacentMath { #expect(result.markdown == nil); continue }
+            let output = try #require(result.markdown, "Kinds \(kinds): \(result.report.diagnostics)")
+            #expect(writer.write(parser.parse(output)).markdown == output)
+        } } }
     }
 
     @Test func eachGrammarIsIndependentlyEnabled() throws {

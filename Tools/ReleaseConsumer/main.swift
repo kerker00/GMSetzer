@@ -177,6 +177,8 @@ try metadataBuilder.appendFrontMatter(format: .yaml, content: "title: Generated\
 let generatedMetadata = try metadataBuilder.build()
 precondition(extensionWriter.write(generatedMetadata).markdown == "---\ntitle: Generated\n---\n")
 precondition(extensionWriter.write(conversionParser.parse("> [!NOTE]\n> Alert\n\n> [!custom]- Title\n> Callout\n")).status == .complete)
+precondition(extensionWriter.write(conversionParser.parse("[\\^a](/target)\n\n[^a]: Note\n")).status == .complete)
+precondition(extensionWriter.write(conversionParser.parse("&#36;$x$&#36;\n")).status == .complete)
 print("PASS existing-extension Markdown, cyclic footnote closure and source-free metadata")
 
 print("GMSetzer independent consumer passed: 11 public API groups; runtime version \(GMSetzerVersion.current)")

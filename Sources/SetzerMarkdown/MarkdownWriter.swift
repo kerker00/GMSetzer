@@ -240,7 +240,7 @@ internal struct MarkdownEmission {
         return output
     }
     func escape(_ text: String) -> String {
-        escapeMarkdownText(text, math: options.extensions.contains(.math))
+        escapeMarkdownText(text, math: options.extensions.contains(.math), footnotes: options.extensions.contains(.footnotes))
     }
     mutating func unsupported(_ index: Int, depth: Int, inline: Bool) throws -> String {
         try control.note("writer.unsupported-node", "Custom syntax has no Markdown serialization.", action: .simplified,
@@ -368,7 +368,7 @@ internal struct MarkdownEmission {
     }
 }
 
-internal func escapeMarkdownText(_ text: String, math: Bool = false) -> String {
+internal func escapeMarkdownText(_ text: String, math: Bool = false, footnotes: Bool = false) -> String {
     var output = ""
     let scalars = Array(text.unicodeScalars)
     var lineStart = true
@@ -380,7 +380,9 @@ internal func escapeMarkdownText(_ text: String, math: Bool = false) -> String {
         let wwwDot = n == 46 && offset >= 3 && String(String.UnicodeScalarView(scalars[(offset - 3)..<offset])).lowercased() == "www"
         let protocolColon = n == 58 && next == 47
         if math && n == 36 {
-            output += "\\$"
+            output += "&#36;"
+        } else if footnotes && n == 94 {
+            output += "\\^"
         } else if n == 9 || n == 10 || n == 13 || n == 0 {
             output += "&#\(n);"
         } else if "\\`*_[]<>~&|#@!".unicodeScalars.contains(scalar) || startsOrderedMarker || wwwDot || protocolColon ||
