@@ -1,7 +1,8 @@
 # GMSetzer 1.3 — public Markdown writer and HTML input
 
-**Status:** WP13.1–3 implemented and integrated qualification passed on
-`feature/1.3-markdown-writer-html-input`; ready for owner review. Owner direction:
+**Status:** WP13.1–3 implemented and qualified, merged into main via
+[PR #99](https://github.com/kerker00/GMSetzer/pull/99) as `d285409`. The contained
+feature branch is removed and the normal checkout is on main. Owner direction:
 23 December 2026. Published 1.2.0 remains unchanged; source identity 1.3.0 does
 not imply tagging/publication. This plan supersedes the former roadmap ordering: writing moves from
 1.4 to 1.3, HTML input follows it in 1.3, and additional syntax/general tree
@@ -301,12 +302,13 @@ Final descriptive documentation changes preserve the qualified runtime sources.
 | CI macOS Intel, Apple Swift 6.2.3 | At `8f0c793`, Debug/Release each pass 705 tests in 85 suites; repository tools pass 116 Debug tests. Anonymous-HTTPS clients resolve the exact commit and pass nine public-API groups in each configuration, with runtime identity 1.3.0. |
 | CI Apple deployment builds, Xcode 26.2 / Swift 6.2.3 | All seven Release variants pass for all seven modules: macOS15 ARM64/x86_64, iOS18 ARM64 device and ARM64/x86_64 simulator, visionOS2 ARM64 device/simulator. Build proof only, not minimum-OS/device runtime proof. |
 
-**Integrated result:** all four executed jobs succeed in CI51356154846. The
-last commit after that runtime checkpoint records descriptive evidence only;
-runtime Sources, Package.swift, tests, consumer and executable tooling remain
-byte-identical to the qualified commit. No full-suite repeat is needed for those
-evidence-only edits. The PR contains both the runtime qualification commit and
-the descriptive follow-up; tagging/publication remain outside this task.
+**Integrated result:** all four executed jobs succeed in CI51356154846.
+PR #99 merged as `d285409`, with the same tree as accepted `68515a5`. Runtime
+Swift sources, Package.swift, tests, consumer and executable tooling remain
+byte-identical to qualified `8f0c793`; subsequent changes only reconcile
+descriptive documentation. No fresh merged-main or publication CI is claimed,
+and the earlier results retain their exact-source scope. Tagging/publication
+require the separate release procedure and owner authorization.
 
 The protected 652 CommonMark and 672 GFM IDs pass without baseline changes.
 An additional writer check exercises all 1,324 examples under the selected full

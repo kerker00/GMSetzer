@@ -54,10 +54,12 @@ raw logs stay in ignored `.artifacts/cleanup`.
 
 ## Current state
 
-### 1.3 — Markdown writing and HTML input (feature branch)
+### 1.3 — Markdown writing and HTML input (merged)
 
-WP13.1–3 are implemented on `feature/1.3-markdown-writer-html-input`, active in
-the normal checkout. The new seventh product `SetzerMarkdown` supplies verified
+WP13.1–3 merged via [PR #99](https://github.com/kerker00/GMSetzer/pull/99) as
+`d285409`. The tree matches accepted `68515a5`; the contained feature branch
+is removed and the normal checkout has returned to main. The new seventh
+product `SetzerMarkdown` supplies verified
 CommonMark/GFM writing, source-free construction, bounded HTML document/fragment
 import, typed conversion reports and strict/best-effort policies, safe URI
 resolution and pure link/image mapping. The existing six products and source
@@ -86,7 +88,7 @@ Annotated tag `v1.2.0` targets `9cd541449527af17720237d28c733f2f258e5f3e`; tag o
 `0555f62b5788a837c0764cab81cb4d9854da48ae`. All four WP12 service families and release preparation are merged
 through PRs #96/#98. At publication, the normal checkout returned to main and
 the contained preparation branch was removed locally/remotely. Existing unrelated
-branches were preserved; the current 1.3 task branch is described above.
+branches were preserved; the subsequent 1.3 merge is described above.
 
 Full merged-main [CI51115917878](https://github.com/kerker00/GMSetzer/actions/runs/51115917878)
 and tagged [Release51121624309](https://github.com/kerker00/GMSetzer/actions/runs/51121624309)
@@ -4020,7 +4022,7 @@ closed here. Separate large-workspace/fix scopes, explicit measured-run approval
 | `SetzerExtensions` | Optional front matter, footnotes, math, alerts and callouts | `SetzerParser`, `SetzerSyntax` |
 | `SetzerHTML` | Full/prepared HTML, safe defaults, anchors and hooks | `SetzerSyntax` |
 | `SetzerAnalysis` | Three stable 1.0 native rules; unreleased configurable document/workspace, metadata and generated-content analysis with advisory fix metadata and English/German messages | `SetzerSyntax` |
-| `SetzerMarkdown` | Verified CommonMark/GFM writer, generated trees, bounded HTML input, conversion reports and destination policies (1.3 branch) | `SetzerSyntax`, `SetzerParser`, `SetzerExtensions`, `SetzerHTML` |
+| `SetzerMarkdown` | Verified CommonMark/GFM writer, generated trees, bounded HTML input, conversion reports and destination policies (merged 1.3, not yet published) | `SetzerSyntax`, `SetzerParser`, `SetzerExtensions`, `SetzerHTML` |
 | `GMSetzer` | Re-exports, validated `MarkdownHTML`, footnote/admonition HTML composition | All six lower-level products |
 
 Parsing works over contiguous UTF-8 bytes and a flat value tree. The pipeline
@@ -5417,8 +5419,8 @@ integrations remain in consumers.
 
 ### 1.3 — public Markdown writer and HTML input
 
-**Status:** WP13.1–3 implemented and integrated qualification passed on the
-active feature branch; ready for review, not yet published. This supersedes the former 1.3 syntax / 1.4
+**Status:** WP13.1–3 merged via PR #99 (`d285409`) after integrated
+qualification; not yet published. This supersedes the former 1.3 syntax / 1.4
 writer ordering and the unscheduled HTML-input proposal of 20 December.
 The [detailed plan](Plans/release-1.3-markdown-writer.md) defines delivery packages,
 semantic acceptance and the import boundary for future scanned documents.
@@ -5452,7 +5454,9 @@ scope. Optional subtree output must not delay the required release packages.
 
 <a id="html-input--planned-for-13"></a>
 
-### HTML input — 1.3 feature branch
+<a id="html-input--13-feature-branch"></a>
+
+### HTML input — 1.3 (merged)
 
 **Goal:** read HTML into a validated document tree, then use the public 1.3
 writer for Markdown. Typical inputs are pasted rich text, clipped web pages,
@@ -5536,14 +5540,14 @@ public contract. All implementation and tests must be independently authored.
 | Priority | Candidate | Boundary |
 | --- | --- | --- |
 | Published (1.2) / Next | Typed traversal and link/image queries; additional summary adapters separately | WP12.2/3 supply text metrics and typed queries with subtree skipping and early stop; consumer summaries remain adapters |
-| Implemented on 1.3 branch / Later (1.4) | Public Markdown writer first; general transformations later | See [1.3 plan](Plans/release-1.3-markdown-writer.md) and [contracts](MarkdownConversion.md) |
+| Merged (1.3) / Later (1.4) | Public Markdown writer first; general transformations later | See [1.3 plan](Plans/release-1.3-markdown-writer.md) and [contracts](MarkdownConversion.md) |
 | Later (1.4) | Heading links/slugs and safe Markdown attributes | Separate content links from existing source anchors; sanitize attribute selection |
 | Published (1.2) / Next | Deterministic service size/work budgets; parser checkpoints separately | All four WP12 services are bounded; parser checkpoint design remains separate and callbacks remain a trust boundary |
 | Later (1.4+) | Definition lists and additional opt-in math delimiters | Preserve CommonMark/GFM defaults and exact provenance |
 | Published (1.2) | Public sections, source-mapped text/metrics, typed traversal/queries and protected source partitions | All four packages merged via PR #96; see [release plan](Plans/release-1.2-document-services.md) |
 | Next | Additional renderer source maps and consumer-neutral analysis beyond WP12.1–4 | 1.2 already covers text/source provenance; further analysis needs a demonstrated gap |
 | Separate product: GMSetzerCLI | Agent commands, versioned structured output, terminal output, context packing, presets and MCP | CLI-owned contracts and milestones; new Markdown semantics still belong in the library first |
-| Implemented on 1.3 branch | HTML input reader (HTML to tree, Markdown through the writer) | Bounded subset reader, reports/modes and safe destination mapping; see [HTML input](#html-input--13-feature-branch) |
+| Merged (1.3) | HTML input reader (HTML to tree, Markdown through the writer) | Bounded subset reader, reports/modes and safe destination mapping; see [HTML input](#html-input--13-merged) |
 | Future adapters | Scanned documents to validated tree to Markdown | OCR/layout recognition outside core; preserve page/region provenance and uncertainty |
 | Separate products | Attributed text, math, highlighting and diagram adapters | Keep Foundation/UI/engines/resource loading outside the portable core |
 | Investigation | Incremental parsing, input streaming and event output | Require invalidation/finalisation and ownership designs first |

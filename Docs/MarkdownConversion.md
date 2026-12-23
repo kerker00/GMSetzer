@@ -1,6 +1,7 @@
 # Markdown writing and HTML import — 1.3
 
-Implemented on the 1.3 feature branch; publication is separate. Import
+Merged into main via [PR #99](https://github.com/kerker00/GMSetzer/pull/99)
+as `d285409`; publication is separate. Import
 `SetzerMarkdown` directly or use the `GMSetzer` umbrella. The new seventh
 library product has only in-package dependencies, uses no Foundation and
 performs no file, process or network access.

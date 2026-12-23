@@ -18,7 +18,7 @@
 </div>
 
 CommonMark and GitHub Flavored Markdown, safe-default HTML, exact source
-positions and configurable native linting. Seven library products on this branch, no external
+positions and configurable native linting. Seven library products on main, no external
 runtime package dependencies, with support for Apple platforms and Linux.
 
 Developed by **Markus Müller** with assistance from **Claude (Anthropic)**
@@ -27,7 +27,8 @@ and **Codex (OpenAI)**.
 **GMSetzer 1.2.0 is published.** See the [stable release](https://github.com/kerker00/GMSetzer/releases/tag/v1.2.0)
 and [1.2 notes](Docs/Releases/1.2.0.md) for scope and documented limits.
 
-**1.3 feature branch:** adds `SetzerMarkdown` for a public CommonMark/GFM writer,
+**1.3 merged on main:** [PR #99](https://github.com/kerker00/GMSetzer/pull/99) adds
+`SetzerMarkdown` for a public CommonMark/GFM writer,
 generated trees, HTML documents/fragments, structured conversion reports and
 caller-controlled links/images. See [conversion contracts](Docs/MarkdownConversion.md)
 and [1.3 notes](Docs/Releases/1.3.0.md). This is not a published 1.3 tag.
@@ -44,7 +45,7 @@ Use Swift Package Manager with the published `1.2.0` release:
 
 Add `.product(name: "GMSetzer", package: "GMSetzer")` to your target.
 Individual products are available for syntax, parsing, extensions, HTML and analysis;
-the 1.3 branch additionally provides Markdown conversion.
+main additionally provides the forthcoming 1.3 Markdown conversion product.
 
 ### Usage
 
@@ -72,7 +73,7 @@ runtime proof. See the [release checks](Docs/Validation/Release/1.2.0.md) and
 | Parsing | CommonMark and GFM; all protected 652 CommonMark / 672 GFM examples | [GFM](Docs/README.md#gfm) |
 | Optional syntax | Selected front matter, footnotes, alerts, callouts and opaque TeX | [Extensions](Docs/README.md#optional-syntax) |
 | HTML | Safe defaults, renderer hooks and progressive structural output | [HTML](Docs/README.md#safe-html-and-hooks) |
-| Markdown conversion (1.3 branch) | Public writer, generated trees, HTML fragments/documents, typed loss reports and safe destination mapping | [Contracts](Docs/MarkdownConversion.md) |
+| Markdown conversion (1.3 on main) | Public writer, generated trees, HTML fragments/documents, typed loss reports and safe destination mapping | [Contracts](Docs/MarkdownConversion.md) |
 | Source services | Original UTF-8 bytes, optional tokens, UTF-16 conversion, tree/caret queries and outlines | [Coordinates](Docs/README.md#tree-and-source-coordinates) |
 | Linting | 168 native rule IDs plus three legacy rules; separate 53-rule markdownlint profile | [Analysis](Docs/README.md#analysis-and-suggested-fixes) |
 | Workspaces and edits | Supplied snapshots, link/metadata checks, generated-content validation and advisory multi-file fixes | [Workspaces](Docs/README.md#workspace-and-filename-rules) · [Fixes](Docs/README.md#batch-fix-planning-and-fix-all) |

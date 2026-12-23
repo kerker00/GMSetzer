@@ -3,7 +3,7 @@
 Understand the package's source API and the limits of its compatibility promises.
 
 Version 1.0 retains the six library products and Swift 6.2 minimum.
-The 1.3 branch adds `SetzerMarkdown` as a seventh product while preserving those
+The merged 1.3 implementation adds `SetzerMarkdown` as a seventh product while preserving those
 six products and the minimum compiler version.
 Declared Apple deployment targets are macOS 15, iOS 18 and visionOS 2; Linux
 is supported. Platform build results and actual runtime checks have distinct

@@ -29,10 +29,11 @@ These APIs are in the published 1.2.0 tag. See [1.2 notes](Releases/1.2.0.md)
 and the [release record](Validation/Release/1.2.0.md). Existing examples below
 continue to use preserved 1.x APIs.
 
-## 1.3 feature branch — Markdown writing and HTML input
+## 1.3 merged — Markdown writing and HTML input
 
 The new `SetzerMarkdown` product implements CommonMark/GFM writing, generated
-trees and HTML-to-tree-to-Markdown conversion on the feature branch. See
+trees and HTML-to-tree-to-Markdown conversion, merged via
+[PR #99](https://github.com/kerker00/GMSetzer/pull/99) as `d285409`. See
 [conversion contracts and examples](MarkdownConversion.md) and the
 [delivery plan](Plans/release-1.3-markdown-writer.md). Published 1.2.0 does not
 contain these APIs. Structured reports, strict/best-effort modes, HTML fragments
@@ -98,7 +99,7 @@ inputs; correctness/platform/API CI is separate from performance acceptance.
 
 All six public library products remain supported: `GMSetzer`, `SetzerSyntax`,
 `SetzerParser`, `SetzerExtensions`, `SetzerHTML` and `SetzerAnalysis`.
-The 1.3 branch adds `SetzerMarkdown`, re-exported by `GMSetzer`, as a seventh
+The merged 1.3 implementation adds `SetzerMarkdown`, re-exported by `GMSetzer`, as a seventh
 product without altering the existing six source contracts.
 `GMSetzer` preserves the five existing lower-level exports and additionally
 re-exports `SetzerMarkdown`. None acquires
