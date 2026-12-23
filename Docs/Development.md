@@ -56,8 +56,8 @@ raw logs stay in ignored `.artifacts/cleanup`.
 
 ### 1.4 — self-contained Markdown output (implementation branch)
 
-Implemented on `feature/1.4-self-contained-markdown`, pending integrated
-qualification and PR. Owned block subtree, section and heading-handle output
+Implemented and qualified on `feature/1.4-self-contained-markdown`, ready for
+owner review; not merged or published. Owned block subtree, section and heading-handle output
 includes bounded transitive/cyclic footnote dependencies. Explicit independent
 writer flags cover existing front matter, footnotes, math, alerts and callouts;
 matching reparsing verifies payloads and references. Source-free metadata is
@@ -69,6 +69,23 @@ Published stable remains 1.3.0. See the [1.4 plan](Plans/release-1.4-writer-comp
 and [conversion contracts](MarkdownConversion.md) for boundaries and evidence.
 The independent consumer grows from nine to eleven API groups. No new syntax,
 OCR engine, external runtime dependency or Foundation import is introduced.
+
+**Integrated acceptance:** at `67d75e0`, macOS Intel / Swift 6.2.3 and Linux
+x86_64 / Swift 6.2.0 each pass 725 library/spec tests in Debug and Release and
+131 repository-tool tests. All 652 CommonMark / 672 GFM IDs remain protected.
+Seven DocC catalogs and all seven Apple build variants pass; the API is additive
+at 1,841 declarations, also checked against the archived 1.3 interfaces locally.
+[CI51424118667](https://github.com/kerker00/GMSetzer/actions/runs/51424118667)
+has those passing checks but an overall failure from the macOS Bash 3.2 client
+launch. The workflow-only fix is verified by
+[CI51429644582](https://github.com/kerker00/GMSetzer/actions/runs/51429644582)
+at `14fdce3`: four anonymous-HTTPS revision clients pass eleven groups each.
+Library/test/client bytes are unchanged from `67d75e0`; the targeted consumer
+run skips already qualified suites/SDK builds. Six Bash 3.2 guard/argument cases
+and the four workflow-profile conditions pass locally. See the
+[qualification record](Plans/release-1.4-writer-completeness.md#qualification--23-december-2026)
+for exact scopes, cancelled preparation runs, artifact hashes and remaining
+six-job main/tag/publication gates. No new benchmark/device-runtime proof is claimed.
 
 ### 1.3 — Markdown writing and HTML input (published)
 
@@ -5570,7 +5587,8 @@ section writer and writing coverage for existing front matter, footnotes, math,
 alerts and callouts. The [1.4 delivery plan](Plans/release-1.4-writer-completeness.md)
 defines four work packages, selection/dependency rules, matching reparse grammar,
 strict/refusal behavior and release gates. Implementation is on
-`feature/1.4-self-contained-markdown`, with integrated acceptance pending.
+`feature/1.4-self-contained-markdown`, with integrated acceptance recorded in
+the plan; owner review, merge and release remain pending.
 
 **Done when:** selected output is self-contained, resolves necessary reference/
 footnote dependencies deterministically and preserves its decoded meaning after

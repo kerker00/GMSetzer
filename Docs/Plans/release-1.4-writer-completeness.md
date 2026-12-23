@@ -1,7 +1,8 @@
 # GMSetzer 1.4 — self-contained Markdown output
 
-**Status: implemented on `feature/1.4-self-contained-markdown`; integrated
-qualification and PR pending. Owner agreed sequence on 23 December 2026.** The prerequisite
+**Status: implemented and qualified on `feature/1.4-self-contained-markdown`;
+owner review/merge and release remain pending. Owner agreed sequence on
+23 December 2026.** The prerequisite
 release-qualification reuse package merged through
 [PR #100](https://github.com/kerker00/GMSetzer/pull/100) as `3767540`. The implementation is isolated on the feature branch above.
 Runtime identity is prepared as the
@@ -57,26 +58,44 @@ default empty extension selection remain available. No existing public enum case
 or protected IDs change. See [contracts](../MarkdownConversion.md) for precise
 selection, refusal and generated-payload rules.
 
-## Qualification
+## Qualification — 23 December 2026
 
-Initial macOS arm64 / Swift 6.4.2 Debug and Release runs pass 709 library tests
-plus 14 specification/corpus tests (723 total). Final focused tests additionally
-cover callout/dollar-boundary refinements and aggregate parsed-front-matter
-payload accounting, grammar-boundary combinations and the optional-extension
-profile against all 1,324 specification inputs, with no writer refusals and stable
-normalization. Seven DocC catalogs pass with warnings as errors; the frozen 1.0
-and archived 1.3 API comparisons pass at 1,841 source declarations (15 additive).
-All 130 SetzerMarkdown declarations have source comments. Runtime identity/final
-notes validate for v1.4.0. Swift 6.2 macOS/Linux public-consumer/Apple checks are
-pending. Preliminary runs 51418757364, 51419108423 and 51419744529 were deliberately
-cancelled while correcting the consumer fixture, payload accounting and
-combined-grammar escaping. They are not qualification evidence. Exact final source, outcomes and
-remaining release gates will be recorded here before PR.
-Run 51424118667 at `67d75e0` passes all 725 library/spec tests per OS/mode,
-repository tools, seven DocC/API catalogs and seven Apple variants. Its overall
-result is failure solely because the macOS revision client hits the preexisting
-Bash 3.2 empty-array launch bug; Linux clients pass eleven groups in both modes.
-The workflow-only correction and fresh revision-client recheck are pending.
-Library, test and client-source bytes remain identical to `67d75e0`.
-Raw logs stay in ignored `.artifacts/1.4/`; no benchmarks or publication are part
-of this implementation task.
+| Source / host | Executed scope | Outcome |
+| --- | --- | --- |
+| `67d75e050eaa50df0629b2312af5ab981054d399`; macOS Intel / Swift 6.2.3 and Linux x86_64 / Swift 6.2.0 | Debug/Release library/spec tests; protected 652 CommonMark and 672 GFM IDs; repository tools | 725 tests in 87 suites per OS/mode; 131 tool tests per host; all pass |
+| Same library source; Xcode 26.2 | All seven macOS/iOS/visionOS architecture/device/simulator build variants | All library modules build successfully |
+| Same source; Swift 6.2.3 | Seven DocC catalogs with warnings as errors; frozen API | Pass; 1,841 public source declarations; all 130 SetzerMarkdown declarations have comments |
+| Local macOS arm64 / Swift 6.4.2 | Initial full Debug/Release plus final focused Release; archived 1.3 API comparison; linked public clients | Initial 723 tests per mode; final 27 focused tests across both products; 216 generated boundary combinations; all 1,324 examples stable under strict and optional grammars; 15 additive declarations; eleven client groups per mode pass |
+| `14fdce3454e698b127cbf76c1cecda28c9563316`; Swift 6.2 macOS/Linux | Fresh anonymous-HTTPS revision clients in Debug/Release | Four clients pass eleven public API groups each; single canonical pin, clean checkout and exact revision verified |
+
+[Library/SDK CI51424118667](https://github.com/kerker00/GMSetzer/actions/runs/51424118667)
+contains all passing library/spec, tool, DocC/API and Apple checks at `67d75e0`.
+Its **overall conclusion is failure** because the macOS revision client stopped
+before launch on the Bash 3.2 empty-array/nounset case introduced by WP-R1. Linux
+clients already pass. The workflow-only fix keeps the argument vector nonempty
+and adds manual branch-revision consumer checks. Six local Bash 3.2 argument/
+guard fixtures and the full/tag-rehearsal/branch-revision/tag-release condition
+matrix pass; tag/main qualification remains mandatory and fail-closed.
+
+[Consumer CI51429644582](https://github.com/kerker00/GMSetzer/actions/runs/51429644582)
+is fully successful at `14fdce3`. Library, test, root-manifest and public-client
+source bytes are identical to `67d75e0`; only workflow/docs changed. This targeted
+run deliberately repeats only the fresh consumers. Tag refs/non-manual events
+cannot use untagged mode, and a partial consumer run cannot satisfy the complete
+six-job main gate. No full-suite or SDK repetition is claimed at the workflow-
+only head. Final descriptive documentation does not alter these qualified inputs.
+
+Preliminary runs 51418757364, 51419108423 and 51419744529 were deliberately
+cancelled during fixture/payload/escaping refinement and do not qualify anything.
+Full raw logs, API snapshot, shell fixtures, run metadata and a SHA-256 manifest
+stay in ignored `.artifacts/1.4/`.
+
+## Remaining release gates
+
+The implementation is ready for owner review. Merge, complete exact-commit
+six-job main qualification (including development tools/listings), owner tag
+approval, exact-version tagged clients, source archives/draft metadata and owner
+publication approval remain. The published stable release is still 1.3.0.
+No benchmark sampling, new Linux aarch64 run, minimum-OS/device runtime or OCR/
+consumer UI acceptance is claimed. SDK builds do not establish device runtime
+behavior. The separate parser-throughput branch is outside this scope.

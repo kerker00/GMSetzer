@@ -172,3 +172,12 @@ It cannot pass the full six-job inventory gate. Release callers retain their
 nonempty tag input and mandatory exact-main qualification unchanged. Tagged
 manual rehearsals retain their repository-tool tests. The 1.4 client has eleven
 API groups; the nine-group measurements above remain historical 1.3 evidence.
+
+
+The follow-up consumer check
+[CI51429644582](https://github.com/kerker00/GMSetzer/actions/runs/51429644582)
+passes at `14fdce3`: fresh revision consumers pass eleven groups on macOS/Linux
+in both modes. Qualified library/test/client bytes remain identical to `67d75e0`;
+this workflow-only correction does not require repeating the passing 725-test
+OS/mode suites or seven Apple builds. Full exact-commit six-job main qualification
+still applies before tagging. See the [1.4 qualification](release-1.4-writer-completeness.md#qualification--23-december-2026).
