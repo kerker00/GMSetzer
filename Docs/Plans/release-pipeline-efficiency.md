@@ -191,7 +191,7 @@ DocC and cross-SDK builds. Independent consumers retain fresh, separate paths;
 consumer-only runs never restore these caches. There are no prefix fallback
 keys. Every cached run executes its original test commands and validators.
 
-Keys include source/test/manifest bytes, the workflow recipe, OS/architecture,
+Keys include tracked paths/modes and source/test/manifest bytes, the workflow recipe, OS/architecture,
 hosted-image identity, absolute checkout path, full compiler/target information
 and, on macOS, Xcode plus SDK version/build. The pinned cache action is v6.1.0.
 A source, compiler, manifest, SDK or workflow change selects a different key.

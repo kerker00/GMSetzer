@@ -214,6 +214,8 @@ jobs:
           {
             printf '%s\n' 'gmsetzer-native-cache-v1' "$CACHE_PROFILE" "$GITHUB_WORKSPACE" "${ImageOS:-unknown}" "${ImageVersion:-unknown}"
             printf '%s\n' 'swift-test-debug-release; fixed-input-mtime-2000-UTC; no-restore-prefixes'
+            # Include paths/modes as well as hashFiles' content digests.
+            git ls-files -s -- Package.swift Sources Tests Tools/SetzerTools/Package.swift Tools/SetzerTools/Sources Tools/SetzerTools/Tests .github/workflows/ci.yml
             uname -sm
             swift --version
             swift -print-target-info
