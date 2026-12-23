@@ -1,8 +1,10 @@
 # Release pipeline efficiency
 
-**Status: planned following the owner's request on 22 December 2026.** This
+**Status: WP-R1 implemented on `feature/release-qualification-reuse`, pending
+review/merge; WP-R2 remains planned.** The owner confirmed this sequence on
+23 December 2026 after publishing 1.3.0. This
 package changes release orchestration, not Markdown behavior. Implement through
-a separate feature branch/PR after publishing 1.2.0; the owner merges. Existing
+a separate feature branch/PR; the owner merges. Existing
 release tags and their workflow/source evidence remain unchanged.
 
 ## Observed cost
@@ -48,7 +50,7 @@ After that gate, run only the release-specific checks: tag shape/ancestry,
 version and final notes; fresh anonymous-HTTPS exact-version consumers in
 Debug/Release on macOS and Linux; source ZIP/tar comparison and draft metadata.
 Keep the independent clients' clean resolution paths, disabled credentials and
-all eight public API groups. The observed client steps were about 4.1/1.8
+all nine current public API groups (eight in the historical 1.2 run). The observed client steps were about 4.1/1.8
 minutes; these are a starting point for measurement, not an end-to-end guarantee.
 Keep owner merge/tag/publication controls; do not introduce automatic publication.
 
@@ -60,7 +62,7 @@ The qualification gate must do that verification explicitly.
 Acceptance: small independent fixtures reject wrong commit/repository/workflow,
 non-main runs, cancelled/partial results, skipped required jobs and missing
 client steps. Test successful qualification and API failure handling. Execute
-the consumer-only path against the published 1.2.0 tag without creating a new
+the consumer-only path against the published 1.3.0 tag without creating a new
 tag/draft/publication; verify its exact resolved commit. Preserve all old
 checklists until the replacement gate is implemented and reviewed. Update
 release.yml, the contributor guide and release checklist together in that PR.
@@ -98,7 +100,47 @@ CI51363272767 and tagged Release51369555903 at `ca7d158`. Both succeeded; no
 local full-suite repetition or new benchmark sampling was added. The
 [1.3 release record](../Validation/Release/1.3.0.md) retains exact scopes.
 
-The proposed reuse gate remains unimplemented and needs its own workflow PR.
+The proposed reuse gate was still unimplemented at 1.3 publication.
 For the next implementation, update the expected inventory to **seven DocC
 catalogs and nine independent consumer groups** (six full main jobs); the
 1.2 timing table and its eight-group scope above remain historical evidence.
+
+## WP-R1 implementation — 23 December 2026
+
+`setzer-tools release-qualification --commit <40-character-sha> [--run-id <id>]`
+reads the canonical GitHub CI workflow and exact-commit successful manual main
+runs. It checks repository name **and immutable repository ID**, workflow ID/path,
+event/branch/commit, the latest completed successful attempt, all six expected
+jobs and every required successful step. A partial rerun that does not contain
+the complete six-job attempt cannot qualify: rerun all jobs. Counted pagination
+is bounded to 1,000 entries and rejects inconsistent/truncated results. A fresh
+run read after the job inventory rejects a concurrent rerun. API failures stop
+the command. A receipt can be written with `--output <new-file>`; receipts are
+never accepted as input evidence. Job/step renames require a reviewed policy update.
+
+`ci.yml` now has an explicit `consumer_only` mode. It checks repository tools in
+Debug/Release, verifies the tag commit's qualification, and runs fresh exact-
+version clients on macOS/Linux in Debug/Release. The existing full-main profile
+and required step names remain intact. The release workflow validates ancestry,
+identity/notes and qualification, calls this mode, then creates the owner-review
+draft. It does not rerun library/spec tests, DocC, Apple builds or development
+benchmarks after a complete exact-commit qualification. No caches are introduced.
+
+The shared `release-consumer` command replaces the inline shell client. It
+requires a new directory, isolates SwiftPM paths, disables Git helpers/system/
+global config and SwiftPM credentials/dependency caches, and verifies a single
+canonical pin, clean checkout and exact revision/version after both modes.
+The existing nine-group client source and manifest template are unchanged.
+Source ZIP/tar byte comparison, draft notes/flags/assets readback and publication
+remain mandatory owner-controlled checklist steps; this change does not turn
+consumer CI into proof of those publication checks.
+
+Rehearsal (no new tag, draft or publication):
+
+```sh
+gh workflow run ci.yml --ref feature/release-qualification-reuse \
+  -f consumer_only=true -f consumer_tag=v1.3.0
+```
+
+Local validation and CI evidence are recorded in Development. WP-R2 cache/
+parallelism work will use a separate change and measured hit/miss evidence.

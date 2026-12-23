@@ -71,8 +71,9 @@ source-archive paths and bytes match; public release/latest readbacks verify
 exact tagged notes, stable flags and zero uploaded assets. See the
 [release record](Validation/Release/1.3.0.md). Runtime Swift, manifest, tests and
 workflow/tool inputs remain unchanged from `8f0c793`; publication documentation
-does not move the tag. The efficiency proposal remains a separate unimplemented
-workflow package; no qualification reuse is claimed.
+does not move the tag. WP-R1 qualification reuse is implemented on the separate
+`feature/release-qualification-reuse` branch, pending review/merge; the 1.3 tag
+retains its original workflow. See the [pipeline plan](Plans/release-pipeline-efficiency.md).
 
 WP13.1–3 merged via [PR #99](https://github.com/kerker00/GMSetzer/pull/99) as
 `d285409`. The tree matches accepted `68515a5`; the contained feature branch
@@ -4326,12 +4327,22 @@ constant-memory or minimum-device latency claim follows from them.
 
 ## Release checklist
 
-The owner requested a faster release process after 1.2 publication. The
-[efficiency work package](Plans/release-pipeline-efficiency.md) records measured
-job/step costs and proposes reusing complete exact-commit main qualification,
-followed by dedicated exact-version clients and release metadata/source checks.
-It is planned, not implemented; the current checklist below remains in force
-until its replacement is reviewed in a separate workflow PR.
+**WP-R1 branch validation, 23 December 2026:** macOS arm64 / Swift 6.4.2
+repository-tool tests pass in Debug and Release: 131 tests in 23 suites per mode
+(15 new tests, including parameterized refusals). Real GitHub API verification
+accepts complete main run 51363272767 for exact `ca7d158`, including repository,
+workflow, attempt, six jobs and required steps. The changed YAML parses locally.
+Library sources, root manifest, library/spec tests, public API baselines and the
+nine-group consumer fixture are unchanged; their 1.3 qualification is retained
+at its original source. No library-suite repetition or benchmark sampling is
+claimed. Swift 6.2 macOS/Linux consumer-only rehearsal is pending; no new
+tag/draft/publication is part of this branch.
+
+The WP-R1 workflow change reuses complete exact-commit main qualification;
+see the [implementation and rehearsal](Plans/release-pipeline-efficiency.md#wp-r1-implementation--23-december-2026).
+This replacement checklist takes effect when the workflow PR is merged. Existing
+release tags retain their original workflow and evidence. No cache qualifies a
+release; the complete main run remains mandatory.
 
 The owner merges. Existing source-preparation and push/PR authorization does
 not create authorization for tags, release publication or Index submission.
@@ -4341,12 +4352,21 @@ Follow each explicit confirmation at its corresponding step.
    `GMSetzerVersion.current`. Review the source-compatibility policy and baseline,
    limitations, platform evidence, examples and notices. Merge the preparation
    PR, then run CI manually on `main` (`gh workflow run ci.yml --ref main -f development_tools=true -f apple_targets=true -f release_consumer=true`) and
-   require it to pass before tagging. The release workflow reruns CI for the tag.
+   require all six jobs and their required steps to pass for that exact commit
+   before tagging. SetzerTools verifies canonical repository/workflow, manual main
+   event, run attempt and complete scope through the GitHub API. A partial rerun
+   is insufficient; rerun all jobs. Descriptive changes after qualification require
+   qualifying their new exact commit, too.
 2. After owner confirmation of the exact merged commit/version, fetch `main`,
    check a clean checkout and create/push an annotated immutable `vMAJOR.MINOR.PATCH`
    tag at that commit. Never move or overwrite a published tag.
 3. `.github/workflows/release.yml` verifies tag shape, main ancestry, runtime
-   identity and final nonempty notes; it reruns CI and creates a draft. Versions
+   identity and final nonempty notes, and verifies complete main qualification
+   for the exact tag commit. It calls CI in `consumer_only` mode: repository-tool
+   Debug/Release tests plus fresh exact-version Debug/Release clients on macOS and
+   Linux. It then creates a draft. Missing/incomplete evidence or an API error
+   blocks preparation. It does not repeat library/spec, DocC, development-tool or
+   Apple qualification. Versions
    below 1.0 are prereleases. A rerun leaves an existing release untouched.
 4. Verify the draft's exact notes, tag target, flags and zero uploaded assets,
    successful tagged checks, a fresh unauthenticated public-HTTPS exact-version
@@ -5512,25 +5532,25 @@ recognition uncertainty, reading order and explicit unsupported-layout handling.
 The 1.3 writer must accept validated generated trees without requiring invented
 Markdown source ranges. This prepares reuse without promising an OCR feature.
 
-### 1.4 — additional writing syntax and tree transformations
+### 1.4 — self-contained Markdown output and existing extensions
 
-**Goal:** add a bounded set of opt-in authoring constructs and validated
-transformation helpers after the writer and HTML-input work. Build on the
-read-only traversal/query contracts delivered in 1.2. Define source/token
-invalidation after edits; source-splice editing requires its own contract.
+**Owner-agreed focus, 23 December 2026:** finish the deferred WP13.4 subtree/
+section writer and writing coverage for existing front matter, footnotes, math,
+alerts and callouts. The [1.4 delivery plan](Plans/release-1.4-writer-completeness.md)
+defines four work packages, selection/dependency rules, matching reparse grammar,
+strict/refusal behavior and release gates. This is planned, not implemented.
 
-The former 1.3 candidates move here: wikilinks, explicit heading IDs/classes,
-caller-controlled link resolution, definition lists, highlighted text,
-superscript/subscript, spoiler and inserted-text spans. Preserve escaping,
-nesting, unresolved-target, duplicate-ID, safe-HTML and full/grouped rendering
-contracts. Emoji shortcodes and smart punctuation remain separate options.
+**Done when:** selected output is self-contained, resolves necessary reference/
+footnote dependencies deterministically and preserves its decoded meaning after
+reparse. Existing opt-in extension output has explicit configuration, collision/
+nesting rules and verified payload semantics. Source-free trees, bounds and
+cancellation remain supported; no stale or invented source coordinates escape.
+CommonMark/GFM defaults and 1.x source compatibility remain protected.
 
-**Done when:** each selected syntax has an independent switch, documented
-delimiter/precedence/escaping rules, provenance, safe HTML and Markdown-writer
-coverage or explicit refusal. Syntax inside code, links, math and custom rules
-remains protected; typography does not silently alter strict CommonMark/GFM
-literals. Edits cannot silently reuse stale source/token positions. Select a
-bounded subset rather than coupling every candidate to one release.
+New syntax and general transformations move to later independently scoped work:
+wikilinks, heading IDs/classes, definition lists, highlight, superscript/subscript,
+spoiler/inserted spans, smart punctuation and emoji. Source-splice editing still
+requires its own invalidation contract. OCR/scan/PDF engines remain later adapters.
 
 ### 1.5 and later — reusable document extensions
 
@@ -5557,10 +5577,10 @@ public contract. All implementation and tests must be independently authored.
 | Priority | Candidate | Boundary |
 | --- | --- | --- |
 | Published (1.2) / Next | Typed traversal and link/image queries; additional summary adapters separately | WP12.2/3 supply text metrics and typed queries with subtree skipping and early stop; consumer summaries remain adapters |
-| Published (1.3) / Later (1.4) | Public Markdown writer first; general transformations later | See [1.3 plan](Plans/release-1.3-markdown-writer.md) and [contracts](MarkdownConversion.md) |
-| Later (1.4) | Heading links/slugs and safe Markdown attributes | Separate content links from existing source anchors; sanitize attribute selection |
+| Published (1.3) / Planned (1.4) | Public Markdown writer; subtree and existing-extension coverage next | See [1.3 plan](Plans/release-1.3-markdown-writer.md) and [contracts](MarkdownConversion.md) |
+| Later (1.5+) | Heading links/slugs and safe Markdown attributes | Separate content links from existing source anchors; sanitize attribute selection |
 | Published (1.2) / Next | Deterministic service size/work budgets; parser checkpoints separately | All four WP12 services are bounded; parser checkpoint design remains separate and callbacks remain a trust boundary |
-| Later (1.4+) | Definition lists and additional opt-in math delimiters | Preserve CommonMark/GFM defaults and exact provenance |
+| Later (1.5+) | Definition lists and additional opt-in math delimiters | Preserve CommonMark/GFM defaults and exact provenance |
 | Published (1.2) | Public sections, source-mapped text/metrics, typed traversal/queries and protected source partitions | All four packages merged via PR #96; see [release plan](Plans/release-1.2-document-services.md) |
 | Next | Additional renderer source maps and consumer-neutral analysis beyond WP12.1–4 | 1.2 already covers text/source provenance; further analysis needs a demonstrated gap |
 | Separate product: GMSetzerCLI | Agent commands, versioned structured output, terminal output, context packing, presets and MCP | CLI-owned contracts and milestones; new Markdown semantics still belong in the library first |
