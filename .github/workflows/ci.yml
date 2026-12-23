@@ -1,11 +1,19 @@
 name: CI
 
 # Owner decision, 4 December 2026: CI no longer runs on pull requests or
-# pushes to main. It runs for release tags (called by release.yml) and on
-# manual dispatch, e.g. `gh workflow run ci.yml --ref main`.
+# pushes to main. Full qualification is manual, e.g.
+# `gh workflow run ci.yml --ref main`; release tags call consumer-only checks.
 on:
   workflow_dispatch:
     inputs:
+      consumer_only:
+        description: Run only release tools, qualification gate and fresh exact-version consumers
+        type: boolean
+        default: false
+      consumer_tag:
+        description: Published tag for a consumer-only rehearsal (for example v1.3.0)
+        type: string
+        default: ''
       development_tools:
         description: Build, test and list development benchmarks without sampling
         type: boolean
@@ -28,6 +36,12 @@ on:
         default: false
   workflow_call:
     inputs:
+      consumer_only:
+        type: boolean
+        default: false
+      consumer_tag:
+        type: string
+        default: ''
       development_tools:
         type: boolean
         default: false
@@ -46,10 +60,11 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   apple-targets:
-    if: ${{ inputs.apple_targets }}
+    if: ${{ inputs.apple_targets && !inputs.consumer_only }}
     name: Apple deployment targets / Swift 6.2
     runs-on: macos-26-intel
     timeout-minutes: 30
@@ -90,7 +105,7 @@ jobs:
           TARGETS
 
   development-tools:
-    if: (inputs.development_tools || inputs.development_tools_only) && !inputs.documentation_only
+    if: (inputs.development_tools || inputs.development_tools_only) && !inputs.documentation_only && !inputs.consumer_only
     name: Development tools / Swift 6.2 / ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -156,7 +171,7 @@ jobs:
           git diff -- Tools/Package.resolved
 
   test:
-    if: ${{ !inputs.development_tools_only && !inputs.documentation_only }}
+    if: ${{ inputs.consumer_only || (!inputs.development_tools_only && !inputs.documentation_only) }}
     name: Swift 6.2 / ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -182,53 +197,50 @@ jobs:
       - name: Report toolchain
         run: swift --version
       - name: Test library and protected specification corpora
+        if: ${{ !inputs.consumer_only }}
         run: swift test
       - name: Test optimized library and protected specification corpora
+        if: ${{ !inputs.consumer_only }}
         run: swift test -c release
       - name: Test repository tools
+        if: ${{ !inputs.consumer_only || github.event_name == 'workflow_dispatch' }}
         run: swift test --package-path Tools/SetzerTools
-      - name: Test independent public-HTTPS consumer in Debug and Release
-        if: ${{ inputs.release_consumer }}
+      - name: Test optimized repository tools for manual rehearsal
+        if: ${{ inputs.consumer_only && github.event_name == 'workflow_dispatch' }}
+        run: swift test --package-path Tools/SetzerTools -c release
+      - name: Require complete main qualification for the consumer tag
+        if: ${{ inputs.consumer_only }}
         env:
-          CLIENT_ROOT: ${{ runner.temp }}/gmsetzer-independent-consumer
-          GIT_CONFIG_NOSYSTEM: '1'
-          GIT_CONFIG_GLOBAL: /dev/null
-          GIT_TERMINAL_PROMPT: '0'
-          GIT_ASKPASS: /usr/bin/false
-          GIT_CONFIG_COUNT: '1'
-          GIT_CONFIG_KEY_0: credential.helper
-          GIT_CONFIG_VALUE_0: ''
+          GH_TOKEN: ${{ github.token }}
+          CONSUMER_TAG: ${{ inputs.consumer_tag }}
         run: |
           set -euo pipefail
-          mkdir -p "$CLIENT_ROOT/Sources/Consumer"
-          client_revision="$(git rev-parse HEAD)"
-          expected_version="$(sed -n 's/.*public static let current = "\([^"]*\)".*/\1/p' Sources/SetzerSyntax/LibraryIdentity.swift)"
-          requirement="revision: \"$client_revision\""
-          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
-            tag_version="${GITHUB_REF#refs/tags/v}"
-            test "$tag_version" = "$expected_version"
-            requirement="exact: \"$tag_version\""
+          [[ "$CONSUMER_TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
+          git fetch --no-tags origin "refs/tags/$CONSUMER_TAG:refs/tags/$CONSUMER_TAG"
+          revision="$(git rev-parse "refs/tags/$CONSUMER_TAG^{commit}")"
+          swift run --package-path Tools/SetzerTools setzer-tools release-qualification --commit "$revision"
+      - name: Test independent public-HTTPS consumer in Debug and Release
+        if: ${{ inputs.release_consumer || inputs.consumer_only }}
+        env:
+          CLIENT_ROOT: ${{ runner.temp }}/gmsetzer-independent-consumer
+          CONSUMER_TAG: ${{ inputs.consumer_tag }}
+          CONSUMER_ONLY: ${{ inputs.consumer_only }}
+        run: |
+          set -euo pipefail
+          revision="$(git rev-parse HEAD)"
+          options=()
+          if [[ "$CONSUMER_ONLY" == true ]]; then
+            [[ "$CONSUMER_TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
+            revision="$(git rev-parse "refs/tags/$CONSUMER_TAG^{commit}")"
+            options=(--version "${CONSUMER_TAG#v}")
+          elif [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            options=(--version "${GITHUB_REF#refs/tags/v}")
           fi
-          sed "s/__REQUIREMENT__/$requirement/" Tools/ReleaseConsumer/Package.swift.in > "$CLIENT_ROOT/Package.swift"
-          cp Tools/ReleaseConsumer/main.swift "$CLIENT_ROOT/Sources/Consumer/main.swift"
-          for mode in debug release; do
-            swift run --package-path "$CLIENT_ROOT" \
-              --disable-netrc --disable-keychain --disable-dependency-cache --skip-update \
-              --scratch-path "$CLIENT_ROOT/build" --cache-path "$CLIENT_ROOT/cache" \
-              --config-path "$CLIENT_ROOT/config" --security-path "$CLIENT_ROOT/security" \
-              --configuration "$mode" --jobs 4 Consumer "$expected_version"
-          done
-          cat "$CLIENT_ROOT/Package.resolved"
-          checkouts=("$CLIENT_ROOT"/build/checkouts/*)
-          repositories=("$CLIENT_ROOT"/build/repositories/*)
-          test "${#checkouts[@]}" -eq 1
-          test "${#repositories[@]}" -eq 1
-          test "$(git -C "${checkouts[0]}" rev-parse HEAD)" = "$client_revision"
-          test -z "$(git -C "${checkouts[0]}" status --porcelain)"
-          test "$(git -C "${repositories[0]}" remote get-url origin)" = 'https://github.com/kerker00/GMSetzer.git'
+          swift run --package-path Tools/SetzerTools setzer-tools release-consumer \
+            --revision "$revision" "${options[@]}" --output "$CLIENT_ROOT"
 
   documentation:
-    if: ${{ inputs.documentation_only || !inputs.development_tools_only }}
+    if: ${{ !inputs.consumer_only && (inputs.documentation_only || !inputs.development_tools_only) }}
     name: DocC / Swift 6.2
     runs-on: macos-26-intel
     timeout-minutes: 15

@@ -18,7 +18,7 @@ checkout may be required. Preserve historical validation records as history.
 2. Make the change with tests. Add newly passing specification example IDs to
    `Tests/SetzerSpecTests/Resources/baseline.json` in the same commit. Never
    remove a protected example to hide a regression.
-3. Run `swift test`; after changes to the repository tools, also run
+3. Run `swift test` for library changes; after changes to the repository tools, run
    `swift test --package-path Tools/SetzerTools`. For speed-relevant changes,
    prepare the benchmark build/list and follow the measurement instructions
    in [performance measurements](Docs/Development.md#performance-measurements),
@@ -38,7 +38,7 @@ checkout may be required. Preserve historical validation records as history.
    hosted-runner allocation failures. The optional Apple-target matrix still
    cross-builds every declared architecture; native Intel tests do not establish
    ARM runtime behavior.
-   To repeat only the six documentation builds and frozen API check after
+   To repeat only the seven documentation builds and frozen API check after
    unchanged runtime sources are qualified, use `-f documentation_only=true`.
    This mode takes precedence over the development-tool inputs. Documentation
    uses the same Intel/Xcode 26.2 image to avoid ARM runner allocation failures.
@@ -49,8 +49,16 @@ checkout may be required. Preserve historical validation records as history.
    no SDK. Include it with `development_tools=true` for the final release source.
    Add `-f release_consumer=true` to run the independent public-HTTPS consumer
    in Debug/Release on the existing library macOS/Linux lanes. Manual branch
-   runs pin the exact checked-out revision; the release workflow enables this
-   check for stable tags and requires the exact package version instead.
+   runs pin the exact checked-out revision. Releases first verify complete
+   six-job main qualification of the exact tag commit through the Actions API,
+   then call `consumer_only=true` with `consumer_tag=vMAJOR.MINOR.PATCH`. That
+   mode runs fresh exact-version clients; manual rehearsals additionally test
+   repository tools in Debug/Release. The mode
+   omits repeated library, DocC, Apple and development-tool checks. To rehearse
+   without creating a tag/draft/publication, dispatch `ci.yml --ref <branch>
+   -f consumer_only=true -f consumer_tag=v1.3.0`. Rehearsal tooling must still
+   have a runtime identity/client compatible with the selected published tag.
+   Missing evidence, API errors, skipped steps or partial reruns fail closed.
    Its nine public-API groups extend the retained own WP25c consumer with WP12
    services and WP13 Markdown conversion;
    dependency/cache/configuration paths are separate from the source checkout,

@@ -6,6 +6,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: release-${{ github.ref }}
@@ -33,12 +34,20 @@ jobs:
           git merge-base --is-ancestor HEAD origin/main
           swift run --package-path Tools/SetzerTools setzer-tools release-version "$RELEASE_TAG"
 
+      - name: Require complete main qualification of this exact commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          swift run --package-path Tools/SetzerTools setzer-tools release-qualification \
+            --commit "$(git rev-parse HEAD)" --output "$RUNNER_TEMP/main-qualification.json"
+
   checks:
     name: Release checks
     needs: validate
     uses: ./.github/workflows/ci.yml
     with:
-      release_consumer: true
+      consumer_only: true
+      consumer_tag: ${{ github.ref_name }}
 
   draft:
     name: Create source-only release draft

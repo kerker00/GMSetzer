@@ -6,11 +6,15 @@ let usage = """
 
     Commands:
       release-version <tag>          require a SemVer tag, matching runtime identity and final notes
+      release-qualification --commit <sha> [--run-id <id>] [--output <file>]
+                                     verify complete exact-commit main CI through GitHub
+      release-consumer --revision <sha> [--version <version>] --output <new-dir>
+                                     run isolated anonymous-HTTPS Debug/Release consumers
       lint-ledger [--summary]        check the GMSetzer Lint reference ledger
       reference-catalogues <dir> [--fetch] [--write-receipt <date>]
                                      compare the ledger with the pinned upstream catalogues
       build-docs [--output-dir <dir>] [--jobs <n>]
-                                     build all six DocC archives with warnings as errors
+                                     build all seven DocC archives with warnings as errors
       check-api --graph-dir <dir> [--baseline <file>] [--write-baseline]
                                      check the frozen 1.0 source API
       parse-budget <results.md> [--baseline <results.md> --max-regression-percent <p>]
@@ -108,6 +112,22 @@ func execute(_ arguments: [String]) async throws -> Int32 {
     guard let command = arguments.dropFirst().first else { throw ToolError(usage) }
     let rest = arguments.dropFirst(2)
     switch command {
+    case "release-qualification":
+        let parsed = try Arguments(rest, valued: ["--commit", "--run-id", "--output"], flags: [])
+        guard parsed.positional.isEmpty else { throw ToolError("unexpected qualification argument") }
+        let runID: Int?
+        if let value = parsed.options["--run-id"] {
+            guard let number = Int(value), number > 0 else { throw ToolError("run ID must be positive") }
+            runID = number
+        } else { runID = nil }
+        let receipt = try ReleaseQualification.verify(commit: parsed.required("--commit"), runID: runID)
+        if let output = parsed.options["--output"] { try Files.create(receipt.formatted(), at: output) }
+        print(receipt.formatted(), terminator: "")
+    case "release-consumer":
+        let parsed = try Arguments(rest, valued: ["--revision", "--version", "--output"], flags: [])
+        guard parsed.positional.isEmpty else { throw ToolError("unexpected consumer argument") }
+        try ReleaseConsumer.run(root: Repository.root(), revision: parsed.required("--revision"),
+                                version: parsed.options["--version"], output: Paths.absolute(parsed.required("--output")))
     case "release-version":
         let parsed = try Arguments(rest, valued: [], flags: [])
         guard parsed.positional.count == 1 else { throw ToolError("release-version needs exactly one tag") }
