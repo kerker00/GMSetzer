@@ -1,10 +1,12 @@
 # Release pipeline efficiency
 
 **Status: WP-R1 merged through [PR #100](https://github.com/kerker00/GMSetzer/pull/100)
-as `3767540`; bounded WP-R2 implementation is on `feature/exact-build-caches`.** The owner confirmed this sequence on
+as `3767540`; bounded WP-R2 merged through [PR #102](https://github.com/kerker00/GMSetzer/pull/102)
+as `60e9599`.** The owner confirmed this sequence on
 23 December 2026 after publishing 1.3.0. This package changes release
-orchestration, not Markdown behavior. Future WP-R2 work uses a separate feature
-branch/PR; the owner merges. Existing release tags and their workflow/source
+orchestration, not Markdown behavior. The accepted `6bb1c34` tree matches the merge
+exactly; its contained branch is retired. Further cache/parallelism work needs
+a separate feature branch/PR and owner merge. Existing release tags and their workflow/source
 evidence remain unchanged.
 
 ## Observed cost

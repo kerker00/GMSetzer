@@ -93,9 +93,10 @@ and the four workflow-profile conditions pass locally. See the
 [qualification record](Plans/release-1.4-writer-completeness.md#qualification--23-december-2026)
 for exact scopes, cancelled preparation runs, artifact hashes; subsequent main/tag/publication evidence is in the release record. No new benchmark/device-runtime proof is claimed.
 
-### Release pipeline — WP-R2 feature branch
+### Release pipeline — WP-R2 merged
 
-`feature/exact-build-caches` adds exact native library/repository-tool build
+[PR #102](https://github.com/kerker00/GMSetzer/pull/102), merged as `60e9599`,
+adds exact native library/repository-tool build
 caches and a focused `repository_tools_only` Debug/Release profile. Compiler,
 OS/architecture/image, SDK/Xcode, tracked paths/modes, source/test/manifest bytes
 and workflow recipe participate in keys. There are no prefix restores; all
@@ -113,7 +114,8 @@ observed step timings, not guaranteed full-release speedups. Temporary Git
 fixtures verify key invalidation and reproduce the old annotated-tag collision;
 the corrected private-ref fetch passes all four 1.4 version clients. See the
 [pipeline plan](Plans/release-pipeline-efficiency.md#wp-r2-measurements--23-december-2026)
-for exact sources and retained raw evidence. The owner merges this branch.
+for exact sources and retained raw evidence. The accepted `6bb1c34` tree matches
+the merge exactly; the contained feature branch is retired and main is active.
 Native cold/warm CI51441645945 at `193f273` passes 725 library/spec tests per
 OS/mode, 131 tool Debug tests, four eleven-group revision clients and seven
 DocC/API catalogs. Library Debug+Release step time is 497 → 34 s on Linux and
@@ -144,7 +146,7 @@ exact tagged notes, stable flags and zero uploaded assets. See the
 workflow/tool inputs remain unchanged from `8f0c793`; publication documentation
 does not move the tag. WP-R1 qualification reuse merged through
 [PR #100](https://github.com/kerker00/GMSetzer/pull/100) as `3767540`; the 1.3 tag
-retains its original workflow. WP-R2 is implemented on `feature/exact-build-caches` for owner review. See the
+retains its original workflow. WP-R2 merged through [PR #102](https://github.com/kerker00/GMSetzer/pull/102) as `60e9599`. See the
 [pipeline plan](Plans/release-pipeline-efficiency.md).
 
 WP13.1–3 merged via [PR #99](https://github.com/kerker00/GMSetzer/pull/99) as

@@ -1,8 +1,10 @@
 # GMSetzer 1.5 — validated document transformations
 
 **Status: planned following the owner's agreed sequence on 23 December 2026.**
-Publish 1.4 and finish the bounded WP-R2 cache change first. This plan defines
-scope and acceptance; it does not claim an implemented or published 1.5 API.
+The prerequisites are complete: 1.4.0 is published and bounded WP-R2 merged
+through [PR #102](https://github.com/kerker00/GMSetzer/pull/102) as `60e9599`.
+WP15.1 is the next implementation package. This plan defines scope and
+acceptance; it does not claim an implemented or published 1.5 API.
 
 ## Goal and boundaries
 
