@@ -38,6 +38,12 @@ editing, general mutable tree access and original-token repair are outside scope
 - Metadata selection on combination: refuse multiple document-level front-matter
   inputs by default; an explicit caller choice may select one. No YAML/TOML
   decoder or silent object merge follows from serialization support.
+- Internal fragment links and explicit IDs need a declared combination policy.
+  Preserve decoded destinations by default; do not silently invent slug rules or
+  repair links from inferred headings. Callers may supply an explicit mapping;
+  ambiguous identities must be reported or refused under the chosen policy.
+- Opaque custom nodes and raw HTML need explicit retain/refuse behavior. Never
+  rewrite hidden destinations or heading-like text inside an opaque payload.
 - Origin mappings identify old snapshots/nodes, not fabricated Markdown offsets
   in the new output. Imported HTML/page coordinates stay adapter metadata.
 

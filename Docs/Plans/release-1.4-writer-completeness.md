@@ -1,12 +1,12 @@
 # GMSetzer 1.4 — self-contained Markdown output
 
 **Status: implemented and qualified; merged through
-[PR #101](https://github.com/kerker00/GMSetzer/pull/101) as `8d66c13`. Release
-remains pending. Owner agreed sequence on 23 December 2026.** The prerequisite
+[PR #101](https://github.com/kerker00/GMSetzer/pull/101) as `8d66c13`. Published as 1.4.0. Owner agreed sequence on 23 December 2026.** The prerequisite
 release-qualification reuse package merged through
 [PR #100](https://github.com/kerker00/GMSetzer/pull/100) as `3767540`. The implementation is on main; the contained feature branch is retired.
-Runtime identity is prepared as the
-unpublished 1.4.0 candidate; the latest published version remains 1.3.0.
+Runtime identity and the latest stable source-only release are 1.4.0.
+See the [release record](../Validation/Release/1.4.0.md) for exact-main qualification,
+immutable tag, failed automatic tag run and successful targeted recovery.
 
 ## Scope
 
@@ -90,12 +90,15 @@ cancelled during fixture/payload/escaping refinement and do not qualify anything
 Full raw logs, API snapshot, shell fixtures, run metadata and a SHA-256 manifest
 stay in ignored `.artifacts/1.4/`.
 
-## Remaining release gates
+## Publication qualification
 
-The implementation is merged. Complete exact-commit
-six-job main qualification (including development tools/listings), owner tag
-approval, exact-version tagged clients, source archives/draft metadata and owner
-publication approval remain. The published stable release is still 1.3.0.
+Published as [1.4.0](https://github.com/kerker00/GMSetzer/releases/tag/v1.4.0).
+Complete main CI51435959080 qualifies exact `f495f51`; targeted tagged recovery
+CI51442338527 verifies all four eleven-group version clients after the original
+tag-fetch collision. The [release record](../Validation/Release/1.4.0.md) retains
+both successful and failed scopes plus byte-verified source archives and public
+metadata. Existing tag/workflow evidence is unchanged.
+
 No benchmark sampling, new Linux aarch64 run, minimum-OS/device runtime or OCR/
 consumer UI acceptance is claimed. SDK builds do not establish device runtime
 behavior. The separate parser-throughput branch is outside this scope.

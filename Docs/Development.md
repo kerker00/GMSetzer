@@ -54,10 +54,10 @@ raw logs stay in ignored `.artifacts/cleanup`.
 
 ## Current state
 
-### 1.4 — self-contained Markdown output (merged, unreleased)
+### 1.4 — self-contained Markdown output (published)
 
 Merged through [PR #101](https://github.com/kerker00/GMSetzer/pull/101) as
-`8d66c13`, qualified and prepared as the unpublished 1.4.0 candidate. Owned block
+`8d66c13` and published as [1.4.0](https://github.com/kerker00/GMSetzer/releases/tag/v1.4.0). Owned block
 subtree, section and heading-handle output
 includes bounded transitive/cyclic footnote dependencies. Explicit independent
 writer flags cover existing front matter, footnotes, math, alerts and callouts;
@@ -65,8 +65,14 @@ matching reparsing verifies payloads and references. Source-free metadata is
 supported; source-backed selection/provenance contracts and CommonMark/GFM
 writer defaults remain unchanged. The old writer initializer is preserved.
 
-Runtime identity and notes are prepared as the unpublished 1.4.0 candidate.
-Published stable remains 1.3.0. See the [1.4 plan](Plans/release-1.4-writer-completeness.md)
+Runtime identity and latest stable source-only release are 1.4.0.
+Exact-main CI51435959080 passes all six jobs at `f495f51`; the immutable tag
+retains that source. The first automatic tag run fails on checkout/annotated-tag
+ref collision. Corrected manual tagged CI51442338527 passes the same live main
+qualification and four eleven-group exact-version consumers without repeating
+library/SDK suites. Source archives match all 483 files/bytes; public notes, flags
+and latest selection are verified. See the [release record](Validation/Release/1.4.0.md),
+[1.4 plan](Plans/release-1.4-writer-completeness.md)
 and [conversion contracts](MarkdownConversion.md) for boundaries and evidence.
 The independent consumer grows from nine to eleven API groups. No new syntax,
 OCR engine, external runtime dependency or Foundation import is introduced.
@@ -85,13 +91,44 @@ Library/test/client bytes are unchanged from `67d75e0`; the targeted consumer
 run skips already qualified suites/SDK builds. Six Bash 3.2 guard/argument cases
 and the four workflow-profile conditions pass locally. See the
 [qualification record](Plans/release-1.4-writer-completeness.md#qualification--23-december-2026)
-for exact scopes, cancelled preparation runs, artifact hashes and remaining
-six-job main/tag/publication gates. No new benchmark/device-runtime proof is claimed.
+for exact scopes, cancelled preparation runs, artifact hashes; subsequent main/tag/publication evidence is in the release record. No new benchmark/device-runtime proof is claimed.
+
+### Release pipeline — WP-R2 feature branch
+
+`feature/exact-build-caches` adds exact native library/repository-tool build
+caches and a focused `repository_tools_only` Debug/Release profile. Compiler,
+OS/architecture/image, SDK/Xcode, tracked paths/modes, source/test/manifest bytes
+and workflow recipe participate in keys. There are no prefix restores; all
+original test commands still execute. Independent consumers remain fresh and
+consumer-only runs never restore source-build caches. The six-job release
+qualification policy is unchanged. Development-tool/DocC/Apple caching and
+runner parallelism remain outside this bounded package.
+
+At `365f420`, [CI51444160921](https://github.com/kerker00/GMSetzer/actions/runs/51444160921)
+passes final-key cold and warm runs on macOS Intel / Swift 6.2.3 and Linux
+x86_64 / Swift 6.2.0: 132 repository-tool tests in both configurations per host
+and attempt. Debug+Release step time falls from 73 to 4 s on Linux and 271 to
+22 s on macOS, with warm restoration adding 2/14 s respectively. These are
+observed step timings, not guaranteed full-release speedups. Temporary Git
+fixtures verify key invalidation and reproduce the old annotated-tag collision;
+the corrected private-ref fetch passes all four 1.4 version clients. See the
+[pipeline plan](Plans/release-pipeline-efficiency.md#wp-r2-measurements--23-december-2026)
+for exact sources and retained raw evidence. The owner merges this branch.
+Native cold/warm CI51441645945 at `193f273` passes 725 library/spec tests per
+OS/mode, 131 tool Debug tests, four eleven-group revision clients and seven
+DocC/API catalogs. Library Debug+Release step time is 497 → 34 s on Linux and
+1,105 → 237 s on macOS, with warm restoration adding 2/44 s. This earlier recipe
+predates the conservative path/mode-key tightening; cached paths, normalization
+and library commands are unchanged. Final-key/tool-test qualification is recorded
+separately above. Library/test/manifest/API/spec inputs match published 1.4.0;
+no execution is claimed at a later descriptive-only head.
+The [1.5 transformation plan](Plans/release-1.5-document-transformations.md)
+is included as planned work; no 1.5 runtime API is introduced.
 
 ### 1.3 — Markdown writing and HTML input (published)
 
 **Published, 23 December 2026:** [GMSetzer 1.3.0](https://github.com/kerker00/GMSetzer/releases/tag/v1.3.0)
-is the latest stable source-only release, published at `2026-12-23T15:52:34Z`.
+is the previous stable source-only release, published at `2026-12-23T15:52:34Z`.
 Annotated `v1.3.0` targets `ca7d15866df606966b7610583f2e0e3c03fb2199`;
 tag object `43ba99bcf784ab6dae75ca2a6189113c3f93afb0`. Full exact-main
 [CI51363272767](https://github.com/kerker00/GMSetzer/actions/runs/51363272767)
@@ -107,7 +144,7 @@ exact tagged notes, stable flags and zero uploaded assets. See the
 workflow/tool inputs remain unchanged from `8f0c793`; publication documentation
 does not move the tag. WP-R1 qualification reuse merged through
 [PR #100](https://github.com/kerker00/GMSetzer/pull/100) as `3767540`; the 1.3 tag
-retains its original workflow. WP-R2 remains planned. See the
+retains its original workflow. WP-R2 is implemented on `feature/exact-build-caches` for owner review. See the
 [pipeline plan](Plans/release-pipeline-efficiency.md).
 
 WP13.1–3 merged via [PR #99](https://github.com/kerker00/GMSetzer/pull/99) as
@@ -5588,8 +5625,8 @@ section writer and writing coverage for existing front matter, footnotes, math,
 alerts and callouts. The [1.4 delivery plan](Plans/release-1.4-writer-completeness.md)
 defines four work packages, selection/dependency rules, matching reparse grammar,
 strict/refusal behavior and release gates. Implementation merged through [PR #101](https://github.com/kerker00/GMSetzer/pull/101)
-as `8d66c13`, with integrated acceptance recorded in the plan. Exact-main
-release qualification, owner tag approval and publication remain pending.
+as `8d66c13` and is published as 1.4.0. Exact-main qualification, targeted tagged
+recovery and publication are recorded in the [release record](Validation/Release/1.4.0.md).
 
 **Done when:** selected output is self-contained, resolves necessary reference/
 footnote dependencies deterministically and preserves its decoded meaning after
@@ -5603,20 +5640,27 @@ wikilinks, heading IDs/classes, definition lists, highlight, superscript/subscri
 spoiler/inserted spans, smart punctuation and emoji. Source-splice editing still
 requires its own invalidation contract. OCR/scan/PDF engines remain later adapters.
 
-### 1.5 and later — reusable document extensions
+### 1.5 — validated document transformations (planned)
 
-**Goal:** add further document structures only for demonstrated use cases.
+The owner agreed this next scope on 23 December 2026 after 1.4 and the bounded
+WP-R2 cache work. The [delivery plan](Plans/release-1.5-document-transformations.md)
+defines heading hierarchy changes, pure link/image destination mapping and
+combining selected content with dependency reconciliation. Shared preflight,
+budgets, reports and origin mappings come first; transforms return new validated
+source-free snapshots without changing inputs or inventing source coordinates.
+No runtime implementation or acceptance is claimed yet. HTML and later scan
+adapters can use the same cleanup path; OCR/PDF decoding and resource I/O stay
+in adapters. Source-splice editing requires a separate invalidation contract.
 
+### 1.6 and later — reusable document extensions
+
+Further structures need demonstrated use cases and separate acceptance.
 Candidates include attributed/fenced containers, block directives with named
-arguments, additional annotation/query conveniences and coherent optional
-profiles assembled from individually tested extensions. Wikilink embeds need
-a separate syntax/content-resolution design; they do not follow automatically
-from link support.
-
-**Done when:** nested/projected source ownership, interaction with existing
-extensions, caller-controlled resource handling and rendering fallbacks are
-specified and tested. Profile names do not imply compatibility with every
-external dialect feature.
+arguments, additional annotations and coherent optional syntax profiles.
+Wikilink embeds require a separate content-resolution design. Nested/projected
+source ownership, extension interactions, caller-controlled resource handling
+and rendering fallbacks must be specified before implementation. Profile names
+do not imply compatibility with every external dialect feature.
 
 ### Feature expansion priorities after the 1.0 release
 
@@ -5628,10 +5672,10 @@ public contract. All implementation and tests must be independently authored.
 | Priority | Candidate | Boundary |
 | --- | --- | --- |
 | Published (1.2) / Next | Typed traversal and link/image queries; additional summary adapters separately | WP12.2/3 supply text metrics and typed queries with subtree skipping and early stop; consumer summaries remain adapters |
-| Published (1.3) / Implemented on 1.4 branch | Public Markdown writer; subtree and existing-extension coverage next | See [1.3 plan](Plans/release-1.3-markdown-writer.md) and [contracts](MarkdownConversion.md) |
-| Later (1.5+) | Heading links/slugs and safe Markdown attributes | Separate content links from existing source anchors; sanitize attribute selection |
+| Published (1.3/1.4) | Public Markdown writer, self-contained selections and existing-extension writing | See [1.3 plan](Plans/release-1.3-markdown-writer.md) and [contracts](MarkdownConversion.md) |
+| Later (1.6+) | Heading links/slugs and safe Markdown attributes | Separate content links from existing source anchors; sanitize attribute selection |
 | Published (1.2) / Next | Deterministic service size/work budgets; parser checkpoints separately | All four WP12 services are bounded; parser checkpoint design remains separate and callbacks remain a trust boundary |
-| Later (1.5+) | Definition lists and additional opt-in math delimiters | Preserve CommonMark/GFM defaults and exact provenance |
+| Later (1.6+) | Definition lists and additional opt-in math delimiters | Preserve CommonMark/GFM defaults and exact provenance |
 | Published (1.2) | Public sections, source-mapped text/metrics, typed traversal/queries and protected source partitions | All four packages merged via PR #96; see [release plan](Plans/release-1.2-document-services.md) |
 | Next | Additional renderer source maps and consumer-neutral analysis beyond WP12.1–4 | 1.2 already covers text/source provenance; further analysis needs a demonstrated gap |
 | Separate product: GMSetzerCLI | Agent commands, versioned structured output, terminal output, context packing, presets and MCP | CLI-owned contracts and milestones; new Markdown semantics still belong in the library first |
