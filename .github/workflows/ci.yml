@@ -272,8 +272,8 @@ jobs:
         run: |
           set -euo pipefail
           [[ "$CONSUMER_TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
-          git fetch --no-tags origin "refs/tags/$CONSUMER_TAG:refs/tags/$CONSUMER_TAG"
-          revision="$(git rev-parse "refs/tags/$CONSUMER_TAG^{commit}")"
+          git fetch --no-tags origin "refs/tags/$CONSUMER_TAG:refs/gmsetzer/consumer-tag"
+          revision="$(git rev-parse "refs/gmsetzer/consumer-tag^{commit}")"
           swift run --package-path Tools/SetzerTools setzer-tools release-qualification --commit "$revision"
       - name: Test independent public-HTTPS consumer in Debug and Release
         if: ${{ inputs.release_consumer || inputs.consumer_only }}
@@ -287,7 +287,7 @@ jobs:
           consumer_version=""
           if [[ "$CONSUMER_ONLY" == true && -n "$CONSUMER_TAG" ]]; then
             [[ "$CONSUMER_TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]] || exit 1
-            revision="$(git rev-parse "refs/tags/$CONSUMER_TAG^{commit}")"
+            revision="$(git rev-parse "refs/gmsetzer/consumer-tag^{commit}")"
             consumer_version="${CONSUMER_TAG#v}"
           elif [[ "$CONSUMER_ONLY" == true ]]; then
             # Untagged revision checks are manual branch work, never release qualification.

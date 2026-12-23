@@ -209,3 +209,16 @@ unchanged.
 Acceptance is pending real cold/warm runs on both native hosts; no timing benefit
 is claimed yet. Apple parallelism and development-tool caching remain separate,
 measured follow-ups rather than implicit changes to runner capacity or installs.
+
+
+### Annotated-tag checkout correction
+
+The first real 1.4 tag run exposed a different Git condition from a branch
+rehearsal: checkout fetches the peeled release commit into its local tag ref.
+Fetching the remote annotated tag back into that ref fails with `would clobber
+existing tag`. The consumer gate now fetches into a private
+`refs/gmsetzer/consumer-tag` ref and resolves that ref in both steps. It neither
+forces nor deletes the checkout tag. An own local Git integration fixture
+executes the actual workflow fetch/revision lines for annotated and lightweight
+remote tags, retaining the existing local peeled tag; the old recipe fails the
+annotated case. Release tags are never rewritten to repair orchestration.
