@@ -62,7 +62,7 @@ internal func chargeMarkdownPayload(_ value: SyntaxValue, depth: Int, bytes: ino
 
 internal func markdownFrontMatter(_ document: Document, at index: Int) throws -> (String, String) {
     guard case .custom(FrontMatter.kind, .block, let attrs) = document.nodes[index].data,
-          document.nodes[index].firstChild == nil, Set(attrs.keys).isSubset(of: ["format", "content"]),
+          document.nodes[index].firstChild == nil, attrs.count <= 2, Set(attrs.keys).isSubset(of: ["format", "content"]),
           case .string(let format) = attrs["format"], format == "yaml" || format == "toml" else {
         throw ConversionStop.refused
     }
@@ -106,7 +106,7 @@ internal func markdownFootnotes(_ document: Document, control: inout ConversionC
 internal func markdownFootnoteLabel(_ node: Node) throws -> String {
     guard case .custom(let kind, let role, let attrs) = node.data,
           (kind == Footnotes.definitionKind && role == .block) || (kind == Footnotes.referenceKind && role == .inline),
-          Set(attrs.keys).isSubset(of: kind == Footnotes.referenceKind ? ["label", "number", "occurrence"] : ["label", "number"]),
+          attrs.count <= 3, Set(attrs.keys).isSubset(of: kind == Footnotes.referenceKind ? ["label", "number", "occurrence"] : ["label", "number"]),
           case .string(let label) = attrs["label"], !label.isEmpty, label.utf8.count <= 3996,
           label.unicodeScalars.count <= 999 else { throw ConversionStop.refused }
     for key in ["number", "occurrence"] where attrs[key] != nil {

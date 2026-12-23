@@ -59,15 +59,18 @@ selection, refusal and generated-payload rules.
 
 ## Qualification
 
-Local macOS arm64 / Swift 6.4.2 Debug and Release runs pass 709 library tests
+Initial macOS arm64 / Swift 6.4.2 Debug and Release runs pass 709 library tests
 plus 14 specification/corpus tests (723 total). Final focused tests additionally
-cover the last callout/dollar-boundary refinements and the optional-extension
+cover callout/dollar-boundary refinements and aggregate parsed-front-matter
+payload accounting and the optional-extension
 profile against all 1,324 specification inputs, with no writer refusals and stable
 normalization. Seven DocC catalogs pass with warnings as errors; the frozen 1.0
 and archived 1.3 API comparisons pass at 1,841 source declarations (15 additive).
 All 130 SetzerMarkdown declarations have source comments. Runtime identity/final
 notes validate for v1.4.0. Swift 6.2 macOS/Linux public-consumer/Apple checks are
-pending. Exact final source, outcomes and remaining release gates will be
-recorded here before PR.
+pending. Preliminary runs 51418757364 and 51419108423 were deliberately
+cancelled while correcting the consumer's GFM fixture and tightening payload
+accounting; neither is qualification evidence. Exact final source, outcomes and
+remaining release gates will be recorded here before PR.
 Raw logs stay in ignored `.artifacts/1.4/`; no benchmarks or publication are part
 of this implementation task.

@@ -121,7 +121,7 @@ public struct MarkdownWriter: Sendable {
             var payloadBytes = 0
             for (index, node) in document.nodes.enumerated() {
                 try engine.control.tick()
-                let strings: [String]
+                var strings: [String]
                 switch node.data {
                 case .text(let s), .code(let s), .htmlInline(let s): strings = [s]
                 case .codeBlock(let info, let literal): strings = [info ?? "", literal]
@@ -129,6 +129,9 @@ public struct MarkdownWriter: Sendable {
                 case .link(let destination, let title), .image(let destination, let title): strings = [destination, title ?? ""]
                 case .custom(_, _, let attributes):
                     strings = document.customLeafFallbacks[index].map { [$0] } ?? []
+                    if node.kind == FrontMatter.kind, options.extensions.contains(.frontMatter), attributes["content"] == nil {
+                        strings.append(try markdownFrontMatter(document, at: index).1)
+                    }
                     for (key, value) in attributes {
                         try chargeMarkdownPayload(.string(key), depth: 0, bytes: &payloadBytes, control: &engine.control)
                         try chargeMarkdownPayload(value, depth: 0, bytes: &payloadBytes, control: &engine.control)

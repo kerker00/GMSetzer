@@ -149,6 +149,9 @@ struct MarkdownWriterExtensionTests {
             let result = MarkdownWriter(options: .init(extensions: .all), limits: limits).write(document)
             #expect(result.status == .limited && result.markdown == nil)
         }
+        let repeated = Self.parser().parse("---\nkey: " + String(repeating: "a", count: 20) + "\n---\n\n[r][r][r]\n\n[r]: " + String(repeating: "d", count: 30) + "\n")
+        #expect(repeated.source.count < 110)
+        #expect(MarkdownWriter(options: .init(extensions: .all), limits: .init(maximumInputBytes: 110)).write(repeated).status == .limited)
         let result = MarkdownWriter(options: .init(extensions: .footnotes), limits: .init(maximumDiagnostics: 0))
             .write(Self.parser().parse("A[^a]\n\n[^a]: One\n\n[^A]: Two\n"))
         #expect(result.status == .refused && result.report.diagnosticCount > 0 && !result.report.diagnosticsComplete)
