@@ -50,6 +50,7 @@ struct MarkdownWriterTests {
         #expect(fallback.markdown == "kept\n")
         #expect(fallback.status == .completeWithLoss && fallback.report.lossCount == 1)
         #expect(fallback.report.diagnostics.first?.range == nil)
+        #expect(MarkdownWriter(mode: .bestEffort, limits: .init(maximumInputBytes: 2)).write(tree).status == .limited)
     }
 
     @Test func refusesUnrepresentableTreesAndBoundsWork() throws {
