@@ -39,6 +39,8 @@ public struct MarkdownWriterOptions: Sendable, Hashable {
         /// Preserve semantic soft breaks without prose reflow.
         case preserveSoftBreaks
     }
+    /// Independently enabled existing extension grammars. Empty preserves 1.3 defaults.
+    public var extensions: MarkdownWriterExtensions
     /// Grammar selected for emission and verification.
     public var flavor: Flavor
     /// Minimum list continuation width; actual width also accommodates marker.
@@ -62,13 +64,24 @@ public struct MarkdownWriterOptions: Sendable, Hashable {
                 orderedDelimiter: OrderedDelimiter = .period, incrementOrderedMarkers: Bool = true,
                 fence: Fence = .backtick, minimumFenceLength: Int = 3, finalNewline: Bool = true,
                 wrapping: Wrapping = .preserveSoftBreaks) {
+        self.extensions = []
         self.flavor = flavor; self.indentation = indentation; self.bullet = bullet
         self.orderedDelimiter = orderedDelimiter; self.incrementOrderedMarkers = incrementOrderedMarkers
         self.fence = fence; self.minimumFenceLength = minimumFenceLength
         self.finalNewline = finalNewline; self.wrapping = wrapping
     }
-    internal var valid: Bool { (2...4).contains(indentation) && (3...128).contains(minimumFenceLength) }
-    internal var parser: MarkdownParser { MarkdownParser(profile: flavor == .gfm ? .gfm : .commonMark) }
+    /// Select deterministic spelling with explicit existing extension grammars.
+    public init(flavor: Flavor = .commonMark, indentation: Int = 2, bullet: Bullet = .dash,
+                orderedDelimiter: OrderedDelimiter = .period, incrementOrderedMarkers: Bool = true,
+                fence: Fence = .backtick, minimumFenceLength: Int = 3, finalNewline: Bool = true,
+                wrapping: Wrapping = .preserveSoftBreaks, extensions: MarkdownWriterExtensions) {
+        self.init(flavor: flavor, indentation: indentation, bullet: bullet,
+            orderedDelimiter: orderedDelimiter, incrementOrderedMarkers: incrementOrderedMarkers,
+            fence: fence, minimumFenceLength: minimumFenceLength, finalNewline: finalNewline, wrapping: wrapping)
+        self.extensions = extensions
+    }
+    internal var valid: Bool { (2...4).contains(indentation) && (3...128).contains(minimumFenceLength) && extensions.subtracting(.all).isEmpty }
+    internal var parser: MarkdownParser { extensionParser }
 }
 
 /// Writes validated trees and verifies the result by structural reparsing.
@@ -86,12 +99,16 @@ public struct MarkdownWriter: Sendable {
                 limits: ConversionLimits = .init()) {
         self.options = options; self.mode = mode; self.limits = limits
     }
-    /// Only complete results expose Markdown. Custom nodes are refused in strict
-    /// mode; best effort keeps their child content or explicit plain-text fallback.
+    /// Only complete results expose Markdown. Explicitly enabled existing
+    /// extensions retain their semantics; other custom nodes refuse in strict
+    /// mode or use reported child/plain-text fallbacks in best effort.
     public func write(_ document: Document,
                       cancellation: @escaping @Sendable () -> Bool = { false }) -> MarkdownWriteResult {
-        var engine = MarkdownEmission(document: document, options: options,
-            control: ConversionControl(mode: mode, limits: limits, stage: .markdownWriter, cancellation: cancellation))
+        writeDocument(document, control: ConversionControl(mode: mode, limits: limits, stage: .markdownWriter, cancellation: cancellation))
+    }
+
+    internal func writeDocument(_ document: Document, control: ConversionControl) -> MarkdownWriteResult {
+        var engine = MarkdownEmission(document: document, options: options, control: control)
         do {
             guard limits.valid, options.valid else {
                 try engine.control.note("writer.invalid-options", "Invalid writer options or limits.", action: .refused)
@@ -110,7 +127,12 @@ public struct MarkdownWriter: Sendable {
                 case .codeBlock(let info, let literal): strings = [info ?? "", literal]
                 case .htmlBlock(let block): strings = [block.literal]
                 case .link(let destination, let title), .image(let destination, let title): strings = [destination, title ?? ""]
-                case .custom: strings = document.customLeafFallbacks[index].map { [$0] } ?? []
+                case .custom(_, _, let attributes):
+                    strings = document.customLeafFallbacks[index].map { [$0] } ?? []
+                    for (key, value) in attributes {
+                        try chargeMarkdownPayload(.string(key), depth: 0, bytes: &payloadBytes, control: &engine.control)
+                        try chargeMarkdownPayload(value, depth: 0, bytes: &payloadBytes, control: &engine.control)
+                    }
                 default: strings = []
                 }
                 for string in strings {
@@ -120,6 +142,7 @@ public struct MarkdownWriter: Sendable {
                     try engine.control.tick(count)
                 }
             }
+            if options.extensions.contains(.footnotes) { _ = try markdownFootnotes(document, control: &engine.control) }
             if !document.diagnostics.isEmpty {
                 try engine.control.note("writer.input-diagnostics", "Input parse has diagnostics.", action: .simplified)
             }
@@ -129,9 +152,12 @@ public struct MarkdownWriter: Sendable {
             try engine.check(output)
             try engine.control.tick(output.utf8.count)
             let reparsed = options.parser.parse(output)
-            guard reparsed.diagnostics.isEmpty else { throw ConversionStop.refused }
-            let actual = try SemanticModel.nodes(reparsed, control: &engine.control)
-            let expected = try SemanticModel.nodes(document, replacements: engine.replacements, control: &engine.control)
+            guard reparsed.diagnostics.isEmpty else {
+                try engine.control.note("writer.reparse-diagnostics", "Output reparsing did not complete without diagnostics.", action: .refused)
+                throw ConversionStop.refused
+            }
+            let actual = try SemanticModel.nodes(reparsed, options: options, control: &engine.control)
+            let expected = try SemanticModel.nodes(document, replacements: engine.replacements, options: options, control: &engine.control)
             guard actual == expected else {
                 try engine.control.note("writer.semantic-mismatch", "Output cannot preserve this tree's semantics.", action: .refused)
                 throw ConversionStop.refused
@@ -176,19 +202,24 @@ internal struct MarkdownEmission {
         }
     }
     mutating func children(_ index: Int, depth: Int, inline: Bool = false,
-                           emphasisDepth: Int = 0, tight: Bool = false) throws -> String {
+                           emphasisDepth: Int = 0, tight: Bool = false, excluding: Int? = nil) throws -> String {
         var output = ""
         var text = ""
         var previousWasList = false
         var alternateList = false
-        for child in document.children(of: index) {
+        var afterMath = false
+        for child in document.children(of: index) where child != excluding {
             if inline, case .text(let literal) = document.nodes[child].data {
                 try enter(child, depth + 1)
                 try control.tick(literal.utf8.count)
-                text += literal
+                if afterMath, let first = literal.utf8.first, (48...57).contains(first) {
+                    output += "&#\(first);"
+                    text += String(decoding: literal.utf8.dropFirst(), as: UTF8.self)
+                } else { text += literal }
+                if !literal.isEmpty { afterMath = false }
                 continue
             }
-            if !text.isEmpty { output += escapeMarkdownText(text); text = "" }
+            if !text.isEmpty { output += escape(text); text = "" }
             let isList = document.nodes[child].kind == .list
             alternateList = isList && previousWasList ? !alternateList : false
             let value = try inline ? self.inline(child, depth: depth + 1, emphasisDepth: emphasisDepth, parentKind: document.nodes[index].kind)
@@ -199,10 +230,14 @@ internal struct MarkdownEmission {
                 try check(output)
             }
             if document.nodes[child].kind != .referenceDefinition { previousWasList = isList }
+            afterMath = document.nodes[child].kind == Math.inlineKind && options.extensions.contains(.math)
         }
-        if !text.isEmpty { output += escapeMarkdownText(text) }
+        if !text.isEmpty { output += escape(text) }
         try check(output)
         return output
+    }
+    func escape(_ text: String) -> String {
+        escapeMarkdownText(text, math: options.extensions.contains(.math))
     }
     mutating func unsupported(_ index: Int, depth: Int, inline: Bool) throws -> String {
         try control.note("writer.unsupported-node", "Custom syntax has no Markdown serialization.", action: .simplified,
@@ -211,7 +246,7 @@ internal struct MarkdownEmission {
         if descendants.isEmpty {
             let text = document.customLeafFallbacks[index] ?? ""
             replacements[index] = inline ? .text(text) : .paragraph(text)
-            return escapeMarkdownText(text)
+            return escape(text)
         }
         replacements[index] = .children
         return try children(index, depth: depth, inline: inline)
@@ -291,7 +326,9 @@ internal struct MarkdownEmission {
                 }
             }
             return lines.joined(separator: "\n")
-        case .custom: return try unsupported(index, depth: depth, inline: false)
+        case .custom:
+            if let value = try extensionBlock(index, depth: depth) { return value }
+            return try unsupported(index, depth: depth, inline: false)
         default: throw ConversionStop.refused
         }
     }
@@ -300,7 +337,7 @@ internal struct MarkdownEmission {
         switch document.nodes[index].data {
         case .text(let text):
             try control.tick(text.utf8.count)
-            return escapeMarkdownText(text)
+            return escape(text)
         case .softBreak: return "\n"
         case .hardBreak: return "\\\n"
         case .code(let text):
@@ -320,13 +357,15 @@ internal struct MarkdownEmission {
             let titlePart = title.map { " \"" + escapeAttribute($0, title: true) + "\"" } ?? ""
             return (image ? "!" : "") + "[" + label + "](<" + escapeAttribute(destination, title: false) + ">" + titlePart + ")"
         case .htmlInline(let raw): return raw
-        case .custom: return try unsupported(index, depth: depth, inline: true)
+        case .custom:
+            if let value = try extensionInline(index) { return value }
+            return try unsupported(index, depth: depth, inline: true)
         default: throw ConversionStop.refused
         }
     }
 }
 
-internal func escapeMarkdownText(_ text: String) -> String {
+internal func escapeMarkdownText(_ text: String, math: Bool = false) -> String {
     var output = ""
     let scalars = Array(text.unicodeScalars)
     var lineStart = true
@@ -337,7 +376,9 @@ internal func escapeMarkdownText(_ text: String) -> String {
         let startsOrderedMarker = (n == 46 || n == 41) && (1...9).contains(leadingDigits) && (next == 32 || next == 9)
         let wwwDot = n == 46 && offset >= 3 && String(String.UnicodeScalarView(scalars[(offset - 3)..<offset])).lowercased() == "www"
         let protocolColon = n == 58 && next == 47
-        if n == 9 || n == 10 || n == 13 || n == 0 {
+        if math && n == 36 {
+            output += "\\$"
+        } else if n == 9 || n == 10 || n == 13 || n == 0 {
             output += "&#\(n);"
         } else if "\\`*_[]<>~&|#@!".unicodeScalars.contains(scalar) || startsOrderedMarker || wwwDot || protocolColon ||
             (lineStart && (n == 45 || n == 43 || n == 61)) {
@@ -411,7 +452,7 @@ internal enum SemanticModel {
         case node(NodeData, [Value])
     }
     static func nodes(_ document: Document, replacements: [Int: Replacement] = [:],
-                      control: inout ConversionControl) throws -> [Value] {
+                      options: MarkdownWriterOptions = .init(), control: inout ConversionControl) throws -> [Value] {
         func visit(_ index: Int, depth: Int, control: inout ConversionControl) throws -> [Value] {
             try control.tick()
             guard depth <= control.limits.maximumDepth else { throw ConversionStop.limited }
@@ -435,7 +476,7 @@ internal enum SemanticModel {
             }
             if !pendingText.isEmpty { children.append(.node(.text(pendingText), [])) }
             if replacements[index] != nil { return children }
-            var data = document.nodes[index].data
+            var data = try markdownSemanticData(document, at: index, options: options, control: &control)
             switch data {
             case .referenceDefinition: return []
             case .list(let attrs):

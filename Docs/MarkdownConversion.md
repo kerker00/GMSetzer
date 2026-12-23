@@ -1,10 +1,15 @@
-# Markdown writing and HTML import — 1.3
+# Markdown writing, selections and HTML import
 
 Merged into main via [PR #99](https://github.com/kerker00/GMSetzer/pull/99)
 as `d285409`, now published as [1.3.0](Releases/1.3.0.md). Import
 `SetzerMarkdown` directly or use the `GMSetzer` umbrella. The new seventh
 library product has only in-package dependencies, uses no Foundation and
 performs no file, process or network access.
+
+
+**Unreleased 1.4:** `feature/1.4-self-contained-markdown` adds owned subtree/
+section output and opt-in writing of existing front matter, footnotes, math,
+alerts and callouts. These additions are not in the published 1.3.0 tag.
 
 ## Write an existing document
 
@@ -53,14 +58,104 @@ An unrepresentable generated tree is refused even in best effort; partial or
 semantically unverified Markdown is never exposed. For example, a generated
 fenced-code literal without its required terminal LF cannot be preserved.
 
-Custom syntax (including optional math, footnotes, front matter and admonitions)
-is not claimed to have writer support in 1.3. Strict mode refuses it. Best effort
-uses explicit custom leaf text or compatible child content and reports loss;
-mixed-role structures that cannot form valid Markdown still refuse. Raw HTML
+With the unchanged default options, optional/custom syntax still refuses in
+strict mode. Best effort uses explicit custom leaf text or compatible children
+with loss reports; structures that cannot form verified Markdown still refuse.
+Existing extensions can now be explicitly enabled as described below. Raw HTML
 in an existing Markdown AST is retained verbatim: writing is serialization, not
 sanitization. Consumers rendering it must retain their normal HTML trust policy.
 Existing Markdown link/image destinations also retain their decoded semantic
 values; importing foreign HTML and rendering HTML have separate safe-URL policies.
+
+## Select a subtree or section — unreleased 1.4
+
+```swift
+let services = DocumentServices(document)
+if let section = services.sections().value?.sections.first {
+    let body = writer.write(services, section: section,
+        includeHeading: false, includeSubsections: true)
+    let headingOnly = writer.write(services, subtree: section.heading)
+    let wholeSection = writer.write(services, sectionStartingAt: section.heading)
+}
+```
+
+Handles must belong to this exact `DocumentServices` view. Copying that view
+preserves ownership; a new view over identical bytes, a new parse or a changed
+snapshot cannot reuse its handles. A root subtree selects the complete document.
+Other subtree roots must be standalone blocks; inlines, individual list items,
+table rows and cells refuse with `writer.selection-context`. No arbitrary byte
+range becomes an independently valid Markdown selection.
+
+A section consists of its heading and following siblings in the same container,
+ending before the next heading of equal/lower level. Excluding subsections stops
+before any following heading. Flags independently control heading/subsection inclusion;
+an empty body writes an empty string. `sectionStartingAt:` takes an owned heading
+handle and works for generated trees and container headings as well. This does
+not change `DocumentServices.source(of:)` or invent original byte extraction
+ranges for generated/container sections.
+
+Resolved links/images stay inline, requiring no external reference definitions.
+Enabled footnotes include their transitively required definitions exactly once,
+in first-discovery order, retaining the original label spelling. Shared/cyclic
+references terminate; nested dependency roots are deduplicated. A dependency
+that encloses the requested subtree refuses (`writer.overlapping-dependency`).
+Footnote number/occurrence attributes are derived for the selected scope and
+ignored by the semantic comparison; definition content and label bindings are
+preserved. Duplicate normalized definition labels anywhere in the input refuse
+(`writer.ambiguous-footnote`), as do missing generated references. Definitions
+inside selected content stay present, including unused ones. Document metadata
+outside the selection is omitted; explicitly selected metadata must lead output.
+
+Selection admission applies source/node limits to the owning snapshot. Ownership,
+dependency traversal, copying, emission and verification share one cooperative
+work budget. Preparation refuses instead of exposing an incomplete closure.
+Findings refer to original node identities/ranges; generated content has no
+invented source coordinates. The input snapshot remains unchanged.
+
+## Write existing extensions — unreleased 1.4
+
+```swift
+let options = MarkdownWriterOptions(flavor: .gfm,
+    extensions: [.frontMatter, .footnotes, .math, .alerts, .callouts])
+let writer = MarkdownWriter(options: options)
+```
+
+Each flag is independent; `.all` selects all five. Unknown bits refuse. The old
+initializer and default empty selection remain available. Emission and reparse
+use the same built-in implementation/profile selection, without arbitrary
+third-party callbacks. These flags enable existing grammars, not new syntax.
+
+| Grammar | Preserved contract | Explicit refusals |
+| --- | --- | --- |
+| Front matter | YAML/TOML format and verbatim UTF-8 content, including CRLF/NUL | Invalid UTF-8, misplaced metadata, delimiter collisions or generated nonempty content without a final line terminator |
+| Footnotes | Raw labels, definition bodies and resolved dependency graph | Duplicate normalized labels, missing targets, invalid label grammar/payloads or enclosing dependencies |
+| Math | Inline/display/fenced format and exact opaque TeX | Unrepresentable whitespace/dollar/fence boundaries; generated multiline display without terminal LF or fenced TeX without required LF |
+| Alerts | Category and ordered body blocks | Malformed payloads or unrepresentable nesting |
+| Callouts | Type, fold, raw custom-title Markdown and its parsed children, ordered body | Invalid type/fold/title topology, multiline titles or inconsistent generated payloads |
+
+Text dollars are escaped when math is enabled. Digit text after inline math uses
+an entity to avoid the existing closing-delimiter digit restriction; decoded
+text is unchanged. Code and raw HTML retain their existing literal treatment.
+Math fence width grows for payload collisions. Display and fenced math formats
+remain distinct. Callouts emit lowercase types, retaining their distinction from
+uppercase alert markers when both grammars are enabled. Custom title spelling
+stays verbatim because the public callout payload exposes it.
+
+Generated custom nodes use the existing schemas: math `format`/`tex`; footnotes
+`label` with optional derived integer `number`/`occurrence`; alerts `type`;
+callouts `type`/`fold` and optional `title` plus a `callouts.title` block containing
+one paragraph. Normal tree roles/children must be valid. Unknown attributes on
+recognized payloads cannot silently disappear. Semantic verification includes
+extension attributes/children, opaque literals and footnote definitions, rather
+than using HTML equivalence as a surrogate.
+
+`GeneratedDocumentBuilder.appendFrontMatter(format:content:)` supplies a
+source-free metadata leaf with explicit `format`/`content` attributes. This
+representation is for writing, not original-byte `FrontMatter` source extraction.
+Source-backed nodes continue to use original source segments and must not
+substitute a generated `content` attribute. Recursive custom attributes and
+fallback strings are included in payload/depth/work accounting.
+
 
 ## Build without original Markdown
 
@@ -167,7 +262,7 @@ budgets. The caller controls scheduling. No partial buffer escapes on failure.
 ## Boundaries
 
 `mdsetzer format`, stdin/stdout, `--check`, previews, diffs, exit codes and safe
-overwriting belong to GMSetzerCLI. Optional subtree/section output (WP13.4) is
-deferred to 1.4; 1.3 writes complete validated documents. OCR, image/PDF decoding,
+overwriting belong to GMSetzerCLI. Version 1.3 writes complete validated
+documents; unreleased 1.4 adds the selections above. OCR, image/PDF decoding,
 layout recognition and provider integrations remain future adapters feeding the
 same generated-tree/writer path. No OCR engine or new authoring syntax is added.

@@ -1,10 +1,11 @@
 # GMSetzer 1.4 — self-contained Markdown output
 
-**Status: planned; owner agreed sequence on 23 December 2026.** The prerequisite
+**Status: implemented on `feature/1.4-self-contained-markdown`; integrated
+qualification and PR pending. Owner agreed sequence on 23 December 2026.** The prerequisite
 release-qualification reuse package merged through
-[PR #100](https://github.com/kerker00/GMSetzer/pull/100) as `3767540`. Implement
-this scope on a separate feature branch. Runtime identity remains 1.3.0 until
-release preparation.
+[PR #100](https://github.com/kerker00/GMSetzer/pull/100) as `3767540`. The implementation is isolated on the feature branch above.
+Runtime identity is prepared as the
+unpublished 1.4.0 candidate; the latest published version remains 1.3.0.
 
 ## Scope
 
@@ -49,4 +50,24 @@ APIs/default behavior. Execute library/spec tests in Debug/Release on macOS and
 Linux Swift 6.2, seven DocC catalogs, the frozen API guard, all seven declared
 Apple build variants and independent public consumers for the exact release
 commit. Extend the consumer fixture with subtree and extension-writing groups.
-Do not claim acceptance from this plan; no 1.4 source or tests are implemented yet.
+The implemented source includes `MarkdownWriterExtensions`, owned subtree,
+section and heading-handle overloads, bounded footnote closure, source-free front
+matter and extension-aware semantic verification. The old writer initializer and
+default empty extension selection remain available. No existing public enum cases
+or protected IDs change. See [contracts](../MarkdownConversion.md) for precise
+selection, refusal and generated-payload rules.
+
+## Qualification
+
+Local macOS arm64 / Swift 6.4.2 Debug and Release runs pass 709 library tests
+plus 14 specification/corpus tests (723 total). Final focused tests additionally
+cover the last callout/dollar-boundary refinements and the optional-extension
+profile against all 1,324 specification inputs, with no writer refusals and stable
+normalization. Seven DocC catalogs pass with warnings as errors; the frozen 1.0
+and archived 1.3 API comparisons pass at 1,841 source declarations (15 additive).
+All 130 SetzerMarkdown declarations have source comments. Runtime identity/final
+notes validate for v1.4.0. Swift 6.2 macOS/Linux public-consumer/Apple checks are
+pending. Exact final source, outcomes and remaining release gates will be
+recorded here before PR.
+Raw logs stay in ignored `.artifacts/1.4/`; no benchmarks or publication are part
+of this implementation task.

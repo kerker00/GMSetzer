@@ -54,6 +54,22 @@ raw logs stay in ignored `.artifacts/cleanup`.
 
 ## Current state
 
+### 1.4 — self-contained Markdown output (implementation branch)
+
+Implemented on `feature/1.4-self-contained-markdown`, pending integrated
+qualification and PR. Owned block subtree, section and heading-handle output
+includes bounded transitive/cyclic footnote dependencies. Explicit independent
+writer flags cover existing front matter, footnotes, math, alerts and callouts;
+matching reparsing verifies payloads and references. Source-free metadata is
+supported; source-backed selection/provenance contracts and CommonMark/GFM
+writer defaults remain unchanged. The old writer initializer is preserved.
+
+Runtime identity and notes are prepared as the unpublished 1.4.0 candidate.
+Published stable remains 1.3.0. See the [1.4 plan](Plans/release-1.4-writer-completeness.md)
+and [conversion contracts](MarkdownConversion.md) for boundaries and evidence.
+The independent consumer grows from nine to eleven API groups. No new syntax,
+OCR engine, external runtime dependency or Foundation import is introduced.
+
 ### 1.3 — Markdown writing and HTML input (published)
 
 **Published, 23 December 2026:** [GMSetzer 1.3.0](https://github.com/kerker00/GMSetzer/releases/tag/v1.3.0)
@@ -5553,7 +5569,8 @@ Markdown source ranges. This prepares reuse without promising an OCR feature.
 section writer and writing coverage for existing front matter, footnotes, math,
 alerts and callouts. The [1.4 delivery plan](Plans/release-1.4-writer-completeness.md)
 defines four work packages, selection/dependency rules, matching reparse grammar,
-strict/refusal behavior and release gates. This is planned, not implemented.
+strict/refusal behavior and release gates. Implementation is on
+`feature/1.4-self-contained-markdown`, with integrated acceptance pending.
 
 **Done when:** selected output is self-contained, resolves necessary reference/
 footnote dependencies deterministically and preserves its decoded meaning after
@@ -5592,7 +5609,7 @@ public contract. All implementation and tests must be independently authored.
 | Priority | Candidate | Boundary |
 | --- | --- | --- |
 | Published (1.2) / Next | Typed traversal and link/image queries; additional summary adapters separately | WP12.2/3 supply text metrics and typed queries with subtree skipping and early stop; consumer summaries remain adapters |
-| Published (1.3) / Planned (1.4) | Public Markdown writer; subtree and existing-extension coverage next | See [1.3 plan](Plans/release-1.3-markdown-writer.md) and [contracts](MarkdownConversion.md) |
+| Published (1.3) / Implemented on 1.4 branch | Public Markdown writer; subtree and existing-extension coverage next | See [1.3 plan](Plans/release-1.3-markdown-writer.md) and [contracts](MarkdownConversion.md) |
 | Later (1.5+) | Heading links/slugs and safe Markdown attributes | Separate content links from existing source anchors; sanitize attribute selection |
 | Published (1.2) / Next | Deterministic service size/work budgets; parser checkpoints separately | All four WP12 services are bounded; parser checkpoint design remains separate and callbacks remain a trust boundary |
 | Later (1.5+) | Definition lists and additional opt-in math delimiters | Preserve CommonMark/GFM defaults and exact provenance |
