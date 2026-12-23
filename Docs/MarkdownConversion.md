@@ -7,10 +7,11 @@ library product has only in-package dependencies, uses no Foundation and
 performs no file, process or network access.
 
 
-**Unreleased 1.4:** [PR #101](https://github.com/kerker00/GMSetzer/pull/101),
+**Published 1.4:** [PR #101](https://github.com/kerker00/GMSetzer/pull/101),
 merged as `8d66c13`, adds owned subtree/
 section output and opt-in writing of existing front matter, footnotes, math,
-alerts and callouts. These additions are not in the published 1.3.0 tag.
+alerts and callouts. These additions are in [1.4.0](Releases/1.4.0.md); see the
+[release record](Validation/Release/1.4.0.md).
 
 ## Write an existing document
 
@@ -68,7 +69,7 @@ sanitization. Consumers rendering it must retain their normal HTML trust policy.
 Existing Markdown link/image destinations also retain their decoded semantic
 values; importing foreign HTML and rendering HTML have separate safe-URL policies.
 
-## Select a subtree or section — unreleased 1.4
+## Select a subtree or section — 1.4
 
 ```swift
 let services = DocumentServices(document)
@@ -113,7 +114,7 @@ work budget. Preparation refuses instead of exposing an incomplete closure.
 Findings refer to original node identities/ranges; generated content has no
 invented source coordinates. The input snapshot remains unchanged.
 
-## Write existing extensions — unreleased 1.4
+## Write existing extensions — 1.4
 
 ```swift
 let options = MarkdownWriterOptions(flavor: .gfm,
@@ -266,6 +267,6 @@ budgets. The caller controls scheduling. No partial buffer escapes on failure.
 
 `mdsetzer format`, stdin/stdout, `--check`, previews, diffs, exit codes and safe
 overwriting belong to GMSetzerCLI. Version 1.3 writes complete validated
-documents; unreleased 1.4 adds the selections above. OCR, image/PDF decoding,
+documents; 1.4 adds the selections above. OCR, image/PDF decoding,
 layout recognition and provider integrations remain future adapters feeding the
 same generated-tree/writer path. No OCR engine or new authoring syntax is added.

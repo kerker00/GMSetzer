@@ -1,7 +1,7 @@
 # Release pipeline efficiency
 
 **Status: WP-R1 merged through [PR #100](https://github.com/kerker00/GMSetzer/pull/100)
-as `3767540`; WP-R2 remains planned.** The owner confirmed this sequence on
+as `3767540`; bounded WP-R2 implementation is on `feature/exact-build-caches`.** The owner confirmed this sequence on
 23 December 2026 after publishing 1.3.0. This package changes release
 orchestration, not Markdown behavior. Future WP-R2 work uses a separate feature
 branch/PR; the owner merges. Existing release tags and their workflow/source
@@ -50,7 +50,7 @@ After that gate, run only the release-specific checks: tag shape/ancestry,
 version and final notes; fresh anonymous-HTTPS exact-version consumers in
 Debug/Release on macOS and Linux; source ZIP/tar comparison and draft metadata.
 Keep the independent clients' clean resolution paths, disabled credentials and
-all nine current public API groups (eight in the historical 1.2 run). The observed client steps were about 4.1/1.8
+the then-nine 1.3 public API groups (now eleven in 1.4; eight in the historical 1.2 run). The observed client steps were about 4.1/1.8
 minutes; these are a starting point for measurement, not an end-to-end guarantee.
 Keep owner merge/tag/publication controls; do not introduce automatic publication.
 
@@ -181,3 +181,118 @@ in both modes. Qualified library/test/client bytes remain identical to `67d75e0`
 this workflow-only correction does not require repeating the passing 725-test
 OS/mode suites or seven Apple builds. Full exact-commit six-job main qualification
 still applies before tagging. See the [1.4 qualification](release-1.4-writer-completeness.md#qualification--23-december-2026).
+
+
+## WP-R2 implementation scope
+
+The first cache covers only the dependency-free root package and
+`Tools/SetzerTools` native builds. It excludes development-package dependencies,
+DocC and cross-SDK builds. Independent consumers retain fresh, separate paths;
+consumer-only runs never restore these caches. There are no prefix fallback
+keys. Every cached run executes its original test commands and validators.
+
+Keys include tracked paths/modes and source/test/manifest bytes, the workflow recipe, OS/architecture,
+hosted-image identity, absolute checkout path, full compiler/target information
+and, on macOS, Xcode plus SDK version/build. The pinned cache action is v6.1.0.
+A source, compiler, manifest, SDK or workflow change selects a different key.
+[GitHub cache scope](https://github.com/actions/cache#cache-scopes) still applies:
+a feature-branch hit does not promise a hit on main. Changed inputs and initial
+runs remain cold; cache eviction or image updates can also require rebuilding.
+CI alone normalizes tracked build-input mtimes to 2000-01-01 UTC so identical
+inputs can reuse products after a fresh checkout. Owner checkout mtimes are
+never changed. Build products are acceleration data, never release evidence.
+
+`repository_tools_only=true` runs repository-tool Debug/Release tests on both
+native hosts without library/DocC/Apple/development/consumer jobs. Its cache
+profile is distinct from full native testing. This focused mode cannot satisfy
+the unchanged six-job release qualification inventory. Tagged manual rehearsals
+retain their existing behavior. Default and full-main required step names stay
+unchanged.
+
+The final key recipe at `365f420` passes real cold/warm repository-tool runs on
+both native hosts; see the measurements below. Native library cache qualification
+is recorded separately at its exact source. Apple parallelism and development-tool
+caching remain measured follow-ups rather than implicit changes to runner capacity
+or installs. Adding package dependencies requires a reviewed pin/cache-input update;
+these two cached packages currently have no external dependencies.
+
+
+### Annotated-tag checkout correction
+
+The first real 1.4 tag run exposed a different Git condition from a branch
+rehearsal: checkout fetches the peeled release commit into its local tag ref.
+Fetching the remote annotated tag back into that ref fails with `would clobber
+existing tag`. The consumer gate now fetches into a private
+`refs/gmsetzer/consumer-tag` ref and resolves that ref in both steps. It neither
+forces nor deletes the checkout tag. An own local Git integration fixture
+executes the actual workflow fetch/revision lines for annotated and lightweight
+remote tags, retaining the existing local peeled tag; the old recipe fails the
+annotated case. Release tags are never rewritten to repair orchestration.
+
+
+### WP-R2 measurements — 23 December 2026
+
+[CI51444160921](https://github.com/kerker00/GMSetzer/actions/runs/51444160921)
+executes the final path/mode-aware workflow at `365f420709e96704d34b29225a287f531cbdc7a1`.
+Attempt 1 misses and saves both caches; attempt 2 reports exact hits. macOS Intel /
+Swift 6.2.3 and Linux x86_64 / Swift 6.2.0 each execute and pass all 132 repository-
+tool tests in 24 suites per Debug/Release configuration on both attempts.
+
+| Final repository-tool profile | Cold Debug + Release test steps | Warm Debug + Release test steps | Warm restore |
+| --- | --- | --- | --- |
+| Linux x86_64 | 21 + 52 s | 3 + 1 s | 2 s |
+| macOS Intel | 99 + 172 s | 18 + 4 s | 14 s |
+
+These are observed Actions step durations, including build/test startup and test
+execution, not benchmark samples or guaranteed future wall times. Warm SwiftPM
+build messages report 0.14 s per configuration on Linux and 0.62/0.36 s on macOS;
+all tests still execute. An earlier two-attempt rehearsal at `21b2777`
+(CI51442386047) also passes both hosts; its key predates tracked path/mode inclusion
+and is not evidence for the final key identity.
+
+The actual Bash 3.2 identity recipe is exercised in a temporary Git repository:
+rename-only, content, executable-mode and manifest changes produce distinct keys
+even with the same supplied content digest. All 24 workflow scripts parse under
+Bash 3.2. Profile/required-step inspection preserves the complete six-job gate;
+consumer-only cache steps are excluded. Compiler/SDK/image values are explicitly
+fingerprinted, but no alternate toolchain/SDK installation or cross-version hit
+is claimed. No library/runtime/manifest/spec/API source changes are introduced.
+
+Raw logs, metadata, identity fixtures, timings and SHA-256 manifest remain ignored
+under `.artifacts/ci-r2/`. The independent exact-version recovery at `21b2777`
+(CI51442338527) passes all four 1.4.0 consumers and 132 tool tests per native
+configuration without restoring source-build caches. The [1.4 release record](../Validation/Release/1.4.0.md)
+retains the original failed tag run and successful equivalent manual checks.
+
+
+### Native library profile
+
+[CI51441645945](https://github.com/kerker00/GMSetzer/actions/runs/51441645945)
+compares cold and warm attempts at `193f2736381082f6675ac28cefce9d1e3b94746b`.
+Both native hosts execute 725 library/spec tests in 87 suites per Debug/Release
+configuration and 131 repository-tool Debug tests. Each attempt also builds all
+seven DocC catalogs, passes the 1,841-declaration frozen API check and executes
+four isolated revision clients with eleven groups each. All executed jobs pass.
+Apple/development jobs are intentionally omitted for this cache validation;
+existing release qualification retains its original scope.
+
+| Library Debug + Release test steps | Cold | Warm | Warm restore |
+| --- | --- | --- | --- |
+| Linux x86_64 / Swift 6.2.0 | 143 + 354 s | 27 + 7 s | 2 s |
+| macOS Intel / Swift 6.2.3 | 483 + 622 s | 193 + 44 s | 44 s |
+
+These observations precede the private tag-ref fixture and tracked-path/mode
+key tightening. The final change narrows eligible identity only; cached paths,
+mtime normalization and native library/test commands remain unchanged. Root
+library/test/manifest/API/spec bytes match the released 1.4 source. The added
+132nd repository-tool test and the final identity are separately qualified by
+CI51444160921 above. Final descriptive documentation does not relabel execution
+as occurring at its later head. No cross-version/branch cache hit is inferred.
+
+The full 1.4 main baseline still has 22m54s of Apple builds and a macOS development
+job with 18m30s tests/builds plus 3m27s listings. This first native cache does not
+remove those full-release bottlenecks. Subsequent changes need separate graph/
+runner/cost measurements; no extra parallelism or dependency caching is implicit.
+
+Retained WP-R2 evidence manifest SHA-256:
+`84026ee78b4b91efa2af858aaf77501983579d380ececb58410263956813dbb7`.

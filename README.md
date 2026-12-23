@@ -24,29 +24,26 @@ runtime package dependencies, with support for Apple platforms and Linux.
 Developed by **Markus Müller** with assistance from **Claude (Anthropic)**
 and **Codex (OpenAI)**.
 
-**GMSetzer 1.3.0 is published.** See the [stable release](https://github.com/kerker00/GMSetzer/releases/tag/v1.3.0)
-and [1.3 notes](Docs/Releases/1.3.0.md) for scope and documented limits.
+**GMSetzer 1.4.0 is published.** See the [stable release](https://github.com/kerker00/GMSetzer/releases/tag/v1.4.0),
+[1.4 notes](Docs/Releases/1.4.0.md) and [verified release record](Docs/Validation/Release/1.4.0.md).
 
-**New in 1.3:** [PR #99](https://github.com/kerker00/GMSetzer/pull/99) adds
-`SetzerMarkdown` for a public CommonMark/GFM writer,
-generated trees, HTML documents/fragments, structured conversion reports and
-caller-controlled links/images. See [conversion contracts](Docs/MarkdownConversion.md)
-and [1.3 notes](Docs/Releases/1.3.0.md). See the [verified release record](Docs/Validation/Release/1.3.0.md).
-
-**Unreleased 1.4:** owned subtree/section Markdown output, required footnote
+**New in 1.4:** owned subtree/section Markdown output, required footnote
 dependencies and opt-in writing of existing front matter, footnotes, math, alerts
 and callouts. See the [1.4 plan](Docs/Plans/release-1.4-writer-completeness.md)
-and [conversion contracts](Docs/MarkdownConversion.md). The published version
-remains 1.3.0.
+and [conversion contracts](Docs/MarkdownConversion.md).
+
+The `SetzerMarkdown` product introduced in 1.3 supplies the CommonMark/GFM writer,
+generated trees, HTML documents/fragments, structured conversion reports and
+caller-controlled links/images. CLI I/O and OCR remain separate adapters.
 
 ## Quickstart
 
 ### Installation
 
-Use Swift Package Manager with the published `1.3.0` release:
+Use Swift Package Manager with the published `1.4.0` release:
 
 ```swift
-.package(url: "https://github.com/kerker00/GMSetzer.git", from: "1.3.0")
+.package(url: "https://github.com/kerker00/GMSetzer.git", from: "1.4.0")
 ```
 
 Add `.product(name: "GMSetzer", package: "GMSetzer")` to your target.
@@ -66,10 +63,10 @@ let html = HTMLRenderer().render(document)
 | --- | --- |
 | Swift | 6.2 or later |
 | Apple deployment floors | macOS 15 · iOS 18 · visionOS 2 |
-| Linux | Current 1.3 qualification on x86_64; [1.0 also verified aarch64](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/Release/1.0.0.md#native-platform-builds-after-publication-23-november-2026) |
+| Linux | Current 1.4 qualification on x86_64; [1.0 also verified aarch64](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/Release/1.0.0.md#native-platform-builds-after-publication-23-november-2026) |
 
 Declared deployment floors and SDK builds are separate from minimum-OS/device
-runtime proof. See the [release checks](Docs/Validation/Release/1.3.0.md) and
+runtime proof. See the [release checks](Docs/Validation/Release/1.4.0.md) and
 [1.x source-compatibility policy](Docs/README.md#source-compatibility).
 
 ## Features
@@ -166,8 +163,8 @@ and the [release decision](Docs/Plans/release-1.1-readiness.md).
 
 ## Documentation
 
-[Package guide](Docs/README.md) · [1.3 release notes](Docs/Releases/1.3.0.md) ·
-[Release checks](Docs/Validation/Release/1.3.0.md) · [Development and roadmap](Docs/Development.md)
+[Package guide](Docs/README.md) · [1.4 release notes](Docs/Releases/1.4.0.md) ·
+[Release checks](Docs/Validation/Release/1.4.0.md) · [Development and roadmap](Docs/Development.md)
 
 ### GMSetzer 1.2 — portable document services
 
