@@ -200,8 +200,8 @@ requires separate owner authorization under the normal release checklist.
 
 ## Exclusions and next action
 
-No additional authoring syntax (1.3), Markdown writer/tree mutation (1.4), HTML
-input, input streaming, incremental parsing, production parallel-lint integration
+No additional authoring syntax, Markdown writer/tree mutation, HTML input,
+input streaming, incremental parsing, production parallel-lint integration
 or new optimization campaign is included. Additional lint rules require a
 separate demonstrated gap; agent presets and terminal commands live outside
 this library. The library version and CLI milestones remain independent.
@@ -210,3 +210,7 @@ this library. The library version and CLI milestones remain independent.
 immutable tagging and owner-authorized publication. Consumers can now adopt the
 tested 1.2.0 tag and implement their own selectors, structured output and CLI
 adapters. The library version and CLI milestones remain independent.
+
+**Subsequent planning, 23 December 2026:** the [1.3 plan](release-1.3-markdown-writer.md)
+now prioritizes the public Markdown writer and HTML input. Additional syntax and
+general transformations move to 1.4 or later; the completed 1.2 scope is unchanged.

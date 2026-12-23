@@ -1,6 +1,6 @@
 # GMSetzer package guide
 
-This is the current usage and source-contract guide for the six library products.
+This is the current usage and source-contract guide for the library products.
 For requirements, architecture, roadmap, validation and publication, read
 [Development](Development.md). The [DocC catalog](../Sources/GMSetzer/GMSetzer.docc/GMSetzer.md)
 provides task guides and individual symbol references.
@@ -28,6 +28,17 @@ container-section refusal, opaque-content policies, completeness and limits.
 These APIs are in the published 1.2.0 tag. See [1.2 notes](Releases/1.2.0.md)
 and the [release record](Validation/Release/1.2.0.md). Existing examples below
 continue to use preserved 1.x APIs.
+
+## 1.3 feature branch — Markdown writing and HTML input
+
+The new `SetzerMarkdown` product implements CommonMark/GFM writing, generated
+trees and HTML-to-tree-to-Markdown conversion on the feature branch. See
+[conversion contracts and examples](MarkdownConversion.md) and the
+[delivery plan](Plans/release-1.3-markdown-writer.md). Published 1.2.0 does not
+contain these APIs. Structured reports, strict/best-effort modes, HTML fragments
+and caller-controlled links/images are included. Section/subtree output is
+deferred to 1.4. File handling, `--check`, previews and controlled overwriting
+remain consumer responsibilities; OCR/layout recognition remains future adapter work.
 
 ## Installation and quick start
 
@@ -87,7 +98,10 @@ inputs; correctness/platform/API CI is separate from performance acceptance.
 
 All six public library products remain supported: `GMSetzer`, `SetzerSyntax`,
 `SetzerParser`, `SetzerExtensions`, `SetzerHTML` and `SetzerAnalysis`.
-`GMSetzer` continues re-exporting the five lower-level modules. None acquires
+The 1.3 branch adds `SetzerMarkdown`, re-exported by `GMSetzer`, as a seventh
+product without altering the existing six source contracts.
+`GMSetzer` preserves the five existing lower-level exports and additionally
+re-exports `SetzerMarkdown`. None acquires
 a runtime dependency, platform UI framework, file/network access or consumer
 checkout requirement. Swift 6.2 and the existing declared Apple deployment
 minimums (macOS 15, iOS 18, visionOS 2) are the declared 1.0 floor; Linux remains

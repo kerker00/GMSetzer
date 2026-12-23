@@ -7,7 +7,7 @@ import Foundation
 /// still need review. The release baseline is not an assertion that 1.0 has
 /// been published.
 public enum PublicAPI {
-    public static let modules = ["GMSetzer", "SetzerSyntax", "SetzerParser", "SetzerExtensions", "SetzerHTML", "SetzerAnalysis"]
+    public static let modules = ["GMSetzer", "SetzerSyntax", "SetzerParser", "SetzerExtensions", "SetzerHTML", "SetzerAnalysis", "SetzerMarkdown"]
     public static let baselinePath = "Docs/API/1.0.0.json"
 
     public struct Entry: Equatable, Sendable {
@@ -253,6 +253,6 @@ public enum PublicAPI {
                 throw ToolError((errors + details(baseline: recorded, current: current)).joined(separator: "\n"))
             }
         }
-        return "Public API check: \(current.reduce(0) { $0 + $1.symbols.count }) source declarations across six modules."
+        return "Public API check: \(current.reduce(0) { $0 + $1.symbols.count }) source declarations across \(modules.count) modules."
     }
 }

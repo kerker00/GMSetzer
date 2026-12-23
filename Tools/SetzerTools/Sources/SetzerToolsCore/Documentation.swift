@@ -1,12 +1,12 @@
 import Foundation
 
-/// Builds all six DocC archives with the installed Swift and DocC tools.
+/// Builds all library DocC archives with the installed Swift and DocC tools.
 ///
 /// No DocC plugin or third-party package dependency is added to the library;
 /// Swift Package Index injects its own documentation plugin when hosting these
 /// catalogs. All generated files stay under the selected output directory.
 public enum Documentation {
-    public static let modules = ["SetzerSyntax", "SetzerParser", "SetzerExtensions", "SetzerHTML", "SetzerAnalysis", "GMSetzer"]
+    public static let modules = ["SetzerSyntax", "SetzerParser", "SetzerExtensions", "SetzerHTML", "SetzerAnalysis", "SetzerMarkdown", "GMSetzer"]
 
     public typealias Runner = ([String]) throws -> Void
 
@@ -90,7 +90,7 @@ public enum Documentation {
             ]
         }
         try Files.write(JSON.object(summary).formatted(), to: Paths.join(output, "coverage.json"))
-        return ["Built six DocC archives with warnings treated as errors."] + summary.members.map { module, counts in
+        return ["Built \(modules.count) DocC archives with warnings treated as errors."] + summary.members.map { module, counts in
             "\(module): \(counts["public_symbols"]!.int!) public symbols, \(counts["without_source_comment"]!.int!) without source comments"
         }
     }

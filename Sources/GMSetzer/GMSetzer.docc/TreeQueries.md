@@ -51,6 +51,8 @@ namespaces and token ownership. A source edit needs a fresh parse or a correctly
 rebuilt snapshot; existing node indices and positions cannot be reused blindly.
 
 The 1.0 query surface supports these use cases without requiring a visitor
-protocol. Public visitor/rewriter conveniences and a Markdown writer remain
-possible additive extensions after 1.0; they do not imply automatic source
-editing, lossless formatting or incremental reparsing.
+protocol; 1.2 adds public typed traversal/query services. The 1.3 branch adds
+the public Markdown writer and source-free builder described in
+<doc:MarkdownOutput>. General rewriter conveniences remain later work.
+Writing does not imply automatic source editing, original-byte preservation
+or incremental reparsing.

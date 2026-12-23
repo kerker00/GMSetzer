@@ -5,7 +5,7 @@ Parse Markdown into a source-positioned Swift tree and render HTML with safe def
 ## Overview
 
 GMSetzer implements CommonMark and GitHub Flavored Markdown, with independently
-selected front matter, footnotes, math, alerts and callouts. All six library
+selected front matter, footnotes, math, alerts and callouts. All seven library
 products use Swift's standard library and have no external runtime dependencies.
 Use Swift 6.2 or later, on macOS 15+, iOS 18+, visionOS 2+, or Linux.
 
@@ -42,6 +42,7 @@ input snapshot; direct plan application remains atomic.
 - <doc:EditorIntegration>
 - <doc:TreeQueries>
 - <doc:Compatibility>
+- <doc:MarkdownOutput>
 
 ### HTML convenience and composition
 - ``MarkdownHTML``

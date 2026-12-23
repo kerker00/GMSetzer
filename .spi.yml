@@ -8,3 +8,4 @@ builder:
         - SetzerExtensions
         - SetzerHTML
         - SetzerAnalysis
+        - SetzerMarkdown

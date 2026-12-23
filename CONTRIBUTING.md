@@ -44,20 +44,21 @@ checkout may be required. Preserve historical validation records as history.
    uses the same Intel/Xcode 26.2 image to avoid ARM runner allocation failures.
    For release qualification, add `-f apple_targets=true` to build all seven
    declared macOS/iOS/visionOS architecture/device/simulator variants with the
-   existing Xcode 26.2 SDKs. This independent optional job builds all six library
+   existing Xcode 26.2 SDKs. This independent optional job builds all library
    modules at the deployment floors; it runs no device or simulator and installs
    no SDK. Include it with `development_tools=true` for the final release source.
    Add `-f release_consumer=true` to run the independent public-HTTPS consumer
    in Debug/Release on the existing library macOS/Linux lanes. Manual branch
    runs pin the exact checked-out revision; the release workflow enables this
    check for stable tags and requires the exact package version instead.
-   Its eight public-API groups extend the retained own WP25c consumer with WP12 services;
+   Its nine public-API groups extend the retained own WP25c consumer with WP12
+   services and WP13 Markdown conversion;
    dependency/cache/configuration paths are separate from the source checkout,
    and Git credentials plus SwiftPM netrc/keychain lookups are disabled.
 4. Follow [feature-docs](.claude/skills/feature-docs/SKILL.md) to update the
    affected documentation with the implementation, including milestone,
    contract and validation changes.
-   Build all six DocC catalogs with `swift run --package-path Tools/SetzerTools setzer-tools build-docs`.
+   Build all seven DocC catalogs with `swift run --package-path Tools/SetzerTools setzer-tools build-docs`.
    Check the frozen 1.0 source API with `swift run --package-path Tools/SetzerTools setzer-tools check-api
    --graph-dir .build/documentation/symbolgraph`. Review behavioural/default/identifier
    changes separately; never regenerate the compatibility baseline to hide a break.

@@ -64,7 +64,7 @@ jobs:
           swift --version
           xcodebuild -version
           xcodebuild -showsdks
-      - name: Build all six modules for each deployment variant
+      - name: Build all library modules for each deployment variant
         env:
           APPLE_BUILD_ROOT: ${{ runner.temp }}/gmsetzer-apple-targets
         run: |
