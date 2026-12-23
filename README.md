@@ -18,34 +18,34 @@
 </div>
 
 CommonMark and GitHub Flavored Markdown, safe-default HTML, exact source
-positions and configurable native linting. Seven library products on main, no external
+positions and configurable native linting. Seven library products, no external
 runtime package dependencies, with support for Apple platforms and Linux.
 
 Developed by **Markus Müller** with assistance from **Claude (Anthropic)**
 and **Codex (OpenAI)**.
 
-**GMSetzer 1.2.0 is published.** See the [stable release](https://github.com/kerker00/GMSetzer/releases/tag/v1.2.0)
-and [1.2 notes](Docs/Releases/1.2.0.md) for scope and documented limits.
+**GMSetzer 1.3.0 is published.** See the [stable release](https://github.com/kerker00/GMSetzer/releases/tag/v1.3.0)
+and [1.3 notes](Docs/Releases/1.3.0.md) for scope and documented limits.
 
-**1.3 merged on main:** [PR #99](https://github.com/kerker00/GMSetzer/pull/99) adds
+**New in 1.3:** [PR #99](https://github.com/kerker00/GMSetzer/pull/99) adds
 `SetzerMarkdown` for a public CommonMark/GFM writer,
 generated trees, HTML documents/fragments, structured conversion reports and
 caller-controlled links/images. See [conversion contracts](Docs/MarkdownConversion.md)
-and [1.3 notes](Docs/Releases/1.3.0.md). This is not a published 1.3 tag.
+and [1.3 notes](Docs/Releases/1.3.0.md). See the [verified release record](Docs/Validation/Release/1.3.0.md).
 
 ## Quickstart
 
 ### Installation
 
-Use Swift Package Manager with the published `1.2.0` release:
+Use Swift Package Manager with the published `1.3.0` release:
 
 ```swift
-.package(url: "https://github.com/kerker00/GMSetzer.git", from: "1.2.0")
+.package(url: "https://github.com/kerker00/GMSetzer.git", from: "1.3.0")
 ```
 
 Add `.product(name: "GMSetzer", package: "GMSetzer")` to your target.
-Individual products are available for syntax, parsing, extensions, HTML and analysis;
-main additionally provides the forthcoming 1.3 Markdown conversion product.
+Individual products are available for syntax, parsing, extensions, HTML, analysis
+and Markdown conversion.
 
 ### Usage
 
@@ -60,10 +60,10 @@ let html = HTMLRenderer().render(document)
 | --- | --- |
 | Swift | 6.2 or later |
 | Apple deployment floors | macOS 15 · iOS 18 · visionOS 2 |
-| Linux | Current 1.2 qualification on x86_64; [1.0 also verified aarch64](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/Release/1.0.0.md#native-platform-builds-after-publication-23-november-2026) |
+| Linux | Current 1.3 qualification on x86_64; [1.0 also verified aarch64](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/Release/1.0.0.md#native-platform-builds-after-publication-23-november-2026) |
 
 Declared deployment floors and SDK builds are separate from minimum-OS/device
-runtime proof. See the [release checks](Docs/Validation/Release/1.2.0.md) and
+runtime proof. See the [release checks](Docs/Validation/Release/1.3.0.md) and
 [1.x source-compatibility policy](Docs/README.md#source-compatibility).
 
 ## Features
@@ -73,7 +73,7 @@ runtime proof. See the [release checks](Docs/Validation/Release/1.2.0.md) and
 | Parsing | CommonMark and GFM; all protected 652 CommonMark / 672 GFM examples | [GFM](Docs/README.md#gfm) |
 | Optional syntax | Selected front matter, footnotes, alerts, callouts and opaque TeX | [Extensions](Docs/README.md#optional-syntax) |
 | HTML | Safe defaults, renderer hooks and progressive structural output | [HTML](Docs/README.md#safe-html-and-hooks) |
-| Markdown conversion (1.3 on main) | Public writer, generated trees, HTML fragments/documents, typed loss reports and safe destination mapping | [Contracts](Docs/MarkdownConversion.md) |
+| Markdown conversion | Public writer, generated trees, HTML fragments/documents, typed loss reports and safe destination mapping | [Contracts](Docs/MarkdownConversion.md) |
 | Source services | Original UTF-8 bytes, optional tokens, UTF-16 conversion, tree/caret queries and outlines | [Coordinates](Docs/README.md#tree-and-source-coordinates) |
 | Linting | 168 native rule IDs plus three legacy rules; separate 53-rule markdownlint profile | [Analysis](Docs/README.md#analysis-and-suggested-fixes) |
 | Workspaces and edits | Supplied snapshots, link/metadata checks, generated-content validation and advisory multi-file fixes | [Workspaces](Docs/README.md#workspace-and-filename-rules) · [Fixes](Docs/README.md#batch-fix-planning-and-fix-all) |
@@ -160,8 +160,8 @@ and the [release decision](Docs/Plans/release-1.1-readiness.md).
 
 ## Documentation
 
-[Package guide](Docs/README.md) · [1.2 release notes](Docs/Releases/1.2.0.md) ·
-[Release checks](Docs/Validation/Release/1.2.0.md) · [Development and roadmap](Docs/Development.md)
+[Package guide](Docs/README.md) · [1.3 release notes](Docs/Releases/1.3.0.md) ·
+[Release checks](Docs/Validation/Release/1.3.0.md) · [Development and roadmap](Docs/Development.md)
 
 ### GMSetzer 1.2 — portable document services
 

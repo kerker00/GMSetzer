@@ -4,8 +4,9 @@ These additive services merged into main via [PR #96](https://github.com/kerker0
 at `0cf761e` and are available in the published 1.2.0 tag. They use the six existing library modules, no Foundation or runtime
 packages. Parse once and retain an immutable `DocumentServices` view. Existing
 parser/HTML/lint/fix defaults remain unchanged. Release-preparation PR #98
-merged runtime/provider identity 1.2.0 into main; latest published stable
-is 1.2.0. See the [1.2 release record](Validation/Release/1.2.0.md).
+merged runtime/provider identity 1.2.0 into main; these APIs are preserved in
+published 1.3.0. See the original [1.2 release record](Validation/Release/1.2.0.md)
+and current [1.3 release record](Validation/Release/1.3.0.md).
 
 ```swift
 import GMSetzer

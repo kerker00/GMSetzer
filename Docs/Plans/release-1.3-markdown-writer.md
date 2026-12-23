@@ -1,10 +1,13 @@
 # GMSetzer 1.3 — public Markdown writer and HTML input
 
-**Status:** WP13.1–3 implemented and qualified, merged into main via
+**Status:** published as [1.3.0](https://github.com/kerker00/GMSetzer/releases/tag/v1.3.0);
+WP13.1–3 implemented and qualified, merged into main via
 [PR #99](https://github.com/kerker00/GMSetzer/pull/99) as `d285409`. The contained
 feature branch is removed and the normal checkout is on main. Owner direction:
-23 December 2026. Published 1.2.0 remains unchanged; source identity 1.3.0 does
-not imply tagging/publication. This plan supersedes the former roadmap ordering: writing moves from
+23 December 2026. Annotated `v1.3.0` targets `ca7d158`; published at
+`2026-12-23T15:52:34Z`. The previous 1.2.0 tag remains unchanged. See the
+[release record](../Validation/Release/1.3.0.md) for final main/tag qualification
+and verified public archives. This plan supersedes the former roadmap ordering: writing moves from
 1.4 to 1.3, HTML input follows it in 1.3, and additional syntax/general tree
 transformations move to 1.4 or later.
 
@@ -306,9 +309,9 @@ Final descriptive documentation changes preserve the qualified runtime sources.
 PR #99 merged as `d285409`, with the same tree as accepted `68515a5`. Runtime
 Swift sources, Package.swift, tests, consumer and executable tooling remain
 byte-identical to qualified `8f0c793`; subsequent changes only reconcile
-descriptive documentation. No fresh merged-main or publication CI is claimed,
-and the earlier results retain their exact-source scope. Tagging/publication
-require the separate release procedure and owner authorization.
+descriptive documentation. The earlier results retain their exact-source scope;
+subsequent exact-main and tagged publication checks are recorded in the
+[1.3 release record](../Validation/Release/1.3.0.md).
 
 The protected 652 CommonMark and 672 GFM IDs pass without baseline changes.
 An additional writer check exercises all 1,324 examples under the selected full

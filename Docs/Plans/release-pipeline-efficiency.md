@@ -88,3 +88,17 @@ choose local and focused branch checks appropriate to the change; the complete
 exact-commit main gate remains mandatory. This avoids treating every descriptive
 commit as a fresh platform certification campaign. Record qualified inputs and
 never describe unexecuted tests as executed at a later documentation-only head.
+
+## 1.3 publication follow-up — 23 December 2026
+
+The owner again asked whether pre-PR checks had to be repeated. Runtime/test/
+workflow inputs were unchanged from accepted `8f0c793`; only descriptive docs
+and final notes changed. The unmodified checklist still required complete main
+CI51363272767 and tagged Release51369555903 at `ca7d158`. Both succeeded; no
+local full-suite repetition or new benchmark sampling was added. The
+[1.3 release record](../Validation/Release/1.3.0.md) retains exact scopes.
+
+The proposed reuse gate remains unimplemented and needs its own workflow PR.
+For the next implementation, update the expected inventory to **seven DocC
+catalogs and nine independent consumer groups** (six full main jobs); the
+1.2 timing table and its eight-group scope above remain historical evidence.

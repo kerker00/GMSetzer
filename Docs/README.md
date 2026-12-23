@@ -29,14 +29,14 @@ These APIs are in the published 1.2.0 tag. See [1.2 notes](Releases/1.2.0.md)
 and the [release record](Validation/Release/1.2.0.md). Existing examples below
 continue to use preserved 1.x APIs.
 
-## 1.3 merged — Markdown writing and HTML input
+## Markdown writing and HTML input — 1.3
 
 The new `SetzerMarkdown` product implements CommonMark/GFM writing, generated
 trees and HTML-to-tree-to-Markdown conversion, merged via
 [PR #99](https://github.com/kerker00/GMSetzer/pull/99) as `d285409`. See
 [conversion contracts and examples](MarkdownConversion.md) and the
-[delivery plan](Plans/release-1.3-markdown-writer.md). Published 1.2.0 does not
-contain these APIs. Structured reports, strict/best-effort modes, HTML fragments
+[delivery plan](Plans/release-1.3-markdown-writer.md). These APIs are in the
+published 1.3.0 tag; see the [release record](Validation/Release/1.3.0.md). Structured reports, strict/best-effort modes, HTML fragments
 and caller-controlled links/images are included. Section/subtree output is
 deferred to 1.4. File handling, `--check`, previews and controlled overwriting
 remain consumer responsibilities; OCR/layout recognition remains future adapter work.
@@ -48,8 +48,8 @@ visionOS 2; Linux is supported. The package has no runtime dependencies.
 `1.0.0` builds natively on Linux x86_64 and aarch64 (Ubuntu 24.04, CachyOS,
 Debian 13 on Raspberry Pi 5); see the [native build record](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/Release/1.0.0.md#native-platform-builds-after-publication-23-november-2026).
 GMSetzer `1.0.0` was the first stable source release. This guide describes the
-1.2 API and its preserved 1.x contracts; see [published releases](https://github.com/kerker00/GMSetzer/releases)
-for available versions, the [1.2 notes](Releases/1.2.0.md), and the
+1.3 API and its preserved 1.x contracts; see [published releases](https://github.com/kerker00/GMSetzer/releases)
+for available versions, the [1.3 notes](Releases/1.3.0.md), and the
 [release decision](Plans/release-1.1-readiness.md). Public execution is synchronous;
 unmet performance targets and partial large-prose reports are documented.
 Internal parallel prototypes are not a supported API.
@@ -58,10 +58,10 @@ from release publication.
 The [1.2 document-services plan](Plans/release-1.2-document-services.md) records
 the delivered scope; examples below also retain the existing 1.x contracts.
 
-GMSetzer 1.2.0 is published; depend on the tagged 1.x series:
+GMSetzer 1.3.0 is published; depend on the tagged 1.x series:
 
 ```swift
-.package(url: "https://github.com/kerker00/GMSetzer.git", from: "1.2.0")
+.package(url: "https://github.com/kerker00/GMSetzer.git", from: "1.3.0")
 ```
 
 Select `.product(name: "GMSetzer", package: "GMSetzer")` for the umbrella

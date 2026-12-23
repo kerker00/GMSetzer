@@ -54,14 +54,25 @@ raw logs stay in ignored `.artifacts/cleanup`.
 
 ## Current state
 
-### 1.3 — Markdown writing and HTML input (merged)
+### 1.3 — Markdown writing and HTML input (published)
 
-**Release preparation:** the owner authorized tagging and publishing 1.3.0 on
-23 December 2026. Runtime Swift sources, manifest, tests and executable tooling
-remain identical to qualified `8f0c793`; only descriptive documentation changes.
-Finalize versioned notes, then use the existing complete main/tag gates and
-exact-version/archive checks. The pipeline-efficiency proposal remains a
-separate unimplemented workflow package; no qualification reuse is claimed.
+**Published, 23 December 2026:** [GMSetzer 1.3.0](https://github.com/kerker00/GMSetzer/releases/tag/v1.3.0)
+is the latest stable source-only release, published at `2026-12-23T15:52:34Z`.
+Annotated `v1.3.0` targets `ca7d15866df606966b7610583f2e0e3c03fb2199`;
+tag object `43ba99bcf784ab6dae75ca2a6189113c3f93afb0`. Full exact-main
+[CI51363272767](https://github.com/kerker00/GMSetzer/actions/runs/51363272767)
+and tagged [Release51369555903](https://github.com/kerker00/GMSetzer/actions/runs/51369555903)
+succeed. All six main jobs pass; tagged checks validate exact version 1.3.0 on
+macOS/Linux in Debug/Release. Both runs pass 705 library/spec tests per OS/mode,
+seven DocC catalogs and the frozen API guard at 1,826 declarations. Main also
+qualifies development tools/listings without sampling and all seven Apple
+variants. Four tagged HTTPS clients pass nine public-API groups each. All 474
+source-archive paths and bytes match; public release/latest readbacks verify
+exact tagged notes, stable flags and zero uploaded assets. See the
+[release record](Validation/Release/1.3.0.md). Runtime Swift, manifest, tests and
+workflow/tool inputs remain unchanged from `8f0c793`; publication documentation
+does not move the tag. The efficiency proposal remains a separate unimplemented
+workflow package; no qualification reuse is claimed.
 
 WP13.1–3 merged via [PR #99](https://github.com/kerker00/GMSetzer/pull/99) as
 `d285409`. The tree matches accepted `68515a5`; the contained feature branch
@@ -70,9 +81,8 @@ product `SetzerMarkdown` supplies verified
 CommonMark/GFM writing, source-free construction, bounded HTML document/fragment
 import, typed conversion reports and strict/best-effort policies, safe URI
 resolution and pure link/image mapping. The existing six products and source
-contracts are preserved. Runtime candidate identity is 1.3.0; no new tag/release
-is published. See [delivery plan](Plans/release-1.3-markdown-writer.md),
-[contracts](MarkdownConversion.md) and [candidate notes](Releases/1.3.0.md).
+contracts are preserved. Runtime identity and the published source tag are 1.3.0. See [delivery plan](Plans/release-1.3-markdown-writer.md),
+[contracts](MarkdownConversion.md) and [release notes](Releases/1.3.0.md).
 WP13.4 subtree output is explicitly deferred to 1.4. OCR, CLI I/O and additional
 syntax remain outside 1.3. Qualification evidence is recorded with the plan.
 
@@ -87,10 +97,10 @@ the descriptive-only final documentation delta are scoped in the
 [qualification record](Plans/release-1.3-markdown-writer.md#qualification-record--23-december-2026).
 No new benchmark, aarch64 Linux or minimum-OS/device runtime acceptance is claimed.
 
-### Published 1.2
+### Previous release — 1.2
 
 **Published, 22 December 2026:** [GMSetzer 1.2.0](https://github.com/kerker00/GMSetzer/releases/tag/v1.2.0)
-is the latest stable source-only release, published at `2026-12-22T17:50:04Z`.
+is the previous stable source-only release, published at `2026-12-22T17:50:04Z`.
 Annotated tag `v1.2.0` targets `9cd541449527af17720237d28c733f2f258e5f3e`; tag object
 `0555f62b5788a837c0764cab81cb4d9854da48ae`. All four WP12 service families and release preparation are merged
 through PRs #96/#98. At publication, the normal checkout returned to main and
@@ -4029,7 +4039,7 @@ closed here. Separate large-workspace/fix scopes, explicit measured-run approval
 | `SetzerExtensions` | Optional front matter, footnotes, math, alerts and callouts | `SetzerParser`, `SetzerSyntax` |
 | `SetzerHTML` | Full/prepared HTML, safe defaults, anchors and hooks | `SetzerSyntax` |
 | `SetzerAnalysis` | Three stable 1.0 native rules; unreleased configurable document/workspace, metadata and generated-content analysis with advisory fix metadata and English/German messages | `SetzerSyntax` |
-| `SetzerMarkdown` | Verified CommonMark/GFM writer, generated trees, bounded HTML input, conversion reports and destination policies (merged 1.3, not yet published) | `SetzerSyntax`, `SetzerParser`, `SetzerExtensions`, `SetzerHTML` |
+| `SetzerMarkdown` | Verified CommonMark/GFM writer, generated trees, bounded HTML input, conversion reports and destination policies (published 1.3) | `SetzerSyntax`, `SetzerParser`, `SetzerExtensions`, `SetzerHTML` |
 | `GMSetzer` | Re-exports, validated `MarkdownHTML`, footnote/admonition HTML composition | All six lower-level products |
 
 Parsing works over contiguous UTF-8 bytes and a flat value tree. The pipeline
@@ -5427,7 +5437,7 @@ integrations remain in consumers.
 ### 1.3 — public Markdown writer and HTML input
 
 **Status:** WP13.1–3 merged via PR #99 (`d285409`) after integrated
-qualification; not yet published. This supersedes the former 1.3 syntax / 1.4
+qualification and published as 1.3.0. See the [release record](Validation/Release/1.3.0.md). This supersedes the former 1.3 syntax / 1.4
 writer ordering and the unscheduled HTML-input proposal of 20 December.
 The [detailed plan](Plans/release-1.3-markdown-writer.md) defines delivery packages,
 semantic acceptance and the import boundary for future scanned documents.
@@ -5547,14 +5557,14 @@ public contract. All implementation and tests must be independently authored.
 | Priority | Candidate | Boundary |
 | --- | --- | --- |
 | Published (1.2) / Next | Typed traversal and link/image queries; additional summary adapters separately | WP12.2/3 supply text metrics and typed queries with subtree skipping and early stop; consumer summaries remain adapters |
-| Merged (1.3) / Later (1.4) | Public Markdown writer first; general transformations later | See [1.3 plan](Plans/release-1.3-markdown-writer.md) and [contracts](MarkdownConversion.md) |
+| Published (1.3) / Later (1.4) | Public Markdown writer first; general transformations later | See [1.3 plan](Plans/release-1.3-markdown-writer.md) and [contracts](MarkdownConversion.md) |
 | Later (1.4) | Heading links/slugs and safe Markdown attributes | Separate content links from existing source anchors; sanitize attribute selection |
 | Published (1.2) / Next | Deterministic service size/work budgets; parser checkpoints separately | All four WP12 services are bounded; parser checkpoint design remains separate and callbacks remain a trust boundary |
 | Later (1.4+) | Definition lists and additional opt-in math delimiters | Preserve CommonMark/GFM defaults and exact provenance |
 | Published (1.2) | Public sections, source-mapped text/metrics, typed traversal/queries and protected source partitions | All four packages merged via PR #96; see [release plan](Plans/release-1.2-document-services.md) |
 | Next | Additional renderer source maps and consumer-neutral analysis beyond WP12.1–4 | 1.2 already covers text/source provenance; further analysis needs a demonstrated gap |
 | Separate product: GMSetzerCLI | Agent commands, versioned structured output, terminal output, context packing, presets and MCP | CLI-owned contracts and milestones; new Markdown semantics still belong in the library first |
-| Merged (1.3) | HTML input reader (HTML to tree, Markdown through the writer) | Bounded subset reader, reports/modes and safe destination mapping; see [HTML input](#html-input--13-merged) |
+| Published (1.3) | HTML input reader (HTML to tree, Markdown through the writer) | Bounded subset reader, reports/modes and safe destination mapping; see [HTML input](#html-input--13-merged) |
 | Future adapters | Scanned documents to validated tree to Markdown | OCR/layout recognition outside core; preserve page/region provenance and uncertainty |
 | Separate products | Attributed text, math, highlighting and diagram adapters | Keep Foundation/UI/engines/resource loading outside the portable core |
 | Investigation | Incremental parsing, input streaming and event output | Require invalidation/finalisation and ownership designs first |
