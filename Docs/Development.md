@@ -67,6 +67,17 @@ is published. See [delivery plan](Plans/release-1.3-markdown-writer.md),
 WP13.4 subtree output is explicitly deferred to 1.4. OCR, CLI I/O and additional
 syntax remain outside 1.3. Qualification evidence is recorded with the plan.
 
+**Integrated acceptance:** [CI51356154846](https://github.com/kerker00/GMSetzer/actions/runs/51356154846)
+passes all four executed jobs at `8f0c793`: native macOS Intel / Linux x86_64
+Swift 6.2 Debug/Release each pass 705 library/spec tests; repository tools pass
+116 Debug tests per host. Anonymous-HTTPS independent consumers pass nine public-API groups per
+OS/configuration. Seven DocC catalogs, the frozen API guard at 1,826 declarations
+and all seven declared Apple deployment builds pass. All 115 new public
+declarations have source comments. Local macOS arm64 / Swift 6.4.2 evidence and
+the descriptive-only final documentation delta are scoped in the
+[qualification record](Plans/release-1.3-markdown-writer.md#qualification-record--23-december-2026).
+No new benchmark, aarch64 Linux or minimum-OS/device runtime acceptance is claimed.
+
 ### Published 1.2
 
 **Published, 22 December 2026:** [GMSetzer 1.2.0](https://github.com/kerker00/GMSetzer/releases/tag/v1.2.0)
@@ -5406,8 +5417,8 @@ integrations remain in consumers.
 
 ### 1.3 — public Markdown writer and HTML input
 
-**Status:** WP13.1–3 implemented on the active feature branch; qualification
-tracked in the detailed plan, not yet published. This supersedes the former 1.3 syntax / 1.4
+**Status:** WP13.1–3 implemented and integrated qualification passed on the
+active feature branch; ready for review, not yet published. This supersedes the former 1.3 syntax / 1.4
 writer ordering and the unscheduled HTML-input proposal of 20 December.
 The [detailed plan](Plans/release-1.3-markdown-writer.md) defines delivery packages,
 semantic acceptance and the import boundary for future scanned documents.

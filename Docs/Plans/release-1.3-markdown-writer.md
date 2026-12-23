@@ -1,7 +1,7 @@
 # GMSetzer 1.3 — public Markdown writer and HTML input
 
-**Status:** WP13.1–3 implemented on `feature/1.3-markdown-writer-html-input`;
-integrated qualification and PR preparation in progress. Owner direction:
+**Status:** WP13.1–3 implemented and integrated qualification passed on
+`feature/1.3-markdown-writer-html-input`; ready for owner review. Owner direction:
 23 December 2026. Published 1.2.0 remains unchanged; source identity 1.3.0 does
 not imply tagging/publication. This plan supersedes the former roadmap ordering: writing moves from
 1.4 to 1.3, HTML input follows it in 1.3, and additional syntax/general tree
@@ -284,3 +284,50 @@ Prepare release
 identity, notes and exact-source qualification after acceptance; publication
 requires separate owner authorization. No consumer checkout is needed to build,
 test or release the library.
+
+## Qualification record — 23 December 2026
+
+Runtime, manifest, consumer and fixture qualification targets `8f0c793`
+([CI51356154846](https://github.com/kerker00/GMSetzer/actions/runs/51356154846)).
+The earlier `b7ce549` CI run was intentionally cancelled to include the final
+generated-custom-fallback input-budget regression; it is not acceptance evidence.
+Final descriptive documentation changes preserve the qualified runtime sources.
+
+| Check | Executed scope/result |
+| --- | --- |
+| Local macOS 27.2.1 arm64, Apple Swift 6.4.2 | At the `b7ce549` full-suite checkpoint, Debug/Release each pass 705 tests (691 + 14 corpus tests), repository tools pass 116 Debug tests, and an independent path-based client passes nine public-API groups. All seven DocC archives and frozen API guard pass. The final `8f0c793` fallback-budget regression and all conversion/spec checks pass 18 focused tests locally. |
+| CI Linux x86_64, Swift 6.2.0 | At `8f0c793`, Debug/Release each pass 705 tests in 85 suites; repository tools pass 116 Debug tests. Anonymous-HTTPS clients resolve the exact commit and pass nine public-API groups in each configuration, with runtime identity 1.3.0. |
+| CI DocC/API, Apple Swift 6.2.3 | Seven warnings-as-errors catalogs pass; 1,826 source declarations preserve the frozen 1.0 API. All 115 new `SetzerMarkdown` declarations have source comments. |
+| CI macOS Intel, Apple Swift 6.2.3 | At `8f0c793`, Debug/Release each pass 705 tests in 85 suites; repository tools pass 116 Debug tests. Anonymous-HTTPS clients resolve the exact commit and pass nine public-API groups in each configuration, with runtime identity 1.3.0. |
+| CI Apple deployment builds, Xcode 26.2 / Swift 6.2.3 | All seven Release variants pass for all seven modules: macOS15 ARM64/x86_64, iOS18 ARM64 device and ARM64/x86_64 simulator, visionOS2 ARM64 device/simulator. Build proof only, not minimum-OS/device runtime proof. |
+
+**Integrated result:** all four executed jobs succeed in CI51356154846. The
+last commit after that runtime checkpoint records descriptive evidence only;
+runtime Sources, Package.swift, tests, consumer and executable tooling remain
+byte-identical to the qualified commit. No full-suite repeat is needed for those
+evidence-only edits. The PR contains both the runtime qualification commit and
+the descriptive follow-up; tagging/publication remain outside this task.
+
+The protected 652 CommonMark and 672 GFM IDs pass without baseline changes.
+An additional writer check exercises all 1,324 examples under the selected full
+CommonMark/GFM profiles with structural verification, secondary rendered-output
+comparison and byte-stable repeated normalization; no example refuses.
+Original GFM parser conformance retains its established per-example selections.
+New focused cases include generated/unrepresentable trees, formatting options,
+significant raw-HTML EOF linefeeds, strict/best-effort reports and caps, HTML
+documents/fragments, entities, whitespace, lists/tasks/tables, hostile attributes,
+safe URL resolution/mapping, provenance, limits and cancellation.
+
+Local commands: `swift test`, `swift test -c release`,
+`swift test --package-path Tools/SetzerTools`, and the repository `setzer-tools`
+`build-docs`/`check-api` commands. Local sandbox execution used isolated SwiftPM
+and Clang cache paths; Release dSYM generation required sandbox escalation.
+CI was dispatched with `apple_targets=true` and `release_consumer=true`.
+The unrelated development-benchmark job is intentionally skipped; no sampling
+or new performance verdict is claimed. Raw logs and hashes remain in ignored
+`.artifacts/1.3`, not in Git.
+
+No new Linux aarch64, minimum-OS/device runtime or SPI hosting qualification is
+claimed. The SPI configuration includes the new catalog, but a future published
+tag is still required for hosting/version adoption. Optional WP13.4 remains
+deferred. Publication, tagging and merge remain separate owner decisions.
