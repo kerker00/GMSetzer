@@ -56,6 +56,13 @@ raw logs stay in ignored `.artifacts/cleanup`.
 
 ### 1.3 — Markdown writing and HTML input (merged)
 
+**Release preparation:** the owner authorized tagging and publishing 1.3.0 on
+23 December 2026. Runtime Swift sources, manifest, tests and executable tooling
+remain identical to qualified `8f0c793`; only descriptive documentation changes.
+Finalize versioned notes, then use the existing complete main/tag gates and
+exact-version/archive checks. The pipeline-efficiency proposal remains a
+separate unimplemented workflow package; no qualification reuse is claimed.
+
 WP13.1–3 merged via [PR #99](https://github.com/kerker00/GMSetzer/pull/99) as
 `d285409`. The tree matches accepted `68515a5`; the contained feature branch
 is removed and the normal checkout has returned to main. The new seventh
@@ -4342,7 +4349,7 @@ Follow each explicit confirmation at its corresponding step.
 6. Prepare Swift Package Index inclusion with canonical URL
    `https://github.com/kerker00/GMSetzer.git`, checking an existing listing first.
    Review the exact externally visible request and obtain confirmation before
-   submitting. After real builds exist, verify the six documentation targets
+   submitting. After real builds exist, verify the seven documentation targets
    and add only verified package/documentation/badge URLs to the README.
 7. After a confirmed merge, follow the repository's
    [branch cleanup](../.claude/skills/branch-cleanup/SKILL.md): prove tip containment,
@@ -4357,7 +4364,7 @@ and [0.6.0](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a1147444001661
 The Index's [inclusion requirements](https://swiftpackageindex.com/add-a-package)
 are a public root Swift package, a SemVer tag, valid latest-toolchain
 `swift package dump-package` JSON and a compiling package. Version 1.0 is not
-required merely for inclusion. Root `.spi.yml` lists all six documentation
+required merely for inclusion. Root `.spi.yml` lists all seven documentation
 products with `GMSetzer` as the landing target. SPI injects its documentation
 plugin; no runtime/plugin dependency is added to this library. Local catalogs
 and CI establish package readiness, not an accepted SPI listing/build.
