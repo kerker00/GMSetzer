@@ -58,9 +58,14 @@ checkout may be required. Preserve historical validation records as history.
    without creating a tag/draft/publication, dispatch `ci.yml --ref <branch>
    -f consumer_only=true -f consumer_tag=v1.3.0`. Rehearsal tooling must still
    have a runtime identity/client compatible with the selected published tag.
-   Missing evidence, API errors, skipped steps or partial reruns fail closed.
-   Its nine public-API groups extend the retained own WP25c consumer with WP12
-   services and WP13 Markdown conversion;
+   Missing tag evidence, API errors, skipped steps or partial reruns fail closed.
+   For an already qualified untagged branch, use `-f consumer_only=true` without
+   `consumer_tag` to check only fresh revision consumers. This mode is restricted
+   to manual branch dispatch, runs no library/tool/SDK suites and cannot qualify
+   a release; tag calls still require complete exact-main evidence. The shell
+   argument array stays nonempty for macOS Bash 3.2 with nounset.
+   Its eleven public-API groups extend the retained own WP25c consumer with WP12
+   services, WP13 conversion and WP14 selections/extension writing;
    dependency/cache/configuration paths are separate from the source checkout,
    and Git credentials plus SwiftPM netrc/keychain lookups are disabled.
 4. Follow [feature-docs](.claude/skills/feature-docs/SKILL.md) to update the

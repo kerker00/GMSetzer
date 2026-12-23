@@ -216,3 +216,10 @@ public struct DocumentServices: Sendable {
         }
     }
 }
+
+// Package consumers can validate opaque handles without exposing storage IDs
+// or making source-backed selections transferable between document views.
+extension DocumentServices {
+    package var snapshot: Document { document }
+    package func validatedIndex(of node: DocumentNodeHandle) throws -> Int { try validate(node) }
+}

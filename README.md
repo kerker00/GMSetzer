@@ -33,6 +33,12 @@ generated trees, HTML documents/fragments, structured conversion reports and
 caller-controlled links/images. See [conversion contracts](Docs/MarkdownConversion.md)
 and [1.3 notes](Docs/Releases/1.3.0.md). See the [verified release record](Docs/Validation/Release/1.3.0.md).
 
+**Unreleased 1.4:** owned subtree/section Markdown output, required footnote
+dependencies and opt-in writing of existing front matter, footnotes, math, alerts
+and callouts. See the [1.4 plan](Docs/Plans/release-1.4-writer-completeness.md)
+and [conversion contracts](Docs/MarkdownConversion.md). The published version
+remains 1.3.0.
+
 ## Quickstart
 
 ### Installation

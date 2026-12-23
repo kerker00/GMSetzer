@@ -149,4 +149,36 @@ precondition(walked.isComplete && entered > 1)
 precondition(DocumentServices(serviceDocument).bytes(in: services.wholeSource).status == .invalidSelection)
 print("PASS public sections, projections/metrics, typed queries, traversal and exact source partitions")
 
-print("GMSetzer independent consumer passed: 9 public API groups; runtime version \(GMSetzerVersion.current)")
+// WP14 selection uses only handles owned by one public services view.
+let selectedWriter = MarkdownWriter(options: .init(flavor: .gfm))
+let selectedSection = sectionReport.value!.sections[0]
+let selectedOutput = selectedWriter.write(services, section: selectedSection, includeHeading: false)
+precondition(selectedOutput.status == .complete && selectedOutput.markdown?.contains("# Services") == false)
+precondition(selectedWriter.write(services, subtree: services.root).markdown == selectedWriter.write(serviceDocument).markdown)
+precondition(selectedWriter.write(services, sectionStartingAt: selectedSection.heading).status == .complete)
+precondition(selectedWriter.write(DocumentServices(serviceDocument), subtree: services.root).status == .refused)
+print("PASS owned subtree/section Markdown and foreign-selection rejection")
+
+let conversionRegistry = [FrontMatter.implementation, Footnotes.implementation,
+    Math.implementation, Alert.implementation, Callout.implementation]
+let conversionParser = try MarkdownParser(profile: Profile(name: "consumer-writer",
+    extensions: conversionRegistry.map { .init($0.identifier) }), extensions: conversionRegistry).validated()
+let conversionDocument = conversionParser.parse("---\ntitle: Writer\n---\n\n# Chosen\n\n$x$ and note[^a].\n\n# Other\n\n[^a]: A[^b]\n\n[^b]: B[^a]\n")
+let conversionServices = DocumentServices(conversionDocument)
+let conversionSection = conversionServices.sections().value!.sections[0]
+let extensionWriter = MarkdownWriter(options: .init(extensions: .all))
+let extensionOutput = extensionWriter.write(conversionServices, section: conversionSection)
+precondition(extensionOutput.status == .complete && extensionOutput.markdown != nil)
+precondition(!extensionOutput.markdown!.contains("title: Writer"))
+precondition(Footnotes.Index(conversionParser.parse(extensionOutput.markdown!)).notes.count == 2)
+precondition(extensionWriter.write(conversionParser.parse(extensionOutput.markdown!)).markdown == extensionOutput.markdown)
+var metadataBuilder = GeneratedDocumentBuilder()
+try metadataBuilder.appendFrontMatter(format: .yaml, content: "title: Generated\n")
+let generatedMetadata = try metadataBuilder.build()
+precondition(extensionWriter.write(generatedMetadata).markdown == "---\ntitle: Generated\n---\n")
+precondition(extensionWriter.write(conversionParser.parse("> [!NOTE]\n> Alert\n\n> [!custom]- Title\n> Callout\n")).status == .complete)
+precondition(extensionWriter.write(conversionParser.parse("[\\^a](/target)\n\n[^a]: Note\n")).status == .complete)
+precondition(extensionWriter.write(conversionParser.parse("&#36;$x$&#36;\n")).status == .complete)
+print("PASS existing-extension Markdown, cyclic footnote closure and source-free metadata")
+
+print("GMSetzer independent consumer passed: 11 public API groups; runtime version \(GMSetzerVersion.current)")

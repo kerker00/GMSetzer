@@ -152,3 +152,32 @@ its own step; the compiled Swift/client inputs remain identical. See Development
 for exact source/toolchains, final-condition checks and the unexecuted tag-event
 scope. WP-R2 cache/
 parallelism work will use a separate change and measured hit/miss evidence.
+
+
+## 1.4 consumer follow-up
+
+The first revision consumer exposed macOS Bash 3.2's treatment of an empty
+array under nounset: full library/SDK/API checks passed, but the client command
+stopped before launch. The argument vector now always contains revision/output;
+optional version arguments are appended. Six local Bash 3.2 profiles check
+revision, branch-only, tag-only, full-tag, invalid-tag and forbidden empty-tag
+cases, including paths with spaces. Explicit exits keep guards effective on
+Bash 3.2 as well as newer shells.
+
+For an already qualified **untagged** source, manually dispatch `ci.yml` on its
+branch with `consumer_only=true` and an empty `consumer_tag`. It runs only fresh
+Debug/Release revision clients; tool/library/DocC/Apple suites are omitted. This
+mode refuses tag refs and non-manual events and has no draft/publication step.
+It cannot pass the full six-job inventory gate. Release callers retain their
+nonempty tag input and mandatory exact-main qualification unchanged. Tagged
+manual rehearsals retain their repository-tool tests. The 1.4 client has eleven
+API groups; the nine-group measurements above remain historical 1.3 evidence.
+
+
+The follow-up consumer check
+[CI51429644582](https://github.com/kerker00/GMSetzer/actions/runs/51429644582)
+passes at `14fdce3`: fresh revision consumers pass eleven groups on macOS/Linux
+in both modes. Qualified library/test/client bytes remain identical to `67d75e0`;
+this workflow-only correction does not require repeating the passing 725-test
+OS/mode suites or seven Apple builds. Full exact-commit six-job main qualification
+still applies before tagging. See the [1.4 qualification](release-1.4-writer-completeness.md#qualification--23-december-2026).
