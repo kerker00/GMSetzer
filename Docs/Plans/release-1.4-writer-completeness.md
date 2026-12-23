@@ -72,5 +72,11 @@ pending. Preliminary runs 51418757364, 51419108423 and 51419744529 were delibera
 cancelled while correcting the consumer fixture, payload accounting and
 combined-grammar escaping. They are not qualification evidence. Exact final source, outcomes and
 remaining release gates will be recorded here before PR.
+Run 51424118667 at `67d75e0` passes all 725 library/spec tests per OS/mode,
+repository tools, seven DocC/API catalogs and seven Apple variants. Its overall
+result is failure solely because the macOS revision client hits the preexisting
+Bash 3.2 empty-array launch bug; Linux clients pass eleven groups in both modes.
+The workflow-only correction and fresh revision-client recheck are pending.
+Library, test and client-source bytes remain identical to `67d75e0`.
 Raw logs stay in ignored `.artifacts/1.4/`; no benchmarks or publication are part
 of this implementation task.

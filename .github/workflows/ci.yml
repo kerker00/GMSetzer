@@ -7,11 +7,11 @@ on:
   workflow_dispatch:
     inputs:
       consumer_only:
-        description: Run only release tools, qualification gate and fresh exact-version consumers
+        description: Run only consumer checks (tag input verifies main qualification; empty checks this manual branch)
         type: boolean
         default: false
       consumer_tag:
-        description: Published tag for a consumer-only rehearsal (for example v1.3.0)
+        description: Published tag for release rehearsal; leave empty for a manual branch-revision consumer
         type: string
         default: ''
       development_tools:
@@ -203,13 +203,13 @@ jobs:
         if: ${{ !inputs.consumer_only }}
         run: swift test -c release
       - name: Test repository tools
-        if: ${{ !inputs.consumer_only || github.event_name == 'workflow_dispatch' }}
+        if: ${{ !inputs.consumer_only || (github.event_name == 'workflow_dispatch' && inputs.consumer_tag != '') }}
         run: swift test --package-path Tools/SetzerTools
       - name: Test optimized repository tools for manual rehearsal
-        if: ${{ inputs.consumer_only && github.event_name == 'workflow_dispatch' }}
+        if: ${{ inputs.consumer_only && github.event_name == 'workflow_dispatch' && inputs.consumer_tag != '' }}
         run: swift test --package-path Tools/SetzerTools -c release
       - name: Require complete main qualification for the consumer tag
-        if: ${{ inputs.consumer_only }}
+        if: ${{ inputs.consumer_only && inputs.consumer_tag != '' }}
         env:
           GH_TOKEN: ${{ github.token }}
           CONSUMER_TAG: ${{ inputs.consumer_tag }}
@@ -228,16 +228,23 @@ jobs:
         run: |
           set -euo pipefail
           revision="$(git rev-parse HEAD)"
-          options=()
-          if [[ "$CONSUMER_ONLY" == true ]]; then
-            [[ "$CONSUMER_TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
+          consumer_version=""
+          if [[ "$CONSUMER_ONLY" == true && -n "$CONSUMER_TAG" ]]; then
+            [[ "$CONSUMER_TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]] || exit 1
             revision="$(git rev-parse "refs/tags/$CONSUMER_TAG^{commit}")"
-            options=(--version "${CONSUMER_TAG#v}")
+            consumer_version="${CONSUMER_TAG#v}"
+          elif [[ "$CONSUMER_ONLY" == true ]]; then
+            # Untagged revision checks are manual branch work, never release qualification.
+            [[ "$GITHUB_EVENT_NAME" == workflow_dispatch && "$GITHUB_REF" == refs/heads/* ]] || exit 1
           elif [[ "$GITHUB_REF" == refs/tags/v* ]]; then
-            options=(--version "${GITHUB_REF#refs/tags/v}")
+            consumer_version="${GITHUB_REF#refs/tags/v}"
           fi
-          swift run --package-path Tools/SetzerTools setzer-tools release-consumer \
-            --revision "$revision" "${options[@]}" --output "$CLIENT_ROOT"
+          # Bash 3.2 treats an empty array as unset under nounset.
+          consumer_arguments=(--revision "$revision" --output "$CLIENT_ROOT")
+          if [[ -n "$consumer_version" ]]; then
+            consumer_arguments+=(--version "$consumer_version")
+          fi
+          swift run --package-path Tools/SetzerTools setzer-tools release-consumer "${consumer_arguments[@]}"
 
   documentation:
     if: ${{ !inputs.consumer_only && (inputs.documentation_only || !inputs.development_tools_only) }}
