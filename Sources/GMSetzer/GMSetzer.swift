@@ -5,3 +5,4 @@
 @_exported public import SetzerHTML
 
 @_exported public import SetzerAnalysis
+@_exported public import SetzerMarkdown

@@ -4,6 +4,7 @@ import SetzerParser
 import SetzerExtensions
 import SetzerHTML
 import SetzerAnalysis
+import SetzerMarkdown
 
 // Own WP25c public-API consumer, extended with WP12 read services. Preconditions stay active in Release.
 precondition(CommandLine.arguments.count == 2)
@@ -19,6 +20,19 @@ precondition(html.contains("<h1>Client 😀</h1>"))
 let convenience = try GMSetzer.MarkdownHTML.render("# Client\n")
 precondition(convenience == "<h1>Client</h1>\n")
 print("PASS parser, source coordinates, tokens, HTML and umbrella facade")
+
+let normalized = SetzerMarkdown.MarkdownWriter().write(document)
+precondition(normalized.status == .complete && normalized.markdown != nil)
+var generated = SetzerMarkdown.GeneratedDocumentBuilder()
+let generatedParagraph = try generated.append(.paragraph)
+try generated.append(.text("Imported"), to: generatedParagraph)
+let generatedDocument = try generated.build()
+precondition(MarkdownWriter().write(generatedDocument).markdown == "Imported\n")
+let imported = SetzerMarkdown.HTMLReader(baseURL: "https://example.test/a/")
+    .markdown("<p><a href='../guide'>Guide</a></p>")
+precondition(imported.status == .complete && imported.markdown?.contains("https://example.test/guide") == true)
+precondition(HTMLReader().markdown("<script>unsafe()</script>").status == .refused)
+print("PASS public Markdown writer, generated trees, HTML fragments and conversion modes")
 
 let metadataProfile = Profile(name: "consumer-metadata", extensions: [ExtensionConfiguration("frontmatter")])
 let metadataParser = try MarkdownParser(profile: metadataProfile,
@@ -135,4 +149,4 @@ precondition(walked.isComplete && entered > 1)
 precondition(DocumentServices(serviceDocument).bytes(in: services.wholeSource).status == .invalidSelection)
 print("PASS public sections, projections/metrics, typed queries, traversal and exact source partitions")
 
-print("GMSetzer independent HTTPS consumer passed: 8 public API groups; runtime version \(GMSetzerVersion.current)")
+print("GMSetzer independent consumer passed: 9 public API groups; runtime version \(GMSetzerVersion.current)")

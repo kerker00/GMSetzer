@@ -55,6 +55,19 @@ This data is covered by Unicode License V3, permitted by Plan section 8.
 Scripts/Data/CaseFolding-17.0.0.txt retains its source header and the input
 hash is tested. No runtime Unicode package is required.
 
+1.3 HTML character-reference standard data
+------------------------------------------
+
+Sources/SetzerMarkdown/HTMLLegacyEntities.swift records the 106 legacy
+no-semicolon names from https://html.spec.whatwg.org/entities.json, retrieved
+23 December 2026; its header records the input SHA-256. Named values reuse
+the existing attributed entity table above. The numeric correction table and
+the independently authored HTML character-reference algorithm follow the
+WHATWG HTML Standard's parsing states:
+https://html.spec.whatwg.org/multipage/parsing.html#character-reference-state
+WHATWG attribution/terms: https://html.spec.whatwg.org/multipage/acknowledgements.html
+No implementation code from another parser was copied, adapted or ported.
+
 M4 GFM extensions
 -----------------
 

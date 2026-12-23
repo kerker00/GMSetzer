@@ -54,12 +54,28 @@ raw logs stay in ignored `.artifacts/cleanup`.
 
 ## Current state
 
+### 1.3 — Markdown writing and HTML input (feature branch)
+
+WP13.1–3 are implemented on `feature/1.3-markdown-writer-html-input`, active in
+the normal checkout. The new seventh product `SetzerMarkdown` supplies verified
+CommonMark/GFM writing, source-free construction, bounded HTML document/fragment
+import, typed conversion reports and strict/best-effort policies, safe URI
+resolution and pure link/image mapping. The existing six products and source
+contracts are preserved. Runtime candidate identity is 1.3.0; no new tag/release
+is published. See [delivery plan](Plans/release-1.3-markdown-writer.md),
+[contracts](MarkdownConversion.md) and [candidate notes](Releases/1.3.0.md).
+WP13.4 subtree output is explicitly deferred to 1.4. OCR, CLI I/O and additional
+syntax remain outside 1.3. Qualification evidence is recorded with the plan.
+
+### Published 1.2
+
 **Published, 22 December 2026:** [GMSetzer 1.2.0](https://github.com/kerker00/GMSetzer/releases/tag/v1.2.0)
 is the latest stable source-only release, published at `2026-12-22T17:50:04Z`.
 Annotated tag `v1.2.0` targets `9cd541449527af17720237d28c733f2f258e5f3e`; tag object
 `0555f62b5788a837c0764cab81cb4d9854da48ae`. All four WP12 service families and release preparation are merged
-through PRs #96/#98. The normal checkout is on main; the contained preparation
-branch is removed locally/remotely. Existing unrelated branches are preserved.
+through PRs #96/#98. At publication, the normal checkout returned to main and
+the contained preparation branch was removed locally/remotely. Existing unrelated
+branches were preserved; the current 1.3 task branch is described above.
 
 Full merged-main [CI51115917878](https://github.com/kerker00/GMSetzer/actions/runs/51115917878)
 and tagged [Release51121624309](https://github.com/kerker00/GMSetzer/actions/runs/51121624309)
@@ -3964,7 +3980,8 @@ closed here. Separate large-workspace/fix scopes, explicit measured-run approval
 - Preserve CommonMark 0.31.2 and the pinned GFM corpus with explicit profiles.
   Protect all recorded 652 CommonMark and 672 GFM example IDs; one new pass
   never compensates for a regression. Fixture/pin updates need separate review.
-- Keep six pure Swift products, Swift 6.2, macOS 15 / iOS 18 / visionOS 2
+- Preserve the six existing products and add the seventh `SetzerMarkdown`
+  product in 1.3. Keep pure Swift, Swift 6.2, macOS 15 / iOS 18 / visionOS 2
   deployment declarations and Linux support. Library targets use only this
   package and the Swift standard library, with no Foundation or runtime dependency.
 - Retain original source bytes, immutable validated trees, exact source/token
@@ -3992,7 +4009,8 @@ closed here. Separate large-workspace/fix scopes, explicit measured-run approval
 | `SetzerExtensions` | Optional front matter, footnotes, math, alerts and callouts | `SetzerParser`, `SetzerSyntax` |
 | `SetzerHTML` | Full/prepared HTML, safe defaults, anchors and hooks | `SetzerSyntax` |
 | `SetzerAnalysis` | Three stable 1.0 native rules; unreleased configurable document/workspace, metadata and generated-content analysis with advisory fix metadata and English/German messages | `SetzerSyntax` |
-| `GMSetzer` | Re-exports, validated `MarkdownHTML`, footnote/admonition HTML composition | All five products |
+| `SetzerMarkdown` | Verified CommonMark/GFM writer, generated trees, bounded HTML input, conversion reports and destination policies (1.3 branch) | `SetzerSyntax`, `SetzerParser`, `SetzerExtensions`, `SetzerHTML` |
+| `GMSetzer` | Re-exports, validated `MarkdownHTML`, footnote/admonition HTML composition | All six lower-level products |
 
 Parsing works over contiguous UTF-8 bytes and a flat value tree. The pipeline
 is block parsing, pre-inline transforms, inline resolution, post-inline
@@ -5379,67 +5397,108 @@ macOS/Linux Debug/Release, independent consumers and declared Apple-target
 builds pass for the exact release source. Release publication needs separate
 owner approval. No sibling consumer checkout is needed to build or test.
 
-**Later:** new syntax remains in 1.3; Markdown writing/transformations in 1.4.
-Source-splice editing still needs an independent reparse/stale-source contract.
-Streaming/incremental parsing and parallel-lint production integration are not
-part of this release. Apple UI/model-provider integrations remain in consumers.
+**Next:** 1.3 prioritizes public Markdown writing and HTML input; see the
+[detailed plan](Plans/release-1.3-markdown-writer.md). Additional writing syntax
+and general transformations move to 1.4 or later. Source-splice editing still
+needs an independent reparse/stale-source contract. Streaming/incremental parsing
+and parallel-lint production integration are not part of 1.2. Apple UI/model-provider
+integrations remain in consumers.
 
-### 1.3 — additional writing syntax
+### 1.3 — public Markdown writer and HTML input
 
-**Goal:** add a focused set of opt-in authoring constructs. The former 1.1 wikilink, explicit heading-ID/class and caller-controlled link-resolution proposal moves here after the native-lint milestone. Preserve its escaping, nesting, unresolved-target, duplicate-ID, safe-HTML and full/grouped rendering contracts; grammar remains independently opt-in.
+**Status:** WP13.1–3 implemented on the active feature branch; qualification
+tracked in the detailed plan, not yet published. This supersedes the former 1.3 syntax / 1.4
+writer ordering and the unscheduled HTML-input proposal of 20 December.
+The [detailed plan](Plans/release-1.3-markdown-writer.md) defines delivery packages,
+semantic acceptance and the import boundary for future scanned documents.
 
-Candidate order: definition lists; highlighted text (`==text==`);
-superscript/subscript; spoiler or inserted-text spans. Emoji shortcodes and
-smart punctuation are separate options, since they transform literal text
-rather than merely introducing containers.
+**Goal:** expose a public, consumer-neutral writer that emits normalized
+CommonMark/GFM from a validated document tree. Deliver it first, then a bounded
+HTML reader using the same tree-to-Markdown path. HTML conversion takes priority
+over additional authoring syntax.
 
-**Done when:** each syntax has a written delimiter/precedence/escaping contract,
-independent switches, original-byte provenance and a safe HTML recipe. Syntax
-inside code, links, math and custom rules remains protected. Typography defines
-language policy and does not silently alter strict CommonMark/GFM literals.
-Select a bounded subset for each actual release rather than coupling all candidates.
+| Order | Package | Library deliverable |
+| --- | --- | --- |
+| 1 | WP13.1 — writer and semantic contract | Public AST-to-Markdown API, explicit CommonMark/GFM profile, generated-tree ownership, structured conversion reports and strict/best-effort modes |
+| 2 | WP13.2 — formatting options | Deterministic indentation, list markers/numbering, fences and safe line-wrapping policy |
+| 3 | WP13.3 — HTML input | Bounded document/fragment reader, caller-controlled link/image destinations and explicit conversion losses |
+| Optional | WP13.4 — subtree Markdown output | Self-contained section/subtree output with reference dependencies; defer to 1.4 if not independently accepted |
+| Gate | WP13.R — integrated acceptance | Semantic round trips, normalization stability, public consumers, API/DocC/spec/platform qualification |
 
-### 1.4 — tree processing and Markdown output
+**GMSetzerCLI and other adapters own:** files, stdin/stdout, `mdsetzer format`,
+Markdown output selection, `--check`, preview/diff and controlled overwriting.
+The library owns serialization and semantic correctness. CLI versions remain
+independent and adopt a tested published writer tag.
 
-**Goal:** make structured document inspection and transformation convenient,
-and allow callers to generate normalised Markdown from a validated tree.
+**Done when:** parse/write/parse preserves the declared semantic model for
+CommonMark and GFM, formatting is stable on repetition, supported HTML converts
+through the public writer and unsupported content cannot silently appear
+successful. New APIs remain additive, portable and runtime-dependency-free.
+A normalizing writer does not preserve original spelling or whitespace.
+Structured conversion reports, a strict default with explicit best-effort
+opt-in, HTML fragments and caller-controlled link/image handling are required
+scope. Optional subtree output must not delay the required release packages.
 
-- Build on the read-only traversal/query contracts delivered in 1.2 when
-  adding transformation visitors; do not defer WP12.3 read APIs to the writer.
-- Explicit transformation helpers that preserve tree validity and make source/
-  token ownership after edits unambiguous.
-- A Markdown writer with configurable markers, fences and wrapping, plus an
-  explicit policy for custom nodes and selected extensions.
+<a id="html-input--planned-for-13"></a>
 
-**Done when:** parse/write/parse tests preserve the declared semantic subset;
-unsupported custom content has a defined fallback; edits cannot silently reuse
-stale positions. A normalising writer is not advertised as lossless preservation
-of original spelling, whitespace or comments.
+### HTML input — 1.3 feature branch
 
-### HTML input — proposed after 1.4
+**Goal:** read HTML into a validated document tree, then use the public 1.3
+writer for Markdown. Typical inputs are pasted rich text, clipped web pages,
+HTML files and HTML that GMSetzer itself rendered. WP13.3 follows writer
+acceptance; arbitrary CSS/browser layout fidelity is outside its contract.
 
-**Status:** proposal by the owner (20 December 2026); not scheduled.
+- Cover a declared subset of headings, paragraphs, emphasis, links, images,
+  lists, block quotes, code and GFM tables. Extensions need explicit coverage.
+- Define text fallback, omission or refusal for unsupported elements, with
+  conversion diagnostics; scripts, styles and event attributes are discarded.
+  Apply the existing safe URL policy before emitting Markdown destinations.
+- Keep parsing bounded for malformed or hostile inputs, without network/resource
+  loading, Foundation or runtime dependencies; reuse generated entity data.
+- Keep HTML input provenance separate from generated Markdown coordinates.
+- Accept full documents and fragments through explicit input modes, including
+  standalone paragraphs, lists, tables and mixed block/inline content.
+- Provide an optional caller base URL and a pure link/image destination mapper;
+  validate destinations before and after mapping, without fetching resources.
+- Reuse public structured conversion reports and strict/best-effort modes.
+  Strict mode refuses semantic loss; best effort reports every simplification
+  or omission. Limited reports/results must not appear complete.
 
-**Goal:** read HTML into a validated document tree, so callers can turn HTML
-into Markdown with the 1.4 writer. Typical uses are pasted rich text, clipped
-web pages and HTML files, including HTML that GMSetzer itself rendered.
+**Done when:** render/read/render and HTML/read/write/parse tests preserve the
+specified subset; malformed inputs terminate within budgets and conversion
+losses are visible. Strict mode accepts the declared lossless subset; foreign
+HTML outside that subset needs explicit best-effort handling or refusal. See
+[WP13.3](Plans/release-1.3-markdown-writer.md#wp133--html-input).
 
-- A tolerant reader for the subset Markdown can express: headings, paragraphs,
-  emphasis, links, images, lists, block quotes, code, tables and the selected
-  extensions. Other elements degrade to their text content or are dropped,
-  under an explicit, documented policy.
-- Scripts, styles, event attributes and other active content never reach the
-  tree. URL schemes follow the same safety policy as HTML output.
-- Pure Swift without Foundation, building on Linux, like the core. Entity and
-  character-reference tables reuse the existing generated HTML data.
-- Optional source ranges into the HTML input, so a caller can point back to
-  the origin of a node.
+### Future scanned documents — shared writer, separate import adapters
 
-**Done when:** HTML rendered by GMSetzer reads back to an equivalent tree for
-the declared subset (render/read/render tests); malformed and hostile inputs
-terminate under work budgets without unsafe output; unsupported elements
-follow the documented fallback. Reading foreign HTML is a best-effort
-conversion, not a lossless round trip.
+Scans and image/PDF documents can use the same validated-tree-to-Markdown path
+after OCR and layout recognition. OCR engines, PDF/image decoding, model/provider
+integration, files and resource loading belong in adapters, outside the portable
+core and outside 1.3. A later import design must retain page/region provenance,
+recognition uncertainty, reading order and explicit unsupported-layout handling.
+The 1.3 writer must accept validated generated trees without requiring invented
+Markdown source ranges. This prepares reuse without promising an OCR feature.
+
+### 1.4 — additional writing syntax and tree transformations
+
+**Goal:** add a bounded set of opt-in authoring constructs and validated
+transformation helpers after the writer and HTML-input work. Build on the
+read-only traversal/query contracts delivered in 1.2. Define source/token
+invalidation after edits; source-splice editing requires its own contract.
+
+The former 1.3 candidates move here: wikilinks, explicit heading IDs/classes,
+caller-controlled link resolution, definition lists, highlighted text,
+superscript/subscript, spoiler and inserted-text spans. Preserve escaping,
+nesting, unresolved-target, duplicate-ID, safe-HTML and full/grouped rendering
+contracts. Emoji shortcodes and smart punctuation remain separate options.
+
+**Done when:** each selected syntax has an independent switch, documented
+delimiter/precedence/escaping rules, provenance, safe HTML and Markdown-writer
+coverage or explicit refusal. Syntax inside code, links, math and custom rules
+remains protected; typography does not silently alter strict CommonMark/GFM
+literals. Edits cannot silently reuse stale source/token positions. Select a
+bounded subset rather than coupling every candidate to one release.
 
 ### 1.5 and later — reusable document extensions
 
@@ -5466,14 +5525,15 @@ public contract. All implementation and tests must be independently authored.
 | Priority | Candidate | Boundary |
 | --- | --- | --- |
 | Published (1.2) / Next | Typed traversal and link/image queries; additional summary adapters separately | WP12.2/3 supply text metrics and typed queries with subtree skipping and early stop; consumer summaries remain adapters |
-| Later (1.4) | Validated transformation helpers and Markdown writer | Define source/token invalidation and normalized round trips before implementation |
-| Later (1.3) | Heading links/slugs and safe Markdown attributes | Separate content links from existing source anchors; sanitize attribute selection |
+| Implemented on 1.3 branch / Later (1.4) | Public Markdown writer first; general transformations later | See [1.3 plan](Plans/release-1.3-markdown-writer.md) and [contracts](MarkdownConversion.md) |
+| Later (1.4) | Heading links/slugs and safe Markdown attributes | Separate content links from existing source anchors; sanitize attribute selection |
 | Published (1.2) / Next | Deterministic service size/work budgets; parser checkpoints separately | All four WP12 services are bounded; parser checkpoint design remains separate and callbacks remain a trust boundary |
-| Next | Definition lists and additional opt-in math delimiters | Preserve CommonMark/GFM defaults and exact provenance |
+| Later (1.4+) | Definition lists and additional opt-in math delimiters | Preserve CommonMark/GFM defaults and exact provenance |
 | Published (1.2) | Public sections, source-mapped text/metrics, typed traversal/queries and protected source partitions | All four packages merged via PR #96; see [release plan](Plans/release-1.2-document-services.md) |
 | Next | Additional renderer source maps and consumer-neutral analysis beyond WP12.1–4 | 1.2 already covers text/source provenance; further analysis needs a demonstrated gap |
 | Separate product: GMSetzerCLI | Agent commands, versioned structured output, terminal output, context packing, presets and MCP | CLI-owned contracts and milestones; new Markdown semantics still belong in the library first |
-| Next | HTML input reader (HTML to tree, Markdown through the writer) | Requires the 1.4 writer; tolerant subset reader without active content; see [HTML input](#html-input--proposed-after-14) |
+| Implemented on 1.3 branch | HTML input reader (HTML to tree, Markdown through the writer) | Bounded subset reader, reports/modes and safe destination mapping; see [HTML input](#html-input--13-feature-branch) |
+| Future adapters | Scanned documents to validated tree to Markdown | OCR/layout recognition outside core; preserve page/region provenance and uncertainty |
 | Separate products | Attributed text, math, highlighting and diagram adapters | Keep Foundation/UI/engines/resource loading outside the portable core |
 | Investigation | Incremental parsing, input streaming and event output | Require invalidation/finalisation and ownership designs first |
 
