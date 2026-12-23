@@ -52,7 +52,8 @@ checkout may be required. Preserve historical validation records as history.
    runs pin the exact checked-out revision. Releases first verify complete
    six-job main qualification of the exact tag commit through the Actions API,
    then call `consumer_only=true` with `consumer_tag=vMAJOR.MINOR.PATCH`. That
-   mode runs only repository-tool tests and fresh exact-version clients; it
+   mode runs fresh exact-version clients; manual rehearsals additionally test
+   repository tools in Debug/Release. The mode
    omits repeated library, DocC, Apple and development-tool checks. To rehearse
    without creating a tag/draft/publication, dispatch `ci.yml --ref <branch>
    -f consumer_only=true -f consumer_tag=v1.3.0`. Rehearsal tooling must still

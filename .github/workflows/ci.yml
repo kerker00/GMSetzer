@@ -203,15 +203,18 @@ jobs:
         if: ${{ !inputs.consumer_only }}
         run: swift test -c release
       - name: Test repository tools
+        if: ${{ !inputs.consumer_only || github.event_name == 'workflow_dispatch' }}
         run: swift test --package-path Tools/SetzerTools
-      - name: Test optimized repository tools and rehearse qualification
+      - name: Test optimized repository tools for manual rehearsal
+        if: ${{ inputs.consumer_only && github.event_name == 'workflow_dispatch' }}
+        run: swift test --package-path Tools/SetzerTools -c release
+      - name: Require complete main qualification for the consumer tag
         if: ${{ inputs.consumer_only }}
         env:
           GH_TOKEN: ${{ github.token }}
           CONSUMER_TAG: ${{ inputs.consumer_tag }}
         run: |
           set -euo pipefail
-          swift test --package-path Tools/SetzerTools -c release
           [[ "$CONSUMER_TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
           git fetch --no-tags origin "refs/tags/$CONSUMER_TAG:refs/tags/$CONSUMER_TAG"
           revision="$(git rev-parse "refs/tags/$CONSUMER_TAG^{commit}")"

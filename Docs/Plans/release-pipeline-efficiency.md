@@ -118,10 +118,10 @@ run read after the job inventory rejects a concurrent rerun. API failures stop
 the command. A receipt can be written with `--output <new-file>`; receipts are
 never accepted as input evidence. Job/step renames require a reviewed policy update.
 
-`ci.yml` now has an explicit `consumer_only` mode. It checks repository tools in
-Debug/Release, verifies the tag commit's qualification, and runs fresh exact-
-version clients on macOS/Linux in Debug/Release. The existing full-main profile
-and required step names remain intact. The release workflow validates ancestry,
+`ci.yml` now has an explicit `consumer_only` mode. It verifies the tag commit's
+qualification and runs fresh exact-version clients on macOS/Linux in Debug/Release. Manual rehearsals additionally
+check repository tools in Debug/Release; tag calls reuse their full-main evidence.
+The existing full-main profile and required step names remain intact. The release workflow validates ancestry,
 identity/notes and qualification, calls this mode, then creates the owner-review
 draft. It does not rerun library/spec tests, DocC, Apple builds or development
 benchmarks after a complete exact-commit qualification. No caches are introduced.
@@ -142,5 +142,13 @@ gh workflow run ci.yml --ref feature/release-qualification-reuse \
   -f consumer_only=true -f consumer_tag=v1.3.0
 ```
 
-Local validation and CI evidence are recorded in Development. WP-R2 cache/
+[CI51407812961](https://github.com/kerker00/GMSetzer/actions/runs/51407812961)
+passes both OS lanes at `cc513fe`: 131 tool tests per configuration/host, four
+exact-version consumers with nine API groups each, and clean canonical resolution
+to the published 1.3.0 commit. Consumer steps take 1m46s Linux / 6m15s macOS;
+these include fresh builds and do not establish future release wall time. The
+final workflow scopes tool tests to manual rehearsals and splits the gate into
+its own step; the compiled Swift/client inputs remain identical. See Development
+for exact source/toolchains, final-condition checks and the unexecuted tag-event
+scope. WP-R2 cache/
 parallelism work will use a separate change and measured hit/miss evidence.

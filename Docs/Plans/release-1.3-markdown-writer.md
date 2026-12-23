@@ -9,7 +9,9 @@ feature branch is removed and the normal checkout is on main. Owner direction:
 [release record](../Validation/Release/1.3.0.md) for final main/tag qualification
 and verified public archives. This plan supersedes the former roadmap ordering: writing moves from
 1.4 to 1.3, HTML input follows it in 1.3, and additional syntax/general tree
-transformations move to 1.4 or later.
+transformations were deferred. The subsequent owner-agreed
+[1.4 scope](release-1.4-writer-completeness.md) prioritizes subtree output and
+writing existing extensions; new syntax and general transformations remain later work.
 
 **Scope refinement:** the owner also requested a plan for structured conversion
 reports, strict/best-effort modes, caller-controlled links/images and HTML

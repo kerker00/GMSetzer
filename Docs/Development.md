@@ -69,7 +69,7 @@ qualifies development tools/listings without sampling and all seven Apple
 variants. Four tagged HTTPS clients pass nine public-API groups each. All 474
 source-archive paths and bytes match; public release/latest readbacks verify
 exact tagged notes, stable flags and zero uploaded assets. See the
-[release record](Validation/Release/1.3.0.md). Runtime Swift, manifest, tests and
+[release record](Validation/Release/1.3.0.md). At the published tag, runtime Swift, manifest, tests and
 workflow/tool inputs remain unchanged from `8f0c793`; publication documentation
 does not move the tag. WP-R1 qualification reuse is implemented on the separate
 `feature/release-qualification-reuse` branch, pending review/merge; the 1.3 tag
@@ -4335,8 +4335,21 @@ workflow, attempt, six jobs and required steps. The changed YAML parses locally.
 Library sources, root manifest, library/spec tests, public API baselines and the
 nine-group consumer fixture are unchanged; their 1.3 qualification is retained
 at its original source. No library-suite repetition or benchmark sampling is
-claimed. Swift 6.2 macOS/Linux consumer-only rehearsal is pending; no new
-tag/draft/publication is part of this branch.
+claimed. [Consumer-only CI51407812961](https://github.com/kerker00/GMSetzer/actions/runs/51407812961)
+passes at `cc513fea4abaf1bacf6ebc498a44abd873bfda09`: Linux x86_64 / Swift
+6.2.0 and macOS Intel / Swift 6.2.3 each pass 131 repository-tool tests in both
+Debug/Release and both exact-version 1.3.0 clients, with nine public API groups
+per client and resolved/clean canonical `ca7d158`. Full library/spec steps and
+Apple/DocC/development jobs are skipped as intended. Actual consumer steps take
+1m46s on Linux and 6m15s on macOS; runner/compile variation prevents a fixed
+end-to-end speed claim. The manual jobs include additional pipeline-tool tests.
+
+The final workflow delta splits those already exercised steps and limits tool
+tests to manual rehearsals/full CI; tag calls reuse main's tool-test evidence.
+The Swift tools/tests/client bytes are unchanged from `cc513fe`. Local YAML
+parsing and the main/manual-rehearsal/tag condition truth table pass. No new
+tag/draft/publication or tag-event workflow run is part of this branch. Raw logs,
+receipts and SHA-256 manifest are in ignored `.artifacts/release-r1/`.
 
 The WP-R1 workflow change reuses complete exact-commit main qualification;
 see the [implementation and rehearsal](Plans/release-pipeline-efficiency.md#wp-r1-implementation--23-december-2026).
@@ -4362,11 +4375,11 @@ Follow each explicit confirmation at its corresponding step.
    tag at that commit. Never move or overwrite a published tag.
 3. `.github/workflows/release.yml` verifies tag shape, main ancestry, runtime
    identity and final nonempty notes, and verifies complete main qualification
-   for the exact tag commit. It calls CI in `consumer_only` mode: repository-tool
-   Debug/Release tests plus fresh exact-version Debug/Release clients on macOS and
-   Linux. It then creates a draft. Missing/incomplete evidence or an API error
+   for the exact tag commit. It calls CI in `consumer_only` mode: fresh exact-
+   version Debug/Release clients on macOS and Linux. It then creates a draft. Missing/incomplete evidence or an API error
    blocks preparation. It does not repeat library/spec, DocC, development-tool or
-   Apple qualification. Versions
+   Apple qualification or repository-tool tests. Manual consumer-only rehearsals
+   additionally test repository tools in Debug/Release. Versions
    below 1.0 are prereleases. A rerun leaves an existing release untouched.
 4. Verify the draft's exact notes, tag target, flags and zero uploaded assets,
    successful tagged checks, a fresh unauthenticated public-HTTPS exact-version
@@ -5447,9 +5460,10 @@ macOS/Linux Debug/Release, independent consumers and declared Apple-target
 builds pass for the exact release source. Release publication needs separate
 owner approval. No sibling consumer checkout is needed to build or test.
 
-**Next:** 1.3 prioritizes public Markdown writing and HTML input; see the
-[detailed plan](Plans/release-1.3-markdown-writer.md). Additional writing syntax
-and general transformations move to 1.4 or later. Source-splice editing still
+**Follow-up:** 1.3 delivered public Markdown writing and HTML input; see the
+[detailed plan](Plans/release-1.3-markdown-writer.md). The agreed 1.4 scope is
+subtree output and writing existing extensions; new syntax and general
+transformations remain later work. Source-splice editing still
 needs an independent reparse/stale-source contract. Streaming/incremental parsing
 and parallel-lint production integration are not part of 1.2. Apple UI/model-provider
 integrations remain in consumers.
