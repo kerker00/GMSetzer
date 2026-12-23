@@ -1,7 +1,7 @@
 # Release pipeline efficiency
 
 **Status: WP-R1 merged through [PR #100](https://github.com/kerker00/GMSetzer/pull/100)
-as `3767540`; WP-R2 remains planned.** The owner confirmed this sequence on
+as `3767540`; bounded WP-R2 implementation is on `feature/exact-build-caches`.** The owner confirmed this sequence on
 23 December 2026 after publishing 1.3.0. This package changes release
 orchestration, not Markdown behavior. Future WP-R2 work uses a separate feature
 branch/PR; the owner merges. Existing release tags and their workflow/source
@@ -181,3 +181,31 @@ in both modes. Qualified library/test/client bytes remain identical to `67d75e0`
 this workflow-only correction does not require repeating the passing 725-test
 OS/mode suites or seven Apple builds. Full exact-commit six-job main qualification
 still applies before tagging. See the [1.4 qualification](release-1.4-writer-completeness.md#qualification--23-december-2026).
+
+
+## WP-R2 implementation scope
+
+The first cache covers only the dependency-free root package and
+`Tools/SetzerTools` native builds. It excludes development-package dependencies,
+DocC and cross-SDK builds. Independent consumers retain fresh, separate paths;
+consumer-only runs never restore these caches. There are no prefix fallback
+keys. Every cached run executes its original test commands and validators.
+
+Keys include source/test/manifest bytes, the workflow recipe, OS/architecture,
+hosted-image identity, absolute checkout path, full compiler/target information
+and, on macOS, Xcode plus SDK version/build. The pinned cache action is v6.1.0.
+A source, compiler, manifest, SDK or workflow change selects a different key.
+CI alone normalizes tracked build-input mtimes to 2000-01-01 UTC so identical
+inputs can reuse products after a fresh checkout. Owner checkout mtimes are
+never changed. Build products are acceleration data, never release evidence.
+
+`repository_tools_only=true` runs repository-tool Debug/Release tests on both
+native hosts without library/DocC/Apple/development/consumer jobs. Its cache
+profile is distinct from full native testing. This focused mode cannot satisfy
+the unchanged six-job release qualification inventory. Tagged manual rehearsals
+retain their existing behavior. Default and full-main required step names stay
+unchanged.
+
+Acceptance is pending real cold/warm runs on both native hosts; no timing benefit
+is claimed yet. Apple parallelism and development-tool caching remain separate,
+measured follow-ups rather than implicit changes to runner capacity or installs.

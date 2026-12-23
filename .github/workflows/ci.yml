@@ -6,6 +6,10 @@ name: CI
 on:
   workflow_dispatch:
     inputs:
+      repository_tools_only:
+        description: Test only repository maintenance tools in Debug and Release
+        type: boolean
+        default: false
       consumer_only:
         description: Run only consumer checks (tag input verifies main qualification; empty checks this manual branch)
         type: boolean
@@ -36,6 +40,9 @@ on:
         default: false
   workflow_call:
     inputs:
+      repository_tools_only:
+        type: boolean
+        default: false
       consumer_only:
         type: boolean
         default: false
@@ -64,7 +71,7 @@ permissions:
 
 jobs:
   apple-targets:
-    if: ${{ inputs.apple_targets && !inputs.consumer_only }}
+    if: ${{ inputs.apple_targets && !inputs.consumer_only && !inputs.repository_tools_only }}
     name: Apple deployment targets / Swift 6.2
     runs-on: macos-26-intel
     timeout-minutes: 30
@@ -105,7 +112,7 @@ jobs:
           TARGETS
 
   development-tools:
-    if: (inputs.development_tools || inputs.development_tools_only) && !inputs.documentation_only && !inputs.consumer_only
+    if: (inputs.development_tools || inputs.development_tools_only) && !inputs.documentation_only && !inputs.consumer_only && !inputs.repository_tools_only
     name: Development tools / Swift 6.2 / ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -171,7 +178,7 @@ jobs:
           git diff -- Tools/Package.resolved
 
   test:
-    if: ${{ inputs.consumer_only || (!inputs.development_tools_only && !inputs.documentation_only) }}
+    if: ${{ inputs.repository_tools_only || inputs.consumer_only || (!inputs.development_tools_only && !inputs.documentation_only) }}
     name: Swift 6.2 / ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -196,17 +203,66 @@ jobs:
           swift-version: '6.2.0'
       - name: Report toolchain
         run: swift --version
-      - name: Test library and protected specification corpora
+      - name: Identify exact build cache inputs
         if: ${{ !inputs.consumer_only }}
+        id: build-inputs
+        env:
+          CACHE_PROFILE: ${{ inputs.repository_tools_only && 'repository-tools' || 'native-library' }}
+          CACHE_SOURCE_DIGEST: ${{ hashFiles('Package.swift', 'Sources/**', 'Tests/**', 'Tools/SetzerTools/Package.swift', 'Tools/SetzerTools/Sources/**', 'Tools/SetzerTools/Tests/**', '.github/workflows/ci.yml') }}
+        run: |
+          set -euo pipefail
+          {
+            printf '%s\n' 'gmsetzer-native-cache-v1' "$CACHE_PROFILE" "$GITHUB_WORKSPACE" "${ImageOS:-unknown}" "${ImageVersion:-unknown}"
+            printf '%s\n' 'swift-test-debug-release; fixed-input-mtime-2000-UTC; no-restore-prefixes'
+            uname -sm
+            swift --version
+            swift -print-target-info
+            if [[ "$RUNNER_OS" == macOS ]]; then
+              xcodebuild -version
+              xcrun --sdk macosx --show-sdk-version
+              xcrun --sdk macosx --show-sdk-build-version
+            fi
+          } > "$RUNNER_TEMP/gmsetzer-cache-inputs.txt"
+          cache_identity="$(shasum -a 256 "$RUNNER_TEMP/gmsetzer-cache-inputs.txt" | cut -d ' ' -f 1)"
+          printf 'identity=%s\n' "$cache_identity" >> "$GITHUB_OUTPUT"
+          printf 'key=gmsetzer-build-v1-%s-%s-%s-%s\n' "$RUNNER_OS" "$RUNNER_ARCH" "$cache_identity" "$CACHE_SOURCE_DIGEST" >> "$GITHUB_OUTPUT"
+          cat "$RUNNER_TEMP/gmsetzer-cache-inputs.txt"
+          # Fixed source mtimes let exact-content products survive a fresh checkout.
+          # Content changes select a different key; prefix restoration is disabled.
+          git ls-files -z -- Package.swift Sources Tests Tools/SetzerTools/Package.swift Tools/SetzerTools/Sources Tools/SetzerTools/Tests |
+            while IFS= read -r -d '' cache_input; do
+              if [[ -f "$cache_input" && ! -L "$cache_input" ]]; then
+                TZ=UTC touch -t 200001010000 "$cache_input"
+              fi
+            done
+      - name: Restore exact native build products
+        if: ${{ !inputs.consumer_only }}
+        id: native-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            .build
+            Tools/SetzerTools/.build
+          key: ${{ steps.build-inputs.outputs.key }}
+      - name: Report build cache outcome
+        if: ${{ !inputs.consumer_only }}
+        env:
+          CACHE_HIT: ${{ steps.native-cache.outputs.cache-hit }}
+          CACHE_KEY: ${{ steps.build-inputs.outputs.key }}
+        run: |
+          printf 'Exact build-cache hit: %s\nKey: %s\n' "${CACHE_HIT:-false}" "$CACHE_KEY"
+          printf '### Exact build cache\n\nHit: `%s`\n\nTests still execute. Independent consumers remain isolated.\n' "${CACHE_HIT:-false}" >> "$GITHUB_STEP_SUMMARY"
+      - name: Test library and protected specification corpora
+        if: ${{ !inputs.consumer_only && !inputs.repository_tools_only }}
         run: swift test
       - name: Test optimized library and protected specification corpora
-        if: ${{ !inputs.consumer_only }}
+        if: ${{ !inputs.consumer_only && !inputs.repository_tools_only }}
         run: swift test -c release
       - name: Test repository tools
         if: ${{ !inputs.consumer_only || (github.event_name == 'workflow_dispatch' && inputs.consumer_tag != '') }}
         run: swift test --package-path Tools/SetzerTools
       - name: Test optimized repository tools for manual rehearsal
-        if: ${{ inputs.consumer_only && github.event_name == 'workflow_dispatch' && inputs.consumer_tag != '' }}
+        if: ${{ inputs.repository_tools_only || (inputs.consumer_only && github.event_name == 'workflow_dispatch' && inputs.consumer_tag != '') }}
         run: swift test --package-path Tools/SetzerTools -c release
       - name: Require complete main qualification for the consumer tag
         if: ${{ inputs.consumer_only && inputs.consumer_tag != '' }}
@@ -247,7 +303,7 @@ jobs:
           swift run --package-path Tools/SetzerTools setzer-tools release-consumer "${consumer_arguments[@]}"
 
   documentation:
-    if: ${{ !inputs.consumer_only && (inputs.documentation_only || !inputs.development_tools_only) }}
+    if: ${{ !inputs.repository_tools_only && !inputs.consumer_only && (inputs.documentation_only || !inputs.development_tools_only) }}
     name: DocC / Swift 6.2
     runs-on: macos-26-intel
     timeout-minutes: 15

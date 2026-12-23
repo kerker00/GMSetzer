@@ -38,6 +38,11 @@ checkout may be required. Preserve historical validation records as history.
    hosted-runner allocation failures. The optional Apple-target matrix still
    cross-builds every declared architecture; native Intel tests do not establish
    ARM runtime behavior.
+   For maintenance-tool-only changes, `-f repository_tools_only=true` runs
+   repository-tool Debug/Release tests on both native hosts. Native build caches
+   require exact source/compiler/platform/SDK keys; tests still execute on a hit.
+   Consumer-only checks never restore them. This focused profile cannot qualify
+   a release. See the [cache scope](Docs/Plans/release-pipeline-efficiency.md#wp-r2-implementation-scope).
    To repeat only the seven documentation builds and frozen API check after
    unchanged runtime sources are qualified, use `-f documentation_only=true`.
    This mode takes precedence over the development-tool inputs. Documentation
