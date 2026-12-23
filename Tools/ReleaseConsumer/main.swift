@@ -150,7 +150,7 @@ precondition(DocumentServices(serviceDocument).bytes(in: services.wholeSource).s
 print("PASS public sections, projections/metrics, typed queries, traversal and exact source partitions")
 
 // WP14 selection uses only handles owned by one public services view.
-let selectedWriter = MarkdownWriter()
+let selectedWriter = MarkdownWriter(options: .init(flavor: .gfm))
 let selectedSection = sectionReport.value!.sections[0]
 let selectedOutput = selectedWriter.write(services, section: selectedSection, includeHeading: false)
 precondition(selectedOutput.status == .complete && selectedOutput.markdown?.contains("# Services") == false)
