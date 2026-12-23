@@ -1,8 +1,10 @@
 # GMSetzer 1.4 — self-contained Markdown output
 
-**Status: planned; owner agreed sequence on 23 December 2026.** Complete the
-release-qualification reuse package first, then implement this scope on a
-separate feature branch. Runtime identity remains 1.3.0 until release preparation.
+**Status: planned; owner agreed sequence on 23 December 2026.** The prerequisite
+release-qualification reuse package merged through
+[PR #100](https://github.com/kerker00/GMSetzer/pull/100) as `3767540`. Implement
+this scope on a separate feature branch. Runtime identity remains 1.3.0 until
+release preparation.
 
 ## Scope
 

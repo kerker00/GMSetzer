@@ -1,11 +1,11 @@
 # Release pipeline efficiency
 
-**Status: WP-R1 implemented on `feature/release-qualification-reuse`, pending
-review/merge; WP-R2 remains planned.** The owner confirmed this sequence on
-23 December 2026 after publishing 1.3.0. This
-package changes release orchestration, not Markdown behavior. Implement through
-a separate feature branch/PR; the owner merges. Existing
-release tags and their workflow/source evidence remain unchanged.
+**Status: WP-R1 merged through [PR #100](https://github.com/kerker00/GMSetzer/pull/100)
+as `3767540`; WP-R2 remains planned.** The owner confirmed this sequence on
+23 December 2026 after publishing 1.3.0. This package changes release
+orchestration, not Markdown behavior. Future WP-R2 work uses a separate feature
+branch/PR; the owner merges. Existing release tags and their workflow/source
+evidence remain unchanged.
 
 ## Observed cost
 
@@ -138,7 +138,7 @@ consumer CI into proof of those publication checks.
 Rehearsal (no new tag, draft or publication):
 
 ```sh
-gh workflow run ci.yml --ref feature/release-qualification-reuse \
+gh workflow run ci.yml --ref main \
   -f consumer_only=true -f consumer_tag=v1.3.0
 ```
 

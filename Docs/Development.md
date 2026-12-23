@@ -71,9 +71,10 @@ source-archive paths and bytes match; public release/latest readbacks verify
 exact tagged notes, stable flags and zero uploaded assets. See the
 [release record](Validation/Release/1.3.0.md). At the published tag, runtime Swift, manifest, tests and
 workflow/tool inputs remain unchanged from `8f0c793`; publication documentation
-does not move the tag. WP-R1 qualification reuse is implemented on the separate
-`feature/release-qualification-reuse` branch, pending review/merge; the 1.3 tag
-retains its original workflow. See the [pipeline plan](Plans/release-pipeline-efficiency.md).
+does not move the tag. WP-R1 qualification reuse merged through
+[PR #100](https://github.com/kerker00/GMSetzer/pull/100) as `3767540`; the 1.3 tag
+retains its original workflow. WP-R2 remains planned. See the
+[pipeline plan](Plans/release-pipeline-efficiency.md).
 
 WP13.1–3 merged via [PR #99](https://github.com/kerker00/GMSetzer/pull/99) as
 `d285409`. The tree matches accepted `68515a5`; the contained feature branch
@@ -4327,7 +4328,7 @@ constant-memory or minimum-device latency claim follows from them.
 
 ## Release checklist
 
-**WP-R1 branch validation, 23 December 2026:** macOS arm64 / Swift 6.4.2
+**WP-R1 validation, 23 December 2026 (merged in PR #100 as `3767540`):** macOS arm64 / Swift 6.4.2
 repository-tool tests pass in Debug and Release: 131 tests in 23 suites per mode
 (15 new tests, including parameterized refusals). Real GitHub API verification
 accepts complete main run 51363272767 for exact `ca7d158`, including repository,
@@ -4348,14 +4349,14 @@ The final workflow delta splits those already exercised steps and limits tool
 tests to manual rehearsals/full CI; tag calls reuse main's tool-test evidence.
 The Swift tools/tests/client bytes are unchanged from `cc513fe`. Local YAML
 parsing and the main/manual-rehearsal/tag condition truth table pass. No new
-tag/draft/publication or tag-event workflow run is part of this branch. Raw logs,
+tag/draft/publication or tag-event workflow run was part of WP-R1. Raw logs,
 receipts and SHA-256 manifest are in ignored `.artifacts/release-r1/`.
 
 The WP-R1 workflow change reuses complete exact-commit main qualification;
 see the [implementation and rehearsal](Plans/release-pipeline-efficiency.md#wp-r1-implementation--23-december-2026).
-This replacement checklist takes effect when the workflow PR is merged. Existing
-release tags retain their original workflow and evidence. No cache qualifies a
-release; the complete main run remains mandatory.
+This checklist applies after [PR #100](https://github.com/kerker00/GMSetzer/pull/100)
+merged as `3767540`. Existing release tags retain their original workflow and
+evidence. No cache qualifies a release; the complete main run remains mandatory.
 
 The owner merges. Existing source-preparation and push/PR authorization does
 not create authorization for tags, release publication or Index submission.
