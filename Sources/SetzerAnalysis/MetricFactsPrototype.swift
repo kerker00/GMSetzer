@@ -1,4 +1,4 @@
-#if GMSETZER_METRIC_FACTS_PROTOTYPE && GMSETZER_LINT_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
 import SetzerSyntax
 
 extension MetricFacts {

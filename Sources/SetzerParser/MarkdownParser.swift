@@ -72,7 +72,7 @@ internal struct ActiveRule: Sendable {
 }
 
 internal struct BlockParser {
-#if GMSETZER_PARSER_PROBE
+#if GMSETZER_PROBE
     var phaseProbe: ParserPhaseTrace?
 #endif
     let source: [UInt8]

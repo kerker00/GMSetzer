@@ -1,4 +1,4 @@
-#if GMSETZER_COMPLETION_HEADINGS_PROTOTYPE && GMSETZER_LINT_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
 import BenchmarkCorpus
 import GMSetzer
 import Synchronization

@@ -41,21 +41,21 @@ struct PrototypeControlTests {
                 }
             }
         }
-#if !GMSETZER_PREPARED_MESSAGES_PROTOTYPE || !GMSETZER_LINT_PROTOTYPE
+#if !GMSETZER_EXPERIMENTS
         for enabled in [false, true] {
             #expect(throws: ReleaseLintWorkload.Failure.self) {
                 try ReleaseLintWorkload.make("native-prose.analysis.100000", preparedMessages: enabled)
             }
         }
 #endif
-#if !GMSETZER_COMPLETION_HEADINGS_PROTOTYPE || !GMSETZER_LINT_PROTOTYPE
+#if !GMSETZER_EXPERIMENTS
         for enabled in [false, true] {
             #expect(throws: ReleaseLintWorkload.Failure.self) {
                 try ReleaseLintWorkload.make("native-prose.analysis.100000", completionHeadings: enabled)
             }
         }
 #endif
-#if !GMSETZER_WORD_REPETITION_PROTOTYPE || !GMSETZER_LINT_PROTOTYPE
+#if !GMSETZER_EXPERIMENTS
         for enabled in [false, true] {
             #expect(throws: ReleaseLintWorkload.Failure.self) {
                 try ReleaseLintWorkload.make("native-prose.analysis.100000", wordRepetition: enabled)
@@ -64,7 +64,7 @@ struct PrototypeControlTests {
 #endif
     }
 
-#if GMSETZER_PREPARED_MESSAGES_PROTOTYPE && GMSETZER_LINT_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
     private func report(_ value: ReleaseLintWorkload.Output) throws -> LintReportSnapshot {
         switch value {
         case .analysis(let r), .composed(_, _, _, _, let r): return .init(r)

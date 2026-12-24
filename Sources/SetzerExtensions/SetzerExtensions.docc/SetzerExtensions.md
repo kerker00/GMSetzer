@@ -25,3 +25,6 @@ admonitions live in the `GMSetzer` convenience product.
 - ``Math``
 - ``Alert``
 - ``Callout``
+
+### Native ownership registry
+- ``NativeExtensions``

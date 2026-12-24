@@ -126,7 +126,7 @@ extension RecommendedRule {
     ]
 
     private static let metricIDs = Set(metricRules.map { $0.descriptor.id })
-#if GMSETZER_LINT_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
     func prototypeNeedsMetrics(_ setting: LintEffectiveRule) -> Bool {
         guard Self.metricIDs.contains(id) else { return false }
         if id == .requiredHeadings, setting.options.strings("headings").isEmpty { return false }

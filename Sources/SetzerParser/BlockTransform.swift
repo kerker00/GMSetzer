@@ -26,7 +26,7 @@ extension MarkdownParser {
         for active in afterInlines ? resolvedPostInlineTransforms : resolvedTransforms {
             do {
                 let result = try active.rule.transform(document)
-#if GMSETZER_SNAPSHOT_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
                 if result.sameSnapshot(as: document) { document = result; continue }
 #endif
                 let existing = Set(document.nodes.map(\.kind))
@@ -72,7 +72,7 @@ private struct TransformTokenSpelling: Hashable {
     init(_ token: SyntaxToken) { role = token.role; range = token.range }
 }
 
-#if GMSETZER_PARSER_PROBE
+#if GMSETZER_PROBE
 // Diagnostic copy of the unchanged dispatch/guard order above.
 extension MarkdownParser {
     internal func applyTransformsProbed(to input: Document, afterInlines: Bool = false, probe: ParserPhaseTrace) -> Document {
@@ -81,7 +81,7 @@ extension MarkdownParser {
             do {
                 let key = active.identifier + "." + active.rule.identifier
                 let result = try probe.transformCallback(key) { try active.rule.transform(document) }
-#if GMSETZER_SNAPSHOT_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
                 if result.sameSnapshot(as: document) { probe.unchangedTransforms += 1; document = result; continue }
 #endif
                 let accepted = probe.transformChecks(key) {

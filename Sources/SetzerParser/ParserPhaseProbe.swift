@@ -1,4 +1,4 @@
-#if GMSETZER_PARSER_PROBE
+#if GMSETZER_PROBE
 import SetzerSyntax
 
 enum ParserProbePhase: Int, CaseIterable {

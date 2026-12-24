@@ -1,4 +1,4 @@
-#if GMSETZER_TEXT_PROJECTION_PROTOTYPE && GMSETZER_LINT_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
 import BenchmarkCorpus
 import Foundation
 import GMSetzer

@@ -6,7 +6,7 @@ import Foundation
 /// Swift Package Index injects its own documentation plugin when hosting these
 /// catalogs. All generated files stay under the selected output directory.
 public enum Documentation {
-    public static let modules = ["SetzerSyntax", "SetzerParser", "SetzerExtensions", "SetzerHTML", "SetzerAnalysis", "SetzerMarkdown", "GMSetzer"]
+    public static let modules = ["SetzerSyntax", "SetzerParser", "SetzerExtensions", "SetzerHTML", "SetzerAnalysis", "SetzerMarkdown", "SetzerExtensionsHTML", "GMSetzer"]
 
     public typealias Runner = ([String]) throws -> Void
 

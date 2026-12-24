@@ -1,4 +1,4 @@
-#if GMSETZER_RULE_SCHEDULING_PROTOTYPE && GMSETZER_LINT_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
 import BenchmarkCorpus
 import GMSetzer
 import Testing

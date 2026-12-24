@@ -1,4 +1,4 @@
-#if GMSETZER_TEXT_FACTS_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
 /// The workspace duplicate policy collapses only these four ASCII bytes.
 /// A NUL is a projection barrier and excludes the entire paragraph.
 enum MetricParagraphKey {
