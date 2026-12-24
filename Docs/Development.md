@@ -141,7 +141,8 @@ state is recorded above; the later PR Linux build evidence is recorded below.
 
 ### WP15.3–4 and integrated branch acceptance — 24 December 2026
 
-Implemented on `feature/1.5-destinations-and-combination`, based on `6eb5a98`:
+Implemented in [PR #106](https://github.com/kerker00/GMSetzer/pull/106) on
+`feature/1.5-destinations-and-combination`, based on `6eb5a98`:
 scoped typed destination mapping and ordered block/section/document combination.
 URI scheme/spelling admission runs before the pure mapper and after replacements;
 callbacks run only in planning. Complete typed edit lists survive diagnostic
@@ -161,9 +162,49 @@ client requires the unreleased branch symbols; historical tags retain their own
 consumer template. No consumer checkout, OCR, resource acquisition or runtime
 external dependency is introduced. See [contracts/examples](DocumentTransformations.md).
 
-Local Debug, repository-tool, public-consumer, eight DocC and frozen API checks
-pass. Full Release/platform checks are in progress and will be recorded before
-the PR is ready. This branch
+**Local validation at `53b67de`:** macOS arm64 / Apple Swift 6.4.2 passes
+776 library/spec tests per Debug/Release configuration (760 parser/library tests
+in 90 suites, 15 spec/writer tests in three suites, one independent extension-HTML
+test). All protected 652 CommonMark / 672 GFM IDs pass. The 21 added tests include
+all planning/execution cancellation checkpoints on deliberate fixtures, collision
+binding checks, metadata/URI policy refusals, aggregate limits and non-preorder
+storage. The repository tools pass 132 Debug tests in 24 suites. All eight DocC
+catalogs pass with warnings as errors; the frozen 1.0 API guard passes at 1,991
+source declarations (65 additive since `6eb5a98`), with source comments for every
+Markdown public symbol. A separate local-package client passes all fifteen API
+groups in Debug; it is supplementary to the anonymous-HTTPS CI clients.
+
+Commands use the established `CLANG_MODULE_CACHE_PATH=/private/tmp/gmsetzer-clang-cache`,
+`--disable-sandbox` and `--cache-path /private/tmp/gmsetzer-spm-cache` controls:
+`swift test` in Debug and Release, `swift test --package-path Tools/SetzerTools`,
+`setzer-tools build-docs --output-dir .artifacts/wp15-completion/documentation`
+and `setzer-tools check-api --graph-dir .artifacts/wp15-completion/documentation/symbolgraph`.
+Release symbol generation uses the established external filesystem access.
+`swift package show-dependencies` reports none; runtime source checks find no
+new Foundation imports, unsafe concurrency annotations or unchecked casts. Root manifest,
+workflows, protected specification/API baselines and notices are unchanged.
+Raw logs, scope hashes, generated documentation and SHA-256 manifest remain in
+ignored `.artifacts/wp15-completion/`.
+
+**Platform acceptance at `53b67de`:** [CI51627068036](https://github.com/kerker00/GMSetzer/actions/runs/51627068036)
+executes all planned checks: macOS Intel / Swift 6.2.3 and Linux x86_64 / Swift
+6.2.0 each pass 776 library/spec tests in Debug and Release. Both native hosts
+pass 132 repository-tool tests and 36 development-tool tests per Debug/Release
+configuration; Release benchmarks list without sampling. Four fresh anonymous-HTTPS
+revision clients pass fifteen public API groups each and verify canonical clean
+`53b67de` pins. All seven Apple deployment variants build every library module
+at declared floors with the existing Xcode 26.2 SDKs. Eight DocC catalogs and the
+frozen 1.0 API guard pass under Swift 6.2 (1,991 declarations).
+
+Attempt 1 completes every test, consumer and SDK/documentation check successfully,
+but the macOS library job reaches its 30-minute job limit while packing the exact
+build cache after its successful consumer step. The other five jobs finish green.
+The isolated macOS rerun succeeds in attempt 2, including both consumer modes and
+the cache save; all six final job statuses are green. The other five successes
+retain their original executed evidence. The following evidence update changes
+documentation only; library, test, client, tool, manifest and workflow bytes remain
+those of `53b67de`. This is branch acceptance, not the complete single-attempt
+exact-main qualification required by the release gate. This branch
 acceptance does not qualify a final main commit or publish 1.5. Runtime identity,
 latest tag and stable release remain 1.4.0; final-main qualification, release-source
 preparation, a tag and publication remain separate gates. No benchmark campaign or

@@ -7,7 +7,8 @@ Import `SetzerMarkdown` or the `GMSetzer` umbrella. The published release remain
 1.4.0. WP15.1 supplies whole-document semantic copying, preflight, independent
 execution, provenance and budgets. WP15.2 adds scoped heading-level changes.
 WP15.3–4 are implemented on `feature/1.5-destinations-and-combination`, pending
-review and merge. They add destination mapping and ordered combination under the
+review and merge in [PR #106](https://github.com/kerker00/GMSetzer/pull/106).
+They add destination mapping and ordered combination under the
 [delivery plan](Plans/release-1.5-document-transformations.md).
 
 ## Plan, inspect and execute
@@ -110,7 +111,9 @@ invented or rewritten. Writer normalization remains a separate verified step.
 let prepared = transformer.prepare(input, destinations: { context in
     // Trusted synchronous code, called once per eligible node during planning.
     switch context.kind {
-    case .link: return .replace("https://example.test" + context.destination)
+    case .link:
+        guard context.destination.hasPrefix("/docs/") else { return .keep }
+        return .replace("https://example.test" + context.destination)
     case .image: return .keep
     }
 })
@@ -127,7 +130,8 @@ let mapped = transformer.mapDestinations(input,
 original sibling/container boundaries. Selection edits the whole retained snapshot;
 it does not extract content. Opaque HTML/custom payload strings and children below
 opaque barriers are not mapping candidates. Native Markdown body containers remain
-eligible. Invalid or foreign selections refuse before the mapper runs.
+eligible; other custom wrappers, including callout titles, remain opaque for this
+operation, matching the existing structural scope boundary. Invalid or foreign selections refuse before the mapper runs.
 
 The complete original payload and retention policies are admitted before caller
 code runs. Each eligible decoded destination is checked against `DestinationURIPolicy`
@@ -178,8 +182,9 @@ Typed footnote references close transitive dependencies outside the selection in
 bounded discovery order. Shared/cyclic definitions are included once per input;
 references still bind to their originating definitions. Duplicate definitions in
 one input under parser label equivalence refuse, even outside the selection.
-Missing selected references, invalid typed labels and footnotes under opaque custom ancestors refuse (native Markdown bodies and
-structured callout titles remain eligible). If a required ancestor encloses selected content,
+Missing selected references, invalid typed labels and footnotes under opaque
+custom ancestors refuse (native Markdown bodies and structured callout titles
+remain eligible). If a required ancestor encloses selected content,
 refuse rather than duplicate or silently widen that scope.
 
 Reserve every original normalized definition label before assigning replacements.
@@ -278,9 +283,10 @@ retaining HTML; existing renderer trust controls still apply.
 Transform reports are separate from conversion-loss reports. Extensible actions
 are `normalized`, `changed`, `retained` and `refused`. Heading plans emit one
 `changed` decision per actual level change; ordinary copying emits none. These
-are planning decisions, not a claim that an incomplete operation published edits. Single-input findings use input preorder. Combination records dependency discovery
-in slot order first, then copied nodes in output preorder (chosen metadata first),
-followed by any terminal failure. The bounded diagnostics array and uncapped `diagnosticCount`
+are planning decisions, not a claim that an incomplete operation published edits.
+Single-input findings use input preorder. Combination records dependency discovery
+in slot order first, then copy traversal order (chosen metadata first), followed
+by any terminal failure. The bounded diagnostics array and uncapped `diagnosticCount`
 are independent of completion; inspect `diagnosticsComplete` for truncation.
 Execution carries the plan's decisions once, adding only an execution failure.
 
@@ -327,7 +333,8 @@ entries, table alignments, metadata and fallbacks, including source-free inputs.
 Tree and attribute nesting have the same configured cap but independent depth
 origins. Attribute keys are processed in sorted order with work reserved before
 sorting. Scope lookup, section membership and heading planning also consume work
-and cancellation checks; they do not bypass whole-document admission. Destination replacement payloads are charged in addition to original payloads,
+and cancellation checks; they do not bypass whole-document admission. Destination
+replacement payloads are charged in addition to original payloads,
 including same-spelling replacements. Combination conservatively charges complete
 original semantic payloads plus copied/materialized payloads and rename strings;
 selection and explicit omission do not bypass admission. Execution reserves that

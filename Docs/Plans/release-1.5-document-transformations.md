@@ -9,7 +9,8 @@ below and in the development handbook. They are not published. PR #104 merged
 architecture corrections into the transform branch as `50a6c70`; PR #105
 subsequently integrated that work into `main` as `606f3e4`, still unpublished.
 `feature/1.5-destinations-and-combination` completes WP15.3–4 and the WP15.R
-branch checks, pending review/merge. Final-main release qualification and
+branch checks in [PR #106](https://github.com/kerker00/GMSetzer/pull/106),
+pending review/merge. Final-main release qualification and
 publication remain separate; published runtime identity is still 1.4.0.
 
 ## Goal and boundaries
@@ -128,8 +129,8 @@ provenance, cancellation and work bounds. No new Linux/minimum-Swift, Apple SDK
 matrix or consumer qualification is claimed. See the
 [usage contract](../DocumentTransformations.md#adjust-heading-levels--wp152) and
 [development record](../Development.md#15--document-transformation-foundation-feature-branch).
-Destination mapping (WP15.3), combination (WP15.4) and integrated acceptance
-(WP15.R) remain open.
+At this WP15.2 checkpoint, destination mapping (WP15.3), combination (WP15.4)
+and integrated acceptance (WP15.R) remained open; the completion record follows.
 
 ## WP15.3–4 and WP15.R implementation — 24 December 2026
 
