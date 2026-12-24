@@ -1,10 +1,12 @@
 # GMSetzer 1.5 — validated document transformations
 
-**Status: planned following the owner's agreed sequence on 23 December 2026.**
+**Status: WP15.1 on a feature branch; WP15.2–4 and release acceptance planned.**
+The owner agreed the sequence on 23 December 2026.
 The prerequisites are complete: 1.4.0 is published and bounded WP-R2 merged
 through [PR #102](https://github.com/kerker00/GMSetzer/pull/102) as `60e9599`.
-WP15.1 is the next implementation package. This plan defines scope and
-acceptance; it does not claim an implemented or published 1.5 API.
+WP15.1 is implemented on `feature/1.5-transform-foundation`, with validation
+recorded below and in the development handbook. It is not merged or published.
+WP15.2 is the next implementation package; 1.5 integrated acceptance is still open.
 
 ## Goal and boundaries
 
@@ -28,15 +30,24 @@ editing, general mutable tree access and original-token repair are outside scope
 | WP15.4 | Combine selected content with dependency reconciliation | Explicit input order; bounded footnote closure and deterministic collision renaming with reference rewrites; explicit document-only metadata policy; no silent metadata merge |
 | WP15.R | Integrated acceptance and consumer adoption example | Source-free and source-backed inputs; original nodes unchanged; generated provenance explicit; writer/reparse semantic verification; public API/DocC, protected corpora, minimum-Swift native and Apple-build checks |
 
-## Decisions to freeze in WP15.1
+## Design decisions (WP15.1 foundation and later operation contracts)
 
-- Whether a caller first builds a read-only plan or invokes a single synchronous
-  convenience operation; both must obey the same preflight/validation contract.
-- Stable report codes and whether each transform reports spelling normalization,
-  intentional semantic changes and refusal separately from conversion loss.
-- Deterministic collision naming and its length/escaping rules. Use the same
-  normalized label equivalence as the existing parser. Repeated/shared/cyclic
-  references must still bind to their originating definitions.
+- WP15.1 supplies a read-only whole-document copy plan plus a synchronous `copy`
+  convenience operation with the same preflight/validation contract. Execution
+  checks the admitted services owner and uses the frozen plan options/limits.
+  Each phase has an independent budget. Whole-document copying is the only
+  implemented operation; no public mutable tree or source-splice API is added.
+- Transform reports are independent of conversion losses. Extensible actions
+  distinguish `normalized`, `changed`, `retained` and `refused`; WP15.1 copy has
+  no intentional semantic change. Codes, truncation and ownership are documented
+  in the [foundation contract](../DocumentTransformations.md).
+- WP15.4 collision naming will use fresh ASCII `gms-<input>-<attempt>` labels,
+  with one-based input ordinals and monotonically increasing positive attempts.
+  Reserve existing normalized labels first, using the parser's label equivalence;
+  skip occupied generated candidates. Short ASCII names require no escaping and
+  fit the existing label cap. Repeated/shared/cyclic references bind to their
+  originating definitions; ambiguous duplicate definitions within one input
+  refuse. This is a chosen planning contract, not implemented copying behavior.
 - Metadata selection on combination: refuse multiple document-level front-matter
   inputs by default; an explicit caller choice may select one. No YAML/TOML
   decoder or silent object merge follows from serialization support.
@@ -74,3 +85,19 @@ trees can be transformed.
 
 Attributed containers, block directives and additional authoring syntax remain
 later candidates selected by demonstrated use cases and separate acceptance.
+
+## WP15.1 implementation — 24 December 2026
+
+The feature branch supplies `DocumentTransformer`, immutable `DocumentTransformPlan`,
+complete-only generic results, independent reports/limits, source-free output and
+one old/new handle pair per node. Native extension payloads and rendering policy
+are retained; original-byte metadata is materialized without inventing ranges.
+Raw HTML and unknown custom nodes default to refusal, with explicit per-category
+retention. No hidden destination or heading text is interpreted. Invalid limits,
+foreign execution views, incomplete parses, limits and cancellation expose no
+partial plan or generated tree. See the [usage contract](../DocumentTransformations.md)
+and [development evidence](../Development.md#15--document-transformation-foundation-feature-branch).
+
+Heading/destination changes, dependency reconciliation and combined metadata
+selection are not implemented by this package. The remaining packages must add
+their independent acceptance before 1.5 can be qualified or released.

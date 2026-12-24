@@ -161,6 +161,16 @@ substitute a generated `content` attribute. Recursive custom attributes and
 fallback strings are included in payload/depth/work accounting.
 
 
+## Transformation foundation — unreleased 1.5
+
+WP15.1 adds whole-document semantic copy plans, fresh source-free snapshots and
+explicit old/new origin handles on `feature/1.5-transform-foundation`. It is not
+merged or published and does not change the writer's conversion semantics.
+Transform reports are separate from conversion losses. See the
+[foundation contract](DocumentTransformations.md) for retention policy, ownership,
+independent phase budgets and complete-only results. Heading/destination changes
+and combination remain later work packages.
+
 ## Build without original Markdown
 
 ```swift

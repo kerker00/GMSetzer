@@ -163,7 +163,7 @@ public struct DocumentServices: Sendable {
     public var root: DocumentNodeHandle { handle(0) }
     /// Selection of every original source byte, including BOM and final terminators.
     public var wholeSource: DocumentSelection { selection([SourceRange(0, document.source.count)]) }
-    func handle(_ index: Int) -> DocumentNodeHandle { .init(owner: owner, index: index) }
+    package func handle(_ index: Int) -> DocumentNodeHandle { .init(owner: owner, index: index) }
     func selection(_ ranges: [SourceRange]) -> DocumentSelection { .init(owner: owner, ranges: ranges) }
     func validate(_ node: DocumentNodeHandle) throws -> Int {
         guard node.owner === owner else { throw foreign() }; return node.index

@@ -20,6 +20,16 @@ trees have empty source buffers and no invented Markdown provenance. HTML input
 coordinates are returned separately. Files, terminal output, previews, safe
 overwriting, resource acquisition and OCR belong to consumers.
 
+## Unreleased transformation foundation
+
+WP15.1 provides a preflighted whole-document semantic copy plan and source-free
+results with explicit old/new node provenance. Execution requires the admitted
+view; partial plans/trees never escape refusal, limits or cancellation. Native
+extensions are preserved, with original-byte front matter materialized verbatim.
+Raw HTML and unknown custom kinds require explicit retention. This does not
+sanitize HTML or approve existing destinations. Heading changes, link/image
+rewriting and combination are later packages, not part of copying.
+
 ## Topics
 
 ### Markdown output
@@ -28,6 +38,19 @@ overwriting, resource acquisition and OCR belong to consumers.
 - ``MarkdownWriterExtensions``
 - ``MarkdownWriteResult``
 - ``GeneratedDocumentBuilder``
+
+### Document transformations
+- ``DocumentTransformer``
+- ``DocumentTransformPlan``
+- ``DocumentTransformResult``
+- ``TransformedDocument``
+- ``DocumentTransformOrigin``
+- ``DocumentTransformOptions``
+- ``DocumentTransformRetention``
+- ``DocumentTransformLimits``
+- ``DocumentTransformStatus``
+- ``DocumentTransformReport``
+- ``DocumentTransformDiagnostic``
 
 ### HTML import
 - ``HTMLReader``

@@ -93,6 +93,44 @@ and the four workflow-profile conditions pass locally. See the
 [qualification record](Plans/release-1.4-writer-completeness.md#qualification--23-december-2026)
 for exact scopes, cancelled preparation runs, artifact hashes; subsequent main/tag/publication evidence is in the release record. No new benchmark/device-runtime proof is claimed.
 
+### 1.5 — document transformation foundation (feature branch)
+
+**Unreleased, not merged:** `feature/1.5-transform-foundation` implements WP15.1:
+read-only whole-document copy plans, complete-only results, deterministic reports,
+independent per-phase budgets, new-view ownership and explicit per-node provenance.
+Source-backed metadata becomes source-free verbatim content. Native extension
+payloads, custom fallbacks and rendering policy are retained; raw HTML and unknown
+custom nodes require explicit retention. No source ranges/tokens are attributed
+to generated content. See the [public contract](DocumentTransformations.md) and
+[1.5 plan](Plans/release-1.5-document-transformations.md).
+
+**Local validation, 24 December 2026:** macOS arm64 / Apple Swift 6.4.2 passes
+737 library/spec tests in Debug and Release (722 parser/library tests in 85
+suites plus 15 specification/writer corpus tests in three suites, per mode).
+The 12 new transformation tests cover source-free/source-backed inputs, unchanged
+payloads/topology, exact-view ownership, repeat execution, explicit retention,
+front-matter materialization, oversized kind/metadata keys,
+fallbacks/recursive attributes/reference budgets, non-preorder storage, diagnostic truncation, every cancellation checkpoint and
+work exhaustion after successful preparation. All protected 652 CommonMark and
+672 GFM IDs pass in each mode. Writer/reparse checks preserve declared semantics
+and normalization, including cyclic footnotes, callouts and opaque math.
+
+Commands: `swift test --disable-sandbox --cache-path /private/tmp/gmsetzer-spm-cache`
+and the same command with `-c release`, using
+`CLANG_MODULE_CACHE_PATH=/private/tmp/gmsetzer-clang-cache`. The first restricted
+Release attempt stopped in `dsymutil` with a filesystem-permission error; the
+unchanged command passes with the required filesystem access. Seven DocC catalogs
+build with warnings as errors using `setzer-tools build-docs --output-dir
+.artifacts/wp15-1/documentation`; `setzer-tools check-api --graph-dir
+.artifacts/wp15-1/documentation/symbolgraph` passes at 1,899 source declarations,
+additive to the frozen 1.0 baseline. Existing manifests/spec baselines are unchanged.
+New local documentation destinations exist and `git diff --check` passes.
+Raw logs and generated documentation remain ignored under `.artifacts/wp15-1/`.
+
+Heading changes, destination rewriting, combination and integrated WP15.R
+acceptance remain open. No merge, publication, Linux/minimum-Swift qualification,
+Apple SDK matrix, consumer adoption or benchmark sampling is claimed.
+
 ### Release pipeline — WP-R2 merged
 
 [PR #102](https://github.com/kerker00/GMSetzer/pull/102), merged as `60e9599`,
@@ -125,7 +163,8 @@ and library commands are unchanged. Final-key/tool-test qualification is recorde
 separately above. Library/test/manifest/API/spec inputs match published 1.4.0;
 no execution is claimed at a later descriptive-only head.
 The [1.5 transformation plan](Plans/release-1.5-document-transformations.md)
-is included as planned work; no 1.5 runtime API is introduced.
+is included as planned work in that merged package; no 1.5 runtime API was
+introduced by WP-R2. WP15.1 feature-branch work is recorded separately above.
 
 ### 1.3 — Markdown writing and HTML input (published)
 
@@ -5642,7 +5681,7 @@ wikilinks, heading IDs/classes, definition lists, highlight, superscript/subscri
 spoiler/inserted spans, smart punctuation and emoji. Source-splice editing still
 requires its own invalidation contract. OCR/scan/PDF engines remain later adapters.
 
-### 1.5 — validated document transformations (planned)
+### 1.5 — validated document transformations (foundation on feature branch)
 
 The owner agreed this next scope on 23 December 2026 after 1.4 and the bounded
 WP-R2 cache work. The [delivery plan](Plans/release-1.5-document-transformations.md)
@@ -5650,8 +5689,10 @@ defines heading hierarchy changes, pure link/image destination mapping and
 combining selected content with dependency reconciliation. Shared preflight,
 budgets, reports and origin mappings come first; transforms return new validated
 source-free snapshots without changing inputs or inventing source coordinates.
-No runtime implementation or acceptance is claimed yet. HTML and later scan
-adapters can use the same cleanup path; OCR/PDF decoding and resource I/O stay
+WP15.1 is implemented on `feature/1.5-transform-foundation`, with a whole-document
+copy plan, source-free results and explicit provenance. It is not merged/published;
+WP15.2–4 and integrated acceptance remain open. See the [foundation contract](DocumentTransformations.md).
+HTML and later scan adapters can use the same cleanup path; OCR/PDF decoding and resource I/O stay
 in adapters. Source-splice editing requires a separate invalidation contract.
 
 ### 1.6 and later — reusable document extensions
