@@ -6,8 +6,8 @@ as `606f3e4`. They remain unpublished.
 Import `SetzerMarkdown` or the `GMSetzer` umbrella. The published release remains
 1.4.0. WP15.1 supplies whole-document semantic copying, preflight, independent
 execution, provenance and budgets. WP15.2 adds scoped heading-level changes.
-WP15.3–4 are implemented on `feature/1.5-destinations-and-combination`, pending
-review and merge in [PR #106](https://github.com/kerker00/GMSetzer/pull/106).
+WP15.3–4 and integrated branch acceptance merged into `main` through
+[PR #106](https://github.com/kerker00/GMSetzer/pull/106) as `24cd13c`; unpublished.
 They add destination mapping and ordered combination under the
 [delivery plan](Plans/release-1.5-document-transformations.md).
 

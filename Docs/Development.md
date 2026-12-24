@@ -64,13 +64,13 @@ for exact scopes, cancelled preparation runs, artifact hashes; subsequent main/t
 
 <a id="15--document-transformation-foundation-feature-branch"></a>
 
-### 1.5 — document transformations (foundation merged, completion on branch)
+### 1.5 — document transformations (merged, unreleased)
 
 **Merged, unreleased:** PR #103 merged WP15.1–2 into `main` as `521cba5`.
 PR #105 integrated the architecture corrections from PR #104 into `main` as
-`606f3e4`. All these changes remain unpublished. WP15.3–4 and integrated branch
-acceptance are implemented on `feature/1.5-destinations-and-combination`, pending
-review/merge and the final-main release gates below.
+`606f3e4`. PR #106 merged WP15.3–4 and integrated branch acceptance as `24cd13c`
+on 24 December 2026. All these changes remain unpublished; the final-main
+release gates below remain open.
 The foundation provides read-only whole-document copy plans, complete-only results, deterministic reports,
 independent per-phase budgets, new-view ownership and explicit per-node provenance.
 Source-backed metadata becomes source-free verbatim content. Native extension
@@ -141,8 +141,9 @@ state is recorded above; the later PR Linux build evidence is recorded below.
 
 ### WP15.3–4 and integrated branch acceptance — 24 December 2026
 
-Implemented in [PR #106](https://github.com/kerker00/GMSetzer/pull/106) on
-`feature/1.5-destinations-and-combination`, based on `6eb5a98`:
+Merged into `main` through [PR #106](https://github.com/kerker00/GMSetzer/pull/106)
+as `24cd13c`, after implementation on `feature/1.5-destinations-and-combination`
+based on `6eb5a98`:
 scoped typed destination mapping and ordered block/section/document combination.
 URI scheme/spelling admission runs before the pure mapper and after replacements;
 callbacks run only in planning. Complete typed edit lists survive diagnostic
@@ -158,9 +159,9 @@ source-free output, immutable inputs and complete-only failure/cancellation.
 The retained independent consumer grows from eleven to fifteen public API groups,
 including HTML import → heading adjustment → destination mapping → combination,
 cyclic footnotes, conflicting metadata and standalone extension HTML. Its current
-client requires the unreleased branch symbols; historical tags retain their own
-consumer template. No consumer checkout, OCR, resource acquisition or runtime
-external dependency is introduced. See [contracts/examples](DocumentTransformations.md).
+client requires the unreleased WP15 symbols now on `main`; historical tags retain
+their own consumer template. No consumer checkout, OCR, resource acquisition or
+runtime external dependency is introduced. See [contracts/examples](DocumentTransformations.md).
 
 **Local validation at `53b67de`:** macOS arm64 / Apple Swift 6.4.2 passes
 776 library/spec tests per Debug/Release configuration (760 parser/library tests
@@ -209,6 +210,12 @@ acceptance does not qualify a final main commit or publish 1.5. Runtime identity
 latest tag and stable release remain 1.4.0; final-main qualification, release-source
 preparation, a tag and publication remain separate gates. No benchmark campaign or
 device/simulator runtime acceptance is claimed.
+
+**Merge and cleanup:** the `24cd13c` merge tree matches the reviewed `39f1c7c`
+branch head exactly. Both feature-branch tips were contained in `origin/main`;
+the local/remote feature branches are retired and `main` is active. The older
+`feature/parser-throughput` branch is retained with eight unmerged commits.
+This documentation reconciliation adds no new library/platform execution or release qualification.
 
 ### Release pipeline — WP-R2 merged
 
@@ -527,7 +534,7 @@ The [historical release implementation plans](Releases/DevelopmentRoadmapHistory
 retain the 1.0–1.4 roadmap, native-lint proposal and checkpoint gates. The active
 work below is additive 1.5 development; published releases remain unchanged.
 
-### 1.5 — validated document transformations (completion on branch)
+### 1.5 — validated document transformations (merged, unreleased)
 
 The owner agreed this next scope on 23 December 2026 after 1.4 and the bounded
 WP-R2 cache work. The [delivery plan](Plans/release-1.5-document-transformations.md)
@@ -538,9 +545,9 @@ source-free snapshots without changing inputs or inventing source coordinates.
 WP15.1–2 merged into `main` via PR #103 (`521cba5`), with copy/scoped heading
 plans, source-free results and explicit provenance. They are not published;
 PR #105 integrated the architecture corrections into `main` as `606f3e4`.
-WP15.3–4 and integrated branch acceptance are implemented on
-`feature/1.5-destinations-and-combination`, pending review/merge and final-main
-release qualification. See the [transformation contract](DocumentTransformations.md).
+WP15.3–4 and integrated branch acceptance merged through PR #106 as `24cd13c`.
+Final-main release qualification and publication remain open. See the
+[transformation contract](DocumentTransformations.md).
 HTML and later scan adapters can use the same cleanup path; OCR/PDF decoding and resource I/O stay
 in adapters. Source-splice editing requires a separate invalidation contract.
 
