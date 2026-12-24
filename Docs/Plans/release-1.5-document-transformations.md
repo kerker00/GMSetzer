@@ -1,6 +1,6 @@
 # GMSetzer 1.5 — validated document transformations
 
-**Status: WP15.1–4 and integrated branch acceptance merged; 1.5.0 release preparation underway.**
+**Status: WP15.1–4, branch acceptance and 1.5.0 release preparation merged; publication gated.**
 The owner agreed the sequence on 23 December 2026.
 The prerequisites are complete: 1.4.0 is published and bounded WP-R2 merged
 through [PR #102](https://github.com/kerker00/GMSetzer/pull/102) as `60e9599`.
@@ -13,12 +13,15 @@ WP15.R branch checks into `main` as `24cd13c`. Final-main release qualification 
 publication remain separate; published runtime identity is still 1.4.0.
 
 The owner commissioned 1.5 release preparation on 24 December 2026.
-`release/1.5.0-preparation` sets candidate runtime identity to 1.5.0, adds
+[PR #107](https://github.com/kerker00/GMSetzer/pull/107), merged as `181e205`, sets
+candidate runtime identity on `main` to 1.5.0, adds
 [versioned notes](../Releases/1.5.0.md) and gives the native macOS qualification
 lane 45 minutes including cache save (Linux remains 30 minutes). Branch checks
-cover the new identity and release preflight; after owner merge, a complete
-single-attempt exact-main run of all six jobs is still required. No tag or
-publication follows from the preparation branch itself.
+cover the new identity and release preflight. After merge/documentation cleanup,
+require a complete single-attempt exact-main run of all six jobs before tagging.
+Final qualification receipts remain outside Git, so recording them does not
+invalidate their exact source. A source preparation merge does not publish a tag
+or release.
 
 ## Goal and boundaries
 

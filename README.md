@@ -196,7 +196,8 @@ See [maintenance decisions](Docs/Plans/architecture-maintenance.md).
 
 ## Unreleased work
 
-Release 1.5.0 is being prepared on `release/1.5.0-preparation`; see the
+Release 1.5.0 preparation merged through
+[PR #107](https://github.com/kerker00/GMSetzer/pull/107) as `181e205`; see the
 [1.5 release notes](Docs/Releases/1.5.0.md). The published stable release remains 1.4.0.
 
 The 1.5 transformation foundation and scoped heading changes (WP15.1–2) merged

@@ -45,7 +45,8 @@ remain consumer responsibilities; OCR/layout recognition remains future adapter 
 
 ## Document transformations — unreleased 1.5
 
-The release-preparation branch sets runtime identity to 1.5.0 and supplies the
+`main` carries runtime identity 1.5.0 after
+[PR #107](https://github.com/kerker00/GMSetzer/pull/107), merged as `181e205`, with the
 [1.5 notes](Releases/1.5.0.md). Published installation below remains on 1.4.0
 until a new tag/release is verified.
 

@@ -17,7 +17,8 @@ independent revision consumers. Its 30-minute job limit then cancels cache
 packing; the isolated retry passes, including cache save. This is branch evidence,
 not the single-attempt exact-main qualification required by the release gate.
 
-The 1.5 preparation branch changes only the native macOS test job's limit to
+[PR #107](https://github.com/kerker00/GMSetzer/pull/107), merged as `181e205`,
+changes only the native macOS test job's limit to
 45 minutes; Linux keeps 30 minutes. This applies to every existing profile using
 that native matrix. Other jobs, test commands, cache scope/key recipe, release
 guards, numerical performance budgets and runner parallelism remain unchanged.

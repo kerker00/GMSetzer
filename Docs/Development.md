@@ -34,8 +34,8 @@ matching reparsing verifies payloads and references. Source-free metadata is
 supported; source-backed selection/provenance contracts and CommonMark/GFM
 writer defaults remain unchanged. The old writer initializer is preserved.
 
-The latest stable source-only release is 1.4.0. Runtime identity becomes 1.5.0
-on `release/1.5.0-preparation`; that source change is not publication.
+The latest stable source-only release is 1.4.0. Runtime identity on `main` is
+1.5.0 after PR #107 (`181e205`); that source change is not publication.
 Exact-main CI51435959080 passes all six jobs at `f495f51`; the immutable tag
 retains that source. The first automatic tag run fails on checkout/annotated-tag
 ref collision. Corrected manual tagged CI51442338527 passes the same live main
@@ -67,8 +67,8 @@ for exact scopes, cancelled preparation runs, artifact hashes; subsequent main/t
 
 ### 1.5 — document transformations (merged, unreleased)
 
-**Release preparation:** [PR #107](https://github.com/kerker00/GMSetzer/pull/107),
-`release/1.5.0-preparation`, based on `f06fa79`, sets
+**Merged release preparation:** [PR #107](https://github.com/kerker00/GMSetzer/pull/107)
+merged as `181e205` on 24 December 2026, after preparation based on `f06fa79`. It sets
 `GMSetzerVersion.current` to 1.5.0 and adds [final-content 1.5 notes](Releases/1.5.0.md).
 The native macOS CI lane gains 45 minutes for cold library/consumer builds and
 post-job cache packing; Linux retains 30 minutes. Test commands, required jobs,
@@ -79,8 +79,8 @@ invalidates earlier native build caches normally.
 Preparation checks cover local Debug/Release, repository tools, eight DocC
 catalogs, the frozen API guard, version/notes preflight and fresh minimum-Swift
 revision consumers on macOS/Linux. Exact executed source/results are recorded
-below separately from the remaining main/tag gates. The owner merges the
-preparation PR. Then run all six CI jobs together on the exact final `main` commit before requesting its tag;
+below separately from the remaining main/tag gates. After merge and documentation
+reconciliation, run all six CI jobs together on the exact final `main` commit before requesting its tag;
 earlier branch checks or partial reruns do not satisfy that gate. Tags, exact-
 version clients, source-archive checks and publication remain separate steps.
 The latest published release remains 1.4.0.
@@ -106,6 +106,15 @@ instrumented Linux PR build also passes. The evidence follow-up changes only
 this handbook; identity, notes, workflow, library/test/tool and manifest bytes
 remain those of `110506f`. This is preparation evidence; a complete single-attempt
 exact-main six-job run and subsequent exact-version tag consumers remain open.
+
+**Merge and qualification boundary:** merge `181e205` matches reviewed head
+`718e983` exactly. The contained local/remote preparation branches are retired;
+`main` is active. This descriptive reconciliation precedes the final qualification
+run. Its exact source must pass all six jobs and required steps together, verified
+through `setzer-tools release-qualification`, before tagging. Any later commit
+requires a fresh exact-commit qualification; branch/profile evidence cannot
+replace it. Final-main receipts and logs stay in ignored
+`.artifacts/release-1.5-final/`. Tagging and publication remain owner-controlled.
 
 **Merged, unreleased:** PR #103 merged WP15.1–2 into `main` as `521cba5`.
 PR #105 integrated the architecture corrections from PR #104 into `main` as
