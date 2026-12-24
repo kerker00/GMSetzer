@@ -117,13 +117,17 @@ public struct DocumentTransformResult<Value: Sendable>: Sendable {
     public let report: DocumentTransformReport
 }
 
-/// A read-only, preflighted whole-document copy. It retains its immutable input
-/// view and policy, not mutable tree access. Future operations build on this boundary.
+/// A read-only, preflighted document operation. It retains its immutable input
+/// view, requested heading edits and policy, not mutable tree access.
 public struct DocumentTransformPlan: Sendable {
     fileprivate let input: DocumentServices
     fileprivate let options: DocumentTransformOptions
     fileprivate let limits: DocumentTransformLimits
     fileprivate let report: DocumentTransformReport
+    fileprivate let headingLevels: [Int: Int]
+    /// Complete requested edits in original tree order; empty for a copy or no-op.
+    /// This list is bounded by the node limit, independently of diagnostics.
+    public let headingEdits: [DocumentHeadingEdit]
     /// Identifies the exact input view. Copies of that view retain ownership.
     public var inputRoot: DocumentNodeHandle { input.root }
 }
@@ -147,9 +151,9 @@ public struct TransformedDocument: Sendable {
     public let origins: [DocumentTransformOrigin]
 }
 
-/// Portable synchronous transformation foundation. Planning currently supports
-/// a whole-document semantic copy; heading, destination and combination operations
-/// are separate work packages. There is no I/O, source splice or mutable-tree API.
+/// Portable synchronous copy and scoped heading transformations. Results contain
+/// a complete source-free document. Destination mapping and combination are later
+/// packages. There is no I/O, source splice or mutable-tree API.
 public struct DocumentTransformer: Sendable {
     /// Policy frozen into each prepared plan.
     public let options: DocumentTransformOptions
@@ -165,14 +169,36 @@ public struct DocumentTransformer: Sendable {
     /// are preserved; source-backed front matter is materialized without decoding YAML/TOML.
     public func prepare(_ services: DocumentServices,
                         cancellation: @escaping @Sendable () -> Bool = { false }) -> DocumentTransformResult<DocumentTransformPlan> {
+        prepareDocument(services, headings: nil, scope: .document, cancellation: cancellation)
+    }
+
+    /// Preflight an explicit level change in the original semantic scope. Refuse
+    /// foreign scopes, selections inside opaque content and out-of-range targets without publishing a
+    /// partial plan. Unselected content is retained in the complete result.
+    public func prepare(_ services: DocumentServices, headings change: HeadingLevelChange,
+                        scope: HeadingTransformScope = .document,
+                        cancellation: @escaping @Sendable () -> Bool = { false }) -> DocumentTransformResult<DocumentTransformPlan> {
+        prepareDocument(services, headings: change, scope: scope, cancellation: cancellation)
+    }
+
+    private func prepareDocument(_ services: DocumentServices, headings change: HeadingLevelChange?,
+                                 scope: HeadingTransformScope, cancellation: @escaping @Sendable () -> Bool) -> DocumentTransformResult<DocumentTransformPlan> {
         var control = TransformControl(limits: limits, cancellation: cancellation)
         do {
             try control.admit(services.snapshot)
-            try transformScan(services.snapshot, control: &control) { index, control in
+            let (levels, edits) = try change.map {
+                try prepareHeadingEdits(services, change: $0, scope: scope, control: &control)
+            } ?? ([:], [])
+            try transformScan(services.snapshot, control: &control) { index, _, control in
                 _ = try transformData(services, index: index, options: options, control: &control, reporting: true)
+                if let level = levels[index], case .heading(let original) = services.snapshot.nodes[index].data {
+                    control.note("transform.heading-level-changed", action: .changed, origin: services.handle(index),
+                                 message: "Heading level changed from \(original) to \(level).")
+                }
             }
             try control.tick()
-            let plan = DocumentTransformPlan(input: services, options: options, limits: limits, report: control.report)
+            let plan = DocumentTransformPlan(input: services, options: options, limits: limits, report: control.report,
+                                             headingLevels: levels, headingEdits: edits)
             return .init(value: plan, status: .complete, report: control.report)
         } catch { return control.failure(error) }
     }
@@ -191,8 +217,12 @@ public struct DocumentTransformer: Sendable {
             // Flat topology is preserved, including valid non-preorder storage.
             // Fill by index after a bounded preorder scan prepares semantic payloads.
             var data: [Int: NodeData] = [:]
-            try transformScan(source, control: &control) { index, control in
-                data[index] = try transformData(services, index: index, options: plan.options, control: &control, reporting: false)
+            try transformScan(source, control: &control) { index, _, control in
+                let original = try transformData(services, index: index, options: plan.options, control: &control, reporting: false)
+                if let level = plan.headingLevels[index] {
+                    try control.tick()
+                    data[index] = .heading(level: level)
+                } else { data[index] = original }
                 order.append(index)
             }
             for index in source.nodes.indices {
@@ -223,6 +253,16 @@ public struct DocumentTransformer: Sendable {
     public func copy(_ services: DocumentServices,
                      cancellation: @escaping @Sendable () -> Bool = { false }) -> DocumentTransformResult<TransformedDocument> {
         let prepared = prepare(services, cancellation: cancellation)
+        guard let plan = prepared.value else { return .init(value: nil, status: prepared.status, report: prepared.report) }
+        return execute(plan, on: services, cancellation: cancellation)
+    }
+
+    /// Plan and execute a scoped heading adjustment under the same validation,
+    /// ownership, provenance, retention and independent per-phase budget contract.
+    public func adjustHeadings(_ services: DocumentServices, using change: HeadingLevelChange,
+                               scope: HeadingTransformScope = .document,
+                               cancellation: @escaping @Sendable () -> Bool = { false }) -> DocumentTransformResult<TransformedDocument> {
+        let prepared = prepare(services, headings: change, scope: scope, cancellation: cancellation)
         guard let plan = prepared.value else { return .init(value: nil, status: prepared.status, report: prepared.report) }
         return execute(plan, on: services, cancellation: cancellation)
     }
@@ -260,10 +300,10 @@ private struct TransformControl {
         payload += count
     }
     mutating func text(_ text: String) throws { try bytes(text.utf8.count) }
-    mutating func note(_ code: String, action: DocumentTransformDiagnostic.Action, origin: DocumentNodeHandle?) {
+    mutating func note(_ code: String, action: DocumentTransformDiagnostic.Action, origin: DocumentNodeHandle?, message: String? = nil) {
         report.diagnosticCount += 1
         if report.diagnostics.count < limits.maximumDiagnostics {
-            report.diagnostics.append(.init(code: code, action: action, message: transformMessage(code), origin: origin))
+            report.diagnostics.append(.init(code: code, action: action, message: message ?? transformMessage(code), origin: origin))
         }
     }
     mutating func failure<T>(_ error: any Error) -> DocumentTransformResult<T> {
@@ -303,20 +343,103 @@ private struct TransformControl {
 }
 
 /// Iterative tree walk with a depth-sized sibling stack, not a width-sized child array.
-private func transformScan(_ document: Document, control: inout TransformControl,
-                           _ body: (Int, inout TransformControl) throws -> Void) throws {
-    var next: (Int, Int)? = (0, 0), siblings: [(Int, Int)] = []
-    while let (index, depth) = next {
+private func transformScan(_ document: Document, from root: Int = 0, excludingOpaque: Bool = false,
+                           control: inout TransformControl,
+                           _ body: (Int, Int?, inout TransformControl) throws -> Void) throws {
+    var next: (Int, Int?, Int)? = (root, nil, 0), siblings: [(Int, Int?, Int)] = []
+    while let (index, parent, depth) = next {
         try control.tick()
         guard depth <= control.limits.maximumDepth else { throw TransformStop(.limited, "transform.limit.depth") }
-        try body(index, &control)
+        try body(index, parent, &control)
         let node = document.nodes[index]
-        if let child = node.firstChild {
-            if let sibling = node.nextSibling { siblings.append((sibling, depth)) }
-            next = (child, depth + 1)
-        } else if let sibling = node.nextSibling { next = (sibling, depth) }
+        var descend = true
+        if excludingOpaque, case .custom(let kind, _, _) = node.data {
+            try control.tick(kind.name.utf8.count)
+            // Native body containers have declared Markdown structure. Other
+            // custom payloads, including math/metadata/titles, remain opaque.
+            descend = kind == Alert.kind || kind == Callout.kind || kind == Footnotes.definitionKind
+        }
+        let sibling = index == root ? nil : node.nextSibling
+        if descend, let child = node.firstChild {
+            if let sibling { siblings.append((sibling, parent, depth)) }
+            next = (child, index, depth + 1)
+        } else if let sibling { next = (sibling, parent, depth) }
         else { next = siblings.popLast() }
     }
+}
+
+private func prepareHeadingEdits(_ services: DocumentServices, change: HeadingLevelChange,
+                                 scope: HeadingTransformScope, control: inout TransformControl) throws -> ([Int: Int], [DocumentHeadingEdit]) {
+    try control.tick()
+    switch change {
+    case .shift(let delta):
+        guard (-5...5).contains(delta) else { throw TransformStop(.refused, "transform.invalid-heading-change") }
+    case .mapping(let mapping):
+        guard mapping.count <= 6 else { throw TransformStop(.refused, "transform.invalid-heading-change") }
+        for key in mapping.keys.sorted() {
+            try control.tick()
+            guard (1...6).contains(key), let value = mapping[key], (1...6).contains(value) else {
+                throw TransformStop(.refused, "transform.invalid-heading-change")
+            }
+        }
+    }
+    let document = services.snapshot
+    let roots: [Int]
+    switch scope {
+    case .document: roots = [0]
+    case .subtree(let handle):
+        roots = [try headingScopeNode(services, handle: handle, control: &control).0]
+    case .section(let handle, let includeSubsections):
+        let (heading, parent) = try headingScopeNode(services, handle: handle, control: &control)
+        guard case .heading(let level) = document.nodes[heading].data, let parent else {
+            throw TransformStop(.refused, "transform.invalid-heading-scope", origin: handle)
+        }
+        var selected: [Int] = [], sibling = document.nodes[parent].firstChild, found = false
+        while let index = sibling {
+            try control.tick()
+            if index == heading { found = true }
+            else if found, case .heading(let next) = document.nodes[index].data,
+                    !includeSubsections || next <= level { break }
+            if found { selected.append(index) }
+            sibling = document.nodes[index].nextSibling
+        }
+        roots = selected
+    }
+    var levels: [Int: Int] = [:], edits: [DocumentHeadingEdit] = []
+    for root in roots {
+        try transformScan(document, from: root, excludingOpaque: true, control: &control) { index, _, control in
+            guard case .heading(let original) = document.nodes[index].data else { return }
+            try control.tick()
+            let level: Int
+            switch change {
+            case .shift(let delta): level = original + delta // Delta already bounded to -5...5.
+            case .mapping(let mapping): level = mapping[original] ?? original
+            }
+            guard (1...6).contains(level) else {
+                throw TransformStop(.refused, "transform.heading-level-range", origin: services.handle(index))
+            }
+            if level != original {
+                try control.tick()
+                levels[index] = level
+                edits.append(.init(heading: services.handle(index), originalLevel: original, level: level))
+            }
+        }
+    }
+    return (levels, edits)
+}
+
+private func headingScopeNode(_ services: DocumentServices, handle: DocumentNodeHandle,
+                              control: inout TransformControl) throws -> (Int, Int?) {
+    try control.tick()
+    let index: Int
+    do { index = try services.validatedIndex(of: handle) }
+    catch { throw TransformStop(.refused, "transform.invalid-heading-scope") }
+    var found = false, parent: Int?
+    try transformScan(services.snapshot, excludingOpaque: true, control: &control) { candidate, ancestor, _ in
+        if candidate == index { found = true; parent = ancestor }
+    }
+    guard found else { throw TransformStop(.refused, "transform.opaque-heading-scope", origin: handle) }
+    return (index, parent)
 }
 
 private func transformData(_ services: DocumentServices, index: Int, options: DocumentTransformOptions,
@@ -376,6 +499,11 @@ private func transformData(_ services: DocumentServices, index: Int, options: Do
 private func transformMessage(_ code: String) -> String {
     switch code {
     case "transform.foreign-view": "The plan belongs to another document services view."
+    case "transform.invalid-heading-change": "Heading shifts must be in -5...5 and mapping keys/targets in 1...6."
+    case "transform.invalid-heading-scope": "The scope must belong to this view; a section must start at a heading."
+    case "transform.opaque-heading-scope": "The selected node is inside an opaque custom subtree."
+    case "transform.heading-level-range": "A selected heading would leave the supported level range 1...6."
+    case "transform.heading-level-changed": "The caller requested a heading-level change."
     case "transform.invalid-limits": "Transformation limits contain invalid values."
     case "transform.incomplete-input": "Input has parser diagnostics; a complete snapshot is required."
     case "transform.raw-html": "Raw HTML requires explicit retention."

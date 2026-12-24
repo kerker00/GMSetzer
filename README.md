@@ -184,11 +184,13 @@ consumer-neutral Markdown APIs; CLI and library versions remain independent.
 
 ## Unreleased work
 
-The 1.5 transformation foundation (WP15.1) is implemented on
-`feature/1.5-transform-foundation`, not merged or published. It provides bounded
-whole-document copy plans, source-free snapshots and explicit origin mappings.
-Heading changes, destination rewriting and combination remain planned. See the
-[foundation contract](Docs/DocumentTransformations.md). Installation above stays
+The 1.5 transformation foundation and scoped heading changes (WP15.1–2) are
+implemented on `feature/1.5-transform-foundation`, not merged or published.
+Bounded plans return source-free snapshots with explicit origin mappings.
+Headings support shifts or simultaneous level mappings over the document,
+an owned subtree or a section; targets outside 1...6 refuse. Destination rewriting
+and combination remain planned. See the [transformation contract](Docs/DocumentTransformations.md).
+Installation above stays
 on published 1.4.0.
 
 ## Development

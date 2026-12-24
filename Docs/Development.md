@@ -95,8 +95,8 @@ for exact scopes, cancelled preparation runs, artifact hashes; subsequent main/t
 
 ### 1.5 — document transformation foundation (feature branch)
 
-**Unreleased, not merged:** `feature/1.5-transform-foundation` implements WP15.1:
-read-only whole-document copy plans, complete-only results, deterministic reports,
+**Unreleased, not merged:** `feature/1.5-transform-foundation` implements WP15.1–2.
+The foundation provides read-only whole-document copy plans, complete-only results, deterministic reports,
 independent per-phase budgets, new-view ownership and explicit per-node provenance.
 Source-backed metadata becomes source-free verbatim content. Native extension
 payloads, custom fallbacks and rendering policy are retained; raw HTML and unknown
@@ -104,7 +104,7 @@ custom nodes require explicit retention. No source ranges/tokens are attributed
 to generated content. See the [public contract](DocumentTransformations.md) and
 [1.5 plan](Plans/release-1.5-document-transformations.md).
 
-**Local validation, 24 December 2026:** macOS arm64 / Apple Swift 6.4.2 passes
+**WP15.1 validation at `1bb3295`, 24 December 2026:** macOS arm64 / Apple Swift 6.4.2 passes
 737 library/spec tests in Debug and Release (722 parser/library tests in 85
 suites plus 15 specification/writer corpus tests in three suites, per mode).
 The 12 new transformation tests cover source-free/source-backed inputs, unchanged
@@ -127,9 +127,39 @@ additive to the frozen 1.0 baseline. Existing manifests/spec baselines are uncha
 New local documentation destinations exist and `git diff --check` passes.
 Raw logs and generated documentation remain ignored under `.artifacts/wp15-1/`.
 
-Heading changes, destination rewriting, combination and integrated WP15.R
-acceptance remain open. No merge, publication, Linux/minimum-Swift qualification,
-Apple SDK matrix, consumer adoption or benchmark sampling is claimed.
+**WP15.2 implementation:** `HeadingLevelChange`, `HeadingTransformScope` and
+`DocumentHeadingEdit` extend the shared plan with complete typed edits. Explicit
+deltas and simultaneous level mappings apply to the original document, an owned
+subtree or a container-scoped section. Invalid configuration, foreign scopes,
+selections below opaque barriers and targets outside 1...6 refuse without a partial plan. All other
+payloads/topology stay unchanged; native body containers permit heading changes,
+while opaque custom subtrees and hidden HTML/code/math content stay untouched.
+Diagnostics remain in input preorder and independent of complete edit inspection.
+
+**WP15.2 validation, 24 December 2026:** macOS arm64 / Apple Swift 6.4.2 passes
+750 library/spec tests in Debug and Release (735 parser/library tests in 86
+suites plus 15 specification/writer corpus tests in three suites, per mode).
+The 13 new heading tests cover explicit shifts/mappings and boundary levels,
+original section membership, nested containers, source-free metadata/native
+bodies, unchanged tables/inlines/URLs/topology, non-preorder storage, immutable
+inputs, foreign/stale scopes, opaque barriers, zero-change scopes, complete edit
+inspection despite diagnostic truncation, provenance, all cancellation checkpoints
+and planning/execution work exhaustion. Requested semantic changes and unchanged
+content are checked independently before writer/reparse normalization checks.
+All 652 CommonMark and 672 GFM IDs remain protected and pass in both modes.
+
+The same local test/cache commands as WP15.1 pass, with the established filesystem
+access for Release debug symbols. Seven DocC catalogs build with warnings as
+errors using `setzer-tools build-docs --output-dir .artifacts/wp15-2/documentation`;
+the frozen API guard passes at 1,913 source declarations, 14 additive declarations
+since WP15.1. New public Markdown symbols have source comments. New local
+Markdown destinations exist and `git diff --check` passes. Manifests/spec/API
+baselines are unchanged; raw logs and generated documentation remain ignored
+under `.artifacts/wp15-2/`.
+
+Destination rewriting, combination and integrated WP15.R acceptance remain open.
+No merge, publication, Linux/minimum-Swift qualification, Apple SDK matrix,
+consumer adoption or benchmark sampling is claimed.
 
 ### Release pipeline — WP-R2 merged
 
@@ -5689,9 +5719,9 @@ defines heading hierarchy changes, pure link/image destination mapping and
 combining selected content with dependency reconciliation. Shared preflight,
 budgets, reports and origin mappings come first; transforms return new validated
 source-free snapshots without changing inputs or inventing source coordinates.
-WP15.1 is implemented on `feature/1.5-transform-foundation`, with a whole-document
-copy plan, source-free results and explicit provenance. It is not merged/published;
-WP15.2–4 and integrated acceptance remain open. See the [foundation contract](DocumentTransformations.md).
+WP15.1–2 are implemented on `feature/1.5-transform-foundation`, with copy/scoped
+heading plans, source-free results and explicit provenance. They are not
+merged/published; WP15.3–4 and integrated acceptance remain open. See the [foundation contract](DocumentTransformations.md).
 HTML and later scan adapters can use the same cleanup path; OCR/PDF decoding and resource I/O stay
 in adapters. Source-splice editing requires a separate invalidation contract.
 
