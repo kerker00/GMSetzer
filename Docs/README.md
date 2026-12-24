@@ -45,13 +45,14 @@ remain consumer responsibilities; OCR/layout recognition remains future adapter 
 
 ## Document transformations — unreleased 1.5
 
-WP15.1–2 on `feature/1.5-transform-foundation` add read-only copy/heading plans,
+WP15.1–2, merged into `main` via PR #103 (`521cba5`), add read-only copy/heading plans,
 source-free validated results, exact-view provenance and bounded reports. Heading
 shifts and simultaneous mappings target the document, an owned subtree or a
 container-scoped section; out-of-range targets refuse. Raw HTML and unknown
 custom nodes require explicit retention and opaque payloads stay unchanged.
-These APIs are not merged or published; destination mapping and combination
-remain planned. See [contracts and examples](DocumentTransformations.md).
+These APIs are not published; destination mapping and combination remain planned.
+The architecture corrections from PR #104 remain pending integration from the
+transform branch into `main`. See [contracts and examples](DocumentTransformations.md).
 
 ## Standalone extension HTML — unreleased
 

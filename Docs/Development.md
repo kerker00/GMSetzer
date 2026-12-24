@@ -62,9 +62,13 @@ and the four workflow-profile conditions pass locally. See the
 [qualification record](Plans/release-1.4-writer-completeness.md#qualification--23-december-2026)
 for exact scopes, cancelled preparation runs, artifact hashes; subsequent main/tag/publication evidence is in the release record. No new benchmark/device-runtime proof is claimed.
 
-### 1.5 — document transformation foundation (feature branch)
+<a id="15--document-transformation-foundation-feature-branch"></a>
 
-**Unreleased, not merged:** `feature/1.5-transform-foundation` implements WP15.1–2.
+### 1.5 — document transformation foundation (merged)
+
+**Merged, unreleased:** PR #103 merged WP15.1–2 into `main` as `521cba5`.
+PR #104 merged architecture corrections into the transform branch as `50a6c70`,
+not into `main`; the follow-up integration is pending.
 The foundation provides read-only whole-document copy plans, complete-only results, deterministic reports,
 independent per-phase budgets, new-view ownership and explicit per-node provenance.
 Source-backed metadata becomes source-free verbatim content. Native extension
@@ -127,8 +131,9 @@ baselines are unchanged; raw logs and generated documentation remain ignored
 under `.artifacts/wp15-2/`.
 
 Destination rewriting, combination and integrated WP15.R acceptance remain open.
-No merge, publication, Linux/minimum-Swift qualification, Apple SDK matrix,
-consumer adoption or benchmark sampling is claimed.
+These local test records do not claim publication, full platform qualification,
+Apple SDK execution, consumer adoption or new benchmark sampling. Merge/integration
+state is recorded above; the later PR Linux build evidence is recorded below.
 
 ### Release pipeline — WP-R2 merged
 
@@ -163,15 +168,19 @@ separately above. Library/test/manifest/API/spec inputs match published 1.4.0;
 no execution is claimed at a later descriptive-only head.
 The [1.5 transformation plan](Plans/release-1.5-document-transformations.md)
 is included as planned work in that merged package; no 1.5 runtime API was
-introduced by WP-R2. WP15.1 feature-branch work is recorded separately above.
+introduced by WP-R2. WP15.1–2 work is recorded separately above.
 
 Historical implementation and qualification narratives through 1.3 are in
 [development history](Validation/DevelopmentHistory.md). Current public contracts
 remain in the [package guide](README.md) and dedicated service/conversion guides.
 
-### Architecture maintenance — feature branch
+<a id="architecture-maintenance--feature-branch"></a>
 
-The December feedback is implemented on this same unreleased branch: located
+### Architecture maintenance — pending integration into main
+
+PR #104 merged the December feedback into the transform branch as `50a6c70`.
+The reviewed runtime/tool/workflow tree equals `d94da53`; only descriptive merge
+reconciliation follows. A follow-up PR targets `main`. Implemented corrections: located
 front-matter refusal/limits, a descriptor-derived native registry, the independent
 extension HTML product with compatible wrappers, unified development switches,
 a Linux PR build and a shortened developer handbook. Earlier checkpoints and
@@ -199,8 +208,11 @@ Debug/Release; `swift test --package-path Tools/SetzerTools`; focused
 `swift test --package-path Tools --filter '(AnalysisPhaseProbeTests|ParserPhaseProbeTests)'`
 with `-Xswiftc -enable-testing -Xswiftc -DGMSETZER_EXPERIMENTS -Xswiftc -DGMSETZER_PROBE`;
 and `setzer-tools build-docs`/`check-api` under the feedback artifact directory.
-No remote PR CI execution, Linux/minimum-Swift qualification, Apple SDK matrix,
-new performance result or release publication is claimed.
+[PR CI51593892091](https://github.com/kerker00/GMSetzer/actions/runs/51593892091)
+passes at `d94da53`: Linux/Swift 6.2 ordinary and experiment/probe library builds
+both succeed. The run is a pull-request build; it executes no library test suite.
+This adds Linux/minimum-Swift build proof only, not Linux test execution, the
+Apple SDK matrix, a new performance result or release qualification/publication.
 
 ## Requirements
 
@@ -436,7 +448,7 @@ The [historical release implementation plans](Releases/DevelopmentRoadmapHistory
 retain the 1.0–1.4 roadmap, native-lint proposal and checkpoint gates. The active
 work below is additive 1.5 development; published releases remain unchanged.
 
-### 1.5 — validated document transformations (foundation on feature branch)
+### 1.5 — validated document transformations (foundation merged)
 
 The owner agreed this next scope on 23 December 2026 after 1.4 and the bounded
 WP-R2 cache work. The [delivery plan](Plans/release-1.5-document-transformations.md)
@@ -444,9 +456,10 @@ defines heading hierarchy changes, pure link/image destination mapping and
 combining selected content with dependency reconciliation. Shared preflight,
 budgets, reports and origin mappings come first; transforms return new validated
 source-free snapshots without changing inputs or inventing source coordinates.
-WP15.1–2 are implemented on `feature/1.5-transform-foundation`, with copy/scoped
-heading plans, source-free results and explicit provenance. They are not
-merged/published; WP15.3–4 and integrated acceptance remain open. See the [foundation contract](DocumentTransformations.md).
+WP15.1–2 merged into `main` via PR #103 (`521cba5`), with copy/scoped heading
+plans, source-free results and explicit provenance. They are not published;
+architecture corrections from PR #104 await the follow-up integration into `main`.
+WP15.3–4 and integrated acceptance remain open. See the [foundation contract](DocumentTransformations.md).
 HTML and later scan adapters can use the same cleanup path; OCR/PDF decoding and resource I/O stay
 in adapters. Source-splice editing requires a separate invalidation contract.
 

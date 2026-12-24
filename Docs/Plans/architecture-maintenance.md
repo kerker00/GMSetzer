@@ -5,6 +5,11 @@ The owner requested implementation of an architecture review on top of WP15.2
 This record distinguishes verified corrections from longer-term proposals; it
 is not an independent full-library audit or release qualification.
 
+PR #103 merged WP15.1–2 into `main` as `521cba5`. PR #104 subsequently merged
+these corrections into `feature/1.5-document-transforms` as `50a6c70`, rather
+than into `main`. The merge tree equals reviewed `d94da53`; a follow-up PR against
+`main` is required. Branch retirement waits for that integration.
+
 ## Implemented scope
 
 - Front-matter materialization translates helper refusal into a transform issue
@@ -78,5 +83,7 @@ The independent extension-HTML consumer and instrumented library build pass.
 Forty-four files retain identical bodies after flag-name normalization; 244 local
 links/fragments resolve. The new workflow parses with one read-only PR job.
 See exact scope/commands and retained logs in the
-[developer handbook](../Development.md). No remote PR CI execution, Linux/minimum-
-Swift qualification, fresh performance sampling or publication is inferred.
+[developer handbook](../Development.md). [PR CI51593892091](https://github.com/kerker00/GMSetzer/actions/runs/51593892091)
+passes ordinary and instrumented Linux/Swift 6.2 builds at `d94da53`. This is build
+proof, not Linux test execution or full release qualification. No fresh
+performance sampling or publication is inferred.

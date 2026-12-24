@@ -190,12 +190,15 @@ Native extension HTML is available independently through `SetzerExtensionsHTML`,
 while the GMSetzer wrappers preserve existing source APIs. Shared extension
 ownership, located transform errors, earlier metadata admission, consolidated
 development flags and a small Linux PR build address the December review.
+[PR #104](https://github.com/kerker00/GMSetzer/pull/104) merged this into the
+transform branch as `50a6c70`; integration into `main` is pending the follow-up PR.
 See [maintenance decisions](Docs/Plans/architecture-maintenance.md).
 
 ## Unreleased work
 
-The 1.5 transformation foundation and scoped heading changes (WP15.1–2) are
-implemented on `feature/1.5-transform-foundation`, not merged or published.
+The 1.5 transformation foundation and scoped heading changes (WP15.1–2) merged
+into `main` through [PR #103](https://github.com/kerker00/GMSetzer/pull/103) as
+`521cba5`. They are not yet published.
 Bounded plans return source-free snapshots with explicit origin mappings.
 Headings support shifts or simultaneous level mappings over the document,
 an owned subtree or a section; targets outside 1...6 refuse. Destination rewriting
