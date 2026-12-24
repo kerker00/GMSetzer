@@ -1,10 +1,12 @@
 # GMSetzer 1.5 — validated document transformations
 
-**Status: planned following the owner's agreed sequence on 23 December 2026.**
+**Status: WP15.1–2 on a feature branch; WP15.3–4 and release acceptance planned.**
+The owner agreed the sequence on 23 December 2026.
 The prerequisites are complete: 1.4.0 is published and bounded WP-R2 merged
 through [PR #102](https://github.com/kerker00/GMSetzer/pull/102) as `60e9599`.
-WP15.1 is the next implementation package. This plan defines scope and
-acceptance; it does not claim an implemented or published 1.5 API.
+WP15.1–2 are implemented on `feature/1.5-transform-foundation`, with validation
+recorded below and in the development handbook. They are not merged or published.
+WP15.3 is the next implementation package; 1.5 integrated acceptance is still open.
 
 ## Goal and boundaries
 
@@ -28,15 +30,24 @@ editing, general mutable tree access and original-token repair are outside scope
 | WP15.4 | Combine selected content with dependency reconciliation | Explicit input order; bounded footnote closure and deterministic collision renaming with reference rewrites; explicit document-only metadata policy; no silent metadata merge |
 | WP15.R | Integrated acceptance and consumer adoption example | Source-free and source-backed inputs; original nodes unchanged; generated provenance explicit; writer/reparse semantic verification; public API/DocC, protected corpora, minimum-Swift native and Apple-build checks |
 
-## Decisions to freeze in WP15.1
+## Design decisions (WP15.1 foundation and later operation contracts)
 
-- Whether a caller first builds a read-only plan or invokes a single synchronous
-  convenience operation; both must obey the same preflight/validation contract.
-- Stable report codes and whether each transform reports spelling normalization,
-  intentional semantic changes and refusal separately from conversion loss.
-- Deterministic collision naming and its length/escaping rules. Use the same
-  normalized label equivalence as the existing parser. Repeated/shared/cyclic
-  references must still bind to their originating definitions.
+- WP15.1 supplies a read-only whole-document copy plan plus a synchronous `copy`
+  convenience operation with the same preflight/validation contract. Execution
+  checks the admitted services owner and uses the frozen plan options/limits.
+  Each phase has an independent budget. WP15.2 extends that plan with preflighted
+  heading edits. No public mutable tree or source-splice API is added.
+- Transform reports are independent of conversion losses. Extensible actions
+  distinguish `normalized`, `changed`, `retained` and `refused`; WP15.1 copy has
+  no intentional semantic change. Codes, truncation and ownership are documented
+  in the [foundation contract](../DocumentTransformations.md).
+- WP15.4 collision naming will use fresh ASCII `gms-<input>-<attempt>` labels,
+  with one-based input ordinals and monotonically increasing positive attempts.
+  Reserve existing normalized labels first, using the parser's label equivalence;
+  skip occupied generated candidates. Short ASCII names require no escaping and
+  fit the existing label cap. Repeated/shared/cyclic references bind to their
+  originating definitions; ambiguous duplicate definitions within one input
+  refuse. This is a chosen planning contract, not implemented copying behavior.
 - Metadata selection on combination: refuse multiple document-level front-matter
   inputs by default; an explicit caller choice may select one. No YAML/TOML
   decoder or silent object merge follows from serialization support.
@@ -74,3 +85,44 @@ trees can be transformed.
 
 Attributed containers, block directives and additional authoring syntax remain
 later candidates selected by demonstrated use cases and separate acceptance.
+
+## WP15.1 implementation — 24 December 2026
+
+The feature branch supplies `DocumentTransformer`, immutable `DocumentTransformPlan`,
+complete-only generic results, independent reports/limits, source-free output and
+one old/new handle pair per node. Native extension payloads and rendering policy
+are retained; original-byte metadata is materialized without inventing ranges.
+Raw HTML and unknown custom nodes default to refusal, with explicit per-category
+retention. No hidden destination or heading text is interpreted. Invalid limits,
+foreign execution views, incomplete parses, limits and cancellation expose no
+partial plan or generated tree. See the [usage contract](../DocumentTransformations.md)
+and [development evidence](../Development.md#15--document-transformation-foundation-feature-branch).
+
+This WP15.1 record covers the foundation at `1bb3295`; heading work follows below.
+Destination changes, dependency reconciliation and combined metadata selection
+remain future packages with independent acceptance before 1.5 qualification.
+
+## WP15.2 implementation — 24 December 2026
+
+The same feature branch adds explicit shifts (-5...5) and simultaneous level
+mappings (keys/targets 1...6), with no clamping. Scopes cover the whole document,
+an owned subtree or a section resolved from original sibling/container boundaries.
+Plans expose complete `headingEdits` with old handles and old/new levels;
+diagnostics remain bounded independently. Execution changes only requested
+heading payloads while retaining the whole source-free snapshot and provenance.
+Raw HTML/code/math and opaque custom subtrees are not interpreted; selecting
+inside an opaque barrier refuses. Native callout/alert/footnote bodies remain
+eligible. Levels never depend on flat storage order, Markdown byte positions or
+previously applied mappings. No slug/link rewriting or synthetic parent occurs.
+
+Local macOS arm64 / Swift 6.4.2 validation passes 750 library/spec tests per
+Debug/Release configuration, all 652 CommonMark / 672 GFM IDs, seven DocC
+catalogs and the frozen API guard at 1,913 declarations. The 13 new heading tests
+independently check requested levels, unchanged content, scope/owner boundaries,
+opaque handling, source-free/native payloads, deterministic edit inspection,
+provenance, cancellation and work bounds. No new Linux/minimum-Swift, Apple SDK
+matrix or consumer qualification is claimed. See the
+[usage contract](../DocumentTransformations.md#adjust-heading-levels--wp152) and
+[development record](../Development.md#15--document-transformation-foundation-feature-branch).
+Destination mapping (WP15.3), combination (WP15.4) and integrated acceptance
+(WP15.R) remain open.

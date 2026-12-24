@@ -20,6 +20,20 @@ trees have empty source buffers and no invented Markdown provenance. HTML input
 coordinates are returned separately. Files, terminal output, previews, safe
 overwriting, resource acquisition and OCR belong to consumers.
 
+## Unreleased document transformations
+
+WP15.1 provides a preflighted whole-document semantic copy plan and source-free
+results with explicit old/new node provenance. Execution requires the admitted
+view; partial plans/trees never escape refusal, limits or cancellation. Native
+extensions are preserved, with original-byte front matter materialized verbatim.
+Raw HTML and unknown custom kinds require explicit retention. This does not
+sanitize HTML or approve existing destinations. WP15.2 adds preflighted heading
+shifts and simultaneous level mappings over the document, an owned subtree or a
+container-scoped section. Out-of-range levels refuse rather than clamp. Plans
+expose complete requested heading edits, independently of diagnostic truncation.
+Opaque custom subtrees are excluded from edits. Link/image rewriting and
+combination are later packages.
+
 ## Topics
 
 ### Markdown output
@@ -28,6 +42,22 @@ overwriting, resource acquisition and OCR belong to consumers.
 - ``MarkdownWriterExtensions``
 - ``MarkdownWriteResult``
 - ``GeneratedDocumentBuilder``
+
+### Document transformations
+- ``DocumentTransformer``
+- ``HeadingLevelChange``
+- ``HeadingTransformScope``
+- ``DocumentHeadingEdit``
+- ``DocumentTransformPlan``
+- ``DocumentTransformResult``
+- ``TransformedDocument``
+- ``DocumentTransformOrigin``
+- ``DocumentTransformOptions``
+- ``DocumentTransformRetention``
+- ``DocumentTransformLimits``
+- ``DocumentTransformStatus``
+- ``DocumentTransformReport``
+- ``DocumentTransformDiagnostic``
 
 ### HTML import
 - ``HTMLReader``

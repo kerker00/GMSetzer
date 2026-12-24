@@ -182,6 +182,17 @@ The separate GMSetzerCLI project (`mdsetzer`) owns terminal commands, selectors,
 versioned JSON output, context packing, agent presets and MCP. GMSetzer supplies
 consumer-neutral Markdown APIs; CLI and library versions remain independent.
 
+## Unreleased work
+
+The 1.5 transformation foundation and scoped heading changes (WP15.1–2) are
+implemented on `feature/1.5-transform-foundation`, not merged or published.
+Bounded plans return source-free snapshots with explicit origin mappings.
+Headings support shifts or simultaneous level mappings over the document,
+an owned subtree or a section; targets outside 1...6 refuse. Destination rewriting
+and combination remain planned. See the [transformation contract](Docs/DocumentTransformations.md).
+Installation above stays
+on published 1.4.0.
+
 ## Development
 
 ```sh

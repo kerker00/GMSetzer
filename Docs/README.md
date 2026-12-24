@@ -43,6 +43,16 @@ footnotes, math, alerts and callouts. See the [1.4 plan](Plans/release-1.4-write
 and [release record](Validation/Release/1.4.0.md). File handling, `--check`, previews and controlled overwriting
 remain consumer responsibilities; OCR/layout recognition remains future adapter work.
 
+## Document transformations — unreleased 1.5
+
+WP15.1–2 on `feature/1.5-transform-foundation` add read-only copy/heading plans,
+source-free validated results, exact-view provenance and bounded reports. Heading
+shifts and simultaneous mappings target the document, an owned subtree or a
+container-scoped section; out-of-range targets refuse. Raw HTML and unknown
+custom nodes require explicit retention and opaque payloads stay unchanged.
+These APIs are not merged or published; destination mapping and combination
+remain planned. See [contracts and examples](DocumentTransformations.md).
+
 ## Installation and quick start
 
 Requires Swift 6.2+, with declared deployment minimums macOS 15, iOS 18 and
