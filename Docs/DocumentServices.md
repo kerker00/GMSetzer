@@ -257,7 +257,7 @@ per OS/mode, and six DocC/API catalogs (1,711 declarations). The seven Apple SDK
 variants pass separately in the original run at source-equivalent `6627747`;
 that run retains its cancelled overall status. Original and retry logs are
 readback-verified archives; details and hashes are in the
-[WP12 acceptance record](Development.md#wp12--portable-document-services-feature-branch).
+[WP12 acceptance record](Validation/DevelopmentHistory.md#wp12--portable-document-services-feature-branch).
 These results qualify the reviewed implementation. Merge `0cf761e` has the
 same tree as final reviewed head `37b6e40`; no new test run is inferred from
 merging or documentation reconciliation. Final merged-main qualification,

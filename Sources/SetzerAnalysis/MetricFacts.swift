@@ -9,7 +9,7 @@ struct MetricFacts: Sendable {
     let sections: [Section]
     private let words: [Int]
 
-#if GMSETZER_METRIC_FACTS_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
     init(prototypeBlocks: [Block], structure: MetricSectionFacts) {
         blocks = prototypeBlocks; sections = structure.sections
         var prefix = [0]

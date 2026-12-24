@@ -1,7 +1,7 @@
 name: CI
 
-# Owner decision, 4 December 2026: CI no longer runs on pull requests or
-# pushes to main. Full qualification is manual, e.g.
+# Full qualification remains manual/tag-driven; pr-build.yml supplies the
+# owner-requested small Linux PR build (24 December 2026). Run full checks e.g.
 # `gh workflow run ci.yml --ref main`; release tags call consumer-only checks.
 on:
   workflow_dispatch:

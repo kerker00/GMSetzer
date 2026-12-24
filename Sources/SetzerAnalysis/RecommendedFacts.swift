@@ -107,7 +107,7 @@ final class RecommendedFacts {
     private let byKind: [NodeKind: [Int]]
 
     init(document: Document, context: LintContext) {
-#if GMSETZER_ANALYSIS_PROBE
+#if GMSETZER_PROBE
         let timer = AnalysisProbeTimer("facts-structural-index")
         defer { timer.stop() }
 #endif
@@ -129,7 +129,7 @@ final class RecommendedFacts {
         indices = result; self.parents = parents; byKind = table
     }
 
-#if GMSETZER_LINT_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
     /// Immutable COW views only. Workers create their own lazy cache owners.
     struct Prepared: Sendable {
         let document: Document
@@ -163,7 +163,7 @@ final class RecommendedFacts {
         prepared.projections = metricTextStorage; prepared.projectionUnits = metricTextUnits
     }
 
-#if GMSETZER_METRIC_FACTS_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
     func seedMetricPrototype(_ prepared: inout Prepared, jobs: [LintBroadJob], options: LintPrototypeOptions,
                              isCancelled: @escaping @Sendable () -> Bool) async {
         for job in jobs {
@@ -178,7 +178,7 @@ final class RecommendedFacts {
 #endif
 
     func preparePrototype() -> Prepared {
-#if GMSETZER_ANALYSIS_PROBE
+#if GMSETZER_PROBE
         let timer = AnalysisProbeTimer("facts-broad-preparation-inclusive")
         defer { timer.stop() }
 #endif
@@ -189,7 +189,7 @@ final class RecommendedFacts {
         return result
     }
 
-#if GMSETZER_TEXT_FACTS_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
     private enum PreparationPart: Sendable {
         case geometry([LintLine], LintCodeFacts, LintListFacts, LintQuoteFacts)
         case spans(LintProtectedRegions, [SourceRange], [SourceRange], [SourceRange])
@@ -207,7 +207,7 @@ final class RecommendedFacts {
         }
         guard reserved > 0 else { return preparePrototype() }
         defer { LintRuleOutcome.availableWorkers.withLock { $0 += reserved } }
-#if GMSETZER_ANALYSIS_PROBE
+#if GMSETZER_PROBE
         let timer = AnalysisProbeTimer("facts-broad-parallel-preparation-inclusive")
         defer { timer.stop() }
 #endif
@@ -271,7 +271,7 @@ final class RecommendedFacts {
     private var proseSpanStorage: [SourceRange]?
     var protectedRegions: LintProtectedRegions {
         if let protectedRegionStorage { return protectedRegionStorage }
-#if GMSETZER_ANALYSIS_PROBE
+#if GMSETZER_PROBE
         let timer = AnalysisProbeTimer("facts-protected-regions")
         defer { timer.stop() }
 #endif
@@ -292,7 +292,7 @@ final class RecommendedFacts {
     /// that a run split between nodes is still found.
     var textSpans: [SourceRange] {
         if let textSpanStorage { return textSpanStorage }
-#if GMSETZER_ANALYSIS_PROBE
+#if GMSETZER_PROBE
         let timer = AnalysisProbeTimer("facts-text-spans")
         defer { timer.stop() }
 #endif
@@ -308,7 +308,7 @@ final class RecommendedFacts {
     /// whose visible text is a URL.
     var proseSpans: [SourceRange] {
         if let proseSpanStorage { return proseSpanStorage }
-#if GMSETZER_ANALYSIS_PROBE
+#if GMSETZER_PROBE
         let timer = AnalysisProbeTimer("facts-prose-spans")
         defer { timer.stop() }
 #endif
@@ -348,7 +348,7 @@ final class RecommendedFacts {
     /// source spans preserves delimiter runs split among parser text nodes.
     var visibleTextSpans: [SourceRange] {
         if let visibleTextStorage { return visibleTextStorage }
-#if GMSETZER_ANALYSIS_PROBE
+#if GMSETZER_PROBE
         let timer = AnalysisProbeTimer("facts-visible-text-spans")
         defer { timer.stop() }
 #endif
@@ -369,7 +369,7 @@ final class RecommendedFacts {
     }
 
     private var lineStorage: [LintLine]?
-#if GMSETZER_LINT_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
     /// Borrow the already materialized table for a lookup, without returning
     /// an owned array from the general-purpose lines getter on every query.
     private var lookupLines: [LintLine] {
@@ -381,7 +381,7 @@ final class RecommendedFacts {
 #endif
     var lines: [LintLine] {
         if let lineStorage { return lineStorage }
-#if GMSETZER_ANALYSIS_PROBE
+#if GMSETZER_PROBE
         let timer = AnalysisProbeTimer("facts-lines")
         defer { timer.stop() }
 #endif
@@ -409,7 +409,7 @@ final class RecommendedFacts {
     // Admission bounds affect caching only; a full cache never skips analysis.
     private var metricTextStorage: [Int: MetricText.Projection] = [:]
     private var metricTextUnits = 0
-#if GMSETZER_TEXT_PROJECTION_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
     func metricDuplicateText(_ node: Int, isCancelled: @Sendable () -> Bool) throws -> String {
         // Keep the original cache admission/warming path. Only a cache closed
         // by its entry cap can skip allocation of a full projection on a miss.
@@ -438,35 +438,35 @@ final class RecommendedFacts {
     private var metricSectionStorage: Result<MetricSectionFacts, any Error>?
     func metricSections(isCancelled: @escaping @Sendable () -> Bool) throws -> MetricSectionFacts {
         if let metricSectionStorage { return try metricSectionStorage.get() }
-#if GMSETZER_ANALYSIS_PROBE
+#if GMSETZER_PROBE
         let timer = AnalysisProbeTimer("facts-sections")
         defer { timer.stop() }
 #endif
         let result = Result { try MetricSectionFacts(self, isCancelled: isCancelled) }
         metricSectionStorage = result; return try result.get()
     }
-#if GMSETZER_LINT_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
     private(set) var prototypeMetricPreparation: Duration = .zero
 #endif
     func metrics(isCancelled: @escaping @Sendable () -> Bool) throws -> MetricFacts {
         if let metricStorage { return try metricStorage.get() }
-#if GMSETZER_LINT_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
         let start = ContinuousClock.now
         defer { prototypeMetricPreparation += start.duration(to: .now) }
 #endif
-#if GMSETZER_ANALYSIS_PROBE
+#if GMSETZER_PROBE
         let timer = AnalysisProbeTimer("facts-metrics")
         defer { timer.stop() }
 #endif
         let result = Result { try MetricFacts(self, isCancelled: isCancelled) }
         metricStorage = result; return try result.get()
     }
-#if GMSETZER_METRIC_FACTS_PROTOTYPE && GMSETZER_LINT_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
     func metricsPrototype(options: LintPrototypeOptions,
                           isCancelled: @escaping @Sendable () -> Bool) async throws -> MetricFacts {
         if let metricStorage { return try metricStorage.get() }
         guard options.metricFacts, options.workers > 1 else { return try metrics(isCancelled: isCancelled) }
-#if GMSETZER_ANALYSIS_PROBE
+#if GMSETZER_PROBE
         let timer = AnalysisProbeTimer("facts-metrics")
         defer { timer.stop() }
 #endif
@@ -494,7 +494,7 @@ final class RecommendedFacts {
     private var linkStorage: LintLinkFacts?
     var linkSource: LintLinkFacts {
         if let linkStorage { return linkStorage }
-#if GMSETZER_ANALYSIS_PROBE
+#if GMSETZER_PROBE
         let timer = AnalysisProbeTimer("facts-links")
         defer { timer.stop() }
 #endif
@@ -503,7 +503,7 @@ final class RecommendedFacts {
     private var codeStorage: LintCodeFacts?
     var code: LintCodeFacts {
         if let codeStorage { return codeStorage }
-#if GMSETZER_ANALYSIS_PROBE
+#if GMSETZER_PROBE
         let timer = AnalysisProbeTimer("facts-code")
         defer { timer.stop() }
 #endif
@@ -513,7 +513,7 @@ final class RecommendedFacts {
     private var quoteStorage: LintQuoteFacts?
     var quotes: LintQuoteFacts {
         if let quoteStorage { return quoteStorage }
-#if GMSETZER_ANALYSIS_PROBE
+#if GMSETZER_PROBE
         let timer = AnalysisProbeTimer("facts-quotes")
         defer { timer.stop() }
 #endif
@@ -523,7 +523,7 @@ final class RecommendedFacts {
     private var listStorage: LintListFacts?
     var lists: LintListFacts {
         if let listStorage { return listStorage }
-#if GMSETZER_ANALYSIS_PROBE
+#if GMSETZER_PROBE
         let timer = AnalysisProbeTimer("facts-lists")
         defer { timer.stop() }
 #endif
@@ -544,7 +544,7 @@ final class RecommendedFacts {
 
     var references: LintReferenceFacts {
         if let referenceStorage { return referenceStorage }
-#if GMSETZER_ANALYSIS_PROBE
+#if GMSETZER_PROBE
         let timer = AnalysisProbeTimer("facts-references")
         defer { timer.stop() }
 #endif
@@ -554,7 +554,7 @@ final class RecommendedFacts {
     private var htmlStorage: [LintHTMLElement]?
     var html: [LintHTMLElement] {
         if let htmlStorage { return htmlStorage }
-#if GMSETZER_ANALYSIS_PROBE
+#if GMSETZER_PROBE
         let timer = AnalysisProbeTimer("facts-html")
         defer { timer.stop() }
 #endif
@@ -578,7 +578,7 @@ final class RecommendedFacts {
         String(decoding: document.source[range.lowerBound..<range.upperBound], as: UTF8.self)
     }
     func line(containing offset: Int) -> LintLine {
-#if GMSETZER_LINT_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
         let values = lookupLines
 #else
         let values = lines

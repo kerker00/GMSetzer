@@ -1,4 +1,4 @@
-#if GMSETZER_LINT_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
 import SetzerSyntax
 import Synchronization
 
@@ -13,27 +13,27 @@ struct LintPrototypeOptions: Sendable {
     var broadRules = true
     var windowSize = 16
     var minimumParallelBytes = 32 << 10
-#if GMSETZER_TEXT_FACTS_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
     var textFacts = true
 #endif
-#if GMSETZER_TEXT_PROJECTION_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
     var textProjection = true
 #endif
-#if GMSETZER_METRIC_FACTS_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
     var metricFacts = true
     var metricMinimumRoots = 1024
     var metricBatchSize = 256
 #endif
-#if GMSETZER_RULE_SCHEDULING_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
     var dynamicScheduling = true
 #endif
-#if GMSETZER_PREPARED_MESSAGES_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
     var preparedMessages = true
 #endif
-#if GMSETZER_WORD_REPETITION_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
     var wordRepetition = true
 #endif
-#if GMSETZER_COMPLETION_HEADINGS_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
     var completionHeadings = true
 #endif
     var trace: (@Sendable (String, Duration) -> Void)?

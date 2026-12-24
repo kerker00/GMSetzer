@@ -1,4 +1,4 @@
-#if GMSETZER_TEXT_PROJECTION_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
 import SetzerSyntax
 
 extension MetricText {

@@ -1,4 +1,4 @@
-#if GMSETZER_PREPARED_MESSAGES_PROTOTYPE && GMSETZER_LINT_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
 import SetzerSyntax
 
 /// Immutable, job-local constants. Logical page budgets still charge their
@@ -52,18 +52,18 @@ extension RecommendedRule {
                       fix: (SourceRange, [UInt8], LintFixSafety)?, consent: Set<LintFixConsent>,
                       findingMessage: DiagnosticMessage?, additionalEdits: [SuggestedEdit]) throws {
         let base: DiagnosticMessage
-#if GMSETZER_ANALYSIS_PROBE
+#if GMSETZER_PROBE
         let messageStart = sink.streamProbe == nil ? nil : ContinuousClock.now
 #endif
         if arguments.isEmpty, let constant = prepared.finding { base = constant }
         else if let constant = prepared.flavorFinding(arguments: arguments) { base = constant }
         else { base = message("finding", LintMessageTemplate.render(finding.0, arguments: arguments)!, arguments) }
-#if GMSETZER_ANALYSIS_PROBE
+#if GMSETZER_PROBE
         sink.streamProbe?.message.record(since: messageStart)
 #endif
         var fixes: [LintFixDescriptor] = []
         if let (edited, replacement, safety) = fix {
-#if GMSETZER_ANALYSIS_PROBE
+#if GMSETZER_PROBE
             let start = sink.streamProbe == nil ? nil : ContinuousClock.now
             defer { sink.streamProbe?.fix.record(since: start) }
 #endif
@@ -74,7 +74,7 @@ extension RecommendedRule {
         }
         let diagnostic: DocumentDiagnostic
         do {
-#if GMSETZER_ANALYSIS_PROBE
+#if GMSETZER_PROBE
             let start = sink.streamProbe == nil ? nil : ContinuousClock.now
             defer { sink.streamProbe?.diagnostic.record(since: start) }
 #endif
@@ -82,7 +82,7 @@ extension RecommendedRule {
             category: category.diagnosticCategory, severity: setting.severity,
             message: findingMessage ?? base, location: .source(range), related: related, fixes: fixes.map(\.fix))
         }
-#if GMSETZER_ANALYSIS_PROBE
+#if GMSETZER_PROBE
         let findingStart = sink.streamProbe == nil ? nil : ContinuousClock.now
         let value = LintFinding(rule: id, diagnostic: diagnostic, fixes: fixes)
         sink.streamProbe?.finding.record(since: findingStart)

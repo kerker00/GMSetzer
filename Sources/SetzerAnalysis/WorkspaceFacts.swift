@@ -11,10 +11,10 @@ final class WorkspaceFacts {
     let receipts: [[UInt8]: LintLinkReceipt]
     let navigation: [LintDocumentKey: [LintNavigationEntry]]
     private var factCache: [LintDocumentKey: RecommendedFacts] = [:]
-#if GMSETZER_TEXT_FACTS_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
     var textFacts = false
 #endif
-#if GMSETZER_TEXT_PROJECTION_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
     var textProjection = false
 #endif
     private var linkCache: [LintDocumentKey: [(String, SourceRange)]] = [:]
@@ -134,7 +134,7 @@ final class WorkspaceFacts {
         catch let problem as LintUnsupportedSyntax { anchorFailures[key] = problem; throw problem }
     }
     private func computeAnchors(_ key: LintDocumentKey) throws -> (values: Set<[UInt8]>, complete: Bool) {
-#if GMSETZER_ANALYSIS_PROBE
+#if GMSETZER_PROBE
         let timer = AnalysisProbeTimer("workspace-anchors")
         defer { timer.stop() }
 #endif
@@ -180,7 +180,7 @@ final class WorkspaceFacts {
         catch let problem as LintUnsupportedSyntax { metadataFailures[key] = problem; throw problem }
     }
     private func computeMetadata(_ key: LintDocumentKey) throws -> NativeMetadataView {
-#if GMSETZER_ANALYSIS_PROBE
+#if GMSETZER_PROBE
         let timer = AnalysisProbeTimer("workspace-metadata")
         defer { timer.stop() }
 #endif
@@ -205,7 +205,7 @@ final class WorkspaceFacts {
         catch let problem as LintUnsupportedSyntax { uniqueFailures[key] = problem; throw problem }
     }
     private func computeUniqueValues(_ path: [String]) throws -> [[UInt8]: [LintLocation]] {
-#if GMSETZER_ANALYSIS_PROBE
+#if GMSETZER_PROBE
         let timer = AnalysisProbeTimer("workspace-unique-values")
         defer { timer.stop() }
 #endif
@@ -230,7 +230,7 @@ final class WorkspaceFacts {
         catch let problem as LintUnsupportedSyntax { paragraphFailure = problem; throw problem }
     }
     private func computeDuplicateParagraphs() throws -> [[UInt8]: [LintLocation]] {
-#if GMSETZER_ANALYSIS_PROBE
+#if GMSETZER_PROBE
         let timer = AnalysisProbeTimer("workspace-duplicate-paragraphs-inclusive")
         defer { timer.stop() }
 #endif
@@ -245,7 +245,7 @@ final class WorkspaceFacts {
                 count += 1
                 guard count <= 100_000 else { throw LintUnsupportedSyntax(.workspaceParagraphLimit) }
                 let text: String
-#if GMSETZER_TEXT_PROJECTION_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
                 if textProjection { text = try view.metricDuplicateText(index, isCancelled: control.isCancelled) }
                 else { text = try view.metricProjection(index, isCancelled: control.isCancelled).text }
 #else
@@ -254,7 +254,7 @@ final class WorkspaceFacts {
                 bytes += text.utf8.count
                 guard bytes <= 1_000_000 else { throw LintUnsupportedSyntax(.workspaceParagraphProjectionLimit) }
                 let value: [UInt8]
-#if GMSETZER_TEXT_FACTS_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
                 if textFacts {
                     guard let key = MetricParagraphKey.normalized(text) else { continue }
                     value = key

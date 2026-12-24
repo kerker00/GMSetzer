@@ -7,7 +7,7 @@ import Foundation
 /// still need review. The release baseline is not an assertion that 1.0 has
 /// been published.
 public enum PublicAPI {
-    public static let modules = ["GMSetzer", "SetzerSyntax", "SetzerParser", "SetzerExtensions", "SetzerHTML", "SetzerAnalysis", "SetzerMarkdown"]
+    public static let modules = ["GMSetzer", "SetzerSyntax", "SetzerParser", "SetzerExtensions", "SetzerHTML", "SetzerAnalysis", "SetzerMarkdown", "SetzerExtensionsHTML"]
     public static let baselinePath = "Docs/API/1.0.0.json"
 
     public struct Entry: Equatable, Sendable {
@@ -168,7 +168,7 @@ public enum PublicAPI {
             }
         }
         guard seen == Set(modules), result.values.allSatisfy({ $0.count > 0 }) else {
-            throw ToolError("complete nonempty symbol graphs for all six library modules are required")
+            throw ToolError("complete nonempty symbol graphs for all \(modules.count) library modules are required")
         }
         return modules.map { ($0, result[$0]!) }
     }

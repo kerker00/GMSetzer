@@ -18,7 +18,7 @@
 </div>
 
 CommonMark and GitHub Flavored Markdown, safe-default HTML, exact source
-positions and configurable native linting. Seven library products, no external
+positions and configurable native linting. Seven published library products (eight on this unreleased branch), no external
 runtime package dependencies, with support for Apple platforms and Linux.
 
 Developed by **Markus Müller** with assistance from **Claude (Anthropic)**
@@ -48,7 +48,9 @@ Use Swift Package Manager with the published `1.4.0` release:
 
 Add `.product(name: "GMSetzer", package: "GMSetzer")` to your target.
 Individual products are available for syntax, parsing, extensions, HTML, analysis
-and Markdown conversion.
+and Markdown conversion. The unreleased `SetzerExtensionsHTML` product adds
+standalone native footnote/admonition HTML; published 1.4 installations retain
+the GMSetzer wrappers until the next release.
 
 ### Usage
 
@@ -182,10 +184,21 @@ The separate GMSetzerCLI project (`mdsetzer`) owns terminal commands, selectors,
 versioned JSON output, context packing, agent presets and MCP. GMSetzer supplies
 consumer-neutral Markdown APIs; CLI and library versions remain independent.
 
+## Architecture maintenance — unreleased
+
+Native extension HTML is available independently through `SetzerExtensionsHTML`,
+while the GMSetzer wrappers preserve existing source APIs. Shared extension
+ownership, located transform errors, earlier metadata admission, consolidated
+development flags and a small Linux PR build address the December review.
+[PR #104](https://github.com/kerker00/GMSetzer/pull/104) merged this into the
+transform branch as `50a6c70`; integration into `main` is pending the follow-up PR.
+See [maintenance decisions](Docs/Plans/architecture-maintenance.md).
+
 ## Unreleased work
 
-The 1.5 transformation foundation and scoped heading changes (WP15.1–2) are
-implemented on `feature/1.5-transform-foundation`, not merged or published.
+The 1.5 transformation foundation and scoped heading changes (WP15.1–2) merged
+into `main` through [PR #103](https://github.com/kerker00/GMSetzer/pull/103) as
+`521cba5`. They are not yet published.
 Bounded plans return source-free snapshots with explicit origin mappings.
 Headings support shifts or simultaneous level mappings over the document,
 an owned subtree or a section; targets outside 1...6 refuse. Destination rewriting
@@ -202,7 +215,7 @@ swift test --package-path Tools/SetzerTools
 
 Reference tools and benchmarks live in the separate `Tools/` package. Follow
 [Contributing](CONTRIBUTING.md) and the [measurement instructions](Docs/Development.md#performance-measurements)
-for applicable authorization before full benchmarks or long test runs. All six
+for applicable authorization before full benchmarks or long test runs. All eight
 DocC catalogs and the frozen API guard use the repository's Swift maintenance tools.
 
 ## Licence

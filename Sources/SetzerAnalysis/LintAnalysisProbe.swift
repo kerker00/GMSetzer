@@ -1,4 +1,4 @@
-#if GMSETZER_ANALYSIS_PROBE
+#if GMSETZER_PROBE
 import SetzerSyntax
 
 /// Separate internal execution scope; arbitrary host observers remain governed

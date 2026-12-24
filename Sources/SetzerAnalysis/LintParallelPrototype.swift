@@ -1,4 +1,4 @@
-#if GMSETZER_LINT_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
 import SetzerSyntax
 
 /// Internal async experiment only. Arbitrary cancellation observers explicitly
@@ -30,7 +30,7 @@ extension LintAnalyzer {
             return try run(document, context: context, configuration: configuration,
                 catalog: catalog, control: control, workspace: workspace)
         }
-#if GMSETZER_ANALYSIS_PROBE
+#if GMSETZER_PROBE
         let totalTimer = AnalysisProbeTimer("document-total-inclusive")
         defer { totalTimer.stop() }
 #endif
@@ -60,7 +60,7 @@ extension LintAnalyzer {
                                 enabled: Set(runnable.map(\.setting.id)), workspace: workspace,
                                 preferRecommendedIndex: runnable.contains { $0.rule is RecommendedRule })
             do {
-#if GMSETZER_ANALYSIS_PROBE
+#if GMSETZER_PROBE
                 let timer = AnalysisProbeTimer("directives")
                 defer { timer.stop() }
 #endif
@@ -92,14 +92,14 @@ extension LintAnalyzer {
                         guard !control.isCancelled() else { throw LintStop.cancelled }
                         if broadPrepared == nil {
                             let start = ContinuousClock.now
-#if GMSETZER_TEXT_FACTS_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
                             broadPrepared = await walk.recommended.preparePrototype(options: options)
 #else
                             broadPrepared = walk.recommended.preparePrototype()
 #endif
                             options.trace?("broad-preparation", start.duration(to: .now))
                         }
-#if GMSETZER_METRIC_FACTS_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
                         await walk.recommended.seedMetricPrototype(&broadPrepared!, jobs: jobs, options: options, isCancelled: control.isCancelled)
 #else
                         walk.recommended.seedPrototype(&broadPrepared!, jobs: jobs, isCancelled: control.isCancelled)
@@ -107,14 +107,14 @@ extension LintAnalyzer {
                         try await LintBroadPrototype.run(jobs, prepared: broadPrepared!, options: options, isCancelled: control.isCancelled) { job, page in
                             let before = sink.findings.count
                             defer {
-#if GMSETZER_ANALYSIS_PROBE
+#if GMSETZER_PROBE
                                 let timer = AnalysisProbeTimer("page-translation-check-inclusive", rule: job.setting.id.rawValue)
                                 defer { timer.stop() }
 #endif
                                 assertTranslated(sink.findings[before...], rule: job.rule, catalog: catalog)
                             }
                             do {
-#if GMSETZER_ANALYSIS_PROBE
+#if GMSETZER_PROBE
                                 let timer = AnalysisProbeTimer("ordered-commit-inclusive", rule: job.setting.id.rawValue)
                                 defer { timer.stop() }
 #endif
@@ -166,7 +166,7 @@ extension LintAnalyzer {
                     } else {
                         // Overflow is an uncommitted pure-kernel retry. The
                         // original finding quota and callback semantics apply.
-#if GMSETZER_ANALYSIS_PROBE
+#if GMSETZER_PROBE
                         let timer = AnalysisProbeTimer("serial-rule-inclusive", rule: setting.id.rawValue)
                         defer { timer.stop() }
 #endif
@@ -193,7 +193,7 @@ extension LintAnalyzer {
             }
         }
 
-#if GMSETZER_ANALYSIS_PROBE
+#if GMSETZER_PROBE
         let finalTimer = AnalysisProbeTimer("final-assembly-inclusive")
         defer { finalTimer.stop() }
 #endif
@@ -207,13 +207,13 @@ extension LintAnalyzer {
                 related: sink.workspaceRelated[index] ?? [])
         }
         let configurationIdentity = configuration.identity
-#if GMSETZER_ANALYSIS_PROBE
+#if GMSETZER_PROBE
         let reportTimer = AnalysisProbeTimer("diagnostic-report-inclusive")
 #endif
         let diagnostics = try DiagnosticReport(source: document.source, provider: provider,
             providerVersion: version, dialect: context.dialect.identifier,
             configurationID: configurationIdentity, findings: findings.map(\.diagnostic))
-#if GMSETZER_ANALYSIS_PROBE
+#if GMSETZER_PROBE
         reportTimer.stop()
 #endif
         return (LintReport(source: document.source, configurationIdentity: configurationIdentity,

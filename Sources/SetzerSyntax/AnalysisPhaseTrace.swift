@@ -1,4 +1,4 @@
-#if GMSETZER_ANALYSIS_PROBE
+#if GMSETZER_PROBE
 import Synchronization
 
 /// Diagnostic state only. It never contains mutable analysis facts, callbacks

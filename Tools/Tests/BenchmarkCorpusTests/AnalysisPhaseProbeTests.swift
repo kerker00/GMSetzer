@@ -1,4 +1,4 @@
-#if GMSETZER_ANALYSIS_PROBE && GMSETZER_LINT_PROTOTYPE
+#if GMSETZER_PROBE && GMSETZER_EXPERIMENTS
 import GMSetzer
 import BenchmarkCorpus
 import Testing
@@ -24,7 +24,7 @@ struct AnalysisPhaseProbeTests {
             for (key, count) in emissions {
                 let id = String(key.dropFirst("stream-emit-inclusive:".count))
                 #expect(result.counts["stream-sink-inclusive:" + id] == count)
-#if GMSETZER_PREPARED_MESSAGES_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
                 #expect(result.counts["stream-diagnostic-build:" + id] == count)
                 #expect(result.counts["stream-message-select:" + id] == count)
                 #expect(result.counts["stream-finding-build:" + id] == count)
@@ -77,7 +77,7 @@ struct AnalysisPhaseProbeTests {
         #expect(again.counts == measured.counts)
     }
 
-#if GMSETZER_METRIC_FACTS_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
     @Test func metricPreparationRecordsOnceAcrossFallbacksFailuresAndCacheHits() async throws {
         let doc = MarkdownParser().parse("word word.\n\nnext paragraph.\n")
         for workers in [1, 2, 4] {

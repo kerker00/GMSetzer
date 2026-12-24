@@ -23,6 +23,7 @@ let package = Package(
         .library(name: "SetzerParser", targets: ["SetzerParser"]),
         .library(name: "SetzerExtensions", targets: ["SetzerExtensions"]),
         .library(name: "SetzerHTML", targets: ["SetzerHTML"]),
+        .library(name: "SetzerExtensionsHTML", targets: ["SetzerExtensionsHTML"]),
         .library(name: "SetzerAnalysis", targets: ["SetzerAnalysis"]),
         .library(name: "SetzerMarkdown", targets: ["SetzerMarkdown"]),
     ],
@@ -35,16 +36,18 @@ let package = Package(
         .target(name: "SetzerExtensions", dependencies: ["SetzerParser", "SetzerSyntax"], swiftSettings: strict),
         // HTML renderer with block anchors and safe defaults.
         .target(name: "SetzerHTML", dependencies: ["SetzerSyntax"], swiftSettings: strict),
+        .target(name: "SetzerExtensionsHTML", dependencies: ["SetzerSyntax", "SetzerExtensions", "SetzerHTML"], swiftSettings: strict),
         .target(name: "SetzerMarkdown", dependencies: ["SetzerSyntax", "SetzerParser", "SetzerExtensions", "SetzerHTML"], swiftSettings: strict),
         // Standard Swift numeric conversions/rounding need libm when a Linux
         // consumer links analysis without a test framework supplying it.
         .target(name: "SetzerAnalysis", dependencies: ["SetzerSyntax"], swiftSettings: strict,
                 linkerSettings: [.linkedLibrary("m", .when(platforms: [.linux]))]),
         // Convenience module re-exporting the above.
-        .target(name: "GMSetzer", dependencies: ["SetzerSyntax", "SetzerParser", "SetzerExtensions", "SetzerHTML", "SetzerAnalysis", "SetzerMarkdown"], swiftSettings: strict),
+        .target(name: "GMSetzer", dependencies: ["SetzerSyntax", "SetzerParser", "SetzerExtensions", "SetzerHTML", "SetzerAnalysis", "SetzerMarkdown", "SetzerExtensionsHTML"], swiftSettings: strict),
 
-        .testTarget(name: "SetzerParserTests", dependencies: ["GMSetzer"],
+        .testTarget(name: "SetzerParserTests", dependencies: ["GMSetzer", "SetzerExtensionsHTML"],
                     resources: [.copy("LintFixtures")], swiftSettings: strict),
+        .testTarget(name: "SetzerExtensionsHTMLTests", dependencies: ["SetzerExtensionsHTML", "SetzerParser", "SetzerExtensions", "SetzerHTML"], swiftSettings: strict),
         // Runs every example of the CommonMark and GFM specifications.
         .testTarget(
             name: "SetzerSpecTests",

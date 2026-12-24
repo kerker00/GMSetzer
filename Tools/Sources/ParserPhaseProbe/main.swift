@@ -1,10 +1,10 @@
 import BenchmarkCorpus
 import Foundation
 import GMSetzer
-#if GMSETZER_PARSER_PROBE
+#if GMSETZER_PROBE
 @testable import SetzerParser
 #endif
-#if GMSETZER_LINT_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
 @testable import SetzerAnalysis
 #endif
 
@@ -39,7 +39,7 @@ private func perform(_ text: String, parser: MarkdownParser, context: LintContex
     let document: Document
     let parseMilliseconds: Double
     if mode == "phases" {
-#if GMSETZER_PARSER_PROBE
+#if GMSETZER_PROBE
         let result = parser.probeParse(text)
         parseMilliseconds = ms(parseStart.duration(to: .now))
         document = result.document; phases = result.phases.mapValues(ms); counts = result.counts
@@ -61,7 +61,7 @@ private func perform(_ text: String, parser: MarkdownParser, context: LintContex
         phases["workspace-snapshot"] = ms(start.duration(to: .now)); start = .now
         if workers == 0 { report = try LintWorkspaceAnalyzer.analyze(workspace, configuration: configuration) }
         else {
-#if GMSETZER_LINT_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
             report = try await LintWorkspaceAnalyzer.prototype(workspace, configuration: configuration, options: LintPrototypeOptions(workers: workers))
 #else
             throw Failure.unavailable

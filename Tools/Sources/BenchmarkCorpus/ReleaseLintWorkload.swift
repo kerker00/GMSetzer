@@ -1,6 +1,6 @@
 import GMSetzer
 import Foundation
-#if GMSETZER_LINT_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
 @testable import SetzerAnalysis
 #endif
 
@@ -105,13 +105,13 @@ public enum ReleaseLintWorkload {
                             completionHeadings: Bool? = nil) throws -> Case {
         guard identifiers.contains(id) else { throw Failure.unknownCase }
         let parts = id.split(separator: ".").map(String.init), count = Int(parts[2])!
-#if !GMSETZER_PREPARED_MESSAGES_PROTOTYPE || !GMSETZER_LINT_PROTOTYPE
+#if !GMSETZER_EXPERIMENTS
         guard preparedMessages == nil else { throw Failure.prototypeControlUnavailable }
 #endif
-#if !GMSETZER_WORD_REPETITION_PROTOTYPE || !GMSETZER_LINT_PROTOTYPE
+#if !GMSETZER_EXPERIMENTS
         guard wordRepetition == nil else { throw Failure.prototypeControlUnavailable }
 #endif
-        #if !GMSETZER_COMPLETION_HEADINGS_PROTOTYPE || !GMSETZER_LINT_PROTOTYPE
+        #if !GMSETZER_EXPERIMENTS
         guard completionHeadings == nil else { throw Failure.prototypeControlUnavailable }
 #endif
         guard (preparedMessages == nil && wordRepetition == nil && completionHeadings == nil) || ["native-prose", "native-code", "markdownlint", "recommended"].contains(parts[0])
@@ -185,18 +185,18 @@ public enum ReleaseLintWorkload {
         inventory["schemaValidationProfile"] = "standard"
         inventory["phase"] = composed ? "parse+syntax+positions+tree+outline+analysis" : "analysis-only"
         let prototype: PrototypeOperation?
-#if GMSETZER_LINT_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
         prototype = { workers, trace in
             var options = LintPrototypeOptions(workers: workers); options.trace = trace
-#if GMSETZER_PREPARED_MESSAGES_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
             if let preparedMessages { options.preparedMessages = preparedMessages }
             trace?(options.preparedMessages ? "prepared-messages:on" : "prepared-messages:off", .zero)
 #endif
-#if GMSETZER_WORD_REPETITION_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
             if let wordRepetition { options.wordRepetition = wordRepetition }
             trace?(options.wordRepetition ? "word-repetition:on" : "word-repetition:off", .zero)
 #endif
-#if GMSETZER_COMPLETION_HEADINGS_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
             if let completionHeadings { options.completionHeadings = completionHeadings }
             trace?(options.completionHeadings ? "completion-headings:on" : "completion-headings:off", .zero)
 #endif

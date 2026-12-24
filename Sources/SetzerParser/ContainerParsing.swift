@@ -49,7 +49,7 @@ internal struct OpenLeaf {
 extension BlockParser {
     mutating func parse() -> Document {
         let draft = parseDraft()
-#if GMSETZER_PARSER_PROBE
+#if GMSETZER_PROBE
         if let phaseProbe { return try! phaseProbe.measure(.blockBuildValidation) { try draft.build() } }
 #endif
         return try! draft.build()

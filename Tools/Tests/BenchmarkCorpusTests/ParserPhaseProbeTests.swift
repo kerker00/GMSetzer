@@ -1,4 +1,4 @@
-#if GMSETZER_PARSER_PROBE
+#if GMSETZER_PROBE
 import GMSetzer
 import BenchmarkCorpus
 import Testing
@@ -68,7 +68,7 @@ struct ParserPhaseProbeTests {
         #expect(oracle.firstDifference(from: .init(actual.document)) == nil)
     }
 
-#if GMSETZER_SNAPSHOT_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
     @Test func unchangedBundledTransformsPreserveSnapshotsAndChangedMathIsChecked() throws {
         let parser = try NativeLintWorkload.parser()
         let unchanged = parser.probeParse(NativeLintWorkload.document(minimumBytes: 1024))

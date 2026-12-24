@@ -23,8 +23,9 @@ checkout may be required. Preserve historical validation records as history.
    prepare the benchmark build/list and follow the measurement instructions
    in [performance measurements](Docs/Development.md#performance-measurements),
    including the direct driver for native Linux. Obtain the owner's confirmation before full benchmark runs
-   or long test runs. CI does not run on pull requests; it runs for release
-   tags and on manual dispatch, so local validation is the PR's evidence.
+   or long test runs. Full CI runs for release tags and on manual dispatch.
+   A separate Linux/Swift 6.2 PR lane builds ordinary and instrumented library
+   code; local validation supplies the broader PR evidence.
    To include the separate `Tools/Package.swift` package in an authorized manual
    run, use `gh workflow run ci.yml --ref <branch> -f development_tools=true`.
    This adds Swift 6.2 macOS/Linux Debug and Release tool tests and Release
@@ -43,7 +44,7 @@ checkout may be required. Preserve historical validation records as history.
    require exact source/compiler/platform/SDK keys; tests still execute on a hit.
    Consumer-only checks never restore them. This focused profile cannot qualify
    a release. See the [cache scope](Docs/Plans/release-pipeline-efficiency.md#wp-r2-implementation-scope).
-   To repeat only the seven documentation builds and frozen API check after
+   To repeat only the eight documentation builds and frozen API check after
    unchanged runtime sources are qualified, use `-f documentation_only=true`.
    This mode takes precedence over the development-tool inputs. Documentation
    uses the same Intel/Xcode 26.2 image to avoid ARM runner allocation failures.
@@ -76,7 +77,7 @@ checkout may be required. Preserve historical validation records as history.
 4. Follow [feature-docs](.claude/skills/feature-docs/SKILL.md) to update the
    affected documentation with the implementation, including milestone,
    contract and validation changes.
-   Build all seven DocC catalogs with `swift run --package-path Tools/SetzerTools setzer-tools build-docs`.
+   Build all eight DocC catalogs with `swift run --package-path Tools/SetzerTools setzer-tools build-docs`.
    Check the frozen 1.0 source API with `swift run --package-path Tools/SetzerTools setzer-tools check-api
    --graph-dir .build/documentation/symbolgraph`. Review behavioural/default/identifier
    changes separately; never regenerate the compatibility baseline to hide a break.

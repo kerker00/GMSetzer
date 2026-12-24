@@ -1,11 +1,13 @@
 # GMSetzer 1.5 — validated document transformations
 
-**Status: WP15.1–2 on a feature branch; WP15.3–4 and release acceptance planned.**
+**Status: WP15.1–2 merged into main; WP15.3–4 and release acceptance planned.**
 The owner agreed the sequence on 23 December 2026.
 The prerequisites are complete: 1.4.0 is published and bounded WP-R2 merged
 through [PR #102](https://github.com/kerker00/GMSetzer/pull/102) as `60e9599`.
-WP15.1–2 are implemented on `feature/1.5-transform-foundation`, with validation
-recorded below and in the development handbook. They are not merged or published.
+WP15.1–2 merged into `main` via PR #103 as `521cba5`, with validation recorded
+below and in the development handbook. They are not published. PR #104 merged
+architecture corrections into the transform branch as `50a6c70`; those changes
+still await follow-up integration into `main`.
 WP15.3 is the next implementation package; 1.5 integrated acceptance is still open.
 
 ## Goal and boundaries
@@ -88,7 +90,7 @@ later candidates selected by demonstrated use cases and separate acceptance.
 
 ## WP15.1 implementation — 24 December 2026
 
-The feature branch supplies `DocumentTransformer`, immutable `DocumentTransformPlan`,
+The merged WP15.1 implementation supplies `DocumentTransformer`, immutable `DocumentTransformPlan`,
 complete-only generic results, independent reports/limits, source-free output and
 one old/new handle pair per node. Native extension payloads and rendering policy
 are retained; original-byte metadata is materialized without inventing ranges.
@@ -104,7 +106,7 @@ remain future packages with independent acceptance before 1.5 qualification.
 
 ## WP15.2 implementation — 24 December 2026
 
-The same feature branch adds explicit shifts (-5...5) and simultaneous level
+The merged WP15.2 implementation adds explicit shifts (-5...5) and simultaneous level
 mappings (keys/targets 1...6), with no clamping. Scopes cover the whole document,
 an owned subtree or a section resolved from original sibling/container boundaries.
 Plans expose complete `headingEdits` with old handles and old/new levels;
