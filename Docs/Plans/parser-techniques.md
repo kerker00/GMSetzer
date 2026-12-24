@@ -5,12 +5,18 @@
 Owner authorization, 21 December 2026: review the supplied
 `GMSetzer-cmark-Techniken.md` and implement useful recommendations step by step.
 That note reports older M2 observations, not current Linux measurements or
-additive savings. The preserved `feature/parser-throughput` branch has eight
-commits beyond its merge base and is 230 commits behind the locally recorded
-`origin/main`. Its execution artifacts must not be merged into the current tree.
-Port this repository's own source changes selectively onto the active task
-branch. Do not copy implementation from cmark or another parser. The owner
-retains merge/publication decisions.
+additive savings. At the start of integration, the preserved
+`feature/parser-throughput` branch had eight commits beyond its merge base and
+was 230 commits behind the then-recorded `origin/main`. Its execution artifacts
+must not be merged into the current tree. This repository's own source changes
+were ported selectively in the qualified stages below. Do not copy implementation
+from cmark or another parser. The owner retains merge/publication decisions.
+
+**Branch retirement, 24 December 2026:** the owner authorized deleting the old
+local branch at `52dee26` without creating a new archive. The retained ports
+`00c55a3`, `d48c174` and `0aa3109` are on `main` and included in 1.1.0; the
+original eight-commit history was not merged wholesale. No remote branch or
+additional worktree existed. This retirement adds no new performance evidence.
 
 Keep the public 1.x API, invalid-UTF-8/NUL repair, source ranges/segments, tokens,
 diagnostics, callback behavior and protected 652 CommonMark / 672 GFM IDs.

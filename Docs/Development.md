@@ -214,7 +214,12 @@ device/simulator runtime acceptance is claimed.
 **Merge and cleanup:** the `24cd13c` merge tree matches the reviewed `39f1c7c`
 branch head exactly. Both feature-branch tips were contained in `origin/main`;
 the local/remote feature branches are retired and `main` is active. The older
-`feature/parser-throughput` branch is retained with eight unmerged commits.
+`feature/parser-throughput` branch was initially retained with eight unmerged
+original commits. On 24 December the owner authorized deleting it without a new
+archive after verifying its useful changes were already selectively integrated
+through `00c55a3`, `d48c174` and `0aa3109` (included in 1.1.0). The local branch at
+`52dee26` is now removed; no remote branch or additional worktree existed. See
+[the integration record](Plans/parser-techniques.md#scope-and-evidence).
 This documentation reconciliation adds no new library/platform execution or release qualification.
 
 ### Release pipeline — WP-R2 merged
@@ -265,7 +270,8 @@ PR #104's merge into the transform branch (`50a6c70`). Runtime, test, manifest
 and executable workflow/tool inputs match reviewed `d94da53`; only descriptive
 merge reconciliation differs. Both transform branches were removed locally and
 remotely after verified containment and open-PR checks. The unmerged older
-`feature/parser-throughput` branch is retained; main is active. No runtime tests
+`feature/parser-throughput` branch was retained at that cleanup and later retired
+under the owner's explicit instruction recorded above; main is active. No runtime tests
 were repeated for this descriptive cleanup. Implemented corrections: located
 front-matter refusal/limits, a descriptor-derived native registry, the independent
 extension HTML product with compatible wrappers, unified development switches,

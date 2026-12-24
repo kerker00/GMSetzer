@@ -419,10 +419,13 @@ local commit is still unmerged work. Preserve/carry the plan forward explicitly;
 do not delete/reset the branch merely because the remote PR is merged. Verify
 both tips and retain anything not proven represented on main.
 
-Preserve `feature/parser-throughput` at `52dee26`: eight independent unmerged
-commits. Do not delete, merge or cherry-pick it automatically. Its older receipts
-are not current-source/native-syntax-on qualification. It contains old raw data;
-do not reintroduce those archives into the current tree.
+At this checkpoint, `feature/parser-throughput` at `52dee26` was preserved with
+eight independent unmerged original commits. Its older receipts are not
+current-source/native-syntax-on qualification; do not reintroduce those raw
+archives into the current tree. On 24 December 2026 the owner explicitly
+authorized deleting this local branch without a new archive, after verifying the
+useful ports were already on `main` and included in 1.1.0. That retirement is
+recorded in [parser techniques](parser-techniques.md#scope-and-evidence).
 
 ## 3. Rules, scope and authorization
 
