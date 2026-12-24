@@ -237,7 +237,7 @@ Non-preorder flat storage is supported; child/sibling relationships are preserve
 The output has an empty source buffer, empty node ranges, no contributing source
 segments, no syntax tokens and no original-source diagnostics. Rendering policy,
 semantic payloads, native extension data and custom leaf fallbacks are retained,
-except for explicitly requested heading-level edits.
+except for the explicitly requested edits or combination policies described above.
 Source-backed YAML/TOML front matter becomes explicit verbatim `format`/`content`
 attributes. Invalid UTF-8 metadata refuses with its original metadata-node handle
 rather than replacement-decoding it. Both original-byte and generated-content
@@ -250,13 +250,16 @@ ranges; generated handles belong exclusively to `output.services`. No generated
 Markdown offsets or imported HTML/page coordinates are fabricated.
 
 Native footnotes (including existing number/occurrence attributes), opaque TeX,
-alerts, callouts and callout titles are preserved apart from requested heading
-changes in eligible body containers. Results always contain the whole document;
-there is no dependency extraction, collision resolution or metadata merge yet.
+alerts, callouts and callout titles are preserved apart from requested edits.
+Single-input operations retain the whole document; dependency extraction and
+collision repair belong to combination, not copying or scoped edits. Metadata
+selection/omission is explicit; no YAML/TOML object merge is performed.
+Both footnote HTML presentation APIs identify calls by node index, so empty
+generated ranges do not collapse distinct references, IDs or backlinks.
 Preservation does not certify that an arbitrary generated extension payload is
 serializable as Markdown. The writer separately verifies output with matching
-extension flags and semantic reparsing. Existing decoded link/image destinations,
-including unsafe schemes already in the input, are unchanged; copying supplies
+extension flags and semantic reparsing. Copying leaves decoded link/image
+destinations unchanged, including unsafe schemes already in the input, and supplies
 no new URI approval. Destination rewriting and its URI policy belong to WP15.3.
 
 ## Explicit opaque-content policy

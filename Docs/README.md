@@ -664,6 +664,11 @@ appendix can be requested first without changing numbering/backlinks, but must
 be placed last. A whole-document fallback includes that appendix in its single
 group. The appendix may itself be large and is intentionally indivisible.
 
+Calls are identified by snapshot-local node indices, not source ranges. Generated
+and transformed documents with empty or overlapping ranges retain distinct
+reference IDs, note targets and backlinks through both `GMSetzer` and
+`SetzerExtensionsHTML`, including references in callout titles and note bodies.
+
 `AdmonitionHTML.renderer` certifies its own built-in hooks as independent.
 Combining it with footnotes preserves title rendering, nesting, source anchors
 and complete-document context. A caller hook requiring document order keeps
