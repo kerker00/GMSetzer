@@ -212,7 +212,7 @@ internal struct GFMInlineTriggers {
 
 }
 
-#if GMSETZER_PARSER_PROBE
+#if GMSETZER_PROBE
 // Diagnostic copy of parseInlines above. Keep the ordinary parser as oracle;
 // equivalence tests must cover any change to either loop. No parallel execution.
 extension MarkdownParser {

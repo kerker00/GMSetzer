@@ -114,7 +114,9 @@ segments, no syntax tokens and no original-source diagnostics. Rendering policy,
 semantic payloads, native extension data and custom leaf fallbacks are retained,
 except for explicitly requested heading-level edits.
 Source-backed YAML/TOML front matter becomes explicit verbatim `format`/`content`
-attributes. Invalid UTF-8 metadata refuses rather than replacement-decoding it.
+attributes. Invalid UTF-8 metadata refuses with its original metadata-node handle
+rather than replacement-decoding it. Both original-byte and generated-content
+forms pass their content-size admission before materialization.
 Existing source-free metadata stays verbatim. No YAML/TOML decoder is introduced.
 
 `origins` contains exactly one old/new handle pair per generated node, including
@@ -134,6 +136,8 @@ no new URI approval. Destination rewriting and its URI policy belong to WP15.3.
 
 ## Explicit opaque-content policy
 
+Native ownership comes from the shared descriptor-derived `NativeExtensions`
+registry; declared editable body kinds remain separate from opaque payloads.
 Raw HTML and unknown custom kinds refuse by default. Callers can explicitly retain
 either category:
 

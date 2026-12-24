@@ -1,0 +1,29 @@
+name: PR Linux build
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-linux-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  linux-build:
+    name: Linux / Swift 6.2 / build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: swift-actions/setup-swift@7ca6abe6b3b0e8b5421b88be48feee39cbf52c6a # v2.4.0
+        with:
+          swift-version: '6.2.0'
+      - name: Build all library modules
+        run: swift build --target GMSetzer --jobs 2
+      - name: Compile retained experiments and probes
+        run: swift build --target GMSetzer --jobs 2 --scratch-path .artifacts/ci-instrumented -Xswiftc -DGMSETZER_EXPERIMENTS -Xswiftc -DGMSETZER_PROBE

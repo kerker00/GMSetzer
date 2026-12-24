@@ -1,4 +1,4 @@
-#if GMSETZER_LINT_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
 import GMSetzer
 import Testing
 import Synchronization

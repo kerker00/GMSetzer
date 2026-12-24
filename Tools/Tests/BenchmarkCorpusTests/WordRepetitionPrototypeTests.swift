@@ -1,4 +1,4 @@
-#if GMSETZER_WORD_REPETITION_PROTOTYPE && GMSETZER_LINT_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
 import BenchmarkCorpus
 import GMSetzer
 import Synchronization
@@ -76,7 +76,7 @@ struct WordRepetitionPrototypeTests {
             == LintUnsupportedSyntax(.metricPatternLimit).message.key)
     }
 
-#if GMSETZER_METRIC_FACTS_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
     @Test func theOriginalTwoMillionStepBoundaryRemainsActive() throws {
         let doc = MarkdownParser().parse(String(repeating: "word ", count: 100) + "\n")
         let base = try metrics(doc), block = try #require(base.blocks.first)

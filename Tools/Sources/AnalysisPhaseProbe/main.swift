@@ -1,7 +1,7 @@
 import BenchmarkCorpus
 import Foundation
 import GMSetzer
-#if GMSETZER_LINT_PROTOTYPE || GMSETZER_ANALYSIS_PROBE
+#if GMSETZER_EXPERIMENTS || GMSETZER_PROBE
 @testable import SetzerAnalysis
 #endif
 
@@ -45,7 +45,7 @@ private func execute(_ input: LintWorkspaceSnapshot, parser: MarkdownParser, tex
     let report: WorkspaceLintReport
     if workers == 0 { report = try LintWorkspaceAnalyzer.analyze(workspace, configuration: configuration) }
     else {
-#if GMSETZER_LINT_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
         report = try await LintWorkspaceAnalyzer.prototype(workspace, configuration: configuration, options: LintPrototypeOptions(workers: workers))
 #else
         throw Failure.unavailable
@@ -59,7 +59,7 @@ private func run(_ input: LintWorkspaceSnapshot, parser: MarkdownParser, text: S
                  workers: Int, traced: Bool, scope: String, batchedStreams: Bool = false) async throws -> Sample {
     let value: (Payload, [String: Double]), durations: [String: Double], counts: [String: Int]
     if traced {
-#if GMSETZER_ANALYSIS_PROBE
+#if GMSETZER_PROBE
         let result = try await LintAnalysisProbe.measureAsync(batchedStreams: batchedStreams) {
             try await execute(input, parser: parser, text: text, configuration: configuration, workers: workers, scope: scope)
         }

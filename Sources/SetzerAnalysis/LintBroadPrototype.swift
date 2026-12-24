@@ -1,6 +1,6 @@
-#if GMSETZER_LINT_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
 import SetzerSyntax
-#if GMSETZER_RULE_SCHEDULING_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
 import Synchronization
 
 /// Ascending claims ensure the commit frontier is assigned before later jobs.
@@ -28,20 +28,20 @@ extension RecommendedRule {
 struct LintBroadJob: Sendable {
     private enum Kernel: Sendable {
         case recommended(RecommendedRule)
-#if GMSETZER_COMPLETION_HEADINGS_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
         case completion(CompletionRule)
 #endif
     }
     private let kernel: Kernel
     let setting: LintEffectiveRule
     init(rule: RecommendedRule, setting: LintEffectiveRule) { kernel = .recommended(rule); self.setting = setting }
-#if GMSETZER_COMPLETION_HEADINGS_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
     init(rule: CompletionRule, setting: LintEffectiveRule) { kernel = .completion(rule); self.setting = setting }
 #endif
     var rule: any LintRule {
         switch kernel {
         case .recommended(let rule): rule
-#if GMSETZER_COMPLETION_HEADINGS_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
         case .completion(let rule): rule
 #endif
         }
@@ -53,7 +53,7 @@ struct LintBroadJob: Sendable {
     static func select(_ rule: any LintRule, setting: LintEffectiveRule, options: LintPrototypeOptions) -> Self? {
         guard setting.profile == .native else { return nil }
         if let rule = rule as? RecommendedRule, rule.isBroadPrototypeRule { return .init(rule: rule, setting: setting) }
-#if GMSETZER_COMPLETION_HEADINGS_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
         if options.completionHeadings, let rule = rule as? CompletionRule, rule.isHeadingPrototypeRule {
             return .init(rule: rule, setting: setting)
         }
@@ -74,14 +74,14 @@ struct LintBroadJob: Sendable {
     func check(_ walk: LintWalk, options: LintPrototypeOptions, sink: inout LintSink) throws {
         switch kernel {
         case .recommended(let rule):
-#if GMSETZER_WORD_REPETITION_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
             if options.wordRepetition, rule.id == .wordRepetition, setting.profile == .native {
                 try rule.wordRepetitionPrototype(walk.recommended, setting, &sink)
             } else { try rule.check(walk, setting: setting, into: &sink) }
 #else
             try rule.check(walk, setting: setting, into: &sink)
 #endif
-#if GMSETZER_COMPLETION_HEADINGS_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
         case .completion(let rule):
             options.trace?("completion-heading-worker:" + setting.id.rawValue, .zero)
             try rule.check(walk, setting: setting, into: &sink)
@@ -101,7 +101,7 @@ struct LintBroadStream: Sendable {
     fileprivate init(rule: RecommendedRule, setting: LintEffectiveRule) {
         self.rule = rule; self.setting = setting
     }
-#if GMSETZER_PREPARED_MESSAGES_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
     var messages: LintPreparedRuleMessages { LintPreparedRuleMessages(rule, setting: setting) }
 #endif
     func prepare(_ facts: RecommendedFacts) throws {
@@ -129,7 +129,7 @@ struct LintBroadPage: Sendable {
 }
 
 actor LintPageChannel {
-#if GMSETZER_ANALYSIS_PROBE
+#if GMSETZER_PROBE
     private let rule: String
     init(rule: String = "") { self.rule = rule }
 #endif
@@ -139,7 +139,7 @@ actor LintPageChannel {
     private var closed = false
 
     func send(_ page: LintBroadPage) async -> Bool {
-#if GMSETZER_ANALYSIS_PROBE
+#if GMSETZER_PROBE
         let timer = AnalysisProbeTimer("channel-send-inclusive", rule: rule)
         defer { timer.stop() }
 #endif
@@ -153,7 +153,7 @@ actor LintPageChannel {
         return true
     }
     func receive() async -> LintBroadPage? {
-#if GMSETZER_ANALYSIS_PROBE
+#if GMSETZER_PROBE
         let timer = AnalysisProbeTimer("channel-receive-inclusive", rule: rule)
         defer { timer.stop() }
 #endif
@@ -175,27 +175,27 @@ actor LintPageChannel {
 enum LintBroadPrototype {
     static func produce(_ job: LintBroadJob, walk: LintWalk, channel: LintPageChannel,
                         options: LintPrototypeOptions, isCancelled: @escaping @Sendable () -> Bool) async {
-#if GMSETZER_ANALYSIS_PROBE
+#if GMSETZER_PROBE
         let producerTimer = AnalysisProbeTimer("rule-producer-wall-inclusive", rule: job.setting.id.rawValue)
         defer { producerTimer.stop() }
 #endif
         let stream = job.stream
-#if GMSETZER_PREPARED_MESSAGES_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
         let messages = options.preparedMessages ? stream?.messages : nil
 #endif
         func freshSink() -> LintSink {
             var sink = LintSink(source: walk.document.source, limit: 0, isCancelled: isCancelled)
             sink.recording = .init(remainingCount: max(0, options.candidateLimit), remainingBytes: max(0, options.candidateBytes))
-#if GMSETZER_PREPARED_MESSAGES_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
             sink.preparedRuleMessages = messages
 #endif
-#if GMSETZER_ANALYSIS_PROBE
+#if GMSETZER_PROBE
             if stream != nil, AnalysisPhaseTrace.current?.batchedStreamFindings == true { sink.streamProbe = .init() }
 #endif
             return sink
         }
         var sink = freshSink()
-#if GMSETZER_ANALYSIS_PROBE
+#if GMSETZER_PROBE
         var streamTotals: LintStreamProbe? = sink.streamProbe == nil ? nil : .init()
         defer {
             if let page = sink.streamProbe { streamTotals?.add(page) }
@@ -205,7 +205,7 @@ enum LintBroadPrototype {
         guard let stream else {
             var outcome: LintRuleOutcome
             do {
-#if GMSETZER_ANALYSIS_PROBE
+#if GMSETZER_PROBE
                 let timer = AnalysisProbeTimer("rule-compute-inclusive", rule: job.setting.id.rawValue)
                 defer { timer.stop() }
 #endif
@@ -214,14 +214,14 @@ enum LintBroadPrototype {
             } catch is LintCandidateBudget.Stop {
                 outcome = .init(findings: [], terminal: nil, overflow: true)
             } catch { outcome = .failed(error, sink: sink) }
-#if GMSETZER_COMPLETION_HEADINGS_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
             outcome = serialRetryIfRelated(outcome, sink: sink)
 #endif
             _ = await channel.send(.init(outcome: outcome, finished: true))
             return
         }
         let facts = walk.recommended
-#if GMSETZER_ANALYSIS_PROBE
+#if GMSETZER_PROBE
         var streamTimer: AnalysisProbeTimer?
         defer { streamTimer?.stop() }
 #endif
@@ -230,7 +230,7 @@ enum LintBroadPrototype {
             try stream.prepare(facts)
             let values = stream.nodes(facts), policy = RecommendedRule.FlavorPolicy(job.setting)
             var cursor = 0
-#if GMSETZER_ANALYSIS_PROBE
+#if GMSETZER_PROBE
             streamTimer = AnalysisProbeTimer("rule-stream-active-inclusive", rule: job.setting.id.rawValue)
 #endif
             while cursor < values.count {
@@ -239,31 +239,31 @@ enum LintBroadPrototype {
                     cursor += 1
                 } catch is LintCandidateBudget.Stop {
                     if sink.findings.isEmpty {
-#if GMSETZER_ANALYSIS_PROBE
+#if GMSETZER_PROBE
                         streamTimer?.stop(); streamTimer = nil
 #endif
                         _ = await channel.send(.init(outcome: .init(findings: [], terminal: nil, overflow: false), finished: true, remainder: cursor))
                         return
                     }
-#if GMSETZER_ANALYSIS_PROBE
+#if GMSETZER_PROBE
                     streamTimer?.stop(); streamTimer = nil
 #endif
                     guard await channel.send(.init(outcome: .init(findings: sink.findings, terminal: nil, overflow: false), finished: false)) else { return }
-#if GMSETZER_ANALYSIS_PROBE
+#if GMSETZER_PROBE
                     if let page = sink.streamProbe { streamTotals?.add(page) }
 #endif
                     sink = freshSink()
-#if GMSETZER_ANALYSIS_PROBE
+#if GMSETZER_PROBE
                     streamTimer = AnalysisProbeTimer("rule-stream-active-inclusive", rule: job.setting.id.rawValue)
 #endif
                 }
             }
-#if GMSETZER_ANALYSIS_PROBE
+#if GMSETZER_PROBE
             streamTimer?.stop(); streamTimer = nil
 #endif
             _ = await channel.send(.init(outcome: .init(findings: sink.findings, terminal: nil, overflow: false), finished: true))
         } catch {
-#if GMSETZER_ANALYSIS_PROBE
+#if GMSETZER_PROBE
             streamTimer?.stop(); streamTimer = nil
 #endif
             _ = await channel.send(.init(outcome: .init(findings: sink.findings, terminal: error, overflow: false), finished: true))
@@ -275,7 +275,7 @@ enum LintBroadPrototype {
     static func run(_ jobs: [LintBroadJob], prepared: RecommendedFacts.Prepared, options: LintPrototypeOptions,
                     isCancelled: @escaping @Sendable () -> Bool,
                     consume: (LintBroadJob, LintBroadPage) throws -> Void) async throws {
-#if GMSETZER_ANALYSIS_PROBE
+#if GMSETZER_PROBE
         let windowTimer = AnalysisProbeTimer("broad-window-wall-inclusive")
         defer { windowTimer.stop() }
         let firstRule = jobs.first?.setting.id.rawValue ?? ""
@@ -296,13 +296,13 @@ enum LintBroadPrototype {
             for job in jobs { try consume(job, .init(outcome: .init(findings: [], terminal: nil, overflow: true), finished: true)) }
             return
         }
-#if GMSETZER_ANALYSIS_PROBE
+#if GMSETZER_PROBE
         let channels = jobs.map { LintPageChannel(rule: $0.setting.id.rawValue) }
 #else
         let channels = jobs.map { _ in LintPageChannel() }
 #endif
         let stop = LintPrototypeCancellation()
-#if GMSETZER_RULE_SCHEDULING_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
         let queue = LintBroadJobQueue(count: jobs.count)
 #endif
         let start = ContinuousClock.now
@@ -315,7 +315,7 @@ enum LintBroadPrototype {
                     var position = worker
                     while position < jobs.count {
                         let i: Int
-#if GMSETZER_RULE_SCHEDULING_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
                         if options.dynamicScheduling {
                             guard let claimed = queue.take() else { return }
                             i = claimed

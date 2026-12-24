@@ -1,4 +1,4 @@
-#if GMSETZER_WORD_REPETITION_PROTOTYPE && GMSETZER_LINT_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
 import SetzerSyntax
 
 /// Same raw-spelling admission bounds as MetricWordFoldCache. Interned scalar

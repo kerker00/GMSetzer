@@ -1,4 +1,4 @@
-#if GMSETZER_LINT_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
 import SetzerSyntax
 
 extension LintWorkspaceAnalyzer {
@@ -59,19 +59,19 @@ extension LintWorkspaceAnalyzer {
             guard count <= 4096, count <= (16 << 20) - factBytes else { return stopped(.workspaceLimitReached, .factSpellingLimitReached) }
             factBytes += count
         }
-#if GMSETZER_ANALYSIS_PROBE
+#if GMSETZER_PROBE
         let indexingTimer = AnalysisProbeTimer("workspace-indexing")
 #endif
         let workspace: WorkspaceFacts
         do { workspace = try WorkspaceFacts(snapshot, control: control) }
         catch LintStop.cancelled { return stopped(.cancelled, .cancelledDuringIndexing) }
-#if GMSETZER_TEXT_FACTS_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
         workspace.textFacts = options.textFacts
 #endif
-#if GMSETZER_TEXT_PROJECTION_PROTOTYPE
+#if GMSETZER_EXPERIMENTS
         workspace.textProjection = options.textProjection
 #endif
-#if GMSETZER_ANALYSIS_PROBE
+#if GMSETZER_PROBE
         indexingTimer.stop()
 #endif
         var reports: [LintDocumentReport] = [], cross: [LintWorkspaceFinding] = []

@@ -357,7 +357,7 @@ private func transformScan(_ document: Document, from root: Int = 0, excludingOp
             try control.tick(kind.name.utf8.count)
             // Native body containers have declared Markdown structure. Other
             // custom payloads, including math/metadata/titles, remain opaque.
-            descend = kind == Alert.kind || kind == Callout.kind || kind == Footnotes.definitionKind
+            descend = NativeExtensions.markdownBodyKinds.contains(kind)
         }
         let sibling = index == root ? nil : node.nextSibling
         if descend, let child = node.firstChild {
@@ -453,27 +453,34 @@ private func transformData(_ services: DocumentServices, index: Int, options: Do
     case .custom(let kind, let role, let attributes):
         // Admit names before hashing/comparing them during extension dispatch.
         try control.text(kind.name)
-        let native: Set<NodeKind> = [FrontMatter.kind, Footnotes.definitionKind, Footnotes.referenceKind,
-                                    Math.blockKind, Math.inlineKind, Alert.kind, Callout.kind, Callout.titleKind]
         if kind == FrontMatter.kind {
             // The shared metadata reader hashes its small fixed key set. Refuse
             // oversized/unknown layouts before dispatching to that reader.
             guard attributes.count <= 2, attributes.keys.allSatisfy({ $0.utf8.count <= 7 }) else {
                 throw TransformStop(.refused, "transform.invalid-payload", origin: origin)
             }
-            // Check the raw content bound before FrontMatter allocates its copy.
-            if attributes["content"] == nil, case .one(let range) = node.segments {
-                guard range.count <= control.limits.maximumPayloadBytes - control.payload else {
-                    throw TransformStop(.limited, "transform.limit.payload", origin: origin)
+            // Admit either representation before materializing a new metadata
+            // dictionary or decoding original bytes. String retention itself is COW.
+            let contentBytes: Int
+            if let value = attributes["content"] {
+                guard case .string(let text) = value else {
+                    throw TransformStop(.refused, "transform.invalid-payload", origin: origin)
                 }
-                try control.tick(range.count)
+                contentBytes = text.utf8.count
+            } else if case .one(let range) = node.segments { contentBytes = range.count }
+            else { throw TransformStop(.refused, "transform.invalid-payload", origin: origin) }
+            guard contentBytes <= control.limits.maximumPayloadBytes - control.payload else {
+                throw TransformStop(.limited, "transform.limit.payload", origin: origin)
             }
-            let (format, content) = try markdownFrontMatter(document, at: index)
+            try control.tick(contentBytes)
+            let format: String, content: String
+            do { (format, content) = try markdownFrontMatter(document, at: index) }
+            catch { throw TransformStop(.refused, "transform.invalid-payload", origin: origin) }
             data = .custom(kind: kind, role: role, attributes: ["format": .string(format), "content": .string(content)])
             if reporting, attributes["content"] == nil {
                 control.note("transform.front-matter-materialized", action: .normalized, origin: origin)
             }
-        } else if !native.contains(kind) {
+        } else if !NativeExtensions.nodeKinds.contains(kind) {
             guard options.unknownCustomNodes == .retain else { throw TransformStop(.refused, "transform.custom-node", origin: origin) }
             if reporting { control.note("transform.custom-node-retained", action: .retained, origin: origin) }
         }

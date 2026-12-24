@@ -14,7 +14,7 @@ let usage = """
       reference-catalogues <dir> [--fetch] [--write-receipt <date>]
                                      compare the ledger with the pinned upstream catalogues
       build-docs [--output-dir <dir>] [--jobs <n>]
-                                     build all seven DocC archives with warnings as errors
+                                     build all eight DocC archives with warnings as errors
       check-api --graph-dir <dir> [--baseline <file>] [--write-baseline]
                                      check the frozen 1.0 source API
       parse-budget <results.md> [--baseline <results.md> --max-regression-percent <p>]

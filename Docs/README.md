@@ -53,6 +53,15 @@ custom nodes require explicit retention and opaque payloads stay unchanged.
 These APIs are not merged or published; destination mapping and combination
 remain planned. See [contracts and examples](DocumentTransformations.md).
 
+## Standalone extension HTML — unreleased
+
+`SetzerExtensionsHTML` supplies `AdmonitionHTML.renderer` and
+`FootnotesHTMLRenderer` without linking `SetzerAnalysis` or `SetzerMarkdown`.
+The original module-qualified `GMSetzer` types delegate to those implementations
+and remain source-compatible. Import one presentation API or qualify names when
+using both. See the [product catalog](../Sources/SetzerExtensionsHTML/SetzerExtensionsHTML.docc/SetzerExtensionsHTML.md)
+and [maintenance record](Plans/architecture-maintenance.md).
+
 ## Installation and quick start
 
 Requires Swift 6.2+, with declared deployment minimums macOS 15, iOS 18 and
@@ -109,10 +118,12 @@ inputs; correctness/platform/API CI is separate from performance acceptance.
 
 ### Supported surface
 
-All six public library products remain supported: `GMSetzer`, `SetzerSyntax`,
+The original six public library products remain supported: `GMSetzer`, `SetzerSyntax`,
 `SetzerParser`, `SetzerExtensions`, `SetzerHTML` and `SetzerAnalysis`.
 The merged 1.3 implementation adds `SetzerMarkdown`, re-exported by `GMSetzer`, as a seventh
-product without altering the existing six source contracts.
+product without altering the existing six source contracts. This unreleased branch
+adds an eighth product, `SetzerExtensionsHTML`, preserving the original qualified
+umbrella declarations through delegation.
 `GMSetzer` preserves the five existing lower-level exports and additionally
 re-exports `SetzerMarkdown`. None acquires
 a runtime dependency, platform UI framework, file/network access or consumer
@@ -1350,7 +1361,7 @@ cost; selected callbacks must be measured, not assumed free.
 
 ## Analysis and suggested fixes
 
-**Planned 1.1:** an additive lint catalogue/configuration/document/workspace/fix API is specified in the [development plan](Development.md#11--comprehensive-native-markdown-linting). Existing `NativeAnalyzer` behaviour and the three-rule `NativeRule` enum remain supported unchanged. No planned name or example in that plan is an available 1.0 API. File/network acquisition and editor underlines remain consumer-owned.
+**Planned 1.1:** an additive lint catalogue/configuration/document/workspace/fix API is specified in the [development plan](Releases/DevelopmentRoadmapHistory.md#11--comprehensive-native-markdown-linting). Existing `NativeAnalyzer` behaviour and the three-rule `NativeRule` enum remain supported unchanged. No planned name or example in that plan is an available 1.0 API. File/network acquisition and editor underlines remain consumer-owned.
 
 **In development for 1.1 (unreleased).** `LintRuleCatalog.builtIn` contains
 168 planned native rule IDs and the three legacy IDs. `LintRuleDescriptor`

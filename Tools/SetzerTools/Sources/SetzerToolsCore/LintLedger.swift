@@ -2,6 +2,8 @@
 /// classification.
 public enum LintLedger {
     public static let path = "Docs/Validation/L11/reference-ledger.json"
+    /// Original frozen table, relocated intact when the handbook was shortened.
+    public static let referenceTablePath = "Docs/Releases/DevelopmentRoadmapHistory.md"
     public static let classes = ["native", "alias", "host-input", "unsupported-syntax", "host-product", "excluded"]
     static let ruleClasses: Set = ["native", "alias", "host-input"]
     static let equivalences: Set = ["unverified", "verified", "differs", "none"]
@@ -101,10 +103,10 @@ public enum LintLedger {
     }
 
     /// The reference revisions and entry counts from the frozen-ledger table in
-    /// Development.md, in table order.
+    /// the relocated development roadmap, in table order.
     public static func developmentCounts(_ text: String) throws -> [(revision: String, count: Int)] {
         guard let range = text.range(of: "#### Frozen reference ledger") else {
-            throw ToolError("Development.md has no frozen reference ledger section")
+            throw ToolError("Frozen reference table has no ledger section")
         }
         let row = Text.regex(#"^\| ([^|\n]+?) \| `([0-9a-f]{40})` \| (\d+) \|"#, multiline: true)
         var result: [(String, Int)] = []
@@ -125,7 +127,7 @@ public enum LintLedger {
         let same = expected.count == actual.count && expected.allSatisfy { pair in
             actual.contains { $0.revision == pair.0 && $0.count == pair.1 }
         }
-        return same ? [] : ["Development.md reference table \(table(actual)) does not match ledger \(table(expected))"]
+        return same ? [] : ["Frozen reference table \(table(actual)) does not match ledger \(table(expected))"]
     }
 
     public static func summary(_ data: JSON) -> String {
@@ -141,10 +143,10 @@ public enum LintLedger {
         ].joined(separator: "\n")
     }
 
-    /// Checks the repository's ledger and Development.md table.
+    /// Checks the repository's ledger and relocated frozen reference table.
     public static func check(root: String) throws -> JSON {
         let data = try Files.json(Paths.join(root, path))
-        let problems = try validate(data) + validateDevelopment(data, Files.text(Paths.join(root, "Docs/Development.md")))
+        let problems = try validate(data) + validateDevelopment(data, Files.text(Paths.join(root, referenceTablePath)))
         guard problems.isEmpty else { throw ToolError(problems.joined(separator: "\n")) }
         return data
     }
