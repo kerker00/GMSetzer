@@ -85,8 +85,10 @@ earlier branch checks or partial reruns do not satisfy that gate. Tags, exact-
 version clients, source-archive checks and publication remain separate steps.
 The latest published release remains 1.4.0.
 
-**Post-preparation review correction (fix branch, not yet merged):** review of
-`874ef47` reproduced incorrect footnote HTML after source-free transformations.
+**Merged post-preparation review correction:**
+[PR #108](https://github.com/kerker00/GMSetzer/pull/108) merged as `7d4da9c` on
+24 December 2026. Review of `874ef47` reproduced incorrect footnote HTML after
+source-free transformations.
 The renderer keyed calls by source range, collapsing empty generated ranges into
 one entry. The fix uses snapshot-local node indices and retains ownership of
 footnote hooks even for unbound calls. Regression coverage exercises copying,
@@ -103,9 +105,16 @@ the version/notes preflight accepts v1.5.0. A separate local path-dependency
 consumer passes all fifteen API groups in Debug and Release, including the new
 combined-footnote HTML assertions; this is not an anonymous-HTTPS client check.
 Logs are ignored under
-`.artifacts/source-free-footnote-*`. These local results do not qualify a changed
-`main`: after merging the correction, rerun all six jobs on the final main commit
-before requesting its release tag. The prior exact-main qualification at
+`.artifacts/source-free-footnote-*`.
+[PR Linux build 51673715490](https://github.com/kerker00/GMSetzer/actions/runs/51673715490)
+passes ordinary/instrumented builds at `6de669d`.
+[Consumer CI51673739359](https://github.com/kerker00/GMSetzer/actions/runs/51673739359)
+passes in attempt 1 at that source: macOS Intel / Swift 6.2.3 and Linux x86_64 /
+Swift 6.2.0 each pass independent anonymous-HTTPS Debug/Release clients with all
+fifteen API groups, including combined-footnote HTML. This consumer-only run
+deliberately skips library/SDK/DocC suites and does not qualify changed `main`.
+Run all six jobs together on the final main commit after this merge/status
+reconciliation before requesting its release tag. The prior exact-main qualification at
 `874ef47` remains historical evidence for that source, not for this fix.
 
 **Preparation validation at `110506f`:** macOS arm64 / Swift 6.4.2 passes
