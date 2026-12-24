@@ -51,17 +51,23 @@ public struct FootnotesHTMLRenderer: Sendable {
     private func prepareContext(_ document: Document) -> Context {
         let index = Footnotes.Index(document)
         let prefix = safePrefix(idPrefix)
-        var references: [SourceRange: String] = [:]
+        // Generated documents may give every node the same empty source range.
+        // Snapshot-local indices identify distinct calls regardless of provenance.
+        var references: [Int: String] = [:]
         for note in index.notes {
             for (occurrence, reference) in note.references.enumerated() {
                 let html = "<sup><a href=\"#\(prefix)note-\(note.number)\" id=\"\(prefix)ref-\(note.number)-\(occurrence + 1)\" data-footnote-ref=\"\">\(note.number)</a></sup>"
-                references[document.nodes[reference].range] = html
+                references[reference] = html
             }
         }
         let renderedReferences = references
         let composed = renderer.addingHooks([
             Footnotes.definitionKind: { _, _ in .replace("") },
-            Footnotes.referenceKind: { node, _ in renderedReferences[node.range].map { .replace($0) } },
+            // Own this kind even for unbound calls: nil must use the normal
+            // custom-node fallback rather than a replaced caller hook.
+            Footnotes.referenceKind: { _, _ in nil },
+        ], independent: true).addingContextualHooks([
+            Footnotes.referenceKind: { context in renderedReferences[context.index].map { .replace($0) } },
         ], independent: true)
         return Context(notes: index.notes, prefix: prefix, renderer: composed, tree: DocumentIndex(document))
     }

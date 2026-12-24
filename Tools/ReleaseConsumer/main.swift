@@ -233,6 +233,20 @@ print("PASS ordered import combination, cyclic footnote reconciliation and metad
 let standaloneHTML = SetzerExtensionsHTML.FootnotesHTMLRenderer(
     renderer: SetzerExtensionsHTML.AdmonitionHTML.renderer()).render(conversionDocument)
 precondition(standaloneHTML.contains("data-footnotes"))
+let combinedHTML = SetzerExtensionsHTML.FootnotesHTMLRenderer().render(combinedNotes.document)
+precondition(GMSetzer.FootnotesHTMLRenderer().render(combinedNotes.document) == combinedHTML)
+for note in Footnotes.Index(combinedNotes.document).notes {
+    for occurrence in 1...note.references.count {
+        let id = "fn-ref-\(note.number)-\(occurrence)"
+        precondition(combinedHTML.contains("href=\"#fn-note-\(note.number)\" id=\"\(id)\" data-footnote-ref=\"\">\(note.number)</a>"))
+        precondition(combinedHTML.contains("href=\"#\(id)\" data-footnote-backref"))
+    }
+}
+for plan in [try GMSetzer.FootnotesHTMLRenderer().prepare(combinedNotes.document),
+             try SetzerExtensionsHTML.FootnotesHTMLRenderer().prepare(combinedNotes.document)] {
+    let groupedHTML = try plan.groups.map { try plan.renderGroup(at: $0.ordinal) }.joined()
+    precondition(groupedHTML == combinedHTML)
+}
 print("PASS standalone native-extension HTML presentation")
 
 print("GMSetzer independent consumer passed: 15 public API groups; runtime version \(GMSetzerVersion.current)")

@@ -85,6 +85,29 @@ earlier branch checks or partial reruns do not satisfy that gate. Tags, exact-
 version clients, source-archive checks and publication remain separate steps.
 The latest published release remains 1.4.0.
 
+**Post-preparation review correction (fix branch, not yet merged):** review of
+`874ef47` reproduced incorrect footnote HTML after source-free transformations.
+The renderer keyed calls by source range, collapsing empty generated ranges into
+one entry. The fix uses snapshot-local node indices and retains ownership of
+footnote hooks even for unbound calls. Regression coverage exercises copying,
+heading/destination operations and combination through both public presentation
+APIs, full/grouped output, callout titles, cyclic notes, empty/uncited documents
+and caller-hook replacement. The independent fifteen-group release consumer now
+also checks combined footnote HTML targets/backlinks and grouped equivalence.
+
+On macOS arm64 / Swift 6.4.2, the fix passes 779 library/spec tests in each of
+Debug and Release, including all protected 652 CommonMark / 672 GFM IDs;
+the focused HTML/footnote selection passes 26 tests. Eight DocC catalogs build
+with warnings as errors, the frozen API guard retains 1,991 declarations and
+the version/notes preflight accepts v1.5.0. A separate local path-dependency
+consumer passes all fifteen API groups in Debug and Release, including the new
+combined-footnote HTML assertions; this is not an anonymous-HTTPS client check.
+Logs are ignored under
+`.artifacts/source-free-footnote-*`. These local results do not qualify a changed
+`main`: after merging the correction, rerun all six jobs on the final main commit
+before requesting its release tag. The prior exact-main qualification at
+`874ef47` remains historical evidence for that source, not for this fix.
+
 **Preparation validation at `110506f`:** macOS arm64 / Swift 6.4.2 passes
 776 library/spec tests per Debug/Release configuration, including all protected
 652 CommonMark / 672 GFM IDs; repository tools pass 132 Debug tests. Eight DocC

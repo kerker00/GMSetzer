@@ -15,6 +15,10 @@ declarations remain compatibility wrappers, including their module-qualified
 names, defaults and returned plan types. Import one presentation API at a time
 or use explicit module qualification when importing both.
 
+Footnote calls use snapshot-local node identity, including in generated trees
+with empty source ranges. Repeated calls and references in callout titles or
+cyclic notes retain distinct IDs and correct backlinks in full and grouped output.
+
 ## Topics
 
 ### Extension presentation
