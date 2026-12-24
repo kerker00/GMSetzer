@@ -34,7 +34,8 @@ matching reparsing verifies payloads and references. Source-free metadata is
 supported; source-backed selection/provenance contracts and CommonMark/GFM
 writer defaults remain unchanged. The old writer initializer is preserved.
 
-Runtime identity and latest stable source-only release are 1.4.0.
+The latest stable source-only release is 1.4.0. Runtime identity becomes 1.5.0
+on `release/1.5.0-preparation`; that source change is not publication.
 Exact-main CI51435959080 passes all six jobs at `f495f51`; the immutable tag
 retains that source. The first automatic tag run fails on checkout/annotated-tag
 ref collision. Corrected manual tagged CI51442338527 passes the same live main
@@ -65,6 +66,23 @@ for exact scopes, cancelled preparation runs, artifact hashes; subsequent main/t
 <a id="15--document-transformation-foundation-feature-branch"></a>
 
 ### 1.5 — document transformations (merged, unreleased)
+
+**Release preparation:** `release/1.5.0-preparation`, based on `f06fa79`, sets
+`GMSetzerVersion.current` to 1.5.0 and adds [final-content 1.5 notes](Releases/1.5.0.md).
+The native macOS CI lane gains 45 minutes for cold library/consumer builds and
+post-job cache packing; Linux retains 30 minutes. Test commands, required jobs,
+cache-key recipe, compatibility/spec baselines and performance budgets are
+unchanged. Workflow bytes participate in the exact cache key, so this correction
+invalidates earlier native build caches normally.
+
+Preparation checks cover local Debug/Release, repository tools, eight DocC
+catalogs, the frozen API guard, version/notes preflight and fresh minimum-Swift
+revision consumers on macOS/Linux. Their exact executed source/results are
+recorded below when complete. The owner merges the preparation PR. Then run all
+six CI jobs together on the exact final `main` commit before requesting its tag;
+earlier branch checks or partial reruns do not satisfy that gate. Tags, exact-
+version clients, source-archive checks and publication remain separate steps.
+The latest published release remains 1.4.0.
 
 **Merged, unreleased:** PR #103 merged WP15.1–2 into `main` as `521cba5`.
 PR #105 integrated the architecture corrections from PR #104 into `main` as
