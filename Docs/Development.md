@@ -67,7 +67,8 @@ for exact scopes, cancelled preparation runs, artifact hashes; subsequent main/t
 
 ### 1.5 — document transformations (merged, unreleased)
 
-**Release preparation:** `release/1.5.0-preparation`, based on `f06fa79`, sets
+**Release preparation:** [PR #107](https://github.com/kerker00/GMSetzer/pull/107),
+`release/1.5.0-preparation`, based on `f06fa79`, sets
 `GMSetzerVersion.current` to 1.5.0 and adds [final-content 1.5 notes](Releases/1.5.0.md).
 The native macOS CI lane gains 45 minutes for cold library/consumer builds and
 post-job cache packing; Linux retains 30 minutes. Test commands, required jobs,
@@ -77,12 +78,34 @@ invalidates earlier native build caches normally.
 
 Preparation checks cover local Debug/Release, repository tools, eight DocC
 catalogs, the frozen API guard, version/notes preflight and fresh minimum-Swift
-revision consumers on macOS/Linux. Their exact executed source/results are
-recorded below when complete. The owner merges the preparation PR. Then run all
-six CI jobs together on the exact final `main` commit before requesting its tag;
+revision consumers on macOS/Linux. Exact executed source/results are recorded
+below separately from the remaining main/tag gates. The owner merges the
+preparation PR. Then run all six CI jobs together on the exact final `main` commit before requesting its tag;
 earlier branch checks or partial reruns do not satisfy that gate. Tags, exact-
 version clients, source-archive checks and publication remain separate steps.
 The latest published release remains 1.4.0.
+
+**Preparation validation at `110506f`:** macOS arm64 / Swift 6.4.2 passes
+776 library/spec tests per Debug/Release configuration, including all protected
+652 CommonMark / 672 GFM IDs; repository tools pass 132 Debug tests. Eight DocC
+catalogs build with warnings as errors; the frozen 1.0 API guard passes at the
+unchanged 1,991 declarations. `setzer-tools release-version v1.5.0` accepts the
+matching identity and final-content notes without creating a tag. Workflow YAML
+parses with macOS 45 / Linux 30 minute bounds; local links/whitespace checks pass.
+The ordinary local cache/Release-symbol controls are the same as the WP15 record
+below. Raw logs, consumer receipts and hashes remain ignored under
+`.artifacts/release-1.5-preparation/`.
+
+[Consumer CI51649354670](https://github.com/kerker00/GMSetzer/actions/runs/51649354670)
+passes in attempt 1 at `110506f`: macOS Intel / Swift 6.2.3 and Linux x86_64 /
+Swift 6.2.0 each pass fresh anonymous-HTTPS revision clients in Debug and Release,
+fifteen public API groups per mode, runtime version 1.5.0 and verified clean
+canonical pins. Library/spec/tool tests, Apple targets and DocC are skipped in
+this focused profile as intended; local evidence is listed above. The ordinary/
+instrumented Linux PR build also passes. The evidence follow-up changes only
+this handbook; identity, notes, workflow, library/test/tool and manifest bytes
+remain those of `110506f`. This is preparation evidence; a complete single-attempt
+exact-main six-job run and subsequent exact-version tag consumers remain open.
 
 **Merged, unreleased:** PR #103 merged WP15.1–2 into `main` as `521cba5`.
 PR #105 integrated the architecture corrections from PR #104 into `main` as
