@@ -50,7 +50,13 @@ source-free validated results, exact-view provenance and bounded reports. Headin
 shifts and simultaneous mappings target the document, an owned subtree or a
 container-scoped section; out-of-range targets refuse. Raw HTML and unknown
 custom nodes require explicit retention and opaque payloads stay unchanged.
-These APIs are not published; destination mapping and combination remain planned.
+These APIs are not published. WP15.3–4 are implemented on
+`feature/1.5-destinations-and-combination`, pending review/merge. Typed destination
+mapping uses keep/replace/refuse and explicit URI scheme admission. Ordered block,
+section and document combination closes footnote dependencies, repairs label
+collisions deterministically, and requires explicit metadata selection/omission
+for conflicting inputs. Fragments are preserved with a report or explicitly refused;
+no inferred heading IDs or resource I/O are added.
 PR #105 integrated the architecture corrections from PR #104 into `main`
 (`606f3e4`); they also remain unpublished. See [contracts and examples](DocumentTransformations.md).
 

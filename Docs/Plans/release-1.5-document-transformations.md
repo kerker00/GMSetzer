@@ -1,6 +1,6 @@
 # GMSetzer 1.5 — validated document transformations
 
-**Status: WP15.1–2 merged into main; WP15.3–4 and release acceptance planned.**
+**Status: WP15.1–2 merged; WP15.3–4 and integrated acceptance on feature branch.**
 The owner agreed the sequence on 23 December 2026.
 The prerequisites are complete: 1.4.0 is published and bounded WP-R2 merged
 through [PR #102](https://github.com/kerker00/GMSetzer/pull/102) as `60e9599`.
@@ -8,7 +8,9 @@ WP15.1–2 merged into `main` via PR #103 as `521cba5`, with validation recorded
 below and in the development handbook. They are not published. PR #104 merged
 architecture corrections into the transform branch as `50a6c70`; PR #105
 subsequently integrated that work into `main` as `606f3e4`, still unpublished.
-WP15.3 is the next implementation package; 1.5 integrated acceptance is still open.
+`feature/1.5-destinations-and-combination` completes WP15.3–4 and the WP15.R
+branch checks, pending review/merge. Final-main release qualification and
+publication remain separate; published runtime identity is still 1.4.0.
 
 ## Goal and boundaries
 
@@ -43,13 +45,13 @@ editing, general mutable tree access and original-token repair are outside scope
   distinguish `normalized`, `changed`, `retained` and `refused`; WP15.1 copy has
   no intentional semantic change. Codes, truncation and ownership are documented
   in the [foundation contract](../DocumentTransformations.md).
-- WP15.4 collision naming will use fresh ASCII `gms-<input>-<attempt>` labels,
+- WP15.4 collision naming uses fresh ASCII `gms-<input>-<attempt>` labels,
   with one-based input ordinals and monotonically increasing positive attempts.
   Reserve existing normalized labels first, using the parser's label equivalence;
   skip occupied generated candidates. Short ASCII names require no escaping and
   fit the existing label cap. Repeated/shared/cyclic references bind to their
   originating definitions; ambiguous duplicate definitions within one input
-  refuse. This is a chosen planning contract, not implemented copying behavior.
+  refuse. This contract is implemented on the WP15.3–4 branch.
 - Metadata selection on combination: refuse multiple document-level front-matter
   inputs by default; an explicit caller choice may select one. No YAML/TOML
   decoder or silent object merge follows from serialization support.
@@ -128,3 +130,36 @@ matrix or consumer qualification is claimed. See the
 [development record](../Development.md#15--document-transformation-foundation-feature-branch).
 Destination mapping (WP15.3), combination (WP15.4) and integrated acceptance
 (WP15.R) remain open.
+
+## WP15.3–4 and WP15.R implementation — 24 December 2026
+
+The completion branch implements `DocumentTransformScope`, typed destination
+contexts/keep/replace/refuse decisions, caller-selected bounded URI scheme policy
+and complete destination edit inspection. Full semantic/retention admission
+precedes callbacks; each eligible original and every replacement passes URI
+admission. Frozen plans never invoke caller code during execution. Headings,
+children, titles, opaque payloads and unselected nodes retain their semantics.
+
+Ordered combination admits aggregate original input sizes and separately caps
+the generated tree. Selected sections/blocks close transitive cyclic/shared typed
+footnote dependencies. Collision renames reserve all original parser-equivalent
+labels, rewrite definitions/calls together, remove old derived numbering and
+verify resulting bindings against source-slot origins. Ambiguous/missing/opaque
+bindings and scope-widening dependencies refuse. Default metadata handling refuses
+multiple selected blocks; explicit omission/selection hoists one verbatim root
+block without object decoding/merge. Fragment-only destinations are reported and
+preserved or explicitly refused. Differing render policies require a caller choice.
+Generated non-root provenance includes input slots; synthesized-root provenance
+lists all original roots without inventing one origin. See the
+[full contracts](../DocumentTransformations.md).
+
+The public-API consumer now demonstrates import cleanup and combination, cyclic
+footnote closure, collision/metadata policy and standalone extension rendering
+in fifteen groups. Deliberate tests independently check requested semantic
+changes, unchanged payloads, ownership, Unicode/opaque-label equivalence,
+source-free metadata, fragments, every cancellation checkpoint, aggregate limits
+and writer/reparse stability. Platform/API/DocC evidence is kept compact in the
+[development record](../Development.md#wp1534-and-integrated-branch-acceptance--24-december-2026).
+This completes implementation and branch acceptance only. Final-main release
+qualification, 1.5 identity/release-source preparation, tagging and publication
+remain owner-controlled gates; no new benchmark or device-runtime claim follows.

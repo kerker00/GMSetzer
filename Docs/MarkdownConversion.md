@@ -170,7 +170,11 @@ writer's conversion semantics. PR #105 integrated the architecture corrections
 from PR #104 into `main` as `606f3e4`; those changes remain unpublished. Transform reports are separate from
 conversion losses. See the [transformation contract](DocumentTransformations.md)
 for scopes, retention, ownership, independent phase budgets and complete-only
-results. Destination mapping and combination remain later work packages.
+results. WP15.3–4 are implemented on `feature/1.5-destinations-and-combination`,
+pending review/merge: decoded destination mapping revalidates replacements; ordered
+combination reconciles cyclic/shared footnotes and selects/omits conflicting
+metadata explicitly. These operations preserve the writer's separate loss policy
+and do not add resource access, implicit slug repair or YAML/TOML merging.
 
 ## Build without original Markdown
 

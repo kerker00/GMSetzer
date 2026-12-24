@@ -5,6 +5,7 @@ import SetzerExtensions
 import SetzerHTML
 import SetzerAnalysis
 import SetzerMarkdown
+import SetzerExtensionsHTML
 
 // Own WP25c public-API consumer, extended with WP12 read services. Preconditions stay active in Release.
 precondition(CommandLine.arguments.count == 2)
@@ -181,4 +182,57 @@ precondition(extensionWriter.write(conversionParser.parse("[\\^a](/target)\n\n[^
 precondition(extensionWriter.write(conversionParser.parse("&#36;$x$&#36;\n")).status == .complete)
 print("PASS existing-extension Markdown, cyclic footnote closure and source-free metadata")
 
-print("GMSetzer independent consumer passed: 11 public API groups; runtime version \(GMSetzerVersion.current)")
+// WP15 adoption: import HTML, transform headings/resources, then append existing content.
+// This client uses no package internals and owns serialization/I/O decisions.
+let transformer = DocumentTransformer()
+let importedTransform = HTMLReader().read("<h1>Import</h1><p><a href='/guide'>Guide</a></p>")
+precondition(importedTransform.status == .complete)
+let importedView = DocumentServices(importedTransform.document!)
+let headingPreparation = transformer.prepare(importedView, headings: .shift(by: 1))
+precondition(headingPreparation.value?.headingEdits.map(\.level) == [2])
+let headingOutput = transformer.execute(headingPreparation.value!, on: importedView).value!
+precondition(headingOutput.document.source.isEmpty && headingOutput.document.tokens == nil)
+precondition(headingOutput.origins.count == headingOutput.document.nodes.count)
+precondition(transformer.execute(headingPreparation.value!, on: DocumentServices(importedTransform.document!)).status == .refused)
+print("PASS source-free heading plans, original ownership and explicit provenance")
+
+let destinationPreparation = transformer.prepare(headingOutput.services, destinations: { context in
+    precondition(context.kind == .link && context.destination == "/guide")
+    return .replace("https://example.test/guide")
+})
+precondition(destinationPreparation.value?.destinationEdits.count == 1)
+let destinationOutput = transformer.execute(destinationPreparation.value!, on: headingOutput.services).value!
+let destinationMarkdown = MarkdownWriter().write(destinationOutput.document).markdown!
+precondition(DocumentServices(parser.parse(destinationMarkdown)).links().value?.first?.destination == "https://example.test/guide")
+precondition(transformer.mapDestinations(importedView) { _ in .replace("javascript:x") }.status == .refused)
+print("PASS decoded typed destination mapping and replacement URI admission")
+
+let combinedImport = transformer.combine([.init(services), .init(destinationOutput.services)],
+    options: .init(renderingPolicy: []))
+precondition(combinedImport.status == .complete)
+let combinedImportMarkdown = selectedWriter.write(combinedImport.value!.document).markdown!
+precondition(combinedImportMarkdown.contains("# Services") && combinedImportMarkdown.contains("## Import"))
+precondition(combinedImport.value!.origins.count == combinedImport.value!.document.nodes.count - 1)
+precondition(combinedImport.value!.sourceRoots == [services.root, destinationOutput.services.root])
+let combinationPreparation = transformer.prepareCombination([
+    .init(conversionServices, scope: .section(startingAt: conversionSection.heading)),
+    .init(conversionServices, scope: .section(startingAt: conversionSection.heading))
+])
+precondition(combinationPreparation.value?.footnoteRenames.map(\.replacement) == ["gms-2-1", "gms-2-2"])
+let combinedNotes = transformer.execute(combinationPreparation.value!, on: [conversionServices, conversionServices]).value!
+precondition(Footnotes.Index(combinedNotes.document).notes.count == 4)
+let combinedMarkdown = extensionWriter.write(combinedNotes.document).markdown!
+precondition(extensionWriter.write(conversionParser.parse(combinedMarkdown)).markdown == combinedMarkdown)
+precondition(Footnotes.Index(conversionParser.parse(combinedMarkdown)).notes.count == 4)
+precondition(transformer.combine([.init(conversionServices), .init(conversionServices)]).status == .refused)
+let chosenMetadata = transformer.combine([.init(conversionServices), .init(conversionServices)], options: .init(metadata: .select(input: 1)))
+precondition(chosenMetadata.status == .complete)
+precondition(extensionWriter.write(chosenMetadata.value!.document).markdown!.hasPrefix("---\ntitle: Writer\n---\n"))
+print("PASS ordered import combination, cyclic footnote reconciliation and metadata selection")
+
+let standaloneHTML = SetzerExtensionsHTML.FootnotesHTMLRenderer(
+    renderer: SetzerExtensionsHTML.AdmonitionHTML.renderer()).render(conversionDocument)
+precondition(standaloneHTML.contains("data-footnotes"))
+print("PASS standalone native-extension HTML presentation")
+
+print("GMSetzer independent consumer passed: 15 public API groups; runtime version \(GMSetzerVersion.current)")

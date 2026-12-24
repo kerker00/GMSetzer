@@ -1,4 +1,4 @@
-# Document transformations — unreleased 1.5 / WP15.1–2
+# Document transformations — unreleased 1.5
 
 WP15.1–2 merged into `main` via PR #103 (`521cba5`); not published.
 PR #105 integrated the architecture corrections from PR #104 into `main`
@@ -6,7 +6,8 @@ as `606f3e4`. They remain unpublished.
 Import `SetzerMarkdown` or the `GMSetzer` umbrella. The published release remains
 1.4.0. WP15.1 supplies whole-document semantic copying, preflight, independent
 execution, provenance and budgets. WP15.2 adds scoped heading-level changes.
-Destination mapping and combination remain WP15.3–4 in the
+WP15.3–4 are implemented on `feature/1.5-destinations-and-combination`, pending
+review and merge. They add destination mapping and ordered combination under the
 [delivery plan](Plans/release-1.5-document-transformations.md).
 
 ## Plan, inspect and execute
@@ -103,6 +104,123 @@ links (including fragments), images and section order stay unchanged. Heading
 levels may change the resulting outline hierarchy; slugs and links are not
 invented or rewritten. Writer normalization remains a separate verified step.
 
+## Map decoded link/image destinations — WP15.3
+
+```swift
+let prepared = transformer.prepare(input, destinations: { context in
+    // Trusted synchronous code, called once per eligible node during planning.
+    switch context.kind {
+    case .link: return .replace("https://example.test" + context.destination)
+    case .image: return .keep
+    }
+})
+if let plan = prepared.value {
+    let completeEdits = plan.destinationEdits
+    let result = transformer.execute(plan, on: input)
+}
+
+let mapped = transformer.mapDestinations(input,
+    policy: DestinationURIPolicy(allowsRelativeDestinations: false)) { _ in .keep }
+```
+
+`DocumentTransformScope` selects the document, an owned subtree or a section with
+original sibling/container boundaries. Selection edits the whole retained snapshot;
+it does not extract content. Opaque HTML/custom payload strings and children below
+opaque barriers are not mapping candidates. Native Markdown body containers remain
+eligible. Invalid or foreign selections refuse before the mapper runs.
+
+The complete original payload and retention policies are admitted before caller
+code runs. Each eligible decoded destination is checked against `DestinationURIPolicy`
+before its callback; every `.replace` value is size-admitted and checked again.
+Default link schemes are HTTP/HTTPS/mailto/tel; images admit HTTP/HTTPS. Relative
+references, fragments and network-path references are allowed by default. Callers
+can disable all relative destinations and explicitly choose absolute schemes with
+`HTMLURLScheme`; each scheme set has at most 256 names of at most 128 UTF-8 bytes.
+ASCII controls, DEL and backslashes always refuse. This is scheme admission,
+not full URL validation, origin authorization or resource existence checking.
+
+Resolved reference links participate as typed links. Titles, children, order and
+all unselected nodes remain unchanged. The callback sees the existing single-pass
+decoded string; there is no second entity/percent decoding, base-URL resolution,
+download, path discovery or write. `.keep`, `.replace` and `.refuse` are explicit;
+refusal or any later error prevents the entire plan. Actual byte-spelling changes
+appear in complete `destinationEdits`, even when diagnostics are truncated.
+Execution uses frozen replacements and never calls the mapper again. A callback
+is trusted caller code; its allocation, side effects and running time cannot be
+rolled back or interrupted by the library. It should be pure and bounded.
+
+## Combine ordered content — WP15.4
+
+```swift
+let other = DocumentServices(MarkdownParser(profile: .gfm).parse("## Appendix\n"))
+let preparation = transformer.prepareCombination([
+    DocumentCombinationInput(input), DocumentCombinationInput(other)
+], options: DocumentCombinationOptions(metadata: .refuseMultiple))
+if let plan = preparation.value {
+    let renames = plan.footnoteRenames
+    let result = transformer.execute(plan, on: [input, other])
+}
+
+let combined = transformer.combine([.init(input), .init(other)],
+    options: .init(metadata: .select(input: 0), fragments: .preserve))
+// select(input: 0) requires exactly one root metadata block in that input.
+```
+
+Input slots define body order. Each slot can select a document, standalone block
+subtree or original container-scoped section with `DocumentTransformScope`.
+Inline nodes, isolated list items and table rows/cells refuse as document roots.
+An empty input list creates an empty source-free document. Repeated views copy
+content intentionally and have distinct slot namespaces. Execution requires the
+exact views in the same order, including repeated slots. A plan freezes all
+semantic payloads, collision repairs, options and limits.
+
+Typed footnote references close transitive dependencies outside the selection in
+bounded discovery order. Shared/cyclic definitions are included once per input;
+references still bind to their originating definitions. Duplicate definitions in
+one input under parser label equivalence refuse, even outside the selection.
+Missing selected references, invalid typed labels and footnotes under opaque custom ancestors refuse (native Markdown bodies and
+structured callout titles remain eligible). If a required ancestor encloses selected content,
+refuse rather than duplicate or silently widen that scope.
+
+Reserve every original normalized definition label before assigning replacements.
+The first copied definition keeps its label. Later collisions receive fresh ASCII
+`gms-<one-based-input>-<positive-attempt>` names, skipping occupied candidates.
+All corresponding typed definitions and calls change together. Parser full case
+folding applies without NFC/NFD normalization or escape/entity decoding; footnote
+labels retain the existing writer grammar (nonempty, no ASCII whitespace/control,
+valid bracket escapes, at most 999 scalars / 3,996 UTF-8 bytes). Original derived
+number/occurrence attributes are removed; `Footnotes.Index` derives combined
+numbering. Execution verifies every resulting reference against its expected
+originating definition, not merely equal rendered HTML. Complete `footnoteRenames`
+remain available independently of diagnostic retention.
+
+`CombinationMetadataPolicy.refuseMultiple` keeps at most one selected root metadata
+block and hoists it first. Multiple blocks refuse. `.omit` explicitly removes all
+selected metadata; `.select(input:)` chooses the sole root metadata block from that
+zero-based slot, even outside its content scope, and omits the others. Chosen data
+is materialized verbatim, without a YAML/TOML decoder or object merge. Explicitly
+omitted leaf metadata need not decode successfully; selected metadata with children
+refuses. Omission/selection has explicit report entries.
+
+`CombinationFragmentPolicy.preserve` reports each typed fragment-only destination
+and keeps it verbatim; `.refuseInternal` refuses it. No slug scheme, heading ID,
+explicit-ID repair or hidden HTML/custom rewrite is inferred. Apply a destination
+mapping first when the caller knows the intended target. Other destinations are
+preserved; combination does not grant URI safety. Differing input rendering
+policies require an explicit `renderingPolicy`; nil requires all policies equal.
+
+`CombinedDocument.origins` maps every non-root generated node to an original
+handle and zero-based input slot in output preorder. The synthesized root has no
+invented single origin; `sourceRoots` records every original document root in
+slot order. This differs deliberately from single-input `TransformedDocument`,
+whose root has one origin. Generated ranges/source/tokens stay empty. Some
+source-projection queries cannot describe source-free text; inspect semantic node
+data with `walk` or write and reparse before asking source-coordinate queries.
+
+The independently compiled [public consumer](../Tools/ReleaseConsumer/main.swift)
+shows HTML import → heading adjustment → destination mapping → combination,
+plus cyclic footnotes and explicit metadata choice. It uses public products only.
+
 ## Ownership, semantics and source
 
 Every `Document` input is already structurally validated and immutable. Preflight
@@ -160,8 +278,9 @@ retaining HTML; existing renderer trust controls still apply.
 Transform reports are separate from conversion-loss reports. Extensible actions
 are `normalized`, `changed`, `retained` and `refused`. Heading plans emit one
 `changed` decision per actual level change; ordinary copying emits none. These
-are planning decisions, not a claim that an incomplete operation published edits. Findings are deterministic in input preorder followed by any
-terminal failure. The bounded diagnostics array and uncapped `diagnosticCount`
+are planning decisions, not a claim that an incomplete operation published edits. Single-input findings use input preorder. Combination records dependency discovery
+in slot order first, then copied nodes in output preorder (chosen metadata first),
+followed by any terminal failure. The bounded diagnostics array and uncapped `diagnosticCount`
 are independent of completion; inspect `diagnosticsComplete` for truncation.
 Execution carries the plan's decisions once, adding only an execution failure.
 
@@ -172,6 +291,18 @@ Execution carries the plan's decisions once, adding only an execution failure.
 | `transform.invalid-heading-scope` | Foreign view handle or non-heading section start; foreign handles are not reported as input origins |
 | `transform.opaque-heading-scope` | Selected handle is below an opaque custom barrier |
 | `transform.heading-level-range` | A selected heading would leave 1...6 |
+| `transform.destination-changed` | Actual destination replacement; complete details in `destinationEdits` |
+| `transform.unsafe-destination`, `transform.unsafe-replacement` | Original/replacement URI scheme or spelling refused |
+| `transform.destination-refused`, `transform.invalid-uri-policy` | Caller refusal or oversized URI configuration |
+| `transform.invalid-destination-scope`, `transform.opaque-destination-scope` | Invalid/opaque selection for destination mapping |
+| `transform.invalid-combination-scope`, `transform.opaque-combination-scope` | Invalid/opaque combination selection |
+| `combine.footnote-dependency`, `combine.footnote-renamed`, `combine.footnote-numbering` | Dependency inclusion, collision repair or removal of old derived numbering |
+| `combine.metadata-selected`, `combine.metadata-omitted`, `combine.fragment-preserved` | Explicit metadata/fragment decisions |
+| `combine.foreign-view`, `combine.selection-context`, `combine.rendering-policy` | Wrong ordered input views, non-standalone selection or conflicting render flags |
+| `combine.invalid-footnote`, `combine.ambiguous-footnote`, `combine.missing-footnote` | Invalid label, duplicate input definition or missing selected dependency |
+| `combine.opaque-footnote`, `combine.overlapping-dependency`, `combine.binding-mismatch` | Unsafe hidden binding, scope widening or failed origin-binding verification |
+| `combine.invalid-metadata-selection`, `combine.metadata-selection`, `combine.multiple-metadata` | Invalid input index, missing/nonunique chosen metadata or unresolved conflict |
+| `combine.metadata-position`, `combine.invalid-metadata`, `combine.internal-fragment` | Invalid metadata position/shape or explicitly refused fragment |
 | `transform.front-matter-materialized` | Representation normalization into verbatim generated metadata |
 | `transform.raw-html-retained`, `transform.custom-node-retained` | Explicit opaque retention |
 | `transform.foreign-view` | Execution view differs from the admitted owner |
@@ -186,7 +317,9 @@ Limits apply independently to preparation and execution. Defaults admit 8 MB
 original source, 16 MB aggregate logical payload, 200,000 nodes, depth 128,
 64 million work units and 256 retained findings. Source/payload/work/diagnostic
 caps may be zero; nodes must be positive; depth is 0...256. Invalid values refuse.
-Every provenance table and complete heading-edit list is bounded by the admitted node count.
+Provenance and complete heading/destination/footnote edit lists are bounded by
+the admitted node count. Combination counts aggregate full input sources/nodes
+(including every input root) and separately caps output nodes including its new root.
 
 Payload accounting includes text/code/HTML, link/image strings, raw reference
 definitions, custom kind names, attribute keys/strings, scalar values, container
@@ -194,7 +327,12 @@ entries, table alignments, metadata and fallbacks, including source-free inputs.
 Tree and attribute nesting have the same configured cap but independent depth
 origins. Attribute keys are processed in sorted order with work reserved before
 sorting. Scope lookup, section membership and heading planning also consume work
-and cancellation checks; they do not bypass whole-document admission. These are logical budgets, not precise retained/RSS measurements.
+and cancellation checks; they do not bypass whole-document admission. Destination replacement payloads are charged in addition to original payloads,
+including same-spelling replacements. Combination conservatively charges complete
+original semantic payloads plus copied/materialized payloads and rename strings;
+selection and explicit omission do not bypass admission. Execution reserves that
+frozen aggregate charge and independently budgets copying and binding validation.
+These are logical budgets, not precise retained/RSS measurements.
 
 Cancellation is checked before work and at traversal, payload, copying and
 provenance checkpoints. The synchronous final `Document` validation is bounded by
@@ -206,7 +344,7 @@ returned if cancellation is observed after validation.
 ## Validation scope
 
 See [the development record](Development.md#15--document-transformation-foundation-feature-branch)
-for commands and actual local evidence. Protected specification fixtures and the
-frozen 1.0 compatibility baseline remain unchanged. No 1.5 publication, minimum
-Swift qualification, fresh Linux execution, Apple SDK matrix or consumer adoption
-is inferred from local tests. Integrated acceptance remains WP15.R.
+for commands, exact source scope and executed local/CI evidence. Protected specification fixtures and the
+frozen 1.0 compatibility baseline remain unchanged. No publication or final-main release qualification is inferred from branch checks.
+The published identity remains 1.4.0; tagging, source archives and release publication
+remain separate owner-controlled gates.

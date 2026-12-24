@@ -201,8 +201,11 @@ into `main` through [PR #103](https://github.com/kerker00/GMSetzer/pull/103) as
 `521cba5`. They are not yet published.
 Bounded plans return source-free snapshots with explicit origin mappings.
 Headings support shifts or simultaneous level mappings over the document,
-an owned subtree or a section; targets outside 1...6 refuse. Destination rewriting
-and combination remain planned. See the [transformation contract](Docs/DocumentTransformations.md).
+an owned subtree or a section; targets outside 1...6 refuse.
+WP15.3–4 are implemented on `feature/1.5-destinations-and-combination`, pending
+review/merge: typed destination mapping validates URI policies before/after a
+pure mapper; ordered combination reconciles footnotes and requires explicit
+metadata selection when multiple inputs contain front matter. See the [transformation contract](Docs/DocumentTransformations.md).
 Installation above stays
 on published 1.4.0.
 
