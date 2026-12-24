@@ -12,7 +12,8 @@ let package = Package(
         .product(name: "SetzerExtensions", package: "GMSetzer"),
         .product(name: "SetzerHTML", package: "GMSetzer"),
         .product(name: "SetzerAnalysis", package: "GMSetzer"),
-        .product(name: "SetzerMarkdown", package: "GMSetzer")
+        .product(name: "SetzerMarkdown", package: "GMSetzer"),
+        .product(name: "SetzerExtensionsHTML", package: "GMSetzer")
     ], swiftSettings: [.enableUpcomingFeature("ExistentialAny"),
                        .enableUpcomingFeature("InternalImportsByDefault")])]
 )

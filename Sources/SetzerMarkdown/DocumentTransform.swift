@@ -62,7 +62,7 @@ public struct DocumentTransformLimits: Sendable, Hashable {
         self.maximumNodes = maximumNodes; self.maximumDepth = maximumDepth
         self.maximumWork = maximumWork; self.maximumDiagnostics = maximumDiagnostics
     }
-    fileprivate var valid: Bool {
+    internal var valid: Bool {
         maximumSourceBytes >= 0 && maximumPayloadBytes >= 0 && maximumNodes > 0 &&
         (0...256).contains(maximumDepth) && maximumWork >= 0 && maximumDiagnostics >= 0
     }
@@ -98,13 +98,15 @@ public struct DocumentTransformDiagnostic: Sendable, Hashable {
 
 /// Deterministically ordered findings; truncation never changes operation status.
 public struct DocumentTransformReport: Sendable, Hashable {
-    /// Retained findings in input preorder followed by any terminal failure.
-    public fileprivate(set) var diagnostics: [DocumentTransformDiagnostic] = []
+    /// Retained findings in operation order, followed by any terminal failure.
+    /// Single-input edits use input preorder; combination records dependency
+    /// discovery first, then copied nodes in output preorder.
+    public internal(set) var diagnostics: [DocumentTransformDiagnostic] = []
     /// All decisions, including entries beyond the storage cap.
-    public fileprivate(set) var diagnosticCount: Int = 0
+    public internal(set) var diagnosticCount: Int = 0
     /// Whether every recorded decision is retained.
     public var diagnosticsComplete: Bool { diagnosticCount == diagnostics.count }
-    fileprivate init() {}
+    internal init() {}
 }
 
 /// No plan or snapshot escapes an incomplete phase.
@@ -118,13 +120,16 @@ public struct DocumentTransformResult<Value: Sendable>: Sendable {
 }
 
 /// A read-only, preflighted document operation. It retains its immutable input
-/// view, requested heading edits and policy, not mutable tree access.
+/// view, requested heading/destination edits and policy, not mutable tree access.
 public struct DocumentTransformPlan: Sendable {
     fileprivate let input: DocumentServices
     fileprivate let options: DocumentTransformOptions
     fileprivate let limits: DocumentTransformLimits
     fileprivate let report: DocumentTransformReport
     fileprivate let headingLevels: [Int: Int]
+    fileprivate let destinations: [Int: String]
+    /// Complete link/image edits in original tree order; empty for a copy/heading plan.
+    public let destinationEdits: [DocumentDestinationEdit]
     /// Complete requested edits in original tree order; empty for a copy or no-op.
     /// This list is bounded by the node limit, independently of diagnostics.
     public let headingEdits: [DocumentHeadingEdit]
@@ -151,9 +156,8 @@ public struct TransformedDocument: Sendable {
     public let origins: [DocumentTransformOrigin]
 }
 
-/// Portable synchronous copy and scoped heading transformations. Results contain
-/// a complete source-free document. Destination mapping and combination are later
-/// packages. There is no I/O, source splice or mutable-tree API.
+/// Portable synchronous copy, scoped edits and combination. Results are source-free
+/// validated documents. No I/O, source splicing or mutable-tree API is provided.
 public struct DocumentTransformer: Sendable {
     /// Policy frozen into each prepared plan.
     public let options: DocumentTransformOptions
@@ -169,7 +173,7 @@ public struct DocumentTransformer: Sendable {
     /// are preserved; source-backed front matter is materialized without decoding YAML/TOML.
     public func prepare(_ services: DocumentServices,
                         cancellation: @escaping @Sendable () -> Bool = { false }) -> DocumentTransformResult<DocumentTransformPlan> {
-        prepareDocument(services, headings: nil, scope: .document, cancellation: cancellation)
+        prepareDocument(services, headings: nil, scope: .document, destination: nil, cancellation: cancellation)
     }
 
     /// Preflight an explicit level change in the original semantic scope. Refuse
@@ -178,27 +182,47 @@ public struct DocumentTransformer: Sendable {
     public func prepare(_ services: DocumentServices, headings change: HeadingLevelChange,
                         scope: HeadingTransformScope = .document,
                         cancellation: @escaping @Sendable () -> Bool = { false }) -> DocumentTransformResult<DocumentTransformPlan> {
-        prepareDocument(services, headings: change, scope: scope, cancellation: cancellation)
+        prepareDocument(services, headings: change, scope: scope, destination: nil, cancellation: cancellation)
+    }
+
+    /// Admit the complete input before invoking a pure mapper once per eligible
+    /// node, in original preorder. Execution never invokes the mapper again.
+    public func prepare(_ services: DocumentServices, destinations mapper: @escaping @Sendable (DocumentDestinationContext) -> DocumentDestinationDecision,
+                        scope: DocumentTransformScope = .document, policy: DestinationURIPolicy = .init(),
+                        cancellation: @escaping @Sendable () -> Bool = { false }) -> DocumentTransformResult<DocumentTransformPlan> {
+        prepareDocument(services, headings: nil, scope: .document,
+                        destination: .init(scope: scope, policy: policy, mapper: mapper), cancellation: cancellation)
     }
 
     private func prepareDocument(_ services: DocumentServices, headings change: HeadingLevelChange?,
-                                 scope: HeadingTransformScope, cancellation: @escaping @Sendable () -> Bool) -> DocumentTransformResult<DocumentTransformPlan> {
+                                 scope: HeadingTransformScope, destination: DestinationRequest?,
+                                 cancellation: @escaping @Sendable () -> Bool) -> DocumentTransformResult<DocumentTransformPlan> {
         var control = TransformControl(limits: limits, cancellation: cancellation)
         do {
             try control.admit(services.snapshot)
+            // Validate all input/policy/semantic materialization before caller code.
+            try transformScan(services.snapshot, control: &control) { index, _, control in
+                _ = try transformData(services, index: index, options: options, control: &control, reporting: false)
+            }
             let (levels, edits) = try change.map {
                 try prepareHeadingEdits(services, change: $0, scope: scope, control: &control)
             } ?? ([:], [])
+            let (destinations, destinationEdits) = try destination.map {
+                try prepareDestinationEdits(services, request: $0, control: &control)
+            } ?? ([:], [])
             try transformScan(services.snapshot, control: &control) { index, _, control in
-                _ = try transformData(services, index: index, options: options, control: &control, reporting: true)
+                try transformNotes(services, index: index, control: &control)
                 if let level = levels[index], case .heading(let original) = services.snapshot.nodes[index].data {
                     control.note("transform.heading-level-changed", action: .changed, origin: services.handle(index),
                                  message: "Heading level changed from \(original) to \(level).")
                 }
+                if destinations[index] != nil {
+                    control.note("transform.destination-changed", action: .changed, origin: services.handle(index))
+                }
             }
             try control.tick()
             let plan = DocumentTransformPlan(input: services, options: options, limits: limits, report: control.report,
-                                             headingLevels: levels, headingEdits: edits)
+                                             headingLevels: levels, destinations: destinations, destinationEdits: destinationEdits, headingEdits: edits)
             return .init(value: plan, status: .complete, report: control.report)
         } catch { return control.failure(error) }
     }
@@ -218,7 +242,15 @@ public struct DocumentTransformer: Sendable {
             // Fill by index after a bounded preorder scan prepares semantic payloads.
             var data: [Int: NodeData] = [:]
             try transformScan(source, control: &control) { index, _, control in
-                let original = try transformData(services, index: index, options: plan.options, control: &control, reporting: false)
+                var original = try transformData(services, index: index, options: plan.options, control: &control, reporting: false)
+                if let value = plan.destinations[index] {
+                    try control.text(value)
+                    switch original {
+                    case .link(_, let title): original = .link(destination: value, title: title)
+                    case .image(_, let title): original = .image(destination: value, title: title)
+                    default: throw TransformStop(.refused, "transform.invalid-tree")
+                    }
+                }
                 if let level = plan.headingLevels[index] {
                     try control.tick()
                     data[index] = .heading(level: level)
@@ -266,9 +298,20 @@ public struct DocumentTransformer: Sendable {
         guard let plan = prepared.value else { return .init(value: nil, status: prepared.status, report: prepared.report) }
         return execute(plan, on: services, cancellation: cancellation)
     }
+
+    /// Plan and execute decoded link/image mapping with explicit URI admission.
+    public func mapDestinations(_ services: DocumentServices,
+                                scope: DocumentTransformScope = .document, policy: DestinationURIPolicy = .init(),
+                                cancellation: @escaping @Sendable () -> Bool = { false },
+                                mapper: @escaping @Sendable (DocumentDestinationContext) -> DocumentDestinationDecision) -> DocumentTransformResult<TransformedDocument> {
+        let prepared = prepare(services, destinations: mapper, scope: scope, policy: policy, cancellation: cancellation)
+        guard let plan = prepared.value else { return .init(value: nil, status: prepared.status, report: prepared.report) }
+        return execute(plan, on: services, cancellation: cancellation)
+    }
+
 }
 
-private struct TransformStop: Error {
+internal struct TransformStop: Error {
     let status: DocumentTransformStatus
     let code: String
     let origin: DocumentNodeHandle?
@@ -277,7 +320,7 @@ private struct TransformStop: Error {
     }
 }
 
-private struct TransformControl {
+internal struct TransformControl {
     let limits: DocumentTransformLimits
     let cancellation: @Sendable () -> Bool
     var report = DocumentTransformReport()
@@ -343,7 +386,7 @@ private struct TransformControl {
 }
 
 /// Iterative tree walk with a depth-sized sibling stack, not a width-sized child array.
-private func transformScan(_ document: Document, from root: Int = 0, excludingOpaque: Bool = false,
+internal func transformScan(_ document: Document, from root: Int = 0, excludingOpaque: Bool = false,
                            control: inout TransformControl,
                            _ body: (Int, Int?, inout TransformControl) throws -> Void) throws {
     var next: (Int, Int?, Int)? = (root, nil, 0), siblings: [(Int, Int?, Int)] = []
@@ -384,27 +427,7 @@ private func prepareHeadingEdits(_ services: DocumentServices, change: HeadingLe
         }
     }
     let document = services.snapshot
-    let roots: [Int]
-    switch scope {
-    case .document: roots = [0]
-    case .subtree(let handle):
-        roots = [try headingScopeNode(services, handle: handle, control: &control).0]
-    case .section(let handle, let includeSubsections):
-        let (heading, parent) = try headingScopeNode(services, handle: handle, control: &control)
-        guard case .heading(let level) = document.nodes[heading].data, let parent else {
-            throw TransformStop(.refused, "transform.invalid-heading-scope", origin: handle)
-        }
-        var selected: [Int] = [], sibling = document.nodes[parent].firstChild, found = false
-        while let index = sibling {
-            try control.tick()
-            if index == heading { found = true }
-            else if found, case .heading(let next) = document.nodes[index].data,
-                    !includeSubsections || next <= level { break }
-            if found { selected.append(index) }
-            sibling = document.nodes[index].nextSibling
-        }
-        roots = selected
-    }
+    let roots = try transformScopeRoots(services, scope: .init(scope), category: "heading", control: &control)
     var levels: [Int: Int] = [:], edits: [DocumentHeadingEdit] = []
     for root in roots {
         try transformScan(document, from: root, excludingOpaque: true, control: &control) { index, _, control in
@@ -428,21 +451,61 @@ private func prepareHeadingEdits(_ services: DocumentServices, change: HeadingLe
     return (levels, edits)
 }
 
-private func headingScopeNode(_ services: DocumentServices, handle: DocumentNodeHandle,
-                              control: inout TransformControl) throws -> (Int, Int?) {
+internal func transformScopeRoots(_ services: DocumentServices, scope: DocumentTransformScope,
+                                  category: String, control: inout TransformControl) throws -> [Int] {
+    switch scope {
+    case .document: return [0]
+    case .subtree(let handle): return [try transformScopeNode(services, handle: handle, category: category, control: &control).0]
+    case .section(let handle, let includeSubsections):
+        let (heading, parent) = try transformScopeNode(services, handle: handle, category: category, control: &control)
+        let document = services.snapshot
+        guard case .heading(let level) = document.nodes[heading].data, let parent else {
+            throw TransformStop(.refused, "transform.invalid-\(category)-scope", origin: handle)
+        }
+        var roots: [Int] = [], sibling = document.nodes[parent].firstChild, found = false
+        while let index = sibling {
+            try control.tick()
+            if index == heading { found = true }
+            else if found, case .heading(let next) = document.nodes[index].data,
+                    !includeSubsections || next <= level { break }
+            if found { roots.append(index) }
+            sibling = document.nodes[index].nextSibling
+        }
+        return roots
+    }
+}
+
+private func transformScopeNode(_ services: DocumentServices, handle: DocumentNodeHandle, category: String,
+                                control: inout TransformControl) throws -> (Int, Int?) {
     try control.tick()
     let index: Int
     do { index = try services.validatedIndex(of: handle) }
-    catch { throw TransformStop(.refused, "transform.invalid-heading-scope") }
+    catch { throw TransformStop(.refused, "transform.invalid-\(category)-scope") }
     var found = false, parent: Int?
     try transformScan(services.snapshot, excludingOpaque: true, control: &control) { candidate, ancestor, _ in
         if candidate == index { found = true; parent = ancestor }
     }
-    guard found else { throw TransformStop(.refused, "transform.opaque-heading-scope", origin: handle) }
+    guard found else { throw TransformStop(.refused, "transform.opaque-\(category)-scope", origin: handle) }
     return (index, parent)
 }
 
-private func transformData(_ services: DocumentServices, index: Int, options: DocumentTransformOptions,
+/// Record only after preflight, preserving preorder even when changes were planned later.
+internal func transformNotes(_ services: DocumentServices, index: Int, control: inout TransformControl) throws {
+    let node = services.snapshot.nodes[index], origin = services.handle(index)
+    switch node.data {
+    case .htmlInline, .htmlBlock: control.note("transform.raw-html-retained", action: .retained, origin: origin)
+    case .custom(let kind, _, let attributes):
+        try control.tick(kind.name.utf8.count)
+        if kind == FrontMatter.kind, attributes["content"] == nil {
+            control.note("transform.front-matter-materialized", action: .normalized, origin: origin)
+        } else if !NativeExtensions.nodeKinds.contains(kind) {
+            control.note("transform.custom-node-retained", action: .retained, origin: origin)
+        }
+    default: break
+    }
+}
+
+internal func transformData(_ services: DocumentServices, index: Int, options: DocumentTransformOptions,
                            control: inout TransformControl, reporting: Bool) throws -> NodeData {
     let document = services.snapshot, node = document.nodes[index], origin = services.handle(index)
     var data = node.data
@@ -486,6 +549,12 @@ private func transformData(_ services: DocumentServices, index: Int, options: Do
         }
     default: break
     }
+    try chargeTransformData(data, fallback: document.customLeafFallbacks[index], includeKind: false, control: &control)
+    return data
+}
+
+internal func chargeTransformData(_ data: NodeData, fallback: String?, includeKind: Bool = true,
+                                  control: inout TransformControl) throws {
     switch data {
     case .text(let s), .code(let s), .htmlInline(let s): try control.text(s)
     case .codeBlock(let info, let literal): try control.text(info ?? ""); try control.text(literal)
@@ -495,22 +564,43 @@ private func transformData(_ services: DocumentServices, index: Int, options: Do
     case .referenceDefinition(let definition):
         try control.text(definition.rawLabel); try control.text(definition.rawDestination); try control.text(definition.rawTitle ?? "")
     case .table(let table): try control.bytes(table.alignments.count)
-    case .custom(_, _, let attributes):
+    case .custom(let kind, _, let attributes):
+        if includeKind { try control.text(kind.name) }
         try control.attributes(attributes)
     default: break
     }
-    if let fallback = document.customLeafFallbacks[index] { try control.text(fallback) }
-    return data
+    if let fallback { try control.text(fallback) }
 }
 
 private func transformMessage(_ code: String) -> String {
     switch code {
+    case "combine.foreign-view": "The ordered input views differ from the prepared combination."
+    case "combine.invalid-metadata-selection": "The selected metadata input index is outside the input list."
+    case "combine.metadata-selection": "The selected input must have exactly one root metadata block."
+    case "combine.multiple-metadata": "Multiple selected metadata blocks require an explicit selection or omission."
+    case "combine.metadata-position", "combine.invalid-metadata": "Metadata must be a document-level leaf."
+    case "combine.rendering-policy": "Different input rendering policies require an explicit output policy."
+    case "combine.selection-context": "The selected node cannot stand alone as a document block."
+    case "combine.invalid-footnote": "A typed footnote has an invalid label or attribute layout."
+    case "combine.ambiguous-footnote": "An input has duplicate definitions under parser label equivalence."
+    case "combine.missing-footnote": "A selected typed reference has no originating definition."
+    case "combine.opaque-footnote": "A typed footnote under an opaque custom ancestor cannot be reconciled."
+    case "combine.overlapping-dependency": "A required definition encloses selected content; combination would widen or duplicate the scope."
+    case "combine.internal-fragment": "The selected fragment policy refuses fragment-only destinations."
+    case "combine.binding-mismatch": "Combined references do not bind to their originating definitions."
     case "transform.foreign-view": "The plan belongs to another document services view."
     case "transform.invalid-heading-change": "Heading shifts must be in -5...5 and mapping keys/targets in 1...6."
     case "transform.invalid-heading-scope": "The scope must belong to this view; a section must start at a heading."
     case "transform.opaque-heading-scope": "The selected node is inside an opaque custom subtree."
     case "transform.heading-level-range": "A selected heading would leave the supported level range 1...6."
     case "transform.heading-level-changed": "The caller requested a heading-level change."
+    case "transform.destination-changed": "The caller requested a decoded destination replacement."
+    case "transform.invalid-uri-policy": "URI scheme policy exceeds the admitted configuration bounds."
+    case "transform.unsafe-destination": "An existing destination is not admitted by the selected URI policy."
+    case "transform.unsafe-replacement": "A replacement destination is not admitted by the selected URI policy."
+    case "transform.destination-refused": "The caller refused a destination mapping."
+    case "transform.invalid-destination-scope", "transform.invalid-combination-scope": "The scope is foreign or does not start at an eligible section."
+    case "transform.opaque-destination-scope", "transform.opaque-combination-scope": "The scope is below an opaque custom barrier."
     case "transform.invalid-limits": "Transformation limits contain invalid values."
     case "transform.incomplete-input": "Input has parser diagnostics; a complete snapshot is required."
     case "transform.raw-html": "Raw HTML requires explicit retention."

@@ -64,12 +64,13 @@ for exact scopes, cancelled preparation runs, artifact hashes; subsequent main/t
 
 <a id="15--document-transformation-foundation-feature-branch"></a>
 
-### 1.5 — document transformation foundation (merged)
+### 1.5 — document transformations (foundation merged, completion on branch)
 
 **Merged, unreleased:** PR #103 merged WP15.1–2 into `main` as `521cba5`.
 PR #105 integrated the architecture corrections from PR #104 into `main` as
-`606f3e4`. All these changes remain unpublished; WP15.3–4 and release acceptance
-remain open.
+`606f3e4`. All these changes remain unpublished. WP15.3–4 and integrated branch
+acceptance are implemented on `feature/1.5-destinations-and-combination`, pending
+review/merge and the final-main release gates below.
 The foundation provides read-only whole-document copy plans, complete-only results, deterministic reports,
 independent per-phase budgets, new-view ownership and explicit per-node provenance.
 Source-backed metadata becomes source-free verbatim content. Native extension
@@ -131,10 +132,83 @@ Markdown destinations exist and `git diff --check` passes. Manifests/spec/API
 baselines are unchanged; raw logs and generated documentation remain ignored
 under `.artifacts/wp15-2/`.
 
-Destination rewriting, combination and integrated WP15.R acceptance remain open.
-These local test records do not claim publication, full platform qualification,
+At this historical WP15.2 checkpoint, destination rewriting, combination and
+integrated WP15.R acceptance remained open. These local test records do not claim publication, full platform qualification,
 Apple SDK execution, consumer adoption or new benchmark sampling. Merge/integration
 state is recorded above; the later PR Linux build evidence is recorded below.
+
+<a id="wp1534-and-integrated-branch-acceptance--24-december-2026"></a>
+
+### WP15.3–4 and integrated branch acceptance — 24 December 2026
+
+Implemented in [PR #106](https://github.com/kerker00/GMSetzer/pull/106) on
+`feature/1.5-destinations-and-combination`, based on `6eb5a98`:
+scoped typed destination mapping and ordered block/section/document combination.
+URI scheme/spelling admission runs before the pure mapper and after replacements;
+callbacks run only in planning. Complete typed edit lists survive diagnostic
+truncation. Combination closes shared/cyclic footnote dependencies, reserves all
+original parser-equivalent labels, renames later collisions deterministically,
+rewrites matching calls and verifies exact origin bindings. Multiple selected
+metadata blocks refuse by default; explicit omission or zero-based input selection
+never merges decoded YAML/TOML. Fragment preservation/refusal and differing
+rendering policies are explicit. Repeated input views have distinct slot provenance;
+the synthesized root lists its original roots separately. Both operations preserve
+source-free output, immutable inputs and complete-only failure/cancellation.
+
+The retained independent consumer grows from eleven to fifteen public API groups,
+including HTML import → heading adjustment → destination mapping → combination,
+cyclic footnotes, conflicting metadata and standalone extension HTML. Its current
+client requires the unreleased branch symbols; historical tags retain their own
+consumer template. No consumer checkout, OCR, resource acquisition or runtime
+external dependency is introduced. See [contracts/examples](DocumentTransformations.md).
+
+**Local validation at `53b67de`:** macOS arm64 / Apple Swift 6.4.2 passes
+776 library/spec tests per Debug/Release configuration (760 parser/library tests
+in 90 suites, 15 spec/writer tests in three suites, one independent extension-HTML
+test). All protected 652 CommonMark / 672 GFM IDs pass. The 21 added tests include
+all planning/execution cancellation checkpoints on deliberate fixtures, collision
+binding checks, metadata/URI policy refusals, aggregate limits and non-preorder
+storage. The repository tools pass 132 Debug tests in 24 suites. All eight DocC
+catalogs pass with warnings as errors; the frozen 1.0 API guard passes at 1,991
+source declarations (65 additive since `6eb5a98`), with source comments for every
+Markdown public symbol. A separate local-package client passes all fifteen API
+groups in Debug; it is supplementary to the anonymous-HTTPS CI clients.
+
+Commands use the established `CLANG_MODULE_CACHE_PATH=/private/tmp/gmsetzer-clang-cache`,
+`--disable-sandbox` and `--cache-path /private/tmp/gmsetzer-spm-cache` controls:
+`swift test` in Debug and Release, `swift test --package-path Tools/SetzerTools`,
+`setzer-tools build-docs --output-dir .artifacts/wp15-completion/documentation`
+and `setzer-tools check-api --graph-dir .artifacts/wp15-completion/documentation/symbolgraph`.
+Release symbol generation uses the established external filesystem access.
+`swift package show-dependencies` reports none; runtime source checks find no
+new Foundation imports, unsafe concurrency annotations or unchecked casts. Root manifest,
+workflows, protected specification/API baselines and notices are unchanged.
+Raw logs, scope hashes, generated documentation and SHA-256 manifest remain in
+ignored `.artifacts/wp15-completion/`.
+
+**Platform acceptance at `53b67de`:** [CI51627068036](https://github.com/kerker00/GMSetzer/actions/runs/51627068036)
+executes all planned checks: macOS Intel / Swift 6.2.3 and Linux x86_64 / Swift
+6.2.0 each pass 776 library/spec tests in Debug and Release. Both native hosts
+pass 132 repository-tool tests and 36 development-tool tests per Debug/Release
+configuration; Release benchmarks list without sampling. Four fresh anonymous-HTTPS
+revision clients pass fifteen public API groups each and verify canonical clean
+`53b67de` pins. All seven Apple deployment variants build every library module
+at declared floors with the existing Xcode 26.2 SDKs. Eight DocC catalogs and the
+frozen 1.0 API guard pass under Swift 6.2 (1,991 declarations).
+
+Attempt 1 completes every test, consumer and SDK/documentation check successfully,
+but the macOS library job reaches its 30-minute job limit while packing the exact
+build cache after its successful consumer step. The other five jobs finish green.
+The isolated macOS rerun succeeds in attempt 2, including both consumer modes and
+the cache save; all six final job statuses are green. The other five successes
+retain their original executed evidence. The following evidence update changes
+documentation only; library, test, client, tool, manifest and workflow bytes remain
+those of `53b67de`. This is branch acceptance, not the complete single-attempt
+exact-main qualification required by the release gate. This branch
+acceptance does not qualify a final main commit or publish 1.5. Runtime identity,
+latest tag and stable release remain 1.4.0; final-main qualification, release-source
+preparation, a tag and publication remain separate gates. No benchmark campaign or
+device/simulator runtime acceptance is claimed.
 
 ### Release pipeline — WP-R2 merged
 
@@ -453,7 +527,7 @@ The [historical release implementation plans](Releases/DevelopmentRoadmapHistory
 retain the 1.0–1.4 roadmap, native-lint proposal and checkpoint gates. The active
 work below is additive 1.5 development; published releases remain unchanged.
 
-### 1.5 — validated document transformations (foundation merged)
+### 1.5 — validated document transformations (completion on branch)
 
 The owner agreed this next scope on 23 December 2026 after 1.4 and the bounded
 WP-R2 cache work. The [delivery plan](Plans/release-1.5-document-transformations.md)
@@ -464,7 +538,9 @@ source-free snapshots without changing inputs or inventing source coordinates.
 WP15.1–2 merged into `main` via PR #103 (`521cba5`), with copy/scoped heading
 plans, source-free results and explicit provenance. They are not published;
 PR #105 integrated the architecture corrections into `main` as `606f3e4`.
-WP15.3–4 and integrated acceptance remain open. See the [foundation contract](DocumentTransformations.md).
+WP15.3–4 and integrated branch acceptance are implemented on
+`feature/1.5-destinations-and-combination`, pending review/merge and final-main
+release qualification. See the [transformation contract](DocumentTransformations.md).
 HTML and later scan adapters can use the same cleanup path; OCR/PDF decoding and resource I/O stay
 in adapters. Source-splice editing requires a separate invalidation contract.
 

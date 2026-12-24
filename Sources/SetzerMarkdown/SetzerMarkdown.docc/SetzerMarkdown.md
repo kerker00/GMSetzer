@@ -31,8 +31,15 @@ sanitize HTML or approve existing destinations. WP15.2 adds preflighted heading
 shifts and simultaneous level mappings over the document, an owned subtree or a
 container-scoped section. Out-of-range levels refuse rather than clamp. Plans
 expose complete requested heading edits, independently of diagnostic truncation.
-Opaque custom subtrees are excluded from edits. Link/image rewriting and
-combination are later packages.
+Opaque custom subtrees are excluded from edits. WP15.3 maps typed decoded
+link/image destinations through pure keep/replace/refuse callbacks and URI
+admission before/after mapping. WP15.4 combines ordered standalone blocks,
+sections and documents, closes footnote dependencies, repairs colliding labels
+and requires explicit metadata selection/omission for multiple inputs. It reports
+preserved fragment-only destinations or refuses them under an explicit policy;
+no hidden link repair, metadata decoding/merge or resource I/O follows.
+Combination provenance maps non-root nodes to input slots/handles and records
+all original roots separately. Single-input provenance still includes its root.
 
 ## Topics
 
@@ -45,6 +52,19 @@ combination are later packages.
 
 ### Document transformations
 - ``DocumentTransformer``
+- ``DocumentTransformScope``
+- ``DestinationURIPolicy``
+- ``DocumentDestinationContext``
+- ``DocumentDestinationDecision``
+- ``DocumentDestinationEdit``
+- ``DocumentCombinationInput``
+- ``DocumentCombinationOptions``
+- ``CombinationMetadataPolicy``
+- ``CombinationFragmentPolicy``
+- ``DocumentCombinationPlan``
+- ``DocumentFootnoteRename``
+- ``CombinedDocument``
+- ``DocumentCombinationOrigin``
 - ``HeadingLevelChange``
 - ``HeadingTransformScope``
 - ``DocumentHeadingEdit``

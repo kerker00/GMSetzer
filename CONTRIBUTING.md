@@ -70,9 +70,11 @@ checkout may be required. Preserve historical validation records as history.
    to manual branch dispatch, runs no library/tool/SDK suites and cannot qualify
    a release; tag calls still require complete exact-main evidence. The shell
    argument array stays nonempty for macOS Bash 3.2 with nounset.
-   Its eleven public-API groups extend the retained own WP25c consumer with WP12
-   services, WP13 conversion and WP14 selections/extension writing;
-   dependency/cache/configuration paths are separate from the source checkout,
+   Its fifteen public-API groups extend the retained own WP25c consumer with WP12
+   services, WP13 conversion, WP14 selections/extension writing and WP15 import
+   transformation/combination plus standalone extension HTML. The current client
+   requires the unreleased WP15 revision; older tags use their retained client.
+   The dependency/cache/configuration paths are separate from the source checkout,
    and Git credentials plus SwiftPM netrc/keychain lookups are disabled.
 4. Follow [feature-docs](.claude/skills/feature-docs/SKILL.md) to update the
    affected documentation with the implementation, including milestone,
