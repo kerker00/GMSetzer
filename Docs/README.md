@@ -45,6 +45,10 @@ remain consumer responsibilities; OCR/layout recognition remains future adapter 
 
 ## Document transformations — unreleased 1.5
 
+The release-preparation branch sets runtime identity to 1.5.0 and supplies the
+[1.5 notes](Releases/1.5.0.md). Published installation below remains on 1.4.0
+until a new tag/release is verified.
+
 WP15.1–2, merged into `main` via PR #103 (`521cba5`), add read-only copy/heading plans,
 source-free validated results, exact-view provenance and bounded reports. Heading
 shifts and simultaneous mappings target the document, an owned subtree or a

@@ -9,6 +9,22 @@ exactly; its contained branch is retired. Further cache/parallelism work needs
 a separate feature branch/PR and owner merge. Existing release tags and their workflow/source
 evidence remain unchanged.
 
+## Native macOS headroom — 1.5 preparation
+
+At WP15 source `53b67de`, [CI51627068036](https://github.com/kerker00/GMSetzer/actions/runs/51627068036)
+attempt 1 completes both native macOS test modes, repository-tool tests and both
+independent revision consumers. Its 30-minute job limit then cancels cache
+packing; the isolated retry passes, including cache save. This is branch evidence,
+not the single-attempt exact-main qualification required by the release gate.
+
+The 1.5 preparation branch changes only the native macOS test job's limit to
+45 minutes; Linux keeps 30 minutes. This applies to every existing profile using
+that native matrix. Other jobs, test commands, cache scope/key recipe, release
+guards, numerical performance budgets and runner parallelism remain unchanged.
+Changed workflow bytes naturally select a new exact native cache key. The extra
+headroom covers cold compilation, isolated consumers and post-job cache save;
+it is not a performance improvement or permission to skip qualification.
+
 ## Observed cost
 
 [Full main CI51115917878](https://github.com/kerker00/GMSetzer/actions/runs/51115917878)

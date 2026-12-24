@@ -187,8 +187,9 @@ jobs:
         # ARM hosted capacity can prevent a job from starting at all.
         os: [macos-26-intel, ubuntu-24.04]
     runs-on: ${{ matrix.os }}
-    # Cold Debug/Release library + isolated consumer builds can exceed 20m on Intel.
-    timeout-minutes: 30
+    # WP15 completed every check but hit 30m while packing the macOS build cache.
+    # Allow bounded headroom for cold builds, isolated consumers and post-job save.
+    timeout-minutes: ${{ matrix.os == 'macos-26-intel' && 45 || 30 }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
