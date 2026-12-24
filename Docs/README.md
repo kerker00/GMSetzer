@@ -51,8 +51,8 @@ shifts and simultaneous mappings target the document, an owned subtree or a
 container-scoped section; out-of-range targets refuse. Raw HTML and unknown
 custom nodes require explicit retention and opaque payloads stay unchanged.
 These APIs are not published; destination mapping and combination remain planned.
-The architecture corrections from PR #104 remain pending integration from the
-transform branch into `main`. See [contracts and examples](DocumentTransformations.md).
+PR #105 integrated the architecture corrections from PR #104 into `main`
+(`606f3e4`); they also remain unpublished. See [contracts and examples](DocumentTransformations.md).
 
 ## Standalone extension HTML — unreleased
 
@@ -122,7 +122,7 @@ inputs; correctness/platform/API CI is separate from performance acceptance.
 The original six public library products remain supported: `GMSetzer`, `SetzerSyntax`,
 `SetzerParser`, `SetzerExtensions`, `SetzerHTML` and `SetzerAnalysis`.
 The merged 1.3 implementation adds `SetzerMarkdown`, re-exported by `GMSetzer`, as a seventh
-product without altering the existing six source contracts. This unreleased branch
+product without altering the existing six source contracts. Unreleased main
 adds an eighth product, `SetzerExtensionsHTML`, preserving the original qualified
 umbrella declarations through delegation.
 `GMSetzer` preserves the five existing lower-level exports and additionally

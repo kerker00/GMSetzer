@@ -1,8 +1,8 @@
 # Document transformations — unreleased 1.5 / WP15.1–2
 
 WP15.1–2 merged into `main` via PR #103 (`521cba5`); not published.
-Architecture corrections from PR #104 merged into the transform branch as
-`50a6c70` and await the follow-up merge into `main`.
+PR #105 integrated the architecture corrections from PR #104 into `main`
+as `606f3e4`. They remain unpublished.
 Import `SetzerMarkdown` or the `GMSetzer` umbrella. The published release remains
 1.4.0. WP15.1 supplies whole-document semantic copying, preflight, independent
 execution, provenance and budgets. WP15.2 adds scoped heading-level changes.

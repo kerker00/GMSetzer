@@ -18,7 +18,7 @@
 </div>
 
 CommonMark and GitHub Flavored Markdown, safe-default HTML, exact source
-positions and configurable native linting. Seven published library products (eight on this unreleased branch), no external
+positions and configurable native linting. Seven published library products (eight on unreleased main), no external
 runtime package dependencies, with support for Apple platforms and Linux.
 
 Developed by **Markus Müller** with assistance from **Claude (Anthropic)**
@@ -190,8 +190,8 @@ Native extension HTML is available independently through `SetzerExtensionsHTML`,
 while the GMSetzer wrappers preserve existing source APIs. Shared extension
 ownership, located transform errors, earlier metadata admission, consolidated
 development flags and a small Linux PR build address the December review.
-[PR #104](https://github.com/kerker00/GMSetzer/pull/104) merged this into the
-transform branch as `50a6c70`; integration into `main` is pending the follow-up PR.
+[PR #105](https://github.com/kerker00/GMSetzer/pull/105) integrated the reviewed
+PR #104 changes into `main` as `606f3e4`. They remain unpublished.
 See [maintenance decisions](Docs/Plans/architecture-maintenance.md).
 
 ## Unreleased work

@@ -67,8 +67,9 @@ for exact scopes, cancelled preparation runs, artifact hashes; subsequent main/t
 ### 1.5 — document transformation foundation (merged)
 
 **Merged, unreleased:** PR #103 merged WP15.1–2 into `main` as `521cba5`.
-PR #104 merged architecture corrections into the transform branch as `50a6c70`,
-not into `main`; the follow-up integration is pending.
+PR #105 integrated the architecture corrections from PR #104 into `main` as
+`606f3e4`. All these changes remain unpublished; WP15.3–4 and release acceptance
+remain open.
 The foundation provides read-only whole-document copy plans, complete-only results, deterministic reports,
 independent per-phase budgets, new-view ownership and explicit per-node provenance.
 Source-backed metadata becomes source-free verbatim content. Native extension
@@ -176,11 +177,15 @@ remain in the [package guide](README.md) and dedicated service/conversion guides
 
 <a id="architecture-maintenance--feature-branch"></a>
 
-### Architecture maintenance — pending integration into main
+### Architecture maintenance — merged
 
-PR #104 merged the December feedback into the transform branch as `50a6c70`.
-The reviewed runtime/tool/workflow tree equals `d94da53`; only descriptive merge
-reconciliation follows. A follow-up PR targets `main`. Implemented corrections: located
+PR #105 integrated the December feedback into `main` as `606f3e4`, following
+PR #104's merge into the transform branch (`50a6c70`). Runtime, test, manifest
+and executable workflow/tool inputs match reviewed `d94da53`; only descriptive
+merge reconciliation differs. Both transform branches were removed locally and
+remotely after verified containment and open-PR checks. The unmerged older
+`feature/parser-throughput` branch is retained; main is active. No runtime tests
+were repeated for this descriptive cleanup. Implemented corrections: located
 front-matter refusal/limits, a descriptor-derived native registry, the independent
 extension HTML product with compatible wrappers, unified development switches,
 a Linux PR build and a shortened developer handbook. Earlier checkpoints and
@@ -458,7 +463,7 @@ budgets, reports and origin mappings come first; transforms return new validated
 source-free snapshots without changing inputs or inventing source coordinates.
 WP15.1–2 merged into `main` via PR #103 (`521cba5`), with copy/scoped heading
 plans, source-free results and explicit provenance. They are not published;
-architecture corrections from PR #104 await the follow-up integration into `main`.
+PR #105 integrated the architecture corrections into `main` as `606f3e4`.
 WP15.3–4 and integrated acceptance remain open. See the [foundation contract](DocumentTransformations.md).
 HTML and later scan adapters can use the same cleanup path; OCR/PDF decoding and resource I/O stay
 in adapters. Source-splice editing requires a separate invalidation contract.

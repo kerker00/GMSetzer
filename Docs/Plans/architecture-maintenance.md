@@ -7,8 +7,10 @@ is not an independent full-library audit or release qualification.
 
 PR #103 merged WP15.1–2 into `main` as `521cba5`. PR #104 subsequently merged
 these corrections into `feature/1.5-document-transforms` as `50a6c70`, rather
-than into `main`. The merge tree equals reviewed `d94da53`; a follow-up PR against
-`main` is required. Branch retirement waits for that integration.
+than into `main`. PR #105 subsequently integrated that work into `main` as
+`606f3e4`. Runtime, tests, manifests and executable workflow/tool inputs match
+reviewed `d94da53`; only descriptive merge reconciliation differs. Both transform
+branches were retired after verified main containment and open-PR checks.
 
 ## Implemented scope
 

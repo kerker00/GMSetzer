@@ -6,8 +6,8 @@ The prerequisites are complete: 1.4.0 is published and bounded WP-R2 merged
 through [PR #102](https://github.com/kerker00/GMSetzer/pull/102) as `60e9599`.
 WP15.1–2 merged into `main` via PR #103 as `521cba5`, with validation recorded
 below and in the development handbook. They are not published. PR #104 merged
-architecture corrections into the transform branch as `50a6c70`; those changes
-still await follow-up integration into `main`.
+architecture corrections into the transform branch as `50a6c70`; PR #105
+subsequently integrated that work into `main` as `606f3e4`, still unpublished.
 WP15.3 is the next implementation package; 1.5 integrated acceptance is still open.
 
 ## Goal and boundaries

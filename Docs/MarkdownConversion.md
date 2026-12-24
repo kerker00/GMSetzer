@@ -166,8 +166,8 @@ fallback strings are included in payload/depth/work accounting.
 WP15.1–2 add whole-document copy plans, scoped heading shifts/level mappings,
 fresh source-free snapshots and explicit old/new origin handles. They merged
 into `main` via PR #103 (`521cba5`) and remain unpublished, without changing the
-writer's conversion semantics. Architecture corrections from PR #104 remain
-pending the follow-up integration into `main`. Transform reports are separate from
+writer's conversion semantics. PR #105 integrated the architecture corrections
+from PR #104 into `main` as `606f3e4`; those changes remain unpublished. Transform reports are separate from
 conversion losses. See the [transformation contract](DocumentTransformations.md)
 for scopes, retention, ownership, independent phase budgets and complete-only
 results. Destination mapping and combination remain later work packages.
