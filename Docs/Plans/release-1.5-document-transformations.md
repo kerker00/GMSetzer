@@ -1,27 +1,15 @@
 # GMSetzer 1.5 — validated document transformations
 
-**Status: WP15.1–4, branch acceptance and 1.5.0 release preparation merged; publication gated.**
-The owner agreed the sequence on 23 December 2026.
-The prerequisites are complete: 1.4.0 is published and bounded WP-R2 merged
-through [PR #102](https://github.com/kerker00/GMSetzer/pull/102) as `60e9599`.
-WP15.1–2 merged into `main` via PR #103 as `521cba5`, with validation recorded
-below and in the development handbook. They are not published. PR #104 merged
-architecture corrections into the transform branch as `50a6c70`; PR #105
-subsequently integrated that work into `main` as `606f3e4`, still unpublished.
-[PR #106](https://github.com/kerker00/GMSetzer/pull/106) merged WP15.3–4 and the
-WP15.R branch checks into `main` as `24cd13c`. Final-main release qualification and
-publication remain separate; published runtime identity is still 1.4.0.
-
-The owner commissioned 1.5 release preparation on 24 December 2026.
-[PR #107](https://github.com/kerker00/GMSetzer/pull/107), merged as `181e205`, sets
-candidate runtime identity on `main` to 1.5.0, adds
-[versioned notes](../Releases/1.5.0.md) and gives the native macOS qualification
-lane 45 minutes including cache save (Linux remains 30 minutes). Branch checks
-cover the new identity and release preflight. After merge/documentation cleanup,
-require a complete single-attempt exact-main run of all six jobs before tagging.
-Final qualification receipts remain outside Git, so recording them does not
-invalidate their exact source. A source preparation merge does not publish a tag
-or release.
+**Status: published as 1.5.0.** The owner agreed the package sequence on
+23 December, commissioned release preparation on 24 December, and explicitly
+authorized tag publication and release completion on 25 December 2026.
+PR #103 merged WP15.1–2 as `521cba5`, PR #105 integrated architecture corrections
+as `606f3e4`, PR #106 merged WP15.3–4 as `24cd13c`, PR #107 prepared runtime
+identity/notes as `181e205`, and PR #108 corrected source-free footnote HTML
+as `7d4da9c`. The immutable release tag targets `37badb6`, following descriptive
+merge reconciliation. See the [release record](../Validation/Release/1.5.0.md)
+for exact-main qualification, tagged consumer checks, archives and publication.
+Earlier branch/checkpoint evidence below remains tied to its recorded source.
 
 ## Goal and boundaries
 
@@ -171,6 +159,6 @@ changes, unchanged payloads, ownership, Unicode/opaque-label equivalence,
 source-free metadata, fragments, every cancellation checkpoint, aggregate limits
 and writer/reparse stability. Platform/API/DocC evidence is kept compact in the
 [development record](../Development.md#wp1534-and-integrated-branch-acceptance--24-december-2026).
-This completes implementation and branch acceptance only. Final-main release
-qualification, 1.5 identity/release-source preparation, tagging and publication
-remain owner-controlled gates; no new benchmark or device-runtime claim follows.
+That checkpoint completed implementation and branch acceptance. Subsequent
+exact-main qualification, tagging and publication are documented in the
+[release record](../Validation/Release/1.5.0.md); no new benchmark or device-runtime claim follows.

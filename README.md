@@ -18,16 +18,20 @@
 </div>
 
 CommonMark and GitHub Flavored Markdown, safe-default HTML, exact source
-positions and configurable native linting. Seven published library products (eight on unreleased main), no external
+positions and configurable native linting. Eight published library products, no external
 runtime package dependencies, with support for Apple platforms and Linux.
 
 Developed by **Markus Müller** with assistance from **Claude (Anthropic)**
 and **Codex (OpenAI)**.
 
-**GMSetzer 1.4.0 is published.** See the [stable release](https://github.com/kerker00/GMSetzer/releases/tag/v1.4.0),
-[1.4 notes](Docs/Releases/1.4.0.md) and [verified release record](Docs/Validation/Release/1.4.0.md).
+**GMSetzer 1.5.0 is published.** See the [stable release](https://github.com/kerker00/GMSetzer/releases/tag/v1.5.0),
+[1.5 notes](Docs/Releases/1.5.0.md) and [verified release record](Docs/Validation/Release/1.5.0.md).
 
-**New in 1.4:** owned subtree/section Markdown output, required footnote
+**New in 1.5:** bounded source-free copy/heading/destination plans, ordered
+combination with footnote reconciliation and explicit metadata policies, and
+standalone native-extension HTML. See the [transformation contracts](Docs/DocumentTransformations.md).
+
+**Retained from 1.4:** owned subtree/section Markdown output, required footnote
 dependencies and opt-in writing of existing front matter, footnotes, math, alerts
 and callouts. See the [1.4 plan](Docs/Plans/release-1.4-writer-completeness.md)
 and [conversion contracts](Docs/MarkdownConversion.md).
@@ -40,17 +44,17 @@ caller-controlled links/images. CLI I/O and OCR remain separate adapters.
 
 ### Installation
 
-Use Swift Package Manager with the published `1.4.0` release:
+Use Swift Package Manager with the published `1.5.0` release:
 
 ```swift
-.package(url: "https://github.com/kerker00/GMSetzer.git", from: "1.4.0")
+.package(url: "https://github.com/kerker00/GMSetzer.git", from: "1.5.0")
 ```
 
 Add `.product(name: "GMSetzer", package: "GMSetzer")` to your target.
 Individual products are available for syntax, parsing, extensions, HTML, analysis
-and Markdown conversion. The unreleased `SetzerExtensionsHTML` product adds
-standalone native footnote/admonition HTML; published 1.4 installations retain
-the GMSetzer wrappers until the next release.
+and Markdown conversion. The `SetzerExtensionsHTML` product adds
+standalone native footnote/admonition HTML. The original GMSetzer wrappers
+remain available and source-compatible.
 
 ### Usage
 
@@ -65,10 +69,10 @@ let html = HTMLRenderer().render(document)
 | --- | --- |
 | Swift | 6.2 or later |
 | Apple deployment floors | macOS 15 · iOS 18 · visionOS 2 |
-| Linux | Current 1.4 qualification on x86_64; [1.0 also verified aarch64](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/Release/1.0.0.md#native-platform-builds-after-publication-23-november-2026) |
+| Linux | Current 1.5 qualification on x86_64; [1.0 also verified aarch64](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/Release/1.0.0.md#native-platform-builds-after-publication-23-november-2026) |
 
 Declared deployment floors and SDK builds are separate from minimum-OS/device
-runtime proof. See the [release checks](Docs/Validation/Release/1.4.0.md) and
+runtime proof. See the [release checks](Docs/Validation/Release/1.5.0.md) and
 [1.x source-compatibility policy](Docs/README.md#source-compatibility).
 
 ## Features
@@ -165,8 +169,8 @@ and the [release decision](Docs/Plans/release-1.1-readiness.md).
 
 ## Documentation
 
-[Package guide](Docs/README.md) · [1.4 release notes](Docs/Releases/1.4.0.md) ·
-[Release checks](Docs/Validation/Release/1.4.0.md) · [Development and roadmap](Docs/Development.md)
+[Package guide](Docs/README.md) · [1.5 release notes](Docs/Releases/1.5.0.md) ·
+[Release checks](Docs/Validation/Release/1.5.0.md) · [Development and roadmap](Docs/Development.md)
 
 ### GMSetzer 1.2 — portable document services
 
@@ -184,35 +188,30 @@ The separate GMSetzerCLI project (`mdsetzer`) owns terminal commands, selectors,
 versioned JSON output, context packing, agent presets and MCP. GMSetzer supplies
 consumer-neutral Markdown APIs; CLI and library versions remain independent.
 
-## Architecture maintenance — unreleased
+<a id="architecture-maintenance--unreleased"></a>
+
+## Architecture maintenance — 1.5
 
 Native extension HTML is available independently through `SetzerExtensionsHTML`,
 while the GMSetzer wrappers preserve existing source APIs. Shared extension
 ownership, located transform errors, earlier metadata admission, consolidated
 development flags and a small Linux PR build address the December review.
 [PR #105](https://github.com/kerker00/GMSetzer/pull/105) integrated the reviewed
-PR #104 changes into `main` as `606f3e4`. They remain unpublished.
+PR #104 changes into `main` as `606f3e4`. These changes ship in 1.5.0.
 See [maintenance decisions](Docs/Plans/architecture-maintenance.md).
 
-## Unreleased work
+<a id="unreleased-work"></a>
 
-Release 1.5.0 preparation merged through
-[PR #107](https://github.com/kerker00/GMSetzer/pull/107) as `181e205`; see the
-[1.5 release notes](Docs/Releases/1.5.0.md). The published stable release remains 1.4.0.
+## Document transformations — 1.5
 
-The 1.5 transformation foundation and scoped heading changes (WP15.1–2) merged
-into `main` through [PR #103](https://github.com/kerker00/GMSetzer/pull/103) as
-`521cba5`. They are not yet published.
-Bounded plans return source-free snapshots with explicit origin mappings.
-Headings support shifts or simultaneous level mappings over the document,
-an owned subtree or a section; targets outside 1...6 refuse.
-WP15.3–4 and integrated branch acceptance merged through
-[PR #106](https://github.com/kerker00/GMSetzer/pull/106) as `24cd13c`, still
-unpublished: typed destination mapping validates URI policies before/after a
-pure mapper; ordered combination reconciles footnotes and requires explicit
-metadata selection when multiple inputs contain front matter. See the [transformation contract](Docs/DocumentTransformations.md).
-Installation above stays
-on published 1.4.0.
+Published in 1.5.0 after PRs #103, #105, #106 and #107. Bounded plans return
+source-free snapshots with explicit origin mappings. Heading shifts/mappings
+and decoded destination callbacks operate on owned scopes. Ordered combination
+reconciles footnotes and requires explicit metadata selection/omission for
+conflicting inputs. PR #108 corrects footnote HTML identity after transformation,
+including repeated calls, callout titles, cyclic notes and grouped output.
+See the [contracts](Docs/DocumentTransformations.md), [notes](Docs/Releases/1.5.0.md)
+and [verified release record](Docs/Validation/Release/1.5.0.md).
 
 ## Development
 

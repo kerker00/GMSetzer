@@ -43,19 +43,19 @@ footnotes, math, alerts and callouts. See the [1.4 plan](Plans/release-1.4-write
 and [release record](Validation/Release/1.4.0.md). File handling, `--check`, previews and controlled overwriting
 remain consumer responsibilities; OCR/layout recognition remains future adapter work.
 
-## Document transformations — unreleased 1.5
+<a id="document-transformations--unreleased-15"></a>
 
-`main` carries runtime identity 1.5.0 after
-[PR #107](https://github.com/kerker00/GMSetzer/pull/107), merged as `181e205`, with the
-[1.5 notes](Releases/1.5.0.md). Published installation below remains on 1.4.0
-until a new tag/release is verified.
+## Document transformations — 1.5
+
+GMSetzer 1.5.0 is published with runtime identity 1.5.0. See the
+[notes](Releases/1.5.0.md) and [exact-source release record](Validation/Release/1.5.0.md).
 
 WP15.1–2, merged into `main` via PR #103 (`521cba5`), add read-only copy/heading plans,
 source-free validated results, exact-view provenance and bounded reports. Heading
 shifts and simultaneous mappings target the document, an owned subtree or a
 container-scoped section; out-of-range targets refuse. Raw HTML and unknown
 custom nodes require explicit retention and opaque payloads stay unchanged.
-These APIs are not published. WP15.3–4 and integrated branch acceptance merged
+These APIs ship in 1.5.0. WP15.3–4 and integrated branch acceptance merged
 through [PR #106](https://github.com/kerker00/GMSetzer/pull/106) as `24cd13c`.
 Typed destination mapping uses keep/replace/refuse and explicit URI scheme
 admission. Ordered block, section and document combination closes footnote
@@ -64,9 +64,11 @@ collisions deterministically, and requires explicit metadata selection/omission
 for conflicting inputs. Fragments are preserved with a report or explicitly refused;
 no inferred heading IDs or resource I/O are added.
 PR #105 integrated the architecture corrections from PR #104 into `main`
-(`606f3e4`); they also remain unpublished. See [contracts and examples](DocumentTransformations.md).
+(`606f3e4`); these also ship in 1.5.0. See [contracts and examples](DocumentTransformations.md).
 
-## Standalone extension HTML — unreleased
+<a id="standalone-extension-html--unreleased"></a>
+
+## Standalone extension HTML — 1.5
 
 `SetzerExtensionsHTML` supplies `AdmonitionHTML.renderer` and
 `FootnotesHTMLRenderer` without linking `SetzerAnalysis` or `SetzerMarkdown`.
@@ -82,8 +84,8 @@ visionOS 2; Linux is supported. The package has no runtime dependencies.
 `1.0.0` builds natively on Linux x86_64 and aarch64 (Ubuntu 24.04, CachyOS,
 Debian 13 on Raspberry Pi 5); see the [native build record](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/Release/1.0.0.md#native-platform-builds-after-publication-23-november-2026).
 GMSetzer `1.0.0` was the first stable source release. This guide describes the
-published 1.4 API and preserved 1.x contracts; see [published releases](https://github.com/kerker00/GMSetzer/releases)
-for available versions, the [1.4 notes](Releases/1.4.0.md), and the
+published 1.5 API and preserved 1.x contracts; see [published releases](https://github.com/kerker00/GMSetzer/releases)
+for available versions, the [1.5 notes](Releases/1.5.0.md), and the
 [release decision](Plans/release-1.1-readiness.md). Public execution is synchronous;
 unmet performance targets and partial large-prose reports are documented.
 Internal parallel prototypes are not a supported API.
@@ -92,10 +94,10 @@ from release publication.
 The [1.2 document-services plan](Plans/release-1.2-document-services.md) records
 the delivered scope; examples below also retain the existing 1.x contracts.
 
-GMSetzer 1.4.0 is published; depend on the tagged 1.x series:
+GMSetzer 1.5.0 is published; depend on the tagged 1.x series:
 
 ```swift
-.package(url: "https://github.com/kerker00/GMSetzer.git", from: "1.4.0")
+.package(url: "https://github.com/kerker00/GMSetzer.git", from: "1.5.0")
 ```
 
 Select `.product(name: "GMSetzer", package: "GMSetzer")` for the umbrella
@@ -1379,10 +1381,14 @@ cost; selected callbacks must be measured, not assumed free.
 
 ## Analysis and suggested fixes
 
-**Planned 1.1:** an additive lint catalogue/configuration/document/workspace/fix API is specified in the [development plan](Releases/DevelopmentRoadmapHistory.md#11--comprehensive-native-markdown-linting). Existing `NativeAnalyzer` behaviour and the three-rule `NativeRule` enum remain supported unchanged. No planned name or example in that plan is an available 1.0 API. File/network acquisition and editor underlines remain consumer-owned.
+The additive lint catalogue/configuration/document/workspace/fix APIs have been
+available since 1.1; the [original plan](Releases/DevelopmentRoadmapHistory.md#11--comprehensive-native-markdown-linting)
+records their design. Existing `NativeAnalyzer` behaviour and the three-rule
+`NativeRule` enum remain supported unchanged. File/network acquisition and
+editor underlines remain consumer-owned.
 
-**In development for 1.1 (unreleased).** `LintRuleCatalog.builtIn` contains
-168 planned native rule IDs and the three legacy IDs. `LintRuleDescriptor`
+`LintRuleCatalog.builtIn` contains
+168 native rule IDs and the three legacy IDs. `LintRuleDescriptor`
 describes localized names/explanations, category, tags, scope, severity, typed
 options/defaults, required host facts/extensions, fixes and qualified references.
 Its original lookup describes native behavior; `descriptor(for:profile:)` returns

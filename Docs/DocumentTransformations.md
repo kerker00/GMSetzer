@@ -1,15 +1,14 @@
-# Document transformations — unreleased 1.5
+<a id="document-transformations--unreleased-15"></a>
 
-WP15.1–2 merged into `main` via PR #103 (`521cba5`); not published.
-PR #105 integrated the architecture corrections from PR #104 into `main`
-as `606f3e4`. They remain unpublished.
-Import `SetzerMarkdown` or the `GMSetzer` umbrella. The published release remains
-1.4.0. WP15.1 supplies whole-document semantic copying, preflight, independent
-execution, provenance and budgets. WP15.2 adds scoped heading-level changes.
-WP15.3–4 and integrated branch acceptance merged into `main` through
-[PR #106](https://github.com/kerker00/GMSetzer/pull/106) as `24cd13c`; unpublished.
-They add destination mapping and ordered combination under the
-[delivery plan](Plans/release-1.5-document-transformations.md).
+# Document transformations — 1.5
+
+Published in GMSetzer 1.5.0. Import `SetzerMarkdown` or the `GMSetzer` umbrella.
+WP15.1–2 (PR #103) supply semantic copying, immutable plans, scoped headings,
+provenance and budgets. PR #105 integrates the architecture corrections;
+WP15.3–4 (PR #106) add decoded destination mapping and ordered combination.
+PR #108 fixes distinct footnote HTML calls in generated trees. See the
+[delivery plan](Plans/release-1.5-document-transformations.md) and
+[release record](Validation/Release/1.5.0.md).
 
 ## Plan, inspect and execute
 
@@ -356,5 +355,5 @@ returned if cancellation is observed after validation.
 See [the development record](Development.md#15--document-transformation-foundation-feature-branch)
 for commands, exact source scope and executed local/CI evidence. Protected specification fixtures and the
 frozen 1.0 compatibility baseline remain unchanged. No publication or final-main release qualification is inferred from branch checks.
-The published identity remains 1.4.0; tagging, source archives and release publication
-remain separate owner-controlled gates.
+Published identity is 1.5.0. Exact-final-main qualification, tagged consumers,
+source archives and publication are recorded in the [release record](Validation/Release/1.5.0.md).

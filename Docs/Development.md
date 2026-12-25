@@ -34,8 +34,8 @@ matching reparsing verifies payloads and references. Source-free metadata is
 supported; source-backed selection/provenance contracts and CommonMark/GFM
 writer defaults remain unchanged. The old writer initializer is preserved.
 
-The latest stable source-only release is 1.4.0. Runtime identity on `main` is
-1.5.0 after PR #107 (`181e205`); that source change is not publication.
+1.4.0 was the previous stable source-only release. The current published
+release and runtime identity are 1.5.0; see the release record below.
 Exact-main CI51435959080 passes all six jobs at `f495f51`; the immutable tag
 retains that source. The first automatic tag run fails on checkout/annotated-tag
 ref collision. Corrected manual tagged CI51442338527 passes the same live main
@@ -65,7 +65,18 @@ for exact scopes, cancelled preparation runs, artifact hashes; subsequent main/t
 
 <a id="15--document-transformation-foundation-feature-branch"></a>
 
-### 1.5 — document transformations (merged, unreleased)
+<a id="15--document-transformations-merged-unreleased"></a>
+
+### 1.5 — document transformations (published)
+
+**Published stable source-only release:** [GMSetzer 1.5.0](https://github.com/kerker00/GMSetzer/releases/tag/v1.5.0) at
+`2026-12-25T09:22:31Z`. Immutable annotated tag `v1.5.0` targets `37badb6`.
+[Full main CI51677854616](https://github.com/kerker00/GMSetzer/actions/runs/51677854616)
+passes all six jobs and required steps at that exact commit, including the
+source-free footnote HTML correction. Tagged consumers, exact-version public
+resolution, source archives and release metadata are verified in the
+[release record](Validation/Release/1.5.0.md). The preparation/checkpoint evidence
+below remains historical and does not qualify a different commit.
 
 **Merged release preparation:** [PR #107](https://github.com/kerker00/GMSetzer/pull/107)
 merged as `181e205` on 24 December 2026, after preparation based on `f06fa79`. It sets
@@ -83,7 +94,7 @@ below separately from the remaining main/tag gates. After merge and documentatio
 reconciliation, run all six CI jobs together on the exact final `main` commit before requesting its tag;
 earlier branch checks or partial reruns do not satisfy that gate. Tags, exact-
 version clients, source-archive checks and publication remain separate steps.
-The latest published release remains 1.4.0.
+At preparation time the latest published release was 1.4.0; 1.5.0 is now published.
 
 **Merged post-preparation review correction:**
 [PR #108](https://github.com/kerker00/GMSetzer/pull/108) merged as `7d4da9c` on
@@ -136,8 +147,9 @@ canonical pins. Library/spec/tool tests, Apple targets and DocC are skipped in
 this focused profile as intended; local evidence is listed above. The ordinary/
 instrumented Linux PR build also passes. The evidence follow-up changes only
 this handbook; identity, notes, workflow, library/test/tool and manifest bytes
-remain those of `110506f`. This is preparation evidence; a complete single-attempt
-exact-main six-job run and subsequent exact-version tag consumers remain open.
+remain those of `110506f`. This was preparation evidence; a complete single-attempt
+exact-main six-job run and subsequent exact-version tag consumers were still open
+at that checkpoint. The final release record above supplies the later evidence.
 
 **Merge and qualification boundary:** merge `181e205` matches reviewed head
 `718e983` exactly. The contained local/remote preparation branches are retired;
@@ -148,11 +160,11 @@ requires a fresh exact-commit qualification; branch/profile evidence cannot
 replace it. Final-main receipts and logs stay in ignored
 `.artifacts/release-1.5-final/`. Tagging and publication remain owner-controlled.
 
-**Merged, unreleased:** PR #103 merged WP15.1–2 into `main` as `521cba5`.
+**Merged and included in 1.5.0:** PR #103 merged WP15.1–2 into `main` as `521cba5`.
 PR #105 integrated the architecture corrections from PR #104 into `main` as
 `606f3e4`. PR #106 merged WP15.3–4 and integrated branch acceptance as `24cd13c`
-on 24 December 2026. All these changes remain unpublished; the final-main
-release gates below remain open.
+on 24 December 2026. These changes are published in 1.5.0; the checkpoint
+validation below retains its original source scope.
 The foundation provides read-only whole-document copy plans, complete-only results, deterministic reports,
 independent per-phase budgets, new-view ownership and explicit per-node provenance.
 Source-backed metadata becomes source-free verbatim content. Native extension
@@ -241,7 +253,7 @@ source-free output, immutable inputs and complete-only failure/cancellation.
 The retained independent consumer grows from eleven to fifteen public API groups,
 including HTML import → heading adjustment → destination mapping → combination,
 cyclic footnotes, conflicting metadata and standalone extension HTML. Its current
-client requires the unreleased WP15 symbols now on `main`; historical tags retain
+client uses the WP15 symbols published in 1.5.0; earlier tags retain
 their own consumer template. No consumer checkout, OCR, resource acquisition or
 runtime external dependency is introduced. See [contracts/examples](DocumentTransformations.md).
 
@@ -620,9 +632,11 @@ nodes; adding cases to existing public enums is outside the minor-release policy
 
 The [historical release implementation plans](Releases/DevelopmentRoadmapHistory.md)
 retain the 1.0–1.4 roadmap, native-lint proposal and checkpoint gates. The active
-work below is additive 1.5 development; published releases remain unchanged.
+1.5 milestone below is published; later work remains a set of proposals.
 
-### 1.5 — validated document transformations (merged, unreleased)
+<a id="15--validated-document-transformations-merged-unreleased"></a>
+
+### 1.5 — validated document transformations (published)
 
 The owner agreed this next scope on 23 December 2026 after 1.4 and the bounded
 WP-R2 cache work. The [delivery plan](Plans/release-1.5-document-transformations.md)
@@ -631,10 +645,12 @@ combining selected content with dependency reconciliation. Shared preflight,
 budgets, reports and origin mappings come first; transforms return new validated
 source-free snapshots without changing inputs or inventing source coordinates.
 WP15.1–2 merged into `main` via PR #103 (`521cba5`), with copy/scoped heading
-plans, source-free results and explicit provenance. They are not published;
+plans, source-free results and explicit provenance. They ship in 1.5.0;
 PR #105 integrated the architecture corrections into `main` as `606f3e4`.
 WP15.3–4 and integrated branch acceptance merged through PR #106 as `24cd13c`.
-Final-main release qualification and publication remain open. See the
+PR #108 corrected footnote HTML identity after source-free transformations.
+Final-main qualification, tagged checks and publication are complete; see the
+[release record](Validation/Release/1.5.0.md) and
 [transformation contract](DocumentTransformations.md).
 HTML and later scan adapters can use the same cleanup path; OCR/PDF decoding and resource I/O stay
 in adapters. Source-splice editing requires a separate invalidation contract.
