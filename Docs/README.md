@@ -1,5 +1,38 @@
 # GMSetzer package guide
 
+The [native editing API qualification](Validation/NativeEditorAPIs.md) records
+the final branch tests, DocC/API checks, review correction and publication gates.
+The development APIs below are implemented and branch-qualified; the published
+1.5.0 tag does not contain them.
+
+Changed workspace selected-fix candidates require refreshed caller navigation
+source/line locations; document-wide locations remain valid. See
+[workspace-aware selected fixes](Plans/workspace-selected-fixes.md).
+
+Development checked selected fixes can use a complete supplied workspace while
+preserving configured rules and captured context; see
+[workspace-aware selected fixes](Plans/workspace-selected-fixes.md). Unpublished.
+
+Development `MarkdownDestinationCompletion` provides complete/still-open native
+destination contexts and protected source spelling; see
+[completion context](Plans/destination-completion-context.md). Publication is pending.
+
+Development `MarkdownFileLinkRename.prepare` maintains parsed Markdown
+destinations through one supplied logical file move, without file I/O; see
+[checked file link maintenance](Plans/file-link-rename.md). Publication is pending.
+
+Development `LintWorkspaceDestination` exposes the checked native logical target
+and fragment policy; see [workspace destinations](Plans/workspace-destination-facts.md).
+This additive API awaits publication.
+
+Development reference rename prepares reviewed exact-byte edits while preserving
+visible labels and checking native semantics; see [reference rename](Plans/reference-rename.md).
+It is not a published 1.5.0 API.
+
+Development navigation APIs provide normalized reference occurrences with exact
+source segments and located native fragment identifiers; see
+[navigation facts](Plans/document-navigation-facts.md). They await publication.
+
 Development API: `MarkdownLint.applySelected` provides a checked one-round
 safe-fix selection without filesystem effects. See the
 [contract and qualification limits](Plans/checked-selected-fixes.md); this API
