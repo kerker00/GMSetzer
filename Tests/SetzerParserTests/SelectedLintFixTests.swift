@@ -2,8 +2,26 @@ import GMSetzer
 import Testing
 
 @Suite struct SelectedLintFixTests {
+    @Test func workspaceNavigationRangesRequireRefreshAfterByteChanges() throws {
+        let bytes = Array("first \n\nsecond \n".utf8), config = configuration()
+        let key = try #require(LintDocumentKey(path: "a.md")), document = MarkdownParser().parse(bytes: bytes)
+        var context = LintContext(); context.key = key
+        let finding = try #require(try MarkdownLint.lint(bytes: bytes, context: context, configuration: config).findings.first { $0.rule == .trailingSpaces })
+        let selection = LintFixSelection(document: key, snapshot: .init(bytes), finding: finding)
+        for location in [DiagnosticLocation.source(.init(9, 12)), .line(start: 8)] {
+            let snapshot = LintWorkspaceSnapshot(documents: [.init(key: key, document: document, context: context)], isComplete: true,
+                navigation: [.init(source: .init(document: key, location: location), destination: "#target")])
+            do {
+                _ = try MarkdownLint.applySelected(bytes: bytes, selections: [selection], context: context, configuration: config, workspace: snapshot)
+                Issue.record("Accepted stale caller navigation coordinates")
+            } catch let error as MarkdownLintError { #expect(error.issue.code == .contextNeedsRefresh) }
+        }
+        let documentOnly = LintWorkspaceSnapshot(documents: [.init(key: key, document: document, context: context)], isComplete: true,
+            navigation: [.init(source: .init(document: key, location: .document), destination: "#target")])
+        #expect(try MarkdownLint.applySelected(bytes: bytes, selections: [selection], context: context, configuration: config, workspace: documentOnly).source != bytes)
+    }
     @Test func workspaceRulesAndLocalSelectionsShareCompleteNativeContext() throws {
-        let config = LintConfigurationCompiler.compile([.init(origin: "workspace-selected", preset: .none, assignments: [
+        let config = LintConfigurationCompiler.compile([.init(origin: "workspace-selected", preset: LintPreset.none, assignments: [
             .init(selector: LintRuleID.trailingSpaces.rawValue, setting: .init(enabled: true)),
             .init(selector: LintRuleID.crossFileLinks.rawValue, setting: .init(enabled: true))])]).configuration
         let parser = MarkdownParser(), bytes = Array("[x](b.md#target)\n\nbody \n".utf8)
