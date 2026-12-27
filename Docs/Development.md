@@ -23,6 +23,13 @@ checkpoint summaries. Historical evidence does not qualify changed source.
 
 ## Current state
 
+### Workspace-aware selected fixes — dependent correction
+
+An optional complete supplied workspace keeps project rules available during
+checked local selections. Captured context and original/candidate workspace
+analysis remain authoritative; no configured rule is bypassed. See
+[contract](Plans/workspace-selected-fixes.md). Publication/qualification remain open.
+
 ### Native destination completion context — dependent feature branch
 
 Bounded native closing probes admit still-open destination components without

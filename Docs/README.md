@@ -1,5 +1,9 @@
 # GMSetzer package guide
 
+Development checked selected fixes can use a complete supplied workspace while
+preserving configured rules and captured context; see
+[workspace-aware selected fixes](Plans/workspace-selected-fixes.md). Unpublished.
+
 Development `MarkdownDestinationCompletion` provides complete/still-open native
 destination contexts and protected source spelling; see
 [completion context](Plans/destination-completion-context.md). Publication is pending.
