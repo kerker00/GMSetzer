@@ -49,6 +49,9 @@ extension ProjectRule {
                 default: return true
                 }
             }
+            if setting.options.flag("portable") {
+                invalid = invalid || key.rawValue.split(separator: "/").contains { !Self.portableComponent($0) }
+            }
         case .fileNameConsecutiveDashes: invalid = stem.utf8.containsSequence([45, 45])
         case .fileNameOuterDashes: invalid = stem.utf8.first == 45 || stem.utf8.last == 45
         case .fileNameMixedCase:
@@ -62,6 +65,24 @@ extension ProjectRule {
         guard values.count <= 256, values.reduce(0, { $0 + $1.utf8.count }) <= 16_384 else {
             throw LintUnsupportedSyntax(.projectOptionListLimit)
         }
+    }
+
+    /// Logical spelling checks only; no filesystem lookup or path rewriting.
+    private static func portableComponent(_ component: Substring) -> Bool {
+        guard let last = component.utf8.last, last != 32, last != 46,
+              !component.unicodeScalars.contains(where: {
+                  $0.value < 32 || [UInt32(60), 62, 58, 34, 47, 92, 124, 63, 42].contains($0.value)
+              }) else { return false }
+        var base = component.prefix { $0 != "." }
+        while base.last == " " { base = base.dropLast() }
+        let folded = String(decoding: base.utf8.map { (97...122).contains($0) ? $0 - 32 : $0 }, as: UTF8.self)
+        if ["CON", "PRN", "AUX", "NUL"].contains(folded) { return false }
+        if folded.hasPrefix("COM") || folded.hasPrefix("LPT") {
+            let scalars = folded.unicodeScalars
+            if scalars.count == 4, let suffix = scalars.last,
+               (49...57).contains(suffix.value) || [UInt32(185), 178, 179].contains(suffix.value) { return false }
+        }
+        return true
     }
 }
 
