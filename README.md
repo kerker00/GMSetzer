@@ -21,6 +21,10 @@ CommonMark and GitHub Flavored Markdown, safe-default HTML, exact source
 positions and configurable native linting. Eight published library products, no external
 runtime package dependencies, with support for Apple platforms and Linux.
 
+The dependent file-link branch adds checked source-preserving destination edits
+for caller-owned logical file moves; see [contract](Docs/Plans/file-link-rename.md).
+It is unpublished and moves no files.
+
 The dependent workspace-destination branch exposes checked native target keys
 and fragments; see [contract](Docs/Plans/workspace-destination-facts.md).
 This development API is not published.

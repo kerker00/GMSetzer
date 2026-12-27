@@ -23,6 +23,13 @@ checkpoint summaries. Historical evidence does not qualify changed source.
 
 ## Current state
 
+### Native file link maintenance — dependent feature branch
+
+`MarkdownFileLinkRename.prepare` creates exact destination edits for one logical
+file move, checking candidates against native expected destination-transform
+semantics. No filesystem operation is performed. See [contract](Plans/file-link-rename.md).
+Publication, platform qualification and consumer application checks remain open.
+
 ### Native workspace destinations — dependent feature branch
 
 `LintWorkspaceDestination` exposes the existing checked workspace target/fragment

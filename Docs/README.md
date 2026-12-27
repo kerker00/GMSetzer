@@ -1,5 +1,9 @@
 # GMSetzer package guide
 
+Development `MarkdownFileLinkRename.prepare` maintains parsed Markdown
+destinations through one supplied logical file move, without file I/O; see
+[checked file link maintenance](Plans/file-link-rename.md). Publication is pending.
+
 Development `LintWorkspaceDestination` exposes the checked native logical target
 and fragment policy; see [workspace destinations](Plans/workspace-destination-facts.md).
 This additive API awaits publication.
