@@ -23,6 +23,37 @@ checkpoint summaries. Historical evidence does not qualify changed source.
 
 ## Current state
 
+### Native editing API branch qualification — 27 December 2026
+
+The [current qualification record](Validation/NativeEditorAPIs.md) consolidates
+the final d079c44 native source, macOS/Linux tests, eight DocC archives, frozen
+API guard and review correction. It supersedes earlier open platform statements
+below only for the checks explicitly executed there; historical counts retain
+their original source scope. The native APIs remain unpublished. Owner merge,
+exact-final-main minimum-toolchain/Apple/release CI and publication are separate
+gates; consumer default enablement follows exact-published-tag qualification.
+
+### Workspace fix context review correction — dependent branch
+
+Changed selected-fix candidates refuse caller-supplied navigation source/line
+coordinates with contextNeedsRefresh. Document-wide navigation remains valid.
+This closes a reproduced stale-coordinate gap in the new workspace-aware API;
+see [contract](Plans/workspace-selected-fixes.md). No source API identity changes.
+
+### Workspace-aware selected fixes — dependent correction
+
+An optional complete supplied workspace keeps project rules available during
+checked local selections. Captured context and original/candidate workspace
+analysis remain authoritative; no configured rule is bypassed. See
+[contract](Plans/workspace-selected-fixes.md). Publication/qualification remain open.
+
+### Native destination completion context — dependent feature branch
+
+Bounded native closing probes admit still-open destination components without
+inventing a second Markdown parser. A native spelling helper protects component
+replacements. See [contract](Plans/destination-completion-context.md); qualification
+and publication remain separate gates.
+
 ### Native file link maintenance — dependent feature branch
 
 `MarkdownFileLinkRename.prepare` creates exact destination edits for one logical
