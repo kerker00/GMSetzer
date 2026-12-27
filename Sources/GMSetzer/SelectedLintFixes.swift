@@ -18,7 +18,8 @@ extension LintFixAllIssueCode {
 extension MarkdownLint {
     /// Applies exactly the supplied safe native selections without filesystem
     /// effects. Old, foreign, policy-excluded or conflicting selections throw.
-    /// Generated/paste ranges require a refreshed context and are refused here.
+    /// Generated/paste and selected-document navigation ranges require refreshed
+    /// context and are refused when candidate bytes change.
     /// With a supplied complete workspace, context.key selects the document;
     /// its captured workspace context supplies the authoritative host facts.
     /// Both original and candidate are checked in that same immutable scope.
@@ -76,7 +77,14 @@ extension MarkdownLint {
         guard plan.isApplicable else { throw failure(.planIncomplete, bytes) }
         let candidate = try plan.applying(to: [context.key: bytes])[context.key] ?? bytes
         if candidate == bytes { return .init(source: bytes, report: before, plan: plan) }
-        guard runContext.pasteFragment == nil, runContext.generatedRegions?.isEmpty != false else { throw failure(.contextNeedsRefresh, bytes) }
+        let navigationNeedsRefresh = workspace?.navigation?.contains { entry in
+            guard entry.source.document == context.key else { return false }
+            if case .document = entry.source.location { return false }
+            return true
+        } ?? false
+        guard runContext.pasteFragment == nil, runContext.generatedRegions?.isEmpty != false, !navigationNeedsRefresh else {
+            throw failure(.contextNeedsRefresh, bytes)
+        }
         try poll()
         let parsed = parser.parse(bytes: candidate)
         try poll()

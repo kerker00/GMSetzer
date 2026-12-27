@@ -23,7 +23,8 @@ runtime package dependencies, with support for Apple platforms and Linux.
 
 The dependent workspace-fix branch checks local selected fixes in a supplied
 complete workspace; see [contract](Docs/Plans/workspace-selected-fixes.md).
-It preserves configured project rules and remains unpublished.
+It preserves configured project rules, refuses stale caller navigation ranges
+after edits and remains unpublished.
 
 The dependent completion-context branch recognizes native complete/still-open
 destination components; see [contract](Docs/Plans/destination-completion-context.md).

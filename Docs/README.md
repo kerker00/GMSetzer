@@ -1,5 +1,9 @@
 # GMSetzer package guide
 
+Changed workspace selected-fix candidates require refreshed caller navigation
+source/line locations; document-wide locations remain valid. See
+[workspace-aware selected fixes](Plans/workspace-selected-fixes.md).
+
 Development checked selected fixes can use a complete supplied workspace while
 preserving configured rules and captured context; see
 [workspace-aware selected fixes](Plans/workspace-selected-fixes.md). Unpublished.

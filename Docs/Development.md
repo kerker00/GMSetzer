@@ -23,6 +23,13 @@ checkpoint summaries. Historical evidence does not qualify changed source.
 
 ## Current state
 
+### Workspace fix context review correction — dependent branch
+
+Changed selected-fix candidates refuse caller-supplied navigation source/line
+coordinates with contextNeedsRefresh. Document-wide navigation remains valid.
+This closes a reproduced stale-coordinate gap in the new workspace-aware API;
+see [contract](Plans/workspace-selected-fixes.md). No source API identity changes.
+
 ### Workspace-aware selected fixes — dependent correction
 
 An optional complete supplied workspace keeps project rules available during

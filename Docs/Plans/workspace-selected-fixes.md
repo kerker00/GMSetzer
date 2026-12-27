@@ -1,5 +1,17 @@
 # Checked local selections with workspace rules
 
+Review correction: selected-document navigation line/source locations
+are snapshot-bound too. A changed candidate now refuses with contextNeedsRefresh
+before reanalysis; preserving old valid byte boundaries does not make those
+coordinates current. Document-wide navigation locations contain no offsets and
+remain admissible. An executable regression reproduced stale-coordinate acceptance
+and a later invalid-location error; both now require the same explicit refresh.
+
+The focused six-test selected-fix suite and complete 803-test local Debug suite
+pass after the correction (787 parser/library, 15 spec, one extension HTML).
+Protected CommonMark/GFM IDs remain unchanged. Exact-source Release/Linux and
+the final consumer refresh are recorded separately.
+
 `MarkdownLint.applySelected` accepts an optional complete supplied workspace.
 `context.key` selects exactly one entry whose captured bytes must match the input;
 that entry's captured context supplies authoritative host facts. Fresh original
