@@ -2,11 +2,16 @@
 /// Normalized keys preserve the parser's exact byte identity. Components may be
 /// discontinuous across containers; consumers must not replace their hull.
 public struct DocumentReferenceOccurrence: Sendable {
+    public enum Form: Sendable { case definition, explicit, collapsed, shortcut }
     public let node: DocumentNodeHandle
     public let key: [UInt8]
     public let source: SourceRange
     public let labelRanges: [SourceRange]
     public let isDefinition: Bool
+    public let form: Form
+    /// Exact replace/insert point for a contiguous reference identifier.
+    /// nil means a discontinuous spelling requires a richer source transform.
+    public let renameRange: SourceRange?
 }
 
 extension DocumentServices {
@@ -31,10 +36,12 @@ extension DocumentServices {
                 try budget.visit()
                 let owned = byOwner[index] ?? []
                 let key: [UInt8], ranges: [SourceRange], definition: Bool
+                let form: DocumentReferenceOccurrence.Form, renameRange: SourceRange?
                 if case .referenceDefinition(let value) = node.data {
                     key = InlineDecoding.label(value.rawLabel).bytes
                     ranges = owned.filter { $0.role == "core.reference.label" }.map(\.range)
                     definition = true
+                    form = .definition; renameRange = ranges.count == 1 ? ranges[0] : nil
                 } else if node.kind == .link || node.kind == .image {
                     guard !owned.contains(where: { $0.role == "core.link.destination" }) else { continue }
                     let explicit = owned.filter { $0.role == "core.link.reference" && !$0.range.isEmpty }.map(\.range)
@@ -45,9 +52,16 @@ extension DocumentServices {
                     key = InlineDecoding.label(String(decoding: spelling, as: UTF8.self)).bytes
                     guard definitions.contains(key) else { continue }
                     definition = false
+                    let components = owned.filter { $0.role == "core.link.reference" }.map(\.range)
+                    if components.isEmpty {
+                        form = .shortcut; renameRange = .init(node.range.upperBound, node.range.upperBound)
+                    } else {
+                        form = explicit.isEmpty ? .collapsed : .explicit
+                        renameRange = components.count == 1 ? components[0] : nil
+                    }
                 } else { continue }
                 try budget.emit(); try budget.write(key.count)
-                result.append(.init(node: handle(index), key: key, source: node.range, labelRanges: ranges, isDefinition: definition))
+                result.append(.init(node: handle(index), key: key, source: node.range, labelRanges: ranges, isDefinition: definition, form: form, renameRange: renameRange))
             }
             return result
         }
