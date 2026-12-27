@@ -36,6 +36,10 @@ The portable-filename development package adds an opt-in `portable` setting to
 `file-name-characters`. It checks every logical path component while retaining
 the existing default behavior; see [contract](Docs/Plans/portable-file-names.md).
 
+Native footnote development APIs expose bounded, source-backed occurrences and
+first-definition binding through `Footnotes.occurrences(in:control:)`. This
+read-only API reuses the opt-in grammar; see [contract](Docs/Plans/footnote-navigation-facts.md).
+
 Developed by **Markus Müller** with assistance from **Claude (Anthropic)**
 and **Codex (OpenAI)**.
 

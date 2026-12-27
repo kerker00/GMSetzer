@@ -1,5 +1,12 @@
 # GMSetzer package guide
 
+`Footnotes.occurrences(in:control:)` in the development package provides native
+normalized keys, exact label components and first-definition source ranges.
+It requires complete parsing with syntax details and returns no partial results
+after a limit, cancellation or unsupported source spelling. Ordinary CommonMark
+and GFM parsing remain unchanged; footnotes are opt-in. See the
+[footnote fact contract](Plans/footnote-navigation-facts.md).
+
 Development filename checking supports `file-name-characters` option
 `portable: true`, alongside the existing `unicode` option. It rejects documented
 reserved device names, forbidden characters and trailing periods/spaces in every

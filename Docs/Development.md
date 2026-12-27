@@ -23,6 +23,15 @@ checkpoint summaries. Historical evidence does not qualify changed source.
 
 ## Current state
 
+### Footnote occurrence facts — development package
+
+`Footnotes.occurrences(in:control:)` exposes source-backed definitions and resolved
+calls with native normalized byte keys and first-definition binding. It shares
+the grammar's definition lookup rather than reparsing labels in consumers. Limits,
+cancellation, incomplete parsing and absent source components refuse the whole
+operation. The existing opt-in grammar, numbering and rendering remain unchanged.
+See [contract and qualification scope](Plans/footnote-navigation-facts.md).
+
 ### Portable filename option — development package
 
 The optional `portable` setting on `file-name-characters` checks complete logical
