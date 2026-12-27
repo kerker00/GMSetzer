@@ -1,5 +1,9 @@
 # GMSetzer package guide
 
+Development reference rename prepares reviewed exact-byte edits while preserving
+visible labels and checking native semantics; see [reference rename](Plans/reference-rename.md).
+It is not a published 1.5.0 API.
+
 Development navigation APIs provide normalized reference occurrences with exact
 source segments and located native fragment identifiers; see
 [navigation facts](Plans/document-navigation-facts.md). They await publication.

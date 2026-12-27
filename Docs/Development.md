@@ -23,6 +23,14 @@ checkpoint summaries. Historical evidence does not qualify changed source.
 
 ## Current state
 
+### Native reference rename — dependent feature branch
+
+`MarkdownReferenceRename.prepare` returns exact reviewed reference-label edits
+and candidate bytes. It preserves shortcut/collapsed visible labels, rejects
+collisions/ambiguity/newly bound literals and verifies canonical strict native
+output before accepting the refactor. See [contract](Plans/reference-rename.md).
+The API is development-only; release identity remains 1.5.0.
+
 ### Native document navigation facts — dependent feature branch
 
 `DocumentServices.references` exposes native normalized reference identities and

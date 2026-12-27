@@ -21,6 +21,10 @@ CommonMark and GitHub Flavored Markdown, safe-default HTML, exact source
 positions and configurable native linting. Eight published library products, no external
 runtime package dependencies, with support for Apple platforms and Linux.
 
+The dependent reference-rename branch adds a checked native refactor that retains
+visible link/image labels; see [contract](Docs/Plans/reference-rename.md). Publication
+and consumer tagged adoption remain separate.
+
 The dependent navigation-facts branch adds native reference components and located
 anchors; see the [development contract](Docs/Plans/document-navigation-facts.md).
 These additions are not part of the published 1.5.0 API.
