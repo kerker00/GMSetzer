@@ -2,6 +2,19 @@ import GMSetzer
 import Testing
 
 struct FileLinkRenameTests {
+    @Test func fileLinkRenamePreservesExplicitFootnoteBindingAndNestedDestinations() throws {
+        let parser = FootnoteTests.parser()
+        let bytes = Array("[guide](old.md) note[^n]\n\n[^n]: See [inside](old.md).\n".utf8)
+        let input = LintWorkspaceDocument(key: key("a.md"), document: parser.parse(bytes: bytes))
+        let result = try #require(MarkdownFileLinkRename.prepare(documents: [input], from: key("old.md"), to: key("new.md"), parser: parser).first)
+        let document = parser.parse(bytes: result.source)
+        #expect(Footnotes.Index(document).notes.first?.references.count == 1)
+        let destinations = document.nodes.compactMap { node -> String? in
+            if case .link(let destination, _) = node.data { return destination }; return nil
+        }
+        #expect(destinations == ["new.md", "new.md"])
+        #expect(try result.fix.applying(to: bytes) == result.source)
+    }
     private func key(_ path: String) -> LintDocumentKey { LintDocumentKey(path: path)! }
     private func document(_ path: String, _ text: String) -> LintWorkspaceDocument {
         .init(key: key(path), document: MarkdownParser(collectSyntaxDetails: true).parse(text))

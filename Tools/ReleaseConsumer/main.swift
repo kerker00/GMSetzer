@@ -249,4 +249,77 @@ for plan in [try GMSetzer.FootnotesHTMLRenderer().prepare(combinedNotes.document
 }
 print("PASS standalone native-extension HTML presentation")
 
-print("GMSetzer independent consumer passed: 15 public API groups; runtime version \(GMSetzerVersion.current)")
+// 1.6 adoption uses only public APIs and independently chosen byte fixtures.
+let editorReferences = parser.parse("[Guide][Key]\n\n[KEY]: old.md\n")
+let editorReferenceFacts = DocumentServices(editorReferences).references()
+precondition(editorReferenceFacts.status == .complete && editorReferenceFacts.value?.count == 2)
+precondition(editorReferenceFacts.value!.allSatisfy { $0.key == Array("key".utf8) && !$0.labelRanges.isEmpty })
+let editorAnchors = try LintDocumentAnchors.collect(in: parser.parse("# Consumer\n\n# Consumer\n"))
+precondition(editorAnchors.map(\.identifier) == ["consumer", "consumer-1"])
+let editorRename = try MarkdownReferenceRename.prepare(bytes: editorReferences.source, atUTF8Offset: 2, newName: "updated")
+let editorRenamedBytes = try editorRename.fix.applying(to: editorReferences.source)
+precondition(editorRenamedBytes == editorRename.source)
+precondition(DocumentServices(parser.parse(bytes: editorRename.source)).references().value!.allSatisfy { $0.key == Array("updated".utf8) })
+precondition(DocumentServices(MarkdownParser().parse("[x][id]\n\n[id]: /target\n")).references().status == .unsupported)
+print("PASS native reference/anchor facts, checked label rename and explicit missing-detail refusal")
+
+let editorSelection = LintFixSelection(document: key, snapshot: LintSnapshotIdentity(source), finding: report.findings[0], fixIndex: 0)
+let editorFixed = try MarkdownLint.applySelected(bytes: source, selections: [editorSelection], parser: parser,
+    context: context, configuration: configuration)
+precondition(editorFixed.source == Array("Client\n".utf8) && editorFixed.report.source == editorFixed.source)
+let editorWorkspace = LintWorkspaceSnapshot(documents: [.init(key: key, document: parser.parse(bytes: source), context: context)], isComplete: true)
+let editorWorkspaceFixed = try MarkdownLint.applySelected(bytes: source, selections: [editorSelection], parser: parser,
+    context: context, configuration: configuration, workspace: editorWorkspace)
+precondition(editorWorkspaceFixed.source == editorFixed.source)
+print("PASS checked selected safe fixes locally and in a supplied complete workspace")
+
+let editorSourceKey = LintDocumentKey(path: "docs/note.md")!
+let editorDestination = try LintWorkspaceDestination("../old.md#consumer", from: editorSourceKey)
+precondition(editorDestination.target == LintDocumentKey(path: "old.md") && editorDestination.fragment == "consumer")
+let editorLinks = parser.parse("[go](../old.md#consumer)\n")
+let editorFileEdits = try MarkdownFileLinkRename.prepare(documents: [.init(key: editorSourceKey, document: editorLinks)],
+    from: LintDocumentKey(path: "old.md")!, to: LintDocumentKey(path: "new.md")!, parser: parser)
+precondition(editorFileEdits.count == 1)
+let editorMovedBytes = try editorFileEdits[0].fix.applying(to: editorLinks.source)
+precondition(editorMovedBytes == editorFileEdits[0].source)
+precondition(DocumentServices(parser.parse(bytes: editorFileEdits[0].source)).links().value?.first?.destination == "../new.md#consumer")
+let editorIncomplete = parser.parse("[go](old")
+let editorCompletion = try MarkdownDestinationCompletion.context(in: editorIncomplete, atUTF8Offset: editorIncomplete.source.count, parser: parser)
+precondition(editorCompletion?.isIncomplete == true && editorCompletion?.destination == "old")
+let editorSpelling = try MarkdownDestinationCompletion.sourceSpelling(for: "new(2).md")
+precondition(DocumentServices(parser.parse("[go](" + editorSpelling + ")")).links().value?.first?.destination == "new(2).md")
+print("PASS native workspace destinations, checked file-link edits and still-open destination completion")
+
+let editorFootnoteParser = MarkdownParser(profile: Profile(name: "consumer-footnotes", extensions: [.init(Footnotes.identifier)]),
+    extensions: [Footnotes.implementation], collectSyntaxDetails: true)
+let editorFootnoteFacts = try Footnotes.occurrences(in: editorFootnoteParser.parse("Use[^A]\n\n[^a]: note body\n"))
+precondition(editorFootnoteFacts.count == 2 && editorFootnoteFacts.allSatisfy { $0.key == Array("a".utf8) })
+precondition(editorFootnoteFacts[0].definition == editorFootnoteFacts[1].source && editorFootnoteFacts[1].isDefinition)
+let editorMixedNotes = editorFootnoteParser.parse("[guide][old] note[^n]\n\n[old]: old.md\n[^n]: [inside][old]\n")
+let editorMixedRename = try MarkdownReferenceRename.prepare(bytes: editorMixedNotes.source, atUTF8Offset: 3,
+    newName: "updated", parser: editorFootnoteParser)
+precondition(Footnotes.Index(editorFootnoteParser.parse(bytes: editorMixedRename.source)).notes.count == 1)
+let editorMixedMove = try MarkdownFileLinkRename.prepare(documents: [.init(key: key, document: editorMixedNotes)],
+    from: LintDocumentKey(path: "old.md")!, to: LintDocumentKey(path: "new.md")!, parser: editorFootnoteParser)
+precondition(editorMixedMove.count == 1 && Footnotes.Index(editorFootnoteParser.parse(bytes: editorMixedMove[0].source)).notes.count == 1)
+do {
+    _ = try Footnotes.occurrences(in: editorFootnoteParser.parse("[^a]: note\n"), control: .init(isCancelled: { true }))
+    preconditionFailure("Cancelled footnote collection must refuse")
+} catch let issue as DocumentServiceIssue { precondition(issue.status == .cancelled) }
+print("PASS bounded footnote identity/binding, mixed-document rename and cancellation")
+
+let editorPortableOptions = LintObject([("portable", .boolean(true))])!
+let editorPortable = LintConfigurationCompiler.compile([.init(origin: "consumer-portable", preset: LintPreset.none,
+    assignments: [.init(selector: LintRuleID.fileNameCharacters.rawValue,
+        setting: .init(enabled: true, options: editorPortableOptions))])])
+precondition(editorPortable.issues.isEmpty)
+var editorPortableContext = LintContext(); editorPortableContext.key = LintDocumentKey(path: "CON.md")!
+let editorPortableReport = try MarkdownLint.lint(bytes: [], context: editorPortableContext, configuration: editorPortable.configuration)
+precondition(editorPortableReport.findings.count == 1 && editorPortableReport.findings[0].fixes.isEmpty)
+let editorDefaultNames = LintConfigurationCompiler.compile([.init(origin: "consumer-default-names", preset: LintPreset.none,
+    assignments: [.init(selector: LintRuleID.fileNameCharacters.rawValue, setting: .init(enabled: true))])])
+let editorDefaultNameReport = try MarkdownLint.lint(bytes: [], context: editorPortableContext, configuration: editorDefaultNames.configuration)
+precondition(editorDefaultNameReport.findings.isEmpty)
+print("PASS opt-in portable logical filenames and unchanged default policy")
+
+print("GMSetzer independent consumer passed: 20 public API groups; runtime version \(GMSetzerVersion.current)")

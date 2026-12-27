@@ -1,5 +1,15 @@
 # GMSetzer package guide
 
+The source-only 1.6 candidate gathers the merged native editing APIs, portable
+filename policy and footnote facts. It is not published; existing 1.5.0 installation
+examples continue to identify the stable release. See
+[candidate notes](Releases/1.6.0.md) and [release gates](Plans/release-1.6-editor-apis.md).
+
+Checked core reference/file-link rename in the candidate carries an explicitly
+selected footnote parser profile into its strict comparison writer. Mixed
+documents retain footnote binding and definition-body links; unknown custom
+syntax continues to refuse. This does not enable footnotes in default grammars.
+
 `Footnotes.occurrences(in:control:)` in the development package provides native
 normalized keys, exact label components and first-definition source ranges.
 It requires complete parsing with syntax details and returns no partial results

@@ -2,6 +2,16 @@ import GMSetzer
 import Testing
 
 @Suite struct ReferenceRenameTests {
+    @Test func coreReferenceRenamePreservesExplicitFootnotesAndTheirBodies() throws {
+        let parser = FootnoteTests.parser()
+        let bytes = Array("[guide][old] note[^n]\n\n[old]: /guide\n[^n]: See [inside][old].\n".utf8)
+        let changed = try MarkdownReferenceRename.prepare(bytes: bytes, atUTF8Offset: 3, newName: "updated", parser: parser)
+        let document = parser.parse(bytes: changed.source)
+        #expect(Footnotes.Index(document).notes.first?.references.count == 1)
+        #expect(DocumentServices(document).references().value?.filter { !$0.isDefinition }.count == 2)
+        #expect(String(decoding: changed.source, as: UTF8.self).contains("[^n]: See [inside][updated]."))
+        #expect(try changed.fix.applying(to: bytes) == changed.source)
+    }
     private let parser = MarkdownParser(collectSyntaxDetails: true)
     @Test func explicitCollapsedShortcutAndImagesPreserveVisibleLabels() throws {
         let source = "[old]: /target\n\n[text][old] [old][] [old] ![old]\n"

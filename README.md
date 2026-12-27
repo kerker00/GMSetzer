@@ -32,6 +32,14 @@ PRs #109–117 were reviewed and merged under explicit owner delegation.
 Published 1.5.0 does not contain these additions; release qualification and a
 future published native tag precede consumer default adoption.
 
+The source-only 1.6 candidate gathers these merged APIs and PRs #119–120. See
+[candidate notes](Docs/Releases/1.6.0.md) and
+[preparation gates](Docs/Plans/release-1.6-editor-apis.md). It is unpublished;
+the stable release remains 1.5.0.
+
+Candidate rename guards also preserve explicitly selected footnotes in mixed
+link documents while retaining strict semantic validation.
+
 The portable-filename development package adds an opt-in `portable` setting to
 `file-name-characters`. It checks every logical path component while retaining
 the existing default behavior; see [contract](Docs/Plans/portable-file-names.md).

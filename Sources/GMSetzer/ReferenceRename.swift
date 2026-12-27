@@ -1,6 +1,13 @@
 public import SetzerSyntax
 public import SetzerParser
 public import SetzerMarkdown
+import SetzerExtensions
+
+/// Native comparison must admit the same explicitly selected footnote grammar.
+/// Unknown custom syntax continues to refuse through the strict writer.
+func renameWriterOptions(parser: MarkdownParser, flavor: MarkdownWriterOptions.Flavor) -> MarkdownWriterOptions {
+    .init(flavor: flavor, extensions: parser.profile.extensions.contains { $0.identifier == Footnotes.identifier } ? [.footnotes] : [])
+}
 
 public enum ReferenceRenameError: Error, Sendable {
     case invalidName, invalidPosition, ambiguous, collision, unsupported, limited, cancelled, incomplete, semanticChange
@@ -56,7 +63,7 @@ public enum MarkdownReferenceRename {
         let nextResult = DocumentServices(next).references(control: bounded)
         guard nextResult.status == .complete, let nextReferences = nextResult.value,
               nextReferences.filter({ $0.key == newKey }).count == matching.count else { throw ReferenceRenameError.semanticChange }
-        let writer = MarkdownWriter(options: .init(flavor: flavor), mode: .strict,
+        let writer = MarkdownWriter(options: renameWriterOptions(parser: parser, flavor: flavor), mode: .strict,
             limits: .init(maximumInputBytes: 8 << 20, maximumOutputBytes: 8 << 20))
         let before = writer.write(document, cancellation: control.isCancelled), after = writer.write(next, cancellation: control.isCancelled)
         guard !control.isCancelled() else { throw ReferenceRenameError.cancelled }
