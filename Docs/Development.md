@@ -23,6 +23,14 @@ checkpoint summaries. Historical evidence does not qualify changed source.
 
 ## Current state
 
+### Native document navigation facts — dependent feature branch
+
+`DocumentServices.references` exposes native normalized reference identities and
+exact definition/use label segments when syntax details were collected.
+`LintDocumentAnchors.collect` exposes located native heading/explicit/HTML anchors
+using the existing deduplication policy. This is additive development work, not
+published 1.5.0 behavior. See [contract](Plans/document-navigation-facts.md).
+
 ### Checked selected fixes — feature branch
 
 `MarkdownLint.applySelected` validates explicitly selected safe native fixes

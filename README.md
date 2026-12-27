@@ -21,6 +21,10 @@ CommonMark and GitHub Flavored Markdown, safe-default HTML, exact source
 positions and configurable native linting. Eight published library products, no external
 runtime package dependencies, with support for Apple platforms and Linux.
 
+The dependent navigation-facts branch adds native reference components and located
+anchors; see the [development contract](Docs/Plans/document-navigation-facts.md).
+These additions are not part of the published 1.5.0 API.
+
 The current feature branch adds checked selected safe fixes through
 `MarkdownLint.applySelected`; see the [development contract](Docs/Plans/checked-selected-fixes.md).
 This additive API awaits qualification and publication after owner merge.

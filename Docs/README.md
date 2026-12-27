@@ -1,5 +1,9 @@
 # GMSetzer package guide
 
+Development navigation APIs provide normalized reference occurrences with exact
+source segments and located native fragment identifiers; see
+[navigation facts](Plans/document-navigation-facts.md). They await publication.
+
 Development API: `MarkdownLint.applySelected` provides a checked one-round
 safe-fix selection without filesystem effects. See the
 [contract and qualification limits](Plans/checked-selected-fixes.md); this API
