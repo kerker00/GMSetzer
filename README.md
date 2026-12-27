@@ -21,6 +21,10 @@ CommonMark and GitHub Flavored Markdown, safe-default HTML, exact source
 positions and configurable native linting. Eight published library products, no external
 runtime package dependencies, with support for Apple platforms and Linux.
 
+The dependent workspace-destination branch exposes checked native target keys
+and fragments; see [contract](Docs/Plans/workspace-destination-facts.md).
+This development API is not published.
+
 The dependent reference-rename branch adds a checked native refactor that retains
 visible link/image labels; see [contract](Docs/Plans/reference-rename.md). Publication
 and consumer tagged adoption remain separate.

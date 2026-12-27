@@ -23,6 +23,12 @@ checkpoint summaries. Historical evidence does not qualify changed source.
 
 ## Current state
 
+### Native workspace destinations — dependent feature branch
+
+`LintWorkspaceDestination` exposes the existing checked workspace target/fragment
+policy without duplicating semantics in consumers. No I/O or dependency is added.
+See [contract](Plans/workspace-destination-facts.md); publication remains pending.
+
 ### Native reference rename — dependent feature branch
 
 `MarkdownReferenceRename.prepare` returns exact reviewed reference-label edits

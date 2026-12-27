@@ -1,5 +1,9 @@
 # GMSetzer package guide
 
+Development `LintWorkspaceDestination` exposes the checked native logical target
+and fragment policy; see [workspace destinations](Plans/workspace-destination-facts.md).
+This additive API awaits publication.
+
 Development reference rename prepares reviewed exact-byte edits while preserving
 visible labels and checking native semantics; see [reference rename](Plans/reference-rename.md).
 It is not a published 1.5.0 API.
