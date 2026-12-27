@@ -202,7 +202,13 @@ public struct LintConfiguration: Hashable, Sendable {
     }
 
     private static func canonical(_ rule: LintEffectiveRule) -> String {
-        rule.id.rawValue + ":" + severityName(rule.severity) + ":" + LintValue.object(rule.options).canonicalJSON
+        var options = rule.options
+        // The new opt-in gate is a no-op when false. Preserve the existing
+        // filename policy's behavior identity; explicit ordered override steps
+        // above still retain false because it can reset an earlier true value.
+        if rule.profile == .native, rule.id == .fileNameCharacters, options["portable"] == .boolean(false),
+           let legacy = LintObject(options.filter { $0.key != "portable" }) { options = legacy }
+        return rule.id.rawValue + ":" + severityName(rule.severity) + ":" + LintValue.object(options).canonicalJSON
             + (rule.profile == .native ? "" : ":profile=" + rule.profile.rawValue)
             + (rule.whenExtensionsPresent ? ":if-extensions" : "")
     }
