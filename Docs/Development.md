@@ -38,6 +38,14 @@ old refusal is reproduced in the actual editor. The independent public consumer
 now covers twenty API groups, including the new editing APIs and mixed documents.
 Final full-source/platform/CI checks remain in progress.
 
+The first complete main run, CI52168766405 at d6c94a0, rejected the newly added
+disabled portable option in the frozen release configuration identity. It is not
+qualification; remaining jobs were cancelled. The compatibility correction keeps
+the original disabled-policy identity while retaining metadata and meaningful
+ordered false overrides. [The policy contract](Plans/portable-file-names.md#legacy-behavior-identity)
+records the targeted evidence. Frozen cases, validator and budgets remain
+unchanged. A fresh complete six-job run is required at the corrected final main.
+
 ### Footnote occurrence facts — development package
 
 `Footnotes.occurrences(in:control:)` exposes source-backed definitions and resolved

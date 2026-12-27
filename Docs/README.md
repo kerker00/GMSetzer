@@ -23,6 +23,11 @@ reserved device names, forbidden characters and trailing periods/spaces in every
 logical document-path component. Defaults are unchanged; no file is renamed.
 See [portable filename policy](Plans/portable-file-names.md).
 
+With `portable` absent or false, the effective filename policy retains its
+pre-option configuration identity. Metadata still includes the false default.
+True and meaningful ordered false overrides remain distinguishable; this
+compatibility rule does not remove other options from configuration identities.
+
 The [native editing API qualification](Validation/NativeEditorAPIs.md) records
 the tests, DocC/API checks, review correction, completed PR merges and publication
 gates. The development APIs below are merged on main and source-qualified; the
