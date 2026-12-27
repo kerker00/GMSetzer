@@ -32,6 +32,11 @@ cancellation, incomplete parsing and absent source components refuse the whole
 operation. The existing opt-in grammar, numbering and rendering remain unchanged.
 See [contract and qualification scope](Plans/footnote-navigation-facts.md).
 
+At runtime/test source `57b7337`, all 814 tests pass in Debug and Release on
+macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.4. Eight DocC archives and
+the 2,073-declaration frozen API check pass; the Linux Swift 6.2 PR build passes.
+These are branch checks, not publication or exact-final-main release evidence.
+
 ### Portable filename option — development package
 
 The optional `portable` setting on `file-name-characters` checks complete logical

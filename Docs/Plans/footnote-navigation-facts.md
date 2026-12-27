@@ -30,6 +30,12 @@ Seven focused macOS arm64 / Apple Swift 6.4.2 tests pass: first-definition bindi
 unused/duplicate definitions, native Unicode and entity identity, container/CRLF
 and non-BMP byte components, opt-in and protected syntax, missing syntax details,
 all caller budget classes, cancellation, incomplete parsing, missing components
-and the independent occurrence cap. Full macOS/Linux Debug/Release and DocC/API
-results are recorded in the PR before delivery. This API is unpublished; native
-Windows and minimum-Swift release qualification remain separate gates.
+and the independent occurrence cap. All 814 package tests pass in Debug and
+Release on macOS arm64 / Apple Swift 6.4.2 and Linux x86_64 / Swift 6.4.4 at
+runtime/test source `57b7337`. All 652 CommonMark and 672 GFM IDs remain protected.
+Eight DocC archives pass with documentation warnings treated as errors, and the
+frozen API guard accepts 2,073 source declarations across eight modules. The
+Linux Swift 6.2 PR build CI52165255059 passes at that exact source. A relocated
+Linux build cache was rejected by the compiler; the qualifying runs use fresh
+builds. This API is unpublished; native Windows and exact-final-main
+minimum-Swift release qualification remain separate gates.
