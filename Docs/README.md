@@ -1,5 +1,18 @@
 # GMSetzer package guide
 
+The [native editing API qualification](Validation/NativeEditorAPIs.md) records
+the final branch tests, DocC/API checks, review correction and publication gates.
+The development APIs below are implemented and branch-qualified; the published
+1.5.0 tag does not contain them.
+
+Changed workspace selected-fix candidates require refreshed caller navigation
+source/line locations; document-wide locations remain valid. See
+[workspace-aware selected fixes](Plans/workspace-selected-fixes.md).
+
+Development checked selected fixes can use a complete supplied workspace while
+preserving configured rules and captured context; see
+[workspace-aware selected fixes](Plans/workspace-selected-fixes.md). Unpublished.
+
 Development `MarkdownDestinationCompletion` provides complete/still-open native
 destination contexts and protected source spelling; see
 [completion context](Plans/destination-completion-context.md). Publication is pending.
