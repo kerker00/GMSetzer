@@ -76,6 +76,79 @@ public enum Footnotes {
             ?? rawLabel(node, kind: referenceKind, role: .inline)
     }
 
+    /// Source-backed occurrence in one supplied immutable snapshot. The native
+    /// key preserves Unicode folding and opaque escape/entity spelling.
+    public struct Occurrence: Sendable {
+        public let key: [UInt8]
+        public let source: SourceRange
+        public let labelRanges: [SourceRange]
+        public let isDefinition: Bool
+        /// First definition in native tree order, including for duplicate definitions.
+        public let definition: SourceRange
+    }
+
+    /// Collects definitions (including unused/duplicate ones) and resolved calls.
+    /// Requires complete parsing and exact syntax details. Does not parse source,
+    /// read files, rename labels or include unresolved literal syntax.
+    ///
+    /// Throws `DocumentServiceIssue` on cancellation, limits, incomplete parsing
+    /// or missing source components; no partial result is returned. Admission is
+    /// capped at 4 MiB, 65,536 nodes, 262,144 tokens, 4,096 occurrences and 4,096
+    /// bytes per raw label, in addition to the caller's smaller operation budgets.
+    public static func occurrences(in document: Document,
+                                   control: DocumentServiceControl = .init()) throws -> [Occurrence] {
+        var budget = try DocumentServiceBudget(control, sourceBytes: document.source.count)
+        guard document.diagnostics.isEmpty else {
+            throw DocumentServiceIssue("footnotes.incompleteParse", "Footnote facts require complete parsing.", status: .incompleteParse)
+        }
+        guard let tokens = document.tokens else {
+            throw DocumentServiceIssue("footnotes.syntaxDetailsRequired", "Footnote facts require syntax details.", status: .unsupported)
+        }
+        guard document.source.count <= 4 << 20, document.nodes.count <= 65_536, tokens.count <= 262_144 else {
+            throw DocumentServiceIssue("limit.footnotes.snapshot", "Footnote snapshot limit reached.", status: .limited)
+        }
+        let definitions = try definitionLookup(document, visit: { node in
+            try budget.visit()
+            if let raw = label(node) {
+                guard raw.utf8.count <= 4096 else {
+                    throw DocumentServiceIssue("limit.footnotes.label", "Footnote label limit reached.", status: .limited)
+                }
+                try budget.step(raw.utf8.count)
+            }
+        }, reserve: { size in try budget.emit(); try budget.write(size) })
+        var labels: [Int: [SourceRange]] = [:]
+        var labelCount = 0
+        for token in tokens {
+            try budget.visit()
+            guard token.role == "footnotes.definition.label" || token.role == "footnotes.reference.label" else { continue }
+            guard labelCount < 4096 else {
+                throw DocumentServiceIssue("limit.footnotes.occurrences", "Footnote occurrence limit reached.", status: .limited)
+            }
+            try budget.emit()
+            labels[token.owner, default: []].append(token.range)
+            labelCount += 1
+        }
+        var result: [Occurrence] = []
+        for (index, node) in document.nodes.enumerated() {
+            try budget.visit()
+            guard let raw = label(node) else { continue }
+            try budget.step(raw.utf8.count)
+            let normalized = InlineDecoding.label(raw)
+            let key = normalized.bytes
+            guard let definition = definitions[normalized] else { continue }
+            let ranges = labels[index] ?? []
+            guard ranges.count == 1, let range = ranges.first, !range.isEmpty,
+                  document.source[range.lowerBound..<range.upperBound].elementsEqual(raw.utf8) else {
+                throw DocumentServiceIssue("footnotes.sourceComponentsRequired", "Footnote label has no exact source components.", status: .unsupported)
+            }
+            try budget.emit(); try budget.write(key.count)
+            result.append(.init(key: key, source: node.range, labelRanges: ranges,
+                isDefinition: node.kind == definitionKind, definition: document.nodes[definition].range))
+        }
+        try budget.check()
+        return result
+    }
+
     private static func rawLabel(_ node: Node, kind: NodeKind, role: NodeRole) -> String? {
         guard case .custom(kind, role, let attributes) = node.data,
               case .string(let raw) = attributes["label"] else { return nil }
@@ -83,12 +156,18 @@ public enum Footnotes {
     }
 
     private static func definitionLookup(_ document: Document) -> [ReferenceLabel: Int] {
+        definitionLookup(document, visit: { _ in }, reserve: { _ in })
+    }
+
+    private static func definitionLookup(_ document: Document, visit: (Node) throws -> Void,
+                                         reserve: (Int) throws -> Void) rethrows -> [ReferenceLabel: Int] {
         var definitions: [ReferenceLabel: Int] = [:]
         var pending = document.children(of: 0).reversed().map { $0 }
         while let index = pending.popLast() {
+            try visit(document.nodes[index])
             if let raw = rawLabel(document.nodes[index], kind: definitionKind, role: .block) {
                 let key = InlineDecoding.label(raw)
-                if definitions[key] == nil { definitions[key] = index }
+                if definitions[key] == nil { try reserve(key.bytes.count); definitions[key] = index }
             }
             pending.append(contentsOf: document.children(of: index).reversed())
         }
