@@ -1,14 +1,29 @@
 # Native editing API branch qualification
 
-This is branch implementation evidence, not publication or release acceptance.
+This record retains pre-merge qualification and the later completed integration.
+It does not establish publication or release acceptance.
 Runtime/test source is `d079c44`; a later documentation-only commit records it.
 Published v1.5.0 remains `37badb66ade5346dc8041032d28e266107e326d2` and does
 not include the APIs below. The development runtime identity stays 1.5.0 until
 the owner's reviewed release workflow chooses/publishes the next identity.
 
+## Review and merge — 27 December 2026
+
+All nine PRs #109–117 are reviewed and merged under explicit owner delegation.
+Dependent PRs were integrated into their original parents before root #109
+reached main at `665119f1cd344999ea1d4d4dea0e1007836788a5`. That full tree equals reviewed leaf 510b3e4;
+runtime/tests remain identical to d079c44. No unaddressed merge blocker remains
+in the reviewed 27 changed paths. The #116 navigation correction is included.
+
+A fresh anonymous HTTPS checkout of 510b3e4 builds on macOS. Existing
+[PR run 52156025909](https://github.com/kerker00/GMSetzer/actions/runs/52156025909)
+passes Linux / Swift 6.2 / build at the same exact leaf; this is not minimum-
+toolchain test or final-main release acceptance. Review/merge identities and
+comments are retained separately in the external review archive.
+
 ## Goals and delivery state
 
-| Goal | In branch code | Executed evidence | Published |
+| Goal | In main code | Executed evidence | Published |
 | --- | --- | --- | --- |
 | Checked selected local safe fixes | Fresh membership, permitted fix index, byte/key/semantic guards and candidate reanalysis | Native tests, including captured workspace context and stale navigation refusal | No |
 | Reusable reference/anchor facts | Native normalized keys, located components and native duplicate-anchor policy | Native source/Unicode/component tests | No |
@@ -26,8 +41,10 @@ Implementation packages are separate owner-reviewed stacked PRs
 [#113](https://github.com/kerker00/GMSetzer/pull/113),
 [#114](https://github.com/kerker00/GMSetzer/pull/114),
 [#115](https://github.com/kerker00/GMSetzer/pull/115) and
-[#116](https://github.com/kerker00/GMSetzer/pull/116). No branch was merged and
-no tag/release/registry publication was created by this task. Assisted commits
+[#116](https://github.com/kerker00/GMSetzer/pull/116), followed by qualification
+record [#117](https://github.com/kerker00/GMSetzer/pull/117). No branch was merged during
+the original qualification phase; the later delegated merges are recorded above.
+No tag/release/registry publication was created by either phase. Assisted commits
 and PR descriptions retain Codex assistance and recognized co-author trailers.
 
 ## Executed qualification
@@ -72,7 +89,7 @@ The earlier optional-preset spelling in the combined-policy test is now explicit
 `LintPreset.none`. No other blocking source finding remained in these reviewed
 slices; this is not approval to publish a release.
 
-The [CLI consumer qualification](https://github.com/kerker00/GMSetzerCLI/blob/docs/lsp-editor-qualification/Docs/Validation/LSPEditorExpansion.md)
+The [CLI consumer qualification](https://github.com/kerker00/GMSetzerCLI/blob/main/Docs/Validation/LSPEditorExpansion.md)
 separately qualifies versioned edits, grants, worker/project
 generations, actual editor application/undo and identity-aware CLI/MCP reports.
 Those application receipts do not add transport/session state or filesystem
@@ -82,9 +99,9 @@ no caller is promised arbitrary Markdown source splicing or atomic file moves.
 
 ## Publication gates and evidence retention
 
-The latest inspected successful native CI51677854616 and release CI51760710954
-cover published v1.5.0 source 37badb6. They do not qualify these new APIs. The owner
-still merges, then the exact final main source must complete minimum-Swift,
+At the qualification checkpoint, successful native CI51677854616 and release
+CI51760710954 covered published v1.5.0 source 37badb6. They do not qualify these
+new APIs. With the delegated merges complete, exact final main must complete minimum-Swift,
 Apple-target, documentation/API and release CI under the normal checklist before
 any tag/publication authorization. Independent exact-published-tag consumers and
 the CLI pin/default enablement follow publication; local-path consumers are not a
@@ -101,3 +118,9 @@ Its per-file SHA-256 manifest verifies; the cross-consumer receipt checker passe
 58 assertions. The linked consumer record distinguishes final evidence from
 superseded failures. This compact record retains executed scope and remaining
 qualification gaps without committing raw execution dumps.
+
+The separate original-PR review/merge ledger, per-PR notes, exact tree/credit
+checks and fresh build evidence are retained in
+`Setzling/.artifacts/lsp-pr-review-2026-12-27.tar.gz`, SHA-256
+`dec63c50a3ba7006b7ec341ca51bb1b918f6918fdd08338cc3c84a155c1ecd65`.
+Later descriptive reconciliation has its own PR; it changes no qualified runtime.

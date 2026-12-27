@@ -1,9 +1,9 @@
 # GMSetzer package guide
 
 The [native editing API qualification](Validation/NativeEditorAPIs.md) records
-the final branch tests, DocC/API checks, review correction and publication gates.
-The development APIs below are implemented and branch-qualified; the published
-1.5.0 tag does not contain them.
+the tests, DocC/API checks, review correction, completed PR merges and publication
+gates. The development APIs below are merged on main and source-qualified; the
+published 1.5.0 tag does not contain them.
 
 Changed workspace selected-fix candidates require refreshed caller navigation
 source/line locations; document-wide locations remain valid. See
