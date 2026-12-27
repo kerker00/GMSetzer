@@ -23,6 +23,21 @@ checkpoint summaries. Historical evidence does not qualify changed source.
 
 ## Current state
 
+### 1.6 — native editing APIs (release preparation)
+
+The candidate gathers merged PRs #109–117 and the reviewed portable-name and
+footnote packages #119–120. [Final-content notes](Releases/1.6.0.md) and a matching
+runtime identity prepare the source-only release. Published 1.5.0 remains
+unchanged. The [preparation contract](Plans/release-1.6-editor-apis.md) separates
+existing branch checks from required exact-final-main qualification, native tag
+authorization, exact-tag clients and later publication. No tag is created here.
+
+The candidate also corrects the strict comparison writer for explicitly selected
+footnotes in core reference/file-link rename. Two focused native tests pass; the
+old refusal is reproduced in the actual editor. The independent public consumer
+now covers twenty API groups, including the new editing APIs and mixed documents.
+Final full-source/platform/CI checks remain in progress.
+
 ### Footnote occurrence facts — development package
 
 `Footnotes.occurrences(in:control:)` exposes source-backed definitions and resolved

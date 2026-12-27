@@ -25,8 +25,9 @@ forbidden suffix characters, parent components, trailing whitespace/periods,
 Unicode and near-miss valid names, no fix generation and unchanged defaults.
 The four focused tests and all 807 package tests pass in Debug and Release on
 macOS arm64 / Apple Swift 6.4.2, including all 652 CommonMark and 672 GFM IDs.
-Linux Debug/Release checks run separately on the existing x86_64 host with Swift
-6.4.4; their completion is recorded in the PR before delivery. No native Windows
+Linux x86_64 / Swift 6.4.4 also passes all 807 tests in Debug and Release at
+runtime/test source `560971f`; [PR #119](https://github.com/kerker00/GMSetzer/pull/119)
+is reviewed and merged. No native Windows
 execution, minimum-Swift qualification or new publication is implied.
 
 Primary specification: [Microsoft filename conventions](https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file#naming-conventions).

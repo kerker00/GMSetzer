@@ -89,7 +89,7 @@ public enum MarkdownFileLinkRename {
                 mapping[Array($0.destination.utf8)].map(DocumentDestinationDecision.replace) ?? .keep
             }
             guard expected.status == .complete, let transformed = expected.value else { throw FileLinkRenameError.unsupported }
-            let writer = MarkdownWriter(options: .init(flavor: flavor), mode: .strict,
+            let writer = MarkdownWriter(options: renameWriterOptions(parser: parser, flavor: flavor), mode: .strict,
                 limits: .init(maximumInputBytes: 8 << 20, maximumOutputBytes: 8 << 20))
             let wanted = writer.write(transformed.document, cancellation: control.isCancelled), actual = writer.write(next, cancellation: control.isCancelled)
             try poll()
