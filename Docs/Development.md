@@ -23,6 +23,16 @@ checkpoint summaries. Historical evidence does not qualify changed source.
 
 ## Current state
 
+### Native editing API branch qualification — 27 December 2026
+
+The [current qualification record](Validation/NativeEditorAPIs.md) consolidates
+the final d079c44 native source, macOS/Linux tests, eight DocC archives, frozen
+API guard and review correction. It supersedes earlier open platform statements
+below only for the checks explicitly executed there; historical counts retain
+their original source scope. The native APIs remain unpublished. Owner merge,
+exact-final-main minimum-toolchain/Apple/release CI and publication are separate
+gates; consumer default enablement follows exact-published-tag qualification.
+
 ### Workspace fix context review correction — dependent branch
 
 Changed selected-fix candidates refuse caller-supplied navigation source/line

@@ -21,6 +21,11 @@ CommonMark and GitHub Flavored Markdown, safe-default HTML, exact source
 positions and configurable native linting. Eight published library products, no external
 runtime package dependencies, with support for Apple platforms and Linux.
 
+The [native editing API qualification](Docs/Validation/NativeEditorAPIs.md)
+consolidates the branch tests, DocC/API checks and review correction. The
+development APIs below are implemented and branch-qualified; owner merge,
+release qualification and publication remain separate gates.
+
 The dependent workspace-fix branch checks local selected fixes in a supplied
 complete workspace; see [contract](Docs/Plans/workspace-selected-fixes.md).
 It preserves configured project rules, refuses stale caller navigation ranges
@@ -48,7 +53,7 @@ These additions are not part of the published 1.5.0 API.
 
 The current feature branch adds checked selected safe fixes through
 `MarkdownLint.applySelected`; see the [development contract](Docs/Plans/checked-selected-fixes.md).
-This additive API awaits qualification and publication after owner merge.
+This additive API awaits release qualification and publication after owner merge.
 
 Developed by **Markus Müller** with assistance from **Claude (Anthropic)**
 and **Codex (OpenAI)**.
