@@ -1,5 +1,10 @@
 # GMSetzer package guide
 
+Development API: `MarkdownLint.applySelected` provides a checked one-round
+safe-fix selection without filesystem effects. See the
+[contract and qualification limits](Plans/checked-selected-fixes.md); this API
+is not available in the published 1.5.0 tag.
+
 This is the current usage and source-contract guide for the library products.
 For requirements, architecture, roadmap, validation and publication, read
 [Development](Development.md). The [DocC catalog](../Sources/GMSetzer/GMSetzer.docc/GMSetzer.md)

@@ -23,6 +23,16 @@ checkpoint summaries. Historical evidence does not qualify changed source.
 
 ## Current state
 
+### Checked selected fixes — feature branch
+
+`MarkdownLint.applySelected` validates explicitly selected safe native fixes
+against a fresh analysis, exact snapshot/key, permitted fix index and native
+semantic comparison. It reparses/reanalyzes the candidate before returning bytes;
+foreign/stale selections, conflicts, incomplete work and snapshot-bound context
+without refresh are refused. This additive consumer-neutral API is not published.
+See [the contract](Plans/checked-selected-fixes.md). Release identity remains 1.5.0;
+consumers need a future published tag before shipping this API.
+
 ### 1.4 — self-contained Markdown output (published)
 
 Merged through [PR #101](https://github.com/kerker00/GMSetzer/pull/101) as
