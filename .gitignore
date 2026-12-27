@@ -13,6 +13,7 @@ __pycache__/
 /Docs/BenchmarkData/
 /Docs/Validation/**
 !/Docs/Validation/archive-index.json
+!/Docs/Validation/NativeEditorAPIs.md
 !/Docs/Validation/L11/
 !/Docs/Validation/L11/reference-ledger.json
 !/Docs/Validation/L11/performance/

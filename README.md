@@ -21,6 +21,40 @@ CommonMark and GitHub Flavored Markdown, safe-default HTML, exact source
 positions and configurable native linting. Eight published library products, no external
 runtime package dependencies, with support for Apple platforms and Linux.
 
+The [native editing API qualification](Docs/Validation/NativeEditorAPIs.md)
+consolidates the branch tests, DocC/API checks and review correction. The
+development APIs below are implemented and branch-qualified; owner merge,
+release qualification and publication remain separate gates.
+
+The dependent workspace-fix branch checks local selected fixes in a supplied
+complete workspace; see [contract](Docs/Plans/workspace-selected-fixes.md).
+It preserves configured project rules, refuses stale caller navigation ranges
+after edits and remains unpublished.
+
+The dependent completion-context branch recognizes native complete/still-open
+destination components; see [contract](Docs/Plans/destination-completion-context.md).
+The source-bound API and replacement spelling helper await publication.
+
+The dependent file-link branch adds checked source-preserving destination edits
+for caller-owned logical file moves; see [contract](Docs/Plans/file-link-rename.md).
+It is unpublished and moves no files.
+
+The dependent workspace-destination branch exposes checked native target keys
+and fragments; see [contract](Docs/Plans/workspace-destination-facts.md).
+This development API is not published.
+
+The dependent reference-rename branch adds a checked native refactor that retains
+visible link/image labels; see [contract](Docs/Plans/reference-rename.md). Publication
+and consumer tagged adoption remain separate.
+
+The dependent navigation-facts branch adds native reference components and located
+anchors; see the [development contract](Docs/Plans/document-navigation-facts.md).
+These additions are not part of the published 1.5.0 API.
+
+The current feature branch adds checked selected safe fixes through
+`MarkdownLint.applySelected`; see the [development contract](Docs/Plans/checked-selected-fixes.md).
+This additive API awaits release qualification and publication after owner merge.
+
 Developed by **Markus Müller** with assistance from **Claude (Anthropic)**
 and **Codex (OpenAI)**.
 

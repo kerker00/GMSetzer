@@ -23,6 +23,76 @@ checkpoint summaries. Historical evidence does not qualify changed source.
 
 ## Current state
 
+### Native editing API branch qualification — 27 December 2026
+
+The [current qualification record](Validation/NativeEditorAPIs.md) consolidates
+the final d079c44 native source, macOS/Linux tests, eight DocC archives, frozen
+API guard and review correction. It supersedes earlier open platform statements
+below only for the checks explicitly executed there; historical counts retain
+their original source scope. The native APIs remain unpublished. Owner merge,
+exact-final-main minimum-toolchain/Apple/release CI and publication are separate
+gates; consumer default enablement follows exact-published-tag qualification.
+
+### Workspace fix context review correction — dependent branch
+
+Changed selected-fix candidates refuse caller-supplied navigation source/line
+coordinates with contextNeedsRefresh. Document-wide navigation remains valid.
+This closes a reproduced stale-coordinate gap in the new workspace-aware API;
+see [contract](Plans/workspace-selected-fixes.md). No source API identity changes.
+
+### Workspace-aware selected fixes — dependent correction
+
+An optional complete supplied workspace keeps project rules available during
+checked local selections. Captured context and original/candidate workspace
+analysis remain authoritative; no configured rule is bypassed. See
+[contract](Plans/workspace-selected-fixes.md). Publication/qualification remain open.
+
+### Native destination completion context — dependent feature branch
+
+Bounded native closing probes admit still-open destination components without
+inventing a second Markdown parser. A native spelling helper protects component
+replacements. See [contract](Plans/destination-completion-context.md); qualification
+and publication remain separate gates.
+
+### Native file link maintenance — dependent feature branch
+
+`MarkdownFileLinkRename.prepare` creates exact destination edits for one logical
+file move, checking candidates against native expected destination-transform
+semantics. No filesystem operation is performed. See [contract](Plans/file-link-rename.md).
+Publication, platform qualification and consumer application checks remain open.
+
+### Native workspace destinations — dependent feature branch
+
+`LintWorkspaceDestination` exposes the existing checked workspace target/fragment
+policy without duplicating semantics in consumers. No I/O or dependency is added.
+See [contract](Plans/workspace-destination-facts.md); publication remains pending.
+
+### Native reference rename — dependent feature branch
+
+`MarkdownReferenceRename.prepare` returns exact reviewed reference-label edits
+and candidate bytes. It preserves shortcut/collapsed visible labels, rejects
+collisions/ambiguity/newly bound literals and verifies canonical strict native
+output before accepting the refactor. See [contract](Plans/reference-rename.md).
+The API is development-only; release identity remains 1.5.0.
+
+### Native document navigation facts — dependent feature branch
+
+`DocumentServices.references` exposes native normalized reference identities and
+exact definition/use label segments when syntax details were collected.
+`LintDocumentAnchors.collect` exposes located native heading/explicit/HTML anchors
+using the existing deduplication policy. This is additive development work, not
+published 1.5.0 behavior. See [contract](Plans/document-navigation-facts.md).
+
+### Checked selected fixes — feature branch
+
+`MarkdownLint.applySelected` validates explicitly selected safe native fixes
+against a fresh analysis, exact snapshot/key, permitted fix index and native
+semantic comparison. It reparses/reanalyzes the candidate before returning bytes;
+foreign/stale selections, conflicts, incomplete work and snapshot-bound context
+without refresh are refused. This additive consumer-neutral API is not published.
+See [the contract](Plans/checked-selected-fixes.md). Release identity remains 1.5.0;
+consumers need a future published tag before shipping this API.
+
 ### 1.4 — self-contained Markdown output (published)
 
 Merged through [PR #101](https://github.com/kerker00/GMSetzer/pull/101) as
