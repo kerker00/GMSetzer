@@ -1,5 +1,9 @@
 # GMSetzer package guide
 
+Development `MarkdownDestinationCompletion` provides complete/still-open native
+destination contexts and protected source spelling; see
+[completion context](Plans/destination-completion-context.md). Publication is pending.
+
 Development `MarkdownFileLinkRename.prepare` maintains parsed Markdown
 destinations through one supplied logical file move, without file I/O; see
 [checked file link maintenance](Plans/file-link-rename.md). Publication is pending.

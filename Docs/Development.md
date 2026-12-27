@@ -23,6 +23,13 @@ checkpoint summaries. Historical evidence does not qualify changed source.
 
 ## Current state
 
+### Native destination completion context — dependent feature branch
+
+Bounded native closing probes admit still-open destination components without
+inventing a second Markdown parser. A native spelling helper protects component
+replacements. See [contract](Plans/destination-completion-context.md); qualification
+and publication remain separate gates.
+
 ### Native file link maintenance — dependent feature branch
 
 `MarkdownFileLinkRename.prepare` creates exact destination edits for one logical
