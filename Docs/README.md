@@ -1,5 +1,11 @@
 # GMSetzer package guide
 
+Development filename checking supports `file-name-characters` option
+`portable: true`, alongside the existing `unicode` option. It rejects documented
+reserved device names, forbidden characters and trailing periods/spaces in every
+logical document-path component. Defaults are unchanged; no file is renamed.
+See [portable filename policy](Plans/portable-file-names.md).
+
 The [native editing API qualification](Validation/NativeEditorAPIs.md) records
 the tests, DocC/API checks, review correction, completed PR merges and publication
 gates. The development APIs below are merged on main and source-qualified; the

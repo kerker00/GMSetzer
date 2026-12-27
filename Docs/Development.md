@@ -23,6 +23,15 @@ checkpoint summaries. Historical evidence does not qualify changed source.
 
 ## Current state
 
+### Portable filename option — development package
+
+The optional `portable` setting on `file-name-characters` checks complete logical
+path components, including suffixes and parents, for documented reserved device
+names, forbidden characters and trailing periods/spaces. Existing default/stem
+behavior remains unchanged. This host-independent policy performs no filesystem
+access or renames and does not qualify a Windows build. See
+[contract and qualification scope](Plans/portable-file-names.md).
+
 ### Native editing APIs — reviewed and merged, 27 December 2026
 
 PRs #109–117 were reviewed and merged under explicit owner delegation, with

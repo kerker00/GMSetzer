@@ -32,6 +32,10 @@ PRs #109–117 were reviewed and merged under explicit owner delegation.
 Published 1.5.0 does not contain these additions; release qualification and a
 future published native tag precede consumer default adoption.
 
+The portable-filename development package adds an opt-in `portable` setting to
+`file-name-characters`. It checks every logical path component while retaining
+the existing default behavior; see [contract](Docs/Plans/portable-file-names.md).
+
 Developed by **Markus Müller** with assistance from **Claude (Anthropic)**
 and **Codex (OpenAI)**.
 
