@@ -42,16 +42,31 @@ No host timing, minimum-runtime or product UI acceptance follows from this API.
 
 ## R1 validation checkpoint
 
-On 31 December 2026, macOS arm64 / Apple Swift 6.4.2 passes ten focused
-`SourceEditingTests`, including the 36 old/new heading-level combinations,
-full-snapshot stale rejection, no-op, task/grammar protection, Unicode/CRLF and
-exact source/output/node-visit bounds. Eight DocC catalogs build and the frozen
-source API guard passes at 2,081 declarations. The final body-only optional
-lookup cleanup does not change the checked public declarations.
+Qualification on 31 December 2026 uses runtime/test commit
+`d8e5e065b15a182399f1dcc8274351d4c2f7cb1e`, including the unterminated-EOF
+caret correction. Later qualification documentation does not change that source.
 
-PowerG5 / Linux x86_64 / Swift 6.4.4 builds the same source with `swift build -j 1`.
-No Linux runtime tests or complete Debug/Release suites are claimed by this
-checkpoint; those longer runs are now owner-authorized and being completed. Minimum-Swift
-PR checks, final release clients and integrated 1.7 acceptance remain open.
-Logs remain outside Git. No baseline, existing parser behavior, version identity
-or release tag was changed. This checkpoint is suitable for a draft PR only.
+| Platform / toolchain | Executed result |
+| --- | --- |
+| macOS arm64 / Apple Swift 6.4.2 | `swift test` and `swift test -c release`: 828 tests pass per configuration (15 specification harness tests, 812 parser/library tests and one independent extension-HTML test) |
+| PowerG5 / Linux x86_64 / Swift 6.4.4 | `swift test -j 1` and `swift test -j 1 -c release`: the same 828 tests pass per configuration |
+| Linux / minimum Swift 6.2.0 | [PR CI 52971787977](https://github.com/kerker00/GMSetzer/actions/runs/52971787977) builds ordinary and instrumented library modules; this lane does not run tests |
+
+Every completed full suite retains all 652 CommonMark and 672 GFM examples.
+The ten focused `SourceEditingTests` include the 36 old/new heading-level
+combinations, stale-source rejection, no-op, task/grammar protection,
+Unicode/CRLF, EOF/empty-line separation and exact source/output/node-visit bounds.
+All eight DocC archives build with documentation warnings treated as errors;
+the unchanged frozen source API guard passes at 2,081 declarations.
+
+The Linux transfer archive was verified before extraction (SHA-256
+`206f473edb1d7f725cb35ffee77c128add85e3349c89b71819d31d28f61dac26`).
+Builds use an isolated directory and one job on the shared PowerG5 host.
+PiPi is not reachable over its existing SSH alias, so this checkpoint adds no
+Linux ARM64 evidence. No network or host configuration was changed.
+Raw logs and their hash manifest remain in ignored `.artifacts/source-edit-1.7/`.
+No protected baseline, existing parser behavior, runtime dependency, version
+identity or release tag changed. Final release clients, minimum-toolchain full
+test qualification and integrated R2–R6 acceptance remain open; R1 is not 1.7
+release acceptance. [PR #123](https://github.com/kerker00/GMSetzer/pull/123)
+contains this R1 package for owner review and merge.

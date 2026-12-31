@@ -761,11 +761,18 @@ The first PR does not constitute a complete 1.7 release. No 1.7 tag is created.
 ### 1.7 R1 branch checkpoint — 31 December 2026
 
 `feature/1.7-source-edit-foundation` implements snapshot-bound plans and initial
-ATX heading/task commands. Ten focused macOS tests pass, eight DocC catalogs
-build and the unchanged frozen API guard passes at 2,081 declarations. Linux
-x86_64 / Swift 6.4.4 builds with one job on the shared existing host. Complete
-macOS/Linux Debug/Release tests are owner-authorized and in progress; no full
-runtime or 1.7 release acceptance is claimed. See [contract](SourceEditing.md).
+ATX heading/task commands in [PR #123](https://github.com/kerker00/GMSetzer/pull/123).
+Runtime/test commit `d8e5e065b15a182399f1dcc8274351d4c2f7cb1e` passes all
+828 tests in both Debug and Release on macOS arm64 / Apple Swift 6.4.2 and
+PowerG5 Linux x86_64 / Swift 6.4.4 (one build job). Every configuration retains
+652 CommonMark and 672 GFM examples; ten new command tests cover the 36 heading
+level combinations, stale snapshots, boundaries, grammar and resource limits.
+Eight DocC archives build and the unchanged frozen API guard passes at 2,081
+declarations. The minimum Swift 6.2 Linux ordinary/instrumented PR build passes
+([CI 52971787977](https://github.com/kerker00/GMSetzer/actions/runs/52971787977));
+that lane is build-only. PiPi is unreachable, so no current Linux ARM64 result
+is claimed. Final minimum-toolchain test/release-client checks and integrated
+R2–R6 acceptance remain open. See [contract and evidence](SourceEditing.md).
 
 
 ### Later — reusable document extensions
