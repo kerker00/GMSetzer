@@ -779,21 +779,26 @@ declarations. The minimum Swift 6.2 Linux ordinary/instrumented PR build passes
 that lane is build-only. Final minimum-toolchain test/release-client checks and
 integrated R2–R6 acceptance remain open. See [contract and evidence](SourceEditing.md).
 
-### 1.7 R2 inline commands — implementation under qualification
+### 1.7 R2 inline commands — qualified branch, pending owner review
 
 `feature/1.7-inline-source-edits` adds snapshot-bound apply/remove/toggle for
 emphasis, strong, strikethrough and code spans. Exact selection admission,
 candidate wrapper/code validation and linked-tree semantic comparison protect
 unrelated content and reference keys/forms, including equal-URL retargeting.
 Code removal escapes its literal rather than activating its Markdown source.
-Thirty focused macOS tests pass, all eight DocC archives build and the unchanged
-frozen API guard passes at 2,095 declarations. Complete native Debug/Release
-suites and minimum Swift are being qualified; no benchmark,
-consumer UI or final release result is claimed. The
+Runtime/test commit `a93ba7dd8a0f19613856c6366fe61cfea70b41ab` in
+[PR #124](https://github.com/kerker00/GMSetzer/pull/124) passes all 858 tests per
+configuration in Debug and Release on Mac arm64 / Apple Swift 6.4.2, PowerG5
+Linux x86_64 / Swift 6.4.4 and PiPi Linux aarch64 / Swift 6.4.2 / 16 KiB pages.
+Each configuration retains all 652 CommonMark and 672 GFM IDs. Thirty focused
+public-API regressions, all eight DocC builds and the unchanged frozen API guard
+at 2,095 declarations pass. The minimum Swift 6.2 Linux ordinary/instrumented
+[PR build](https://github.com/kerker00/GMSetzer/actions/runs/53003114596) passes;
+this lane is build-only. Subsequent qualification prose does not change the
+tested runtime/fixtures. No benchmark, consumer UI or final release result is claimed. The
 [contract](SourceEditing.md#inline-formatting-r2) records all unsupported contexts
 and cumulative budgets. Lists, tables, TOC and integrated 1.7 acceptance remain
-required. The post-R1 descriptive merge reconciliation is included in this PR
-because automatic approval rejected a separate default-branch documentation push.
+required. The post-R1 descriptive merge reconciliation is included in the PR.
 
 
 ### Later — reusable document extensions

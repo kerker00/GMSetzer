@@ -8,8 +8,8 @@ is complete. Published 1.6.0 remains immutable and the consumer baseline.
 
 R1 is merged through [PR #123](https://github.com/kerker00/GMSetzer/pull/123)
 at `a8f983c831a571b2362a3ea0d12964f22ced31bd`. R2 inline commands are implemented
-on `feature/1.7-inline-source-edits` and under qualification;
-the remaining R2–R6 packages are still required for 1.7.
+and qualified in [PR #124](https://github.com/kerker00/GMSetzer/pull/124), pending
+owner review/merge. R3–R6 remain required for 1.7.
 
 ## Required release scope and delivery order
 

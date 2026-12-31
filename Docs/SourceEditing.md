@@ -119,16 +119,39 @@ shape/work admission before recursive payload equality. Cancellation or any limi
 returns no applicable partial plan. Synchronous parsing and trusted callbacks
 retain the size-admission/trust boundary above; these are not CPU/RSS deadlines.
 
-### R2 validation in progress
+### R2 qualification — 31 December 2026
 
-Thirty focused tests pass on macOS arm64 / Apple Swift 6.4.2, including native
+Runtime/test commit `a93ba7dd8a0f19613856c6366fe61cfea70b41ab` in
+[PR #124](https://github.com/kerker00/GMSetzer/pull/124) is qualified below.
+Later qualification documentation does not change the tested source/fixtures.
+
+| Platform / toolchain | Complete Debug and Release result |
+| --- | --- |
+| macOS arm64 / Apple Swift 6.4.2 | `swift test` and `swift test -c release`: 858 tests per configuration |
+| PowerG5 / Linux x86_64 / Swift 6.4.4 | `swift test -j 1` and `swift test -j 1 -c release`: 858 tests per configuration |
+| PiPi / Linux aarch64 / Debian 13.7 / Swift 6.4.2 / 16 KiB pages | Same single-job commands: 858 tests per configuration |
+
+Each configuration passes 15 specification harness tests, 842 parser/library
+tests and one independent extension-HTML test, retaining every protected
+652 CommonMark / 672 GFM example. Thirty focused public-API tests include native
 reference retargeting with equal URLs, alternate delimiters, escaping/entities,
 Unicode/BOM/CRLF, whitespace/backticks, code literal preservation, missing facts,
 reordered storage, cancellation and exact attribute-depth/source bounds.
 All eight DocC archives build with documentation warnings treated as errors, and
-the unchanged frozen API guard passes at 2,095 declarations. Full Debug/Release
-suites on Mac/PowerG5/PiPi and minimum-Swift builds remain in progress. This branch
-is not final 1.7 acceptance.
+the unchanged frozen API guard passes at 2,095 declarations. The
+[minimum Swift 6.2 Linux PR build](https://github.com/kerker00/GMSetzer/actions/runs/53003114596)
+passes ordinary and instrumented modules; it runs no tests. Source archive
+SHA-256 `8af133f318df1ad3ac8b6fe70bd8a8035bc0d1ba4720b2e121c05a2f9d894717`
+was verified before extraction on both existing Linux hosts. Builds use isolated
+task directories and one job; PiPi's source comes only from the Mac, preserving
+Internet isolation. No installs, GUI tests, new environments or network/host
+configuration changes were made.
+
+Raw logs, the source and evidence archive, and a verified hash manifest remain
+in ignored `.artifacts/source-edit-1.7-R2/`. No spec/API baseline, parser default,
+runtime dependency, version identity or release tag changed. Minimum-toolchain
+full tests, fresh release clients and integrated R3–R6 acceptance remain open;
+qualified R2 is not a complete or published 1.7 release. Owner review/merge is pending.
 
 ## R1 validation checkpoint
 

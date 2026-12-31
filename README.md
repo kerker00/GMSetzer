@@ -61,9 +61,10 @@ caller-controlled links/images. CLI I/O and OCR remain separate adapters.
 
 The owner selected all four families for one 1.7 release. The first work package,
 [PR #123](https://github.com/kerker00/GMSetzer/pull/123), is merged and adds
-snapshot-bound heading/task edit plans. R2 on `feature/1.7-inline-source-edits`
-adds validated emphasis, strong, strikethrough and code-span actions; full branch
-qualification is in progress. Lists, tables, TOC and integrated qualification
+snapshot-bound heading/task edit plans. R2 in
+[PR #124](https://github.com/kerker00/GMSetzer/pull/124) adds validated emphasis,
+strong, strikethrough and code-span actions. Its Debug/Release suites pass on
+Mac and Linux x86_64/ARM64; owner review and merge are pending. Lists, tables, TOC and integrated qualification
 remain open. See the [release plan](Docs/Plans/release-1.7-source-editing.md)
 and [working source-edit contract](Docs/SourceEditing.md). Published 1.6.0 remains
 the stable release; this development work is not a complete or published 1.7.
