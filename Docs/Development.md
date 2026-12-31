@@ -748,18 +748,25 @@ published. See the [release record](Validation/Release/1.6.0.md).
 This finishes native prerequisites for consumers' first editor-server delivery;
 consumers still own tagged adoption, distribution and UI acceptance.
 
-### Proposed 1.7 — source-preserving command edits
+### 1.7 — editing, lists, tables and TOC (selected; implementation started)
 
-The [next editing plan](Plans/release-1.7-source-editing.md) proposes a bounded
-edit contract plus source-preserving heading/task actions and a qualified subset
-of inline formatting. The existing source-free 1.5 transformations are retained;
-the new work addresses exact original-byte edits, selection mapping, protected
-content and deliberately requested semantic changes. No implementation or new
-public API is claimed by this plan.
+Owner decision, 31 December 2026: deliver source-preserving commands, list
+comfort, table tools and a TOC generator together in 1.7. The
+[delivery plan](Plans/release-1.7-source-editing.md) separates six reviewable
+packages, not releases. R1 implements snapshot-bound plans and initial ATX
+heading/task actions on `feature/1.7-source-edit-foundation`. Inline commands,
+lists, tables, TOC and integrated release acceptance remain required and open.
+The first PR does not constitute a complete 1.7 release. No 1.7 tag is created.
 
-Follow-on candidates are list continuation/indentation, table structure/actions
-and generated TOC/numbering edits. Those remain independent, separately accepted
-packages. More syntax or an architecture rewrite does not block this work.
+### 1.7 R1 branch checkpoint — 31 December 2026
+
+`feature/1.7-source-edit-foundation` implements snapshot-bound plans and initial
+ATX heading/task commands. Nine focused macOS tests pass, eight DocC catalogs
+build and the unchanged frozen API guard passes at 2,081 declarations. Linux
+x86_64 / Swift 6.4.4 builds with one job on the shared existing host. Complete
+macOS/Linux Debug/Release tests await the requested long-run approval; no full
+runtime or 1.7 release acceptance is claimed. See [contract](SourceEditing.md).
+
 
 ### Later — reusable document extensions
 
