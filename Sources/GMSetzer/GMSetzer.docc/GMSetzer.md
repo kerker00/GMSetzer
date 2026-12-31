@@ -58,3 +58,10 @@ input snapshot; direct plan application remains atomic.
 - ``LintFixAllIssue``
 - ``LintFixAllIssueCode``
 - ``LintFixRound``
+
+### Snapshot-bound source commands (1.7 development)
+- <doc:SourceEditing>
+- ``MarkdownSourceEdit``
+- ``MarkdownSourceEditPlan``
+- ``MarkdownInlineStyle``
+- ``MarkdownInlineEditAction``

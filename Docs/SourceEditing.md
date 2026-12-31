@@ -1,8 +1,9 @@
 # Snapshot-bound source commands (1.7 development)
 
 The first 1.7 package implements `MarkdownSourceEdit.headingLevel` and
-`MarkdownSourceEdit.toggleTask`. This is development code, not published 1.6.
-The remaining required inline/list/table/TOC packages are tracked in the
+`MarkdownSourceEdit.toggleTask`. R2 adds `MarkdownSourceEdit.inlineFormat` on
+`feature/1.7-inline-source-edits`. This is development code, not published 1.6.
+The remaining required list/table/TOC packages are tracked in the
 [1.7 plan](Plans/release-1.7-source-editing.md).
 
 ```swift
@@ -21,7 +22,7 @@ is GFM with syntax details. Nested construct lookup selects the smallest matchin
 node at the caret; unrelated prose/code and unsupported Setext conversion refuse.
 
 Plans expose original-byte edits, original affected construct and resulting
-collapsed caret selection. Applying checks the entire source, not merely edited
+UTF-8 selection (a collapsed caret for heading/task actions). Applying checks the entire source, not merely edited
 bytes. A same-level heading is a valid no-op but remains snapshot-bound. Only
 the namespace's validated commands can create a plan; there is no unchecked
 public plan constructor. A later host configuration or revision change must also
@@ -34,11 +35,100 @@ semantic edit leave the whole meaning unchanged. Original bytes outside the
 edits remain exact, including BOM, line endings and closing heading markers.
 
 Controls bound input, output, aggregate visits, entries and logical work. The hard
-input/output ceiling is 8 MiB; defaults are 200,000 visits, 4,096 entries, 8 MiB
-output and 32 Mi work units. Source validation, token visits and candidate checks
+source/candidate ceiling is 8 MiB; defaults are 200,000 visits, 4,096 entries, 8 MiB
+output and 32 Mi work units for heading/task actions. Inline defaults below
+also account for the richer comparison facts. Source validation, token visits and candidate checks
 charge work; synchronous parser work is admitted by input size, not preempted by
 a wall-clock timer. Limits/cancellation throw before an applicable plan escapes.
 No host timing, minimum-runtime or product UI acceptance follows from this API.
+
+## Inline formatting (R2)
+
+```swift
+let original = Array("word".utf8)
+let plan = try MarkdownSourceEdit.inlineFormat(
+    bytes: original, selection: SourceRange(0, 4), style: .strong)
+let candidate = try plan.applying(to: original) // **word**
+// plan.selection is SourceRange(2, 6), selecting the resulting content.
+```
+
+`MarkdownInlineStyle` provides `.emphasis`, `.strong`, `.strikethrough` and
+`.code`. `MarkdownInlineEditAction` provides `.apply`, `.remove` and the default
+`.toggle`. Unknown raw identities refuse. Apply is a bound no-op for a selection
+already inside the requested style. Remove is a bound no-op only when no matching
+style is present; mixed removal does not silently succeed. A no-op keeps the
+requested selection. Removing/toggling an existing style requires the complete
+source construct or its complete inner content. Partial removal does not expand
+to neighboring content or split a format implicitly.
+
+Selections are nonempty validated UTF-8 ranges within one native paragraph,
+heading or table cell. The command admits complete inline children and independently
+decodable text boundaries, including inside explicit link labels and formatting
+containers. It refuses cuts through escapes/entities, partial links/images/code,
+empty/cross-block selections, raw HTML, code blocks and selected custom payloads.
+Plain paragraph soft/hard breaks can participate. New wrapping refuses projected
+quote/list continuation prefixes or other discontinuous source; existing full
+construct removal can preserve such prefixes through exact marker deletions.
+Unrelated optional payloads remain in the comparison. Strikethrough requires its
+actual selected GFM extension; no command changes the supplied parser profile.
+Every inline command requires collected syntax details. Missing required native
+marker/reference facts refuse even if a transform returned a collected empty table.
+
+Emphasis/strong try asterisk spelling first, then underscores, accepting only
+the exact requested wrapper and unchanged remaining semantics. Strikethrough
+inserts two tildes; removing an existing native single-tilde spelling is supported.
+Unicode edge whitespace stays outside new emphasis/strong/strike markers, and
+the result selects their non-whitespace content. All-whitespace requests for
+these styles refuse. An odd terminal backslash is doubled when required to keep
+its literal meaning. A boundary whose outside escape prevents both spellings
+refuses. Wrapping normally emits two insertions, removing a non-code format two
+marker deletions; unaffected original content is not rewritten.
+
+Code application makes the selected **source spelling** literal, rather than
+decoding Markdown escapes/entities first. Its fence is one backtick longer than
+the longest selected run. Padding separates edge backticks and compensates for
+CommonMark's one-space trimming without dropping requested spaces. All-space
+content remains valid. Existing code-span line-break normalization (CR/LF/CRLF
+to spaces) and NUL replacement are explicit code semantics; original line-ending
+bytes are retained by wrapping. A table profile that changes that literal
+interpretation, such as escaped-pipe preprocessing, can cause a bounded refusal.
+
+Code removal replaces the complete span with an escaped spelling of its native
+literal. ASCII punctuation is escaped and leading/trailing whitespace encoded
+as character references. This preserves literal text instead of activating links,
+HTML, emphasis or GFM autolinks that were inside code. The resulting selection
+covers that escaped source spelling. Ordinary word-only code removal needs no
+escapes. Command toggles need not recover earlier byte spelling; host undo does.
+
+Before/after validation follows linked tree order, independently of flat node
+storage. It coalesces adjacent text, removes only the declared format wrapper or
+replaces only an admitted exact code slice with a comparison hole. All remaining
+node payloads/topology, custom fallbacks and native reference keys/forms stay
+equal. Equal destinations are insufficient: changing a shortcut/collapsed label
+to another definition with the same URL refuses. Code application additionally
+requires an exact candidate code node and the declared literal; removal must
+produce the same literal text with no newly activated structure.
+
+Inline controls default to 200,000 aggregate node visits, 200,000 intermediate/
+result records, 64 MiB aggregate copied/decoded/produced bytes and 128 Mi logical
+work units. Candidate source still has the independent 8 MiB hard ceiling.
+Decoding size is charged before text materialization; tokens, text partitions,
+semantic streams, payloads, candidate construction and repeated spelling attempts
+share the budget. Custom attribute comparisons have a depth ceiling of 64, with
+shape/work admission before recursive payload equality. Cancellation or any limit
+returns no applicable partial plan. Synchronous parsing and trusted callbacks
+retain the size-admission/trust boundary above; these are not CPU/RSS deadlines.
+
+### R2 validation in progress
+
+Thirty focused tests pass on macOS arm64 / Apple Swift 6.4.2, including native
+reference retargeting with equal URLs, alternate delimiters, escaping/entities,
+Unicode/BOM/CRLF, whitespace/backticks, code literal preservation, missing facts,
+reordered storage, cancellation and exact attribute-depth/source bounds.
+All eight DocC archives build with documentation warnings treated as errors, and
+the unchanged frozen API guard passes at 2,095 declarations. Full Debug/Release
+suites on Mac/PowerG5/PiPi and minimum-Swift builds remain in progress. This branch
+is not final 1.7 acceptance.
 
 ## R1 validation checkpoint
 

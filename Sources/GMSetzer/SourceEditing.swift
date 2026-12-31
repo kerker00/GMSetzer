@@ -11,13 +11,20 @@ public struct MarkdownSourceEditPlan: Sendable {
     public let edits: [SuggestedEdit]
     /// Original construct admitted by the command.
     public let affectedRange: SourceRange
-    /// Collapsed UTF-8 caret in the resulting source, not a UTF-16 position.
+    /// Resulting UTF-8 selection, not UTF-16 coordinates. Heading/task actions
+    /// collapse it to a caret; inline actions select their resulting content.
     public let selection: SourceRange
 
     fileprivate init(original: [UInt8], candidate: [UInt8], edits: [SuggestedEdit],
                      affectedRange: SourceRange, caret: Int) {
         self.original = original; self.candidate = candidate; self.edits = edits
         self.affectedRange = affectedRange; self.selection = .init(caret, caret)
+    }
+
+    internal init(original: [UInt8], candidate: [UInt8], edits: [SuggestedEdit],
+                  affectedRange: SourceRange, selection: SourceRange) {
+        self.original = original; self.candidate = candidate; self.edits = edits
+        self.affectedRange = affectedRange; self.selection = selection
     }
 
     /// Rejects any changed source, including changes outside the edited span.
