@@ -1,5 +1,10 @@
 # GMSetzer package guide
 
+Development 1.7 selects source commands, lists, tables and TOC in one release.
+The first branch adds [snapshot-bound heading/task plans](SourceEditing.md);
+the remaining packages and final acceptance are open. Published 1.6.0 below
+remains the stable consumer baseline.
+
 GMSetzer 1.6.0 is the published stable source-only release, including native
 editing APIs, portable filename policy and footnote facts. See
 [release notes](Releases/1.6.0.md) and the

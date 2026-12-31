@@ -1,23 +1,52 @@
-# Proposed 1.7: source-preserving command edits
+# GMSetzer 1.7: editing, lists, tables and TOC
 
-Status: **proposal, 31 December 2026**. GMSetzer 1.6.0 is published. This document
-selects a possible next direction; it does not add APIs, start implementation,
-change grammar defaults or commit to a release date. Public names remain subject
-to the first package's API review.
+Status: **owner-selected scope; implementation started, 31 December 2026**.
+The owner selected all four feature families for a single 1.7 release. Separate
+PRs make the work reviewable; they are not separate feature releases. No 1.7 tag
+or publication is implied until every required package and integrated acceptance
+is complete. Published 1.6.0 remains immutable and the consumer baseline.
 
-## Goal and first useful delivery
+## Required release scope and delivery order
 
-Prepare explicit, bounded Markdown edits that change a requested construct while
-preserving unrelated source spelling. An application should be able to request
-formatting or a structural edit without reconstructing Markdown semantics or
-serializing the whole document. Native commands own grammar and exact edits;
-consumers own scheduling, version stamps, files, presentation and undo.
+| PR package | Required 1.7 content | Completion condition |
+| --- | --- | --- |
+| R1 | Snapshot-bound edit foundation, heading/task actions | Native exact-byte plans, stale-source guards, semantic validation and regression tests |
+| R2 | Inline editing | Emphasis, strong, strikethrough and code-span actions with precise selection/escaping/protected-context policies |
+| R3 | List editing | Continuation, leaving empty list/quote items, indentation/outdentation and ordered renumbering with resulting caret |
+| R4 | Table editing | Native cell grid/navigation, row/column insertion/deletion/movement and alignment, preserving escaped/code/overflow cells |
+| R5 | TOC generator | Headings and native anchor policy, levels/exclusions, Markdown generation and explicit managed-region update |
+| R6 | Integrated 1.7 acceptance | Cross-feature cases, public clients, protected corpora/API/DocC, platform checks and final release gates |
 
-The proposed 1.7 scope is one source-edit contract, ATX heading-level and existing
-GFM task-marker actions, plus a qualified subset of emphasis, strong,
-strikethrough and code-span wrapping/unwrapping. Unsupported contexts refuse
-explicitly. Complete list editing, table actions, fenced/math wrapping, generated
-content and more syntax are separate packages.
+CSV/TSV construction, table sorting, section numbering, wiki syntax and fenced/math
+wrapping remain separate candidates; they were not part of the selected three
+numbered milestones and TOC generator. Required selected functionality cannot be
+silently dropped because it is difficult. Unsupported source contexts require
+explicit documented policy and acceptance; narrower context support is not a
+claim that an entire required family is implemented.
+
+Each package has code, meaningful tests and documentation on its active normal
+checkout branch. The owner is notified when a PR is ready and merges the PRs.
+Full 1.7 completion is reported only after R1–R6, not after the first PR.
+Server/GUI integration is owned by consumers and does not change library ownership.
+
+## R1 working contract
+
+`MarkdownSourceEdit` prepares heading/task actions from source bytes, a UTF-8
+caret and an explicit parser profile. `MarkdownSourceEditPlan` exposes exact
+edits, original affected range and a resulting collapsed UTF-8 selection; applying
+a plan checks the entire original snapshot, including untouched regions. Only
+validated commands can construct plans. Same-level headings return a bound no-op.
+ATX headings and existing parsed GFM task items are the first commands; Setext
+conversion and arbitrary prose-to-task creation are not implicitly guessed.
+The candidate is reparsed and all node payloads and topology compared, allowing
+only the requested heading level or task state to differ. Hosts own configuration
+revision validation, permission, scheduling, UTF-16 conversion and undo.
+
+The first implementation uses an 8 MiB hard source/output ceiling and configurable
+`DocumentServiceControl`: default 200,000 aggregate node visits, 4,096 entries,
+8 MiB output and 32 Mi logical work units. Source validation, token traversal,
+result construction and reparse comparison have bounded admission/checkpoints;
+parsing remains synchronous and these are not CPU/RSS/deadline guarantees.
 
 ## Existing foundations and actual gap
 
@@ -83,7 +112,7 @@ library history stack. A second formatting command need not reconstruct a prior
 marker spelling that is no longer present; exact undo and semantic toggle cycles
 are different properties.
 
-## Ordered work packages
+## Editing-family subpackages (within R1/R2)
 
 | Package | Deliverable | Required acceptance |
 | --- | --- | --- |
@@ -150,26 +179,24 @@ conservative parallelism; interactive GUI acceptance remains a consumer task.
 Long tests/benchmarks and new environments retain their normal approval rules.
 No new benchmark or throughput claim is authorized by this proposal.
 
-## Follow-on candidates
+## Remaining 1.7 families and later candidates
 
 | Candidate | User-visible value | Native scope and prerequisite |
 | --- | --- | --- |
-| List editing, possible 1.8 | Continue lists/quotes, leave an empty item, indent/outdent and renumber | CommonMark container facts, tabs/lazy continuation/loose lists, pure edit plus resulting caret; keystroke timing belongs to hosts |
-| Table editing, possible 1.9 | Cell navigation and row/column insert/delete/move/alignment | Source-mapped GFM grid, escaped pipes/code spans, overflow/hidden cells, preserved source outside the table and existing native display-width policy |
-| Generated TOC and section numbering | Update a document's outline region and numbering without rewriting the document | Reuse actual heading/anchor/generated-region semantics; define managed region, dialect, exclusions and impact on anchors first |
+| List editing, required R3 | Continue lists/quotes, leave an empty item, indent/outdent and renumber | CommonMark container facts, tabs/lazy continuation/loose lists, pure edit plus resulting caret; keystroke timing belongs to hosts |
+| Table editing, required R4 | Cell navigation and row/column insert/delete/move/alignment | Source-mapped GFM grid, escaped pipes/code spans, overflow/hidden cells, preserved source outside the table and existing native display-width policy |
+| Generated TOC (required R5); numbering later | Update a document's outline region and numbering without rewriting the document | Reuse actual heading/anchor/generated-region semantics; define managed region, dialect, exclusions and impact on anchors first |
 | Source-preserving link refactors | Inline/reference conversion and definition organization | Existing native identities, ambiguity handling and requested semantic delta; do not broaden 1.6 rename silently |
 | Renderer/clipboard qualification | Reliable source mapping and supported clipboard HTML | Verify existing hooks/maps/conversion first, add APIs only for reproduced gaps |
 | Wiki links and embeds | Note/project navigation | Separate opt-in syntax and resolution/content policy; no native filesystem crawl or implicit resource fetch |
 
-The versions above express a possible sequence, not approved feature scope or
-dates. CSV/TSV construction, table sorting and generated-region updates can be
-split further. Public TOC helpers may precede a larger table package if their
-contract is sufficiently small. A full P2 editing catalogue is not claimed by 1.7.
+All R1–R5 families above are required in 1.7. Their PR order may change with
+prerequisites, not their release assignment. CSV/TSV, sorting and numbering remain
+additional candidates. A full downstream P2 catalogue is not claimed by 1.7.
 
 ## Delivery rule
 
-Consumers can adopt published 1.6 now; this proposal is not another prerequisite
-for their first delivery. Select the initial 1.7 scope before implementation,
-then complete one concrete package with its acceptance before expanding the
-catalogue. Native facts and edit planning belong here; session authority,
+Consumers can adopt published 1.6 now; the selected 1.7 work is not another
+prerequisite for their first delivery. Complete every selected family with its
+acceptance before declaring 1.7 ready. Native facts and edit planning belong here; session authority,
 transport, UI, file writes/moves and application undo remain outside.
