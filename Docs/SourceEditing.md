@@ -50,7 +50,8 @@ caret correction. Later qualification documentation does not change that source.
 | --- | --- |
 | macOS arm64 / Apple Swift 6.4.2 | `swift test` and `swift test -c release`: 828 tests pass per configuration (15 specification harness tests, 812 parser/library tests and one independent extension-HTML test) |
 | PowerG5 / Linux x86_64 / Swift 6.4.4 | `swift test -j 1` and `swift test -j 1 -c release`: the same 828 tests pass per configuration |
-| Linux / minimum Swift 6.2.0 | [PR CI 52971787977](https://github.com/kerker00/GMSetzer/actions/runs/52971787977) builds ordinary and instrumented library modules; this lane does not run tests |
+| PiPi / Linux aarch64 / Debian 13.7 / Swift 6.4.2 / 16 KiB pages | `swift test -j 1` and `swift test -j 1 -c release`: the same 828 tests pass per configuration |
+| Linux x86_64 / minimum Swift 6.2.0 | [PR CI 52971787977](https://github.com/kerker00/GMSetzer/actions/runs/52971787977) builds ordinary and instrumented library modules; this lane does not run tests |
 
 Every completed full suite retains all 652 CommonMark and 672 GFM examples.
 The ten focused `SourceEditingTests` include the 36 old/new heading-level
@@ -61,10 +62,11 @@ the unchanged frozen source API guard passes at 2,081 declarations.
 
 The Linux transfer archive was verified before extraction (SHA-256
 `206f473edb1d7f725cb35ffee77c128add85e3349c89b71819d31d28f61dac26`).
-Builds use an isolated directory and one job on the shared PowerG5 host.
-PiPi is not reachable over its existing SSH alias, so this checkpoint adds no
-Linux ARM64 evidence. No network or host configuration was changed.
-Raw logs and their hash manifest remain in ignored `.artifacts/source-edit-1.7/`.
+Linux builds use isolated directories and one job on each existing host.
+PiPi's sources came only from the Mac, preserving its Internet isolation.
+No installations, GUI tests, new environments or network/host configuration
+changes were required. Raw logs, the original and additional ARM64 evidence
+archives, and their hash manifest remain in ignored `.artifacts/source-edit-1.7/`.
 No protected baseline, existing parser behavior, runtime dependency, version
 identity or release tag changed. Final release clients, minimum-toolchain full
 test qualification and integrated R2–R6 acceptance remain open; R1 is not 1.7
