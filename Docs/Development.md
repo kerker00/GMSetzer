@@ -754,14 +754,17 @@ Owner decision, 31 December 2026: deliver source-preserving commands, list
 comfort, table tools and a TOC generator together in 1.7. The
 [delivery plan](Plans/release-1.7-source-editing.md) separates six reviewable
 packages, not releases. R1 implements snapshot-bound plans and initial ATX
-heading/task actions on `feature/1.7-source-edit-foundation`. Inline commands,
+heading/task actions, merged through [PR #123](https://github.com/kerker00/GMSetzer/pull/123)
+at `a8f983c831a571b2362a3ea0d12964f22ced31bd`. Inline commands,
 lists, tables, TOC and integrated release acceptance remain required and open.
 The first PR does not constitute a complete 1.7 release. No 1.7 tag is created.
 
-### 1.7 R1 branch checkpoint — 31 December 2026
+### 1.7 R1 qualification and merge — 31 December 2026
 
-`feature/1.7-source-edit-foundation` implements snapshot-bound plans and initial
-ATX heading/task commands in [PR #123](https://github.com/kerker00/GMSetzer/pull/123).
+Snapshot-bound plans and initial ATX heading/task commands are merged in
+[PR #123](https://github.com/kerker00/GMSetzer/pull/123). The merge tree matches
+the qualified branch tip; its local/remote branch was removed after containment
+and dependent-PR checks. R2 inline commands are next.
 Runtime/test commit `d8e5e065b15a182399f1dcc8274351d4c2f7cb1e` passes all
 828 tests in both Debug and Release on macOS arm64 / Apple Swift 6.4.2,
 PowerG5 Linux x86_64 / Swift 6.4.4 and PiPi Linux aarch64 / Debian 13.7 /

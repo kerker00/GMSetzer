@@ -71,4 +71,5 @@ No protected baseline, existing parser behavior, runtime dependency, version
 identity or release tag changed. Final release clients, minimum-toolchain full
 test qualification and integrated R2–R6 acceptance remain open; R1 is not 1.7
 release acceptance. [PR #123](https://github.com/kerker00/GMSetzer/pull/123)
-contains this R1 package for owner review and merge.
+merged this R1 package at `a8f983c831a571b2362a3ea0d12964f22ced31bd`;
+its tree matches the qualified branch tip.

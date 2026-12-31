@@ -59,11 +59,12 @@ caller-controlled links/images. CLI I/O and OCR remain separate adapters.
 
 ### 1.7 development: editing, lists, tables and TOC
 
-The owner selected all four families for one 1.7 release. The first work package
-adds snapshot-bound heading/task edit plans; inline commands, lists, tables, TOC
+The owner selected all four families for one 1.7 release. The first work package,
+[PR #123](https://github.com/kerker00/GMSetzer/pull/123), is merged and adds
+snapshot-bound heading/task edit plans; inline commands, lists, tables, TOC
 and integrated qualification remain open. See the [release plan](Docs/Plans/release-1.7-source-editing.md)
 and [working source-edit contract](Docs/SourceEditing.md). Published 1.6.0 remains
-the stable release; this branch is not a complete or published 1.7.
+the stable release; development on main is not a complete or published 1.7.
 
 
 ## Quickstart
