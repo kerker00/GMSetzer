@@ -80,4 +80,17 @@ import Testing
         }
     }
 
+    @Test func caretAtUnterminatedEndIsAdmittedButNextEmptyLineIsNot() throws {
+        let heading = Array("# 😀".utf8)
+        let plan = try MarkdownSourceEdit.headingLevel(bytes: heading, atUTF8Offset: heading.count, level: 2)
+        #expect(try plan.applying(to: heading) == Array("## 😀".utf8))
+        #expect(plan.selection == SourceRange(heading.count + 1, heading.count + 1))
+        let task = Array("- [ ] a".utf8)
+        #expect(try MarkdownSourceEdit.toggleTask(bytes: task, atUTF8Offset: task.count).applying(to: task) == Array("- [x] a".utf8))
+        for source in ["# title\n", "# title\r\n"] {
+            let bytes = Array(source.utf8)
+            #expect(throws: DocumentServiceIssue.self) { try MarkdownSourceEdit.headingLevel(bytes: bytes, atUTF8Offset: bytes.count, level: 2) }
+        }
+    }
+
 }

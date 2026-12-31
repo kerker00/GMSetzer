@@ -11,7 +11,9 @@ let plan = try MarkdownSourceEdit.headingLevel(bytes: original, atUTF8Offset: 4,
 let candidate = try plan.applying(to: original)
 ```
 
-Offsets are original UTF-8 boundaries, not UTF-16 columns. Non-BMP scalar and
+Offsets are original UTF-8 boundaries, not UTF-16 columns. A terminal caret
+on an unterminated construct is admitted; an empty line after a trailing
+LF/CRLF does not select the previous construct. Non-BMP scalar and
 CRLF interiors refuse. Only parsed ATX headings and existing GFM task items are
 admitted; task commands require collected syntax details. A commonMark parser
 without task syntax does not gain it through the command. The default profile
@@ -40,7 +42,7 @@ No host timing, minimum-runtime or product UI acceptance follows from this API.
 
 ## R1 validation checkpoint
 
-On 31 December 2026, macOS arm64 / Apple Swift 6.4.2 passes nine focused
+On 31 December 2026, macOS arm64 / Apple Swift 6.4.2 passes ten focused
 `SourceEditingTests`, including the 36 old/new heading-level combinations,
 full-snapshot stale rejection, no-op, task/grammar protection, Unicode/CRLF and
 exact source/output/node-visit bounds. Eight DocC catalogs build and the frozen
@@ -49,7 +51,7 @@ lookup cleanup does not change the checked public declarations.
 
 PowerG5 / Linux x86_64 / Swift 6.4.4 builds the same source with `swift build -j 1`.
 No Linux runtime tests or complete Debug/Release suites are claimed by this
-checkpoint; those longer runs await the requested owner approval. Minimum-Swift
+checkpoint; those longer runs are now owner-authorized and being completed. Minimum-Swift
 PR checks, final release clients and integrated 1.7 acceptance remain open.
 Logs remain outside Git. No baseline, existing parser behavior, version identity
 or release tag was changed. This checkpoint is suitable for a draft PR only.

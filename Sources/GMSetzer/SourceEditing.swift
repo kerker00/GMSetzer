@@ -72,9 +72,11 @@ public enum MarkdownSourceEdit {
         let document = parser.parse(bytes: bytes)
         guard document.diagnostics.isEmpty else { throw issue("incompleteParse", "A complete parse is required.") }
         var target: Int?
+        let terminalCaret = offset == bytes.count && bytes.last != 10 && bytes.last != 13
         for (i, node) in document.nodes.enumerated() {
             try budget.visit()
-            guard node.range.lowerBound <= offset, offset < node.range.upperBound else { continue }
+            guard node.range.lowerBound <= offset,
+                  offset < node.range.upperBound || terminalCaret && offset == node.range.upperBound else { continue }
             let matches: Bool
             switch (command, node.data) {
             case (.heading, .heading), (.task, .taskListItem): matches = true

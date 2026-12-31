@@ -761,10 +761,10 @@ The first PR does not constitute a complete 1.7 release. No 1.7 tag is created.
 ### 1.7 R1 branch checkpoint — 31 December 2026
 
 `feature/1.7-source-edit-foundation` implements snapshot-bound plans and initial
-ATX heading/task commands. Nine focused macOS tests pass, eight DocC catalogs
+ATX heading/task commands. Ten focused macOS tests pass, eight DocC catalogs
 build and the unchanged frozen API guard passes at 2,081 declarations. Linux
 x86_64 / Swift 6.4.4 builds with one job on the shared existing host. Complete
-macOS/Linux Debug/Release tests await the requested long-run approval; no full
+macOS/Linux Debug/Release tests are owner-authorized and in progress; no full
 runtime or 1.7 release acceptance is claimed. See [contract](SourceEditing.md).
 
 
