@@ -1,5 +1,10 @@
 # Native editing API branch qualification
 
+**Publication follow-up, 31 December 2026:** these APIs now ship in
+[GMSetzer 1.6.0](Release/1.6.0.md), with complete exact-main and tagged-consumer
+qualification. The tables and runtime identity below retain their historical
+branch-checkpoint scope; they are not the current publication verdict.
+
 This record retains pre-merge qualification and the later completed integration.
 It does not establish publication or release acceptance.
 Runtime/test source is `d079c44`; a later documentation-only commit records it.

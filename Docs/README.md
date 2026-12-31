@@ -1,23 +1,23 @@
 # GMSetzer package guide
 
-The source-only 1.6 candidate gathers the merged native editing APIs, portable
-filename policy and footnote facts. It is not published; existing 1.5.0 installation
-examples continue to identify the stable release. See
-[candidate notes](Releases/1.6.0.md) and [release gates](Plans/release-1.6-editor-apis.md).
+GMSetzer 1.6.0 is the published stable source-only release, including native
+editing APIs, portable filename policy and footnote facts. See
+[release notes](Releases/1.6.0.md) and the
+[exact-source release record](Validation/Release/1.6.0.md).
 
-Checked core reference/file-link rename in the candidate carries an explicitly
+Checked core reference/file-link rename carries an explicitly
 selected footnote parser profile into its strict comparison writer. Mixed
 documents retain footnote binding and definition-body links; unknown custom
 syntax continues to refuse. This does not enable footnotes in default grammars.
 
-`Footnotes.occurrences(in:control:)` in the development package provides native
+`Footnotes.occurrences(in:control:)` in 1.6 provides native
 normalized keys, exact label components and first-definition source ranges.
 It requires complete parsing with syntax details and returns no partial results
 after a limit, cancellation or unsupported source spelling. Ordinary CommonMark
 and GFM parsing remain unchanged; footnotes are opt-in. See the
 [footnote fact contract](Plans/footnote-navigation-facts.md).
 
-Development filename checking supports `file-name-characters` option
+Filename checking in 1.6 supports `file-name-characters` option
 `portable: true`, alongside the existing `unicode` option. It rejects documented
 reserved device names, forbidden characters and trailing periods/spaces in every
 logical document-path component. Defaults are unchanged; no file is renamed.
@@ -30,41 +30,41 @@ compatibility rule does not remove other options from configuration identities.
 
 The [native editing API qualification](Validation/NativeEditorAPIs.md) records
 the tests, DocC/API checks, review correction, completed PR merges and publication
-gates. The development APIs below are merged on main and source-qualified; the
-published 1.5.0 tag does not contain them.
+gates at their historical checkpoint. The APIs below are published in 1.6.0;
+its final-main, tagged-consumer and archive evidence is in the release record.
 
 Changed workspace selected-fix candidates require refreshed caller navigation
 source/line locations; document-wide locations remain valid. See
 [workspace-aware selected fixes](Plans/workspace-selected-fixes.md).
 
-Development checked selected fixes can use a complete supplied workspace while
+Checked selected fixes can use a complete supplied workspace while
 preserving configured rules and captured context; see
-[workspace-aware selected fixes](Plans/workspace-selected-fixes.md). Unpublished.
+[workspace-aware selected fixes](Plans/workspace-selected-fixes.md). Published in 1.6.0.
 
-Development `MarkdownDestinationCompletion` provides complete/still-open native
+`MarkdownDestinationCompletion` provides complete/still-open native
 destination contexts and protected source spelling; see
-[completion context](Plans/destination-completion-context.md). Publication is pending.
+[completion context](Plans/destination-completion-context.md). Published in 1.6.0.
 
-Development `MarkdownFileLinkRename.prepare` maintains parsed Markdown
+`MarkdownFileLinkRename.prepare` maintains parsed Markdown
 destinations through one supplied logical file move, without file I/O; see
-[checked file link maintenance](Plans/file-link-rename.md). Publication is pending.
+[checked file link maintenance](Plans/file-link-rename.md). Published in 1.6.0.
 
-Development `LintWorkspaceDestination` exposes the checked native logical target
+`LintWorkspaceDestination` exposes the checked native logical target
 and fragment policy; see [workspace destinations](Plans/workspace-destination-facts.md).
-This additive API awaits publication.
+This additive API is published in 1.6.0.
 
-Development reference rename prepares reviewed exact-byte edits while preserving
+Reference rename prepares reviewed exact-byte edits while preserving
 visible labels and checking native semantics; see [reference rename](Plans/reference-rename.md).
-It is not a published 1.5.0 API.
+Published in 1.6.0.
 
-Development navigation APIs provide normalized reference occurrences with exact
+Navigation APIs provide normalized reference occurrences with exact
 source segments and located native fragment identifiers; see
-[navigation facts](Plans/document-navigation-facts.md). They await publication.
+[navigation facts](Plans/document-navigation-facts.md). Published in 1.6.0.
 
-Development API: `MarkdownLint.applySelected` provides a checked one-round
+`MarkdownLint.applySelected` provides a checked one-round
 safe-fix selection without filesystem effects. See the
 [contract and qualification limits](Plans/checked-selected-fixes.md); this API
-is not available in the published 1.5.0 tag.
+is published in 1.6.0.
 
 This is the current usage and source-contract guide for the library products.
 For requirements, architecture, roadmap, validation and publication, read
@@ -150,8 +150,8 @@ visionOS 2; Linux is supported. The package has no runtime dependencies.
 `1.0.0` builds natively on Linux x86_64 and aarch64 (Ubuntu 24.04, CachyOS,
 Debian 13 on Raspberry Pi 5); see the [native build record](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/Release/1.0.0.md#native-platform-builds-after-publication-23-november-2026).
 GMSetzer `1.0.0` was the first stable source release. This guide describes the
-published 1.5 API and preserved 1.x contracts; see [published releases](https://github.com/kerker00/GMSetzer/releases)
-for available versions, the [1.5 notes](Releases/1.5.0.md), and the
+published 1.6 API and preserved 1.x contracts; see [published releases](https://github.com/kerker00/GMSetzer/releases)
+for available versions, the [1.6 notes](Releases/1.6.0.md), and the
 [release decision](Plans/release-1.1-readiness.md). Public execution is synchronous;
 unmet performance targets and partial large-prose reports are documented.
 Internal parallel prototypes are not a supported API.
@@ -160,10 +160,10 @@ from release publication.
 The [1.2 document-services plan](Plans/release-1.2-document-services.md) records
 the delivered scope; examples below also retain the existing 1.x contracts.
 
-GMSetzer 1.5.0 is published; depend on the tagged 1.x series:
+GMSetzer 1.6.0 is published; depend on the tagged 1.x series:
 
 ```swift
-.package(url: "https://github.com/kerker00/GMSetzer.git", from: "1.5.0")
+.package(url: "https://github.com/kerker00/GMSetzer.git", from: "1.6.0")
 ```
 
 Select `.product(name: "GMSetzer", package: "GMSetzer")` for the umbrella

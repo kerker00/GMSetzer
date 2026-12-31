@@ -21,41 +21,30 @@ CommonMark and GitHub Flavored Markdown, safe-default HTML, exact source
 positions and configurable native linting. Eight published library products, no external
 runtime package dependencies, with support for Apple platforms and Linux.
 
-Unreleased APIs on `main` add checked selected local/workspace lint fixes,
-native reference and located-anchor facts, checked reference/file-link rename
-and complete/still-open destination completion. These operations remain
-consumer-neutral and perform no file or network I/O. See the
-[native editing API qualification](Docs/Validation/NativeEditorAPIs.md) for
-contracts, macOS/Linux evidence and remaining release gates.
+**GMSetzer 1.6.0 is published.** See the
+[stable release](https://github.com/kerker00/GMSetzer/releases/tag/v1.6.0),
+[1.6 notes](Docs/Releases/1.6.0.md) and
+[verified release record](Docs/Validation/Release/1.6.0.md).
 
-PRs #109–117 were reviewed and merged under explicit owner delegation.
-Published 1.5.0 does not contain these additions; release qualification and a
-future published native tag precede consumer default adoption.
+**New in 1.6:** checked selected local/workspace lint fixes, native reference and
+located-anchor facts, checked reference/file-link rename and complete/still-open
+destination completion. The native editing APIs perform no file or network I/O;
+consumers own their buffers, transactions and permission model.
+Checked rename also preserves explicitly selected footnotes in mixed documents.
 
-The source-only 1.6 candidate gathers these merged APIs and PRs #119–120. See
-[candidate notes](Docs/Releases/1.6.0.md) and
-[preparation gates](Docs/Plans/release-1.6-editor-apis.md). It is unpublished;
-the stable release remains 1.5.0.
-
-Candidate rename guards also preserve explicitly selected footnotes in mixed
-link documents while retaining strict semantic validation.
-
-The portable-filename development package adds an opt-in `portable` setting to
+The portable-filename policy adds an opt-in `portable` setting to
 `file-name-characters`. It checks every logical path component while retaining
 the existing default behavior; see [contract](Docs/Plans/portable-file-names.md).
 The disabled policy also preserves its previous effective configuration identity.
 
-Native footnote development APIs expose bounded, source-backed occurrences and
+Native footnote APIs expose bounded, source-backed occurrences and
 first-definition binding through `Footnotes.occurrences(in:control:)`. This
 read-only API reuses the opt-in grammar; see [contract](Docs/Plans/footnote-navigation-facts.md).
 
 Developed by **Markus Müller** with assistance from **Claude (Anthropic)**
 and **Codex (OpenAI)**.
 
-**GMSetzer 1.5.0 is published.** See the [stable release](https://github.com/kerker00/GMSetzer/releases/tag/v1.5.0),
-[1.5 notes](Docs/Releases/1.5.0.md) and [verified release record](Docs/Validation/Release/1.5.0.md).
-
-**New in 1.5:** bounded source-free copy/heading/destination plans, ordered
+**Retained from 1.5:** bounded source-free copy/heading/destination plans, ordered
 combination with footnote reconciliation and explicit metadata policies, and
 standalone native-extension HTML. See the [transformation contracts](Docs/DocumentTransformations.md).
 
@@ -72,10 +61,10 @@ caller-controlled links/images. CLI I/O and OCR remain separate adapters.
 
 ### Installation
 
-Use Swift Package Manager with the published `1.5.0` release:
+Use Swift Package Manager with the published `1.6.0` release:
 
 ```swift
-.package(url: "https://github.com/kerker00/GMSetzer.git", from: "1.5.0")
+.package(url: "https://github.com/kerker00/GMSetzer.git", from: "1.6.0")
 ```
 
 Add `.product(name: "GMSetzer", package: "GMSetzer")` to your target.
@@ -97,10 +86,10 @@ let html = HTMLRenderer().render(document)
 | --- | --- |
 | Swift | 6.2 or later |
 | Apple deployment floors | macOS 15 · iOS 18 · visionOS 2 |
-| Linux | Current 1.5 qualification on x86_64; [1.0 also verified aarch64](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/Release/1.0.0.md#native-platform-builds-after-publication-23-november-2026) |
+| Linux | Current 1.6 qualification on x86_64; [1.0 also verified aarch64](https://github.com/kerker00/GMSetzer/blob/f8f44e492940a114744400166130ff2c3b3c6700/Docs/Validation/Release/1.0.0.md#native-platform-builds-after-publication-23-november-2026) |
 
 Declared deployment floors and SDK builds are separate from minimum-OS/device
-runtime proof. See the [release checks](Docs/Validation/Release/1.5.0.md) and
+runtime proof. See the [release checks](Docs/Validation/Release/1.6.0.md) and
 [1.x source-compatibility policy](Docs/README.md#source-compatibility).
 
 ## Features
@@ -197,8 +186,8 @@ and the [release decision](Docs/Plans/release-1.1-readiness.md).
 
 ## Documentation
 
-[Package guide](Docs/README.md) · [1.5 release notes](Docs/Releases/1.5.0.md) ·
-[Release checks](Docs/Validation/Release/1.5.0.md) · [Development and roadmap](Docs/Development.md)
+[Package guide](Docs/README.md) · [1.6 release notes](Docs/Releases/1.6.0.md) ·
+[Release checks](Docs/Validation/Release/1.6.0.md) · [Development and roadmap](Docs/Development.md)
 
 ### GMSetzer 1.2 — portable document services
 

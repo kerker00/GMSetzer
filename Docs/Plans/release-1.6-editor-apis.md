@@ -1,5 +1,9 @@
 # 1.6 source-only release preparation
 
+**Completed, 31 December 2026:** [1.6.0 is published](../Validation/Release/1.6.0.md).
+The following preparation contract retains its original sequence and gates.
+The tag remains at `b7818a9`; consumer default adoption is separately scoped.
+
 The candidate gathers merged native editor APIs (#109–117), portable filename
 policy (#119) and footnote occurrence facts (#120). It adds final
 [1.6 notes](../Releases/1.6.0.md) and a matching runtime identity. Published 1.5.0

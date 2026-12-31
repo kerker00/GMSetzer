@@ -23,20 +23,27 @@ checkpoint summaries. Historical evidence does not qualify changed source.
 
 ## Current state
 
-### 1.6 — native editing APIs (release preparation)
+### 1.6 — native editing APIs (published)
 
-The candidate gathers merged PRs #109–117 and the reviewed portable-name and
-footnote packages #119–120. [Final-content notes](Releases/1.6.0.md) and a matching
-runtime identity prepare the source-only release. Published 1.5.0 remains
-unchanged. The [preparation contract](Plans/release-1.6-editor-apis.md) separates
-existing branch checks from required exact-final-main qualification, native tag
-authorization, exact-tag clients and later publication. No tag is created here.
+**Published stable source-only release:** [GMSetzer 1.6.0](https://github.com/kerker00/GMSetzer/releases/tag/v1.6.0)
+at `2026-12-31T12:38:45Z`. Immutable tag `v1.6.0` targets
+`b7818a97388040030f2a728f9aad5e6bdd0c02fd`. The release gathers merged
+native editing APIs, portable-name policy, footnote facts and the checked rename
+correction. See [final notes](Releases/1.6.0.md) and the
+[verified release record](Validation/Release/1.6.0.md).
 
-The candidate also corrects the strict comparison writer for explicitly selected
+Exact-main CI52172367643 passes all six jobs and required steps in attempt 1;
+tagged Release52959136812 passes both platforms' exact-version consumers and
+draft preparation. An additional fresh anonymous HTTPS consumer passes twenty
+API groups in Debug and Release. Both public source archives match all 538
+regular files at the tag; final public readback verifies notes, stable flags,
+zero uploaded assets and latest selection. Earlier release tags are unchanged.
+
+The release also corrects the strict comparison writer for explicitly selected
 footnotes in core reference/file-link rename. Two focused native tests pass; the
 old refusal is reproduced in the actual editor. The independent public consumer
 now covers twenty API groups, including the new editing APIs and mixed documents.
-Final full-source/platform/CI checks remain in progress.
+Final release checks are complete; consumer dependency adoption remains separate.
 
 The first complete main run, CI52168766405 at d6c94a0, rejected the newly added
 disabled portable option in the frozen release configuration identity. It is not
@@ -44,9 +51,9 @@ qualification; remaining jobs were cancelled. The compatibility correction keeps
 the original disabled-policy identity while retaining metadata and meaningful
 ordered false overrides. [The policy contract](Plans/portable-file-names.md#legacy-behavior-identity)
 records the targeted evidence. Frozen cases, validator and budgets remain
-unchanged. A fresh complete six-job run is required at the corrected final main.
+unchanged. The fresh complete six-job run at `b7818a9` qualifies the correction.
 
-### Footnote occurrence facts — development package
+### Footnote occurrence facts — published in 1.6.0
 
 `Footnotes.occurrences(in:control:)` exposes source-backed definitions and resolved
 calls with native normalized byte keys and first-definition binding. It shares
@@ -60,7 +67,7 @@ macOS arm64 / Swift 6.4.2 and Linux x86_64 / Swift 6.4.4. Eight DocC archives an
 the 2,073-declaration frozen API check pass; the Linux Swift 6.2 PR build passes.
 These are branch checks, not publication or exact-final-main release evidence.
 
-### Portable filename option — development package
+### Portable filename option — published in 1.6.0
 
 The optional `portable` setting on `file-name-characters` checks complete logical
 path components, including suffixes and parents, for documented reserved device
@@ -95,9 +102,10 @@ anonymous-checkout build and an existing Linux Swift 6.2 PR build at 510b3e4.
 Earlier package plans retain their historical source counts and open checks;
 the current record supersedes them only for the checks explicitly executed.
 
-Published v1.5.0 remains unchanged and excludes these additions. Exact-final-main
-minimum-toolchain tests, Apple-target and release qualification, publication
-authorization and exact-tag consumer adoption remain separate gates.
+Published v1.5.0 remains unchanged and excludes these additions. The final-main,
+minimum-toolchain, Apple-target, tagged-consumer and publication gates have since
+completed for 1.6.0; see its release record above. Consumer pin/default adoption
+remains each consumer's separately reviewed work.
 
 ### 1.4 — self-contained Markdown output (published)
 
@@ -110,8 +118,8 @@ matching reparsing verifies payloads and references. Source-free metadata is
 supported; source-backed selection/provenance contracts and CommonMark/GFM
 writer defaults remain unchanged. The old writer initializer is preserved.
 
-1.4.0 was the previous stable source-only release. The current published
-release and runtime identity are 1.5.0; see the release record below.
+1.4.0 preceded the 1.5 document-transform release. The current stable release
+and runtime identity are 1.6.0; the older checks below retain their original scope.
 Exact-main CI51435959080 passes all six jobs at `f495f51`; the immutable tag
 retains that source. The first automatic tag run fails on checkout/annotated-tag
 ref collision. Corrected manual tagged CI51442338527 passes the same live main
@@ -707,8 +715,9 @@ with exact original-byte provenance and a defined safe HTML policy. Use custom
 nodes; adding cases to existing public enums is outside the minor-release policy.
 
 The [historical release implementation plans](Releases/DevelopmentRoadmapHistory.md)
-retain the 1.0–1.4 roadmap, native-lint proposal and checkpoint gates. The active
-1.5 milestone below is published; later work remains a set of proposals.
+retain the 1.0–1.4 roadmap, native-lint proposal and checkpoint gates. Releases
+through 1.6 are published. The next proposed focus is source-preserving editing;
+its scope and release labels remain proposals until selected.
 
 <a id="15--validated-document-transformations-merged-unreleased"></a>
 
@@ -731,7 +740,28 @@ Final-main qualification, tagged checks and publication are complete; see the
 HTML and later scan adapters can use the same cleanup path; OCR/PDF decoding and resource I/O stay
 in adapters. Source-splice editing requires a separate invalidation contract.
 
-### 1.6 and later — reusable document extensions
+### 1.6 — native editor facts and checked edits (published)
+
+Bounded selected safe fixes, navigation/completion facts, checked reference/file
+rename, opt-in footnote facts and portable logical filename checking are
+published. See the [release record](Validation/Release/1.6.0.md).
+This finishes native prerequisites for consumers' first editor-server delivery;
+consumers still own tagged adoption, distribution and UI acceptance.
+
+### Proposed 1.7 — source-preserving command edits
+
+The [next editing plan](Plans/release-1.7-source-editing.md) proposes a bounded
+edit contract plus source-preserving heading/task actions and a qualified subset
+of inline formatting. The existing source-free 1.5 transformations are retained;
+the new work addresses exact original-byte edits, selection mapping, protected
+content and deliberately requested semantic changes. No implementation or new
+public API is claimed by this plan.
+
+Follow-on candidates are list continuation/indentation, table structure/actions
+and generated TOC/numbering edits. Those remain independent, separately accepted
+packages. More syntax or an architecture rewrite does not block this work.
+
+### Later — reusable document extensions
 
 Further structures need demonstrated use cases and separate acceptance.
 Candidates include attributed/fenced containers, block directives with named
