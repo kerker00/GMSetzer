@@ -113,13 +113,50 @@ plan, owns UTF-16 conversion, permissions, scheduling, IME handling and undo,
 and applies one accepted plan atomically. Even no-op plans check the entire
 original source snapshot. The library performs no filesystem/network/UI work.
 
-## Qualification checkpoint — 1 January 2027
+## Qualification — 1 January 2027
 
-All 24 focused public-API tests pass on macOS arm64 / Apple Swift 6.4.2.
-Fixtures cover continuation/exit, tasks/quotes, nested/lazy/loose items,
-ordered interruption, subtree ownership, tabs/code payloads, leading zeros,
-marker growth, references, parser profiles, missing/inconsistent native facts,
-reordered node storage, BOM/Unicode/CRLF, stale snapshots, cancellation and
-resource limits. Complete native Debug/Release suites, DocC/API checks and the
-minimum-toolchain PR build are pending; no performance, GUI or release acceptance
-is claimed. Tables, TOC and integrated 1.7 acceptance remain open.
+Runtime/test commit `a8987c80cf6d148ea63c2f02a1d5c3fd9cd3131d` in
+[PR #125](https://github.com/kerker00/GMSetzer/pull/125) has the evidence below.
+Later documentation does not change the tested source or fixtures.
+
+| Platform / toolchain | Verified complete suite result |
+| --- | --- |
+| macOS arm64 / Apple Swift 6.4.2 | `swift test` and `swift test -c release`: 882 tests per configuration |
+| PowerG5 / Linux x86_64 / Swift 6.4.4 | `swift test -j 1` and `swift test -j 1 -c release`: 882 tests per configuration |
+| PiPi / Linux aarch64 / Debian 13.7 / Swift 6.4.2 / 16 KiB pages | Debug: 882 tests. Release started; final status/log unavailable after laboratory connection loss |
+
+Each verified configuration passes 15 spec-harness tests, 866 parser/library
+tests and one independent extension-HTML test, retaining every protected
+652 CommonMark and 672 GFM ID. The 24 focused public-API tests cover
+continuation/exit, tasks/quotes, nested/lazy/loose items, ordered interruption,
+subtree ownership, tabs/code payloads, leading zeros, marker growth, references,
+parser profiles, missing/inconsistent native facts, reordered node storage,
+BOM/Unicode/CRLF, stale snapshots, cancellation and resource limits. Exact-caret
+regressions ensure a renumbered marker's caret does not move onto its inserted
+separator. Earlier checkpoints are retained as superseded records.
+
+All eight DocC archives build with warnings treated as errors, and the unchanged
+frozen API guard passes at 2,103 declarations. The
+[minimum Swift 6.2 Linux PR build](https://github.com/kerker00/GMSetzer/actions/runs/53170025280)
+passes ordinary and instrumented modules for this runtime commit; it runs no tests.
+Source archive SHA-256
+`ae41300f26da7f1d3e1cd21d25dcd72c5f426298bb9a8fb15240f23ec05d8fc7`
+was checked before applying the archive on both existing Linux hosts. Only changed
+files were written in the isolated task directories; full tests still execute.
+PiPi's sources come from the Mac, preserving its intentional Internet isolation.
+Existing Swift backtrace-protection warnings are retained in its raw logs. No
+host/network configuration, installs, GUI tests or new environments were involved.
+
+**ARM64 Release remains unconfirmed.** The detached task may have completed,
+but loss of the physical laboratory connection prevents collecting its final
+status and log. After restoring that connection, collect the existing task's
+result and rerun only if needed. No passing result is inferred from launch,
+Debug success or another architecture's Release success.
+
+Raw logs, source/evidence archive and a verified hash manifest remain in ignored
+`.artifacts/source-edit-1.7-R3/`. No spec/API baseline, parser default, runtime
+dependency, version identity or release tag changed. ARM64 Release,
+minimum-toolchain full tests, fresh release clients, tables, TOC and integrated
+1.7 acceptance remain open. No performance, consumer UI or complete release
+acceptance is claimed. The PR is ready for code review; owner review/merge is
+pending.

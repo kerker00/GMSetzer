@@ -10,8 +10,9 @@ R1 is merged through [PR #123](https://github.com/kerker00/GMSetzer/pull/123)
 at `a8f983c831a571b2362a3ea0d12964f22ced31bd`. R2 inline commands are merged
 through [PR #124](https://github.com/kerker00/GMSetzer/pull/124) at
 `f2483f3a5a4bd27fcc5763b601ee5c5b901c3788`. R3 list commands are implemented on
-`feature/1.7-list-source-edits`, currently under qualification; see the
-[command contract](../ListEditing.md). R4–R6 remain required for 1.7.
+`feature/1.7-list-source-edits`, ready for owner review in
+[PR #125](https://github.com/kerker00/GMSetzer/pull/125); see the
+[command contract and remaining ARM64 Release gate](../ListEditing.md). R4–R6 remain required for 1.7.
 
 ## Required release scope and delivery order
 
