@@ -1,9 +1,10 @@
 # Snapshot-bound source commands (1.7 development)
 
 The first 1.7 package implements `MarkdownSourceEdit.headingLevel` and
-`MarkdownSourceEdit.toggleTask`. R2 adds `MarkdownSourceEdit.inlineFormat` on
-`feature/1.7-inline-source-edits`. This is development code, not published 1.6.
-The remaining required list/table/TOC packages are tracked in the
+`MarkdownSourceEdit.toggleTask`. Merged R2 adds `MarkdownSourceEdit.inlineFormat`.
+R3 adds [list continuation, indentation and renumbering](ListEditing.md) on
+`feature/1.7-list-source-edits`. This is development code, not published 1.6.
+The remaining required table/TOC packages and integrated acceptance are tracked in the
 [1.7 plan](Plans/release-1.7-source-editing.md).
 
 ```swift
@@ -151,7 +152,9 @@ Raw logs, the source and evidence archive, and a verified hash manifest remain
 in ignored `.artifacts/source-edit-1.7-R2/`. No spec/API baseline, parser default,
 runtime dependency, version identity or release tag changed. Minimum-toolchain
 full tests, fresh release clients and integrated R3–R6 acceptance remain open;
-qualified R2 is not a complete or published 1.7 release. Owner review/merge is pending.
+qualified R2 is not a complete or published 1.7 release. PR #124 was merged on
+1 January 2027 at `f2483f3a5a4bd27fcc5763b601ee5c5b901c3788`; the merge tree
+matches the qualified head, and its verified local/remote feature branches were removed.
 
 ## R1 validation checkpoint
 
