@@ -756,7 +756,8 @@ comfort, table tools and a TOC generator together in 1.7. The
 packages, not releases. R1 implements snapshot-bound plans and initial ATX
 heading/task actions, merged through [PR #123](https://github.com/kerker00/GMSetzer/pull/123)
 at `a8f983c831a571b2362a3ea0d12964f22ced31bd`. R2 inline commands are merged
-through PR #124. R3 lists are ready for review in PR #125, with ARM64 Release evidence open; tables, TOC and
+through PR #124. R3 lists merged in PR #125; keyboard-review fixes need separate qualification.
+ARM64 Release evidence remains open; tables, TOC and
 integrated release acceptance remain required and open.
 The first PR does not constitute a complete 1.7 release. No 1.7 tag is created.
 
@@ -809,9 +810,9 @@ fast-forwarded before activating R3 in the owner's normal checkout. The R3 PR
 carries this descriptive reconciliation; no runtime qualification is inferred
 from the merge alone.
 
-### 1.7 R3 list commands — ready for review; ARM64 Release evidence open
+### 1.7 R3 list commands — merged; keyboard corrections under qualification
 
-`feature/1.7-list-source-edits` adds continuation/empty-prefix exit, moving one
+Merged PR #125 adds continuation/empty-prefix exit, moving one
 item subtree in/out and immediate ordered-list renumbering, with exact resulting
 UTF-8 carets. Shared package-only container facts reuse the native parser's
 own marker, quote and indentation grammar. An independently constructed item
@@ -845,8 +846,30 @@ isolation. Raw logs, source/evidence archive and a verified hash manifest remain
 in ignored `.artifacts/source-edit-1.7-R3/`.
 See [contract and qualification](ListEditing.md). R4 tables, R5 TOC, ARM64 Release,
 full minimum-toolchain tests, fresh release clients and R6 integrated acceptance
-remain required before 1.7 release readiness. The PR is ready for code review;
-owner review/merge remains pending.
+remain required before 1.7 release readiness.
+
+**Merge and keyboard review:** PR #125 merged at
+`bf467c21810a1c4bcdd3a4b88c1a86979b8e2936`, with the exact tree of reviewed head
+`0f813ef54c619d239bb7189d012e133493669020`. Containment, dependent/open PR and
+worktree checks passed. Its verified local/remote feature branches were removed;
+`fix/1.7-list-keyboard-behavior` is active in the normal checkout. This correction
+PR carries merge-status reconciliation; no direct main documentation push was made.
+
+The owner's subsequent static review exposed keyboard interactions missing from
+the original fixtures. Thirty-six focused list tests now pass, including twelve
+new regression tests for marker zeros, column-zero ownership, continuation-line
+Enter, native gaps, Enter→Tab, quote break/exit sequences, child padding, lazy
+outdent, compact quotes, tab code and a 6,000-item capacity fixture. All code
+payload bytes are checked. List defaults are now 1,000,000 aggregate visits and
+records; the previous 200,000 record default refused the capacity fixture.
+The 8 MiB source/candidate, 64 MiB cumulative output and 128 Mi work bounds
+remain unchanged. Explicit limits/cancellation still refuse atomically.
+
+Complete Mac/PowerG5 Debug/Release, eight DocC catalogs, frozen API and
+minimum-toolchain PR checks are pending on the corrected source. PiPi remains
+unreachable; no ARM64 Release success is inferred. Raw evidence belongs in ignored
+`.artifacts/source-edit-1.7-R3-review/`. See [review policies](ListEditing.md).
+The original R3 qualification above is historical and does not qualify these changes.
 
 
 ### Later — reusable document extensions

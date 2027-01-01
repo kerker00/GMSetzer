@@ -27,7 +27,11 @@ extension ListSourceEditing {
             let prefixes = try context.prefixes(before: item, budget: &budget)
             try shift(context.document.nodes[item].range, delta: delta, prefixes: prefixes, context: context, edits: &edits, budget: &budget)
             try normalizeGap(own, context: context, edits: &edits, budget: &budget)
-            if case .ordered(let start, _) = own.style, start != 1,
+            let cannotInterrupt: Bool
+            if case .ordered(let start, _) = own.style { cannotInterrupt = start != 1 }
+            else { cannotInterrupt = false }
+            let empty = try model.isEmpty(entry, budget: &budget)
+            if cannotInterrupt || empty,
                let last = model.entries[destination].children.last, model.entries[last].data == .paragraph {
                 try separate(try context.line(at: own.range.lowerBound), prefixes: prefixes, context: context, edits: &edits, budget: &budget)
             }
@@ -208,12 +212,7 @@ extension ListSourceEditing {
         }
         let tail = bytes[projection.offset..<context.lines[line].contentEnd]
         let task = !quote && context.document.nodes[target].kind == .taskListItem
-        let emptyNode = model.entries[entry].children.allSatisfy { block in
-            model.entries[block].data == .paragraph && model.entries[block].children.allSatisfy { inline in
-                if case .text(let value) = model.entries[inline].data { return value.utf8.allSatisfy { $0 == 32 || $0 == 9 } }
-                return model.entries[inline].data == .softBreak
-            }
-        }
+        let emptyNode = try model.isEmpty(entry, budget: &budget)
         var emptyLine = tail.allSatisfy { $0 == 32 || $0 == 9 }
         var ownedEnd = projection.offset
         if task {
@@ -247,10 +246,26 @@ extension ListSourceEditing {
         }
         var (left, right) = try split(paragraph, context: context, model: &model, budget: &budget)
         let lineEnding = lineEnding(line, context: context)
-        var edits: [SuggestedEdit] = [], prefix: [UInt8]
+        var edits: [SuggestedEdit] = [], prefix: [UInt8], boundaryEnd = offset
         if quote {
             prefix = try continuationPrefix(prefixes, budget: &budget)
-            if !left.isEmpty && !right.isEmpty {
+            let existingBreak = left.last.map { model.entries[$0].data == .softBreak } == true ||
+                right.first.map { model.entries[$0].data == .softBreak } == true
+            if existingBreak {
+                left = try trim(left, leading: false, model: &model, budget: &budget)
+                right = try trim(right, leading: true, model: &model, budget: &budget)
+                var blocks = model.entries[entry].children
+                guard let position = blocks.firstIndex(of: paragraphEntry) else {
+                    throw issue("missingParent", "The quote requires its direct paragraph.")
+                }
+                var replacements: [Int] = []
+                if !left.isEmpty { model.replaceChildren(paragraphEntry, left); replacements.append(paragraphEntry) }
+                if !right.isEmpty {
+                    replacements.append(try model.append(.init(data: .paragraph, children: right), budget: &budget))
+                }
+                blocks.replaceSubrange(position...position, with: replacements)
+                model.replaceChildren(entry, blocks)
+            } else if !left.isEmpty && !right.isEmpty {
                 let lower = context.document.nodes[paragraph].range.lowerBound
                 var slashes = 0, cursor = offset
                 while cursor > lower, bytes[cursor - 1] == 92 { try budget.step(); slashes += 1; cursor -= 1 }
@@ -259,10 +274,12 @@ extension ListSourceEditing {
                 }
                 left.append(try model.append(.init(data: .softBreak), budget: &budget))
             }
-            var children = left + right
-            children = try trim(children, leading: true, model: &model, budget: &budget)
-            children = try trim(children, leading: false, model: &model, budget: &budget)
-            model.replaceChildren(paragraphEntry, children)
+            if !existingBreak {
+                var children = left + right
+                children = try trim(children, leading: true, model: &model, budget: &budget)
+                children = try trim(children, leading: false, model: &model, budget: &budget)
+                model.replaceChildren(paragraphEntry, children)
+            }
         } else {
             guard let header, let parent = model.parents[entry],
                   let position = model.entries[parent].children.firstIndex(of: entry),
@@ -277,7 +294,30 @@ extension ListSourceEditing {
                 guard number < maximumNumber else { throw issue("invalidNumber", "The next ordered marker exceeds nine digits.") }
                 newMarker = numbered(number + 1, old: oldMarker)
             } else { newMarker = oldMarker }
-            prefix += newMarker + Array(repeating: 32, count: max(1, header.gapColumns))
+            var whitespaceEnd = offset
+            while whitespaceEnd < context.lines[line].contentEnd, bytes[whitespaceEnd] == 32 || bytes[whitespaceEnd] == 9 {
+                try budget.step(); whitespaceEnd += 1
+            }
+            let hasContent = task || whitespaceEnd < context.lines[line].contentEnd
+            var gap = hasContent ? max(1, header.padding - header.indent - oldMarker.count) : 1
+            try budget.write(whitespaceEnd - offset + gap + newMarker.count + 1)
+            let followingWhitespace = task ? [] : Array(bytes[offset..<whitespaceEnd])
+            guard var spacing = MarkdownContainerSource.spacing(marker: newMarker,
+                whitespace: Array(repeating: 32, count: gap) + followingWhitespace,
+                hasContent: hasContent, column: prefix.count) else {
+                throw issue("missingMarker", "A continued marker requires native spacing facts.")
+            }
+            if hasContent && !spacing.consumesWhitespace {
+                // A paragraph split must not turn its leading whitespace into
+                // an indented code block. These bytes are at the split boundary.
+                boundaryEnd = whitespaceEnd; gap = 1
+                guard let normalized = MarkdownContainerSource.spacing(marker: newMarker,
+                    whitespace: [32], hasContent: true, column: prefix.count) else {
+                    throw issue("missingMarker", "Normalized marker spacing is unavailable.")
+                }
+                spacing = normalized
+            }
+            prefix += newMarker + Array(repeating: 32, count: gap)
             if task { prefix += [91, 32, 93, 32] }
             left = try trim(left, leading: false, model: &model, budget: &budget)
             right = try trim(right, leading: true, model: &model, budget: &budget)
@@ -294,14 +334,20 @@ extension ListSourceEditing {
             if line + 1 < context.lines.count {
                 let lower = context.lines[line + 1].range.lowerBound, upper = context.document.nodes[target].range.upperBound
                 if lower < upper {
-                    try shift(.init(lower, upper), delta: newMarker.count - oldMarker.count, prefixes: before, context: context, edits: &edits, budget: &budget)
+                    try shift(.init(lower, upper), delta: header.indent + spacing.padding - header.padding,
+                        prefixes: before, context: context, edits: &edits, budget: &budget)
                 }
             }
         }
-        let insertion = lineEnding + prefix
+        let headerLine = try header.map { try context.line(at: $0.range.lowerBound) } ?? line
+        let reuseLine = !quote && offset == projection.offset && line > headerLine
+        let start = reuseLine ? context.lines[line].range.lowerBound : offset
+        let insertion = reuseLine ? prefix : lineEnding + prefix
         try budget.write(insertion.count); try budget.emit()
-        edits.append(.init(range: .init(offset, offset), expected: [], replacement: insertion))
-        return try finish(context, model: model, scope: scope, edits: edits, caret: offset + insertion.count, budget: &budget)
+        let expected = Array(bytes[start..<boundaryEnd])
+        try budget.write(expected.count)
+        edits.append(.init(range: .init(start, boundaryEnd), expected: expected, replacement: insertion))
+        return try finish(context, model: model, scope: scope, edits: edits, caret: start + insertion.count, budget: &budget)
     }
     static func lineEnding(_ line: Int, context: Context) -> [UInt8] {
         let current = context.lines[line], source = context.document.source

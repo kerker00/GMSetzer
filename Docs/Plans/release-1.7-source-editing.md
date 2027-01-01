@@ -9,10 +9,12 @@ is complete. Published 1.6.0 remains immutable and the consumer baseline.
 R1 is merged through [PR #123](https://github.com/kerker00/GMSetzer/pull/123)
 at `a8f983c831a571b2362a3ea0d12964f22ced31bd`. R2 inline commands are merged
 through [PR #124](https://github.com/kerker00/GMSetzer/pull/124) at
-`f2483f3a5a4bd27fcc5763b601ee5c5b901c3788`. R3 list commands are implemented on
-`feature/1.7-list-source-edits`, ready for owner review in
-[PR #125](https://github.com/kerker00/GMSetzer/pull/125); see the
-[command contract and remaining ARM64 Release gate](../ListEditing.md). R4–R6 remain required for 1.7.
+`f2483f3a5a4bd27fcc5763b601ee5c5b901c3788`. R3 list commands merged through
+[PR #125](https://github.com/kerker00/GMSetzer/pull/125) at
+`bf467c21810a1c4bcdd3a4b88c1a86979b8e2936`. Keyboard-review corrections on
+`fix/1.7-list-keyboard-behavior` need separate qualification; see the
+[command contract and evidence](../ListEditing.md). R4–R6 and outstanding ARM64
+Release evidence remain required for 1.7.
 
 ## Required release scope and delivery order
 

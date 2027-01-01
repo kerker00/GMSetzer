@@ -15,7 +15,7 @@ extension MarkdownSourceEdit {
     public static func continueListOrQuote(bytes: [UInt8], atUTF8Offset offset: Int,
         parser: MarkdownParser = .init(profile: .gfm, collectSyntaxDetails: true),
         control: DocumentServiceControl = .init(maximumSourceBytes: 8 << 20,
-            maximumVisitedNodes: 200_000, maximumEntries: 200_000,
+            maximumVisitedNodes: 1_000_000, maximumEntries: 1_000_000,
             maximumOutputBytes: 64 << 20, maximumWork: 128 << 20)) throws -> MarkdownSourceEditPlan {
         try ListSourceEditing.continueAt(bytes, offset: offset, parser: parser, control: control)
     }
@@ -26,18 +26,18 @@ extension MarkdownSourceEdit {
         action: MarkdownListIndentAction,
         parser: MarkdownParser = .init(profile: .gfm, collectSyntaxDetails: true),
         control: DocumentServiceControl = .init(maximumSourceBytes: 8 << 20,
-            maximumVisitedNodes: 200_000, maximumEntries: 200_000,
+            maximumVisitedNodes: 1_000_000, maximumEntries: 1_000_000,
             maximumOutputBytes: 64 << 20, maximumWork: 128 << 20)) throws -> MarkdownSourceEditPlan {
         try ListSourceEditing.indent(bytes, offset: offset, action: action, parser: parser, control: control)
     }
 
     /// Renumbers only the immediate items of one parsed ordered list. Delimiter
-    /// and existing digit width are retained; wider markers shift continuation
+    /// and explicit leading-zero width are retained; wider markers shift continuation
     /// indentation. Values must fit CommonMark's nine decimal digits.
     public static func renumberList(bytes: [UInt8], atUTF8Offset offset: Int, startingAt start: Int = 1,
         parser: MarkdownParser = .init(profile: .gfm, collectSyntaxDetails: true),
         control: DocumentServiceControl = .init(maximumSourceBytes: 8 << 20,
-            maximumVisitedNodes: 200_000, maximumEntries: 200_000,
+            maximumVisitedNodes: 1_000_000, maximumEntries: 1_000_000,
             maximumOutputBytes: 64 << 20, maximumWork: 128 << 20)) throws -> MarkdownSourceEditPlan {
         try ListSourceEditing.renumber(bytes, offset: offset, start: start, parser: parser, control: control)
     }
@@ -61,6 +61,7 @@ internal enum ListSourceEditing {
         let index: SourceIndex
         let lines: [Line]
         let parents: [Int?]
+        let protectedIndentation: [Int: Int]
         let offset: Int
         var headers: [Int: MarkdownContainerSource.Marker] = [:]
         var document: Document { facts.document }
@@ -79,8 +80,29 @@ internal enum ListSourceEditing {
             let facts = try InlineSourceEditing.Facts(document, budget: &budget)
             try budget.emit(document.nodes.count + index.lineCount)
             var parents = [Int?](repeating: nil, count: document.nodes.count)
+            var protectedIndentation: [Int: Int] = [:]
             for (i, node) in document.nodes.enumerated() {
                 try budget.visit()
+                if case .codeBlock(_, let literal) = node.data {
+                    try budget.step(literal.utf8.count)
+                    var content = literal.utf8.makeIterator()
+                    for segment in node.sourceSegments {
+                        try budget.step(); try budget.emit()
+                        let first = content.next()
+                        if let first, first != 10 {
+                            while let byte = content.next(), byte != 10 {}
+                        }
+                        // Native code segments include the tab byte when only
+                        // its virtual suffix belongs to the literal. Normalize
+                        // that prefix tab, retaining every complete payload tab.
+                        let partialTab = segment.lowerBound < segment.upperBound &&
+                            bytes[segment.lowerBound] == 9 && first == 32
+                        let start = segment.lowerBound + (partialTab ? 1 : 0)
+                        if let line = index.position(atUTF8Offset: segment.lowerBound)?.line {
+                            protectedIndentation[line - 1] = min(protectedIndentation[line - 1] ?? start, start)
+                        }
+                    }
+                }
                 var child = node.firstChild
                 while let next = child { try budget.visit(); parents[next] = i; child = document.nodes[next].nextSibling }
             }
@@ -96,6 +118,7 @@ internal enum ListSourceEditing {
             }
             self.facts = facts; self.parser = parser; self.index = index; self.lines = lines
             self.parents = parents; self.offset = offset
+            self.protectedIndentation = protectedIndentation
         }
         func line(at offset: Int) throws -> Int {
             guard let position = index.position(atUTF8Offset: offset) else { throw issue("invalidPosition", "Invalid source position.", status: .invalidSelection) }
@@ -107,12 +130,37 @@ internal enum ListSourceEditing {
         }
         func target(itemsOnly: Bool, budget: inout DocumentServiceBudget) throws -> Int {
             var result: Int?, size = Int.max
+            let physical = lines[try line(at: offset)]
+            var forward: Int?, nearestMarker = Int.max
+            var emptyQuote: Int?
             for (i, node) in document.nodes.enumerated() {
                 try budget.visit()
-                guard (isItem(node) || !itemsOnly && node.kind == .blockQuote), containsCaret(node) else { continue }
+                guard isItem(node) || !itemsOnly && node.kind == .blockQuote else { continue }
+                var ownsCaret = containsCaret(node)
+                for token in facts.tokens[i] ?? [] {
+                    try budget.step()
+                    guard token.role == (isItem(node) ? "core.list.marker" : "core.blockQuote.marker"),
+                          physical.range.lowerBound <= token.range.lowerBound,
+                          token.range.lowerBound <= physical.contentEnd else { continue }
+                    if isItem(node), offset <= token.range.lowerBound, token.range.lowerBound < nearestMarker {
+                        forward = i; nearestMarker = token.range.lowerBound
+                    }
+                    if node.kind == .blockQuote, offset >= token.range.upperBound {
+                        try budget.step(physical.contentEnd - token.range.upperBound)
+                        if document.source[token.range.upperBound..<physical.contentEnd].allSatisfy({ $0 == 32 || $0 == 9 }) {
+                            emptyQuote = i
+                        }
+                    }
+                    let end = max(token.range.upperBound, node.range.upperBound)
+                    if end <= offset {
+                        try budget.step(offset - end)
+                        if document.source[end..<offset].allSatisfy({ $0 == 32 || $0 == 9 }) { ownsCaret = true }
+                    }
+                }
+                guard ownsCaret else { continue }
                 if node.range.count <= size { result = i; size = node.range.count }
             }
-            guard let result else { throw issue("notApplicable", "No matching parsed list item or quote at this position.") }
+            guard let result = forward ?? emptyQuote ?? result else { throw issue("notApplicable", "No matching parsed list item or quote at this position.") }
             return result
         }
         func scope(_ node: Int, budget: inout DocumentServiceBudget) throws -> SourceRange {
@@ -125,7 +173,8 @@ internal enum ListSourceEditing {
                 next = parents[i]
             }
             let range = document.nodes[list ?? quote ?? node].range
-            return .init(lines[try line(at: range.lowerBound)].range.lowerBound, range.upperBound)
+            return .init(lines[try line(at: range.lowerBound)].range.lowerBound,
+                         max(range.upperBound, lines[try line(at: offset)].contentEnd))
         }
         mutating func prefixes(before node: Int, budget: inout DocumentServiceBudget) throws -> [MarkdownContainerPrefix] {
             var ancestors: [Int] = [], parent = parents[node]
@@ -150,9 +199,10 @@ internal enum ListSourceEditing {
             if let header = headers[item] { return header }
             let markers = (facts.tokens[item] ?? []).filter { $0.role == "core.list.marker" }
             guard markers.count == 1, let marker = markers.first?.range else { throw issue("missingMarker", "A native list marker is required.") }
-            let physical = lines[try line(at: marker.lowerBound)]
+            let lineNumber = try line(at: marker.lowerBound), physical = lines[lineNumber]
             try budget.step(physical.range.count * max(1, prefixes.count))
-            guard let result = MarkdownContainerSource.marker(physical.range, source: document.source, prefixes: prefixes), result.range == marker else {
+            guard let result = MarkdownContainerSource.marker(physical.range, source: document.source,
+                prefixes: prefixes, preservingFrom: protectedIndentation[lineNumber]), result.range == marker else {
                 throw issue("missingMarker", "The source marker must match native container projection.")
             }
             headers[item] = result
@@ -180,7 +230,7 @@ internal enum ListSourceEditing {
         return bytes
     }
     static func numbered(_ number: Int, old: [UInt8]) -> [UInt8] {
-        let digits = Array(String(number).utf8), width = old.count - 1
+        let digits = Array(String(number).utf8), width = old.first == 48 ? old.count - 1 : 0
         return Array(repeating: UInt8(48), count: max(0, width - digits.count)) + digits + [old.last ?? 46]
     }
     static func rawMarker(_ header: MarkdownContainerSource.Marker, source: [UInt8]) -> [UInt8] {
@@ -206,7 +256,8 @@ internal enum ListSourceEditing {
             if line.range.lowerBound >= range.upperBound { break }
             guard line.contentEnd >= range.lowerBound else { continue }
             try budget.step(line.range.count * max(1, prefixes.count))
-            guard let change = MarkdownContainerSource.indentation(line.range, source: context.document.source, prefixes: prefixes, delta: delta),
+            guard let change = MarkdownContainerSource.indentation(line.range, source: context.document.source,
+                prefixes: prefixes, delta: delta, preservingFrom: context.protectedIndentation[i]),
                   change.range.lowerBound >= line.range.lowerBound else {
                 throw issue("ambiguousIndentation", "Indentation cannot be shifted without crossing the admitted item boundary.")
             }
