@@ -148,7 +148,7 @@ Later documentation does not change the tested source or fixtures.
 | --- | --- |
 | macOS arm64 / Apple Swift 6.4.2 | `swift test` and `swift test -c release`: 882 tests per configuration |
 | PowerG5 / Linux x86_64 / Swift 6.4.4 | `swift test -j 1` and `swift test -j 1 -c release`: 882 tests per configuration |
-| PiPi / Linux aarch64 / Debian 13.7 / Swift 6.4.2 / 16 KiB pages | Debug: 882 tests. Release started; final status/log unavailable after laboratory connection loss |
+| PiPi / Linux aarch64 / Debian 13.7 / Swift 6.4.2 / 16 KiB pages | Debug and Release: 882 tests per configuration; the Release result was collected after the laboratory connection was restored |
 
 Each verified configuration passes 15 spec-harness tests, 866 parser/library
 tests and one independent extension-HTML test, retaining every protected
@@ -172,28 +172,52 @@ PiPi's sources come from the Mac, preserving its intentional Internet isolation.
 Existing Swift backtrace-protection warnings are retained in its raw logs. No
 host/network configuration, installs, GUI tests or new environments were involved.
 
-**ARM64 Release remains unconfirmed.** The detached task may have completed,
-but loss of the physical laboratory connection prevents collecting its final
-status and log. After restoring that connection, collect the existing task's
-result and rerun only if needed. No passing result is inferred from launch,
-Debug success or another architecture's Release success.
+**Historical ARM64 gap closed:** restoring the physical laboratory connection
+allowed collecting the existing detached task's exit status 0 and complete
+882-test Release log for the same verified `a8987c8` source. The raw supplemental
+receipt is retained with the review evidence. This old-source result does not
+qualify the keyboard correction below.
 
 Raw logs, source/evidence archive and a verified hash manifest remain in ignored
 `.artifacts/source-edit-1.7-R3/`. No spec/API baseline, parser default, runtime
-dependency, version identity or release tag changed. ARM64 Release,
+dependency, version identity or release tag changed. At that checkpoint,
 minimum-toolchain full tests, fresh release clients, tables, TOC and integrated
-1.7 acceptance remain open. No performance, consumer UI or complete release
+1.7 acceptance remained open. No performance, consumer UI or complete release
 acceptance is claimed. PR #125 subsequently merged at `bf467c21810a1c4bcdd3a4b88c1a86979b8e2936`.
 The static keyboard review found missing interaction cases despite these passing
 suites; the follow-up correction below requires its own qualification.
 
-## Keyboard review correction — in qualification
+## Keyboard review correction — qualified, pending owner review
 
-The correction is on `fix/1.7-list-keyboard-behavior`, based on merged PR #125.
-All 36 focused list tests pass on macOS arm64 / Apple Swift 6.4.2, including
-12 new review regression tests. Complete native Debug/Release, DocC/API and
-minimum-toolchain PR checks are pending for this correction. Initial R3 evidence
-above does not qualify the changed implementation.
+The correction in [PR #126](https://github.com/kerker00/GMSetzer/pull/126) is
+qualified at runtime/test commit `07382f435ae4673b5f64bff72803a1300caaa54d`.
+Subsequent documentation changes do not change the tested source or fixtures.
+
+| Native platform / toolchain | Complete Debug and Release result |
+| --- | --- |
+| Mac arm64 / Apple Swift 6.4.2 | 894 tests per configuration |
+| PowerG5 / Linux x86_64 / Swift 6.4.4 | 894 tests per configuration, one build job |
+| PiPi / Linux aarch64 / Debian 13.7 / Swift 6.4.2 / 16 KiB pages | 894 tests per configuration, one build job |
+
+Each configuration passes 15 spec-harness, 878 parser/library and one independent
+extension-HTML test, retaining all 652 CommonMark and 672 GFM IDs. All 36 focused
+list tests pass, including the twelve new review regression tests below, exact
+carets and stale snapshots. Code payload invariants compare actual UTF-8 bytes.
+All eight DocC archives build with warnings as errors; the unchanged frozen API
+guard passes at 2,103 declarations. The
+[Swift 6.2 Linux ordinary/instrumented PR build](https://github.com/kerker00/GMSetzer/actions/runs/53196363403)
+passes for this exact runtime commit; that lane is build-only.
+
+Source archive SHA-256
+`84c3f21d6b866bd5b56a6d8f391a94827c1860b4391f35d34cc6c4719512b214`
+was verified before extraction on both existing Linux hosts. Builds use isolated
+task directories and one job. PiPi receives sources from the Mac and retains its
+intentional Internet isolation; existing Swift backtrace-protection warnings are
+retained in raw logs. No installs, new environments, host/network configuration,
+benchmarks or GUI tests were involved. Raw logs, source/evidence archive and a
+verified hash manifest remain in ignored `.artifacts/source-edit-1.7-R3-review/`.
+Full minimum-toolchain tests, fresh release clients and integrated R4–R6 acceptance
+remain required; this is neither consumer UI acceptance nor a complete 1.7 release.
 
 | Review case | Corrected behavior / evidence |
 | --- | --- |

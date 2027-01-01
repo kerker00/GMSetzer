@@ -7,8 +7,9 @@ merged [PR #124](https://github.com/kerker00/GMSetzer/pull/124) adds
 [validated inline formatting](SourceEditing.md#inline-formatting-r2).
 R3 [list commands](ListEditing.md) merged in
 [PR #125](https://github.com/kerker00/GMSetzer/pull/125). Keyboard-review fixes
-are under separate qualification; original R3 results do not qualify them.
-ARM64 Release evidence remains open.
+are separately qualified in [PR #126](https://github.com/kerker00/GMSetzer/pull/126),
+pending owner review/merge. Complete Debug/Release suites pass on Mac and Linux
+x86_64/ARM64; the original R3 evidence was not reused to qualify the correction.
 Tables, TOC and final acceptance are open. Published 1.6.0 below
 remains the stable consumer baseline.
 

@@ -756,8 +756,8 @@ comfort, table tools and a TOC generator together in 1.7. The
 packages, not releases. R1 implements snapshot-bound plans and initial ATX
 heading/task actions, merged through [PR #123](https://github.com/kerker00/GMSetzer/pull/123)
 at `a8f983c831a571b2362a3ea0d12964f22ced31bd`. R2 inline commands are merged
-through PR #124. R3 lists merged in PR #125; keyboard-review fixes need separate qualification.
-ARM64 Release evidence remains open; tables, TOC and
+through PR #124. R3 lists merged in PR #125; keyboard-review fixes in PR #126 are qualified
+and pending owner review/merge; tables, TOC and
 integrated release acceptance remain required and open.
 The first PR does not constitute a complete 1.7 release. No 1.7 tag is created.
 
@@ -810,7 +810,7 @@ fast-forwarded before activating R3 in the owner's normal checkout. The R3 PR
 carries this descriptive reconciliation; no runtime qualification is inferred
 from the merge alone.
 
-### 1.7 R3 list commands — merged; keyboard corrections under qualification
+### 1.7 R3 list commands — merged; keyboard correction PR #126 qualified
 
 Merged PR #125 adds continuation/empty-prefix exit, moving one
 item subtree in/out and immediate ordered-list renumbering, with exact resulting
@@ -835,16 +835,16 @@ prose does not change the tested runtime/fixtures. The minimum Swift 6.2 Linux
 ordinary/instrumented [PR build](https://github.com/kerker00/GMSetzer/actions/runs/53170025280)
 passes; this lane runs no tests.
 
-**Open platform evidence:** PiPi's Release run was started on the same verified
-source, detached from SSH, but its final log/status could not be collected after
-the laboratory USB adapter disappeared from macOS. ARM64 Release is unconfirmed,
-not a passing result. Restore the existing physical laboratory connection and
-collect the existing task's status/log; rerun only if no complete result remains.
+**Historical platform gap closed:** the initially uncollected PiPi Release
+result was later recovered after restoring the physical laboratory connection.
+Exit status 0, the verified original source archive and all 882 tests establish
+the old `a8987c8` Release result. That supplemental receipt does not qualify
+subsequent keyboard corrections.
 No network/host configuration, installs, GUI tests or new environments were made.
 Linux builds use one job and isolated task directories; PiPi retains Internet
 isolation. Raw logs, source/evidence archive and a verified hash manifest remain
 in ignored `.artifacts/source-edit-1.7-R3/`.
-See [contract and qualification](ListEditing.md). R4 tables, R5 TOC, ARM64 Release,
+See [contract and qualification](ListEditing.md). R4 tables, R5 TOC,
 full minimum-toolchain tests, fresh release clients and R6 integrated acceptance
 remain required before 1.7 release readiness.
 
@@ -865,11 +865,25 @@ records; the previous 200,000 record default refused the capacity fixture.
 The 8 MiB source/candidate, 64 MiB cumulative output and 128 Mi work bounds
 remain unchanged. Explicit limits/cancellation still refuse atomically.
 
-Complete Mac/PowerG5 Debug/Release, eight DocC catalogs, frozen API and
-minimum-toolchain PR checks are pending on the corrected source. PiPi remains
-unreachable; no ARM64 Release success is inferred. Raw evidence belongs in ignored
-`.artifacts/source-edit-1.7-R3-review/`. See [review policies](ListEditing.md).
-The original R3 qualification above is historical and does not qualify these changes.
+Runtime/test commit `07382f435ae4673b5f64bff72803a1300caaa54d` in
+[PR #126](https://github.com/kerker00/GMSetzer/pull/126) passes all 894 tests per
+configuration in complete Debug and Release on Mac arm64 / Apple Swift 6.4.2,
+PowerG5 Linux x86_64 / Swift 6.4.4 and PiPi Linux aarch64 / Debian 13.7 /
+Swift 6.4.2 / 16 KiB pages. Each passes 15 spec-harness, 878 parser/library and
+one independent extension-HTML test; every protected 652 CommonMark / 672 GFM
+ID remains passing. All eight DocC archives and the unchanged frozen API guard
+at 2,103 declarations pass. The exact-runtime
+[Swift 6.2 ordinary/instrumented PR build](https://github.com/kerker00/GMSetzer/actions/runs/53196363403)
+passes; it runs no tests. Verified sources come from the Mac, Linux builds use
+one job and isolated task directories, and PiPi retains Internet isolation.
+No benchmark, GUI, install, new environment or host/network configuration change
+was made. Subsequent qualification prose does not change runtime/fixtures.
+Raw logs, source/evidence archive and verified manifest remain in ignored
+`.artifacts/source-edit-1.7-R3-review/`; see [contract](ListEditing.md).
+The original R3 qualification is historical and was not reused as correction
+evidence. R4 tables, R5 TOC, full minimum-toolchain tests, fresh release clients
+and R6 integrated acceptance remain required before 1.7 release readiness.
+PR #126 is ready for owner review/merge; no tag or publication is implied.
 
 
 ### Later — reusable document extensions

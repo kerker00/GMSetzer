@@ -12,9 +12,10 @@ through [PR #124](https://github.com/kerker00/GMSetzer/pull/124) at
 `f2483f3a5a4bd27fcc5763b601ee5c5b901c3788`. R3 list commands merged through
 [PR #125](https://github.com/kerker00/GMSetzer/pull/125) at
 `bf467c21810a1c4bcdd3a4b88c1a86979b8e2936`. Keyboard-review corrections on
-`fix/1.7-list-keyboard-behavior` need separate qualification; see the
-[command contract and evidence](../ListEditing.md). R4–R6 and outstanding ARM64
-Release evidence remain required for 1.7.
+`fix/1.7-list-keyboard-behavior` are qualified in
+[PR #126](https://github.com/kerker00/GMSetzer/pull/126), pending owner review/merge;
+see the [command contract and evidence](../ListEditing.md). R4–R6 remain required
+for 1.7.
 
 ## Required release scope and delivery order
 
