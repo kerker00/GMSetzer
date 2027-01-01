@@ -663,7 +663,11 @@ extension BlockParser {
     }
 
     func listMarker(_ index: Int, interrupting: Bool) -> ListMarker? {
-        var cursor = SourceCursor(line: lines[index])
+        Self.sourceListMarker(lines[index], source: source, interrupting: interrupting)
+    }
+
+    static func sourceListMarker(_ line: SourceLine, source: [UInt8], interrupting: Bool) -> ListMarker? {
+        var cursor = SourceCursor(line: line)
         let indent = cursor.skipIndentation(in: source)
         guard indent <= 3, let first = cursor.byte(source) else { return nil }
         let markerStart = cursor.offset

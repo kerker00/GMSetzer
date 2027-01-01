@@ -7,7 +7,8 @@ Prepare explicit edits bound to an immutable complete source snapshot.
 These are in-development 1.7 APIs. The published 1.6 tag does not contain them.
 ``MarkdownSourceEdit`` supplies ATX heading-level and existing GFM task-marker
 actions plus ``MarkdownSourceEdit/inlineFormat(bytes:selection:style:action:parser:control:)``
-for emphasis, strong, strikethrough and code spans.
+for emphasis, strong, strikethrough and code spans. List commands continue or
+leave an empty item/quote, change item indentation and renumber ordered items.
 
 ```swift
 let original = Array("word".utf8)
@@ -61,3 +62,30 @@ and 128 Mi logical work units. Semantic attribute depth is at most 64. These are
 size/work controls with synchronous parse admission, not CPU/RSS deadlines or a
 bound on trusted callback instructions. Heading/task actions retain their own
 documented defaults.
+
+## List commands
+
+``MarkdownSourceEdit/continueListOrQuote(bytes:atUTF8Offset:parser:control:)``
+splits a parsed item paragraph or continues a quote. New tasks are unchecked;
+ordered markers advance retaining delimiter and minimum digit width. An explicit
+empty prefix leaves one container level. Protected inline/code boundaries refuse.
+
+``MarkdownSourceEdit/changeListIndentation(bytes:atUTF8Offset:action:parser:control:)``
+moves an item subtree beneath its previous sibling or after its parent.
+``MarkdownListIndentAction/outdent`` makes following nested siblings/parent
+blocks children of the moved item, preserving physical source order. Outermost
+outdent is a bound no-op. Quotes are never implicitly removed.
+
+``MarkdownSourceEdit/renumberList(bytes:atUTF8Offset:startingAt:parser:control:)``
+changes immediate ordered items only. Numbers fit nine decimal digits. Marker
+growth shifts continuation indentation; required blank separators preserve
+native list ownership when a non-1 marker cannot interrupt a paragraph.
+
+All three commands require native syntax details and return resulting UTF-8
+carets. Touched indentation tabs can normalize to spaces. Candidate reparse
+checks the declared hierarchy/content/reference delta; list grouping/tightness
+within the affected scope derives from resulting markers and blank lines.
+Outside-scope payloads remain exact. The same size/work defaults as inline
+commands apply. Missing facts, ambiguous projections and exhausted/cancelled
+work return no applicable partial plan. These checks do not establish consumer
+editor behavior or final 1.7 acceptance.

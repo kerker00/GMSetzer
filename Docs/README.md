@@ -3,8 +3,12 @@
 Development 1.7 selects source commands, lists, tables and TOC in one release.
 Merged [PR #123](https://github.com/kerker00/GMSetzer/pull/123) adds
 [snapshot-bound heading/task plans](SourceEditing.md);
-the R2 branch adds [validated inline formatting](SourceEditing.md#inline-formatting-r2).
-List/table/TOC packages and final acceptance are open. Published 1.6.0 below
+merged [PR #124](https://github.com/kerker00/GMSetzer/pull/124) adds
+[validated inline formatting](SourceEditing.md#inline-formatting-r2).
+R3 [list commands](ListEditing.md) are ready for owner review in
+[PR #125](https://github.com/kerker00/GMSetzer/pull/125). Mac and Linux x86_64
+pass Debug/Release; ARM64 Debug passes and ARM64 Release evidence remains open.
+Tables, TOC and final acceptance are open. Published 1.6.0 below
 remains the stable consumer baseline.
 
 GMSetzer 1.6.0 is the published stable source-only release, including native

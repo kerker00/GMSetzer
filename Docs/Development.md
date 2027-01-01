@@ -755,8 +755,9 @@ comfort, table tools and a TOC generator together in 1.7. The
 [delivery plan](Plans/release-1.7-source-editing.md) separates six reviewable
 packages, not releases. R1 implements snapshot-bound plans and initial ATX
 heading/task actions, merged through [PR #123](https://github.com/kerker00/GMSetzer/pull/123)
-at `a8f983c831a571b2362a3ea0d12964f22ced31bd`. Inline commands,
-lists, tables, TOC and integrated release acceptance remain required and open.
+at `a8f983c831a571b2362a3ea0d12964f22ced31bd`. R2 inline commands are merged
+through PR #124. R3 lists are ready for review in PR #125, with ARM64 Release evidence open; tables, TOC and
+integrated release acceptance remain required and open.
 The first PR does not constitute a complete 1.7 release. No 1.7 tag is created.
 
 ### 1.7 R1 qualification and merge — 31 December 2026
@@ -779,9 +780,9 @@ declarations. The minimum Swift 6.2 Linux ordinary/instrumented PR build passes
 that lane is build-only. Final minimum-toolchain test/release-client checks and
 integrated R2–R6 acceptance remain open. See [contract and evidence](SourceEditing.md).
 
-### 1.7 R2 inline commands — qualified branch, pending owner review
+### 1.7 R2 inline commands — qualified and merged
 
-`feature/1.7-inline-source-edits` adds snapshot-bound apply/remove/toggle for
+Merged PR #124 adds snapshot-bound apply/remove/toggle for
 emphasis, strong, strikethrough and code spans. Exact selection admission,
 candidate wrapper/code validation and linked-tree semantic comparison protect
 unrelated content and reference keys/forms, including equal-URL retargeting.
@@ -798,7 +799,54 @@ this lane is build-only. Subsequent qualification prose does not change the
 tested runtime/fixtures. No benchmark, consumer UI or final release result is claimed. The
 [contract](SourceEditing.md#inline-formatting-r2) records all unsupported contexts
 and cumulative budgets. Lists, tables, TOC and integrated 1.7 acceptance remain
-required. The post-R1 descriptive merge reconciliation is included in the PR.
+required. The post-R1 descriptive merge reconciliation is included in that PR.
+
+**Merge and cleanup, 1 January 2027:** PR #124 merged at
+`f2483f3a5a4bd27fcc5763b601ee5c5b901c3788`, with the exact tree of qualified
+head `ed7aacd930ac7c1f08f2df242ac263e04d79a928`. After containment, open/dependent
+PR and worktree checks, its local/remote branch was removed. Main was
+fast-forwarded before activating R3 in the owner's normal checkout. The R3 PR
+carries this descriptive reconciliation; no runtime qualification is inferred
+from the merge alone.
+
+### 1.7 R3 list commands — ready for review; ARM64 Release evidence open
+
+`feature/1.7-list-source-edits` adds continuation/empty-prefix exit, moving one
+item subtree in/out and immediate ordered-list renumbering, with exact resulting
+UTF-8 carets. Shared package-only container facts reuse the native parser's
+own marker, quote and indentation grammar. An independently constructed item
+hierarchy and full candidate reparse validate the declared delta, text, block
+payloads and reference keys/forms. Within the admitted scope, list grouping and
+tightness follow the resulting markers and blank lines; outside list payloads
+remain exact. See [contract](ListEditing.md) for boundaries and refusals.
+
+Runtime/test commit `a8987c80cf6d148ea63c2f02a1d5c3fd9cd3131d` in
+[PR #125](https://github.com/kerker00/GMSetzer/pull/125) passes all 882 tests per
+verified configuration: Debug and Release on Mac arm64 / Apple Swift 6.4.2 and
+PowerG5 Linux x86_64 / Swift 6.4.4, plus Debug on PiPi Linux aarch64 /
+Debian 13.7 / Swift 6.4.2 / 16 KiB pages. Each passes 15 spec-harness,
+866 parser/library and one independent extension-HTML test, retaining all
+652 CommonMark and 672 GFM IDs. All 24 focused command tests, eight DocC archives
+and the unchanged frozen API guard at 2,103 declarations pass. The corrected
+source includes exact-caret regressions for required paragraph separators;
+earlier source results are retained as superseded evidence. Later qualification
+prose does not change the tested runtime/fixtures. The minimum Swift 6.2 Linux
+ordinary/instrumented [PR build](https://github.com/kerker00/GMSetzer/actions/runs/53170025280)
+passes; this lane runs no tests.
+
+**Open platform evidence:** PiPi's Release run was started on the same verified
+source, detached from SSH, but its final log/status could not be collected after
+the laboratory USB adapter disappeared from macOS. ARM64 Release is unconfirmed,
+not a passing result. Restore the existing physical laboratory connection and
+collect the existing task's status/log; rerun only if no complete result remains.
+No network/host configuration, installs, GUI tests or new environments were made.
+Linux builds use one job and isolated task directories; PiPi retains Internet
+isolation. Raw logs, source/evidence archive and a verified hash manifest remain
+in ignored `.artifacts/source-edit-1.7-R3/`.
+See [contract and qualification](ListEditing.md). R4 tables, R5 TOC, ARM64 Release,
+full minimum-toolchain tests, fresh release clients and R6 integrated acceptance
+remain required before 1.7 release readiness. The PR is ready for code review;
+owner review/merge remains pending.
 
 
 ### Later — reusable document extensions
