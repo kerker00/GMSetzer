@@ -72,6 +72,8 @@ refuses atomically. An already sequential list is a snapshot-bound no-op.
 Renumbering a bullet list refuses. Where CommonMark's paragraph interruption
 rule requires it, moving or renumbering an ordered start other than 1 inserts a
 blank separator, retaining quote prefixes, so the intended item remains a list.
+Renumbering maps carets within the changed marker before folding in that
+separator; the caret remains with its marker rather than on the inserted line.
 
 Touched indentation tabs and tabbed marker gaps can expand to equivalent ASCII
 spaces. Untouched text, marker spelling, blank-line whitespace and code payloads

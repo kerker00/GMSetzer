@@ -118,8 +118,17 @@ extension ListSourceEditing {
                 }
             }
         }
-        if let (line, prefixes) = separator { try separate(line, prefixes: prefixes, context: context, edits: &edits, budget: &budget) }
-        return try finish(context, model: model, scope: scope, edits: edits, budget: &budget)
+        var caret: Int?
+        if let (line, prefixes) = separator {
+            // A separator can be folded into a marker replacement to keep
+            // edits non-overlapping. Map marker-interior carets before folding
+            // so the added blank line does not become their destination.
+            try budget.step(edits.count); try budget.emit(edits.count)
+            let before = mapped(offset, edits: edits.sorted { $0.range.lowerBound < $1.range.lowerBound }, right: true)
+            let added = try separate(line, prefixes: prefixes, context: context, edits: &edits, budget: &budget)
+            caret = before + added
+        }
+        return try finish(context, model: model, scope: scope, edits: edits, caret: caret, budget: &budget)
     }
 
     static func split(_ paragraph: Int, context: Context, model: inout ListEditModel,
@@ -311,12 +320,13 @@ extension ListSourceEditing {
         default: false
         }
     }
+    @discardableResult
     static func separate(_ line: Int, prefixes: [MarkdownContainerPrefix], context: Context,
-                         edits: inout [SuggestedEdit], budget: inout DocumentServiceBudget) throws {
-        guard line > 0 else { return }
+                         edits: inout [SuggestedEdit], budget: inout DocumentServiceBudget) throws -> Int {
+        guard line > 0 else { return 0 }
         let previous = line - 1
         let projection = try context.projection(previous, prefixes: prefixes, lazy: true, budget: &budget)
-        if context.document.source[projection.offset..<context.lines[previous].contentEnd].allSatisfy({ $0 == 32 || $0 == 9 }) { return }
+        if context.document.source[projection.offset..<context.lines[previous].contentEnd].allSatisfy({ $0 == 32 || $0 == 9 }) { return 0 }
         let beginning = context.lines[line].range.lowerBound
         let lastQuote = prefixes.lastIndex { if case .quote = $0 { true } else { false } }
         let blankPrefixes = lastQuote.map { Array(prefixes[...$0]) } ?? []
@@ -327,5 +337,6 @@ extension ListSourceEditing {
             try budget.write(edit.replacement.count)
             edits[i] = .init(range: edit.range, expected: edit.expected, replacement: separator + edit.replacement)
         } else { edits.append(.init(range: .init(beginning, beginning), expected: [], replacement: separator)) }
+        return separator.count
     }
 }

@@ -821,7 +821,8 @@ tightness follow the resulting markers and blank lines; outside list payloads
 remain exact. See [contract](ListEditing.md) for boundaries and refusals.
 
 Initial checkpoint: all 24 focused public-API tests pass on macOS arm64 / Apple
-Swift 6.4.2. Complete Debug/Release suites on Mac, PowerG5 and PiPi, eight DocC
+Swift 6.4.2, including marker-interior carets when renumbering inserts a required
+blank separator. The complete matrix is rerun after this caret correction. Complete Debug/Release suites on Mac, PowerG5 and PiPi, eight DocC
 catalogs, frozen API and minimum-toolchain PR builds are pending. R4 tables, R5
 TOC and R6 integrated acceptance remain required; no release is implied.
 

@@ -88,6 +88,8 @@ import Testing
         #expect(throws: DocumentServiceIssue.self) { try plan.applying(to: bytes + [10]) }
     }
     @Test func renumberRetainsDelimiterDigitWidthAndNestedMarkers() throws {
+        try check("intro\n1|. word", "intro\n\n9|. word", action: { try MarkdownSourceEdit.renumberList(bytes: $0, atUTF8Offset: $1, startingAt: 9) })
+        try check("intro\n|1. word", "intro\n\n|9. word", action: { try MarkdownSourceEdit.renumberList(bytes: $0, atUTF8Offset: $1, startingAt: 9) })
         try check("009) |a\n000) b\n", "001) |a\n002) b\n", action: { try MarkdownSourceEdit.renumberList(bytes: $0, atUTF8Offset: $1) })
         try check("5. parent\n\n   9. |a\n   2. b\n6. next\n", "5. parent\n\n   1. |a\n   2. b\n6. next\n", action: { try MarkdownSourceEdit.renumberList(bytes: $0, atUTF8Offset: $1) })
         try check("9. |a\n   continued\n2. b\n   - nested\n", "10. |a\n    continued\n11. b\n    - nested\n", action: { try MarkdownSourceEdit.renumberList(bytes: $0, atUTF8Offset: $1, startingAt: 10) })
