@@ -1,8 +1,10 @@
 # GMSetzer package guide
 
 Development 1.7 selects source commands, lists, tables and TOC in one release.
-The first branch adds [snapshot-bound heading/task plans](SourceEditing.md);
-the remaining packages and final acceptance are open. Published 1.6.0 below
+Merged [PR #123](https://github.com/kerker00/GMSetzer/pull/123) adds
+[snapshot-bound heading/task plans](SourceEditing.md);
+the R2 branch adds [validated inline formatting](SourceEditing.md#inline-formatting-r2).
+List/table/TOC packages and final acceptance are open. Published 1.6.0 below
 remains the stable consumer baseline.
 
 GMSetzer 1.6.0 is the published stable source-only release, including native

@@ -754,14 +754,17 @@ Owner decision, 31 December 2026: deliver source-preserving commands, list
 comfort, table tools and a TOC generator together in 1.7. The
 [delivery plan](Plans/release-1.7-source-editing.md) separates six reviewable
 packages, not releases. R1 implements snapshot-bound plans and initial ATX
-heading/task actions on `feature/1.7-source-edit-foundation`. Inline commands,
+heading/task actions, merged through [PR #123](https://github.com/kerker00/GMSetzer/pull/123)
+at `a8f983c831a571b2362a3ea0d12964f22ced31bd`. Inline commands,
 lists, tables, TOC and integrated release acceptance remain required and open.
 The first PR does not constitute a complete 1.7 release. No 1.7 tag is created.
 
-### 1.7 R1 branch checkpoint — 31 December 2026
+### 1.7 R1 qualification and merge — 31 December 2026
 
-`feature/1.7-source-edit-foundation` implements snapshot-bound plans and initial
-ATX heading/task commands in [PR #123](https://github.com/kerker00/GMSetzer/pull/123).
+Snapshot-bound plans and initial ATX heading/task commands are merged in
+[PR #123](https://github.com/kerker00/GMSetzer/pull/123). The merge tree matches
+the qualified branch tip; its local/remote branch was removed after containment
+and dependent-PR checks. R2 implementation/qualification follows below.
 Runtime/test commit `d8e5e065b15a182399f1dcc8274351d4c2f7cb1e` passes all
 828 tests in both Debug and Release on macOS arm64 / Apple Swift 6.4.2,
 PowerG5 Linux x86_64 / Swift 6.4.4 and PiPi Linux aarch64 / Debian 13.7 /
@@ -775,6 +778,27 @@ declarations. The minimum Swift 6.2 Linux ordinary/instrumented PR build passes
 ([CI 52971787977](https://github.com/kerker00/GMSetzer/actions/runs/52971787977));
 that lane is build-only. Final minimum-toolchain test/release-client checks and
 integrated R2–R6 acceptance remain open. See [contract and evidence](SourceEditing.md).
+
+### 1.7 R2 inline commands — qualified branch, pending owner review
+
+`feature/1.7-inline-source-edits` adds snapshot-bound apply/remove/toggle for
+emphasis, strong, strikethrough and code spans. Exact selection admission,
+candidate wrapper/code validation and linked-tree semantic comparison protect
+unrelated content and reference keys/forms, including equal-URL retargeting.
+Code removal escapes its literal rather than activating its Markdown source.
+Runtime/test commit `a93ba7dd8a0f19613856c6366fe61cfea70b41ab` in
+[PR #124](https://github.com/kerker00/GMSetzer/pull/124) passes all 858 tests per
+configuration in Debug and Release on Mac arm64 / Apple Swift 6.4.2, PowerG5
+Linux x86_64 / Swift 6.4.4 and PiPi Linux aarch64 / Swift 6.4.2 / 16 KiB pages.
+Each configuration retains all 652 CommonMark and 672 GFM IDs. Thirty focused
+public-API regressions, all eight DocC builds and the unchanged frozen API guard
+at 2,095 declarations pass. The minimum Swift 6.2 Linux ordinary/instrumented
+[PR build](https://github.com/kerker00/GMSetzer/actions/runs/53003114596) passes;
+this lane is build-only. Subsequent qualification prose does not change the
+tested runtime/fixtures. No benchmark, consumer UI or final release result is claimed. The
+[contract](SourceEditing.md#inline-formatting-r2) records all unsupported contexts
+and cumulative budgets. Lists, tables, TOC and integrated 1.7 acceptance remain
+required. The post-R1 descriptive merge reconciliation is included in the PR.
 
 
 ### Later — reusable document extensions
