@@ -65,3 +65,4 @@ input snapshot; direct plan application remains atomic.
 - ``MarkdownSourceEditPlan``
 - ``MarkdownInlineStyle``
 - ``MarkdownInlineEditAction``
+- ``MarkdownListIndentAction``

@@ -67,7 +67,7 @@ documented defaults.
 
 ``MarkdownSourceEdit/continueListOrQuote(bytes:atUTF8Offset:parser:control:)``
 splits a parsed item paragraph or continues a quote. New tasks are unchecked;
-ordered markers advance retaining delimiter and minimum digit width. An explicit
+ordered markers advance retaining delimiter and explicit leading-zero width. An explicit
 empty prefix leaves one container level. Protected inline/code boundaries refuse.
 
 ``MarkdownSourceEdit/changeListIndentation(bytes:atUTF8Offset:action:parser:control:)``
@@ -85,7 +85,11 @@ All three commands require native syntax details and return resulting UTF-8
 carets. Touched indentation tabs can normalize to spaces. Candidate reparse
 checks the declared hierarchy/content/reference delta; list grouping/tightness
 within the affected scope derives from resulting markers and blank lines.
-Outside-scope payloads remain exact. The same size/work defaults as inline
-commands apply. Missing facts, ambiguous projections and exhausted/cancelled
+Outside-scope payloads remain exact. List defaults allow 1,000,000 aggregate
+visits and intermediate/result records, 64 MiB cumulative text/output and 128 Mi
+logical work units, with the same hard 8 MiB source/candidate ceiling. Explicit
+caller limits take precedence. Native marker-line ownership, empty-item
+separators, quote paragraph boundaries and code payload tabs are checked by
+keyboard-sequence regressions. Missing facts, ambiguous projections and exhausted/cancelled
 work return no applicable partial plan. These checks do not establish consumer
 editor behavior or final 1.7 acceptance.

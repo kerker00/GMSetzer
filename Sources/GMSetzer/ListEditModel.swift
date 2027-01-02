@@ -83,6 +83,21 @@ internal struct ListEditModel {
         for child in children { parents[child] = parent }
     }
 
+    func isEmpty(_ entry: Int, budget: inout DocumentServiceBudget) throws -> Bool {
+        for block in entries[entry].children {
+            try budget.step()
+            guard entries[block].data == .paragraph else { return false }
+            for inline in entries[block].children {
+                try budget.step()
+                if case .text(let value) = entries[inline].data {
+                    try budget.step(value.utf8.count)
+                    if !value.utf8.allSatisfy({ $0 == 32 || $0 == 9 }) { return false }
+                } else if entries[inline].data != .softBreak { return false }
+            }
+        }
+        return true
+    }
+
     func events(budget: inout DocumentServiceBudget) throws -> [ListEditEvent] {
         var output: [ListEditEvent] = [], text: [UInt8] = [], pending: [(Int, Bool)] = [(0, false)]
         func flush(_ output: inout [ListEditEvent], _ text: inout [UInt8], _ budget: inout DocumentServiceBudget) throws {

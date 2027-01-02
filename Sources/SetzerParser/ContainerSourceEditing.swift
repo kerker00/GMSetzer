@@ -8,6 +8,22 @@ package enum MarkdownContainerPrefix: Sendable {
 }
 
 package enum MarkdownContainerSource {
+    package static func spacing(marker: [UInt8], whitespace: [UInt8], hasContent: Bool,
+                                column: Int) -> (padding: Int, consumesWhitespace: Bool)? {
+        let source = marker + whitespace + (hasContent ? [120] : [])
+        let physical = SourceLine(0, source.count, source.count)
+        let view = SourceLine(original: physical, offset: 0, column: column, virtual: 0, virtualSourceOffset: nil)
+        guard let native = BlockParser.sourceListMarker(view, source: source, interrupting: false) else { return nil }
+        return (native.padding, native.content.virtualIndentation == 0 &&
+            native.content.contentRange.lowerBound == marker.count + whitespace.count)
+    }
+
+    private static func indentationCursor(_ view: SourceLine, before limit: Int?) -> SourceCursor {
+        guard let limit, limit < view.contentRange.upperBound else { return SourceCursor(line: view) }
+        let bounded = SourceLine(view.contentRange.lowerBound, max(view.contentRange.lowerBound, limit), view.range.upperBound)
+        return SourceCursor(line: SourceLine(original: bounded, offset: view.contentRange.lowerBound,
+            column: view.column, virtual: view.virtualIndentation, virtualSourceOffset: view.virtualSourceOffset))
+    }
     package static func style(of marker: [UInt8]) -> ListStyle? {
         guard !marker.isEmpty, marker.count <= 10 else { return nil }
         let source = marker + [32, 120]
@@ -72,14 +88,15 @@ package enum MarkdownContainerSource {
                      virtualSpaces: view.virtualIndentation, isLazy: lazy)
     }
 
-    package static func marker(_ range: SourceRange, source: [UInt8], prefixes: [MarkdownContainerPrefix]) -> Marker? {
+    package static func marker(_ range: SourceRange, source: [UInt8], prefixes: [MarkdownContainerPrefix],
+                               preservingFrom contentStart: Int? = nil) -> Marker? {
         guard let (view, _) = projected(range, source: source, prefixes: prefixes, allowLazy: false),
               let native = BlockParser.sourceListMarker(view, source: source, interrupting: false) else { return nil }
         var cursor = SourceCursor(line: view)
         let indent = cursor.skipIndentation(in: source)
         let column = cursor.logicalColumn + native.range.count
         let after = SourceLine(original: view, offset: native.range.upperBound, column: column, virtual: 0, virtualSourceOffset: nil)
-        var gap = SourceCursor(line: after)
+        var gap = indentationCursor(after, before: contentStart)
         let columns = gap.skipIndentation(in: source)
         return .init(range: native.range, style: native.style, padding: native.padding, indent: indent,
                      gap: .init(native.range.upperBound, gap.offset), gapColumns: columns,
@@ -89,12 +106,11 @@ package enum MarkdownContainerSource {
     /// Normalize only indentation, preserving consumed ancestor columns when
     /// a tab straddled a prefix. Candidate semantic validation remains required.
     package static func indentation(_ range: SourceRange, source: [UInt8], prefixes: [MarkdownContainerPrefix],
-                                    delta: Int) -> Indentation? {
-        guard let (view, lazy) = projected(range, source: source, prefixes: prefixes, allowLazy: true) else { return nil }
-        var cursor = SourceCursor(line: view)
+                                    delta: Int, preservingFrom contentStart: Int? = nil) -> Indentation? {
+        guard let (view, _) = projected(range, source: source, prefixes: prefixes, allowLazy: true) else { return nil }
+        var cursor = indentationCursor(view, before: contentStart)
         let width = cursor.skipIndentation(in: source)
         let desired = width + delta
-        guard desired >= 0 || lazy || cursor.atEnd else { return nil }
         var start = view.contentRange.lowerBound, retained = 0
         if view.virtualIndentation > 0, let tab = view.virtualSourceOffset {
             var column = 0, i = range.lowerBound
@@ -104,6 +120,11 @@ package enum MarkdownContainerSource {
             }
             retained = (4 - column % 4) - view.virtualIndentation; start = tab
         }
-        return .init(range: .init(start, cursor.offset), spaces: retained + max(0, desired))
+        var quoteSpace = 0
+        if desired > 0, case .quote? = prefixes.last, view.virtualIndentation == 0,
+           view.contentRange.lowerBound > range.lowerBound, source[view.contentRange.lowerBound - 1] == 62 {
+            quoteSpace = 1
+        }
+        return .init(range: .init(start, cursor.offset), spaces: retained + max(0, desired) + quoteSpace)
     }
 }

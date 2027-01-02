@@ -64,9 +64,10 @@ The owner selected all four families for one 1.7 release. Merged
 heading/task plans; merged [PR #124](https://github.com/kerker00/GMSetzer/pull/124)
 adds validated emphasis, strong, strikethrough and code-span actions. R3 adds
 [list continuation, indentation and renumbering](Docs/ListEditing.md) in
-[PR #125](https://github.com/kerker00/GMSetzer/pull/125), ready for owner review.
-Mac and Linux x86_64 pass Debug/Release; Linux ARM64 passes Debug, while its
-Release evidence remains open after loss of the laboratory connection. Tables, TOC and integrated qualification remain open.
+merged [PR #125](https://github.com/kerker00/GMSetzer/pull/125). Keyboard review
+corrections are qualified in [PR #126](https://github.com/kerker00/GMSetzer/pull/126),
+pending owner review/merge. Complete Debug/Release suites pass on Mac and Linux
+x86_64/ARM64. Tables, TOC and integrated qualification remain open.
 See the [release plan](Docs/Plans/release-1.7-source-editing.md) and
 [source-edit contract](Docs/SourceEditing.md). Published 1.6.0 remains the stable
 release; this development work is not a complete or published 1.7.
