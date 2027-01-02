@@ -187,7 +187,7 @@ acceptance is claimed. PR #125 subsequently merged at `bf467c21810a1c4bcdd3a4b88
 The static keyboard review found missing interaction cases despite these passing
 suites; the follow-up correction below requires its own qualification.
 
-## Keyboard review correction — qualified, pending owner review
+## Keyboard review correction — qualified and merged
 
 The correction in [PR #126](https://github.com/kerker00/GMSetzer/pull/126) is
 qualified at runtime/test commit `07382f435ae4673b5f64bff72803a1300caaa54d`.
@@ -237,3 +237,8 @@ remain required; this is neither consumer UI acceptance nor a complete 1.7 relea
 `MarkdownListIndentAction` is now curated in DocC, and the plan's selection
 comment explicitly includes list-command carets. No source-splice constructor,
 runtime dependency or specification/API baseline was added or changed.
+
+PR #126 merged at `a2fcefba69d03b3da63a5e0dbc6dcbb6eb382268`, with the exact tree
+of qualified head `b7e4eaa335d85fd0d51ffa8554b0c2bf20f7e22c`. Containment,
+dependent-PR and worktree checks passed; its local/remote feature branches were
+removed. R4 follows on the active normal-checkout table feature branch.

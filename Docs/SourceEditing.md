@@ -4,8 +4,10 @@ The first 1.7 package implements `MarkdownSourceEdit.headingLevel` and
 `MarkdownSourceEdit.toggleTask`. Merged R2 adds `MarkdownSourceEdit.inlineFormat`.
 Merged R3 adds [list continuation, indentation and renumbering](ListEditing.md).
 Keyboard-review corrections are qualified in
-[PR #126](https://github.com/kerker00/GMSetzer/pull/126), pending owner review/merge. This is development code, not published 1.6.
-The remaining required table/TOC packages and integrated acceptance are tracked in the
+merged [PR #126](https://github.com/kerker00/GMSetzer/pull/126).
+R4 [native table grids, navigation and editing](TableEditing.md) are qualified in
+[PR #127](https://github.com/kerker00/GMSetzer/pull/127), pending owner review/merge. This is development code, not published 1.6.
+The remaining required TOC package and integrated acceptance are tracked in the
 [1.7 plan](Plans/release-1.7-source-editing.md).
 
 ```swift

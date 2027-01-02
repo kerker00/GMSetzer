@@ -386,6 +386,10 @@ extension RecommendedRule {
     /// Valid emoji joins, keycaps and presentation selectors occupy two columns;
     /// skin-tone modifiers do not add width to a modifier base. Other clusters
     /// retain their scalar widths, including spacing vowel signs.
+    static func tableSourceDisplayWidth(_ text: String) -> Int {
+        text.reduce(0) { $0 + clusterDisplayWidth($1) }
+    }
+
     private static func clusterDisplayWidth(_ character: Character) -> Int {
         var width = 0, modifiers = 0
         var emoji = false, modifierBase = false, joined = false, presentation = false, keycap = false, keycapBase = false
@@ -444,4 +448,11 @@ extension RecommendedRule {
         0x1F7F0...0x1F7F0, 0x1F90C...0x1F93A, 0x1F93C...0x1F945, 0x1F947...0x1F9FF, 0x1FA70...0x1FAFF, 0x20000...0x2FFFD,
         0x30000...0x3FFFD,
     ]
+}
+
+/// Package-only reuse of the established table-lint display-column policy.
+package enum MarkdownTableDisplayWidth {
+    package static func measure(_ text: String) -> Int {
+        RecommendedRule.tableSourceDisplayWidth(text)
+    }
 }
