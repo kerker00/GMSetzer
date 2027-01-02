@@ -15,7 +15,9 @@ through [PR #124](https://github.com/kerker00/GMSetzer/pull/124) at
 [PR #126](https://github.com/kerker00/GMSetzer/pull/126) merged at
 `a2fcefba69d03b3da63a5e0dbc6dcbb6eb382268`; see the
 [command contract and evidence](../ListEditing.md). R4 table editing is implemented
-on `feature/1.7-table-source-edits`, under qualification; see [contract](../TableEditing.md).
+on `feature/1.7-table-source-edits`, qualified in
+[PR #127](https://github.com/kerker00/GMSetzer/pull/127), pending owner review/merge;
+see [contract](../TableEditing.md).
 R5–R6 remain required for 1.7.
 
 ## Required release scope and delivery order

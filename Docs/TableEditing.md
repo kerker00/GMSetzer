@@ -125,14 +125,42 @@ construction charge finite work/size budgets. Padding is admitted before large
 allocations. Explicit controls can narrow admission. These are synchronous size/
 logical-work bounds, not CPU/RSS/deadline guarantees or callback instruction caps.
 
-## Qualification checkpoint — 2 January 2027
+## Qualification — 2 January 2027
 
-The implementation is on `feature/1.7-table-source-edits`, following merged
-[PR #126](https://github.com/kerker00/GMSetzer/pull/126) at
-`a2fcefba69d03b3da63a5e0dbc6dcbb6eb382268`. Initial focused fixtures cover every
-row/column action, alignments, repeated empty-cell navigation, missing/overflow
-cells, escaped/code pipes, entities, Unicode display width, BOM/container/line
-endings, references, reordered node storage, native-fact refusal and controls.
-Complete native Debug/Release, eight DocC catalogs, frozen API and minimum-Swift
-PR checks are pending. No timing, consumer UI or complete release claim follows.
-R5 TOC and R6 integrated acceptance remain required in the same 1.7 release.
+Runtime/test commit `cc008d608729c13ab3db4ba93dd48aa41c6a8cdf` in
+[PR #127](https://github.com/kerker00/GMSetzer/pull/127) is qualified below.
+Subsequent documentation changes do not change the tested source or fixtures.
+
+| Native platform / toolchain | Complete Debug and Release result |
+| --- | --- |
+| Mac arm64 / Apple Swift 6.4.4 | 918 tests per configuration |
+| PowerG5 / Linux x86_64 / Swift 6.4.4 | 918 tests per configuration, one build job |
+| PiPi / Linux aarch64 / Debian 13.7 / Swift 6.4.2 / 16 KiB pages | 918 tests per configuration, one build job |
+
+Each configuration passes 15 spec-harness, 902 parser/library and one independent
+extension-HTML test, retaining all protected 652 CommonMark and 672 GFM IDs.
+All 24 focused public table tests pass: row/column actions including header
+promotion/deletion, native alignments, repeated empty-cell navigation,
+materialization and explicit append, overflow preservation/refusal, escaped and
+code pipes, entities, Unicode source widths, BOM/container/local-indent/mixed
+line endings, native fact consistency, reference spelling/retarget refusal,
+reordered node storage and source/control/cancellation boundaries.
+
+Eight DocC catalogs build with warnings as errors, and the unchanged frozen API
+guard passes at 2,156 source declarations. The
+[minimum Swift 6.2 Linux ordinary/instrumented PR build](https://github.com/kerker00/GMSetzer/actions/runs/53316170358)
+passes for this exact runtime commit; that lane is build-only.
+Source archive SHA-256
+`93a9e18fb5c8b6f1e07d63f4c9549fe07e3ef389f70501f27cd3fb899ad4c947`
+was checked before extraction on both existing Linux hosts. Builds use isolated
+task directories and one job. PiPi receives sources only from the Mac, preserving
+its intentional Internet isolation. Existing Swift backtrace-protection warnings
+are retained in its raw logs. No installs, new environments, host/network
+configuration changes, benchmarks or GUI tests were involved.
+
+Raw logs, source/evidence archive and a verified hash manifest remain in ignored
+`.artifacts/source-edit-1.7-R4/`. No spec/API baseline, runtime dependency, version
+identity or release tag changed. R5 TOC, R6 integrated acceptance, full minimum-
+toolchain tests and fresh release clients remain required in the single 1.7
+release. Library checks do not establish consumer UI/keyboard acceptance.
+PR #127 is ready for owner review/merge; no publication is implied.

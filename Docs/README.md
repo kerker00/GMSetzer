@@ -9,7 +9,8 @@ R3 [list commands](ListEditing.md) merged in
 [PR #125](https://github.com/kerker00/GMSetzer/pull/125). Keyboard-review fixes
 merged in [PR #126](https://github.com/kerker00/GMSetzer/pull/126). Complete Debug/Release suites pass on Mac and Linux
 x86_64/ARM64; the original R3 evidence was not reused to qualify the correction.
-R4 [native table commands](TableEditing.md) are implemented under qualification.
+R4 [native table commands](TableEditing.md) are qualified in
+[PR #127](https://github.com/kerker00/GMSetzer/pull/127), pending owner review/merge.
 TOC and final acceptance are open. Published 1.6.0 below
 remains the stable consumer baseline.
 

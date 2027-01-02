@@ -757,7 +757,7 @@ packages, not releases. R1 implements snapshot-bound plans and initial ATX
 heading/task actions, merged through [PR #123](https://github.com/kerker00/GMSetzer/pull/123)
 at `a8f983c831a571b2362a3ea0d12964f22ced31bd`. R2 inline commands are merged
 through PR #124. R3 lists merged in PR #125; keyboard-review fixes in PR #126 are qualified
-and merged; R4 tables are under qualification. TOC and
+and merged; R4 tables in PR #127 are qualified, pending owner review/merge. TOC and
 integrated release acceptance remain required and open.
 The first PR does not constitute a complete 1.7 release. No 1.7 tag is created.
 
@@ -890,7 +890,7 @@ Main was fast-forwarded before activating R4 in the normal checkout. The R4 PR
 carries descriptive merge reconciliation; no direct main push was attempted.
 No tag or publication is implied.
 
-### 1.7 R4 table commands — implemented, under qualification
+### 1.7 R4 table commands — qualified, pending owner review
 
 `feature/1.7-table-source-edits` adds native source grids including implicit and
 hidden cells, visible-cell navigation/materialization/explicit final-row append,
@@ -905,14 +905,26 @@ Package-only bridges reuse the existing native row/delimiter/escaped-pipe parser
 and table-lint display-width policy. The additive collected `gfm.table.row` role
 covers complete source rows, including overflow. No external implementation was
 copied, no runtime dependency was added and no baseline was regenerated.
-Initial focused table fixtures pass on Mac arm64 / Apple Swift 6.4.4. Complete
-native Debug/Release, eight DocC catalogs, frozen API and minimum-toolchain PR
-checks are pending. Hard source/candidate and grid ceilings are 8 MiB and 200,000
-cells; defaults are 1,000,000 cumulative visits/records, 64 MiB output and 128 Mi
-work units, with atomic refusal/cancellation. These are not timing/RSS guarantees.
-R5 TOC, R6 integrated acceptance, full minimum-toolchain tests and release clients
-remain required before 1.7 release readiness.
-
+Runtime/test commit `cc008d608729c13ab3db4ba93dd48aa41c6a8cdf` in
+[PR #127](https://github.com/kerker00/GMSetzer/pull/127) passes all 918 tests per
+configuration in complete Debug and Release on Mac arm64 / Apple Swift 6.4.4,
+PowerG5 Linux x86_64 / Swift 6.4.4 and PiPi Linux aarch64 / Debian 13.7 /
+Swift 6.4.2 / 16 KiB pages. Each passes 15 spec-harness, 902 parser/library and
+one independent extension-HTML test; every protected 652 CommonMark and 672 GFM
+ID remains passing. All 24 focused table tests, eight DocC archives and the
+unchanged frozen API guard at 2,156 declarations pass. The exact-runtime
+[Swift 6.2 ordinary/instrumented PR build](https://github.com/kerker00/GMSetzer/actions/runs/53316170358)
+passes; it runs no tests. Verified sources come from the Mac, Linux builds use
+one job and isolated task directories, and PiPi retains Internet isolation.
+No benchmark, GUI, install, new environment or host/network configuration change
+was made. Subsequent qualification prose does not change runtime/fixtures.
+Raw logs, source/evidence archive and verified manifest remain in ignored
+`.artifacts/source-edit-1.7-R4/`; see [contract](TableEditing.md).
+Hard source/candidate and grid ceilings are 8 MiB and 200,000 cells; defaults are
+1,000,000 cumulative visits/records, 64 MiB output and 128 Mi work units, with
+atomic refusal/cancellation. These are not timing/RSS guarantees. R5 TOC, R6
+integrated acceptance, full minimum-toolchain tests and release clients remain
+required before 1.7 release readiness. PR #127 is ready for owner review/merge.
 
 
 ### Later — reusable document extensions
