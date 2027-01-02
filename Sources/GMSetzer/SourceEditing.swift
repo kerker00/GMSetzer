@@ -13,6 +13,8 @@ public struct MarkdownSourceEditPlan: Sendable {
     public let affectedRange: SourceRange
     /// Resulting UTF-8 selection, not UTF-16 coordinates. Heading/task/list
     /// actions collapse it to a caret; inline actions select their resulting content.
+    /// Table navigation/row/column actions select a cell; table formatting and
+    /// alignment preserve a collapsed caret relative to its payload.
     public let selection: SourceRange
 
     fileprivate init(original: [UInt8], candidate: [UInt8], edits: [SuggestedEdit],

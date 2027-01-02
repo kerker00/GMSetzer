@@ -11,11 +11,12 @@ at `a8f983c831a571b2362a3ea0d12964f22ced31bd`. R2 inline commands are merged
 through [PR #124](https://github.com/kerker00/GMSetzer/pull/124) at
 `f2483f3a5a4bd27fcc5763b601ee5c5b901c3788`. R3 list commands merged through
 [PR #125](https://github.com/kerker00/GMSetzer/pull/125) at
-`bf467c21810a1c4bcdd3a4b88c1a86979b8e2936`. Keyboard-review corrections on
-`fix/1.7-list-keyboard-behavior` are qualified in
-[PR #126](https://github.com/kerker00/GMSetzer/pull/126), pending owner review/merge;
-see the [command contract and evidence](../ListEditing.md). R4–R6 remain required
-for 1.7.
+`bf467c21810a1c4bcdd3a4b88c1a86979b8e2936`. Keyboard-review corrections in
+[PR #126](https://github.com/kerker00/GMSetzer/pull/126) merged at
+`a2fcefba69d03b3da63a5e0dbc6dcbb6eb382268`; see the
+[command contract and evidence](../ListEditing.md). R4 table editing is implemented
+on `feature/1.7-table-source-edits`, under qualification; see [contract](../TableEditing.md).
+R5–R6 remain required for 1.7.
 
 ## Required release scope and delivery order
 

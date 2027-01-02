@@ -757,7 +757,7 @@ packages, not releases. R1 implements snapshot-bound plans and initial ATX
 heading/task actions, merged through [PR #123](https://github.com/kerker00/GMSetzer/pull/123)
 at `a8f983c831a571b2362a3ea0d12964f22ced31bd`. R2 inline commands are merged
 through PR #124. R3 lists merged in PR #125; keyboard-review fixes in PR #126 are qualified
-and pending owner review/merge; tables, TOC and
+and merged; R4 tables are under qualification. TOC and
 integrated release acceptance remain required and open.
 The first PR does not constitute a complete 1.7 release. No 1.7 tag is created.
 
@@ -883,7 +883,36 @@ Raw logs, source/evidence archive and verified manifest remain in ignored
 The original R3 qualification is historical and was not reused as correction
 evidence. R4 tables, R5 TOC, full minimum-toolchain tests, fresh release clients
 and R6 integrated acceptance remain required before 1.7 release readiness.
-PR #126 is ready for owner review/merge; no tag or publication is implied.
+PR #126 merged at `a2fcefba69d03b3da63a5e0dbc6dcbb6eb382268`, matching the exact
+qualified head tree `b7e4eaa335d85fd0d51ffa8554b0c2bf20f7e22c`. Containment,
+open/dependent-PR and worktree checks passed; its local/remote branch was removed.
+Main was fast-forwarded before activating R4 in the normal checkout. The R4 PR
+carries descriptive merge reconciliation; no direct main push was attempted.
+No tag or publication is implied.
+
+### 1.7 R4 table commands — implemented, under qualification
+
+`feature/1.7-table-source-edits` adds native source grids including implicit and
+hidden cells, visible-cell navigation/materialization/explicit final-row append,
+row/column insertion/deletion/movement, alignment and display-width formatting.
+Source-spelled cell payloads and native reference identities survive the declared
+matrix change; full candidate reparse compares the unrelated tree too. Hidden
+cells remain hidden across schema changes, and promotions that cannot retain them
+refuse. Changed source normalizes padding while retaining original container
+prefixes and line-ending slots. See [contract](TableEditing.md) for all policies.
+
+Package-only bridges reuse the existing native row/delimiter/escaped-pipe parser
+and table-lint display-width policy. The additive collected `gfm.table.row` role
+covers complete source rows, including overflow. No external implementation was
+copied, no runtime dependency was added and no baseline was regenerated.
+Initial focused table fixtures pass on Mac arm64 / Apple Swift 6.4.4. Complete
+native Debug/Release, eight DocC catalogs, frozen API and minimum-toolchain PR
+checks are pending. Hard source/candidate and grid ceilings are 8 MiB and 200,000
+cells; defaults are 1,000,000 cumulative visits/records, 64 MiB output and 128 Mi
+work units, with atomic refusal/cancellation. These are not timing/RSS guarantees.
+R5 TOC, R6 integrated acceptance, full minimum-toolchain tests and release clients
+remain required before 1.7 release readiness.
+
 
 
 ### Later — reusable document extensions

@@ -66,3 +66,12 @@ input snapshot; direct plan application remains atomic.
 - ``MarkdownInlineStyle``
 - ``MarkdownInlineEditAction``
 - ``MarkdownListIndentAction``
+
+### Native table source commands (1.7 development)
+- <doc:TableEditing>
+- ``MarkdownTableGrid``
+- ``MarkdownTableRow``
+- ``MarkdownTableCell``
+- ``MarkdownTablePosition``
+- ``MarkdownTableEditAction``
+- ``MarkdownTableNavigation``

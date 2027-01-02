@@ -48,6 +48,12 @@ extension BlockParser {
     @inline(__always)
     func visitTableRow(_ start: Int, _ end: Int, leadingPipe: Bool,
                        cell report: (SourceRange) -> Void, pipe reportPipe: (Int) -> Void) -> Int {
+        Self.sourceTableRow(source: source, start: start, end: end, leadingPipe: leadingPipe,
+                            cell: report, pipe: reportPipe)
+    }
+
+    static func sourceTableRow(source: [UInt8], start: Int, end: Int, leadingPipe: Bool,
+                               cell report: (SourceRange) -> Void, pipe reportPipe: (Int) -> Void) -> Int {
         var cells = 0
         var offset = start
         func pipeEnd(_ position: Int) -> Int {
@@ -89,7 +95,11 @@ extension BlockParser {
 
     /// `scan_table_start` on the line's content from its first non-space.
     func tableDelimiterRow(_ index: Int) -> [TableAlignment]? {
-        let start = indentation(index).offset, end = lines[index].contentRange.upperBound
+        Self.sourceTableDelimiter(.init(indentation(index).offset, lines[index].contentRange.upperBound), source: source)
+    }
+
+    static func sourceTableDelimiter(_ range: SourceRange, source: [UInt8]) -> [TableAlignment]? {
+        let start = range.lowerBound, end = range.upperBound
         var cursor = start
         func marker() -> Bool {
             while cursor < end && Self.tableSpace(source[cursor]) { cursor += 1 }
@@ -110,9 +120,12 @@ extension BlockParser {
         }
         if cursor < end && source[cursor] == 124 { cursor += 1 }
         while cursor < end && Self.tableSpace(source[cursor]) { cursor += 1 }
-        guard cursor == end, let row = scanTableRow(start, end) else { return nil }
-        return row.cells.map { cell in
-            let content = tableCellContent(cell)
+        guard cursor == end else { return nil }
+        var cells: [SourceRange] = []
+        guard sourceTableRow(source: source, start: start, end: end, leadingPipe: true,
+            cell: { cells.append($0) }, pipe: { _ in }) > 0 else { return nil }
+        return cells.map { cell in
+            let content = sourceTableCellContent(cell, source: source)
             guard let first = content.first, let last = content.last else { return .none }
             let left = source[first.lowerBound] == 58, right = source[last.upperBound - 1] == 58
             return left && right ? .center : left ? .left : right ? .right : .none
@@ -133,7 +146,11 @@ extension BlockParser {
     /// The cell's semantic bytes: a backslash before a pipe is removed, then
     /// tab, LF, CR and space are trimmed (`unescape_pipes`, `cmark_strbuf_trim`).
     func tableCellContent(_ cell: SourceRange) -> [SourceRange] {
-        var segments = unescapingPipes(cell)
+        Self.sourceTableCellContent(cell, source: source)
+    }
+
+    static func sourceTableCellContent(_ cell: SourceRange, source: [UInt8]) -> [SourceRange] {
+        var segments = sourceUnescapingPipes(cell, source: source)
         func trimmable(_ byte: UInt8) -> Bool { byte == 32 || byte == 9 || byte == 10 || byte == 13 }
         while let first = segments.first {
             var lower = first.lowerBound
@@ -155,6 +172,10 @@ extension BlockParser {
     /// `unescape_pipes`: the source pieces of `range` without each backslash
     /// that directly precedes a pipe.
     func unescapingPipes(_ cell: SourceRange) -> [SourceRange] {
+        Self.sourceUnescapingPipes(cell, source: source)
+    }
+
+    static func sourceUnescapingPipes(_ cell: SourceRange, source: [UInt8]) -> [SourceRange] {
         var segments: [SourceRange] = []
         var runStart = cell.lowerBound
         var position = cell.lowerBound
@@ -251,6 +272,8 @@ extension BlockParser {
                               cell: { cells.append($0) }, pipe: { if collect { pipes.append($0) } })
             let row = append(.tableRow(isHeader: isHeader), range: lines[index].range, to: table)
             if collect {
+                builder.record(SyntaxToken("gfm.table.row",
+                    range: SourceRange(tableRowStart(index), lines[index].contentRange.upperBound), owner: row))
                 for pipe in pipes where pipe < (cells.count > columns ? cells[columns].lowerBound : Int.max) {
                     builder.record(SyntaxToken("gfm.table.pipe", range: SourceRange(pipe, pipe + 1), owner: row))
                 }

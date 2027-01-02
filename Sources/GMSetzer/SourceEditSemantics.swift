@@ -11,12 +11,12 @@ internal enum SourceEditSemanticEvent: Equatable {
 }
 
 internal enum SourceEditSemantics {
-    static func events(_ facts: InlineSourceEditing.Facts, unwrapping: Int? = nil,
+    static func events(_ facts: InlineSourceEditing.Facts, root: Int = 0, unwrapping: Int? = nil,
                        replacements: [Int: [SourceEditSemanticEvent]] = [:],
                        budget: inout DocumentServiceBudget) throws -> [SourceEditSemanticEvent] {
         let doc = facts.document
         var events: [SourceEditSemanticEvent] = [], text: [UInt8] = []
-        var pending: [(Int, Bool)] = [(0, false)]
+        var pending: [(Int, Bool)] = [(root, false)]
         func flush(_ events: inout [SourceEditSemanticEvent], _ text: inout [UInt8],
                    _ budget: inout DocumentServiceBudget) throws {
             if !text.isEmpty { try budget.emit(); events.append(.text(text)); text = [] }
@@ -28,7 +28,7 @@ internal enum SourceEditSemantics {
                 try budget.emit(); events.append(.close); continue
             }
             let node = doc.nodes[i]
-            if i != 0, let sibling = node.nextSibling { pending.append((sibling, false)) }
+            if i != root, let sibling = node.nextSibling { pending.append((sibling, false)) }
             if let replacement = replacements[i] {
                 for event in replacement {
                     try budget.step()

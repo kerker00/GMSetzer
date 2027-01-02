@@ -7,10 +7,10 @@ merged [PR #124](https://github.com/kerker00/GMSetzer/pull/124) adds
 [validated inline formatting](SourceEditing.md#inline-formatting-r2).
 R3 [list commands](ListEditing.md) merged in
 [PR #125](https://github.com/kerker00/GMSetzer/pull/125). Keyboard-review fixes
-are separately qualified in [PR #126](https://github.com/kerker00/GMSetzer/pull/126),
-pending owner review/merge. Complete Debug/Release suites pass on Mac and Linux
+merged in [PR #126](https://github.com/kerker00/GMSetzer/pull/126). Complete Debug/Release suites pass on Mac and Linux
 x86_64/ARM64; the original R3 evidence was not reused to qualify the correction.
-Tables, TOC and final acceptance are open. Published 1.6.0 below
+R4 [native table commands](TableEditing.md) are implemented under qualification.
+TOC and final acceptance are open. Published 1.6.0 below
 remains the stable consumer baseline.
 
 GMSetzer 1.6.0 is the published stable source-only release, including native
@@ -824,7 +824,7 @@ attribution in [NOTICE](../NOTICE).
 Rows span their line; cells span the raw bytes between pipes; a cell's text
 segments exclude escaping backslashes and trimmed whitespace. With
 `collectSyntaxDetails`, the parser records `gfm.table.delimiterRow`,
-`gfm.table.pipe`, `gfm.tasklist.marker`, `gfm.strikethrough.open/close` and
+`gfm.table.row` (the complete native row, including hidden source cells), `gfm.table.pipe`, `gfm.tasklist.marker`, `gfm.strikethrough.open/close` and
 `gfm.autolink` tokens. Analysis, outline and traversal descend into task list
 items like list items; tables contain no headings.
 
